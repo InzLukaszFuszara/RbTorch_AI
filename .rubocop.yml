@@ -26,3 +26,12 @@ Layout/LineLength:
 Metrics/ModuleLength:
   Exclude:
     - lib/rbtorch_ai/layers.rb
+
+# Sygnatury i nazwy parametrów odpowiadają opcjom LibTorch.
+Metrics/ParameterLists:
+  Exclude:
+    - lib/rbtorch_ai/optim.rb
+
+Naming/MethodParameterName:
+  Exclude:
+    - lib/rbtorch_ai/optim.rb

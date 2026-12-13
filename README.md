@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 0.6.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych i moduły torch::nn.
+Gem `rbtorch_ai` 0.7.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane i optymalizatory.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.6.0.gem
+gem install --local rbtorch_ai-0.7.0.gem
 ```
 
 ```ruby
@@ -25,6 +25,58 @@ values, indices = t.max(x, 1)
 p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
+
+## Dane i optymalizatory w 0.7.0
+
+```ruby
+require 'rbtorch_ai'
+
+model = RbTorchAI::Nn::LinearImpl.new(3, 1)
+optimizer = RbTorchAI::Optim::Adam.new(model.parameters, lr: 0.001)
+dataset = RbTorchAI::Data::Datasets::MNIST.new('/data/mnist', :train)
+sampler = RbTorchAI::Data::Samplers::RandomSampler.new(dataset.size)
+loader = RbTorchAI::Data::StatelessDataLoader.new(dataset, sampler, 32)
+begin
+  it = loader.begin
+  until it == loader.end
+    batch = it.get
+    p batch.first.target.item
+    it.increment
+  end
+ensure
+  loader.join
+end
+```
+
+Dla MNIST użyj katalogu z rozpakowanymi plikami IDX. `get` iteratora zwraca
+tablicę przykładów, chyba że przekształcenie partii zmienia jej typ.
+`DataLoaderOptions.new(32).workers(2).max_jobs(4).drop_last(true)` włącza
+odczyt równoległy. Domyślnie odczyt jest synchroniczny. Limit `timeout`
+w milisekundach dotyczy oczekiwania na pracownika. Przy wielu wątkach
+współdzielony zbiór musi zapewniać bezpieczny odczyt.
+
+```ruby
+optimizer.zero_grad
+loss = model.forward(RbTorchAI.ones([2, 3])).square.mean
+loss.backward
+optimizer.step
+p optimizer.param_groups.first.options.get_lr
+```
+
+LibTorch wykonuje SGD, Adam, AdamW, RMSprop, Adagrad i LBFGS, harmonogramy
+StepLR i ReduceLROnPlateauScheduler, samplery, odczyt MNIST i Normalize.
+W przypadku LBFGS przekaż do `step` blok zerujący gradienty, obliczający
+stratę, wywołujący `backward` i zwracający tensor straty. LibTorch może
+wywołać go wielokrotnie. LBFGS obsługuje jedną grupę parametrów.
+
+Klasy szablonowe zbiorów, iteratory, ładowanie partii i bloki to adaptery
+Ruby. ChunkDataset czyta synchronicznie po jednym fragmencie. Zapisuje pozycję
+samplera fragmentów bez bufora przykładów. StreamSampler zwraca liczbę próbek.
+`state` zwraca kopie stanu indeksowane oryginalnymi tensorami Ruby.
+`param_groups` udostępnia kopie list parametrów z aktywnymi widokami opcji.
+Używaj klas konkretnych do tworzenia obiektów klas abstrakcyjnych C++.
+Metoda `close` zwalnia odwołanie albo kończy pracę wątków. Pamięcią zarządza GC.
+LibTorch 2.8 oznacza `Optimizer#add_parameters` i `Optimizer#size` jako przestarzałe.
 
 ## Moduły sieci neuronowych w 0.6.0
 
@@ -184,7 +236,7 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 * Rejestracja nazwy nie gwarantuje obsługi każdego przeciążenia. Brakuje m.in.
   obiektów Generator i Storage, symbolicznych wyrażeń oraz części typów i układów.
   Dostępność jąder zależy od kompilacji LibTorch. Testowano wybrane operacje CPU.
-* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Optymalizatory pozostają w planie.
+* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen.
 
 ## Praca ze źródłami
 
