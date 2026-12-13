@@ -12,6 +12,9 @@
 namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
+void register_stable(VALUE);
+void register_library(VALUE);
+void register_dictionary(VALUE);
 void register_accelerators(VALUE, VALUE, VALUE);
 
 struct Handle {
@@ -101,6 +104,9 @@ extern "C" void Init_native() {
     extern void register_training(VALUE);
     register_training(mod);
     register_archive(mod);
+    register_stable(mod);
+    register_library(mod);
+    register_dictionary(mod);
     register_accelerators(mod, core, tensor_class);
     checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);

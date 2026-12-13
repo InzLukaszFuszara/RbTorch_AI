@@ -21,10 +21,20 @@ if enable_config('xpu', false)
   $libs = "-ltorch_xpu -lc10_xpu -lsycl #{$libs}"
   $defs << '-DRBTORCH_XPU'
 end
+if enable_config('python', false)
+  config = find_executable('python3-config') or abort 'Missing python3-config'
+  abort 'Use the torch package directory as LIBTORCH' unless File.file?(File.join(root, 'lib/libtorch_python.so'))
+
+  $defs << '-DRBTORCH_PYTHON'
+  $INCFLAGS << " #{IO.popen([config, '--includes'], &:read).strip}"
+  flags = IO.popen([config, '--embed', '--ldflags'], &:read).strip
+  $libs = "-ltorch_python #{flags} #{$libs}"
+end
 create_makefile('rbtorch_ai/native')
 
 # mkmf discovers headers automatically but skips generated .inc files.
 File.open('Makefile', 'a') do |file|
-  file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc)'
+  file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc $(srcdir)/*.hpp)'
   file.puts 'layers.o modules.o training.o archive.o accelerators.o: CXXFLAGS += -O0'
+  file.puts 'stable.o registration.o dictionary.o python.o custom.o: CXXFLAGS += -O0'
 end

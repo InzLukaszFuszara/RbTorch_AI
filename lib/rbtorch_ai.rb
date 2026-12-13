@@ -8,6 +8,9 @@ require_relative 'rbtorch_ai/layer_options'
 require_relative 'rbtorch_ai/optim'
 require_relative 'rbtorch_ai/data'
 require_relative 'rbtorch_ai/serialize'
+require_relative 'rbtorch_ai/ordered_dict'
+require_relative 'rbtorch_ai/library'
+require_relative 'rbtorch_ai/stable'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #
