@@ -13,3 +13,5 @@
 * Obliczenia optymalizatorów, harmonogramy, samplery, MNIST i Normalize są w training.cpp. Bloki danych wykonuj w wątkach Ruby. Kończ odczyt przez join także przy przerwaniu iteracji.
 * Od 0.8 porównuj statyczność metod i dostępność sygnatur z nagłówkami przypiętego LibTorch. Oddzielaj testy CPU od kompilacji i testów CUDA oraz XPU. Brak obsługi zgłaszaj jawnie.
 * Wczytuj tylko zaufane archiwa. Nie zapisuj surowych uchwytów urządzeń jako trwałych identyfikatorów. W testach używaj plików tymczasowych albo binarnego StringIO.
+* Od 0.9 sprawdzaj, które metody Stable korzystają z nagłówków torch::stable, a które z ATen i c10. Nie deklaruj stabilności binarnej całego gema bez jej potwierdzenia.
+* Do testów rejestracji używaj odrębnych przestrzeni nazw i zwalniaj Library w ensure. Rejestracja specjalizacji torch::class_ trwa do końca procesu. Testy CPython uruchamiaj osobno, wyłącznie w wariancie --enable-python z jednym zgodnym pakietem torch.

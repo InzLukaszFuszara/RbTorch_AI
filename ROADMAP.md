@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.9 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTorch 2.8.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -3385,8 +3385,8 @@ Funkcja apply jest statyczna w C++, dlatego wywołuje się ją na klasie Ruby.
 
 Pozostałe 31 wierszy zachowano dla audytu oryginalnego indeksu dokumentacji.
 Deskryptory at::native są wewnętrzne, a przypisania osłon i kontekstu są usunięte
-w C++. Sześć deklaracji torch::stable wymaga ponownego sprawdzenia przy wyborze
-nowszej wersji LibTorch w etapie 0.9. Nie wliczamy ich do działających bindingów.
+w C++. Audyt 0.9 wykazał, że pięć metod strażników można odwzorować przez c10.
+Przypisanie InferenceMode jest usunięte. Nie liczymy adapterów jako stabilnego ABI.
 
 | PyTorch C++ | Ruby | Status |
 |---|---|---|
@@ -3524,12 +3524,12 @@ nowszej wersji LibTorch w etapie 0.9. Nie wliczamy ich do działających binding
 | `torch::autograd::Function::apply` | `RbTorchAI::Autograd::Function.apply` | CPU |
 | `torch::autograd::backward` | `RbTorchAI::Autograd.backward` | CPU |
 | `torch::autograd::grad` | `RbTorchAI::Autograd.grad` | CPU |
-| `torch::stable::InferenceMode::InferenceMode` | `RbTorchAI::Stable::InferenceMode.new` | Audyt 0.9 |
-| `torch::stable::InferenceMode::is_enabled` | `RbTorchAI::Stable::InferenceMode#is_enabled` | Audyt 0.9 |
-| `torch::stable::InferenceMode::operator=` | `RbTorchAI::Stable::InferenceMode#assign` | Audyt 0.9 |
-| `torch::stable::InferenceMode::~InferenceMode` | `RbTorchAI::Stable::InferenceMode#close` | Audyt 0.9 |
-| `torch::stable::accelerator::DeviceGuard::DeviceGuard` | `RbTorchAI::Stable::Accelerator::DeviceGuard.new` | Audyt 0.9 |
-| `torch::stable::accelerator::DeviceGuard::set_index` | `RbTorchAI::Stable::Accelerator::DeviceGuard#set_index` | Audyt 0.9 |
+| `torch::stable::InferenceMode::InferenceMode` | `RbTorchAI::Stable::InferenceMode.new` | Adapter c10 |
+| `torch::stable::InferenceMode::is_enabled` | `RbTorchAI::Stable::InferenceMode.is_enabled` | Adapter c10 |
+| `torch::stable::InferenceMode::operator=` | `RbTorchAI::Stable::InferenceMode#assign` | Usunięte w c10 |
+| `torch::stable::InferenceMode::~InferenceMode` | `RbTorchAI::Stable::InferenceMode#close` | Adapter c10 |
+| `torch::stable::accelerator::DeviceGuard::DeviceGuard` | `RbTorchAI::Stable::Accelerator::DeviceGuard.new` | Adapter c10 |
+| `torch::stable::accelerator::DeviceGuard::set_index` | `RbTorchAI::Stable::Accelerator::DeviceGuard#set_index` | Adapter c10 |
 
 ## 0.5 — Funkcje sieci neuronowych (0.5.0)
 
@@ -4368,16 +4368,26 @@ Metody `unpack3` i `priority_range` są statyczne.
 | `torch::xpu::manual_seed_all` | `RbTorchAI::Xpu.manual_seed_all` |
 | `torch::xpu::synchronize` | `RbTorchAI::Xpu.synchronize` |
 
-## 0.9 — Pozostałe API, rejestracja i ABI stabilne (plan)
+## 0.9 — Pozostałe API, rejestracja i ABI stabilne (0.9.0)
+
+184 wpisy nazw, w tym 21 opcjonalnych konwersji CPython. [Zakres i ograniczenia](README.md#rejestracja-i-stable-w-090).
+
+* Bezpośrednie wiązania obejmują rejestrację w dyspozytorze, specjalizacje
+  OrderedDict i class_ oraz konstruktor i część metadanych torch::stable::Tensor.
+* Operacje Stable korzystają w 2.8 z ATen, c10 i dyspozytora. Nie zapewnia to
+  zgodności binarnej między wydaniami. Konwersje PyObject wymagają libtorch_python.
+* Fabryki CppFunction i SymInt.reclaim są statyczne. Metody torch::class_ są instancyjne.
+  Usunięte impl_UNBOXED korzysta z impl. Zakres szablonów i przeciążenia
+  pozostają do sprawdzenia przed 1.0.
 
 | PyTorch C++ | Ruby |
 |---|---|
 | `torch::CppFunction::CppFunction` | `RbTorchAI::CppFunction.new` |
 | `torch::CppFunction::debug` | `RbTorchAI::CppFunction#debug` |
-| `torch::CppFunction::makeFallthrough` | `RbTorchAI::CppFunction#make_fallthrough` |
-| `torch::CppFunction::makeFromBoxedFunction` | `RbTorchAI::CppFunction#make_from_boxed_function` |
-| `torch::CppFunction::makeFromBoxedFunctor` | `RbTorchAI::CppFunction#make_from_boxed_functor` |
-| `torch::CppFunction::makeFromUnboxedFunction` | `RbTorchAI::CppFunction#make_from_unboxed_function` |
+| `torch::CppFunction::makeFallthrough` | `RbTorchAI::CppFunction.make_fallthrough` |
+| `torch::CppFunction::makeFromBoxedFunction` | `RbTorchAI::CppFunction.make_from_boxed_function` |
+| `torch::CppFunction::makeFromBoxedFunctor` | `RbTorchAI::CppFunction.make_from_boxed_functor` |
+| `torch::CppFunction::makeFromUnboxedFunction` | `RbTorchAI::CppFunction.make_from_unboxed_function` |
 | `torch::CppFunction::operator=` | `RbTorchAI::CppFunction#assign` |
 | `torch::CppFunction::~CppFunction` | `RbTorchAI::CppFunction#close` |
 | `torch::Library::Library` | `RbTorchAI::Library.new` |
@@ -4421,14 +4431,14 @@ Metody `unpack3` i `priority_range` są statyczne.
 | `torch::OrderedDict::update` | `RbTorchAI::OrderedDict#update` |
 | `torch::OrderedDict::values` | `RbTorchAI::OrderedDict#values` |
 | `torch::OrderedDict::~OrderedDict` | `RbTorchAI::OrderedDict#close` |
-| `torch::class_::_def_unboxed` | `RbTorchAI::Class_._def_unboxed` |
+| `torch::class_::_def_unboxed` | `RbTorchAI::Class_#_def_unboxed` |
 | `torch::class_::class_` | `RbTorchAI::Class_.new` |
-| `torch::class_::def` | `RbTorchAI::Class_.def` |
-| `torch::class_::def_pickle` | `RbTorchAI::Class_.def_pickle` |
-| `torch::class_::def_property` | `RbTorchAI::Class_.def_property` |
-| `torch::class_::def_readonly` | `RbTorchAI::Class_.def_readonly` |
-| `torch::class_::def_readwrite` | `RbTorchAI::Class_.def_readwrite` |
-| `torch::class_::def_static` | `RbTorchAI::Class_.def_static` |
+| `torch::class_::def` | `RbTorchAI::Class_#def` |
+| `torch::class_::def_pickle` | `RbTorchAI::Class_#def_pickle` |
+| `torch::class_::def_property` | `RbTorchAI::Class_#def_property` |
+| `torch::class_::def_readonly` | `RbTorchAI::Class_#def_readonly` |
+| `torch::class_::def_readwrite` | `RbTorchAI::Class_#def_readwrite` |
+| `torch::class_::def_static` | `RbTorchAI::Class_#def_static` |
 | `torch::stable::Device::Device` | `RbTorchAI::Stable::Device.new` |
 | `torch::stable::Device::has_index` | `RbTorchAI::Stable::Device#has_index` |
 | `torch::stable::Device::index` | `RbTorchAI::Stable::Device#index` |
@@ -4446,7 +4456,7 @@ Metody `unpack3` i `priority_range` są statyczne.
 | `torch::stable::SymInt::maybe_as_int` | `RbTorchAI::Stable::SymInt#maybe_as_int` |
 | `torch::stable::SymInt::operator=` | `RbTorchAI::Stable::SymInt#assign` |
 | `torch::stable::SymInt::raw_word` | `RbTorchAI::Stable::SymInt#raw_word` |
-| `torch::stable::SymInt::reclaim` | `RbTorchAI::Stable::SymInt#reclaim` |
+| `torch::stable::SymInt::reclaim` | `RbTorchAI::Stable::SymInt.reclaim` |
 | `torch::stable::SymInt::release` | `RbTorchAI::Stable::SymInt#release` |
 | `torch::stable::SymInt::~SymInt` | `RbTorchAI::Stable::SymInt#close` |
 | `torch::stable::Tensor::Tensor` | `RbTorchAI::Stable::Tensor.new` |

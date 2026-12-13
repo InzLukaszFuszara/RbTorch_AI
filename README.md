@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 0.8.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację i strumienie urządzeń.
+Gem `rbtorch_ai` 0.9.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.8.0.gem
+gem install --local rbtorch_ai-0.9.0.gem
 ```
 
 ```ruby
@@ -25,6 +25,55 @@ values, indices = t.max(x, 1)
 p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
+
+## Rejestracja i Stable w 0.9.0
+
+```ruby
+require 'rbtorch_ai'
+
+lib = RbTorchAI::Library.new(:def, 'ruby_demo')
+begin
+  lib.def('square(Tensor x) -> Tensor') { |x| x.square }
+  input = RbTorchAI::Stable.full([2], 3)
+  result = RbTorchAI::Stable.call_dispatcher('ruby_demo::square', '', [input])
+  p result.get.sum.item # 18
+ensure
+  lib.close
+end
+```
+
+`Library.new(kind, namespace, key = nil)` przyjmuje `:def`, `:fragment` albo
+`:impl` i klucz dyspozytora, np. `:CPU`. Rejestracje operatorów są globalne.
+Zachowaj bibliotekę przez cały czas używania operatorów. `reset` usuwa wpisy,
+`close` zwalnia bibliotekę. Metody `def` i `impl` przyjmują blok lub
+`CppFunction`. Jądra Ruby wymagają GVL. Argumenty tensorowe to
+`RbTorchAI::Tensor`, a wiele wyników zwraca się jako tablicę. Obie fabryki
+boxed korzystają z funktora C++. Wariant unboxed obsługuje Tensor → Tensor.
+
+`Library#class_` oraz `Class_.new(namespace, name)` rejestrują specjalizację
+TorchScript z jednym polem tensorowym i konstruktorem przyjmującym tensor.
+Jedną specjalizację C++ można zarejestrować raz na proces. Jej metody
+i bloki pozostają zarejestrowane przez cały czas życia procesu. Metody
+instancyjne otrzymują wartość pola i zwracają tensor. `def_pickle` zapisuje pole.
+`OrderedDict` ma klucze tekstowe, wartości Ruby i iteratory po kopiach wpisów.
+Liczba całkowita w `[]` wybiera wpis po pozycji, a napis wybiera wartość po kluczu.
+
+### Zakres ABI
+
+LibTorch 2.8 ma ograniczone nagłówki torch::stable. `Stable::Tensor.new(tensor)`
+tworzy natywny uchwyt współdzielący dane. `get` udostępnia tensor ATen.
+`dim`, `size`, `stride`, `numel`, `data_ptr`, `is_contiguous`, `is_cuda`
+i indeks urządzenia odczytywane są przez stabilny uchwyt.
+Pozostałe metadane i operacje używają ATen lub c10, z konwencjami argumentów
+tego gema. Zmiana LibTorch może wymagać ponownej kompilacji.
+`SymInt` obsługuje liczby całkowite mieszczące się bezpośrednio w słowie.
+`Generator` tworzy generator CPU. `parallel_for` dzieli przedział w ATen,
+a następnie wykonuje bloki Ruby kolejno z GVL, bez gwarancji kolejności przedziałów.
+
+Konwersje `*_to_pyobject` i `*_from_pyobject` oraz `is_tensor_pyobject` wymagają
+[wariantu z CPythonem](BUILDING_LINUX.md#opcjonalna-integracja-z-cpythonem).
+Wariant domyślny zgłasza dla nich NotImplementedError. Pozostałe funkcje działają
+bez instalacji Pythona.
 
 ## Serializacja i akceleratory w 0.8.0
 
