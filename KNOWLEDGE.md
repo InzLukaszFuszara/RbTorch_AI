@@ -15,3 +15,5 @@
 * Wczytuj tylko zaufane archiwa. Nie zapisuj surowych uchwytów urządzeń jako trwałych identyfikatorów. W testach używaj plików tymczasowych albo binarnego StringIO.
 * Od 0.9 sprawdzaj, które metody Stable korzystają z nagłówków torch::stable, a które z ATen i c10. Nie deklaruj stabilności binarnej całego gema bez jej potwierdzenia.
 * Do testów rejestracji używaj odrębnych przestrzeni nazw i zwalniaj Library w ensure. Rejestracja specjalizacji torch::class_ trwa do końca procesu. Testy CPython uruchamiaj osobno, wyłącznie w wariancie --enable-python z jednym zgodnym pakietem torch.
+* Referencją audytu 1.0 jest LibTorch 2.8.0. Przechowuj inwentarze Clang AST osobno dla konfiguracji. Dopasowanie nazwy, liczba asercji i procent RDoc nie są wynikiem pokrycia sygnatur.
+* Przy dodawaniu metod do Fft i Special aktualizuj audit/bindings.tsv i generuj kod przez tools/frontend.py. Porównuj nowe przypadki z niezależnym programem C++ według audit/README.md.

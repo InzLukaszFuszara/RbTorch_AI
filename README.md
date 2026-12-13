@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 0.9.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
+Gem `rbtorch_ai` 1.0.0.pre.1 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.9.0.gem
+gem install --local rbtorch_ai-1.0.0.pre.1.gem
 ```
 
 ```ruby
@@ -25,6 +25,35 @@ values, indices = t.max(x, 1)
 p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
+
+## Przygotowanie 1.0
+
+Wersja 1.0.0.pre.1 służy do weryfikacji zgodności z LibTorch 2.8.0.
+[Audyt sygnatur](audit/README.md) opisuje zakres sprawdzony i otwarte braki.
+
+```ruby
+require 'rbtorch_ai'
+
+rng = RbTorchAI::Generator.new(42)
+samples = RbTorchAI.randn([8], generator: rng)
+spectrum = RbTorchAI::Fft.rfft(samples)
+p spectrum.sizes # [5]
+p RbTorchAI::Special.erf(samples).sizes # [8]
+
+layer = RbTorchAI::Nn::LinearImpl.new(3, 2)
+RbTorchAI::Nn::Init.xavier_uniform_(layer.parameters.first)
+flat = RbTorchAI::Nn::Utils.parameters_to_vector(layer.parameters)
+p flat.numel # 8
+```
+
+`Fft` i `Special` przekazują argumenty do odpowiednich operatorów ATen.
+Warianty `_out` przyjmują bufor wyjściowy jako pierwszy argument.
+`Tensor#storage` zwraca współdzielony obiekt `C10::Storage`. Metoda
+`nbytes` na tensorze opisuje jego logiczny rozmiar, a na pamięci rozmiar alokacji.
+`Nested` przyjmuje listę tensorów. Parametry `dtype:` i `device:` są nazwane.
+Generator CPU można klonować, zapisywać jego stan metodą `get_state`
+i przywracać przez `set_state`. Operacje na przesunięciu generatora
+zależą od urządzenia i na CPU mogą zgłaszać wyjątek.
 
 ## Rejestracja i Stable w 0.9.0
 
@@ -330,7 +359,7 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
   tablicę do natywnego bufora float32 CPU. Tensor współdzieli ten bufor i zachowuje
   go przy życiu. Późniejsze zmiany tablicy Ruby nie wpływają na tensor.
 * Rejestracja nazwy nie gwarantuje obsługi każdego przeciążenia. Brakuje m.in.
-  obiektów Generator i Storage, symbolicznych wyrażeń oraz części typów i układów.
+  symbolicznych wyrażeń, części typów, układów i wariantów urządzeń.
   Dostępność jąder zależy od kompilacji LibTorch. Testowano wybrane operacje CPU.
 * Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen.
 

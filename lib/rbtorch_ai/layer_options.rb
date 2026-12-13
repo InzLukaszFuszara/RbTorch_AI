@@ -5,6 +5,7 @@ module RbTorchAI
   module Nn
     # Odczyt i łańcuchowe ustawianie pól opcji C++.
     class LayerOptions
+      # Definiuje odczyt i zmianę wskazanych pól opcji.
       def self.fields(*keys)
         keys.each do |key|
           define_method(key) do |*args|
@@ -17,6 +18,7 @@ module RbTorchAI
         end
       end
 
+      # Zapisuje wartości początkowe opcji.
       def initialize(**fields)
         @fields = fields
       end
@@ -33,6 +35,7 @@ module RbTorchAI
     class FoldOptions < LayerOptions
       fields :output_size, :kernel_size, :dilation, :padding, :stride
 
+      # Ustawia rozmiar obrazu i okna składania.
       def initialize(output_size, kernel_size)
         super(output_size: output_size, kernel_size: kernel_size, dilation: 1, padding: 0, stride: 1)
       end
@@ -42,6 +45,7 @@ module RbTorchAI
     class UnfoldOptions < LayerOptions
       fields :kernel_size, :dilation, :padding, :stride
 
+      # Ustawia rozmiar okna wyodrębniania.
       def initialize(kernel_size)
         super(kernel_size: kernel_size, dilation: 1, padding: 0, stride: 1)
       end
@@ -51,6 +55,7 @@ module RbTorchAI
     class PixelShuffleOptions < LayerOptions
       fields :upscale_factor
 
+      # Określa współczynnik zwiększenia rozdzielczości.
       def initialize(upscale_factor)
         super(upscale_factor: upscale_factor)
       end
@@ -60,6 +65,7 @@ module RbTorchAI
     class PixelUnshuffleOptions < LayerOptions
       fields :downscale_factor
 
+      # Określa współczynnik zmniejszenia rozdzielczości.
       def initialize(downscale_factor)
         super(downscale_factor: downscale_factor)
       end
@@ -69,6 +75,7 @@ module RbTorchAI
     class UpsampleOptions < LayerOptions
       fields :size, :scale_factor, :mode, :align_corners
 
+      # Ustawia domyślną interpolację najbliższego sąsiada.
       def initialize
         super(size: nil, scale_factor: nil, mode: :nearest, align_corners: nil)
       end

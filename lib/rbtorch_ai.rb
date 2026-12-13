@@ -11,6 +11,7 @@ require_relative 'rbtorch_ai/serialize'
 require_relative 'rbtorch_ai/ordered_dict'
 require_relative 'rbtorch_ai/library'
 require_relative 'rbtorch_ai/stable'
+require_relative 'rbtorch_ai/frontend'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #

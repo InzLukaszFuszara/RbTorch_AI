@@ -1,6 +1,7 @@
 # Plan wydań i kamienie milowe
 
-Celem 1.0 jest 100% publicznych funkcji i przeciążeń uzgodnionego wydania PyTorch C++.
+Celem 1.0 jest 100% publicznych funkcji i przeciążeń PyTorch C++ 2.8.0.
+[Audyt 1.0.0.pre.1](audit/README.md) jest w toku. Wydanie finalne pozostaje zablokowane.
 Wersja 0.1.0 korzysta z LibTorch 2.8.0 CPU. Tabela łączy 1480 wpisów cpp:function
 z [indeksu Sphinx main](https://docs.pytorch.org/cppdocs/objects.inv) oraz nazwy
 z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
@@ -20,11 +21,11 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 0.7 | Dane i optymalizatory | 178 |
 | 0.8 | Serializacja i akceleratory | 95 |
 | 0.9 | Pozostałe API, rejestracja i ABI stabilne | 184 |
-| 1.0 | Audyt wszystkich sygnatur i zamknięcie braków | 100% |
+| 1.0 | Audyt wszystkich sygnatur i zamknięcie braków | Cel 100% |
 | 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | — |
 
 Każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
-Przed 1.0 przypnij wydanie referencyjne i wygeneruj spis deklaracji publicznych
+Przed 1.0 wygeneruj spis deklaracji publicznych
 z nagłówków przez Clang AST dla wszystkich obsługiwanych konfiguracji.
 Uzgodnij go z dokumentacją, dodaj brakujące funkcje, konstruktory, szablony,
 operatory i warianty sprzętowe. Każda sygnatura wymaga mapowania oraz testu
@@ -4566,6 +4567,27 @@ Metody `unpack3` i `priority_range` są statyczne.
 | `torch::stable::unsqueeze` | `RbTorchAI::Stable.unsqueeze` |
 | `torch::stable::view` | `RbTorchAI::Stable.view` |
 | `torch::stable::zero_` | `RbTorchAI::Stable.zero_` |
+
+## 1.0 — Audyt sygnatur (1.0.0.pre.1)
+
+Referencja LibTorch 2.8.0, Linux x86_64, CPU. [Tabela 216 mapowań](audit/bindings.tsv)
+obejmuje funkcje FFT i specjalne, inicjalizację wag, obsługę gradientów,
+sekwencji i tensorów zagnieżdżonych, metadane, generator CPU i Storage.
+
+| Wynik prac | Liczba |
+|---|---:|
+| [Pozycje Clang AST](audit/libtorch-2.8.0-cpu.tsv) w wybranych nagłówkach i zależnościach | 18 022 |
+| Pozycje z co najmniej jednym kandydatem Ruby według nazwy | 5 793 |
+| Pozycje bez automatycznego dopasowania | 12 229 |
+| Przeciążenia porównane z C++ w nowych testach fft i special | 24 + 170 |
+| Nowe testy na zainstalowanym gemie | 220 |
+| Asercje w tych testach | 953 |
+
+**Status wydania finalnego: zablokowane.** Zakres publicznych sygnatur wymaga
+klasyfikacji, uzupełnienia bindingów i dowodów zgodności. Inwentarz zawiera
+również elementy wewnętrzne. Nie wyliczamy z niego procentu pokrycia.
+Brakuje audytu pozostałych konfiguracji i weryfikacji CUDA oraz XPU na sprzęcie.
+[Procedura i kryteria zamknięcia](audit/README.md).
 
 ## 1.1 — Natywna kompilacja na Windows x64 (plan)
 

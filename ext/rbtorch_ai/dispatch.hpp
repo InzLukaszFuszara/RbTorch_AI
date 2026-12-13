@@ -52,7 +52,21 @@ Box argument(VALUE value, const c10::TypePtr& type) {
         return tensor(value);
     case Kind::IntType:
     case Kind::SymIntType: return integer(value);
+    case Kind::GeneratorType: return Owned<at::Generator>::get(value);
+    case Kind::StorageType: return Owned<c10::Storage>::get(value);
+    case Kind::StreamObjType: return stream_value(value);
+    case Kind::ComplexType:
     case Kind::NumberType:
+        if (RB_TYPE_P(value, T_COMPLEX)) {
+            c10::complex<double> z;
+            auto convert = [&]() -> VALUE {
+                z = c10::complex<double>(NUM2DBL(rb_complex_real(value)), NUM2DBL(rb_complex_imag(value)));
+                return Qnil;
+            };
+            protect(convert);
+            return z;
+        }
+        if (type->kind() == Kind::ComplexType) throw Mismatch{};
         if (value == Qtrue || value == Qfalse) return value == Qtrue;
         if (RB_FLOAT_TYPE_P(value)) return RFLOAT_VALUE(value);
         return integer(value);
@@ -98,6 +112,14 @@ VALUE unpack(const Box& box) {
         RTYPEDDATA_DATA(result) = new Handle(box.toTensor());
         return result;
     }
+    if (box.isComplexDouble()) {
+        auto z = box.toComplexDouble();
+        return rb_complex_new(DBL2NUM(z.real()), DBL2NUM(z.imag()));
+    }
+    if (box.isString()) return ruby_string(box.toStringRef());
+    if (box.isDevice()) return wrap_device(box.toDevice());
+    if (box.isGenerator()) return Owned<at::Generator>::create(generator_class, box.toGenerator());
+    if (box.isStorage()) return Owned<c10::Storage>::create(storage_class, box.toStorage());
     if (box.isInt()) return LL2NUM(box.toInt());
     if (box.isDouble()) return DBL2NUM(box.toDouble());
     if (box.isBool()) return box.toBool() ? Qtrue : Qfalse;
