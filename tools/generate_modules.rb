@@ -114,7 +114,7 @@ layers = DATA.each_line.flat_map do |row|
     Layer.new(klass, fields, methods)
   end
 end
-File.write('ext/rbtorch_ai/layers.inc', layers.map(&:render).join("\n"))
+File.write('ext/rbtorch_ai/layers.inc', layers.map(&:render).join("\n").gsub(/[[:blank:]]+$/, ''))
 File.write('lib/rbtorch_ai/layers.rb', <<~DOC)
   # frozen_string_literal: true
 

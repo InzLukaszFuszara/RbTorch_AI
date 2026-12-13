@@ -252,7 +252,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -273,7 +273,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -294,7 +294,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1290,7 +1290,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1311,7 +1311,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1334,7 +1334,7 @@
         args.check(4);
         return output(layer.forward(x0, x1, x2, x3));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1355,7 +1355,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1377,7 +1377,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1397,7 +1397,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1417,7 +1417,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1437,7 +1437,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1456,7 +1456,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1475,7 +1475,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1496,7 +1496,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1515,7 +1515,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1535,7 +1535,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1557,7 +1557,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1578,7 +1578,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1600,7 +1600,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1620,7 +1620,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1639,7 +1639,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1663,7 +1663,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1685,7 +1685,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1704,7 +1704,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1728,7 +1728,7 @@
         if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
         return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1747,7 +1747,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1772,7 +1772,7 @@
         if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
         return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1792,7 +1792,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1817,7 +1817,7 @@
         if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
         return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1893,7 +1893,7 @@
         args.check(6);
         return output(layer.forward(x0, x1, x2, x3, x4, x5));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1972,7 +1972,7 @@
     Binding spec{"ParameterDictImpl", [](Call& args) -> Ptr {
         args.check(0); return std::make_shared<Layer>();
     }, nullptr, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
@@ -1981,7 +1981,7 @@
     Binding spec{"ParameterListImpl", [](Call& args) -> Ptr {
         args.check(0); return std::make_shared<Layer>();
     }, nullptr, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-    
+
     add_layer(typeid(Layer), spec);
 }
 
