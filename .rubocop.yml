@@ -12,6 +12,7 @@ Lint/EmptyClass:
   Exclude:
     - lib/rbtorch_ai.rb
     - lib/rbtorch_ai/tensor.rb
+    - lib/rbtorch_ai/layers.rb
 
 # Zachowaj oryginalne sygnatury ATen w generowanym RDoc.
 Layout/LineLength:
@@ -19,3 +20,9 @@ Layout/LineLength:
     - lib/rbtorch_ai/aten.rb
     - lib/rbtorch_ai/functional.rb
     - lib/rbtorch_ai/tensor.rb
+    - lib/rbtorch_ai/layers.rb
+
+# Wygenerowane deklaracje RDoc dla klas z LibTorch.
+Metrics/ModuleLength:
+  Exclude:
+    - lib/rbtorch_ai/layers.rb

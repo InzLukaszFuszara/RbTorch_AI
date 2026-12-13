@@ -3,7 +3,9 @@
 * Odwzorowuj wyłącznie publiczne [PyTorch C++ API](https://docs.pytorch.org/cppdocs/). Obliczenia wykonuje LibTorch. Zachowuj typy, domyślne argumenty, efekty uboczne i współdzielenie pamięci. Dokumentuj ograniczenia.
 * Stosuj Ruby snake_case dla metod i CamelCase dla klas. Jedna metoda może obsługiwać kilka przeciążeń. Sprawdzaj kolizje z Ruby i rejestruj każdą sygnaturę osobno przy ocenie pokrycia.
 * Każda zmiana API wymaga aktualizacji ROADMAP.md, RDoc i testów Minitest. Porównuj z LibTorch na tych samych danych. Testuj kształt, typ, wartości, błędy i przypadki brzegowe. Dla sprzętu wymagaj testów na właściwym urządzeniu.
+* Uruchamiaj tylko testy nowego kodu, każdy jeden raz. Nie powtarzaj automatycznie tych samych testów, także po instalacji gema.
+* Aktualizuj KNOWLEDGE.md przy zmianach zasad i sposobu pracy. W 0.6 definicje warstw w tools/generate_modules.rb generują layers.inc oraz RDoc w layers.rb.
 * Utrzymuj małe metody i czytelne nazwy. Uruchom polecenia z README, sprawdź RuboCop, budowę i instalację gema. Uzasadniaj wyjątki od reguł lokalnie.
 * Używaj TypedData dla obiektów natywnych. Nie przepuszczaj wyjątków C++ przez ABI Ruby. Nie wywołuj rb_raise z aktywnymi obiektami wymagającymi destrukcji.
-* Przed zmianą LibTorch porównaj nagłówki i indeks dokumentacji, zweryfikuj ABI oraz ponownie wykonaj testy. Do repozytorium trafiają źródła, bez binariów i lokalnych ścieżek.
+* Przed zmianą LibTorch porównaj nagłówki i indeks dokumentacji, zweryfikuj ABI. Do repozytorium trafiają źródła, bez binariów i lokalnych ścieżek.
 * Oszczędzaj tokeny. Generuj duże zestawienia lokalnie, czytaj różnice i raportuj zwięźle wyniki oraz braki.

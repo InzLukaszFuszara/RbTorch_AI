@@ -15,4 +15,5 @@ create_makefile('rbtorch_ai/native')
 # mkmf discovers headers automatically but skips generated .inc files.
 File.open('Makefile', 'a') do |file|
   file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc)'
+  file.puts 'layers.o modules.o: CXXFLAGS += -O0'
 end

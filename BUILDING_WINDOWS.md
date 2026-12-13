@@ -1,9 +1,9 @@
-# Budowanie rbtorch_ai 0.5.0 na Windows x64
+# Budowanie rbtorch_ai 0.6.0 na Windows x64
 
 **Do uruchomienia gema użyj WSL 2 z Ubuntu 24.04.** Ruby, LibTorch i aplikacja działają
 wtedy wewnątrz Linuksa. Instalacja nie udostępnia rozszerzenia w RubyInstaller dla Windows.
 
-Natywna kompilacja gema 0.5.0 na Windows jest nieobsługiwana.
+Natywna kompilacja gema 0.6.0 na Windows jest nieobsługiwana.
 [extconf.rb](ext/rbtorch_ai/extconf.rb) używa flag GCC i linuksowego `rpath`.
 Oficjalne biblioteki LibTorch dla Windows korzystają z ABI MSVC, a typowy RubyInstaller
 z MinGW. Samo dodanie plików DLL do `PATH` nie zapewnia zgodności tych narzędzi.
@@ -62,13 +62,13 @@ przed budową ustaw `export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorc
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 0.5.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
-W przeciwnym razie pobierz je z gałęzi zawierającej wersję 0.5.0.
+Jeśli masz już źródła 0.6.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
+W przeciwnym razie pobierz je z gałęzi zawierającej wersję 0.6.0.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 cd RbTorch_AI
-git fetch origin feature/0.5-functional
+git fetch origin feature/0.6-modules
 git switch --detach FETCH_HEAD
 ```
 
@@ -76,13 +76,13 @@ Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompilu
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-0.5.0.gem
+gem install --local --user-install --no-document rbtorch_ai-0.6.0.gem
 ```
 
 ## 4. Sprawdź działanie
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 0.5.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 0.6.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Jeśli Ruby nie znajduje gema, sprawdź `which ruby gem`
