@@ -96,6 +96,8 @@ extern "C" void Init_native() {
     register_scopes(mod, core);
     functional::register_functions(mod);
     register_modules(mod);
+    extern void register_training(VALUE);
+    register_training(mod);
     checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);

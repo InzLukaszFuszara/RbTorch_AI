@@ -5,6 +5,8 @@ require_relative 'rbtorch_ai/autograd'
 require_relative 'rbtorch_ai/types'
 require_relative 'rbtorch_ai/modules'
 require_relative 'rbtorch_ai/layer_options'
+require_relative 'rbtorch_ai/optim'
+require_relative 'rbtorch_ai/data'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #

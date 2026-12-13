@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.7 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Nazwy od 0.8 są propozycjami do weryfikacji z konkretnymi deklaracjami.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -4073,7 +4073,12 @@ Pełna weryfikacja przeciążeń i akceleratorów pozostaje w planie 1.0.
 | `torch::nn::utils::rnn::PackedSequence::to` | `RbTorchAI::Nn::Utils::Rnn::PackedSequence#to` |
 | `torch::nn::utils::rnn::PackedSequence::unsorted_indices` | `RbTorchAI::Nn::Utils::Rnn::PackedSequence#unsorted_indices` |
 
-## 0.7 — Dane i optymalizatory (plan)
+## 0.7 — Dane i optymalizatory (0.7.0)
+
+178 wpisów interfejsu, w tym konstruktory klas bazowych, operatory i destruktory.
+Klasy abstrakcyjne opisują kontrakt dla implementacji konkretnych.
+Mapowania obejmują adaptery Ruby. [Zakres i ograniczenia](README.md#dane-i-optymalizatory-w-070).
+Liczba wpisów nie określa pokrycia przeciążeń.
 
 | PyTorch C++ | Ruby |
 |---|---|

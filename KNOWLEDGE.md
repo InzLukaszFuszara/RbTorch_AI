@@ -9,3 +9,5 @@
 * Używaj TypedData dla obiektów natywnych. Nie przepuszczaj wyjątków C++ przez ABI Ruby. Nie wywołuj rb_raise z aktywnymi obiektami wymagającymi destrukcji.
 * Przed zmianą LibTorch porównaj nagłówki i indeks dokumentacji, zweryfikuj ABI. Do repozytorium trafiają źródła, bez binariów i lokalnych ścieżek.
 * Oszczędzaj tokeny. Generuj duże zestawienia lokalnie, czytaj różnice i raportuj zwięźle wyniki oraz braki.
+* Od 0.7 rozróżniaj w raportach nazwy metod, przeciążenia, adaptery Ruby i testy zachowania. Nie uznawaj samej dostępności nazw za pełną zgodność.
+* Obliczenia optymalizatorów, harmonogramy, samplery, MNIST i Normalize są w training.cpp. Bloki danych wykonuj w wątkach Ruby. Kończ odczyt przez join także przy przerwaniu iteracji.
