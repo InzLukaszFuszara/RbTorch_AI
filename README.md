@@ -1,6 +1,6 @@
 # RbTorch_AI
 
-Gem `rbtorch_ai` 0.2.0 udostępnia 1022 funkcje modułu RbTorchAI przez natywne rozszerzenie Ruby.
+Gem `rbtorch_ai` 0.3.0 udostępnia 2715 funkcji modułu RbTorchAI i 561 metod instancji Tensor.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -9,7 +9,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.2.0.gem
+gem install --local rbtorch_ai-0.3.0.gem
 ```
 
 ```ruby
@@ -24,7 +24,36 @@ p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
 
-## Zakres 0.2.0
+## Metody Tensor i bufory wyjściowe w 0.3.0
+
+```ruby
+require 'rbtorch_ai'
+
+x = RbTorchAI.arange(6, dtype: :float32).reshape([2, 3])
+view = x.view([6])
+x.add_(1)
+p view.sum.item # 21.0
+
+out = RbTorchAI.zeros_like(x)
+RbTorchAI.add_out(out, x, x, alpha: 2)
+p out.sum.item # 63.0
+RbTorchAI.add_outf(x, 1, 2, out)
+p out.sum.item # 33.0
+```
+
+[Wygenerowany RDoc](lib/rbtorch_ai/tensor.rb) pokazuje schematy dyspozytora ATen.
+W metodach instancji pomiń argument odpowiadający odbiorcy, zwykle `self`.
+W wywołaniach `_out` podaj bufory na początku, w `_outf` na końcu.
+Operacje z końcówką `_` modyfikują dane widoczne też przez widoki.
+Konstruktor `Tensor.new(other)` współdzieli pamięć. Do niezależnej kopii użyj `other.clone`.
+Bezargumentowy konstruktor tworzy niezdefiniowany tensor. Do obliczeń użyj fabryki.
+Adres z `data_ptr` jest ważny tylko podczas życia danego bufora.
+
+`register_hook` wymaga utrzymania obiektu Ruby przy życiu i wywołania bloku z GVL.
+Wątek roboczy bez GVL zgłosi błąd. W tej wersji test obejmuje rejestrację bloku.
+Pełna obsługa autograd jest planowana w 0.4.
+
+## Wspólne zasady wywołań
 
 Rejestr powstaje z publicznych nagłówków ATen 2.8.0. Przy ładowaniu rozszerzenie
 sprawdza obecność wszystkich wymaganych schematów. Użyj dokładnie tej wersji.
@@ -44,14 +73,13 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 * Rejestracja nazwy nie gwarantuje obsługi każdego przeciążenia. Brakuje m.in.
   obiektów Generator i Storage, symbolicznych wyrażeń oraz części typów i układów.
   Dostępność jąder zależy od kompilacji LibTorch. Testowano wybrane operacje CPU.
-* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Metody instancji
-  Tensor zachowują zakres 0.1. Nie ma jeszcze interfejsu trenowania.
+* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Nie ma jeszcze interfejsu trenowania.
 
 ## Praca ze źródłami
 
 ```sh
 bundle install
-# Po zmianie nagłówków lub tabeli 0.2 wygeneruj rejestr i RDoc przed kompilacją.
+# Po zmianie nagłówków lub tabel 0.2–0.3 wygeneruj rejestr i RDoc przed kompilacją.
 bundle exec ruby tools/generate.rb
 (cd ext/rbtorch_ai && bundle exec ruby extconf.rb && make)
 bundle exec ruby -Ilib -Iext -e 'Dir["test/*_test.rb"].sort.each { |f| require_relative f }'

@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.3 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Nazwy od 0.4 są propozycjami do weryfikacji z konkretnymi deklaracjami.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -1108,7 +1108,13 @@ Pełny audyt sygnatur pozostaje warunkiem wydania 1.0.
 | `at::zeros_like` | `RbTorchAI.zeros_like` |
 | `at::zeros_symint` | `RbTorchAI.zeros_symint` |
 
-## 0.3 — Metody Tensor, mutacje i warianty out (plan)
+## 0.3 — Metody Tensor, mutacje i warianty out (0.3.0)
+
+Zakres obejmuje 1693 funkcje modułu, 561 metod instancji i konstruktor Tensor.
+Część metod pochodzi z 0.1 i otrzymała obsługę kolejnych przeciążeń.
+Testy sprawdzają dostępność nazw i zachowanie wybranych operacji CPU, w tym
+współdzielenie pamięci, kolejność buforów i tożsamość obiektów Ruby.
+Ograniczenia typów i obsługi gradientów opisano w [README](README.md).
 
 | PyTorch C++ | Ruby |
 |---|---|

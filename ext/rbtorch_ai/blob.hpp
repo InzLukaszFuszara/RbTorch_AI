@@ -41,7 +41,7 @@ VALUE blob(VALUE, VALUE values, VALUE sizes) {
             buffer.data->push_back(RB_FLOAT_TYPE_P(value) ? RFLOAT_VALUE(value) : integer(value));
         }
         if (builder) RTYPEDDATA_DATA(result) = new Blob(std::move(buffer));
-        else RTYPEDDATA_DATA(result) = new at::Tensor(buffer.make(false));
+        else RTYPEDDATA_DATA(result) = new Handle(buffer.make(false));
         return result;
     });
 }

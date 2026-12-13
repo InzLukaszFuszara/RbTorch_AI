@@ -53,6 +53,7 @@ Box argument(VALUE value, const c10::TypePtr& type) {
     }
     case Kind::TensorType:
         if (!rb_typeddata_is_kind_of(value, &type_descriptor)) throw Mismatch{};
+        TORCH_CHECK(tensor(value).defined(), "Undefined tensor");
         return tensor(value);
     case Kind::IntType:
     case Kind::SymIntType: return integer(value);
@@ -67,7 +68,11 @@ Box argument(VALUE value, const c10::TypePtr& type) {
         if (value == Qtrue || value == Qfalse) return value == Qtrue;
         break;
     case Kind::StringType: return string_arg(value);
-    case Kind::DeviceObjType: return at::Device(string_arg(value));
+    case Kind::DeviceObjType: {
+        auto device = string_arg(value);
+        for (auto entry : dtypes) if (device == entry.first) throw Mismatch{};
+        return at::Device(device);
+    }
     case Kind::ScalarTypeType:
         for (auto entry : dtypes)
             if (string_arg(value) == entry.first) return entry.second;
@@ -94,7 +99,7 @@ VALUE unpack(const Box& box) {
     if (box.isTensor()) {
         if (!box.toTensor().defined()) return Qnil;
         VALUE result = TypedData_Wrap_Struct(tensor_class, &type_descriptor, nullptr);
-        RTYPEDDATA_DATA(result) = new at::Tensor(box.toTensor());
+        RTYPEDDATA_DATA(result) = new Handle(box.toTensor());
         return result;
     }
     if (box.isInt()) return LL2NUM(box.toInt());
@@ -108,7 +113,16 @@ VALUE unpack(const Box& box) {
     rb_raise(rb_eTypeError, "Unsupported ATen return type");
 }
 
-VALUE results(const Stack& stack, const c10::FunctionSchema& schema) {
+// Match TensorImpl, not storage: a view needs its own shape and Ruby object.
+using Writes = std::vector<std::pair<at::Tensor, VALUE>>;
+
+VALUE results(const Stack& stack, const c10::FunctionSchema& schema, const Writes& writes) {
+    auto output = [&](const Box& box) {
+        if (box.isTensor())
+            for (const auto& entry : writes)
+                if (entry.first.is_same(box.toTensor())) return entry.second;
+        return unpack(box);
+    };
     if (stack.empty()) return Qnil;
     if (stack.size() == 1) {
         if (schema.returns()[0].real_type()->kind() == Kind::ScalarTypeType) {
@@ -116,28 +130,31 @@ VALUE results(const Stack& stack, const c10::FunctionSchema& schema) {
                 if (stack[0].toScalarType() == entry.second)
                     return ID2SYM(rb_intern(entry.first));
         }
-        return unpack(stack.front());
+        return output(stack.front());
     }
     VALUE result = rb_ary_new();
-    for (const auto& item : stack) rb_ary_push(result, unpack(item));
+    for (const auto& item : stack) rb_ary_push(result, output(item));
     return result;
 }
 
 struct Overload {
     c10::OperatorHandle op;
     std::vector<ID> keys;
+    std::vector<int> positions;
 };
-std::unordered_map<ID, std::vector<Overload>> registry;
+std::unordered_map<ID, std::vector<Overload>> registry, methods;
 
-Stack bind_arguments(const Overload& candidate, int argc, VALUE* argv, VALUE kwargs) {
+Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* argv, VALUE kwargs, Writes& writes) {
     Stack stack;
     const auto& args = candidate.op.schema().arguments();
-    if (static_cast<size_t>(argc) > args.size()) throw Mismatch{};
+    if (argc + (NIL_P(self) ? 0 : 1) > static_cast<int>(args.size())) throw Mismatch{};
     size_t unused = NIL_P(kwargs) ? 0 : RHASH_SIZE(kwargs);
     for (size_t i = 0; i < args.size(); ++i) {
         const auto& arg = args[i];
         VALUE value = Qundef;
-        if (i < static_cast<size_t>(argc)) value = argv[i];
+        int position = candidate.positions[i];
+        if (position < 0) value = self;
+        else if (position < argc) value = argv[position];
         else if (unused) {
             value = rb_hash_lookup2(kwargs, ID2SYM(candidate.keys[i]), Qundef);
             if (value != Qundef) --unused;
@@ -147,6 +164,8 @@ Stack bind_arguments(const Overload& candidate, int argc, VALUE* argv, VALUE kwa
                 arg.type()->str().find("bool") != std::string::npos &&
                 *arg.N() != RARRAY_LEN(value)) throw Mismatch{};
             stack.push_back(argument(value, arg.real_type()));
+            if (arg.alias_info() && arg.alias_info()->isWrite() && stack.back().isTensor())
+                writes.emplace_back(stack.back().toTensor(), value);
         } else if (arg.default_value()) stack.push_back(*arg.default_value());
         else throw Mismatch{};
     }
@@ -154,19 +173,22 @@ Stack bind_arguments(const Overload& candidate, int argc, VALUE* argv, VALUE kwa
     return stack;
 }
 
-VALUE dispatch(int argc, VALUE* argv, VALUE) {
+template<bool instance>
+VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
+    VALUE self = instance ? receiver : Qnil;
     ID id = rb_frame_this_func();
     VALUE kwargs = rb_keyword_given_p() ? argv[--argc] : Qnil;
     return checked([&]() -> VALUE {
-        for (const auto& candidate : registry.at(id)) {
+        for (const auto& candidate : (instance ? methods : registry).at(id)) {
             Stack stack;
+            Writes writes;
             try {
-                stack = bind_arguments(candidate, argc, argv, kwargs);
+                stack = bind_arguments(candidate, self, argc, argv, kwargs, writes);
             } catch (const Mismatch&) {
                 continue;
             }
             candidate.op.callBoxed(&stack);
-            auto convert = [&] { return results(stack, candidate.op.schema()); };
+            auto convert = [&] { return results(stack, candidate.op.schema(), writes); };
             return protect(convert);
         }
         throw Mismatch{};
@@ -174,18 +196,38 @@ VALUE dispatch(int argc, VALUE* argv, VALUE) {
 }
 
 void register_operators(VALUE mod) {
-    static const struct { const char *ruby, *name, *overload; } specs[] = {
+    static const struct {
+        const char *ruby, *name, *overload;
+        int receiver = -1;
+    } specs[] = {
 #include "operators.inc"
+#include "tensor.inc"
     };
     for (auto spec : specs) {
         ID id = rb_intern(spec.ruby);
-        auto& candidates = registry[id];
-        if (candidates.empty())
-            rb_define_singleton_method(mod, spec.ruby, RUBY_METHOD_FUNC(dispatch), -1);
+        bool instance = spec.receiver >= 0;
+        auto& candidates = (instance ? methods : registry)[id];
+        if (candidates.empty()) {
+            if (instance)
+                rb_define_method(tensor_class, spec.ruby, RUBY_METHOD_FUNC(dispatch<true>), -1);
+            else
+                rb_define_singleton_method(mod, spec.ruby, RUBY_METHOD_FUNC(dispatch<false>), -1);
+        }
         auto op = c10::Dispatcher::singleton().findSchemaOrThrow(spec.name, spec.overload);
-        Overload candidate{op, {}};
-        for (const auto& arg : op.schema().arguments())
-            candidate.keys.push_back(rb_intern(arg.name().c_str()));
+        Overload candidate{op, {}, {}};
+        const auto& args = op.schema().arguments();
+        // ATen _out puts writable outputs first, _outf follows schema order.
+        bool first = !instance && c10::ends_with(std::string_view(spec.ruby), "_out");
+        int output = 0;
+        int input = first ? std::count_if(args.begin(), args.end(),
+            [](const auto& arg) { return arg.is_out(); }) : 0;
+        for (size_t i = 0; i < args.size(); ++i) {
+            candidate.keys.push_back(rb_intern(args[i].name().c_str()));
+            int position = -1;
+            if (static_cast<int>(i) != spec.receiver)
+                position = first && args[i].is_out() ? output++ : input++;
+            candidate.positions.push_back(position);
+        }
         candidates.push_back(std::move(candidate));
     }
 }

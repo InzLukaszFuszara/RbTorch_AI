@@ -47,248 +47,88 @@ module RbTorchAI
     # Wywołuje at::Tensor::item().
 
     ##
-    # :method: sum
+    # :singleton-method: new
     # :call-seq:
-    #   sum() -> Tensor
+    #   new() -> Tensor
+    #   new(other) -> Tensor
     #
-    # Wywołuje at::Tensor::sum().
+    # Bez argumentu tworzy niezdefiniowany tensor. Kopia współdzieli dane z other.
 
     ##
-    # :method: mean
+    # :method: dim
     # :call-seq:
-    #   mean() -> Tensor
+    #   dim
     #
-    # Wywołuje at::Tensor::mean().
+    # Liczba wymiarów tensora.
 
     ##
-    # :method: abs
+    # :method: strides
     # :call-seq:
-    #   abs() -> Tensor
+    #   strides
     #
-    # Wywołuje at::Tensor::abs().
+    # Kroki w elementach dla kolejnych wymiarów.
 
     ##
-    # :method: neg
+    # :method: contiguous
     # :call-seq:
-    #   neg() -> Tensor
+    #   contiguous(format = :contiguous)
     #
-    # Wywołuje at::Tensor::neg().
+    # Zwraca tensor o zadanym formacie pamięci.
 
     ##
-    # :method: sqrt
+    # :method: device
     # :call-seq:
-    #   sqrt() -> Tensor
+    #   device
     #
-    # Wywołuje at::Tensor::sqrt().
+    # Nazwa urządzenia, np. "cpu".
 
     ##
-    # :method: square
+    # :method: is_cpu
     # :call-seq:
-    #   square() -> Tensor
+    #   is_cpu
     #
-    # Wywołuje at::Tensor::square().
+    # Czy tensor znajduje się na CPU?
 
     ##
-    # :method: exp
+    # :method: scalar_type
     # :call-seq:
-    #   exp() -> Tensor
+    #   scalar_type
     #
-    # Wywołuje at::Tensor::exp().
+    # Typ elementów jako symbol, np. :float32.
 
     ##
-    # :method: log
+    # :method: layout
     # :call-seq:
-    #   log() -> Tensor
+    #   layout
     #
-    # Wywołuje at::Tensor::log().
+    # Układ danych jako symbol, np. :strided.
 
     ##
-    # :method: sin
+    # :method: data_ptr
     # :call-seq:
-    #   sin() -> Tensor
+    #   data_ptr
     #
-    # Wywołuje at::Tensor::sin().
+    # Adres pierwszego elementu w pamięci. Zmiana bufora może go unieważnić.
 
     ##
-    # :method: cos
+    # :method: requires_grad
     # :call-seq:
-    #   cos() -> Tensor
+    #   requires_grad
     #
-    # Wywołuje at::Tensor::cos().
+    # Czy autograd śledzi operacje na tensorze?
 
     ##
-    # :method: tan
+    # :method: requires_grad_
     # :call-seq:
-    #   tan() -> Tensor
+    #   requires_grad_(enabled = true)
     #
-    # Wywołuje at::Tensor::tan().
+    # Zmienia flagę śledzenia gradientów i zwraca ten sam tensor.
 
     ##
-    # :method: tanh
+    # :method: register_hook
     # :call-seq:
-    #   tanh() -> Tensor
+    #   register_hook { |gradient| ... }
     #
-    # Wywołuje at::Tensor::tanh().
-
-    ##
-    # :method: sigmoid
-    # :call-seq:
-    #   sigmoid() -> Tensor
-    #
-    # Wywołuje at::Tensor::sigmoid().
-
-    ##
-    # :method: relu
-    # :call-seq:
-    #   relu() -> Tensor
-    #
-    # Wywołuje at::Tensor::relu().
-
-    ##
-    # :method: floor
-    # :call-seq:
-    #   floor() -> Tensor
-    #
-    # Wywołuje at::Tensor::floor().
-
-    ##
-    # :method: ceil
-    # :call-seq:
-    #   ceil() -> Tensor
-    #
-    # Wywołuje at::Tensor::ceil().
-
-    ##
-    # :method: round
-    # :call-seq:
-    #   round() -> Tensor
-    #
-    # Wywołuje at::Tensor::round().
-
-    ##
-    # :method: reciprocal
-    # :call-seq:
-    #   reciprocal() -> Tensor
-    #
-    # Wywołuje at::Tensor::reciprocal().
-
-    ##
-    # :method: rsqrt
-    # :call-seq:
-    #   rsqrt() -> Tensor
-    #
-    # Wywołuje at::Tensor::rsqrt().
-
-    ##
-    # :method: sign
-    # :call-seq:
-    #   sign() -> Tensor
-    #
-    # Wywołuje at::Tensor::sign().
-
-    ##
-    # :method: clone
-    # :call-seq:
-    #   clone() -> Tensor
-    #
-    # Wywołuje at::Tensor::clone().
-
-    ##
-    # :method: detach
-    # :call-seq:
-    #   detach() -> Tensor
-    #
-    # Wywołuje at::Tensor::detach().
-
-    ##
-    # :method: squeeze
-    # :call-seq:
-    #   squeeze() -> Tensor
-    #
-    # Wywołuje at::Tensor::squeeze().
-
-    ##
-    # :method: flatten
-    # :call-seq:
-    #   flatten() -> Tensor
-    #
-    # Wywołuje at::Tensor::flatten().
-
-    ##
-    # :method: prod
-    # :call-seq:
-    #   prod() -> Tensor
-    #
-    # Wywołuje at::Tensor::prod().
-
-    ##
-    # :method: max
-    # :call-seq:
-    #   max() -> Tensor
-    #
-    # Wywołuje at::Tensor::max().
-
-    ##
-    # :method: min
-    # :call-seq:
-    #   min() -> Tensor
-    #
-    # Wywołuje at::Tensor::min().
-
-    ##
-    # :method: add
-    # :call-seq:
-    #   add(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::add(other).
-
-    ##
-    # :method: sub
-    # :call-seq:
-    #   sub(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::sub(other).
-
-    ##
-    # :method: mul
-    # :call-seq:
-    #   mul(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::mul(other).
-
-    ##
-    # :method: div
-    # :call-seq:
-    #   div(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::div(other).
-
-    ##
-    # :method: matmul
-    # :call-seq:
-    #   matmul(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::matmul(other).
-
-    ##
-    # :method: pow
-    # :call-seq:
-    #   pow(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::pow(other).
-
-    ##
-    # :method: maximum
-    # :call-seq:
-    #   maximum(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::maximum(other).
-
-    ##
-    # :method: minimum
-    # :call-seq:
-    #   minimum(other) -> Tensor
-    #
-    # Wywołuje at::Tensor::minimum(other).
+    # Rejestruje blok zwracający tensor lub nil. Zwraca identyfikator. Blok wymaga GVL i żywego obiektu Ruby.
   end
 end

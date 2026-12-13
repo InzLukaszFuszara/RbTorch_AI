@@ -25,7 +25,7 @@ class TensorTest < Minitest::Test
     assert_raises(TypeError) { RbTorchAI.ones([1.5]) }
     assert_raises(RuntimeError) { RbTorchAI.zeros([-1]) }
     assert_raises(RuntimeError) { @ones.item }
-    assert_raises(TypeError) { @ones.mul(1) }
+    assert_raises(TypeError) { @ones.mul(Object.new) }
     assert_raises(RuntimeError) { @ones.add(RbTorchAI.ones([4])) }
   end
 
