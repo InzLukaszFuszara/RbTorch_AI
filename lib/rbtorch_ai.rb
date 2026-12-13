@@ -7,18 +7,28 @@ require 'rbtorch_ai/native'
 #   RbTorchAI.ones([2, 3]).sum.item # => 6.0
 module RbTorchAI
   ##
-  # :singleton-method: ones
+  # :singleton-method: from_blob
   # :call-seq:
-  #   ones(shape) -> Tensor
+  #   from_blob(values, shape) -> Tensor
   #
-  # Tworzy tensor wypełniony jedynkami.
+  # Tworzy tensor CPU z kopii płaskiej tablicy liczb w buforze float32.
 
   ##
-  # :singleton-method: zeros
+  # :singleton-method: for_blob
   # :call-seq:
-  #   zeros(shape) -> Tensor
+  #   for_blob(values, shape) -> TensorMaker
   #
-  # Tworzy tensor wypełniony zerami.
+  # Kopiuje liczby do bufora float32 zachowywanego przez TensorMaker i tensory.
+
+  # Odpowiednik at::TensorMaker dla bufora utworzonego przez RbTorchAI.for_blob.
+  class TensorMaker
+    ##
+    # :method: make_tensor
+    # :call-seq:
+    #   make_tensor -> Tensor
+    #
+    # Zwraca tensor współdzielący pamięć bufora.
+  end
 
   # Tensor przechowywany przez LibTorch. Utwórz go przez RbTorchAI.ones lub RbTorchAI.zeros.
   class Tensor
@@ -32,7 +42,7 @@ module RbTorchAI
     ##
     # :method: item
     # :call-seq:
-    #   item() -> Float
+    #   item() -> Integer, Float, Complex lub true/false
     #
     # Wywołuje at::Tensor::item().
 

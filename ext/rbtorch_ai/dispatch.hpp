@@ -1,0 +1,191 @@
+// Included inside native.cpp's anonymous namespace. The allowlist is generated
+// from the public C++ wrappers, never from a caller-supplied operator name.
+using Box = c10::IValue;
+using Kind = c10::TypeKind;
+using Stack = std::vector<Box>;
+
+template<class F>
+VALUE protect(F& callback) {
+    int state = 0;
+    VALUE result = rb_protect([](VALUE address) {
+        return (*reinterpret_cast<F*>(address))();
+    }, reinterpret_cast<VALUE>(&callback), &state);
+    if (state) throw RubyError{state};
+    return result;
+}
+
+int64_t integer(VALUE value) {
+    if (FIXNUM_P(value)) return FIX2LONG(value);
+    if (!RB_INTEGER_TYPE_P(value)) throw Mismatch{};
+    int64_t result;
+    auto convert = [&]() -> VALUE { result = NUM2LL(value); return Qnil; };
+    protect(convert);
+    return result;
+}
+
+const std::pair<const char*, at::ScalarType> dtypes[] = {
+    {"float32", at::kFloat}, {"float64", at::kDouble}, {"float16", at::kHalf},
+    {"int64", at::kLong}, {"int32", at::kInt}, {"int16", at::kShort},
+    {"int8", at::kChar}, {"uint8", at::kByte}, {"bool", at::kBool},
+    {"bfloat16", at::kBFloat16}, {"complex64", at::kComplexFloat},
+    {"complex128", at::kComplexDouble}
+};
+
+std::string string_arg(VALUE value) {
+    if (SYMBOL_P(value)) value = rb_sym2str(value);
+    if (!RB_TYPE_P(value, T_STRING)) throw Mismatch{};
+    return std::string(RSTRING_PTR(value), RSTRING_LEN(value));
+}
+
+Box argument(VALUE value, const c10::TypePtr& type) {
+    switch (type->kind()) {
+    case Kind::OptionalType:
+        if (NIL_P(value)) return {};
+        return argument(value, type->cast<c10::OptionalType>()->getElementType());
+    case Kind::ListType: {
+        if (!RB_TYPE_P(value, T_ARRAY)) throw Mismatch{};
+        auto element = type->cast<c10::ListType>()->getElementType();
+        c10::impl::GenericList list(element->kind() == Kind::SymIntType ?
+                                     c10::IntType::get() : element);
+        for (long i = 0; i < RARRAY_LEN(value); ++i)
+            list.push_back(argument(rb_ary_entry(value, i), element));
+        return list;
+    }
+    case Kind::TensorType:
+        if (!rb_typeddata_is_kind_of(value, &type_descriptor)) throw Mismatch{};
+        return tensor(value);
+    case Kind::IntType:
+    case Kind::SymIntType: return integer(value);
+    case Kind::NumberType:
+        if (value == Qtrue || value == Qfalse) return value == Qtrue;
+        if (RB_FLOAT_TYPE_P(value)) return RFLOAT_VALUE(value);
+        return integer(value);
+    case Kind::FloatType:
+        if (RB_FLOAT_TYPE_P(value)) return RFLOAT_VALUE(value);
+        return static_cast<double>(integer(value));
+    case Kind::BoolType:
+        if (value == Qtrue || value == Qfalse) return value == Qtrue;
+        break;
+    case Kind::StringType: return string_arg(value);
+    case Kind::DeviceObjType: return at::Device(string_arg(value));
+    case Kind::ScalarTypeType:
+        for (auto entry : dtypes)
+            if (string_arg(value) == entry.first) return entry.second;
+        break;
+    case Kind::LayoutType:
+        if (string_arg(value) == "strided") return at::kStrided;
+        if (string_arg(value) == "sparse") return at::kSparse;
+        break;
+    case Kind::MemoryFormatType: {
+        auto format = string_arg(value);
+        if (format == "contiguous") return at::MemoryFormat::Contiguous;
+        if (format == "preserve") return at::MemoryFormat::Preserve;
+        if (format == "channels_last") return at::MemoryFormat::ChannelsLast;
+        if (format == "channels_last_3d") return at::MemoryFormat::ChannelsLast3d;
+        break;
+    }
+    default: break;
+    }
+    throw Mismatch{};
+}
+
+VALUE unpack(const Box& box) {
+    if (box.isNone()) return Qnil;
+    if (box.isTensor()) {
+        if (!box.toTensor().defined()) return Qnil;
+        VALUE result = TypedData_Wrap_Struct(tensor_class, &type_descriptor, nullptr);
+        RTYPEDDATA_DATA(result) = new at::Tensor(box.toTensor());
+        return result;
+    }
+    if (box.isInt()) return LL2NUM(box.toInt());
+    if (box.isDouble()) return DBL2NUM(box.toDouble());
+    if (box.isBool()) return box.toBool() ? Qtrue : Qfalse;
+    if (box.isList()) {
+        VALUE result = rb_ary_new();
+        for (const auto& item : box.toListRef()) rb_ary_push(result, unpack(item));
+        return result;
+    }
+    rb_raise(rb_eTypeError, "Unsupported ATen return type");
+}
+
+VALUE results(const Stack& stack, const c10::FunctionSchema& schema) {
+    if (stack.empty()) return Qnil;
+    if (stack.size() == 1) {
+        if (schema.returns()[0].real_type()->kind() == Kind::ScalarTypeType) {
+            for (auto entry : dtypes)
+                if (stack[0].toScalarType() == entry.second)
+                    return ID2SYM(rb_intern(entry.first));
+        }
+        return unpack(stack.front());
+    }
+    VALUE result = rb_ary_new();
+    for (const auto& item : stack) rb_ary_push(result, unpack(item));
+    return result;
+}
+
+struct Overload {
+    c10::OperatorHandle op;
+    std::vector<ID> keys;
+};
+std::unordered_map<ID, std::vector<Overload>> registry;
+
+Stack bind_arguments(const Overload& candidate, int argc, VALUE* argv, VALUE kwargs) {
+    Stack stack;
+    const auto& args = candidate.op.schema().arguments();
+    if (static_cast<size_t>(argc) > args.size()) throw Mismatch{};
+    size_t unused = NIL_P(kwargs) ? 0 : RHASH_SIZE(kwargs);
+    for (size_t i = 0; i < args.size(); ++i) {
+        const auto& arg = args[i];
+        VALUE value = Qundef;
+        if (i < static_cast<size_t>(argc)) value = argv[i];
+        else if (unused) {
+            value = rb_hash_lookup2(kwargs, ID2SYM(candidate.keys[i]), Qundef);
+            if (value != Qundef) --unused;
+        }
+        if (value != Qundef) {
+            if (arg.N() && RB_TYPE_P(value, T_ARRAY) &&
+                arg.type()->str().find("bool") != std::string::npos &&
+                *arg.N() != RARRAY_LEN(value)) throw Mismatch{};
+            stack.push_back(argument(value, arg.real_type()));
+        } else if (arg.default_value()) stack.push_back(*arg.default_value());
+        else throw Mismatch{};
+    }
+    if (unused) throw Mismatch{};
+    return stack;
+}
+
+VALUE dispatch(int argc, VALUE* argv, VALUE) {
+    ID id = rb_frame_this_func();
+    VALUE kwargs = rb_keyword_given_p() ? argv[--argc] : Qnil;
+    return checked([&]() -> VALUE {
+        for (const auto& candidate : registry.at(id)) {
+            Stack stack;
+            try {
+                stack = bind_arguments(candidate, argc, argv, kwargs);
+            } catch (const Mismatch&) {
+                continue;
+            }
+            candidate.op.callBoxed(&stack);
+            auto convert = [&] { return results(stack, candidate.op.schema()); };
+            return protect(convert);
+        }
+        throw Mismatch{};
+    });
+}
+
+void register_operators(VALUE mod) {
+    static const struct { const char *ruby, *name, *overload; } specs[] = {
+#include "operators.inc"
+    };
+    for (auto spec : specs) {
+        ID id = rb_intern(spec.ruby);
+        auto& candidates = registry[id];
+        if (candidates.empty())
+            rb_define_singleton_method(mod, spec.ruby, RUBY_METHOD_FUNC(dispatch), -1);
+        auto op = c10::Dispatcher::singleton().findSchemaOrThrow(spec.name, spec.overload);
+        Overload candidate{op, {}};
+        for (const auto& arg : op.schema().arguments())
+            candidate.keys.push_back(rb_intern(arg.name().c_str()));
+        candidates.push_back(std::move(candidate));
+    }
+}
