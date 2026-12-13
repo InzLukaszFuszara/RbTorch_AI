@@ -3,6 +3,8 @@
 require 'rbtorch_ai/native'
 require_relative 'rbtorch_ai/autograd'
 require_relative 'rbtorch_ai/types'
+require_relative 'rbtorch_ai/modules'
+require_relative 'rbtorch_ai/layer_options'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #

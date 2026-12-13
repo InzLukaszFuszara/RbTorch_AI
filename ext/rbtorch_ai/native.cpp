@@ -7,8 +7,9 @@
 #include <torch/nn/functional.h>
 #include <torch/nn/functional/activation.h>
 #include <ruby.h>
+#include "bridge.hpp"
 
-namespace {
+namespace rbtorch {
 VALUE tensor_class;
 
 struct Handle {
@@ -36,38 +37,11 @@ Handle& handle(VALUE value) {
 
 at::Tensor& tensor(VALUE value) { return handle(value).value; }
 
-struct Mismatch {};
-struct RubyError { int state; };
-
-// Raise only after C++ exception objects have been destroyed.
-template<class F>
-VALUE checked(F call) {
-    int state = 0;
-    bool mismatch = false;
-    char message[2048];
-    try {
-        return call();
-    } catch (const RubyError& error) {
-        state = error.state;
-    } catch (const Mismatch&) {
-        mismatch = true;
-    } catch (const std::exception& error) {
-        snprintf(message, sizeof(message), "%s", error.what());
-    } catch (...) {
-        snprintf(message, sizeof(message), "Unknown LibTorch exception");
-    }
-    if (state) rb_jump_tag(state);
-    if (mismatch) rb_raise(rb_eTypeError, "Invalid arguments for %s", rb_id2name(rb_frame_this_func()));
-    rb_raise(rb_eRuntimeError, "%s", message);
-}
-
-template<class F>
-VALUE wrap(F operation) {
-    VALUE result = TypedData_Wrap_Struct(tensor_class, &type_descriptor, nullptr);
-    return checked([&] {
-        RTYPEDDATA_DATA(result) = new Handle(operation());
-        return result;
-    });
+VALUE wrap_tensor(const at::Tensor& value) {
+    auto make = [&] { return TypedData_Wrap_Struct(tensor_class, &type_descriptor, nullptr); };
+    VALUE result = protect(make);
+    RTYPEDDATA_DATA(result) = new Handle(value);
+    return result;
 }
 
 VALUE device_class, scalar_class, half_class, options_class, array_class, optional_array_class;
@@ -109,6 +83,7 @@ VALUE item(VALUE self) {
 }
 
 extern "C" void Init_native() {
+    using namespace rbtorch;
     VALUE mod = rb_define_module("RbTorchAI");
     tensor_class = rb_define_class_under(mod, "Tensor", rb_cObject);
     rb_global_variable(&tensor_class);
@@ -120,6 +95,7 @@ extern "C" void Init_native() {
     register_values(mod, core);
     register_scopes(mod, core);
     functional::register_functions(mod);
+    register_modules(mod);
     checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);

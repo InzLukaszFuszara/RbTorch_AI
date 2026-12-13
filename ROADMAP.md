@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.6 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Nazwy od 0.7 są propozycjami do weryfikacji z konkretnymi deklaracjami.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -3642,7 +3642,9 @@ Pełna weryfikacja przeciążeń i akceleratorów pozostaje w planie 1.0.
 | `torch::nn::functional::triplet_margin_with_distance_loss` | `RbTorchAI::Nn::Functional.triplet_margin_with_distance_loss` |
 | `torch::nn::functional::unfold` | `RbTorchAI::Nn::Functional.unfold` |
 
-## 0.6 — Moduły NN i opcje (plan)
+## 0.6 — Moduły NN i opcje (0.6.0)
+
+424 mapowania nazw. Test dostępności metod nie mierzy pokrycia przeciążeń. [Zakres i ograniczenia](README.md#moduły-sieci-neuronowych-w-060).
 
 | PyTorch C++ | Ruby |
 |---|---|
@@ -3690,7 +3692,7 @@ Pełna weryfikacja przeciążeń i akceleratorów pozostaje w planie 1.0.
 | `torch::nn::CTCLossImpl::forward` | `RbTorchAI::Nn::CTCLossImpl#forward` |
 | `torch::nn::CTCLossImpl::pretty_print` | `RbTorchAI::Nn::CTCLossImpl#pretty_print` |
 | `torch::nn::CTCLossImpl::reset` | `RbTorchAI::Nn::CTCLossImpl#reset` |
-| `torch::nn::Cloneable::Module` | `RbTorchAI::Nn::Cloneable#module` |
+| `torch::nn::Cloneable::Module` | `RbTorchAI::Nn::Module.new` |
 | `torch::nn::Cloneable::clone` | `RbTorchAI::Nn::Cloneable#clone` |
 | `torch::nn::Cloneable::reset` | `RbTorchAI::Nn::Cloneable#reset` |
 | `torch::nn::Conv1dImpl::Conv1dImpl` | `RbTorchAI::Nn::Conv1dImpl.new` |
@@ -3723,8 +3725,8 @@ Pełna weryfikacja przeciążeń i akceleratorów pozostaje w planie 1.0.
 | `torch::nn::ELUImpl::forward` | `RbTorchAI::Nn::ELUImpl#forward` |
 | `torch::nn::ELUImpl::pretty_print` | `RbTorchAI::Nn::ELUImpl#pretty_print` |
 | `torch::nn::ELUImpl::reset` | `RbTorchAI::Nn::ELUImpl#reset` |
-| `torch::nn::Embedding::from_pretrained` | `RbTorchAI::Nn::Embedding#from_pretrained` |
-| `torch::nn::EmbeddingBag::from_pretrained` | `RbTorchAI::Nn::EmbeddingBag#from_pretrained` |
+| `torch::nn::Embedding::from_pretrained` | `RbTorchAI::Nn::Embedding.from_pretrained` |
+| `torch::nn::EmbeddingBag::from_pretrained` | `RbTorchAI::Nn::EmbeddingBag.from_pretrained` |
 | `torch::nn::EmbeddingBagImpl::EmbeddingBagImpl` | `RbTorchAI::Nn::EmbeddingBagImpl.new` |
 | `torch::nn::EmbeddingBagImpl::forward` | `RbTorchAI::Nn::EmbeddingBagImpl#forward` |
 | `torch::nn::EmbeddingBagImpl::pretty_print` | `RbTorchAI::Nn::EmbeddingBagImpl#pretty_print` |
@@ -4041,7 +4043,7 @@ Pełna weryfikacja przeciążeń i akceleratorów pozostaje w planie 1.0.
 | `torch::nn::TransformerEncoderLayerImpl::reset_parameters` | `RbTorchAI::Nn::TransformerEncoderLayerImpl#reset_parameters` |
 | `torch::nn::TransformerImpl::TransformerImpl` | `RbTorchAI::Nn::TransformerImpl.new` |
 | `torch::nn::TransformerImpl::forward` | `RbTorchAI::Nn::TransformerImpl#forward` |
-| `torch::nn::TransformerImpl::generate_square_subsequent_mask` | `RbTorchAI::Nn::TransformerImpl#generate_square_subsequent_mask` |
+| `torch::nn::TransformerImpl::generate_square_subsequent_mask` | `RbTorchAI::Nn::TransformerImpl.generate_square_subsequent_mask` |
 | `torch::nn::TransformerImpl::reset` | `RbTorchAI::Nn::TransformerImpl#reset` |
 | `torch::nn::TransformerImpl::reset_parameters` | `RbTorchAI::Nn::TransformerImpl#reset_parameters` |
 | `torch::nn::TripletMarginLossImpl::TripletMarginLossImpl` | `RbTorchAI::Nn::TripletMarginLossImpl.new` |

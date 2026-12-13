@@ -1,18 +1,8 @@
-// Included inside native.cpp's anonymous namespace. The allowlist is generated
+// Included inside native.cpp. The allowlist is generated
 // from the public C++ wrappers, never from a caller-supplied operator name.
 using Box = c10::IValue;
 using Kind = c10::TypeKind;
 using Stack = std::vector<Box>;
-
-template<class F>
-VALUE protect(F& callback) {
-    int state = 0;
-    VALUE result = rb_protect([](VALUE address) {
-        return (*reinterpret_cast<F*>(address))();
-    }, reinterpret_cast<VALUE>(&callback), &state);
-    if (state) throw RubyError{state};
-    return result;
-}
 
 int64_t integer(VALUE value) {
     if (FIXNUM_P(value)) return FIX2LONG(value);
@@ -120,7 +110,6 @@ VALUE unpack(const Box& box) {
 }
 
 // Match TensorImpl, not storage: a view needs its own shape and Ruby object.
-using Writes = std::vector<std::pair<at::Tensor, VALUE>>;
 
 VALUE results(const Stack& stack, const c10::FunctionSchema& schema, const Writes& writes) {
     auto output = [&](const Box& box) {

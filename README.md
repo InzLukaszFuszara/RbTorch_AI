@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 0.5.0 udostępnia operacje ATen, typy c10, autograd i 100 funkcji sieci neuronowych.
+Gem `rbtorch_ai` 0.6.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych i moduły torch::nn.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.5.0.gem
+gem install --local rbtorch_ai-0.6.0.gem
 ```
 
 ```ruby
@@ -25,6 +25,30 @@ values, indices = t.max(x, 1)
 p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
+
+## Moduły sieci neuronowych w 0.6.0
+
+```ruby
+require 'rbtorch_ai'
+
+nn = RbTorchAI::Nn
+linear = nn::LinearImpl.new(3, 2)
+model = nn::Sequential.new(linear, nn::ReLUImpl.new)
+RbTorchAI::NoGradGuard.new { linear.parameters.each { |param| param.fill_(1) } }
+model.forward(RbTorchAI.ones([1, 3])).sum.backward
+p model.named_parameters.fetch('0.weight').grad.sizes # [2, 3]
+```
+
+Warstwy przechowują parametry w LibTorch. Użyj `eval` do inferencji i `train` do treningu.
+Metody `save(path)` i `load(path)` zapisują i odtwarzają stan zgodnej architektury.
+Wczytuj wyłącznie zaufane archiwa. Do ponownej inicjalizacji wag użyj
+`reset_parameters`, jeśli warstwa ją udostępnia. Ponowne `reset` może zgłosić konflikt nazw.
+
+`Sequential` obsługuje warstwy z jednym tensorem na wejściu i wyjściu.
+`AnyModule`, `ModuleHolder` i opcje to adaptery Ruby. Iteratory parametrów
+operują na kopii listy odwołań. Dostępne są wybrane przeciążenia, m.in.
+sploty transponowane z domyślnym rozmiarem wyjścia i
+`TripletMarginWithDistanceLossImpl` z domyślną funkcją odległości.
 
 ## Funkcje sieci neuronowych w 0.5.0
 
@@ -160,7 +184,7 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 * Rejestracja nazwy nie gwarantuje obsługi każdego przeciążenia. Brakuje m.in.
   obiektów Generator i Storage, symbolicznych wyrażeń oraz części typów i układów.
   Dostępność jąder zależy od kompilacji LibTorch. Testowano wybrane operacje CPU.
-* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Moduły sieci i optymalizatory pozostają w planie.
+* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Optymalizatory pozostają w planie.
 
 ## Praca ze źródłami
 
@@ -170,8 +194,11 @@ bundle install
 bundle exec ruby tools/generate.rb
 # Po zmianie nagłówków lub tabeli 0.5 odtwórz bindingi funkcji sieci.
 bundle exec ruby tools/generate_functional.rb
+# Po zmianie definicji warstw 0.6
+bundle exec ruby tools/generate_modules.rb
 (cd ext/rbtorch_ai && bundle exec ruby extconf.rb && make)
-bundle exec ruby -Ilib -Iext -e 'Dir["test/*_test.rb"].sort.each { |f| require_relative f }'
+# Przykład wyboru testu. Uruchom tylko testy nowego kodu, każdy jeden raz.
+bundle exec ruby -Ilib -Iext test/modules_test.rb --name test_backward_through_sequence
 bundle exec rubocop
 bundle exec rdoc lib
 ```
