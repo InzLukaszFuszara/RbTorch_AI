@@ -1,5 +1,9 @@
 #include <ATen/ATen.h>
 #include <ATen/core/dispatch/Dispatcher.h>
+#include <torch/csrc/autograd/autograd.h>
+#include <torch/csrc/autograd/custom_function.h>
+#include <c10/core/DeviceGuard.h>
+#include <c10/core/StreamGuard.h>
 #include <ruby.h>
 
 namespace {
@@ -64,9 +68,14 @@ VALUE wrap(F operation) {
     });
 }
 
+VALUE device_class, scalar_class, half_class, options_class, array_class, optional_array_class;
+c10::Device& device_ref(VALUE obj);
 #include "dispatch.hpp"
 #include "blob.hpp"
 #include "metadata.hpp"
+#include "autograd.hpp"
+#include "types.hpp"
+#include "guards.hpp"
 
 VALUE sizes(VALUE self) {
     auto& input = tensor(self);
@@ -103,6 +112,10 @@ extern "C" void Init_native() {
     rb_undef_alloc_func(tensor_class);
     register_blobs(mod);
     register_metadata();
+    register_autograd(mod);
+    VALUE core = rb_define_module_under(mod, "C10");
+    register_values(mod, core);
+    register_scopes(mod, core);
     checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);

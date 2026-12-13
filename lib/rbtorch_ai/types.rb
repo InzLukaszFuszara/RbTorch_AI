@@ -1,0 +1,185 @@
+# frozen_string_literal: true
+
+module RbTorchAI
+  # Skalar ATen przekazywany do operatorów liczbowych.
+  class Scalar
+    # Przyjmuje Integer, Float, true lub false.
+    def initialize(value)
+      @value = value
+      is_floating_point
+    end
+
+    ##
+    # :method: is_integral
+    #
+    # Argument include_bool domyślnie uwzględnia wartości logiczne.
+
+    ##
+    # :method: is_floating_point
+    #
+    # Sprawdza typ zmiennoprzecinkowy.
+  end
+
+  # Opcje tensora. Wersja 0.4 udostępnia wybór typu elementów.
+  class TensorOptions
+    # Bez argumentu pobiera domyślny typ LibTorch.
+    def initialize(dtype = nil)
+      @dtype = _dtype(dtype)
+    end
+
+    # Zwraca symbol typu lub nowe opcje z wybranym typem.
+    def dtype(type = nil)
+      type.nil? ? @dtype : self.class.new(type)
+    end
+  end
+
+  # Typy pomocnicze LibTorch.
+  module C10
+    # Liczba zaokrąglona do precyzji c10::Half.
+    class Half
+      # Konwertuje liczbę do formatu float16.
+      def initialize(number)
+        @value = _convert(number)
+      end
+
+      # Zwraca wartość po konwersji do float16.
+      def to_float
+        @value
+      end
+    end
+
+    # Ruby używa nil do oznaczenia braku wartości.
+    module Optional
+      # Sprawdza obecność wartości, także dla false.
+      def self.has_value(value) # rubocop:disable Naming/PredicatePrefix, Naming/PredicateMethod
+        !value.nil?
+      end
+
+      # Zwraca wartość lub zgłasza brak.
+      def self.value(value)
+        raise 'bad optional access' if value.nil?
+
+        value
+      end
+
+      # Zwraca fallback wyłącznie dla nil.
+      def self.value_or(value, fallback)
+        value.nil? ? fallback : value
+      end
+    end
+
+    # Widok stałej kopii tablicy Ruby przekazywanej do operatorów ATen.
+    class ArrayRef
+      # Kopiuje tablicę, aby jej późniejsze zmiany nie unieważniły widoku.
+      def initialize(values = [])
+        assign(values)
+      end
+
+      # Przypisuje zawartość innego widoku lub tablicy.
+      def assign(values)
+        values = values.values if values.is_a?(ArrayRef)
+        raise TypeError, 'Expected Array' unless values.is_a?(Array)
+
+        @values = values.dup.freeze
+        self
+      end
+
+      ##
+      # :method: at
+      #
+      # Zwraca element o podanym indeksie od zera. Poza zakresem zgłasza IndexError.
+
+      ##
+      # :method: front
+      #
+      # Pierwszy element.
+
+      ##
+      # :method: back
+      #
+      # Ostatni element.
+
+      # Tworzy widok fragmentu od start o zadanej długości.
+      def slice(start, length = @values.size - start)
+        raise TypeError unless start.is_a?(Integer) && length.is_a?(Integer)
+        raise IndexError if start.negative? || length.negative? || start + length > @values.size
+
+        self.class.new(@values.slice(start, length))
+      end
+
+      protected
+
+      # Tablica stanowiąca podstawę widoku.
+      attr_reader :values
+    end
+
+    # Opcjonalny widok tablicy. Pusta tablica jest wartością obecną.
+    class OptionalArrayRef
+      # Domyślnie tworzy obiekt bez wartości.
+      def initialize(values = nil)
+        assign(values)
+      end
+
+      # Zastępuje zawartość widoku.
+      def assign(values)
+        values = values.ref if values.is_a?(OptionalArrayRef)
+        @ref = values.nil? ? nil : ArrayRef.new(values)
+        self
+      end
+
+      # Umieszcza widok w obiekcie i zwraca go.
+      def emplace(values)
+        assign(values)
+        value
+      end
+
+      # Sprawdza obecność widoku.
+      def has_value # rubocop:disable Naming/PredicatePrefix
+        Optional.has_value(@ref)
+      end
+      alias to_bool has_value
+
+      # Pobiera widok albo zgłasza brak.
+      def value
+        Optional.value(@ref)
+      end
+      alias deref value
+      alias get value
+
+      # Pobiera widok lub widok domyślny.
+      def value_or(default)
+        @ref || ArrayRef.new(default)
+      end
+
+      # Usuwa przechowywany widok.
+      def reset
+        @ref = nil
+      end
+      alias close reset
+
+      # Zamienia widoki dwóch obiektów.
+      def swap(other)
+        raise TypeError unless other.is_a?(OptionalArrayRef)
+        raise FrozenError if frozen? || other.frozen?
+
+        @ref, other.ref = other.ref, @ref
+        nil
+      end
+
+      # Porównuje obecność oraz zawartość.
+      def ==(other)
+        other.is_a?(OptionalArrayRef) && contents == other.contents
+      end
+
+      protected
+
+      # Widok przechowywany przez obiekt.
+      attr_accessor :ref
+
+      # Zawartość do porównań z innym widokiem.
+      def contents
+        @ref&.instance_variable_get(:@values)
+      end
+    end
+  end
+end

@@ -17,7 +17,7 @@ class TensorCoverageTest < Minitest::Test
   def test_method_coverage
     names = ROADMAP.scan(/`RbTorchAI::Tensor#(\w+)`/).flatten
     assert_equal 561, names.uniq.size
-    assert_equal names.sort, Tensor.instance_methods(false).map(&:to_s).sort
+    assert_equal (names + %w[backward grad]).sort, Tensor.instance_methods(false).map(&:to_s).sort
     assert_respond_to Tensor, :new
   end
 end

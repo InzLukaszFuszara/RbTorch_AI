@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 0.3.0 udostępnia 2715 funkcji modułu RbTorchAI i 561 metod instancji Tensor.
+Gem `rbtorch_ai` 0.4.0 udostępnia operacje ATen, typy c10 i automatyczne różniczkowanie.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.3.0.gem
+gem install --local rbtorch_ai-0.4.0.gem
 ```
 
 ```ruby
@@ -26,7 +26,60 @@ p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
 
-## Metody Tensor i bufory wyjściowe w 0.3.0
+## Gradienty i typy c10 w 0.4.0
+
+```ruby
+require 'rbtorch_ai'
+
+t = RbTorchAI
+x = t.full([], 3.0, device: t::C10::Device.new(:cpu)).requires_grad_
+first = t::Autograd.grad([x.pow(3)], [x], create_graph: true).first
+p first.item                                  # 27.0
+p t::Autograd.grad([first], [x]).first.item   # 18.0
+p x.grad                                      # nil
+x.square.backward
+p x.grad.item                                 # 6.0
+p t::NoGradGuard.new { x.square.requires_grad } # false
+```
+
+`Autograd.grad` zwraca tablicę pochodnych. `Autograd.backward` oraz `Tensor#backward`
+akumulują gradienty. Dla wyniku wieloelementowego przekaż gradient początkowy
+o tym samym kształcie. Przy kolejnym przejściu po tym samym grafie ustaw
+`retain_graph: true` w pierwszym wywołaniu.
+
+`NoGradGuard.new`, `InferenceMode.new` i osłony urządzeń wymagają bloku.
+Po wyjściu z bloku biblioteka przywraca poprzedni stan wątku, również po wyjątku.
+`C10::ArrayRef` przechowuje kopię tablicy Ruby. `TensorOptions` obsługuje na razie
+wybór typu przez `dtype:`. Testy wykonano na CPU. Osłony CUDA korzystają z mechanizmów
+c10 i wymagają LibTorch z obsługą CUDA do pracy ze sprzętem.
+
+### Własna funkcja różniczkowalna
+
+```ruby
+require 'rbtorch_ai'
+
+class Square < RbTorchAI::Autograd::Function
+  def self.forward(ctx, inputs)
+    ctx.save_for_backward(inputs)
+    [inputs.first.square]
+  end
+
+  def self.backward(ctx, gradients)
+    [gradients.first.mul(ctx.get_saved_variables.first).mul(2)]
+  end
+end
+
+x = RbTorchAI.full([], 4.0).requires_grad_
+Square.apply([x]).first.backward
+p x.grad.item # 8.0
+```
+
+Używaj nazwanych klas dostępnych pod tą samą stałą przez cały czas życia grafu.
+Obie metody przyjmują i zwracają tablice. `backward` zwraca jeden gradient na wejście,
+w tym `nil` dla brakującego gradientu. Kontekst przekazany przez silnik jest ważny
+tylko podczas wywołania. Bloki Ruby oraz własne funkcje wymagają GVL.
+
+## Metody Tensor i bufory wyjściowe
 
 ```ruby
 require 'rbtorch_ai'
@@ -52,8 +105,7 @@ Bezargumentowy konstruktor tworzy niezdefiniowany tensor. Do obliczeń użyj fab
 Adres z `data_ptr` jest ważny tylko podczas życia danego bufora.
 
 `register_hook` wymaga utrzymania obiektu Ruby przy życiu i wywołania bloku z GVL.
-Wątek roboczy bez GVL zgłosi błąd. W tej wersji test obejmuje rejestrację bloku.
-Pełna obsługa autograd jest planowana w 0.4.
+Wątek roboczy bez GVL zgłosi błąd. Testy obejmują zmianę gradientu i wyjątek w bloku.
 
 ## Wspólne zasady wywołań
 
@@ -75,7 +127,7 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 * Rejestracja nazwy nie gwarantuje obsługi każdego przeciążenia. Brakuje m.in.
   obiektów Generator i Storage, symbolicznych wyrażeń oraz części typów i układów.
   Dostępność jąder zależy od kompilacji LibTorch. Testowano wybrane operacje CPU.
-* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Nie ma jeszcze interfejsu trenowania.
+* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Moduły sieci i optymalizatory pozostają w planie.
 
 ## Praca ze źródłami
 

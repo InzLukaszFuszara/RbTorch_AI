@@ -38,6 +38,11 @@ std::string string_arg(VALUE value) {
 }
 
 Box argument(VALUE value, const c10::TypePtr& type) {
+    if (rb_obj_is_kind_of(value, optional_array_class)) value = rb_iv_get(value, "@ref");
+    if (rb_obj_is_kind_of(value, array_class)) value = rb_iv_get(value, "@values");
+    if (rb_obj_is_kind_of(value, scalar_class) || rb_obj_is_kind_of(value, half_class))
+        value = rb_iv_get(value, "@value");
+    if (rb_obj_is_kind_of(value, options_class)) value = rb_iv_get(value, "@dtype");
     switch (type->kind()) {
     case Kind::OptionalType:
         if (NIL_P(value)) return {};
@@ -69,6 +74,7 @@ Box argument(VALUE value, const c10::TypePtr& type) {
         break;
     case Kind::StringType: return string_arg(value);
     case Kind::DeviceObjType: {
+        if (rb_obj_is_kind_of(value, device_class)) return device_ref(value);
         auto device = string_arg(value);
         for (auto entry : dtypes) if (device == entry.first) throw Mismatch{};
         return at::Device(device);

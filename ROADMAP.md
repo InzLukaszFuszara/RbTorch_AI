@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.4 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Nazwy od 0.5 są propozycjami do weryfikacji z konkretnymi deklaracjami.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -3375,150 +3375,161 @@ Ograniczenia typów i obsługi gradientów opisano w [README](README.md).
 | `at::zeros_symint_out` | `RbTorchAI.zeros_symint_out` |
 | `at::zeros_symint_outf` | `RbTorchAI.zeros_symint_outf` |
 
-## 0.4 — Typy c10 i autograd (plan)
+## 0.4 — Typy c10 i autograd (0.4.0)
 
-| PyTorch C++ | Ruby |
-|---|---|
-| `at::Scalar::Scalar` | `RbTorchAI::Scalar.new` |
-| `at::Scalar::isFloatingPoint` | `RbTorchAI::Scalar#is_floating_point` |
-| `at::Scalar::isIntegral` | `RbTorchAI::Scalar#is_integral` |
-| `at::TensorOptions::TensorOptions` | `RbTorchAI::TensorOptions.new` |
-| `at::TensorOptions::dtype` | `RbTorchAI::TensorOptions#dtype` |
-| `at::native::ActivationDescriptor::set` | `RbTorchAI::Native::ActivationDescriptor#set` |
-| `at::native::CTCLossDescriptor::set` | `RbTorchAI::Native::CTCLossDescriptor#set` |
-| `at::native::CTCLossDescriptor::setEx` | `RbTorchAI::Native::CTCLossDescriptor#set_ex` |
-| `at::native::CTCLossDescriptor::set_v8_v9` | `RbTorchAI::Native::CTCLossDescriptor#set_v8_v9` |
-| `at::native::ConvolutionDescriptor::set` | `RbTorchAI::Native::ConvolutionDescriptor#set` |
-| `at::native::Descriptor::desc` | `RbTorchAI::Native::Descriptor#desc` |
-| `at::native::Descriptor::mut_desc` | `RbTorchAI::Native::Descriptor#mut_desc` |
-| `at::native::DropoutDescriptor::initialize_rng` | `RbTorchAI::Native::DropoutDescriptor#initialize_rng` |
-| `at::native::DropoutDescriptor::set` | `RbTorchAI::Native::DropoutDescriptor#set` |
-| `at::native::DropoutDescriptor::set_no_dropout` | `RbTorchAI::Native::DropoutDescriptor#set_no_dropout` |
-| `at::native::FilterDescriptor::print` | `RbTorchAI::Native::FilterDescriptor#print` |
-| `at::native::FilterDescriptor::set` | `RbTorchAI::Native::FilterDescriptor#set` |
-| `at::native::RNNDataDescriptor::set` | `RbTorchAI::Native::RNNDataDescriptor#set` |
-| `at::native::SpatialTransformerDescriptor::set` | `RbTorchAI::Native::SpatialTransformerDescriptor#set` |
-| `at::native::TensorDescriptor::TensorDescriptor` | `RbTorchAI::Native::TensorDescriptor.new` |
-| `at::native::TensorDescriptor::print` | `RbTorchAI::Native::TensorDescriptor#print` |
-| `at::native::TensorDescriptor::set` | `RbTorchAI::Native::TensorDescriptor#set` |
-| `c10::ArrayRef::ArrayRef` | `RbTorchAI::C10::ArrayRef.new` |
-| `c10::ArrayRef::at` | `RbTorchAI::C10::ArrayRef#at` |
-| `c10::ArrayRef::back` | `RbTorchAI::C10::ArrayRef#back` |
-| `c10::ArrayRef::front` | `RbTorchAI::C10::ArrayRef#front` |
-| `c10::ArrayRef::operator=` | `RbTorchAI::C10::ArrayRef#assign` |
-| `c10::ArrayRef::slice` | `RbTorchAI::C10::ArrayRef#slice` |
-| `c10::Device::Device` | `RbTorchAI::C10::Device.new` |
-| `c10::Device::has_index` | `RbTorchAI::C10::Device#has_index` |
-| `c10::Device::index` | `RbTorchAI::C10::Device#index` |
-| `c10::Device::is_cpu` | `RbTorchAI::C10::Device#is_cpu` |
-| `c10::Device::is_hip` | `RbTorchAI::C10::Device#is_hip` |
-| `c10::Device::is_hpu` | `RbTorchAI::C10::Device#is_hpu` |
-| `c10::Device::is_ipu` | `RbTorchAI::C10::Device#is_ipu` |
-| `c10::Device::is_lazy` | `RbTorchAI::C10::Device#is_lazy` |
-| `c10::Device::is_maia` | `RbTorchAI::C10::Device#is_maia` |
-| `c10::Device::is_meta` | `RbTorchAI::C10::Device#is_meta` |
-| `c10::Device::is_metal` | `RbTorchAI::C10::Device#is_metal` |
-| `c10::Device::is_mps` | `RbTorchAI::C10::Device#is_mps` |
-| `c10::Device::is_mtia` | `RbTorchAI::C10::Device#is_mtia` |
-| `c10::Device::is_privateuseone` | `RbTorchAI::C10::Device#is_privateuseone` |
-| `c10::Device::is_ve` | `RbTorchAI::C10::Device#is_ve` |
-| `c10::Device::is_vulkan` | `RbTorchAI::C10::Device#is_vulkan` |
-| `c10::Device::is_xla` | `RbTorchAI::C10::Device#is_xla` |
-| `c10::Device::operator!=` | `RbTorchAI::C10::Device#!=` |
-| `c10::Device::operator==` | `RbTorchAI::C10::Device#==` |
-| `c10::Device::set_index` | `RbTorchAI::C10::Device#set_index` |
-| `c10::Device::str` | `RbTorchAI::C10::Device#str` |
-| `c10::Device::supports_as_strided` | `RbTorchAI::C10::Device#supports_as_strided` |
-| `c10::Device::type` | `RbTorchAI::C10::Device#type` |
-| `c10::DeviceGuard::DeviceGuard` | `RbTorchAI::C10::DeviceGuard.new` |
-| `c10::DeviceGuard::current_device` | `RbTorchAI::C10::DeviceGuard#current_device` |
-| `c10::DeviceGuard::operator=` | `RbTorchAI::C10::DeviceGuard#assign` |
-| `c10::DeviceGuard::original_device` | `RbTorchAI::C10::DeviceGuard#original_device` |
-| `c10::DeviceGuard::reset_device` | `RbTorchAI::C10::DeviceGuard#reset_device` |
-| `c10::DeviceGuard::set_index` | `RbTorchAI::C10::DeviceGuard#set_index` |
-| `c10::DeviceGuard::~DeviceGuard` | `RbTorchAI::C10::DeviceGuard#close` |
-| `c10::Half::Half` | `RbTorchAI::C10::Half.new` |
-| `c10::Half::operator float` | `RbTorchAI::C10::Half#to_float` |
-| `c10::OptionalArrayRef::OptionalArrayRef` | `RbTorchAI::C10::OptionalArrayRef.new` |
-| `c10::OptionalArrayRef::emplace` | `RbTorchAI::C10::OptionalArrayRef#emplace` |
-| `c10::OptionalArrayRef::has_value` | `RbTorchAI::C10::OptionalArrayRef#has_value` |
-| `c10::OptionalArrayRef::operator bool` | `RbTorchAI::C10::OptionalArrayRef#to_bool` |
-| `c10::OptionalArrayRef::operator*` | `RbTorchAI::C10::OptionalArrayRef#deref` |
-| `c10::OptionalArrayRef::operator->` | `RbTorchAI::C10::OptionalArrayRef#get` |
-| `c10::OptionalArrayRef::operator=` | `RbTorchAI::C10::OptionalArrayRef#assign` |
-| `c10::OptionalArrayRef::operator==` | `RbTorchAI::C10::OptionalArrayRef#==` |
-| `c10::OptionalArrayRef::reset` | `RbTorchAI::C10::OptionalArrayRef#reset` |
-| `c10::OptionalArrayRef::swap` | `RbTorchAI::C10::OptionalArrayRef#swap` |
-| `c10::OptionalArrayRef::value` | `RbTorchAI::C10::OptionalArrayRef#value` |
-| `c10::OptionalArrayRef::value_or` | `RbTorchAI::C10::OptionalArrayRef#value_or` |
-| `c10::OptionalArrayRef::~OptionalArrayRef` | `RbTorchAI::C10::OptionalArrayRef#close` |
-| `c10::OptionalDeviceGuard::OptionalDeviceGuard` | `RbTorchAI::C10::OptionalDeviceGuard.new` |
-| `c10::OptionalDeviceGuard::current_device` | `RbTorchAI::C10::OptionalDeviceGuard#current_device` |
-| `c10::OptionalDeviceGuard::operator=` | `RbTorchAI::C10::OptionalDeviceGuard#assign` |
-| `c10::OptionalDeviceGuard::original_device` | `RbTorchAI::C10::OptionalDeviceGuard#original_device` |
-| `c10::OptionalDeviceGuard::reset_device` | `RbTorchAI::C10::OptionalDeviceGuard#reset_device` |
-| `c10::OptionalDeviceGuard::~OptionalDeviceGuard` | `RbTorchAI::C10::OptionalDeviceGuard#close` |
-| `c10::cuda::CUDAGuard::CUDAGuard` | `RbTorchAI::C10::Cuda::CUDAGuard.new` |
-| `c10::cuda::CUDAGuard::current_device` | `RbTorchAI::C10::Cuda::CUDAGuard#current_device` |
-| `c10::cuda::CUDAGuard::operator=` | `RbTorchAI::C10::Cuda::CUDAGuard#assign` |
-| `c10::cuda::CUDAGuard::original_device` | `RbTorchAI::C10::Cuda::CUDAGuard#original_device` |
-| `c10::cuda::CUDAGuard::reset_device` | `RbTorchAI::C10::Cuda::CUDAGuard#reset_device` |
-| `c10::cuda::CUDAGuard::set_device` | `RbTorchAI::C10::Cuda::CUDAGuard#set_device` |
-| `c10::cuda::CUDAGuard::set_index` | `RbTorchAI::C10::Cuda::CUDAGuard#set_index` |
-| `c10::cuda::CUDAGuard::~CUDAGuard` | `RbTorchAI::C10::Cuda::CUDAGuard#close` |
-| `c10::cuda::CUDAMultiStreamGuard::CUDAMultiStreamGuard` | `RbTorchAI::C10::Cuda::CUDAMultiStreamGuard.new` |
-| `c10::cuda::CUDAMultiStreamGuard::operator=` | `RbTorchAI::C10::Cuda::CUDAMultiStreamGuard#assign` |
-| `c10::cuda::CUDAMultiStreamGuard::~CUDAMultiStreamGuard` | `RbTorchAI::C10::Cuda::CUDAMultiStreamGuard#close` |
-| `c10::cuda::CUDAStreamGuard::CUDAStreamGuard` | `RbTorchAI::C10::Cuda::CUDAStreamGuard.new` |
-| `c10::cuda::CUDAStreamGuard::current_device` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#current_device` |
-| `c10::cuda::CUDAStreamGuard::current_stream` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#current_stream` |
-| `c10::cuda::CUDAStreamGuard::operator=` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#assign` |
-| `c10::cuda::CUDAStreamGuard::original_device` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#original_device` |
-| `c10::cuda::CUDAStreamGuard::original_stream` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#original_stream` |
-| `c10::cuda::CUDAStreamGuard::reset_stream` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#reset_stream` |
-| `c10::cuda::CUDAStreamGuard::~CUDAStreamGuard` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#close` |
-| `c10::cuda::OptionalCUDAGuard::OptionalCUDAGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard.new` |
-| `c10::cuda::OptionalCUDAGuard::current_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#current_device` |
-| `c10::cuda::OptionalCUDAGuard::operator=` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#assign` |
-| `c10::cuda::OptionalCUDAGuard::original_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#original_device` |
-| `c10::cuda::OptionalCUDAGuard::reset` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#reset` |
-| `c10::cuda::OptionalCUDAGuard::reset_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#reset_device` |
-| `c10::cuda::OptionalCUDAGuard::set_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#set_device` |
-| `c10::cuda::OptionalCUDAGuard::set_index` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#set_index` |
-| `c10::cuda::OptionalCUDAGuard::~OptionalCUDAGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#close` |
-| `c10::cuda::OptionalCUDAStreamGuard::OptionalCUDAStreamGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard.new` |
-| `c10::cuda::OptionalCUDAStreamGuard::current_stream` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#current_stream` |
-| `c10::cuda::OptionalCUDAStreamGuard::operator=` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#assign` |
-| `c10::cuda::OptionalCUDAStreamGuard::original_stream` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#original_stream` |
-| `c10::cuda::OptionalCUDAStreamGuard::reset` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#reset` |
-| `c10::cuda::OptionalCUDAStreamGuard::reset_stream` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#reset_stream` |
-| `c10::cuda::OptionalCUDAStreamGuard::~OptionalCUDAStreamGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#close` |
-| `c10::optional::has_value` | `RbTorchAI::C10::Optional.has_value` |
-| `c10::optional::value` | `RbTorchAI::C10::Optional.value` |
-| `c10::optional::value_or` | `RbTorchAI::C10::Optional.value_or` |
-| `torch::InferenceMode::InferenceMode` | `RbTorchAI::InferenceMode.new` |
-| `torch::NoGradGuard::NoGradGuard` | `RbTorchAI::NoGradGuard.new` |
-| `torch::NoGradGuard::~NoGradGuard` | `RbTorchAI::NoGradGuard#close` |
-| `torch::autograd::AutogradContext::AutogradContext` | `RbTorchAI::Autograd::AutogradContext.new` |
-| `torch::autograd::AutogradContext::get_and_bump_dirty` | `RbTorchAI::Autograd::AutogradContext#get_and_bump_dirty` |
-| `torch::autograd::AutogradContext::get_non_differentiable` | `RbTorchAI::Autograd::AutogradContext#get_non_differentiable` |
-| `torch::autograd::AutogradContext::get_saved_variables` | `RbTorchAI::Autograd::AutogradContext#get_saved_variables` |
-| `torch::autograd::AutogradContext::mark_dirty` | `RbTorchAI::Autograd::AutogradContext#mark_dirty` |
-| `torch::autograd::AutogradContext::mark_non_differentiable` | `RbTorchAI::Autograd::AutogradContext#mark_non_differentiable` |
-| `torch::autograd::AutogradContext::needs_input_grad` | `RbTorchAI::Autograd::AutogradContext#needs_input_grad` |
-| `torch::autograd::AutogradContext::operator=` | `RbTorchAI::Autograd::AutogradContext#assign` |
-| `torch::autograd::AutogradContext::save_for_backward` | `RbTorchAI::Autograd::AutogradContext#save_for_backward` |
-| `torch::autograd::AutogradContext::set_materialize_grads` | `RbTorchAI::Autograd::AutogradContext#set_materialize_grads` |
-| `torch::autograd::AutogradContext::~AutogradContext` | `RbTorchAI::Autograd::AutogradContext#close` |
-| `torch::autograd::Function::apply` | `RbTorchAI::Autograd::Function#apply` |
-| `torch::autograd::backward` | `RbTorchAI::Autograd.backward` |
-| `torch::autograd::grad` | `RbTorchAI::Autograd.grad` |
-| `torch::stable::InferenceMode::InferenceMode` | `RbTorchAI::Stable::InferenceMode.new` |
-| `torch::stable::InferenceMode::is_enabled` | `RbTorchAI::Stable::InferenceMode#is_enabled` |
-| `torch::stable::InferenceMode::operator=` | `RbTorchAI::Stable::InferenceMode#assign` |
-| `torch::stable::InferenceMode::~InferenceMode` | `RbTorchAI::Stable::InferenceMode#close` |
-| `torch::stable::accelerator::DeviceGuard::DeviceGuard` | `RbTorchAI::Stable::Accelerator::DeviceGuard.new` |
-| `torch::stable::accelerator::DeviceGuard::set_index` | `RbTorchAI::Stable::Accelerator::DeviceGuard#set_index` |
+Z pierwotnych 140 pozycji 79 ma mapowanie dla CPU, 30 dotyczy osłon CUDA
+obsługiwanych przez mechanizmy c10 i wymaga weryfikacji sprzętowej.
+Test nazw sprawdza te 109 mapowań. Testy wyników obejmują wybrane operacje CPU.
+Dodatkowo udostępniono Tensor#backward, Tensor#grad i InferenceMode.is_enabled.
+Funkcja apply jest statyczna w C++, dlatego wywołuje się ją na klasie Ruby.
+
+Pozostałe 31 wierszy zachowano dla audytu oryginalnego indeksu dokumentacji.
+Deskryptory at::native są wewnętrzne, a przypisania osłon i kontekstu są usunięte
+w C++. Sześć deklaracji torch::stable wymaga ponownego sprawdzenia przy wyborze
+nowszej wersji LibTorch w etapie 0.9. Nie wliczamy ich do działających bindingów.
+
+| PyTorch C++ | Ruby | Status |
+|---|---|---|
+| `at::Scalar::Scalar` | `RbTorchAI::Scalar.new` | CPU |
+| `at::Scalar::isFloatingPoint` | `RbTorchAI::Scalar#is_floating_point` | CPU |
+| `at::Scalar::isIntegral` | `RbTorchAI::Scalar#is_integral` | CPU |
+| `at::TensorOptions::TensorOptions` | `RbTorchAI::TensorOptions.new` | CPU |
+| `at::TensorOptions::dtype` | `RbTorchAI::TensorOptions#dtype` | CPU |
+| `at::native::ActivationDescriptor::set` | `RbTorchAI::Native::ActivationDescriptor#set` | Wewnętrzne cuDNN |
+| `at::native::CTCLossDescriptor::set` | `RbTorchAI::Native::CTCLossDescriptor#set` | Wewnętrzne cuDNN |
+| `at::native::CTCLossDescriptor::setEx` | `RbTorchAI::Native::CTCLossDescriptor#set_ex` | Wewnętrzne cuDNN |
+| `at::native::CTCLossDescriptor::set_v8_v9` | `RbTorchAI::Native::CTCLossDescriptor#set_v8_v9` | Wewnętrzne cuDNN |
+| `at::native::ConvolutionDescriptor::set` | `RbTorchAI::Native::ConvolutionDescriptor#set` | Wewnętrzne cuDNN |
+| `at::native::Descriptor::desc` | `RbTorchAI::Native::Descriptor#desc` | Wewnętrzne cuDNN |
+| `at::native::Descriptor::mut_desc` | `RbTorchAI::Native::Descriptor#mut_desc` | Wewnętrzne cuDNN |
+| `at::native::DropoutDescriptor::initialize_rng` | `RbTorchAI::Native::DropoutDescriptor#initialize_rng` | Wewnętrzne cuDNN |
+| `at::native::DropoutDescriptor::set` | `RbTorchAI::Native::DropoutDescriptor#set` | Wewnętrzne cuDNN |
+| `at::native::DropoutDescriptor::set_no_dropout` | `RbTorchAI::Native::DropoutDescriptor#set_no_dropout` | Wewnętrzne cuDNN |
+| `at::native::FilterDescriptor::print` | `RbTorchAI::Native::FilterDescriptor#print` | Wewnętrzne cuDNN |
+| `at::native::FilterDescriptor::set` | `RbTorchAI::Native::FilterDescriptor#set` | Wewnętrzne cuDNN |
+| `at::native::RNNDataDescriptor::set` | `RbTorchAI::Native::RNNDataDescriptor#set` | Wewnętrzne cuDNN |
+| `at::native::SpatialTransformerDescriptor::set` | `RbTorchAI::Native::SpatialTransformerDescriptor#set` | Wewnętrzne cuDNN |
+| `at::native::TensorDescriptor::TensorDescriptor` | `RbTorchAI::Native::TensorDescriptor.new` | Wewnętrzne cuDNN |
+| `at::native::TensorDescriptor::print` | `RbTorchAI::Native::TensorDescriptor#print` | Wewnętrzne cuDNN |
+| `at::native::TensorDescriptor::set` | `RbTorchAI::Native::TensorDescriptor#set` | Wewnętrzne cuDNN |
+| `c10::ArrayRef::ArrayRef` | `RbTorchAI::C10::ArrayRef.new` | CPU |
+| `c10::ArrayRef::at` | `RbTorchAI::C10::ArrayRef#at` | CPU |
+| `c10::ArrayRef::back` | `RbTorchAI::C10::ArrayRef#back` | CPU |
+| `c10::ArrayRef::front` | `RbTorchAI::C10::ArrayRef#front` | CPU |
+| `c10::ArrayRef::operator=` | `RbTorchAI::C10::ArrayRef#assign` | CPU |
+| `c10::ArrayRef::slice` | `RbTorchAI::C10::ArrayRef#slice` | CPU |
+| `c10::Device::Device` | `RbTorchAI::C10::Device.new` | CPU |
+| `c10::Device::has_index` | `RbTorchAI::C10::Device#has_index` | CPU |
+| `c10::Device::index` | `RbTorchAI::C10::Device#index` | CPU |
+| `c10::Device::is_cpu` | `RbTorchAI::C10::Device#is_cpu` | CPU |
+| `c10::Device::is_hip` | `RbTorchAI::C10::Device#is_hip` | CPU |
+| `c10::Device::is_hpu` | `RbTorchAI::C10::Device#is_hpu` | CPU |
+| `c10::Device::is_ipu` | `RbTorchAI::C10::Device#is_ipu` | CPU |
+| `c10::Device::is_lazy` | `RbTorchAI::C10::Device#is_lazy` | CPU |
+| `c10::Device::is_maia` | `RbTorchAI::C10::Device#is_maia` | CPU |
+| `c10::Device::is_meta` | `RbTorchAI::C10::Device#is_meta` | CPU |
+| `c10::Device::is_metal` | `RbTorchAI::C10::Device#is_metal` | CPU |
+| `c10::Device::is_mps` | `RbTorchAI::C10::Device#is_mps` | CPU |
+| `c10::Device::is_mtia` | `RbTorchAI::C10::Device#is_mtia` | CPU |
+| `c10::Device::is_privateuseone` | `RbTorchAI::C10::Device#is_privateuseone` | CPU |
+| `c10::Device::is_ve` | `RbTorchAI::C10::Device#is_ve` | CPU |
+| `c10::Device::is_vulkan` | `RbTorchAI::C10::Device#is_vulkan` | CPU |
+| `c10::Device::is_xla` | `RbTorchAI::C10::Device#is_xla` | CPU |
+| `c10::Device::operator!=` | `RbTorchAI::C10::Device#!=` | CPU |
+| `c10::Device::operator==` | `RbTorchAI::C10::Device#==` | CPU |
+| `c10::Device::set_index` | `RbTorchAI::C10::Device#set_index` | CPU |
+| `c10::Device::str` | `RbTorchAI::C10::Device#str` | CPU |
+| `c10::Device::supports_as_strided` | `RbTorchAI::C10::Device#supports_as_strided` | CPU |
+| `c10::Device::type` | `RbTorchAI::C10::Device#type` | CPU |
+| `c10::DeviceGuard::DeviceGuard` | `RbTorchAI::C10::DeviceGuard.new` | CPU |
+| `c10::DeviceGuard::current_device` | `RbTorchAI::C10::DeviceGuard#current_device` | CPU |
+| `c10::DeviceGuard::operator=` | `RbTorchAI::C10::DeviceGuard#assign` | Usunięte w C++ |
+| `c10::DeviceGuard::original_device` | `RbTorchAI::C10::DeviceGuard#original_device` | CPU |
+| `c10::DeviceGuard::reset_device` | `RbTorchAI::C10::DeviceGuard#reset_device` | CPU |
+| `c10::DeviceGuard::set_index` | `RbTorchAI::C10::DeviceGuard#set_index` | CPU |
+| `c10::DeviceGuard::~DeviceGuard` | `RbTorchAI::C10::DeviceGuard#close` | CPU |
+| `c10::Half::Half` | `RbTorchAI::C10::Half.new` | CPU |
+| `c10::Half::operator float` | `RbTorchAI::C10::Half#to_float` | CPU |
+| `c10::OptionalArrayRef::OptionalArrayRef` | `RbTorchAI::C10::OptionalArrayRef.new` | CPU |
+| `c10::OptionalArrayRef::emplace` | `RbTorchAI::C10::OptionalArrayRef#emplace` | CPU |
+| `c10::OptionalArrayRef::has_value` | `RbTorchAI::C10::OptionalArrayRef#has_value` | CPU |
+| `c10::OptionalArrayRef::operator bool` | `RbTorchAI::C10::OptionalArrayRef#to_bool` | CPU |
+| `c10::OptionalArrayRef::operator*` | `RbTorchAI::C10::OptionalArrayRef#deref` | CPU |
+| `c10::OptionalArrayRef::operator->` | `RbTorchAI::C10::OptionalArrayRef#get` | CPU |
+| `c10::OptionalArrayRef::operator=` | `RbTorchAI::C10::OptionalArrayRef#assign` | CPU |
+| `c10::OptionalArrayRef::operator==` | `RbTorchAI::C10::OptionalArrayRef#==` | CPU |
+| `c10::OptionalArrayRef::reset` | `RbTorchAI::C10::OptionalArrayRef#reset` | CPU |
+| `c10::OptionalArrayRef::swap` | `RbTorchAI::C10::OptionalArrayRef#swap` | CPU |
+| `c10::OptionalArrayRef::value` | `RbTorchAI::C10::OptionalArrayRef#value` | CPU |
+| `c10::OptionalArrayRef::value_or` | `RbTorchAI::C10::OptionalArrayRef#value_or` | CPU |
+| `c10::OptionalArrayRef::~OptionalArrayRef` | `RbTorchAI::C10::OptionalArrayRef#close` | CPU |
+| `c10::OptionalDeviceGuard::OptionalDeviceGuard` | `RbTorchAI::C10::OptionalDeviceGuard.new` | CPU |
+| `c10::OptionalDeviceGuard::current_device` | `RbTorchAI::C10::OptionalDeviceGuard#current_device` | CPU |
+| `c10::OptionalDeviceGuard::operator=` | `RbTorchAI::C10::OptionalDeviceGuard#assign` | Usunięte w C++ |
+| `c10::OptionalDeviceGuard::original_device` | `RbTorchAI::C10::OptionalDeviceGuard#original_device` | CPU |
+| `c10::OptionalDeviceGuard::reset_device` | `RbTorchAI::C10::OptionalDeviceGuard#reset_device` | CPU |
+| `c10::OptionalDeviceGuard::~OptionalDeviceGuard` | `RbTorchAI::C10::OptionalDeviceGuard#close` | CPU |
+| `c10::cuda::CUDAGuard::CUDAGuard` | `RbTorchAI::C10::Cuda::CUDAGuard.new` | CUDA |
+| `c10::cuda::CUDAGuard::current_device` | `RbTorchAI::C10::Cuda::CUDAGuard#current_device` | CUDA |
+| `c10::cuda::CUDAGuard::operator=` | `RbTorchAI::C10::Cuda::CUDAGuard#assign` | Usunięte w C++ |
+| `c10::cuda::CUDAGuard::original_device` | `RbTorchAI::C10::Cuda::CUDAGuard#original_device` | CUDA |
+| `c10::cuda::CUDAGuard::reset_device` | `RbTorchAI::C10::Cuda::CUDAGuard#reset_device` | CUDA |
+| `c10::cuda::CUDAGuard::set_device` | `RbTorchAI::C10::Cuda::CUDAGuard#set_device` | CUDA |
+| `c10::cuda::CUDAGuard::set_index` | `RbTorchAI::C10::Cuda::CUDAGuard#set_index` | CUDA |
+| `c10::cuda::CUDAGuard::~CUDAGuard` | `RbTorchAI::C10::Cuda::CUDAGuard#close` | CUDA |
+| `c10::cuda::CUDAMultiStreamGuard::CUDAMultiStreamGuard` | `RbTorchAI::C10::Cuda::CUDAMultiStreamGuard.new` | CUDA |
+| `c10::cuda::CUDAMultiStreamGuard::operator=` | `RbTorchAI::C10::Cuda::CUDAMultiStreamGuard#assign` | Usunięte w C++ |
+| `c10::cuda::CUDAMultiStreamGuard::~CUDAMultiStreamGuard` | `RbTorchAI::C10::Cuda::CUDAMultiStreamGuard#close` | CUDA |
+| `c10::cuda::CUDAStreamGuard::CUDAStreamGuard` | `RbTorchAI::C10::Cuda::CUDAStreamGuard.new` | CUDA |
+| `c10::cuda::CUDAStreamGuard::current_device` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#current_device` | CUDA |
+| `c10::cuda::CUDAStreamGuard::current_stream` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#current_stream` | CUDA |
+| `c10::cuda::CUDAStreamGuard::operator=` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#assign` | Usunięte w C++ |
+| `c10::cuda::CUDAStreamGuard::original_device` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#original_device` | CUDA |
+| `c10::cuda::CUDAStreamGuard::original_stream` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#original_stream` | CUDA |
+| `c10::cuda::CUDAStreamGuard::reset_stream` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#reset_stream` | CUDA |
+| `c10::cuda::CUDAStreamGuard::~CUDAStreamGuard` | `RbTorchAI::C10::Cuda::CUDAStreamGuard#close` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::OptionalCUDAGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard.new` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::current_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#current_device` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::operator=` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#assign` | Usunięte w C++ |
+| `c10::cuda::OptionalCUDAGuard::original_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#original_device` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::reset` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#reset` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::reset_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#reset_device` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::set_device` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#set_device` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::set_index` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#set_index` | CUDA |
+| `c10::cuda::OptionalCUDAGuard::~OptionalCUDAGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAGuard#close` | CUDA |
+| `c10::cuda::OptionalCUDAStreamGuard::OptionalCUDAStreamGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard.new` | CUDA |
+| `c10::cuda::OptionalCUDAStreamGuard::current_stream` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#current_stream` | CUDA |
+| `c10::cuda::OptionalCUDAStreamGuard::operator=` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#assign` | Usunięte w C++ |
+| `c10::cuda::OptionalCUDAStreamGuard::original_stream` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#original_stream` | CUDA |
+| `c10::cuda::OptionalCUDAStreamGuard::reset` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#reset` | CUDA |
+| `c10::cuda::OptionalCUDAStreamGuard::reset_stream` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#reset_stream` | CUDA |
+| `c10::cuda::OptionalCUDAStreamGuard::~OptionalCUDAStreamGuard` | `RbTorchAI::C10::Cuda::OptionalCUDAStreamGuard#close` | CUDA |
+| `c10::optional::has_value` | `RbTorchAI::C10::Optional.has_value` | CPU |
+| `c10::optional::value` | `RbTorchAI::C10::Optional.value` | CPU |
+| `c10::optional::value_or` | `RbTorchAI::C10::Optional.value_or` | CPU |
+| `torch::InferenceMode::InferenceMode` | `RbTorchAI::InferenceMode.new` | CPU |
+| `torch::NoGradGuard::NoGradGuard` | `RbTorchAI::NoGradGuard.new` | CPU |
+| `torch::NoGradGuard::~NoGradGuard` | `RbTorchAI::NoGradGuard#close` | CPU |
+| `torch::autograd::AutogradContext::AutogradContext` | `RbTorchAI::Autograd::AutogradContext.new` | CPU |
+| `torch::autograd::AutogradContext::get_and_bump_dirty` | `RbTorchAI::Autograd::AutogradContext#get_and_bump_dirty` | CPU |
+| `torch::autograd::AutogradContext::get_non_differentiable` | `RbTorchAI::Autograd::AutogradContext#get_non_differentiable` | CPU |
+| `torch::autograd::AutogradContext::get_saved_variables` | `RbTorchAI::Autograd::AutogradContext#get_saved_variables` | CPU |
+| `torch::autograd::AutogradContext::mark_dirty` | `RbTorchAI::Autograd::AutogradContext#mark_dirty` | CPU |
+| `torch::autograd::AutogradContext::mark_non_differentiable` | `RbTorchAI::Autograd::AutogradContext#mark_non_differentiable` | CPU |
+| `torch::autograd::AutogradContext::needs_input_grad` | `RbTorchAI::Autograd::AutogradContext#needs_input_grad` | CPU |
+| `torch::autograd::AutogradContext::operator=` | `RbTorchAI::Autograd::AutogradContext#assign` | Usunięte w C++ |
+| `torch::autograd::AutogradContext::save_for_backward` | `RbTorchAI::Autograd::AutogradContext#save_for_backward` | CPU |
+| `torch::autograd::AutogradContext::set_materialize_grads` | `RbTorchAI::Autograd::AutogradContext#set_materialize_grads` | CPU |
+| `torch::autograd::AutogradContext::~AutogradContext` | `RbTorchAI::Autograd::AutogradContext#close` | CPU |
+| `torch::autograd::Function::apply` | `RbTorchAI::Autograd::Function.apply` | CPU |
+| `torch::autograd::backward` | `RbTorchAI::Autograd.backward` | CPU |
+| `torch::autograd::grad` | `RbTorchAI::Autograd.grad` | CPU |
+| `torch::stable::InferenceMode::InferenceMode` | `RbTorchAI::Stable::InferenceMode.new` | Audyt 0.9 |
+| `torch::stable::InferenceMode::is_enabled` | `RbTorchAI::Stable::InferenceMode#is_enabled` | Audyt 0.9 |
+| `torch::stable::InferenceMode::operator=` | `RbTorchAI::Stable::InferenceMode#assign` | Audyt 0.9 |
+| `torch::stable::InferenceMode::~InferenceMode` | `RbTorchAI::Stable::InferenceMode#close` | Audyt 0.9 |
+| `torch::stable::accelerator::DeviceGuard::DeviceGuard` | `RbTorchAI::Stable::Accelerator::DeviceGuard.new` | Audyt 0.9 |
+| `torch::stable::accelerator::DeviceGuard::set_index` | `RbTorchAI::Stable::Accelerator::DeviceGuard#set_index` | Audyt 0.9 |
 
 ## 0.5 — Funkcje sieci neuronowych (plan)
 
@@ -4287,7 +4298,7 @@ Ograniczenia typów i obsługi gradientów opisano w [README](README.md).
 | `c10::cuda::CUDAStream::unwrap` | `RbTorchAI::C10::Cuda::CUDAStream#unwrap` |
 | `c10::cuda::current_device` | `RbTorchAI::C10::Cuda.current_device` |
 | `c10::cuda::getCurrentCUDAStream` | `RbTorchAI::C10::Cuda.get_current_cudastream` |
-| `c10::cuda::getDefaultCUDAStream` | `RbTorchAI::C10::Cuda.get_default_cudastream` |
+| `c10::cuda::getDefaultCUDAStream` | `RbTorchAI::C10::Cuda.get_default_cuda_stream` |
 | `c10::cuda::getStreamFromExternal` | `RbTorchAI::C10::Cuda.get_stream_from_external` |
 | `c10::cuda::getStreamFromPool` | `RbTorchAI::C10::Cuda.get_stream_from_pool` |
 | `c10::cuda::setCurrentCUDAStream` | `RbTorchAI::C10::Cuda.set_current_cudastream` |
