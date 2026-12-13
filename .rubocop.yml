@@ -17,4 +17,5 @@ Lint/EmptyClass:
 Layout/LineLength:
   Exclude:
     - lib/rbtorch_ai/aten.rb
+    - lib/rbtorch_ai/functional.rb
     - lib/rbtorch_ai/tensor.rb

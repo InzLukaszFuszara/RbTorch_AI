@@ -1,8 +1,8 @@
-# Budowanie rbtorch_ai 0.4.0 na Linuksie
+# Budowanie rbtorch_ai 0.5.0 na Linuksie
 
 Instrukcja dotyczy Linux x86_64, MRI Ruby od 3.1 i **LibTorch 2.8.0 CPU**.
 LibTorch zawiera nagłówki i biblioteki [PyTorch C++ API](https://docs.pytorch.org/cppdocs/).
-Wersja 0.4.0 korzysta ze schematów operatorów z tego konkretnego wydania.
+Wersja 0.5.0 korzysta ze schematów operatorów z tego konkretnego wydania.
 Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++17 i Make.
 Python, CUDA i CMake są zbędne w tym wariancie.
 
@@ -70,13 +70,13 @@ export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorch"
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli pracujesz już w katalogu źródłowym 0.4.0, pomiń klonowanie. Poniższy przykład
-pobiera wersję z gałęzi zawierającej wersję 0.4.0.
+Jeśli pracujesz już w katalogu źródłowym 0.5.0, pomiń klonowanie. Poniższy przykład
+pobiera źródła z gałęzi wydania 0.5.0.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 cd RbTorch_AI
-git fetch origin feature/0.4-autograd
+git fetch origin feature/0.5-functional
 git switch --detach FETCH_HEAD
 ```
 
@@ -84,7 +84,7 @@ W katalogu z `rbtorch_ai.gemspec` wykonaj jako zwykły użytkownik poniższe pol
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-0.4.0.gem
+gem install --local --user-install --no-document rbtorch_ai-0.5.0.gem
 ```
 
 `gem build` pakuje źródła. Dopiero `gem install` uruchamia `extconf.rb`, kompiluje
@@ -95,7 +95,7 @@ instalację z opcją `--force`.
 ## 4. Sprawdź zainstalowaną wersję
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 0.4.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 0.5.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
