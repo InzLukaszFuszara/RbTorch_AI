@@ -1,5 +1,7 @@
 # RbTorch_AI
 
+[Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
+
 Gem `rbtorch_ai` 0.3.0 udostępnia 2715 funkcji modułu RbTorchAI i 561 metod instancji Tensor.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
