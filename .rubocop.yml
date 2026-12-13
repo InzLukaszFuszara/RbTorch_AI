@@ -1,3 +1,13 @@
 AllCops:
   NewCops: enable
   TargetRubyVersion: 3.1
+
+# mkmf konfiguruje kompilator przez zmienne globalne.
+Style/GlobalVars:
+  Exclude:
+    - ext/rbtorch_ai/extconf.rb
+
+# Metody klasy Tensor są zdefiniowane w C++.
+Lint/EmptyClass:
+  Exclude:
+    - lib/rbtorch_ai.rb
