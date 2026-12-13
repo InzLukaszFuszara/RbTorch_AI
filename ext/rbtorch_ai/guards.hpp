@@ -7,25 +7,26 @@ const rb_data_type_t stream_type = {
     nullptr, nullptr, RUBY_TYPED_FREE_IMMEDIATELY
 };
 
-VALUE wrap_stream(c10::Stream stream) {
-    auto make = [&] { return TypedData_Wrap_Struct(stream_class, &stream_type, nullptr); };
+VALUE wrap_stream_as(c10::Stream stream, VALUE klass) {
+    auto make = [&] { return TypedData_Wrap_Struct(klass, &stream_type, nullptr); };
     VALUE result = protect(make);
     RTYPEDDATA_DATA(result) = new c10::Stream(stream);
     return result;
 }
 
-c10::Stream stream_arg(VALUE obj) {
+VALUE wrap_stream(c10::Stream stream) {
+    return wrap_stream_as(stream, stream_class);
+}
+
+c10::Stream stream_value(VALUE obj) {
     if (!rb_typeddata_is_kind_of(obj, &stream_type)) throw Mismatch{};
     return *static_cast<c10::Stream*>(RTYPEDDATA_DATA(obj));
 }
 
-VALUE default_stream(VALUE, VALUE index) {
-    return checked([&] {
-        auto i = index_arg(index);
-        TORCH_CHECK(i >= 0, "Expected CUDA device index");
-        c10::impl::VirtualGuardImpl impl(c10::DeviceType::CUDA);
-        return wrap_stream(impl.getDefaultStream(c10::Device(c10::kCUDA, i)));
-    });
+c10::Stream stream_arg(VALUE obj) {
+    auto stream = stream_value(obj);
+    TORCH_CHECK(stream.device_type() == c10::kCUDA, "Expected CUDA stream");
+    return stream;
 }
 
 struct Scope {
@@ -159,10 +160,11 @@ void register_scopes(VALUE mod, VALUE core) {
     define_scope(&optional_device_guard, core, "OptionalDeviceGuard",
                  {"current_device", "original_device", "reset_device"});
     VALUE cuda = rb_define_module_under(core, "Cuda");
-    stream_class = rb_define_class_under(cuda, "CUDAStream", rb_cObject);
+    VALUE base = rb_define_class_under(core, "Stream", rb_cObject);
+    rb_undef_alloc_func(base);
+    stream_class = rb_define_class_under(cuda, "CUDAStream", base);
     rb_global_variable(&stream_class);
     rb_undef_alloc_func(stream_class);
-    rb_define_singleton_method(cuda, "get_default_cuda_stream", RUBY_METHOD_FUNC(default_stream), 1);
     define_scope(&cuda_guard, cuda, "CUDAGuard",
                  {"current_device", "original_device", "reset_device", "set_device", "set_index"});
     define_scope(&optional_cuda, cuda, "OptionalCUDAGuard",

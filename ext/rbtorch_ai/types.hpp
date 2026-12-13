@@ -125,6 +125,7 @@ void register_values(VALUE mod, VALUE core) {
     DEVICE_TEST(has_index);
     DEVICE_TEST(is_cpu);
     DEVICE_TEST(is_cuda);
+    DEVICE_TEST(is_xpu);
     DEVICE_TEST(is_hip);
     DEVICE_TEST(is_hpu);
     DEVICE_TEST(is_ipu);

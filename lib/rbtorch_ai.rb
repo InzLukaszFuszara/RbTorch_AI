@@ -7,6 +7,7 @@ require_relative 'rbtorch_ai/modules'
 require_relative 'rbtorch_ai/layer_options'
 require_relative 'rbtorch_ai/optim'
 require_relative 'rbtorch_ai/data'
+require_relative 'rbtorch_ai/serialize'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #

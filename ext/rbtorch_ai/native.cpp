@@ -11,6 +11,8 @@
 
 namespace rbtorch {
 VALUE tensor_class;
+void register_archive(VALUE);
+void register_accelerators(VALUE, VALUE, VALUE);
 
 struct Handle {
     explicit Handle(at::Tensor input) : value(std::move(input)) {}
@@ -98,6 +100,8 @@ extern "C" void Init_native() {
     register_modules(mod);
     extern void register_training(VALUE);
     register_training(mod);
+    register_archive(mod);
+    register_accelerators(mod, core, tensor_class);
     checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);

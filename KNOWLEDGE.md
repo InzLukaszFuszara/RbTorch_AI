@@ -11,3 +11,5 @@
 * Oszczędzaj tokeny. Generuj duże zestawienia lokalnie, czytaj różnice i raportuj zwięźle wyniki oraz braki.
 * Od 0.7 rozróżniaj w raportach nazwy metod, przeciążenia, adaptery Ruby i testy zachowania. Nie uznawaj samej dostępności nazw za pełną zgodność.
 * Obliczenia optymalizatorów, harmonogramy, samplery, MNIST i Normalize są w training.cpp. Bloki danych wykonuj w wątkach Ruby. Kończ odczyt przez join także przy przerwaniu iteracji.
+* Od 0.8 porównuj statyczność metod i dostępność sygnatur z nagłówkami przypiętego LibTorch. Oddzielaj testy CPU od kompilacji i testów CUDA oraz XPU. Brak obsługi zgłaszaj jawnie.
+* Wczytuj tylko zaufane archiwa. Nie zapisuj surowych uchwytów urządzeń jako trwałych identyfikatorów. W testach używaj plików tymczasowych albo binarnego StringIO.
