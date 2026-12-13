@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 0.4.0 udostępnia operacje ATen, typy c10 i automatyczne różniczkowanie.
+Gem `rbtorch_ai` 0.5.0 udostępnia operacje ATen, typy c10, autograd i 100 funkcji sieci neuronowych.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.4.0.gem
+gem install --local rbtorch_ai-0.5.0.gem
 ```
 
 ```ruby
@@ -26,7 +26,40 @@ p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
 
-## Gradienty i typy c10 w 0.4.0
+## Funkcje sieci neuronowych w 0.5.0
+
+`RbTorchAI::Nn::Functional` wywołuje bezpośrednio `torch::nn::functional`.
+Poniższy przykład oblicza wynik warstwy liniowej, średni błąd kwadratowy
+i gradient względem wag.
+
+```ruby
+require 'rbtorch_ai'
+
+t = RbTorchAI
+f = t::Nn::Functional
+input = t.ones([1, 3])
+weight = t.ones([2, 3]).requires_grad_
+output = f.relu(f.linear(input, weight))
+loss = f.mse_loss(output, t.zeros_like(output), reduction: :mean)
+loss.backward
+p loss.item            # 9.0
+p weight.grad.sum.item # 18.0
+```
+
+[Lista wywołań w RDoc](lib/rbtorch_ai/functional.rb) zawiera argumenty każdej funkcji.
+Argumenty wejściowe i wymagane parametry konstruktora opcji przyjmują formę
+pozycyjną lub nazwaną, np. `f.softmax(output, 1)` i `f.softmax(output, dim: 1)`.
+Pozostałe opcje podawaj po nazwie. Pominięte pola zachowują domyślne wartości LibTorch.
+
+- Dla opcji wyliczeniowych używaj symboli, np. `reduction: :sum`, `mode: :bilinear`
+  lub `padding: :same`. Rozmiary wielowymiarowe podawaj jako tablice.
+- `max_pool2d_with_indices` zwraca parę `[wartości, indeksy]`.
+- `inplace: true` może zmienić tensor wejściowy. Dla operacji z gradientami
+  obowiązują ograniczenia autograd z LibTorch.
+- `triplet_margin_with_distance_loss` przyjmuje `distance_function:` jako Proc
+  zwracający tensor odległości dla dwóch tensorów.
+
+## Gradienty i typy c10
 
 ```ruby
 require 'rbtorch_ai'
@@ -135,6 +168,8 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 bundle install
 # Po zmianie nagłówków lub tabel 0.2–0.3 wygeneruj rejestr i RDoc przed kompilacją.
 bundle exec ruby tools/generate.rb
+# Po zmianie nagłówków lub tabeli 0.5 odtwórz bindingi funkcji sieci.
+bundle exec ruby tools/generate_functional.rb
 (cd ext/rbtorch_ai && bundle exec ruby extconf.rb && make)
 bundle exec ruby -Ilib -Iext -e 'Dir["test/*_test.rb"].sort.each { |f| require_relative f }'
 bundle exec rubocop

@@ -4,6 +4,8 @@
 #include <torch/csrc/autograd/custom_function.h>
 #include <c10/core/DeviceGuard.h>
 #include <c10/core/StreamGuard.h>
+#include <torch/nn/functional.h>
+#include <torch/nn/functional/activation.h>
 #include <ruby.h>
 
 namespace {
@@ -76,6 +78,7 @@ c10::Device& device_ref(VALUE obj);
 #include "autograd.hpp"
 #include "types.hpp"
 #include "guards.hpp"
+#include "functional.hpp"
 
 VALUE sizes(VALUE self) {
     auto& input = tensor(self);
@@ -116,6 +119,7 @@ extern "C" void Init_native() {
     VALUE core = rb_define_module_under(mod, "C10");
     register_values(mod, core);
     register_scopes(mod, core);
+    functional::register_functions(mod);
     checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);

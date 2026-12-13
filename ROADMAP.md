@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.5 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Nazwy od 0.6 są propozycjami do weryfikacji z konkretnymi deklaracjami.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -3531,7 +3531,13 @@ nowszej wersji LibTorch w etapie 0.9. Nie wliczamy ich do działających binding
 | `torch::stable::accelerator::DeviceGuard::DeviceGuard` | `RbTorchAI::Stable::Accelerator::DeviceGuard.new` | Audyt 0.9 |
 | `torch::stable::accelerator::DeviceGuard::set_index` | `RbTorchAI::Stable::Accelerator::DeviceGuard#set_index` | Audyt 0.9 |
 
-## 0.5 — Funkcje sieci neuronowych (plan)
+## 0.5 — Funkcje sieci neuronowych (0.5.0)
+
+100 funkcji modułu RbTorchAI::Nn::Functional wywołuje publiczne funkcje LibTorch 2.8.0.
+Generator odczytuje nagłówki frontendu C++ i tworzy kod wywołań oraz
+[sygnatury Ruby](lib/rbtorch_ai/functional.rb). Testy obejmują operacje na CPU,
+propagację wsteczną, bufory wyjściowe, indeksy i obsługę błędów.
+Pełna weryfikacja przeciążeń i akceleratorów pozostaje w planie 1.0.
 
 | PyTorch C++ | Ruby |
 |---|---|
