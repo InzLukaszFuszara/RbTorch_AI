@@ -60,3 +60,15 @@ bundle exec rdoc lib
 ```
 
 [Plan i tabela API](ROADMAP.md) · [Zasady projektu](KNOWLEDGE.md)
+
+## Licencje
+
+Autorzy [RbTorch_AI](https://github.com/InzLukaszFuszara/RbTorch_AI) udostępniają projekt na następujących zasadach.
+
+- Kod źródłowy, testy, skrypty i przykłady kodu podlegają [GNU GPL w wersji 3](LICENSES/GPL-3.0-only.txt) (GPL-3.0-only).
+- Tekst dokumentacji, w tym README, ROADMAP, KNOWLEDGE i opisy RDoc, podlega [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
+  Przy udostępnianiu podaj autorów, odnośnik do projektu i licencji oraz zaznacz wprowadzone zmiany.
+  Adaptacje udostępniaj na tych samych warunkach.
+
+Materiały pochodzące z PyTorch i sama biblioteka LibTorch zachowują
+[licencję PyTorch](https://github.com/pytorch/pytorch/blob/v2.8.0/LICENSE).
