@@ -8,7 +8,28 @@ Python, CUDA i CMake są zbędne w tym wariancie.
 
 ## 1. Przygotuj narzędzia
 
-Na Ubuntu 24.04 lub Debianie 12 uruchom w Bashu poniższe polecenia.
+### Bazzite
+
+Na Bazzite x86_64 użyj [Distrobox](https://distrobox.it/) z Ubuntu 24.04.
+Dzięki temu kompilator i nagłówki Ruby zainstalujesz w kontenerze bez zmian
+w obrazie systemowym Bazzite. W terminalu Bazzite utwórz kontener tylko raz.
+
+```bash
+distrobox create --name rbtorch --image docker.io/library/ubuntu:24.04
+distrobox enter rbtorch
+```
+
+Po wejściu do kontenera wykonaj poniższe polecenia dla Ubuntu, a następnie
+kroki 2–4 w tej samej sesji. Distrobox domyślnie współdzieli katalog domowy
+z Bazzite. Gem kompiluj i uruchamiaj za pomocą Ruby z kontenera.
+
+Aby zakończyć sesję, wpisz `exit`. Przy kolejnym uruchomieniu wystarczy
+`distrobox enter rbtorch`. Przed ponowną kompilacją ustaw zmienną
+`LIBTORCH` zgodnie z krokiem 2.
+
+### Ubuntu 24.04 i Debian 12
+
+W Bashu uruchom poniższe polecenia.
 Na innych dystrybucjach zainstaluj odpowiedniki tych pakietów.
 
 ```bash
