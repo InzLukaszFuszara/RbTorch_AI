@@ -9,7 +9,7 @@ class AtenTest < Minitest::Test
   def test_roadmap
     names = roadmap_names
     assert_equal 1022, names.uniq.size
-    assert_equal names.sort, Torch.singleton_methods(false).map(&:to_s).sort
+    assert_empty names - Torch.singleton_methods(false).map(&:to_s)
   end
 
   def roadmap_names

@@ -1,0 +1,92 @@
+# Budowanie rbtorch_ai 0.3.0 na Linuksie
+
+Instrukcja dotyczy Linux x86_64, MRI Ruby od 3.1 i **LibTorch 2.8.0 CPU**.
+LibTorch zawiera nagłówki i biblioteki [PyTorch C++ API](https://docs.pytorch.org/cppdocs/).
+Wersja 0.3.0 korzysta ze schematów operatorów z tego konkretnego wydania.
+Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++17 i Make.
+Python, CUDA i CMake są zbędne w tym wariancie.
+
+## 1. Przygotuj narzędzia
+
+Na Ubuntu 24.04 lub Debianie 12 uruchom w Bashu poniższe polecenia.
+Na innych dystrybucjach zainstaluj odpowiedniki tych pakietów.
+
+```bash
+sudo apt update
+sudo apt install -y build-essential ruby-full ruby-dev git curl unzip ca-certificates
+uname -m
+ruby -v
+gem --version
+g++ --version
+```
+
+Sprawdź, czy architektura to `x86_64` i czy Ruby ma wersję co najmniej 3.1.
+Użyj tego samego Ruby do budowy, instalacji i uruchamiania programu.
+
+## 2. Zainstaluj LibTorch
+
+Pobierz [oficjalne archiwum CPU](https://download.pytorch.org/libtorch/cpu/) z bibliotekami
+współdzielonymi i zależnościami. Wybierz stały katalog bez spacji. Polecenia zakładają
+pierwszą instalację w tym miejscu.
+
+```bash
+prefix="$HOME/.local/opt/pytorch-2.8.0-cpu"
+mkdir -p "$prefix"
+curl --fail --location --retry 3 \
+  'https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.8.0%2Bcpu.zip' \
+  -o "$prefix/libtorch.zip"
+unzip -q "$prefix/libtorch.zip" -d "$prefix"
+export LIBTORCH="$prefix/libtorch"
+ls "$LIBTORCH/include/ATen/ATen.h" "$LIBTORCH/lib/"{libtorch,libtorch_cpu,libc10}.so
+```
+
+Ostatnie polecenie powinno wypisać cztery pliki. Zmienna `LIBTORCH` wskazuje katalog
+zawierający `include` i `lib`. W nowej sesji przed kompilacją ustaw ją ponownie.
+
+```bash
+export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorch"
+```
+
+## 3. Zbuduj i zainstaluj gem
+
+Jeśli pracujesz już w katalogu źródłowym 0.3.0, pomiń klonowanie. Poniższy przykład
+pobiera wersję z [PR #2](https://github.com/InzLukaszFuszara/RbTorch_AI/pull/2).
+
+```bash
+git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
+cd RbTorch_AI
+git fetch origin refs/pull/2/head
+git switch --detach FETCH_HEAD
+```
+
+W katalogu z `rbtorch_ai.gemspec` wykonaj jako zwykły użytkownik poniższe polecenia.
+
+```bash
+gem build rbtorch_ai.gemspec
+gem install --local --user-install --no-document rbtorch_ai-0.3.0.gem
+```
+
+`gem build` pakuje źródła. Dopiero `gem install` uruchamia `extconf.rb`, kompiluje
+rozszerzenie i łączy je z LibTorch. Instalator zapisuje ścieżkę do bibliotek w rozszerzeniu.
+Zachowaj rozpakowany katalog. Po przeniesieniu LibTorch ustaw nową ścieżkę i powtórz
+instalację z opcją `--force`.
+
+## 4. Sprawdź zainstalowaną wersję
+
+```bash
+ruby -e 'gem "rbtorch_ai", "= 0.3.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+```
+
+Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
+[README](README.md#praca-ze-źródłami).
+
+## Rozwiązywanie problemów
+
+| Objaw | Co sprawdzić |
+|---|---|
+| `key not found: "LIBTORCH"` | Wykonaj `export LIBTORCH=...` w tej samej sesji co `gem install`. |
+| Brak `ruby.h` lub `mkmf` | Zainstaluj nagłówki zgodne z używanym Ruby. Sprawdź `which ruby gem`. |
+| Brak `ATen/ATen.h` | Sprawdź ścieżki z kroku 2. Archiwum zawiera własny katalog `libtorch`. |
+| `libtorch_cpu.so` lub `libc10.so` nie ładuje się | Sprawdź, czy katalog nadal istnieje. Diagnostycznie uruchom test po `export LD_LIBRARY_PATH="$LIBTORCH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"`. |
+| `undefined symbol` lub brak schematu operatora | Sprawdź wersję 2.8.0, ABI C++11 i ewentualne inne wersje LibTorch w `LD_LIBRARY_PATH`. |
+| `gem install` kończy się błędem kompilacji | Otwórz `gem_make.out` pod ścieżką podaną przez RubyGems i sprawdź pierwszy błąd kompilatora. |
