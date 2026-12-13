@@ -1,8 +1,8 @@
-# Budowanie rbtorch_ai 0.7.0 na Linuksie
+# Budowanie rbtorch_ai 0.8.0 na Linuksie
 
 Instrukcja dotyczy Linux x86_64, MRI Ruby od 3.1 i **LibTorch 2.8.0 CPU**.
 LibTorch zawiera nagłówki i biblioteki [PyTorch C++ API](https://docs.pytorch.org/cppdocs/).
-Wersja 0.7.0 korzysta ze schematów operatorów z tego konkretnego wydania.
+Wersja 0.8.0 korzysta ze schematów operatorów z tego konkretnego wydania.
 Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++17 i Make.
 Python, CUDA i CMake są zbędne w tym wariancie.
 
@@ -70,13 +70,13 @@ export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorch"
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli pracujesz już w katalogu źródłowym 0.7.0, pomiń klonowanie. Poniższy przykład
-pobiera źródła z gałęzi wydania 0.7.0.
+Jeśli pracujesz już w katalogu źródłowym 0.8.0, pomiń klonowanie. Poniższy przykład
+pobiera źródła z gałęzi wydania 0.8.0.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 cd RbTorch_AI
-git fetch origin feature/0.7-training
+git fetch origin feature/0.8-serialization
 git switch --detach FETCH_HEAD
 ```
 
@@ -84,7 +84,7 @@ W katalogu z `rbtorch_ai.gemspec` wykonaj jako zwykły użytkownik poniższe pol
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-0.7.0.gem
+gem install --local --user-install --no-document rbtorch_ai-0.8.0.gem
 ```
 
 `gem build` pakuje źródła. Dopiero `gem install` uruchamia `extconf.rb`, kompiluje
@@ -95,7 +95,7 @@ instalację z opcją `--force`.
 ## 4. Sprawdź zainstalowaną wersję
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 0.7.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 0.8.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
@@ -111,3 +111,25 @@ Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
 | `libtorch_cpu.so` lub `libc10.so` nie ładuje się | Sprawdź, czy katalog nadal istnieje. Diagnostycznie uruchom test po `export LD_LIBRARY_PATH="$LIBTORCH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"`. |
 | `undefined symbol` lub brak schematu operatora | Sprawdź wersję 2.8.0, ABI C++11 i ewentualne inne wersje LibTorch w `LD_LIBRARY_PATH`. |
 | `gem install` kończy się błędem kompilacji | Otwórz `gem_make.out` pod ścieżką podaną przez RubyGems i sprawdź pierwszy błąd kompilatora. |
+
+## Opcjonalne akceleratory
+
+Domyślna konfiguracja korzysta z LibTorch CPU. Dla strumieni CUDA użyj
+LibTorch z CUDA i zgodnego CUDA Toolkit z nagłówkami bibliotek matematycznych.
+Ustaw LIBTORCH na katalog tej dystrybucji i CUDA_HOME na katalog Toolkit.
+Przykład instalacji po zbudowaniu gema
+
+```bash
+export CUDA_HOME=/usr/local/cuda
+export LD_LIBRARY_PATH="$LIBTORCH/lib:$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
+gem install --local rbtorch_ai-0.8.0.gem -- --enable-cuda
+```
+
+Dla XPU potrzebujesz LibTorch XPU i środowiska oneAPI z kompilatorem SYCL,
+nagłówkami i biblioteką libsycl widocznymi dla kompilatora rozszerzenia.
+
+```bash
+gem install --local rbtorch_ai-0.8.0.gem -- --enable-xpu
+```
+
+Obie konfiguracje wymagają osobnej weryfikacji na docelowych urządzeniach.

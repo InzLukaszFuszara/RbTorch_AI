@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 0.7.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane i optymalizatory.
+Gem `rbtorch_ai` 0.8.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację i strumienie urządzeń.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.7.0.gem
+gem install --local rbtorch_ai-0.8.0.gem
 ```
 
 ```ruby
@@ -25,6 +25,53 @@ values, indices = t.max(x, 1)
 p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
+
+## Serializacja i akceleratory w 0.8.0
+
+```ruby
+require 'rbtorch_ai'
+
+weights = RbTorchAI.ones([2, 3])
+RbTorchAI.save(weights, 'weights.pt')
+restored = RbTorchAI.load('weights.pt', device: :cpu)
+p restored.sizes # [2, 3]
+
+out = RbTorchAI::Serialize::OutputArchive.new
+out.write('weights', weights)
+out.write('epoch', 3)
+out.save_to('checkpoint.pt')
+
+input = RbTorchAI::Serialize::InputArchive.new.load_from('checkpoint.pt')
+p input.read('epoch', :value) # 3
+p input.read('weights').sum.item # 6.0
+input.close
+```
+
+Wczytuj wyłącznie zaufane archiwa LibTorch. `RbTorchAI.load([], path)` wczytuje
+listę tensorów. Dla modułu lub optymalizatora podaj istniejący obiekt
+i ścieżkę, np. `RbTorchAI.load(model, path)`. Przenoszenie między urządzeniami
+przez `device:` dotyczy tensorów i ich list. `load_from` i `save_to` obsługują
+też binarne IO przez bufor w pamięci. `read` i `try_read` przyjmują opcjonalny
+tensor docelowy, podarchiwum lub `:value` dla napisów, liczb i wartości logicznych.
+Dla buforów tensorowych użyj `is_buffer: true` przy zapisie i odczycie.
+
+```ruby
+stream = RbTorchAI::C10::Stream.new(:cpu)
+copy = RbTorchAI::C10::Stream.unpack3(*stream.pack3)
+p copy == stream # true
+p RbTorchAI::Cuda.device_count
+p RbTorchAI::Xpu.is_available
+```
+
+Wariant CPU pozwala sprawdzać dostępność urządzeń. Specjalizowane strumienie
+wymagają [kompilacji z właściwym SDK](BUILDING_LINUX.md#opcjonalne-akceleratory).
+W LibTorch 2.8 `is_capturing` działa przez CUDA Runtime, a `native_handle`
+przez CUDA lub SYCL. Brak obsługi powoduje wyjątek. Właściwości GPU to hash
+z nazwą, wersją architektury, pamięcią, rozmiarem grupy wątków i liczbą
+multiprocesorów. Uchwyty bibliotek i kolejek są adresami bez przeniesienia
+własności. Do `get_stream_from_external` podawaj wyłącznie ważny, żywy uchwyt
+dla wskazanego urządzenia. `unpack3` służy do odtwarzania identyfikatorów
+z `pack3` w tym samym procesie. `wait(event)` wymaga obiektu z metodą `block(stream)`.
 
 ## Dane i optymalizatory w 0.7.0
 

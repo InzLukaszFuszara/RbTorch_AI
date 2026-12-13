@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.8 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Nazwy od 0.9 są propozycjami do weryfikacji z konkretnymi deklaracjami.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -4261,7 +4261,14 @@ Liczba wpisów nie określa pokrycia przeciążeń.
 | `torch::optim::SGD::step` | `RbTorchAI::Optim::SGD#step` |
 | `torch::optim::StepLR::StepLR` | `RbTorchAI::Optim::StepLR.new` |
 
-## 0.8 — Serializacja i akceleratory (plan)
+## 0.8 — Serializacja i akceleratory (0.8.0)
+
+95 mapowań nazw. [Zakres i przykłady](README.md#serializacja-i-akceleratory-w-080).
+W LibTorch 2.8 brakuje metod C++ `Stream::native_handle` i `is_capturing`
+dla strumieni ogólnych, CUDA i XPU. Dla CUDA wykorzystujemy CUDA Runtime,
+a dla XPU adres kolejki SYCL. Pozostałe niedostępne warianty zgłaszają wyjątek.
+Pełna obsługa tych sygnatur wymaga nowszych nagłówków i weryfikacji sprzętowej.
+Metody `unpack3` i `priority_range` są statyczne.
 
 | PyTorch C++ | Ruby |
 |---|---|
@@ -4289,7 +4296,7 @@ Liczba wpisów nie określa pokrycia przeciążeń.
 | `c10::Stream::pack3` | `RbTorchAI::C10::Stream#pack3` |
 | `c10::Stream::query` | `RbTorchAI::C10::Stream#query` |
 | `c10::Stream::synchronize` | `RbTorchAI::C10::Stream#synchronize` |
-| `c10::Stream::unpack3` | `RbTorchAI::C10::Stream#unpack3` |
+| `c10::Stream::unpack3` | `RbTorchAI::C10::Stream.unpack3` |
 | `c10::Stream::wait` | `RbTorchAI::C10::Stream#wait` |
 | `c10::cuda::CUDAStream::CUDAStream` | `RbTorchAI::C10::Cuda::CUDAStream.new` |
 | `c10::cuda::CUDAStream::device` | `RbTorchAI::C10::Cuda::CUDAStream#device` |
@@ -4303,11 +4310,11 @@ Liczba wpisów nie określa pokrycia przeciążeń.
 | `c10::cuda::CUDAStream::operator==` | `RbTorchAI::C10::Cuda::CUDAStream#==` |
 | `c10::cuda::CUDAStream::pack3` | `RbTorchAI::C10::Cuda::CUDAStream#pack3` |
 | `c10::cuda::CUDAStream::priority` | `RbTorchAI::C10::Cuda::CUDAStream#priority` |
-| `c10::cuda::CUDAStream::priority_range` | `RbTorchAI::C10::Cuda::CUDAStream#priority_range` |
+| `c10::cuda::CUDAStream::priority_range` | `RbTorchAI::C10::Cuda::CUDAStream.priority_range` |
 | `c10::cuda::CUDAStream::query` | `RbTorchAI::C10::Cuda::CUDAStream#query` |
 | `c10::cuda::CUDAStream::stream` | `RbTorchAI::C10::Cuda::CUDAStream#stream` |
 | `c10::cuda::CUDAStream::synchronize` | `RbTorchAI::C10::Cuda::CUDAStream#synchronize` |
-| `c10::cuda::CUDAStream::unpack3` | `RbTorchAI::C10::Cuda::CUDAStream#unpack3` |
+| `c10::cuda::CUDAStream::unpack3` | `RbTorchAI::C10::Cuda::CUDAStream.unpack3` |
 | `c10::cuda::CUDAStream::unwrap` | `RbTorchAI::C10::Cuda::CUDAStream#unwrap` |
 | `c10::cuda::current_device` | `RbTorchAI::C10::Cuda.current_device` |
 | `c10::cuda::getCurrentCUDAStream` | `RbTorchAI::C10::Cuda.get_current_cudastream` |
@@ -4328,11 +4335,11 @@ Liczba wpisów nie określa pokrycia przeciążeń.
 | `c10::xpu::XPUStream::operator==` | `RbTorchAI::C10::Xpu::XPUStream#==` |
 | `c10::xpu::XPUStream::pack3` | `RbTorchAI::C10::Xpu::XPUStream#pack3` |
 | `c10::xpu::XPUStream::priority` | `RbTorchAI::C10::Xpu::XPUStream#priority` |
-| `c10::xpu::XPUStream::priority_range` | `RbTorchAI::C10::Xpu::XPUStream#priority_range` |
+| `c10::xpu::XPUStream::priority_range` | `RbTorchAI::C10::Xpu::XPUStream.priority_range` |
 | `c10::xpu::XPUStream::query` | `RbTorchAI::C10::Xpu::XPUStream#query` |
 | `c10::xpu::XPUStream::queue` | `RbTorchAI::C10::Xpu::XPUStream#queue` |
 | `c10::xpu::XPUStream::synchronize` | `RbTorchAI::C10::Xpu::XPUStream#synchronize` |
-| `c10::xpu::XPUStream::unpack3` | `RbTorchAI::C10::Xpu::XPUStream#unpack3` |
+| `c10::xpu::XPUStream::unpack3` | `RbTorchAI::C10::Xpu::XPUStream.unpack3` |
 | `c10::xpu::XPUStream::unwrap` | `RbTorchAI::C10::Xpu::XPUStream#unwrap` |
 | `c10::xpu::getCurrentXPUStream` | `RbTorchAI::C10::Xpu.get_current_xpustream` |
 | `c10::xpu::getStreamFromPool` | `RbTorchAI::C10::Xpu.get_stream_from_pool` |
