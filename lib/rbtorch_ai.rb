@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
 require 'rbtorch_ai/native'
+require_relative 'rbtorch_ai/autograd'
+require_relative 'rbtorch_ai/types'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #
