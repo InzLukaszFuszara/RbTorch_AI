@@ -11,3 +11,8 @@ Style/GlobalVars:
 Lint/EmptyClass:
   Exclude:
     - lib/rbtorch_ai.rb
+
+# Zachowaj oryginalne sygnatury ATen w generowanym RDoc.
+Layout/LineLength:
+  Exclude:
+    - lib/rbtorch_ai/aten.rb

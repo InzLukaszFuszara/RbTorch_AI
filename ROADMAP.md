@@ -7,7 +7,7 @@ z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
 Indeks main jest ruchomy. Część nazw właścicieli odtworzono z kontekstu strony.
 Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent zgodności.
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
-Nazwy od 0.2 są propozycjami do weryfikacji z konkretnymi deklaracjami.
+Nazwy od 0.3 są propozycjami do weryfikacji z konkretnymi deklaracjami.
 
 | Milestone | Zakres | Nazwy |
 |---|---|---:|
@@ -76,7 +76,12 @@ W kolumnie Ruby kropka oznacza wywołanie na module lub klasie, a # na instancji
 | `at::ones` | `RbTorchAI.ones` |
 | `at::zeros` | `RbTorchAI.zeros` |
 
-## 0.2 — Fabryki i funkcje ATen (plan)
+## 0.2 — Fabryki i funkcje ATen (0.2.0)
+
+Zarejestrowano 1022 nazwy, w tym 1020 przez dispatcher LibTorch i dwie funkcje
+buforów. Test porównuje listę metod z poniższą tabelą. Testy numeryczne obejmują
+wybrane operacje CPU. Ograniczenia konwersji i przeciążeń opisano w [README](README.md).
+Pełny audyt sygnatur pozostaje warunkiem wydania 1.0.
 
 | PyTorch C++ | Ruby |
 |---|---|

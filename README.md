@@ -1,6 +1,6 @@
 # RbTorch_AI
 
-Gem `rbtorch_ai` 0.1.0 udostępnia 39 metod LibTorch przez natywne rozszerzenie Ruby.
+Gem `rbtorch_ai` 0.2.0 udostępnia 1022 funkcje modułu RbTorchAI przez natywne rozszerzenie Ruby.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -9,28 +9,52 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-0.1.0.gem
+gem install --local rbtorch_ai-0.2.0.gem
 ```
 
 ```ruby
 require 'rbtorch_ai'
 
-x = RbTorchAI.ones([2, 3])
-p x.add(x).sum.item # 12.0
-p x.flatten.sizes   # [6]
+t = RbTorchAI
+x = t.reshape(t.arange(6, dtype: :float32), [2, 3])
+p t.sum(x, [1]).sizes # [2]
+p t.add(x, 2).sum.item # 27.0
+values, indices = t.max(x, 1)
+p values.sum.item # 7.0
+p indices.sum.item # 4
 ```
 
-Fabryki przyjmują tylko kształt i używają domyślnego typu CPU (float32).
-Operacje dwuargumentowe wymagają drugiego tensora. Redukcje obejmują cały tensor.
-`item` zwraca Float dla jednego elementu. Błędy LibTorch trafiają do RuntimeError.
-Wywołania trzymają GVL. Nie obsługujemy jeszcze trenowania ani wyboru urządzenia.
+## Zakres 0.2.0
+
+Rejestr powstaje z publicznych nagłówków ATen 2.8.0. Przy ładowaniu rozszerzenie
+sprawdza obecność wszystkich wymaganych schematów. Użyj dokładnie tej wersji.
+[Sygnatury w RDoc](lib/rbtorch_ai/aten.rb) zawierają nazwy argumentów i wartości
+domyślne. Wywołuj metodę Ruby z nagłówka RDoc, np. `RbTorchAI.add` dla
+`add.Tensor` i `add.Scalar`. Przeciążenie wybiera pierwszy pasujący schemat.
+Parametry można przekazać pozycyjnie lub przez słowa kluczowe ze schematu.
+Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`.
+
+* Tablice reprezentują listy, kształty i wyniki wielokrotne. Wymiary SymInt przyjmują
+  konkretne liczby całkowite. `nil` odpowiada pustej wartości opcjonalnej.
+* `item` zwraca skalar Ruby zgodny z typem tensora. Błędne argumenty powodują
+  TypeError, błędy wykonania LibTorch powodują RuntimeError. Operacje trzymają GVL.
+* `from_blob([1, 2], [2])` i `for_blob([1, 2], [2]).make_tensor` kopiują płaską
+  tablicę do natywnego bufora float32 CPU. Tensor współdzieli ten bufor i zachowuje
+  go przy życiu. Późniejsze zmiany tablicy Ruby nie wpływają na tensor.
+* Rejestracja nazwy nie gwarantuje obsługi każdego przeciążenia. Brakuje m.in.
+  obiektów Generator i Storage, symbolicznych wyrażeń oraz części typów i układów.
+  Dostępność jąder zależy od kompilacji LibTorch. Testowano wybrane operacje CPU.
+* Funkcje modułu `clone`, `rand` i `select` mają znaczenie ATen. Metody instancji
+  Tensor zachowują zakres 0.1. Nie ma jeszcze interfejsu trenowania.
 
 ## Praca ze źródłami
 
 ```sh
 bundle install
+# Po zmianie nagłówków lub tabeli 0.2 wygeneruj rejestr i RDoc przed kompilacją.
+bundle exec ruby tools/generate.rb
 (cd ext/rbtorch_ai && bundle exec ruby extconf.rb && make)
-bundle exec ruby -Ilib -Iext test/tensor_test.rb
+bundle exec ruby -Ilib -Iext -e 'Dir["test/*_test.rb"].sort.each { |f| require_relative f }'
 bundle exec rubocop
 bundle exec rdoc lib
 ```

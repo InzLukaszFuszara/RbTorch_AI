@@ -1,4 +1,5 @@
 #include <ATen/ATen.h>
+#include <ATen/core/dispatch/Dispatcher.h>
 #include <ruby.h>
 
 namespace {
@@ -6,58 +7,53 @@ VALUE tensor_class;
 
 void release(void* ptr) { delete static_cast<at::Tensor*>(ptr); }
 
-const rb_data_type_t type = {
+const rb_data_type_t type_descriptor = {
     "RbTorchAI::Tensor", {nullptr, release}, nullptr, nullptr,
     RUBY_TYPED_FREE_IMMEDIATELY
 };
 
 at::Tensor& tensor(VALUE value) {
     at::Tensor* ptr;
-    TypedData_Get_Struct(value, at::Tensor, &type, ptr);
+    TypedData_Get_Struct(value, at::Tensor, &type_descriptor, ptr);
     return *ptr;
 }
+
+struct Mismatch {};
+struct RubyError { int state; };
 
 // Raise only after C++ exception objects have been destroyed.
 template<class F>
 VALUE checked(F call) {
+    int state = 0;
+    bool mismatch = false;
     char message[2048];
     try {
         return call();
+    } catch (const RubyError& error) {
+        state = error.state;
+    } catch (const Mismatch&) {
+        mismatch = true;
     } catch (const std::exception& error) {
         snprintf(message, sizeof(message), "%s", error.what());
     } catch (...) {
         snprintf(message, sizeof(message), "Unknown LibTorch exception");
     }
+    if (state) rb_jump_tag(state);
+    if (mismatch) rb_raise(rb_eTypeError, "Invalid arguments for %s", rb_id2name(rb_frame_this_func()));
     rb_raise(rb_eRuntimeError, "%s", message);
 }
 
 template<class F>
 VALUE wrap(F operation) {
-    VALUE result = TypedData_Wrap_Struct(tensor_class, &type, nullptr);
+    VALUE result = TypedData_Wrap_Struct(tensor_class, &type_descriptor, nullptr);
     return checked([&] {
         RTYPEDDATA_DATA(result) = new at::Tensor(operation());
         return result;
     });
 }
 
-template<bool ones>
-VALUE create(VALUE, VALUE shape) {
-    Check_Type(shape, T_ARRAY);
-    const long count = RARRAY_LEN(shape);
-    VALUE buffer = 0;
-    auto dims = ALLOCV_N(int64_t, buffer, count);
-    for (long i = 0; i < count; ++i) {
-        VALUE size = rb_ary_entry(shape, i);
-        if (!RB_INTEGER_TYPE_P(size)) rb_raise(rb_eTypeError, "Expected integer dimension");
-        dims[i] = NUM2LL(size);
-    }
-    VALUE result = wrap([&] {
-        at::IntArrayRef sizes(dims, count);
-        return ones ? at::ones(sizes) : at::zeros(sizes);
-    });
-    ALLOCV_END(buffer);
-    return result;
-}
+#include "dispatch.hpp"
+#include "blob.hpp"
 
 VALUE sizes(VALUE self) {
     auto& input = tensor(self);
@@ -70,7 +66,19 @@ VALUE sizes(VALUE self) {
 
 VALUE item(VALUE self) {
     auto& input = tensor(self);
-    return checked([&] { return DBL2NUM(input.item<double>()); });
+    return checked([&] {
+        auto scalar = input.item();
+        auto convert = [&]() -> VALUE {
+            if (scalar.isBoolean()) return scalar.toBool() ? Qtrue : Qfalse;
+            if (scalar.isIntegral(false)) return LL2NUM(scalar.toLong());
+            if (scalar.isComplex()) {
+                auto value = scalar.toComplexDouble();
+                return rb_complex_new(DBL2NUM(value.real()), DBL2NUM(value.imag()));
+            }
+            return DBL2NUM(scalar.toDouble());
+        };
+        return protect(convert);
+    });
 }
 
 #define UNARY(name) VALUE tensor_##name(VALUE self) { \
@@ -124,8 +132,8 @@ extern "C" void Init_native() {
     tensor_class = rb_define_class_under(mod, "Tensor", rb_cObject);
     rb_global_variable(&tensor_class);
     rb_undef_alloc_func(tensor_class);
-    rb_define_singleton_method(mod, "zeros", RUBY_METHOD_FUNC(create<false>), 1);
-    rb_define_singleton_method(mod, "ones", RUBY_METHOD_FUNC(create<true>), 1);
+    register_blobs(mod);
+    checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);
     rb_define_method(tensor_class, "sum", RUBY_METHOD_FUNC(tensor_sum), 0);
