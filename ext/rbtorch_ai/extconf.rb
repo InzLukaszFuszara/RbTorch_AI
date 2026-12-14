@@ -4,6 +4,23 @@ require 'mkmf'
 require 'shellwords'
 
 root = File.realpath(ENV.fetch('LIBTORCH'))
+if RUBY_PLATFORM.match?(/mswin|mingw/)
+  require_relative 'windows'
+
+  features = %w[cuda xpu python].select { |name| enable_config(name, false) }
+  begin
+    build = WindowsBuild.new(root, arch: RbConfig::CONFIG.fetch('arch'),
+                                   compiler: RbConfig::CONFIG.fetch('CXX'), features: features)
+  rescue ArgumentError => e
+    abort e.message
+  end
+  $INCFLAGS << " #{build.includes}"
+  $CXXFLAGS << " #{WindowsBuild::FLAGS.join(' ')}"
+  $LOCAL_LIBS << " #{build.libraries}"
+  create_makefile('rbtorch_ai/native')
+  exit
+end
+
 lib = File.join(root, 'lib').shellescape
 $INCFLAGS << " -isystem #{root.shellescape}/include"
 $INCFLAGS << " -isystem #{root.shellescape}/include/torch/csrc/api/include"

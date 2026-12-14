@@ -23,3 +23,5 @@
 * Od pre.3 sprawdzaj pozycję odbiorcy metod Tensor w tabeli tensor_overloads.tsv. Dla operatorów zachowuj semantykę Ruby dla == i !=, porównania elementowe mapuj na eq i ne. W testach widoków odróżniaj is_same od is_alias_of.
 * Od pre.4 rozróżniaj torch::load i torch::jit::load. Do testów TorchScript twórz lokalne modele w tools/inputs_reference.cpp. Nie wczytuj nieznanych archiwów. Sprawdzaj typy argumentów forward według schematu modelu i dokumentuj obsługiwane typy IValue.
 * Dla operatorów ze skalarem po lewej używaj at::operator z ATen/TensorOperators.h. Nie zamieniaj kolejności argumentów w odejmowaniu, dzieleniu i obliczaniu reszty.
+* Od 1.1 buduj natywny wariant Windows CPU przez MSVC x64, NMAKE i CRuby mswin64 z bibliotekami importowymi LibTorch Release. Nie mieszaj go z RubyInstaller MinGW. Utrzymuj sumy SHA-256 i wersje w tools/windows_dependencies.ps1 oraz BUILDING_WINDOWS.md.
+* Odróżniaj test konfiguracji od kompilacji na Windows. Odbiór wymaga sprawdzenia zainstalowanego rozszerzenia poza drzewem źródeł na Windows x64. Dla tej samej wersji kodu nie powtarzaj automatycznie testów.

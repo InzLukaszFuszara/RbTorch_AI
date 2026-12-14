@@ -1,12 +1,76 @@
-# Budowanie rbtorch_ai 1.0.0.pre.4 na Windows x64
+# Budowanie rbtorch_ai 1.1.0.pre.1 na Windows x64
 
-**Do uruchomienia gema użyj WSL 2 z Ubuntu 24.04.** Ruby, LibTorch i aplikacja działają
-wtedy wewnątrz Linuksa. Instalacja nie udostępnia rozszerzenia w RubyInstaller dla Windows.
+Wersja wstępna zawiera natywną konfigurację CPU. Wynik kompilacji sprawdź
+w zadaniu **Windows x64 MSVC** w PR. Alternatywną instalację w WSL opisano niżej.
 
-Natywna kompilacja gema 1.0.0.pre.4 na Windows jest nieobsługiwana.
-[extconf.rb](ext/rbtorch_ai/extconf.rb) używa flag GCC i linuksowego `rpath`.
-Oficjalne biblioteki LibTorch dla Windows korzystają z ABI MSVC, a typowy RubyInstaller
-z MinGW. Samo dodanie plików DLL do `PATH` nie zapewnia zgodności tych narzędzi.
+## Natywna instalacja w PowerShell 7
+
+| Składnik | Wariant |
+|---|---|
+| System | Windows x64, w CI Windows Server 2022 |
+| Ruby | CRuby 3.4.11, x64-mswin64_140 |
+| Kompilator | Visual Studio 2022, MSVC v143 x64, C++17, /MD, NMAKE, Windows SDK |
+| LibTorch | 2.8.0+cpu Windows x64 Release shared with dependencies |
+
+Zainstaluj narzędzia Visual Studio 2022 z pakietem **Desktop development with C++**,
+Git i PowerShell 7. RubyInstaller z MinGW używa innego ABI C++.
+Kompilacja natywna obsługuje CPU. Flagi cuda, xpu i python pozostają dostępne na Linuksie.
+
+W katalogu źródłowym z plikiem rbtorch_ai.gemspec uruchom PowerShell 7.
+Jeśli nie masz źródeł, pobierz je poleceniami
+
+```powershell
+git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
+Set-Location RbTorch_AI
+git fetch origin feature/1.1-windows
+git switch --detach FETCH_HEAD
+```
+
+Włącz środowisko x64. Skrypt zależności pobierze dwa archiwa do **nowego**
+katalogu i sprawdzi SHA-256 przed rozpakowaniem. Zachowaj katalog po instalacji.
+
+```powershell
+$vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+$vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+& "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+$sdk = Join-Path $HOME 'rbtorch-sdk'
+.\tools\windows_dependencies.ps1 -Destination $sdk
+Get-Command cl,nmake,ruby,gem
+ruby -v
+gem build rbtorch_ai.gemspec
+gem install --local --no-document .\rbtorch_ai-1.1.0.pre.1.gem
+```
+
+W kolejnych sesjach ustaw ścieżki do już rozpakowanych plików. Gem dodaje
+katalog lib do PATH bieżącego procesu przed załadowaniem rozszerzenia.
+Wskazuj tylko zaufany katalog z bibliotekami.
+
+```powershell
+$sdk = Join-Path $HOME 'rbtorch-sdk'
+$env:Path = "$sdk\ruby-3.4.11-x64-mswin64_140\bin;$env:Path"
+$env:LIBTORCH = Join-Path $sdk 'libtorch'
+ruby -rrbtorch_ai -e 'puts RbTorchAI.ones([2, 3]).sum.item'
+```
+
+Oczekiwany wynik to 6.0. [Workflow](.github/workflows/windows.yml) uruchamia
+test instalacji poza repozytorium i sprawdza pochodzenie native.so, obliczenia
+oraz gradient. Nie powtarzaj testu dla tego samego kodu.
+
+### Diagnostyka
+
+- Przy błędzie ABI sprawdź `ruby -v` i `Get-Command ruby -All`. Wybierz x64-mswin64.
+- Przy braku cl lub nmake ponownie włącz środowisko x64. Błąd C1083 może
+  oznaczać, że LIBTORCH wskazuje katalog nadrzędny zamiast katalogu z include i lib.
+- Przy LNK1104 lub LNK2019 sprawdź obecność torch.lib, torch_cpu.lib i c10.lib
+  w lib oraz zgodność wersji, architektury i konfiguracji Release.
+- Przy błędzie ładowania 126 sprawdź zależności przez `dumpbin /DEPENDENTS`
+  dla native.so i torch_cpu.dll oraz instalację Microsoft Visual C++ Redistributable x64.
+  Błąd 193 zwykle oznacza niezgodną architekturę. Sprawdź też inne kopie DLL w PATH.
+- Szczegóły kompilacji zapisuje RubyGems w gem_make.out w katalogu wskazanym po błędzie.
+
+## Alternatywa w WSL 2
+
+W tym wariancie Ruby, LibTorch i aplikacja działają w Ubuntu.
 
 ## 1. Zainstaluj WSL 2
 
@@ -62,13 +126,13 @@ przed budową ustaw `export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorc
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 1.0.0.pre.4 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
-W przeciwnym razie pobierz je z gałęzi zawierającej wersję 1.0.0.pre.4.
+Jeśli masz już źródła 1.1.0.pre.1 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
+W przeciwnym razie pobierz je z gałęzi zawierającej wersję 1.1.0.pre.1.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 cd RbTorch_AI
-git fetch origin feature/1.0-audit
+git fetch origin feature/1.1-windows
 git switch --detach FETCH_HEAD
 ```
 
@@ -76,38 +140,15 @@ Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompilu
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-1.0.0.pre.4.gem
+gem install --local --user-install --no-document rbtorch_ai-1.1.0.pre.1.gem
 ```
 
 ## 4. Sprawdź działanie
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 1.0.0.pre.4"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 1.1.0.pre.1"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Jeśli Ruby nie znajduje gema, sprawdź `which ruby gem`
 w Ubuntu. Obie ścieżki powinny wskazywać na narzędzia linuksowe.
 Dalszą diagnostykę opisuje [instrukcja dla Linuksa](BUILDING_LINUX.md#rozwiązywanie-problemów).
-
-## Opcjonalnie — natywny LibTorch dla projektów C++ w Windows
-
-Ten krok służy wyłącznie do pracy z C++ w MSVC poza WSL. Możesz go pominąć,
-jeżeli korzystasz z gema. Zainstaluj Visual Studio 2022 z narzędziami C++ dla
-aplikacji klasycznych, Windows SDK i CMake. W PowerShell pobierz pakiet
-**Windows x64 Release CPU** i sprawdź jego zawartość.
-
-```powershell
-$root = Join-Path $HOME 'pytorch-2.8.0-cpu'
-New-Item -ItemType Directory -Force -Path $root | Out-Null
-$zip = Join-Path $root 'libtorch.zip'
-$url = 'https://download.pytorch.org/libtorch/cpu/libtorch-win-shared-with-deps-2.8.0%2Bcpu.zip'
-Invoke-WebRequest -Uri $url -OutFile $zip
-Expand-Archive -Path $zip -DestinationPath $root
-$env:LIBTORCH = Join-Path $root 'libtorch'
-$env:Path = "$env:LIBTORCH\lib;$env:Path"
-Get-Item "$env:LIBTORCH\include\ATen\ATen.h", "$env:LIBTORCH\lib\torch.dll", "$env:LIBTORCH\lib\torch.lib"
-```
-
-Zmienne obowiązują w bieżącym PowerShell. Dla projektu CMake z `find_package(Torch REQUIRED)`
-ustaw `-DCMAKE_PREFIX_PATH="$env:LIBTORCH"` i buduj konfigurację Release x64.
-Dla konfiguracji Debug potrzebny jest odpowiadający jej pakiet LibTorch.
