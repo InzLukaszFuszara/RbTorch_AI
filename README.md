@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 1.0.0.pre.3 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
+Gem `rbtorch_ai` 1.0.0.pre.4 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-1.0.0.pre.3.gem
+gem install --local rbtorch_ai-1.0.0.pre.4.gem
 ```
 
 ```ruby
@@ -28,7 +28,7 @@ p indices.sum.item # 4
 
 ## Przygotowanie 1.0
 
-Wersja 1.0.0.pre.3 służy do weryfikacji zgodności z LibTorch 2.8.0.
+Wersja 1.0.0.pre.4 służy do weryfikacji zgodności z LibTorch 2.8.0.
 [Audyt sygnatur](audit/README.md) opisuje zakres sprawdzony i otwarte braki.
 
 ```ruby
@@ -51,8 +51,32 @@ flat = RbTorchAI::Nn::Utils.parameters_to_vector(layer.parameters)
 p flat.numel # 8
 ```
 
-Operatory arytmetyczne, bitowe i porównania przyjmują tensor po lewej
-stronie. Użyj `x.eq(y)` i `x.ne(y)` do porównań elementowych.
+Fabryka `tensor` przyjmuje skalar lub prostokątną tablicę wartości jednego
+typu. Dla liczb po lewej stronie Ruby używa `Tensor#coerce` tam, gdzie
+operator na to pozwala. Do porównań elementowych użyj `eq` i `ne`.
+
+```ruby
+x = RbTorchAI.tensor([[1.0, 2.0], [3.0, 4.0]], requires_grad: true)
+(5 - x).sum.backward
+p x.grad[0][0].item # -1.0
+bits = RbTorchAI.tensor([2, 3])
+mask = RbTorchAI::Scalar.new(1) & bits
+```
+
+`RbTorchAI::Jit.load` wczytuje **wyłącznie zaufane modele TorchScript**.
+Wczytanie obcego archiwum może prowadzić do wykonania kodu.
+Źródłem może być ścieżka lub binarny strumień z metodą read. Strumień
+jest wczytywany w całości. Model przyjmuje argumenty pozycyjne obsługiwane
+przez konwerter IValue. Wyniki typu tuple są zwracane jako tablice.
+Warianty z ExtraFilesMap i ReadAdapterInterface pozostają poza tym zakresem.
+
+```ruby
+model = RbTorchAI::Jit.load('model.pt', device: :cpu)
+model.eval
+result = model.forward(x)
+```
+
+
 Indeksowanie `x[i]` zwraca widok w pierwszym wymiarze.
 Metody `sym_*` odczytują wyłącznie konkretne wartości SymInt.
 

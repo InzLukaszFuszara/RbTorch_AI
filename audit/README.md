@@ -155,3 +155,24 @@ AUDIT_HEADERS="c10/xpu/XPUStream.h torch/xpu.h" \
   python3 tools/audit_api.py -isystem "$ONEAPI_INCLUDE" -isystem "$ONEAPI_INCLUDE/sycl" > xpu.tsv &&
   python3 tools/backend_delta.py xpu.tsv > audit/xpu-delta.tsv
 ```
+
+## Tworzenie tensorów i TorchScript w pre.4
+
+[Tabela inputs.tsv](inputs.tsv) podaje zakres każdego powiązania.
+Dla operatorów z lewym skalarem używamy klasy Scalar oraz protokołu
+coerce w miejscach obsługiwanych przez Ruby. Wywołania TorchScript
+korzystają z typów argumentów metody forward. Obsługa CUDA w pre.4
+obejmuje sprawdzenie rejestracji bez wywoływania funkcji urządzeń.
+
+Wzorce do nowych testów wygeneruj lokalnie z LibTorch 2.8.0 na CPU.
+Nie pobieraj archiwów modeli z niezaufanych źródeł.
+
+```bash
+export RBTORCH_INPUTS_REFERENCE="$(mktemp -d)"
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" \
+  tools/inputs_reference.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
+  -ltorch -ltorch_cpu -lc10 -o "$RBTORCH_INPUTS_REFERENCE/reference"
+"$RBTORCH_INPUTS_REFERENCE/reference" "$RBTORCH_INPUTS_REFERENCE/model.pt" "$RBTORCH_INPUTS_REFERENCE/values.pt"
+```
+
+W test/inputs_test.rb wybierz przez --name wyłącznie nowe przypadki.

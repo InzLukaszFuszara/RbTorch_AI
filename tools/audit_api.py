@@ -96,6 +96,8 @@ if __name__ == "__main__":
         factories = {(r["cpp"], r["type"]): r["ruby"] for r in csv.DictReader(data, delimiter="\t")}
     with open("audit/tensor_access.tsv") as data:
         access = {(r["cpp"], r["type"]): r["ruby"] for r in csv.DictReader(data, delimiter="\t")}
+    with open("audit/inputs.tsv") as data:
+        access.update({(r["cpp"], r["type"]): r["ruby"] for r in csv.DictReader(data, delimiter="\t")})
     with open("audit/overloads.tsv") as data:
         wrappers = {(r["cpp"], r["type"], r["header"], int(r["line"])): r["ruby"]
                     for r in csv.DictReader(data, delimiter="\t") if r["ruby"] != "-"}

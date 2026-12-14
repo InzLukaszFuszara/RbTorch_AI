@@ -5783,29 +5783,29 @@ at::ones_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::ScalarType>
 at::ones_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	ATen/ops/ones.h	58	RbTorchAI.ones_symint
 at::ones_symint_out	at::Tensor &(at::Tensor &, c10::SymIntArrayRef)	ATen/ops/ones.h	102	RbTorchAI.ones_symint_out
 at::ones_symint_outf	at::Tensor &(c10::SymIntArrayRef, at::Tensor &)	ATen/ops/ones.h	113	RbTorchAI.ones_symint_outf
-at::operator!=	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator!=	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#ne
 at::operator!=	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#ne
 at::operator!=	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#ne
 at::operator!=	bool (const Dimname &, const Dimname &)	ATen/core/Dimname.h	44	-
-at::operator%	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator%	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#%
 at::operator%	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#%
 at::operator%	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#%
-at::operator&	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator&	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#&
 at::operator&	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#&
 at::operator&	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#&
-at::operator*	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator*	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#*
 at::operator*	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#*
 at::operator*	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#*
-at::operator+	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator+	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#+
 at::operator+	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#+
 at::operator+	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#+
-at::operator-	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator-	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#-
 at::operator-	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#-
 at::operator-	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#-
-at::operator/	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator/	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#/
 at::operator/	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#/
 at::operator/	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#/
-at::operator<	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator<	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#<
 at::operator<	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#<
 at::operator<	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#<
 at::operator<<	std::ostream &(std::ostream &, at::BlasBackend)	ATen/BlasBackend.h	27	-
@@ -5816,23 +5816,23 @@ at::operator<<	std::ostream &(std::ostream &, const Dimname &)	ATen/core/Dimname
 at::operator<<	std::ostream &(std::ostream &, const Range &)	ATen/core/Range.h	23	-
 at::operator<<	std::ostream &(std::ostream &, const Tensor &)	ATen/core/Formatting.h	21	-
 at::operator<<	std::ostream &(std::ostream &, const TensorGeometryArg &)	ATen/TensorUtils.h	71	-
-at::operator<=	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator<=	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#<=
 at::operator<=	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#<=
 at::operator<=	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#<=
-at::operator==	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator==	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#eq
 at::operator==	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#eq
 at::operator==	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#eq
 at::operator==	bool (const Dimname &, const Dimname &)	ATen/core/Dimname.h	40	-
-at::operator>	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator>	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#>
 at::operator>	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#>
 at::operator>	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#>
-at::operator>=	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator>=	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#>=
 at::operator>=	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#>=
 at::operator>=	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#>=
-at::operator^	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator^	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#^
 at::operator^	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#^
 at::operator^	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#^
-at::operator|	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	-
+at::operator|	Tensor (const Scalar &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Scalar#|
 at::operator|	Tensor (const Tensor &, const Scalar &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#|
 at::operator|	Tensor (const Tensor &, const Tensor &)	ATen/TensorOperators.h	47	RbTorchAI::Tensor#|
 at::orgqr	at::Tensor (const at::Tensor &, const at::Tensor &)	ATen/ops/orgqr.h	27	RbTorchAI.orgqr
@@ -12872,12 +12872,12 @@ torch::class_::def_readwrite	class_<CurClass> &(const std::string &, T CurClass:
 torch::class_::def_static	class_<CurClass> &(std::string, Func, std::string)	torch/custom_class.h	171	RbTorchAI::Class_#def_static
 torch::count_tensors	size_t (Args &&...)	torch/csrc/utils/variadic.h	28	-
 torch::count_variables	size_t (Args &&...)	torch/csrc/utils/variadic.h	43	-
-torch::cuda::cudnn_is_available	bool ()	torch/csrc/api/include/torch/cuda.h	17	-
+torch::cuda::cudnn_is_available	bool ()	torch/csrc/api/include/torch/cuda.h	17	RbTorchAI::Cuda.cudnn_is_available
 torch::cuda::device_count	c10::DeviceIndex ()	torch/csrc/api/include/torch/cuda.h	11	RbTorchAI::Cuda.device_count
-torch::cuda::is_available	bool ()	torch/csrc/api/include/torch/cuda.h	14	-
-torch::cuda::manual_seed	void (uint64_t)	torch/csrc/api/include/torch/cuda.h	20	-
-torch::cuda::manual_seed_all	void (uint64_t)	torch/csrc/api/include/torch/cuda.h	23	-
-torch::cuda::synchronize	void (int64_t)	torch/csrc/api/include/torch/cuda.h	26	-
+torch::cuda::is_available	bool ()	torch/csrc/api/include/torch/cuda.h	14	RbTorchAI::Cuda.is_available
+torch::cuda::manual_seed	void (uint64_t)	torch/csrc/api/include/torch/cuda.h	20	RbTorchAI::Cuda.manual_seed
+torch::cuda::manual_seed_all	void (uint64_t)	torch/csrc/api/include/torch/cuda.h	23	RbTorchAI::Cuda.manual_seed_all
+torch::cuda::synchronize	void (int64_t)	torch/csrc/api/include/torch/cuda.h	26	RbTorchAI::Cuda.synchronize
 torch::customClassSchemasForBCCheck	std::vector<c10::FunctionSchema> ()	torch/custom_class_detail.h	235	-
 torch::data::DataLoaderBase::DataLoaderBase<Dataset, Batch, BatchRequest>	void (DataLoaderOptions, std::unique_ptr<Dataset>)	torch/csrc/api/include/torch/data/dataloader/base.h	33	-
 torch::data::DataLoaderBase::begin	Iterator<Batch> ()	torch/csrc/api/include/torch/data/dataloader/base.h	60	RbTorchAI::Data::DataLoaderBase#begin
@@ -13940,7 +13940,7 @@ torch::jit::Module::_save_for_mobile	void (const std::string &, const ExtraFiles
 torch::jit::Module::_save_for_mobile	void (std::ostream &, const ExtraFilesMap &, bool, bool) const	torch/csrc/jit/api/module.h	227	-
 torch::jit::Module::apply	void (const std::function<void (Module &)> &)	torch/csrc/jit/api/module.h	155	-
 torch::jit::Module::attributes	attribute_list (bool) const	torch/csrc/jit/api/module.h	170	-
-torch::jit::Module::buffers	buffer_list (bool) const	torch/csrc/jit/api/module.h	157	-
+torch::jit::Module::buffers	buffer_list (bool) const	torch/csrc/jit/api/module.h	157	RbTorchAI::Jit::Module#buffers
 torch::jit::Module::children	module_list () const	torch/csrc/jit/api/module.h	160	-
 torch::jit::Module::clone	Module (bool) const	torch/csrc/jit/api/module.h	247	-
 torch::jit::Module::clone	Module (bool, const std::unordered_set<std::string> &, const std::unordered_set<std::string> &) const	torch/csrc/jit/api/module.h	254	-
@@ -13951,10 +13951,10 @@ torch::jit::Module::create_class	IValue (const c10::QualifiedName &, Types &&...
 torch::jit::Module::deepcopy	Module (std::optional<at::Device>) const	torch/csrc/jit/api/module.h	241	-
 torch::jit::Module::dump	void (bool, bool, bool) const	torch/csrc/jit/api/module.h	173	-
 torch::jit::Module::dump_to_str	std::string (bool, bool, bool) const	torch/csrc/jit/api/module.h	178	-
-torch::jit::Module::eval	void ()	torch/csrc/jit/api/module.h	187	-
-torch::jit::Module::forward	IValue (std::vector<IValue>, const Kwargs &)	torch/csrc/jit/api/module.h	115	-
+torch::jit::Module::eval	void ()	torch/csrc/jit/api/module.h	187	RbTorchAI::Jit::Module#eval
+torch::jit::Module::forward	IValue (std::vector<IValue>, const Kwargs &)	torch/csrc/jit/api/module.h	115	RbTorchAI::Jit::Module#forward
 torch::jit::Module::is_optimized	bool () const	torch/csrc/jit/api/module.h	108	-
-torch::jit::Module::is_training	bool () const	torch/csrc/jit/api/module.h	191	-
+torch::jit::Module::is_training	bool () const	torch/csrc/jit/api/module.h	191	RbTorchAI::Jit::Module#is_training
 torch::jit::Module::modules	module_list () const	torch/csrc/jit/api/module.h	162	-
 torch::jit::Module::named_attributes	named_attribute_list (bool) const	torch/csrc/jit/api/module.h	171	-
 torch::jit::Module::named_buffers	named_buffer_list (bool) const	torch/csrc/jit/api/module.h	158	-
@@ -13965,13 +13965,13 @@ torch::jit::Module::operator()	IValue (std::vector<IValue>)	torch/csrc/jit/api/m
 torch::jit::Module::operator=	Module &(Module &&) noexcept	torch/csrc/jit/api/module.h	94	-
 torch::jit::Module::operator=	Module &(const Module &)	torch/csrc/jit/api/module.h	92	-
 torch::jit::Module::operator==	bool (const Module &) const noexcept	torch/csrc/jit/api/module.h	270	-
-torch::jit::Module::parameters	parameter_list (bool) const	torch/csrc/jit/api/module.h	166	-
+torch::jit::Module::parameters	parameter_list (bool) const	torch/csrc/jit/api/module.h	166	RbTorchAI::Jit::Module#parameters
 torch::jit::Module::register_attribute	void (const std::string &, const TypePtr &, IValue, bool, bool)	torch/csrc/jit/api/module.h	140	-
 torch::jit::Module::register_buffer	void (const std::string &, at::Tensor)	torch/csrc/jit/api/module.h	123	-
 torch::jit::Module::register_module	void (const std::string &, const Module &)	torch/csrc/jit/api/module.h	150	-
 torch::jit::Module::register_parameter	void (const std::string &, at::Tensor, bool)	torch/csrc/jit/api/module.h	131	-
 torch::jit::Module::retrieve_traced_inputs	c10::Dict<std::string, c10::impl::GenericList> () const	torch/csrc/jit/api/module.h	297	-
-torch::jit::Module::save	void (const std::string &, const ExtraFilesMap &) const	torch/csrc/jit/api/module.h	223	-
+torch::jit::Module::save	void (const std::string &, const ExtraFilesMap &) const	torch/csrc/jit/api/module.h	223	RbTorchAI::Jit::Module#save
 torch::jit::Module::save	void (std::ostream &, const ExtraFilesMap &) const	torch/csrc/jit/api/module.h	219	-
 torch::jit::Module::set_delete_memory	void (std::shared_ptr<char>)	torch/csrc/jit/api/module.h	274	-
 torch::jit::Module::set_optimized	void (bool)	torch/csrc/jit/api/module.h	102	-
@@ -13979,7 +13979,7 @@ torch::jit::Module::store_traced_inputs	void (const std::string &, std::vector<I
 torch::jit::Module::to	void (at::Device, at::ScalarType, bool)	torch/csrc/jit/api/module.h	201	-
 torch::jit::Module::to	void (at::Device, bool)	torch/csrc/jit/api/module.h	217	-
 torch::jit::Module::to	void (at::ScalarType, bool)	torch/csrc/jit/api/module.h	209	-
-torch::jit::Module::train	void (bool)	torch/csrc/jit/api/module.h	184	-
+torch::jit::Module::train	void (bool)	torch/csrc/jit/api/module.h	184	RbTorchAI::Jit::Module#train
 torch::jit::Module::~Module	void ()	torch/csrc/jit/api/module.h	100	-
 torch::jit::ModuleInstanceInfo::ModuleInstanceInfo	void () noexcept	torch/csrc/jit/ir/scope.h	74	-
 torch::jit::ModuleInstanceInfo::ModuleInstanceInfo	void (c10::ClassTypePtr, std::string)	torch/csrc/jit/ir/scope.h	75	-
@@ -14668,9 +14668,9 @@ torch::jit::last	at::ArrayRef<IValue> (const Stack &, size_t)	ATen/core/stack.h	
 torch::jit::last	at::ArrayRef<IValue> (const Stack *, size_t)	ATen/core/stack.h	94	-
 torch::jit::lastExecutedOptimizedGraph	std::shared_ptr<Graph> ()	torch/csrc/jit/runtime/graph_executor.h	112	-
 torch::jit::load	Module (const std::string &, std::optional<c10::Device>, ExtraFilesMap &, bool)	torch/csrc/jit/serialization/import.h	99	-
-torch::jit::load	Module (const std::string &, std::optional<c10::Device>, bool)	torch/csrc/jit/serialization/import.h	94	-
+torch::jit::load	Module (const std::string &, std::optional<c10::Device>, bool)	torch/csrc/jit/serialization/import.h	94	RbTorchAI::Jit.load
 torch::jit::load	Module (std::istream &, std::optional<c10::Device>, ExtraFilesMap &, bool)	torch/csrc/jit/serialization/import.h	83	-
-torch::jit::load	Module (std::istream &, std::optional<c10::Device>, bool)	torch/csrc/jit/serialization/import.h	78	-
+torch::jit::load	Module (std::istream &, std::optional<c10::Device>, bool)	torch/csrc/jit/serialization/import.h	78	RbTorchAI::Jit.load
 torch::jit::load	Module (std::shared_ptr<caffe2::serialize::ReadAdapterInterface>, std::optional<c10::Device>, ExtraFilesMap &, bool)	torch/csrc/jit/serialization/import.h	115	-
 torch::jit::load	Module (std::shared_ptr<caffe2::serialize::ReadAdapterInterface>, std::optional<c10::Device>, bool)	torch/csrc/jit/serialization/import.h	110	-
 torch::jit::load_jit_module_from_file	Module (const std::string &, ExtraFilesMap &, std::optional<at::Device>)	torch/csrc/jit/serialization/import.h	133	-
@@ -17989,7 +17989,7 @@ torch::stable::Tensor::operator=	Tensor &(const Tensor &)	torch/csrc/stable/tens
 torch::stable::Tensor::size	int64_t (int64_t) const	torch/csrc/stable/tensor.h	115	RbTorchAI::Stable::Tensor#size
 torch::stable::Tensor::stride	int64_t (int64_t) const	torch/csrc/stable/tensor.h	94	RbTorchAI::Stable::Tensor#stride
 torch::stable::Tensor::~Tensor	void ()	torch/csrc/stable/tensor.h	54	-
-torch::tensor	at::Tensor (detail::TensorDataContainer, const at::TensorOptions &)	torch/csrc/autograd/generated/variable_factories.h	141	-
+torch::tensor	at::Tensor (detail::TensorDataContainer, const at::TensorOptions &)	torch/csrc/autograd/generated/variable_factories.h	141	RbTorchAI.tensor
 torch::torch_dispatch_mode::StashTorchDispatchModeGuard::StashTorchDispatchModeGuard	void ()	torch/csrc/utils/torch_dispatch_mode.h	9	-
 torch::torch_dispatch_mode::StashTorchDispatchModeGuard::get_cur_mode	const std::shared_ptr<c10::impl::PyObject_TorchDispatchMode> &()	torch/csrc/utils/torch_dispatch_mode.h	37	-
 torch::torch_dispatch_mode::StashTorchDispatchModeGuard::~StashTorchDispatchModeGuard	void ()	torch/csrc/utils/torch_dispatch_mode.h	21	-
