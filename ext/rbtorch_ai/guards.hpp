@@ -153,8 +153,8 @@ void define_scope(VALUE* slot, VALUE parent, const char* name, std::initializer_
 void register_scopes(VALUE mod, VALUE core) {
     define_scope(&no_grad, mod, "NoGradGuard", {});
     define_scope(&inference, mod, "InferenceMode", {});
-    rb_define_singleton_method(inference, "is_enabled", RUBY_METHOD_FUNC(
-        +[](VALUE) -> VALUE { return c10::InferenceMode::is_enabled() ? Qtrue : Qfalse; }), 0);
+    VALUE (*enabled)(VALUE) = [](VALUE) -> VALUE { return c10::InferenceMode::is_enabled() ? Qtrue : Qfalse; };
+    rb_define_singleton_method(inference, "is_enabled", RUBY_METHOD_FUNC(enabled), 0);
     define_scope(&device_guard, core, "DeviceGuard",
                  {"current_device", "original_device", "reset_device", "set_index"});
     define_scope(&optional_device_guard, core, "OptionalDeviceGuard",

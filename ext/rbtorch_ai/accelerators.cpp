@@ -312,8 +312,8 @@ void register_accelerators(VALUE mod, VALUE core, VALUE tensors) {
     cuda_stream = rb_const_get(cuda_ns, rb_intern("CUDAStream"));
     xpu_stream = rb_define_class_under(xpu_ns, "XPUStream", base);
     for (auto slot : {&base, &cuda_stream, &xpu_stream, &cuda_ns}) rb_global_variable(slot);
-    rb_define_method(tensors, "is_cuda", RUBY_METHOD_FUNC(
-        +[](VALUE self) -> VALUE { return flag(tensor(self).is_cuda()); }), 0);
+    VALUE (*is_cuda)(VALUE) = [](VALUE self) -> VALUE { return flag(tensor(self).is_cuda()); };
+    rb_define_method(tensors, "is_cuda", RUBY_METHOD_FUNC(is_cuda), 0);
     rb_define_singleton_method(base, "new", RUBY_METHOD_FUNC(make_stream), 1);
     rb_define_singleton_method(base, "unpack3", RUBY_METHOD_FUNC(unpack_stream), 3);
     rb_define_method(base, "==", RUBY_METHOD_FUNC(equal), 1);

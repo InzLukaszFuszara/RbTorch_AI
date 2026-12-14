@@ -120,8 +120,10 @@ void register_values(VALUE mod, VALUE core) {
     rb_define_method(device_class, "set_index", RUBY_METHOD_FUNC(set_index), 1);
     for (auto name : {"index", "type", "str"})
         rb_define_method(device_class, name, RUBY_METHOD_FUNC(device_read), 0);
-#define DEVICE_TEST(name) rb_define_method(device_class, #name, RUBY_METHOD_FUNC( \
-    +[](VALUE self) -> VALUE { return device_ref(self).name() ? Qtrue : Qfalse; }), 0)
+#define DEVICE_TEST(name) do { \
+    VALUE (*callback)(VALUE) = [](VALUE self) -> VALUE { return device_ref(self).name() ? Qtrue : Qfalse; }; \
+    rb_define_method(device_class, #name, RUBY_METHOD_FUNC(callback), 0); \
+    } while (false)
     DEVICE_TEST(has_index);
     DEVICE_TEST(is_cpu);
     DEVICE_TEST(is_cuda);

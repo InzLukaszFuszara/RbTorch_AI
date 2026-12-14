@@ -4,7 +4,7 @@
 class WindowsBuild
   LIBRARIES = %w[torch torch_cpu c10].freeze
   HEADERS = %w[include/ATen/ATen.h include/torch/csrc/api/include/torch/torch.h].freeze
-  FLAGS = %w[/std:c++17 /EHsc /bigobj /utf-8 /MD /DNOMINMAX /Zc:__cplusplus].freeze
+  FLAGS = %w[/std:c++17 /EHsc /bigobj /utf-8 /MD /DNOMINMAX /Zc:__cplusplus /Zc:preprocessor /wd4251 /wd4275].freeze
 
   def initialize(root, arch:, compiler:, features: [])
     raise ArgumentError, 'Use x64-mswin64 Ruby with MSVC, not MinGW' unless arch.match?(/\Ax64-mswin64/) &&

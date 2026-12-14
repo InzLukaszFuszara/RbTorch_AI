@@ -335,14 +335,20 @@ void bind_tensor(VALUE klass) {
                       "output_nr","retain_grad"})
         rb_define_method(klass, name, RUBY_METHOD_FUNC(tensor_value), 0);
     rb_define_method(klass, "is_contiguous", RUBY_METHOD_FUNC(contiguous), -1);
-#define PROPERTY(name) rb_define_method(klass, #name, RUBY_METHOD_FUNC(+[](VALUE self) -> VALUE { \
+#define PROPERTY(name) do { \
+    VALUE (*callback)(VALUE) = [](VALUE self) -> VALUE { \
     return checked([&] { auto& t = tensor(self); TORCH_CHECK(t.defined(), "Undefined tensor"); \
-                         return flag(t.name()); }); }), 0)
+                         return flag(t.name()); }); }; \
+    rb_define_method(klass, #name, RUBY_METHOD_FUNC(callback), 0); \
+    } while (false)
     for (auto name : {"sym_size", "sym_stride", "set_requires_grad", "is_same", "is_alias_of", "[]"})
         rb_define_method(klass, name, RUBY_METHOD_FUNC(tensor_argument), 1);
-#define TENSOR_RESULT(name) rb_define_method(klass, #name, RUBY_METHOD_FUNC(+[](VALUE self) -> VALUE { \
+#define TENSOR_RESULT(name) do { \
+    VALUE (*callback)(VALUE) = [](VALUE self) -> VALUE { \
     return wrap([&] { auto& t = tensor(self); TORCH_CHECK(t.defined(), "Undefined tensor"); \
-                       return t.name(); }); }), 0)
+                       return t.name(); }); }; \
+    rb_define_method(klass, #name, RUBY_METHOD_FUNC(callback), 0); \
+    } while (false)
     TENSOR_RESULT(cpu);
     TENSOR_RESULT(conj);
     TENSOR_RESULT(tensor_data);
