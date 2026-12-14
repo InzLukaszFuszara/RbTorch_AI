@@ -1,0 +1,43 @@
+name: LibTorch Windows API inventory
+on:
+  push:
+    branches: [feature/1.2-audit]
+    paths:
+      - 'tools/scan_profile.py'
+      - '.github/workflows/api-inventory.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  inventory:
+    runs-on: windows-2022
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Extract declarations from the Windows distribution
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $vs = & $vswhere -latest -products '*' -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath
+          & "$vs\Common7\Tools\Launch-VsDevShell.ps1" -Arch amd64 -HostArch amd64 -SkipAutomaticLocation
+          .\tools\windows_dependencies.ps1 -Destination "$env:RUNNER_TEMP\rbtorch-sdk"
+          $PSNativeCommandUseErrorActionPreference = $true
+          python -m pip install libclang==18.1.1
+          $env:CLANG_RESOURCE_DIR = clang -print-resource-dir
+          $env:LIBCLANG = python -c "from clang.cindex import Config; print(Config.library_path + '/libclang.dll')"
+          $includes = $env:INCLUDE.Split(';') | Where-Object { $_ } | ForEach-Object { "-I$_" }
+          python -X utf8 tools/scan_profile.py windows -fms-compatibility-version=19.44 -D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH -DNOMINMAX @includes > windows.tsv
+          Get-FileHash windows.tsv
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-2.8.0
+          path: windows.tsv
+          if-no-files-found: error
