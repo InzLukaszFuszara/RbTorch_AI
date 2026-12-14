@@ -112,7 +112,7 @@ c10::TypePtr common_type(const std::vector<Box>& items) {
         return c10::TensorType::get();
     if (std::any_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor(); }) &&
         std::all_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor() || b.isNone(); }))
-        return c10::OptionalType::ofTensor();
+        return c10::getTypePtr<std::optional<at::Tensor>>();
     auto type = items.front().type();
     for (const auto& item : items)
         if (*item.type() != *type) return c10::AnyType::get();

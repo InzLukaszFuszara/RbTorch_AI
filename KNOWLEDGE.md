@@ -31,4 +31,4 @@
 * Rozróżniaj brak opcji od false. Rozwijaj TensorOptions tylko w obsługiwanych fabrykach. Na Windows uruchamiaj test nowego zakresu poza katalogiem źródeł.
 * Po zmianach c10 uruchamiaj generator tools/c10_coverage.py. Dopasowanie nazwy nie dowodzi zgodności przeciążenia. Nowe nagłówki zapisuj osobno od zamrożonej podstawy 1.2.
 * Przed pobraniem węzła SymInt lub SymBool sprawdź is_heap_allocated. Przenoś własność przez c10::SymNode. Nie wymuszaj liczby całkowitej dla wymiaru nieregularnego. Zachowuj nil i false jako osobne wyniki.
-* Do list Tensor?[] stosuj c10::OptionalType::ofTensor(). Dla skalarów o ograniczonej precyzji konwertuj wartość przez odpowiedni typ LibTorch przed zwróceniem Ruby Float lub Complex.
+* Do list Tensor?[] stosuj c10::getTypePtr<std::optional<at::Tensor>>() jak w IValue::isOptionalTensorList(). Dla skalarów o ograniczonej precyzji konwertuj wartość przez odpowiedni typ LibTorch przed zwróceniem Ruby Float lub Complex.
