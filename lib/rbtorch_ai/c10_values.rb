@@ -149,6 +149,126 @@ module RbTorchAI
   # Konwersje skalarów LibTorch.
   class Scalar
     ##
+    # :method: to_byte
+    #
+    # Odpowiednik c10::Scalar::toByte.
+
+    ##
+    # :method: to_char
+    #
+    # Odpowiednik c10::Scalar::toChar.
+
+    ##
+    # :method: to_short
+    #
+    # Odpowiednik c10::Scalar::toShort.
+
+    ##
+    # :method: to_int
+    #
+    # Odpowiednik c10::Scalar::toInt.
+
+    ##
+    # :method: to_uint16
+    #
+    # Odpowiednik c10::Scalar::toUInt16.
+
+    ##
+    # :method: to_uint32
+    #
+    # Odpowiednik c10::Scalar::toUInt32.
+
+    ##
+    # :method: to_uint64
+    #
+    # Odpowiednik c10::Scalar::toUInt64.
+
+    ##
+    # :method: to_float
+    #
+    # Odpowiednik c10::Scalar::toFloat.
+
+    ##
+    # :method: to_half
+    #
+    # Odpowiednik c10::Scalar::toHalf.
+
+    ##
+    # :method: to_bfloat16
+    #
+    # Odpowiednik c10::Scalar::toBFloat16.
+
+    ##
+    # :method: to_float8_e4m3fn
+    #
+    # Odpowiednik c10::Scalar::toFloat8_e4m3fn.
+
+    ##
+    # :method: to_float8_e4m3fnuz
+    #
+    # Odpowiednik c10::Scalar::toFloat8_e4m3fnuz.
+
+    ##
+    # :method: to_float8_e5m2
+    #
+    # Odpowiednik c10::Scalar::toFloat8_e5m2.
+
+    ##
+    # :method: to_float8_e5m2fnuz
+    #
+    # Odpowiednik c10::Scalar::toFloat8_e5m2fnuz.
+
+    ##
+    # :method: to_float8_e8m0fnu
+    #
+    # Odpowiednik c10::Scalar::toFloat8_e8m0fnu.
+
+    ##
+    # :method: is_sym_int
+    #
+    # Odpowiednik c10::Scalar::isSymInt.
+
+    ##
+    # :method: to_sym_int
+    #
+    # Odpowiednik c10::Scalar::toSymInt.
+
+    ##
+    # :method: is_sym_float
+    #
+    # Odpowiednik c10::Scalar::isSymFloat.
+
+    ##
+    # :method: to_sym_float
+    #
+    # Odpowiednik c10::Scalar::toSymFloat.
+
+    ##
+    # :method: is_sym_bool
+    #
+    # Odpowiednik c10::Scalar::isSymBool.
+
+    ##
+    # :method: to_sym_bool
+    #
+    # Odpowiednik c10::Scalar::toSymBool.
+
+    ##
+    # :method: to_complex_float
+    #
+    # Odpowiednik c10::Scalar::toComplexFloat.
+
+    ##
+    # :method: to_complex_half
+    #
+    # Odpowiednik c10::Scalar::toComplexHalf.
+
+    ##
+    # :method: type
+    #
+    # Odpowiednik c10::Scalar::type.
+
+    ##
     # :method: is_boolean
     #
     # Odpowiednik c10::Scalar::isBoolean.
@@ -689,6 +809,21 @@ module RbTorchAI
     # Wartość SymInt.
     class SymInt
       ##
+      # :method: min
+      #
+      # Odpowiednik c10::SymInt::min.
+
+      ##
+      # :method: max
+      #
+      # Odpowiednik c10::SymInt::max.
+
+      ##
+      # :method: is_same
+      #
+      # Odpowiednik c10::SymInt::is_same.
+
+      ##
       # :singleton-method: new
       #
       # Przyjmuje wartość Ruby lub węzeł zgodnego typu.
@@ -756,6 +891,41 @@ module RbTorchAI
 
     # Wartość SymFloat.
     class SymFloat
+      ##
+      # :method: min
+      #
+      # Odpowiednik c10::SymFloat::min.
+
+      ##
+      # :method: max
+      #
+      # Odpowiednik c10::SymFloat::max.
+
+      ##
+      # :method: +
+      #
+      # Odpowiednik c10::SymFloat::operator+.
+
+      ##
+      # :method: -
+      #
+      # Odpowiednik c10::SymFloat::operator-.
+
+      ##
+      # :method: *
+      #
+      # Odpowiednik c10::SymFloat::operator*.
+
+      ##
+      # :method: /
+      #
+      # Odpowiednik c10::SymFloat::operator/.
+
+      ##
+      # :method: sqrt
+      #
+      # Odpowiednik c10::SymFloat::sqrt.
+
       ##
       # :singleton-method: new
       #

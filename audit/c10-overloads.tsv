@@ -1471,40 +1471,40 @@ b13d1dc9d7a950dcefd5	c10::Scalar::isBoolean	bool () const	cpu,windows,cuda,xpu,p
 c0059516799074c2568a	c10::Scalar::isFloatingPoint	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 c5d395feb852894687ba	c10::Scalar::isIntegral	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 4bf8a754dc9e90c95eab	c10::Scalar::isIntegral	bool (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4966444f2923ecdb2c74	c10::Scalar::isSymBool	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a65728c4ca5d3a421d2a	c10::Scalar::isSymFloat	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-10e5b504760d4bd5d7fb	c10::Scalar::isSymInt	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4966444f2923ecdb2c74	c10::Scalar::isSymBool	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#is_sym_bool	candidate
+a65728c4ca5d3a421d2a	c10::Scalar::isSymFloat	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#is_sym_float	candidate
+10e5b504760d4bd5d7fb	c10::Scalar::isSymInt	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#is_sym_int	candidate
 b5dd96077da9ab531cbf	c10::Scalar::isSymbolic	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#is_symbolic	candidate
 566de4189314c846f46b	c10::Scalar::log	Scalar () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#log	candidate
 74bbf4913066dafc9e41	c10::Scalar::operator-	Scalar () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#-@	candidate
 7a25a63b288cd96caaaa	c10::Scalar::operator=	Scalar &(Scalar &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 581b4f508e83bcaac812	c10::Scalar::operator=	Scalar &(const Scalar &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 963cec1aac2e05b7b323	c10::Scalar::to	T () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-750a674522a30859b3a0	c10::Scalar::toBFloat16	at::BFloat16 () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+750a674522a30859b3a0	c10::Scalar::toBFloat16	at::BFloat16 () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_bfloat16	candidate
 2f004f5c3c537eda72c8	c10::Scalar::toBool	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_bool	candidate
-29c831972e80696dcb84	c10::Scalar::toByte	uint8_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-61cba1ba7647d1c98f30	c10::Scalar::toChar	int8_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+29c831972e80696dcb84	c10::Scalar::toByte	uint8_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_byte	candidate
+61cba1ba7647d1c98f30	c10::Scalar::toChar	int8_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_char	candidate
 2ffff0ec16b1aaef49ba	c10::Scalar::toComplexDouble	c10::complex<double> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_complex_double	candidate
-84cefd89a4261e991ae9	c10::Scalar::toComplexFloat	c10::complex<float> () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b69302ff740a6ef78957	c10::Scalar::toComplexHalf	c10::complex<c10::Half> () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+84cefd89a4261e991ae9	c10::Scalar::toComplexFloat	c10::complex<float> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_complex_float	candidate
+b69302ff740a6ef78957	c10::Scalar::toComplexHalf	c10::complex<c10::Half> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_complex_half	candidate
 530ca1add6e5c7263260	c10::Scalar::toDouble	double () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_double	candidate
-e52279c711176373f937	c10::Scalar::toFloat	float () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3248cbfc388c7822c8b8	c10::Scalar::toFloat8_e4m3fn	at::Float8_e4m3fn () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-914d1c7cb6c7f60aec45	c10::Scalar::toFloat8_e4m3fnuz	at::Float8_e4m3fnuz () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-fbb83ad2b5745217ea2e	c10::Scalar::toFloat8_e5m2	at::Float8_e5m2 () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a3a96525b8ebd05114f9	c10::Scalar::toFloat8_e5m2fnuz	at::Float8_e5m2fnuz () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-bbd04ffdac369d3c8303	c10::Scalar::toFloat8_e8m0fnu	at::Float8_e8m0fnu () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-0c433920a8a471c15b87	c10::Scalar::toHalf	at::Half () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c3779b0fa670d193e435	c10::Scalar::toInt	int () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+e52279c711176373f937	c10::Scalar::toFloat	float () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_float	candidate
+3248cbfc388c7822c8b8	c10::Scalar::toFloat8_e4m3fn	at::Float8_e4m3fn () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_float8_e4m3fn	candidate
+914d1c7cb6c7f60aec45	c10::Scalar::toFloat8_e4m3fnuz	at::Float8_e4m3fnuz () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_float8_e4m3fnuz	candidate
+fbb83ad2b5745217ea2e	c10::Scalar::toFloat8_e5m2	at::Float8_e5m2 () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_float8_e5m2	candidate
+a3a96525b8ebd05114f9	c10::Scalar::toFloat8_e5m2fnuz	at::Float8_e5m2fnuz () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_float8_e5m2fnuz	candidate
+bbd04ffdac369d3c8303	c10::Scalar::toFloat8_e8m0fnu	at::Float8_e8m0fnu () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_float8_e8m0fnu	candidate
+0c433920a8a471c15b87	c10::Scalar::toHalf	at::Half () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_half	candidate
+c3779b0fa670d193e435	c10::Scalar::toInt	int () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_int	candidate
 1d5a916f6b8916fad8ad	c10::Scalar::toLong	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_long	candidate
-b437fc4bc00464ab45dc	c10::Scalar::toShort	int16_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-0e64d9ad1314c7929590	c10::Scalar::toSymBool	SymBool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2209a4f55c0d4f99c702	c10::Scalar::toSymFloat	SymFloat () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5df7ca38670e5e302cde	c10::Scalar::toSymInt	SymInt () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-0456b20f50559587df4f	c10::Scalar::toUInt16	uint16_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3a4bfe48cc1706ee6e2e	c10::Scalar::toUInt32	uint32_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8ec977e248f5a5821476	c10::Scalar::toUInt64	uint64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-be09bde7b9cd9cd736f8	c10::Scalar::type	ScalarType () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+b437fc4bc00464ab45dc	c10::Scalar::toShort	int16_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_short	candidate
+0e64d9ad1314c7929590	c10::Scalar::toSymBool	SymBool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_sym_bool	candidate
+2209a4f55c0d4f99c702	c10::Scalar::toSymFloat	SymFloat () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_sym_float	candidate
+5df7ca38670e5e302cde	c10::Scalar::toSymInt	SymInt () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_sym_int	candidate
+0456b20f50559587df4f	c10::Scalar::toUInt16	uint16_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_uint16	candidate
+3a4bfe48cc1706ee6e2e	c10::Scalar::toUInt32	uint32_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_uint32	candidate
+8ec977e248f5a5821476	c10::Scalar::toUInt64	uint64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#to_uint64	candidate
+be09bde7b9cd9cd736f8	c10::Scalar::type	ScalarType () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Scalar#type	candidate
 9bdebb3f3ae51ae6042c	c10::Scalar::~Scalar	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 1111ca7b1688bec83efd	c10::ScalarTypeType::get	ScalarTypeTypePtr ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 1ba4d9a495778fd4dde6	c10::ScalarTypeType::str	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -1753,20 +1753,20 @@ c92d3aaf265672ff8246	c10::SymFloat::as_float_unchecked	double () const	cpu,windo
 cd426d2b2d21b0eb1db8	c10::SymFloat::guard_float	double (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b07c8231af330ceb143f	c10::SymFloat::has_hint	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#has_hint	candidate
 9a1e0a38efce1078806a	c10::SymFloat::is_symbolic	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#is_symbolic	candidate
-0aaaf55374bfb9c20b12	c10::SymFloat::max	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-1139c0196ed463be6f9b	c10::SymFloat::min	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+0aaaf55374bfb9c20b12	c10::SymFloat::max	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#max	candidate
+1139c0196ed463be6f9b	c10::SymFloat::min	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#min	candidate
 5757f220b428dc08c976	c10::SymFloat::operator!=	bool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-94078e5dda17dc1a19ad	c10::SymFloat::operator*	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7e4268cc69982eef1e43	c10::SymFloat::operator+	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7395f5f4a2ee9d32ef13	c10::SymFloat::operator-	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-70c5ff42a76f98583cd7	c10::SymFloat::operator/	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+94078e5dda17dc1a19ad	c10::SymFloat::operator*	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#*	candidate
+7e4268cc69982eef1e43	c10::SymFloat::operator+	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#+	candidate
+7395f5f4a2ee9d32ef13	c10::SymFloat::operator-	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#-	candidate
+70c5ff42a76f98583cd7	c10::SymFloat::operator/	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#/	candidate
 20c07b60c8909545cd49	c10::SymFloat::operator<	bool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 791e35ea1d1c19bcc570	c10::SymFloat::operator<=	bool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 14a44882d673fcf8e2e7	c10::SymFloat::operator==	bool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 8a0c8c83480a698683e5	c10::SymFloat::operator>	bool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 bf98489009644560f72c	c10::SymFloat::operator>=	bool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 97d83ffb37e35d447dd8	c10::SymFloat::release	SymNodeImpl *() &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-64215fb5eef45d61915a	c10::SymFloat::sqrt	SymFloat () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+64215fb5eef45d61915a	c10::SymFloat::sqrt	SymFloat () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#sqrt	candidate
 9f92f4726b8c30331d1a	c10::SymFloat::sym_eq	SymBool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#sym_eq	candidate
 5dc19756614437919462	c10::SymFloat::sym_ge	SymBool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#sym_ge	candidate
 e568783d9d9243539f5d	c10::SymFloat::sym_gt	SymBool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#sym_gt	candidate
@@ -1794,11 +1794,11 @@ b6a7f7d1f6e66e6caaaf	c10::SymInt::expect_int	int64_t () const	cpu,windows,cuda,x
 59ae685d5f2bca10145b	c10::SymInt::guard_int	int64_t (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 2c4c31d2e28875b1fef4	c10::SymInt::has_hint	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#has_hint	candidate
 8fd2f3e639ebb7497984	c10::SymInt::is_heap_allocated	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#is_heap_allocated	candidate
-3cd5d1fb952ccfee7822	c10::SymInt::is_same	bool (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+3cd5d1fb952ccfee7822	c10::SymInt::is_same	bool (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#is_same	candidate
 b395bb5734caae1a05cd	c10::SymInt::is_symbolic	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#is_symbolic	candidate
-863f40eec85f2f5bc4be	c10::SymInt::max	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+863f40eec85f2f5bc4be	c10::SymInt::max	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#max	candidate
 810f5be97511610a9ebe	c10::SymInt::maybe_as_int	std::optional<int64_t> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#maybe_as_int	candidate
-a0a5e00c790e5bf8e58c	c10::SymInt::min	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+a0a5e00c790e5bf8e58c	c10::SymInt::min	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#min	candidate
 ad4711c38386d8d8a8af	c10::SymInt::min_representable_int	int64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 9301af4191cff5afb671	c10::SymInt::operator SymFloat	SymFloat () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 06e795013d8bcaf480cb	c10::SymInt::operator!=	bool (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped

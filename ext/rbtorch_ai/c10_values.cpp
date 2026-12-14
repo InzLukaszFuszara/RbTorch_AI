@@ -112,7 +112,7 @@ c10::TypePtr common_type(const std::vector<Box>& items) {
         return c10::TensorType::get();
     if (std::any_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor(); }) &&
         std::all_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor() || b.isNone(); }))
-        return c10::OptionalType::create(c10::TensorType::get());
+        return c10::OptionalType::ofTensor();
     auto type = items.front().type();
     for (const auto& item : items)
         if (*item.type() != *type) return c10::AnyType::get();
@@ -356,6 +356,7 @@ VALUE sym_read(VALUE self) {
             return LL2NUM(v.expect_int());
         }
         auto& v = Float::get(self);
+        if (op == rb_intern("sqrt")) return Float::create(sym_float, v.sqrt());
         if (op == rb_intern("has_hint")) return truth(v.has_hint());
         if (op == rb_intern("is_symbolic")) return truth(v.is_symbolic());
         return DBL2NUM(v.expect_float());
@@ -375,8 +376,25 @@ VALUE compare(ID op, const T& a, const T& b) {
 VALUE sym_binary(VALUE self, VALUE other) {
     return checked([&] {
         ID op = rb_frame_this_func();
-        if (holds<Int>(self)) return compare(op, Int::get(self), Int::get(other));
-        if (holds<Float>(self)) return compare(op, Float::get(self), Float::get(other));
+        if (holds<Int>(self)) {
+            const auto& a = Int::get(self);
+            const auto& b = Int::get(other);
+            if (op == rb_intern("is_same")) return truth(a.is_same(b));
+            if (op == rb_intern("min")) return Int::create(sym_int, a.min(b));
+            if (op == rb_intern("max")) return Int::create(sym_int, a.max(b));
+            return compare(op, a, b);
+        }
+        if (holds<Float>(self)) {
+            const auto& a = Float::get(self);
+            const auto& b = Float::get(other);
+            if (op == rb_intern("min")) return Float::create(sym_float, a.min(b));
+            if (op == rb_intern("max")) return Float::create(sym_float, a.max(b));
+            if (op == rb_intern("+")) return Float::create(sym_float, a + b);
+            if (op == rb_intern("-")) return Float::create(sym_float, a - b);
+            if (op == rb_intern("*")) return Float::create(sym_float, a * b);
+            if (op == rb_intern("/")) return Float::create(sym_float, a / b);
+            return compare(op, a, b);
+        }
         auto& a = Bool::get(self);
         auto& b = Bool::get(other);
         return Bool::create(sym_bool, op == rb_intern("sym_and") ? a.sym_and(b) : a.sym_or(b));
@@ -393,8 +411,45 @@ VALUE scalar_read(VALUE self) {
         if (op == rb_intern("to_bool")) return truth(s.toBool());
         if (op == rb_intern("to_long")) return LL2NUM(s.toLong());
         if (op == rb_intern("to_double")) return DBL2NUM(s.toDouble());
-        if (op == rb_intern("to_complex_double")) {
+        if (op == rb_intern("to_byte")) return INT2NUM(s.toByte());
+        if (op == rb_intern("to_char")) return INT2NUM(s.toChar());
+        if (op == rb_intern("to_short")) return INT2NUM(s.toShort());
+        if (op == rb_intern("to_int")) return INT2NUM(s.toInt());
+        if (op == rb_intern("to_uint16")) return UINT2NUM(s.toUInt16());
+        if (op == rb_intern("to_uint32")) return UINT2NUM(s.toUInt32());
+        if (op == rb_intern("to_uint64")) return ULL2NUM(s.toUInt64());
+        if (op == rb_intern("to_float")) return DBL2NUM(static_cast<float>(s.toFloat()));
+        if (op == rb_intern("to_half")) return DBL2NUM(static_cast<float>(s.toHalf()));
+        if (op == rb_intern("to_bfloat16")) return DBL2NUM(static_cast<float>(s.toBFloat16()));
+        if (op == rb_intern("to_float8_e4m3fn")) return DBL2NUM(static_cast<float>(s.toFloat8_e4m3fn()));
+        if (op == rb_intern("to_float8_e4m3fnuz")) return DBL2NUM(static_cast<float>(s.toFloat8_e4m3fnuz()));
+        if (op == rb_intern("to_float8_e5m2")) return DBL2NUM(static_cast<float>(s.toFloat8_e5m2()));
+        if (op == rb_intern("to_float8_e5m2fnuz")) return DBL2NUM(static_cast<float>(s.toFloat8_e5m2fnuz()));
+        if (op == rb_intern("to_float8_e8m0fnu")) return DBL2NUM(static_cast<float>(s.toFloat8_e8m0fnu()));
+        if (op == rb_intern("is_sym_int")) return truth(s.isSymInt());
+        if (op == rb_intern("to_sym_int")) return Int::create(sym_int, s.toSymInt());
+        if (op == rb_intern("is_sym_float")) return truth(s.isSymFloat());
+        if (op == rb_intern("to_sym_float")) return Float::create(sym_float, s.toSymFloat());
+        if (op == rb_intern("is_sym_bool")) return truth(s.isSymBool());
+        if (op == rb_intern("to_sym_bool")) return Bool::create(sym_bool, s.toSymBool());
+        if (op == rb_intern("type")) {
+            if (s.type() == at::kBool) return ID2SYM(rb_intern("bool"));
+            if (s.type() == at::kLong) return ID2SYM(rb_intern("int64"));
+            if (s.type() == at::kDouble) return ID2SYM(rb_intern("float64"));
+            if (s.type() == at::kComplexDouble) return ID2SYM(rb_intern("complex128"));
+            throw Mismatch{};
+        }
+        if (op == rb_intern("to_complex_double") || op == rb_intern("to_complex_float") ||
+            op == rb_intern("to_complex_half")) {
             auto z = s.toComplexDouble();
+            if (op == rb_intern("to_complex_float")) {
+                auto f = s.toComplexFloat();
+                z = c10::complex<double>(f.real(), f.imag());
+            }
+            if (op == rb_intern("to_complex_half")) {
+                auto h = s.toComplexHalf();
+                z = c10::complex<double>(float(h.real()), float(h.imag()));
+            }
             auto convert = [&] { return rb_complex_new(DBL2NUM(z.real()), DBL2NUM(z.imag())); };
             return protect(convert);
         }
@@ -464,12 +519,22 @@ void register_c10(VALUE, VALUE core) {
     rb_define_method(sym_bool, "sym_not", RUBY_METHOD_FUNC(sym_read), 0);
     for (auto name : {"sym_and", "sym_or"})
         rb_define_method(sym_bool, name, RUBY_METHOD_FUNC(sym_binary), 1);
+    rb_define_method(sym_int, "is_same", RUBY_METHOD_FUNC(sym_binary), 1);
+    rb_define_method(sym_float, "sqrt", RUBY_METHOD_FUNC(sym_read), 0);
+    for (auto name : {"+", "-", "*", "/"})
+        rb_define_method(sym_float, name, RUBY_METHOD_FUNC(sym_binary), 1);
     for (auto klass : {sym_int, sym_float}) {
         rb_define_method(klass, "is_symbolic", RUBY_METHOD_FUNC(sym_read), 0);
-        for (auto name : {"sym_eq", "sym_ne", "sym_lt", "sym_le", "sym_gt", "sym_ge"})
+        for (auto name : {"min", "max", "sym_eq", "sym_ne", "sym_lt", "sym_le", "sym_gt", "sym_ge"})
             rb_define_method(klass, name, RUBY_METHOD_FUNC(sym_binary), 1);
     }
-    for (auto name : {"is_boolean", "is_complex", "is_symbolic", "to_bool", "to_long", "to_double",
+    for (auto name : {"to_byte", "to_char", "to_short", "to_int",
+                      "to_uint16", "to_uint32", "to_uint64", "to_float",
+                      "to_half", "to_bfloat16", "to_float8_e4m3fn", "to_float8_e4m3fnuz",
+                      "to_float8_e5m2", "to_float8_e5m2fnuz", "to_float8_e8m0fnu", "is_sym_int",
+                      "to_sym_int", "is_sym_float", "to_sym_float", "is_sym_bool",
+                      "to_sym_bool", "to_complex_float", "to_complex_half", "type",
+                      "is_boolean", "is_complex", "is_symbolic", "to_bool", "to_long", "to_double",
                       "to_complex_double", "conj", "log", "-@"})
         rb_define_method(scalar_class, name, RUBY_METHOD_FUNC(scalar_read), 0);
 }

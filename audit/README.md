@@ -245,7 +245,7 @@ spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
 
 ## Wersja 1.3.0
 
-[c10-1.3.tsv](c10-1.3.tsv) rejestruje 171 nazw, również z obszaru ATen.
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 205 nazw, również z obszaru ATen.
 Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
 test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
 tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
@@ -271,3 +271,8 @@ Trzy wpisy z dodatkowych nagłówków pozostają poza zamrożonym zbiorem 1.2.
 | ConstantSymNodeImpl(T) | c10/core/ConstantSymNodeImpl.h |
 | NestedIntSymNodeImpl(int64_t, int64_t) | ATen/core/NestedIntSymNodeImpl.h |
 | NestedIntSymNodeImpl::wrap_int(int64_t) | ATen/core/NestedIntSymNodeImpl.h |
+
+Wzorzec ośmiu konwersji skalarów w test/scalar_precision_test.rb pochodzi
+z tools/scalar_reference.cpp (CPU, ABI C++11). Przy zmianie danych wejściowych
+skompiluj program z nagłówkami LibTorch i biblioteką libc10. Kolejność
+wierszy odpowiada stałej FORMATS.
