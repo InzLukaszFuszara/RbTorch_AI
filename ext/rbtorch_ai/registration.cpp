@@ -89,6 +89,20 @@ VALUE create(int argc, VALUE* argv, VALUE klass) {
     });
 }
 
+VALUE declare(VALUE self,VALUE value,VALUE kind) {
+    return checked([&] {
+        auto& lib = *Holder::get(self).lib;
+        auto schema = RB_TYPE_P(value,T_STRING) ? torch::schema(string_arg(value).c_str()) :
+            Owned<c10::FunctionSchema>::get(value);
+        if (!NIL_P(kind)) {
+            auto k = integer(kind);
+            TORCH_CHECK(k>=1 && k<=3);
+            schema.setAliasAnalysis(c10::AliasAnalysisKind(k));
+        }
+        lib.def(std::move(schema));
+        return self;
+    });
+}
 VALUE bind(VALUE self, VALUE action, VALUE name, VALUE kind, VALUE block, VALUE debug) {
     return checked([&] {
         auto& owner = Holder::get(self);
@@ -174,6 +188,7 @@ void register_library(VALUE mod) {
     rb_define_method(klass, "reset", RUBY_METHOD_FUNC(registration::reset), 0);
     rb_define_method(klass, "set_python_module", RUBY_METHOD_FUNC(registration::python_module), -1);
     rb_define_alias(klass, "impl_abstract_pystub", "set_python_module");
+    rb_define_private_method(klass, "declare_schema", RUBY_METHOD_FUNC(registration::declare), 2);
     rb_define_private_method(klass, "bind_native", RUBY_METHOD_FUNC(registration::bind), 5);
     auto ns = rb_define_module_under(mod, "Stable");
     rb_define_singleton_method(ns, "dispatch_native", RUBY_METHOD_FUNC(registration::dispatch), 3);

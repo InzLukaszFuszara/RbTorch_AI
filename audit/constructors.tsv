@@ -1,0 +1,9 @@
+id	cpp	ruby
+9082ab012136b3c357ed	c10::ArrayRef::ArrayRef<T>	RbTorchAI::C10::ArrayRef.new
+e17483dc23629f8549eb	c10::ArrayRef::ArrayRef<T>	RbTorchAI::C10::ArrayRef.new
+b452312eb2a9f522906f	c10::OptionalArrayRef::OptionalArrayRef<T>	RbTorchAI::C10::OptionalArrayRef.new
+a7f4e6a19bcb8f05c9ea	c10::OptionalArrayRef::OptionalArrayRef<T>	RbTorchAI::C10::OptionalArrayRef.new
+8da20a4280b206cc9f14	c10::OptionalArrayRef::OptionalArrayRef<T>	RbTorchAI::C10::OptionalArrayRef.new
+e886e7a1e04a70421a50	c10::Scalar::Scalar	RbTorchAI::Scalar.new
+d048df04364995dd933b	c10::Scalar::Scalar	RbTorchAI::Scalar.new
+ca19ee6517a726167d0a	c10::Scalar::Scalar	RbTorchAI::Scalar.new

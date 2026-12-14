@@ -3,11 +3,21 @@
 module RbTorchAI
   # Skalar ATen przekazywany do operatorów liczbowych.
   class Scalar
-    # Przyjmuje Integer, Float, true lub false.
-    def initialize(value)
-      @value = value
-      is_floating_point
+    # Przyjmuje Integer, Float, Complex, true lub false.
+    def initialize(value = 0, move: false)
+      if value.is_a?(Scalar)
+        assign(value, move: move)
+        return
+      end
+
+      @value = concrete(value)
+      @value.is_a?(Integer) && @value >= 2**63 ? to_uint64 : is_floating_point
     end
+
+    ##
+    # :method: equal
+    #
+    # Porównuje skalar z liczbą lub wartością logiczną według reguł c10::Scalar.
 
     ##
     # :method: is_integral
@@ -20,34 +30,7 @@ module RbTorchAI
     # Sprawdza typ zmiennoprzecinkowy.
   end
 
-  # Opcje tensora. Wersja 0.4 udostępnia wybór typu elementów.
-  class TensorOptions
-    # Bez argumentu pobiera domyślny typ LibTorch.
-    def initialize(dtype = nil)
-      @dtype = _dtype(dtype)
-    end
-
-    # Zwraca symbol typu lub nowe opcje z wybranym typem.
-    def dtype(type = nil)
-      type.nil? ? @dtype : self.class.new(type)
-    end
-  end
-
-  # Typy pomocnicze LibTorch.
   module C10
-    # Liczba zaokrąglona do precyzji c10::Half.
-    class Half
-      # Konwertuje liczbę do formatu float16.
-      def initialize(number)
-        @value = _convert(number)
-      end
-
-      # Zwraca wartość po konwersji do float16.
-      def to_float
-        @value
-      end
-    end
-
     # Ruby używa nil do oznaczenia braku wartości.
     module Optional
       # Sprawdza obecność wartości, także dla false.
@@ -78,6 +61,7 @@ module RbTorchAI
       # Przypisuje zawartość innego widoku lub tablicy.
       def assign(values)
         values = values.values if values.is_a?(ArrayRef)
+        values = values.data if values.is_a?(SmallVector)
         raise TypeError, 'Expected Array' unless values.is_a?(Array)
 
         @values = values.dup.freeze
@@ -99,12 +83,42 @@ module RbTorchAI
       #
       # Ostatni element.
 
+      # Odczyt z kontrolą zakresu jak w metodzie at.
+      alias [] at
+
+      # Sprawdza predykat do pierwszego fałszywego wyniku.
+      def all_match(&) # rubocop:disable Naming/PredicateMethod
+        raise ArgumentError, 'Expected a predicate block' unless block_given?
+
+        @values.all?(&)
+      end
+
       # Tworzy widok fragmentu od start o zadanej długości.
       def slice(start, length = @values.size - start)
         raise TypeError unless start.is_a?(Integer) && length.is_a?(Integer)
         raise IndexError if start.negative? || length.negative? || start + length > @values.size
 
         self.class.new(@values.slice(start, length))
+      end
+
+      # Liczba elementów widoku.
+      def size
+        @values.size
+      end
+
+      # Czy widok nie zawiera elementów.
+      def empty # rubocop:disable Naming/PredicateMethod
+        @values.empty?
+      end
+
+      # Kopia elementów widoku.
+      def vec
+        @values.dup
+      end
+
+      # Porównanie zawartości dwóch widoków.
+      def equals(other) # rubocop:disable Naming/PredicateMethod
+        other.is_a?(ArrayRef) && @values == other.values
       end
 
       protected
@@ -168,6 +182,8 @@ module RbTorchAI
 
       # Porównuje obecność oraz zawartość.
       def ==(other)
+        return has_value && @ref == other if other.is_a?(ArrayRef)
+
         other.is_a?(OptionalArrayRef) && contents == other.contents
       end
 

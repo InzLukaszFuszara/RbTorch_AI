@@ -10,6 +10,17 @@ Style/GlobalVars:
 # Metody klasy Tensor są zdefiniowane w C++.
 Lint/EmptyClass:
   Exclude:
+    - lib/rbtorch_ai/numbers.rb
+    - lib/rbtorch_ai/value_types.rb
+    - lib/rbtorch_ai/lifetime.rb
+    - lib/rbtorch_ai/registry.rb
+    - lib/rbtorch_ai/tuple.rb
+    - lib/rbtorch_ai/utilities.rb
+    - lib/rbtorch_ai/functions.rb
+    - lib/rbtorch_ai/accounting.rb
+    - lib/rbtorch_ai/implemented.rb
+    - lib/rbtorch_ai/list_positions.rb
+    - lib/rbtorch_ai/tensor_impl.rb
     - lib/rbtorch_ai.rb
     - lib/rbtorch_ai/tensor.rb
     - lib/rbtorch_ai/layers.rb
@@ -25,6 +36,7 @@ Layout/LineLength:
 # Wygenerowane deklaracje RDoc dla klas z LibTorch.
 Metrics/ModuleLength:
   Exclude:
+    - lib/rbtorch_ai/implemented.rb
     - lib/rbtorch_ai/frontend.rb
     - lib/rbtorch_ai/layers.rb
 

@@ -2,9 +2,10 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 1.2.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
+Gem `rbtorch_ai` 1.3.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
+Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
 Dotychczasowe środowisko weryfikacji to Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -13,7 +14,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-1.2.0.gem
+gem install --local rbtorch_ai-1.3.0.gem
 ```
 
 ```ruby
@@ -30,7 +31,7 @@ p indices.sum.item # 4
 
 ## Audyt API 1.0
 
-Wersja 1.2.0 służy do weryfikacji zgodności z LibTorch 2.8.0.
+Wersja 1.3.0 służy do weryfikacji zgodności z LibTorch 2.8.0.
 [Audyt sygnatur](audit/README.md) opisuje zakres sprawdzony i otwarte braki.
 
 ```ruby
@@ -429,3 +430,333 @@ Autorzy [RbTorch_AI](https://github.com/InzLukaszFuszara/RbTorch_AI) udostępnia
 
 Materiały pochodzące z PyTorch i sama biblioteka LibTorch zachowują
 [licencję PyTorch](https://github.com/pytorch/pytorch/blob/v2.8.0/LICENSE).
+
+## Typy c10 w 1.3
+
+Funkcje modułu C10 przyjmują między innymi symbole typów i tablice wymiarów.
+AutoGradMode przywraca poprzedni stan wątku po wyjściu z bloku, również po wyjątku.
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+p core.promote_types(:float32, :int64) # :float32
+p core.contiguous_strides([2, 3, 5]) # [15, 5, 1]
+core::AutoGradMode.new(false) { p core::GradMode.is_enabled } # false
+```
+
+[Drugi zestaw sygnatur](audit/c10-more.tsv) opisuje zakres dopasowań.
+Wiersze oznaczone jako `proposed` to projekty nazw.
+
+### Własność, typy i konwersje w 1.3
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+ptr = core.make_intrusive(42)
+weak = core::WeakIntrusivePtr.new(ptr)
+p ptr.deref.to_int # 42
+ptr.reset
+p weak.lock.defined # false
+
+point = core::ClassType.create('example.Point')
+point.add_attribute('x', core::IntType.get)
+value = core::ObjectValue.create(point)
+value.set_attr('x', 27)
+p value.get_slot(0).to_int # 27
+
+lhs = [7.5]
+core.add!(lhs, core::Half.new(2.0))
+p lhs.first # 9.5
+```
+
+- `IntrusivePtr` przechowuje komórkę z IValue. `release` przenosi referencję
+  do zarządzanego tokenu, a `reclaim` przejmuje ją z tokenu. Opcjonalne
+  `true` w konstruktorze kopiującym lub `assign` oznacza przeniesienie.
+  `MaybeOwned` utrzymuje pożyczony obiekt przy życiu przez referencję Ruby.
+- `ObjectValue` odwzorowuje c10::ivalue::Object. Liczba pól musi odpowiadać
+  ClassType. W LibTorch 2.8 ponowne sprawdzenie istniejącego atrybutu przez
+  `add_or_check_attribute` wymaga modułu.
+- `cast_and_store` zwraca napis binarny w kolejności bajtów hosta.
+  `fetch_and_cast` wymaga dokładnego rozmiaru. Typy kwantowane przyjmują
+  całkowitą reprezentację wartości. `ComplexHalf`, `ComplexFloat` i `Complex`
+  rozróżniają precyzję. Operatory z lewym argumentem float& zmieniają
+  pierwszy element jednoelementowej tablicy.
+- `DebugInfoGuard` przyjmuje stan lub parę rodzaju i informacji diagnostycznej.
+  Obsługiwane rodzaje to `:test_info` i `:test_info_2`. Blok `LeftRight#write`
+  aktualizuje obie kopie. Przy konflikcie równych priorytetów `Registry`
+  domyślnie zgłasza SystemExit. Wywołaj `set_terminate(false)`, aby
+  otrzymać RuntimeError.
+
+Zakres specjalizacji opisują [pierwsze 500 sygnatur](audit/c10-implemented.tsv)
+i [kolejne 500 sygnatur](audit/c10-implemented-2.tsv).
+Status `candidate` potwierdza dostępność metody. Zgodność wszystkich wariantów
+pozostaje do zweryfikowania.
+
+### Bufory CPU i metadane
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+allocator = core.get_allocator(:cpu)
+buffer = allocator.allocate(24)
+storage = core::Storage.new(24, buffer)
+impl = core::TensorImpl.new(storage, :CPU, :float32)
+impl.set_sizes_and_strides([2, 3], [3, 1])
+p impl.sizes_and_strides # [[2, 3], [3, 1]]
+```
+
+Rozmiar pamięci podaje się w bajtach. Storage przejmuje bufor i opróżnia
+źródłowy DataPtr. Widok uzyskany przez data_ptr utrzymuje pamięć przy życiu.
+Do kopiowania przekaż obiekty DataPtr. Adresy liczbowe służą do odczytu.
+Zmiana pojemności przez set_nbytes wymaga wyłącznej własności i pozwala
+wyłącznie zmniejszyć rozmiar. Operacje na wymiarach wymagają samodzielnego
+TensorImpl CPU i sprawdzają granice bufora. Warianty typowane wskaźników
+obsługują float32. Pamięć po allocate nie jest inicjalizowana.
+
+### Wywołania operatorów i typy c10
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+op = core::Dispatcher.singleton.find_schema_or_throw('aten::neg', '')
+stack = [core::IValue.new(RbTorchAI.ones([2]))]
+op.call_boxed(stack)
+p stack.first.to_tensor.sum.item # -2.0
+```
+
+Każdy element stosu musi być IValue. Po wykonaniu tablica zawiera wyniki.
+Do check_and_normalize_inputs przekaż stos i tablicę par klucz–IValue.
+Jawne wywołania z kluczem CPU przyjmują gęste tensory CPU bez gradientów.
+Wariant typed sprawdza argumenty w czasie wykonania. Do from_metadata
+przekaż typ, urządzenie, rangę i opcjonalną flagę gradientu (nil, true, false).
+TypeFactoryBase przyjmuje na końcu flagę wyboru typu dynamicznego.
+Do konwersji SymInt służą konkretne wymiary. Dla RegistrationHandleRAII
+i WarnAlways wywołuj close w ensure. WarnAlways zmienia stan całego procesu.
+
+### Statystyki i przepełnienia
+
+Liczniki CachingAllocator przechowują własne pomiary. Metody arytmetyczne
+zwracają parę zawierającą flagę przepełnienia i wynik. Domyślnie używają uint64.
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+stat = core::CachingAllocator::Stat.new
+stat.increase(2048)
+stat.decrease(512)
+p [stat.current, stat.peak] # [1536, 2048]
+p core.add_overflows((2**64) - 1, 1) # [true, 0]
+p core.mul_overflows(-3, 5, true) # [false, -15]
+p core.safe_multiplies_u64([2, 3, 4], 1, 3) # [false, 12]
+```
+
+[Ostatnie 368 deklaracji](audit/c10-remaining.tsv) uzupełnia tabelę nazw Ruby.
+[Rejestr](audit/c10-overloads.tsv) odróżnia kandydatów od propozycji.
+
+### Tensor i IValue
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+options = RbTorchAI::TensorOptions.new(:float64).device(:cpu)
+tensor = RbTorchAI.ones([core::SymInt.new(2)], options)
+box = core::IValue.new({ 'data' => core::Tuple.create([tensor, nil]) })
+p box.to_generic_dict.fetch('data').first.sum.item # 2.0
+```
+
+[Lista mapowań](audit/c10-1.3.tsv) obejmuje stałe SymInt, SymFloat i SymBool.
+TensorOptions przekazuje dtype, device, layout (strided lub sparse),
+requires_grad i pinned_memory do obsługiwanych fabryk ATen.
+Metody z końcówką `_opt` zwracają nil dla pominiętych pól.
+
+IValue rozróżnia listę (Array) i krotkę (Tuple.create). Po rozpakowaniu obie
+są tablicami Ruby. Hash wymaga jednego typu kluczy (String, Integer, Float,
+wartości logiczne lub Tensor). Dla pustych list i niejednorodnych wartości
+typem elementu jest Any. Konwersja kopiuje kontenery, zachowuje współdzielenie
+pamięci tensorów i odrzuca cykle oraz zagnieżdżenia przekraczające 64 poziomy.
+Odczyt inną metodą niż odpowiadająca typowi zgłasza TypeError.
+
+### Wymiary nieregularne i format pamięci
+
+```ruby
+core = RbTorchAI::C10
+dim = core::SymInt.new(core::NestedIntSymNodeImpl.new(12, 3))
+box = core::IValue.new(dim)
+p box.to_sym_int.to_sym_node.nested_int_coeff # 3
+
+opts = RbTorchAI::TensorOptions.new.memory_format(:channels_last)
+p RbTorchAI.empty([2, 3, 4, 5], opts).strides # [60, 1, 15, 3]
+```
+
+ConstantSymNodeImpl przyjmuje Integer albo wartość logiczną.
+NestedIntSymNodeImpl opisuje identyfikator wymiaru i dodatni współczynnik.
+Użyj `maybe_as_int` do odczytu opcjonalnego. Węzły nieregularne nie mają
+stałej wartości. Listy tensorów z nil obsługuje `to_optional_tensor_list`.
+Format pamięci można usunąć przez `memory_format(nil)`. Fabryka musi
+obsługiwać argument memory_format w schemacie ATen.
+
+### Typowane kontenery i liczby
+
+```ruby
+core = RbTorchAI::C10
+values = core::List.new(core::IntType.get)
+box = core::IValue.new(values)
+values.push_back(4)
+p box.type.get_element_type.str # "int"
+p box.to_int_list              # [4]
+
+scores = core::Dict.new(core::StringType.get, core::ListType.of_ints)
+scores.insert('A', values)
+p scores.at('A') # [4]
+p (7 - core::Half.new(2.5)).to_float # 4.5
+```
+
+List.new(lista) i Dict.new(słownik) współdzielą dane. Metoda copy kopiuje
+zewnętrzny kontener. Odczyt do Array lub Hash daje migawkę. Wpis zwrócony
+przez insert albo insert_or_assign przechowuje klucz i odczytuje bieżącą
+wartość. Po usunięciu klucza jego odczyt zgłasza wyjątek.
+
+Half, BFloat16 i formaty Float8 mają konstruktory z liczby lub wzorca bitów,
+np. `core::Half.new(0x3c00, core::Half.from_bits)`. Ruby Float odpowiada
+double, a Integer wybiera int lub int64_t według zakresu. Operacje add!,
+sub!, mul! i div! modyfikują odbiorcę, podobnie jak operatory bitowe
+BFloat16 w LibTorch. Float8E8M0FNU udostępnia konwersje i isnan.
+
+### Metadane TensorImpl
+
+`tensor.get_intrusive_ptr` zwraca obiekt C10::TensorImpl utrzymujący tensor
+przy życiu. Metody sizes i strides zwracają tablice liczb, a sym_sizes
+i sym_strides zachowują SymInt. Zbiór kluczy odczytasz przez key_set,
+np. `tensor.get_intrusive_ptr.key_set.has(:CPU)`. Operacje na DispatchKeySet
+tworzą nowe zbiory zgodnie z regułami c10 dla bitów urządzeń i funkcjonalności.
+
+### Wynik asynchroniczny i pamięć w 1.3
+
+```ruby
+core = RbTorchAI::C10
+result = core::Future.new(core::IntType.get)
+producer = Thread.new { result.mark_completed(core::IValue.new(17)) }
+result.wait_and_throw
+producer.value
+puts result.value.to_int # 17
+```
+
+Metoda `wait_and_throw` przekazuje błąd zapisany przez `set_error`.
+`Storage#get_weak_storage_impl` zwraca słabą referencję. Jej `lock`
+zwraca `nil` po wygaśnięciu. `IValue#deepcopy` przyjmuje opcjonalne urządzenie.
+W `TensorOptions` można usunąć ustawienia `layout`, `device`, `requires_grad`
+i `pinned_memory` przez przekazanie `nil`.
+
+### Schemat operatora i krotki
+
+```ruby
+core = RbTorchAI::C10
+registry = core::Dispatcher.singleton
+handle = registry.find_schema_or_throw('aten::add', 'Tensor')
+schema = handle.schema
+schema.arguments.map(&:name) # ["self", "other", "alpha"]
+schema.arguments.last.default_value.to_int # 1
+
+items = core::TupleElements.new(7, true)
+type = core::TupleType.create([core::IntType.get, core::BoolType.get])
+tuple = core::Tuple.create_named(items, type)
+tuple.elements[0].to_int # 7
+```
+
+`find_schema` przyjmuje `OperatorName.new(nazwa, przeciążenie)` i zwraca
+`nil`, gdy nie ma wpisu. `OperatorHandle` wyszukuje operator ponownie przy
+odczycie, więc po ponownej rejestracji może wskazywać nową implementację.
+`schema`, `arguments` i `alias_info` zwracają kopie. Elementy krotki
+zachowują współdzielone uchwyty do tensorów i kontenerów.
+
+`List#insert`, `emplace` i `erase` przyjmują oraz zwracają indeksy.
+`erase(first, last)` pomija pozycję last. `extract` pozostawia element
+domyślny. Przy powiększaniu listy przez `resize` bez wypełnienia oraz
+przy `extract` obsługiwane są liczby całkowite, rzeczywiste i zespolone,
+wartości logiczne, napisy oraz typy dopuszczające None.
+
+### Widoki, wektory i wymiary w 1.3
+
+```ruby
+core = RbTorchAI::C10
+view = core::StringView.new("ab\0cd")
+view.find("\0c") # 2
+dims = core::SmallVector.new([2, 5])
+dims.insert(1, 3)
+dims.data # [2, 3, 5]
+shape = core::SymbolicShape.new([nil, 3, 5])
+shape.symbolic_dims # [true, false, false]
+core::Complex.new(2, 3).to_c # (2+3i)
+```
+
+`StringView` przechowuje własną kopię bajtów, aby odczyt pozostał poprawny
+po modyfikacji napisu Ruby i po GC. Indeksy dotyczą bajtów. Wyszukiwanie
+zwraca `nil` przy braku dopasowania. `SmallVector` przechowuje liczby int64_t,
+a `data` zwraca kopię. Operacje na `Complex` używają precyzji double.
+`AutogradState.get_tls_state` zwraca kopię. Po wywołaniu `set_tls_state`
+przywróć poprzedni stan w bloku `ensure` tego samego wątku.
+
+[Zestawienie sygnatur](audit/c10-matches.tsv) rozróżnia potencjalne
+odpowiedniki w gemie i nazwy zaplanowane do implementacji.
+
+### Kontynuacje i rejestracja operatorów w 1.3
+
+```ruby
+require 'rbtorch_ai'
+
+c10 = RbTorchAI::C10
+type = c10::IntType.get
+source = c10::Future.new(type)
+result = source.then(type) { |parent| c10::IValue.new(parent.value.to_int + 1) }
+source.mark_completed(c10::IValue.new(3))
+result.value.to_int # => 4
+
+registry = c10::RegisterOperators.new
+begin
+  registry.op('example::identity(Tensor x) -> Tensor') { |x| x }
+  c10::Dispatcher.singleton.find_schema_or_throw('example::identity', '').schema
+ensure
+  registry.close
+end
+```
+
+Kontynuacje wymagają zakończenia przez ten sam obiekt Ruby. Obsługa ostrzeżeń
+i logowania z Ruby działa w bieżącym wątku. Wątki robocze LibTorch zachowują
+własne mechanizmy obsługi. PyObjectHolder wymaga kompilacji z `--enable-python`.
+[Zakres 394 dopasowań](audit/c10-implemented-3.tsv) i [ostatnich 37 dopasowań](audit/c10-implemented-4.tsv)
+opisują stan prac nad 1.3.
+
+### Nasłuch rejestru operatorów
+
+```ruby
+require 'rbtorch_ai'
+
+c10 = RbTorchAI::C10
+listener = c10::OpRegistrationListener.new do |event, handle|
+  puts event if handle.operator_name.get_namespace == 'example'
+end
+subscription = c10::Dispatcher.singleton.add_registration_listener(listener)
+begin
+  subscription.poll
+ensure
+  subscription.close
+  listener.close
+end
+```
+
+Pierwszy odczyt uwzględnia istniejące operatory. Kolejne wywołania `poll`
+opróżniają natywną kolejkę pod blokadą interpretera. Po wyrejestrowaniu
+operatora można odczytać jego nazwę. `Dispatcher#close` unieważnia bieżący
+uchwyt Ruby. Kolejne `Dispatcher.singleton` zwraca nowy uchwyt.
+
+Konteksty pamięci przejmują samodzielny bufor CPU i korzystają z natywnej
+funkcji zwalniającej. `RRefInterface.new` tworzy lokalny opis właściciela.
+Nie nawiązuje połączenia RPC. `set_storage_impl_create` rejestruje jednorazowo
+fabrykę PrivateUse1, a `set_stack_trace_fetcher` zmienia ustawienie procesu.
+**Wywołanie `log_message_fatal` kończy proces.** Testuj je w osobnym procesie.

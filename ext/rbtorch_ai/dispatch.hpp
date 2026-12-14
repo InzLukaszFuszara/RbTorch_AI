@@ -18,7 +18,16 @@ const std::pair<const char*, at::ScalarType> dtypes[] = {
     {"int64", at::kLong}, {"int32", at::kInt}, {"int16", at::kShort},
     {"int8", at::kChar}, {"uint8", at::kByte}, {"bool", at::kBool},
     {"bfloat16", at::kBFloat16}, {"complex64", at::kComplexFloat},
-    {"complex128", at::kComplexDouble}
+    {"complex128", at::kComplexDouble}, {"complex32", at::kComplexHalf},
+    {"uint16", at::kUInt16}, {"uint32", at::kUInt32}, {"uint64", at::kUInt64},
+    {"float8_e4m3fn", at::kFloat8_e4m3fn}, {"float8_e5m2", at::kFloat8_e5m2},
+    {"float8_e4m3fnuz", at::kFloat8_e4m3fnuz}, {"float8_e5m2fnuz", at::kFloat8_e5m2fnuz}
+};
+
+const std::pair<const char*, at::Layout> layouts[] = {
+    {"strided", at::kStrided}, {"sparse", at::kSparse}, {"sparse_csr", at::kSparseCsr},
+    {"sparse_csc", at::kSparseCsc}, {"sparse_bsr", at::kSparseBsr}, {"sparse_bsc", at::kSparseBsc},
+    {"mkldnn", at::kMkldnn}, {"jagged", at::kJagged}
 };
 
 std::string string_arg(VALUE value) {
@@ -27,16 +36,48 @@ std::string string_arg(VALUE value) {
     return std::string(RSTRING_PTR(value), RSTRING_LEN(value));
 }
 
+Box nested_argument(VALUE, const c10::TypePtr&);
+namespace lifetime { VALUE wrap_future(const Box&); }
+VALUE unpack_sym_box(const Box&);
+VALUE unpack_stream_box(const Box&);
+Box unbox_symbolic(VALUE);
+bool symbolic_value(VALUE);
+bool reduced_number(VALUE, double&);
+namespace containers { bool native(VALUE, Box&); }
+
 Box argument(VALUE value, const c10::TypePtr& type) {
+    Box container;
+    if (RB_TYPE_P(value, T_DATA) && containers::native(value, container)) {
+        if (!container.type()->isSubtypeOf(*type)) throw Mismatch{};
+        return container;
+    }
+    if (symbolic_value(value)) {
+        auto item = unbox_symbolic(value);
+        if (type->kind() == Kind::OptionalType) return argument(value, type->cast<c10::OptionalType>()->getElementType());
+        if (item.type()->isSubtypeOf(*type) || (type->kind() == Kind::SymIntType && item.isInt())) return item;
+        throw Mismatch{};
+    }
     if (rb_obj_is_kind_of(value, optional_array_class)) value = rb_iv_get(value, "@ref");
     if (rb_obj_is_kind_of(value, array_class)) value = rb_iv_get(value, "@values");
-    if (rb_obj_is_kind_of(value, scalar_class) || rb_obj_is_kind_of(value, half_class))
+    if (rb_obj_is_kind_of(value, scalar_class))
         value = rb_iv_get(value, "@value");
-    if (rb_obj_is_kind_of(value, options_class)) value = rb_iv_get(value, "@dtype");
+    double reduced;
+    if (RB_TYPE_P(value, T_DATA) && reduced_number(value, reduced)) {
+        auto convert = [&] { return DBL2NUM(reduced); };
+        value = protect(convert);
+    }
+    if (rb_obj_is_kind_of(value, options_class)) {
+        auto dtype = Owned<at::TensorOptions>::get(value).dtype();
+        for (auto entry : dtypes)
+            if (entry.second == c10::typeMetaToScalarType(dtype)) value = ID2SYM(rb_intern(entry.first));
+    }
     switch (type->kind()) {
     case Kind::OptionalType:
         if (NIL_P(value)) return {};
         return argument(value, type->cast<c10::OptionalType>()->getElementType());
+    case Kind::AnyType:
+    case Kind::DictType:
+    case Kind::TupleType: return nested_argument(value, type);
     case Kind::ListType: {
         if (!RB_TYPE_P(value, T_ARRAY)) throw Mismatch{};
         auto element = type->cast<c10::ListType>()->getElementType();
@@ -88,8 +129,7 @@ Box argument(VALUE value, const c10::TypePtr& type) {
             if (string_arg(value) == entry.first) return entry.second;
         break;
     case Kind::LayoutType:
-        if (string_arg(value) == "strided") return at::kStrided;
-        if (string_arg(value) == "sparse") return at::kSparse;
+        for (const auto& entry : layouts) if (string_arg(value) == entry.first) return entry.second;
         break;
     case Kind::MemoryFormatType: {
         auto format = string_arg(value);
@@ -105,6 +145,8 @@ Box argument(VALUE value, const c10::TypePtr& type) {
 }
 
 VALUE unpack(const Box& box) {
+    if (box.isFuture() || box.isAwait()) return lifetime::wrap_future(box);
+    if (box.isSymInt() || box.isSymFloat() || box.isSymBool()) return unpack_sym_box(box);
     if (box.isNone()) return Qnil;
     if (box.isTensor()) {
         if (!box.toTensor().defined()) return Qnil;
@@ -123,6 +165,21 @@ VALUE unpack(const Box& box) {
     if (box.isInt()) return LL2NUM(box.toInt());
     if (box.isDouble()) return DBL2NUM(box.toDouble());
     if (box.isBool()) return box.toBool() ? Qtrue : Qfalse;
+    if (box.isStream()) return unpack_stream_box(box);
+    if (box.isTuple()) {
+        VALUE result = rb_ary_new();
+        for (const auto& item : box.toTupleRef().elements()) rb_ary_push(result, unpack(item));
+        return result;
+    }
+    if (box.isGenericDict()) {
+        VALUE result = rb_hash_new();
+        auto dict = box.toGenericDict();
+        auto convert = [&] {
+            for (const auto& pair : dict) rb_hash_aset(result, unpack(pair.key()), unpack(pair.value()));
+            return result;
+        };
+        return protect(convert);
+    }
     if (box.isList()) {
         VALUE result = rb_ary_new();
         for (const auto& item : box.toListRef()) rb_ary_push(result, unpack(item));
@@ -196,6 +253,20 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     VALUE self = instance ? receiver : Qnil;
     ID id = rb_frame_this_func();
     VALUE kwargs = rb_keyword_given_p() ? argv[--argc] : Qnil;
+    bool options = !instance && argc && rb_obj_is_kind_of(argv[argc - 1], options_class);
+    if (options) {
+        VALUE opts = argv[--argc];
+        kwargs = NIL_P(kwargs) ? rb_hash_new() : rb_hash_dup(kwargs);
+        for (auto name : {"dtype", "layout", "device", "requires_grad", "pinned_memory", "memory_format"}) {
+            ID reader = rb_intern((std::string(name) + "_opt").c_str());
+            VALUE v = rb_funcall(opts, reader, 0);
+            if (NIL_P(v)) continue;
+            ID key = rb_intern(strcmp(name, "pinned_memory") == 0 ? "pin_memory" : name);
+            if (rb_hash_lookup2(kwargs, ID2SYM(key), Qundef) != Qundef)
+                rb_raise(rb_eArgError, "Duplicate TensorOptions field");
+            rb_hash_aset(kwargs, ID2SYM(key), v);
+        }
+    }
     VALUE grad = Qundef;
     if (!instance && !NIL_P(kwargs)) {
         const VALUE key = ID2SYM(rb_intern("requires_grad"));
@@ -208,7 +279,7 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     }
     return checked([&]() -> VALUE {
         for (const auto& candidate : (instance ? methods : registry).at(id)) {
-            if (grad != Qundef && !candidate.factory) continue;
+            if ((options || grad != Qundef) && !candidate.factory) continue;
             Stack stack;
             Writes writes;
             try {

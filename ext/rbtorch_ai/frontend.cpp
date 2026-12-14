@@ -28,6 +28,7 @@ VALUE generator(VALUE self) {
     return checked([&]() -> VALUE {
         auto& g = Gen::get(self);
         auto op = rb_frame_this_func();
+        if (op == rb_intern("device")) return wrap_device(g.device());
         if (op == rb_intern("clone")) return Gen::create(generator_class, g.clone());
         if (op == rb_intern("defined")) return flag(g.defined());
         if (op == rb_intern("get_state")) return wrap_tensor(g.get_state());
@@ -60,6 +61,9 @@ VALUE storage(VALUE self) {
     return checked([&]() -> VALUE {
         auto& value = Store::get(self);
         auto op = rb_frame_this_func();
+        if (op == rb_intern("use_count")) return SIZET2NUM(value.use_count());
+        TORCH_CHECK(value, "Empty storage");
+        if (op == rb_intern("sym_nbytes")) return LL2NUM(value.sym_nbytes().expect_int());
         if (op == rb_intern("nbytes")) return SIZET2NUM(value.nbytes());
         if (op == rb_intern("data")) return ULL2NUM(reinterpret_cast<uintptr_t>(value.data()));
         if (op == rb_intern("resizable")) return flag(value.resizable());
@@ -69,7 +73,7 @@ VALUE storage(VALUE self) {
 }
 
 VALUE storage_alias(VALUE self, VALUE other) {
-    return checked([&] { return flag(Store::get(self).is_alias_of(Store::get(other))); });
+    return checked([&] { TORCH_CHECK(Store::get(self) && Store::get(other), "Undefined storage"); return flag(Store::get(self).is_alias_of(Store::get(other))); });
 }
 
 VALUE tensor_value(VALUE self) {
@@ -395,11 +399,11 @@ void register_frontend(VALUE mod, VALUE core, VALUE tensors) {
     storage_class = rb_define_class_under(core, "Storage", rb_cObject);
     rb_global_variable(&storage_class);
     rb_undef_alloc_func(storage_class);
-    for (auto name : {"nbytes","data","resizable","unique","device"})
+    for (auto name : {"use_count","sym_nbytes","nbytes","data","resizable","unique","device"})
         rb_define_method(storage_class, name, RUBY_METHOD_FUNC(storage), 0);
     rb_define_method(storage_class, "is_alias_of", RUBY_METHOD_FUNC(storage_alias), 1);
     rb_define_const(mod, "Generator", generator_class);
-    for (auto name : {"defined","clone","seed","current_seed","get_state","get_offset"})
+    for (auto name : {"device","defined","clone","seed","current_seed","get_state","get_offset"})
         rb_define_method(generator_class, name, RUBY_METHOD_FUNC(generator), 0);
     for (auto name : {"==","set_current_seed","set_state","set_offset"})
         rb_define_method(generator_class, name, RUBY_METHOD_FUNC(change_generator), 1);

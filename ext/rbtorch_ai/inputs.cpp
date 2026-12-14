@@ -3,6 +3,7 @@
 #include "api.hpp"
 
 namespace rbtorch {
+VALUE reverse_number(VALUE, VALUE);
 namespace {
 using Shape = std::vector<int64_t>;
 
@@ -60,6 +61,8 @@ VALUE make_tensor(VALUE, VALUE data, VALUE dtype, VALUE device, VALUE grad) {
 }
 
 VALUE left_operand(VALUE self, VALUE other) {
+    if (!rb_typeddata_is_kind_of(other, &type_descriptor))
+        return reverse_number(rb_iv_get(self, "@value"), other);
     ID id = rb_frame_this_func();
     return wrap([&]() -> at::Tensor {
         auto x = argument(rb_iv_get(self, "@value"), c10::NumberType::get()).toScalar();

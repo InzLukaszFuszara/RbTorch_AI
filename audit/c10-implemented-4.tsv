@@ -1,0 +1,38 @@
+id	cpp	type	ruby	binding	scope
+ce0181f1df186ed25326	c10::C10_TensorImpl_Size_Check_Dummy_Class::check_sizes	bool ()	RbTorchAI::C10.check_tensor_impl_sizes	native	constexpr check for the current ABI
+64990658943b485f5809	c10::DataPtr::unsafe_reset_data_and_ctx	bool (void *)	RbTorchAI::C10::DataPtr#unsafe_reset_data_and_ctx	native	standalone buffer; null reset only
+78cf0dcb952c85905901	c10::Dispatcher::addRegistrationListener	RegistrationHandleRAII (std::unique_ptr<OpRegistrationListener>)	RbTorchAI::C10::Dispatcher#add_registration_listener	adapter	explicit poll under GVL, includes initial registrations
+ae2996acee80823cfc6b	c10::Dispatcher::callWithDispatchKeySlowPath	Return (const TypedOperatorHandle<Return (Args...)> &, at::StepCallbacks &, DispatchKeySet, const KernelFunction &, Args...)	RbTorchAI::C10::Dispatcher#call_with_dispatch_key_slow_path	native	CPU strided unary Tensor -> Tensor, no gradients
+2b794b4a4b3d69bd65ed	c10::Dispatcher::~Dispatcher	void ()	RbTorchAI::C10::Dispatcher#close	adapter	Ruby handle retirement only; LibTorch owns the singleton
+0032667225fdb6e1f66d	c10::FreeCudaMemoryCallbacksRegistry	::c10::Registry<std::string, std::unique_ptr<FreeMemoryCallback>> *()	RbTorchAI::C10.free_cuda_memory_callbacks_registry	native	--enable-cuda; snapshot of registry keys
+0991497d5cbdccad07a7	c10::GatheredContext::~GatheredContext	void ()	RbTorchAI::C10::GatheredContext#close	native	base context only
+4c17a61326fb27412eb7	c10::GeneratorImpl::set_pyobj	void (PyObject *) noexcept	RbTorchAI::C10::GeneratorImpl#set_pyobj	adapter	--enable-python; matching THPGenerator only
+276c79ba094e2105ade3	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (InefficientStdFunctionContext &&) noexcept	RbTorchAI::C10::InefficientStdFunctionContext.new	native	move CPU DataPtr; native deleter only
+0606be898c5da9170ed1	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (void *, std::function<void (void *)>)	RbTorchAI::C10::InefficientStdFunctionContext.new	native	move CPU DataPtr; native deleter only
+2e1e25b1a7fb39dec8de	c10::InefficientStdFunctionContext::makeDataPtr	DataPtr (void *, std::function<void (void *)>, Device)	RbTorchAI::C10::InefficientStdFunctionContext.make_data_ptr	native	move CPU DataPtr; native deleter only
+e4d32452d23289a21f39	c10::InefficientStdFunctionContext::operator=	InefficientStdFunctionContext &(InefficientStdFunctionContext &&)	RbTorchAI::C10::InefficientStdFunctionContext#assign	native	move CPU DataPtr; native deleter only
+c95ae3215d25ea26cd01	c10::InefficientStdFunctionContext::~InefficientStdFunctionContext	void ()	RbTorchAI::C10::InefficientStdFunctionContext#close	native	move CPU DataPtr; native deleter only
+d92e56ada44f81731a05	c10::LogMessageFatal	void (const char *, int, const T &)	RbTorchAI::C10.log_message_fatal	native	terminates the process; isolated subprocess only
+71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	RbTorchAI::C10::NamedType.new	adapter	ClassType specialization
+bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	adapter	queued events; explicit poll on Ruby thread
+787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	adapter	queued events; explicit poll on Ruby thread
+9b758b981e75d3ff04bd	c10::OpRegistrationListener::~OpRegistrationListener	void ()	RbTorchAI::C10::OpRegistrationListener#close	adapter	queued events; explicit poll on Ruby thread
+446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	RbTorchAI::C10::OperatorHandle#get_python_op	native	--enable-python; current interpreter; native Python callback
+837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	native	--enable-python; current interpreter; native Python callback
+f208179328508cb71844	c10::OperatorKernel::~OperatorKernel	void () noexcept	RbTorchAI::C10::OperatorKernel#close	native	base kernel object only
+2008b32f87b3858e4647	c10::PlacementDeleteContext::PlacementDeleteContext	void (DataPtr &&, PlacementDtor, size_t)	RbTorchAI::C10::PlacementDeleteContext.new	native	move CPU DataPtr; trivial uint8 destructor
+01b55791d977c0d761f7	c10::PlacementDeleteContext::makeDataPtr	DataPtr (DataPtr &&, PlacementDtor, size_t, Device)	RbTorchAI::C10::PlacementDeleteContext.make_data_ptr	native	move CPU DataPtr; trivial uint8 destructor
+4a4f81d2fc615e4e5408	c10::PlacementDeleteContext::~PlacementDeleteContext	void ()	RbTorchAI::C10::PlacementDeleteContext#close	native	move CPU DataPtr; trivial uint8 destructor
+7e4cb072ef6f5f3bb56d	c10::RRefInterface::RRefInterface	void ()	RbTorchAI::C10::RRefInterface.new	native	local owner descriptor; no RPC transport
+5128df25b43941df3edf	c10::RRefInterface::RRefInterface	void () noexcept	RbTorchAI::C10::RRefInterface.new	native	local owner descriptor; no RPC transport
+48424317d39614966b24	c10::SetStackTraceFetcher	void (std::function< ::c10::Backtrace ()>)	RbTorchAI::C10.set_stack_trace_fetcher	native	native lazy or string mode; process-wide
+b445697f4d74a007f918	c10::SetStackTraceFetcher	void (std::function<std::string ()>)	RbTorchAI::C10.set_stack_trace_fetcher	native	native lazy or string mode; process-wide
+5f3eef506fd5aa088443	c10::SetStorageImplCreate	void (DeviceType, StorageImplCreateHelper)	RbTorchAI::C10.set_storage_impl_create	native	PrivateUse1 standard storage only; one-time process registration
+4638964eb0365d1899e0	c10::Storage::unsafe_borrow_t::unsafe_borrow_t	void ()	RbTorchAI::C10::Storage::UnsafeBorrowT.new	native	tag only; no dangling borrowed storage
+cbe180ad4ae6a4f0fb75	c10::ambiguous_autogradother_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	RbTorchAI::C10.ambiguous_autogradother_kernel	native	diagnostic kernel; raises on direct invocation
+bd258dfd5dcd5d0f027d	c10::domain_prefix	const std::string &()	RbTorchAI::C10.domain_prefix	adapter	derived from Symbol.domainString for aten
+e64c7534343fd8219ebe	c10::fallthrough_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	RbTorchAI::C10.fallthrough_kernel	native	diagnostic kernel; raises on direct invocation
+ddcdf12623c6e07fbaec	c10::intrusive_ptr::unsafe_adapt_non_heap_allocated	intrusive_ptr<T, NullType> (TTarget *, uint32_t)	RbTorchAI::C10::IntrusivePtr.unsafe_adapt_non_heap_allocated	native	scoped stack cell; only copied IValue escapes
+9429b88900b0a5fe2387	c10::named_not_supported_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	RbTorchAI::C10.named_not_supported_kernel	native	diagnostic kernel; raises on direct invocation
+5b38a5c7abc64d7af86a	c10::standardizeVectorForUnion	void (std::vector<TypePtr> &, std::vector<TypePtr> *)	RbTorchAI::C10.standardize_vector_for_union	adapter	LibTorch 2.8 flatten, unifyTypes and kind ordering; destination array updated
+1787fe7df26f39d1e853	c10::standardizeVectorForUnion	void (std::vector<TypePtr> *)	RbTorchAI::C10.standardize_vector_for_union	adapter	LibTorch 2.8 flatten, unifyTypes and kind ordering; destination array updated

@@ -242,3 +242,284 @@ Następnie na Linuksie z GNU nm uruchom
 Generowanie manifestów nie uruchamia testów. Profil distributed obejmuje
 wspólne interfejsy c10d. Osobne konfiguracje NCCL, Gloo, MPI i platformy
 spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
+
+## Wersja 1.3.0
+
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 1283 pary nazw, również z obszaru ATen.
+Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
+test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
+tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
+Wykonaj raz dla nowych przypadków w środowisku z zainstalowanym gemem.
+
+```bash
+tmp=$(mktemp -d)
+g++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" \
+  tools/c10_reference.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
+  -ltorch -ltorch_cpu -lc10 -o "$tmp/reference"
+export C10_MODEL="$tmp/nested.pt"
+C10_RESULT=$("$tmp/reference" "$C10_MODEL") ruby test/c10_jit_test.rb
+```
+
+[Rejestr przeciążeń](c10-overloads.tsv) odtworzysz przez
+`python3 tools/c10_coverage.py`. Łączy identyfikatory i typy z 1.2
+z potencjalnymi odpowiednikami Ruby. Status candidate wymaga dalszej oceny
+argumentów i kwalifikatorów. Unmapped oznacza brak nazwy w tabelach.
+Trzy wpisy z dodatkowych nagłówków pozostają poza zamrożonym zbiorem 1.2.
+
+| API 2.8 | Nagłówek |
+|---|---|
+| ConstantSymNodeImpl(T) | c10/core/ConstantSymNodeImpl.h |
+| NestedIntSymNodeImpl(int64_t, int64_t) | ATen/core/NestedIntSymNodeImpl.h |
+| NestedIntSymNodeImpl::wrap_int(int64_t) | ATen/core/NestedIntSymNodeImpl.h |
+
+Wzorzec ośmiu konwersji skalarów w test/scalar_precision_test.rb pochodzi
+z tools/scalar_reference.cpp (CPU, ABI C++11). Przy zmianie danych wejściowych
+skompiluj program z nagłówkami LibTorch i biblioteką libc10. Kolejność
+wierszy odpowiada stałej FORMATS.
+
+### Operatory i kontenery w 1.3
+
+[numbers.tsv](numbers.tsv) wiąże operator z kolejnością i typami parametrów.
+[value-types.tsv](value-types.tsv) zawiera kandydatów dla deskryptorów i kolekcji.
+Obie tabele korzystają z identyfikatorów scope.tsv. Nie sumuj ich bez
+deduplikacji z wcześniejszymi mapowaniami. Generowanie z katalogu repozytorium
+nie wykonuje testów.
+
+```bash
+tmp=$(mktemp -d)
+python3 -B tools/c10_numbers.py "$tmp/reference.cpp"
+python3 -B tools/c10_types.py
+python3 -B tools/c10_coverage.py
+```
+
+Program referencyjny wymaga C++17, include z LibTorch oraz torch_cpu i c10.
+[numbers-reference.tsv](numbers-reference.tsv) przechowuje 282 wyniki CPU
+w kolejności identyfikator, wartość. Dla każdej nowej sygnatury porównaj
+osobno wynik z Ruby. W test/numbers_test.rb nazwa testu zawiera identyfikator.
+Zgodność dla jednej pary wartości nie rozstrzyga zachowania całego przeciążenia.
+Natywne kontenery z test/value_types_test.rb zachowują typ także bez elementów.
+Nie wystawiamy surowych iteratorów ani wskaźników w interfejsie Ruby.
+
+Tabelę [tensor-impl.tsv](tensor-impl.tsv) i RDoc odtwarza
+`python3 -B tools/c10_impl.py`. Uruchom ją przed tools/c10_coverage.py.
+Jeden wpis z ATen dotyczy wejścia przez TensorBase::getIntrusivePtr.
+Do etapu 1.3 wliczamy z tej tabeli 81 sygnatur c10.
+
+Tabela [lifetime.tsv](lifetime.tsv) łączy identyfikatory przeciążeń z nazwami Ruby.
+Generuje ją tools/c10_lifetime.py przed tools/c10_coverage.py. WeakStorage dotyczy
+wyłącznie StorageImpl. Future#mark_completed przyjmuje wynik bez jawnej listy
+słabych referencji. Metody SymNodeImpl delegują do konkretnego węzła i mogą
+zgłosić wyjątek LibTorch. Tabela nie potwierdza wszystkich wariantów argumentów.
+
+[constructors.tsv](constructors.tsv) przypisuje identyfikatory konstruktorom
+Scalar, ArrayRef i OptionalArrayRef. Widoki Ruby przechowują kopię tablicy.
+Konstruktory List i Dict mają już wpisy w value-types.tsv.
+
+### Schematy, krotki i operatory przypisania
+
+[registry.tsv](registry.tsv) powstaje na podstawie grup rejestracji w registry.cpp.
+[tuple.tsv](tuple.tsv) obejmuje również konwersje IValue i przypisania SymInt.
+Adaptery wykorzystują indeksy Ruby w miejsce iteratorów listy. Metoda repr
+zwraca napis z domyślnym formatowaniem C++. Dopasowanie nie potwierdza
+obsługi własnego formatera, wszystkich typów szablonowych ani przenoszenia
+własności przez referencje rvalue.
+
+```bash
+python3 -B tools/c10_registry.py
+python3 -B tools/c10_tuple.py
+python3 tools/c10_coverage.py
+```
+
+Dla nowego przypadku porównania schematu z LibTorch CPU użyj tej samej
+wersji biblioteki i ABI co w rozszerzeniu. Wykonaj porównanie tylko raz.
+
+```bash
+tmp=$(mktemp -d)
+g++ -std=c++17 -I"$LIBTORCH/include" tools/registry_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o "$tmp/reference"
+REGISTRY_REFERENCE=$("$tmp/reference") ruby test/registry_reference_test.rb
+```
+
+### 1000 dodatkowych identyfikatorów 1.3
+
+[c10-matches.tsv](c10-matches.tsv) zawiera po jednym wpisie dla 1000 różnych
+identyfikatorów oznaczonych jako unmapped w 95b5de8. Pole type pochodzi z
+zamrożonego inwentarza. Nazwa i tekst typu nie zawsze identyfikują specjalizację
+szablonu. Pole scope opisuje wybrany wariant albo rodzinę operacji.
+
+| Status | Liczba | Znaczenie |
+|---|---:|---|
+| candidate | 1000 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
+| proposed | 0 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
+
+Po pierwszym zestawie w rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
+rejestracji nie dowodzi zgodności ABI ani poprawności wyniku.
+
+- 66 pozycji DynamicTypeTrait pochodzi z makr specjalizujących typy. Inwentarz
+  nie przechowuje nazwy specjalizacji przy każdym ID. get_base_type akceptuje
+  tylko typy bazowe, korzystając z publicznego DynamicType::create.
+- Dla SymInt adaptery Ruby używają liczb ze znakiem i double. Zakres uint64_t
+  powyżej INT64_MAX oraz zaokrąglenia float wymagają osobnego sprawdzenia.
+- Warianty operatorów w odwrotnej kolejności korzystają z konwersji Ruby.
+  Warianty przenoszące własność mogą zwracać kopię. Adaptery generatorów
+  i pamięci korzystają z istniejących klas Generator i Storage.
+- Pozycje iteratorów SmallVector reprezentują indeksy. Kod nie udostępnia
+  niezainicjalizowanego bufora. StringView zwraca kopię danych.
+- Await obsługuje jawne przekazanie wyniku. Nie udostępnia setFn.
+
+Odtworzenie tabel i RDoc w tej wersji wymaga dwóch poleceń.
+
+```bash
+python3 -B tools/c10_matches.py
+python3 -B tools/c10_coverage.py
+```
+
+Porównanie dla nowego przypadku CPU korzysta z lokalnego programu C++.
+
+```bash
+tmp=$(mktemp -d)
+g++ -std=c++17 -I"$LIBTORCH/include" tools/utilities_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o "$tmp/reference"
+UTILITIES_REFERENCE=$("$tmp/reference") ruby test/utilities_reference_test.rb
+```
+
+### Drugi zestaw 1000 sygnatur 1.3
+
+[c10-more.tsv](c10-more.tsv) zachowuje identyfikatory z inwentarza i pełny zapis typu.
+Generator wybiera pozycje spoza pierwszego zestawu i przy kolejnych zmianach zachowuje zbiór ID.
+Aby odtworzyć tabelę, komentarze RDoc i rejestr, wykonaj kolejno
+`python3 -B tools/c10_more.py` i `python3 -B tools/c10_coverage.py`.
+
+| Rodzaj | Liczba ID | Znaczenie |
+| --- | ---: | --- |
+| native | 537 | Metoda zarejestrowana w rozszerzeniu |
+| adapter | 463 | Odwzorowanie przez interfejs Ruby |
+| proposed | 0 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
+
+Test more_matches_test.rb sprawdza rozłączność obu zestawów, zgodność z rejestrem
+i dostępność metod. Nie sprawdza semantyki każdego przeciążenia.
+W celu porównania układu 3D i rozmiaru complex128 z LibTorch przed pierwszym
+uruchomieniem functions_test.rb przygotuj wzorzec na Linuksie.
+
+```sh
+c++ -std=c++17 -I"$LIBTORCH/include" tools/functions_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/functions_reference
+export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
+```
+
+### Ostatnie 368 sygnatur 1.3
+
+[c10-remaining.tsv](c10-remaining.tsv) obejmuje dopełnienie dwóch poprzednich
+zestawów i pierwotnych dopasowań. Zawiera 234 pozycje natywne i 134 adaptery. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
+zmieniły status na `candidate`. Wszystkie identyfikatory zachowano.
+
+Wszystkie 71 destruktorów ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
+zwolnienie widoku OptionalArrayRef. Nie wolno wywoływać destruktora na pożyczonym
+wskaźniku. Kolumna `scope` wskazuje też operacje wymagające obsługi wskaźników.
+Nazwy przy statusie `proposed` nie są obietnicą dostępności w gemie.
+
+Odtwarzanie tabel po zmianach w generatorach i przygotowanie wyników C++
+dla testu accounting_test.rb na Linuksie
+
+```sh
+python3 -B tools/c10_more.py
+python3 -B tools/c10_remaining.py
+python3 -B tools/c10_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" tools/accounting_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/accounting_reference
+export ACCOUNTING_REFERENCE="$(/tmp/accounting_reference)"
+```
+
+Test remaining_matches_test.rb kontroluje rozłączność zbiorów, zapis deklaracji
+w rejestrze i publiczną dostępność kandydatów. Wyniki C++ dotyczą liczników,
+przepełnienia iloczynu i CRC64 danych zawierających bajt zerowy.
+
+### Realizacja 500 propozycji z f685d25
+
+[c10-implemented.tsv](c10-implemented.tsv) zawiera dokładne deklaracje,
+nazwy Ruby i ograniczenia implementacji. Jest to podzbiór trzech zestawów.
+Z pierwszego pochodzi 132 ID, z drugiego 265, z ostatniego 103.
+Wspólnie wskazują 299 metod Ruby. Wśród 500 wpisów jest 266 powiązań
+natywnych i 234 adaptery. Liczby dotyczą sygnatur, również specjalizacji
+szablonów o identycznym zapisie. Po tej partii pozostało 931 propozycji.
+
+### Kolejne 500 propozycji z b2e1e69
+
+[c10-implemented-2.tsv](c10-implemented-2.tsv) obejmuje 186 ID z pierwszej
+tabeli, 238 z drugiej i 76 z ostatniej. Zbiór jest rozłączny z pierwszymi
+500 wdrożeniami. Po trzeciej partii rejestr zawierał 3601 kandydatów i 37 propozycji.
+
+379 wpisów wskazuje metody rozszerzenia, 121 korzysta z adapterów.
+Kolumna scope określa zakres specjalizacji. Wskaźniki są zarządzane przez
+gem, a pozycje w kolekcjach to indeksy. Specjalizacje dynamiczne korzystają
+z DynamicType::create, gdy symbol konstruktora nie jest eksportowany.
+TypedOperatorHandle używa schematu i stosu IValue. Kontrola typów następuje
+podczas wywołania. Test implemented_second_test.rb sprawdza widoczność
+metod i zgodność identyfikatorów. Osobne testy zachowania obejmują wybrane
+operacje na buforach, schematach i typach.
+
+Przy generowaniu od podstaw zachowaj kolejność poleceń.
+
+```sh
+python3 -B tools/c10_matches.py
+python3 -B tools/c10_more.py
+python3 -B tools/c10_remaining.py
+python3 -B tools/c10_implemented.py
+python3 -B tools/c10_coverage.py
+```
+
+Skrypt c10_implemented.py przypisuje implementacje wyłącznie po ID i pełnym
+typie, aktualizuje indeks nazw i tworzy komentarze RDoc. Wpisy w indeksie
+dopisane przez ten skrypt nie powodują dopasowania innych przeciążeń.
+Test implemented_test.rb sprawdza widoczność metod i zgodność rejestru dla
+każdego ID. Testy zachowania obejmują wybrane warianty.
+
+Przed jednorazowym testem konwersji na Linuksie przygotuj wzorzec z LibTorch.
+
+```sh
+c++ -std=c++17 -I"$LIBTORCH/include" tools/implemented_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/implemented_reference
+export IMPLEMENTED_REFERENCE="$(/tmp/implemented_reference)"
+```
+
+Program porównuje operatory float z sześcioma typami o obniżonej precyzji,
+konwersję do complex<Half> oraz początkowe metadane kształtu.
+
+### Trzecia partia 1.3
+
+[c10-implemented-3.tsv](c10-implemented-3.tsv) obejmuje 394 z 431 propozycji.
+248 ID wskazuje wiązania natywne, 146 wskazuje adaptery. Łącznie prowadzą
+do 322 metod. Pozostałe 37 deklaracji obejmuje czwarta partia.
+Kolumna scope opisuje ograniczenia. Test manifestu porównuje identyfikatory,
+typy i nazwy oraz sprawdza dostępność metod. Testy zachowania dotyczą
+wybranych przypadków, w tym czasu życia obiektów Python i rejestracji operatorów.
+
+### Czwarta partia 1.3
+
+[c10-implemented-4.tsv](c10-implemented-4.tsv) obejmuje ostatnie 37 ID.
+27 wpisów natywnych i 10 adapterów wskazuje 34 metody. Inwentarz zawiera
+3638 kandydatów. [Lista propozycji](c10-open.tsv) zawiera już tylko nagłówek.
+Generator c10_coverage.py zachowuje opis każdej nadal otwartej pozycji.
+
+Dostępność zależy od profilu. Python udostępnia operacje na obiektach
+interpretera, CUDA udostępnia odczyt kluczy rejestru zwalniania pamięci.
+Test final_c10_test.rb sprawdza czwartą partię i wybrane przypadki zachowania.
+Test c10_process_test.rb izoluje globalne ustawienia oraz diagnostykę fatalną.
+Pełna równoważność semantyczna wszystkich przeciążeń pozostaje do potwierdzenia.
+
+### Granice liczbowe i krotki
+
+Plik c10-boundary.txt zawiera wynik programu C++ dla LibTorch 2.8.0 CPU.
+Dla każdej z 64 potęg dwójki program zapisuje trzy sąsiednie wartości uint64.
+Dodatkowe pięć krotek łączy SymInt, None i false. Z 197 wierszy powstają
+194 unikatowe porównania. Test c10_boundary_test.rb usuwa powtórzenia przed
+sprawdzeniem wartości Ruby i wymusza GC po pobraniu elementów krotki.
+
+```sh
+c++ -std=c++17 -I"$LIBTORCH/include" tools/c10_boundary_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/c10_boundary
+/tmp/c10_boundary > audit/c10-boundary.txt
+```
+
+Dla profilu CUDA ustaw RBTORCH_CUDA=1 w testach rejestru, aby brak funkcji
+free_cuda_memory_callbacks_registry był zgłaszany jako błąd.

@@ -30,7 +30,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.0 | Inwentarz sygnatur i pierwsze porównania z C++ | 1.0.0.pre.4 |
 | 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0 |
 | 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | 7 profili, trwa weryfikacja pozostałych konfiguracji |
-| 1.3 | c10, typy wartości, pamięć i konwersje | Plan |
+| 1.3 | c10, typy wartości, pamięć i konwersje | 1.3.0 — 3638/3638 dopasowań, trwa weryfikacja semantyki |
 | 1.4 | ATen, Tensor, fabryki i operatory | Plan |
 | 1.5 | Autograd i sterowanie wykonaniem | Plan |
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | Plan |
@@ -4684,10 +4684,61 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 ### 1.3 — Typy c10 i pamięć
 
-- [ ] Uzupełnić Scalar, SymInt, SymFloat, SymBool, Device, Stream, Storage,
-  TensorOptions, ArrayRef, wartości opcjonalne i generatory.
-- [ ] Obsłużyć IValue, listy, słowniki, krotki i konwersje zagnieżdżone.
-  Sprawdzić własność bufora, referencje, czas życia i wyjątki na granicy Ruby/C++.
+[1283 pary nazw C++ → Ruby](audit/c10-1.3.tsv) obejmują 3638 sygnatur etapu 1.3.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 3638 kandydatów i 0 propozycji.
+Status candidate potwierdza przypisanie interfejsu. Zgodność zachowania wymaga odrębnych testów.
+
+| Zestaw | Kandydaci | Zakres |
+| --- | ---: | --- |
+| [Pierwszy tysiąc](audit/c10-matches.tsv) | 1000 | Powiązania i adaptery |
+| [Drugi tysiąc](audit/c10-more.tsv) | 1000 | 537 natywnych i 463 adaptery |
+| [Ostatnie deklaracje](audit/c10-remaining.tsv) | 368 | 234 natywne i 134 adaptery |
+| Wcześniejsze dopasowania | 1270 | Typy, konwersje i zarządzanie czasem życia |
+
+Dla 71 destruktorów przypisano operacje zarządzania czasem życia. Zamknięcie
+uchwytu pożyczonego pozostawia właściciela po stronie LibTorch.
+
+Wiersz tabeli oznacza deklarację w inwentarzu. Specjalizacje szablonu mogą mieć identyczny zapis typu.
+Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sygnatury typów i kolekcji](audit/value-types.tsv) oraz [82 sygnatury metadanych i kluczy](audit/tensor-impl.tsv), w tym jedną z ATen.
+[Konstruktory](audit/constructors.tsv) zawierają 8 dopasowań dla Scalar, ArrayRef i OptionalArrayRef.
+
+- [x] Wdrożyć [500 wcześniejszych propozycji](audit/c10-implemented.tsv) w zakresie opisanym w kolumnie scope.
+  Obejmują 266 powiązań natywnych i 234 adaptery. Łącznie prowadzą do 299 metod Ruby.
+- [x] Udostępnić [kolejne 500 sygnatur](audit/c10-implemented-2.tsv) przez 379 metod Ruby.
+  Zakres obejmuje pamięć CPU, metadane TensorImpl, wywołania ze stosem IValue, typy i diagnostykę.
+  379 wpisów wskazuje powiązania natywne, 121 wskazuje adaptery.
+- [x] Dodać [394 dopasowania](audit/c10-implemented-3.tsv) przez 322 metody Ruby, w tym 248 wpisów natywnych i 146 adapterów.
+- [x] Udostępnić [ostatnie 37 deklaracji](audit/c10-implemented-4.tsv) w zakresie kolumny scope.
+  Obejmują 27 wpisów natywnych i 10 adapterów przez 34 metody Ruby.
+- [x] Przypisać nazwy Ruby wszystkim 3638 sygnaturom c10 w inwentarzu 1.3.
+- [x] Udostępnić statystyki alokatora, CRC64, kontrolę przepełnień i diagnostykę podtypów.
+- [x] Porównać 282 przeciążenia operatorów z wynikami C++ na CPU.
+- [x] Dodać deskryptory typów, jawnie typowane listy i słowniki oraz odróżnić współdzielenie danych od kopiowania.
+
+- [x] Udostępnić konwersje Scalar, stałe SymInt, SymFloat i SymBool, opcje
+  fabryk, odczyt liczby referencji Storage i urządzenia Generator.
+- [x] Dodać IValue dla skalarów, tensorów, urządzeń, strumieni, pamięci,
+  generatorów i zagnieżdżonych Array, Hash oraz krotek.
+- [x] Dodać stałe węzły i nieregularne wymiary, opcjonalne tensory i format pamięci.
+- [x] Dodać [108 dopasowań](audit/lifetime.tsv) dla operacji symbolicznych, Future,
+  słabych referencji Storage i IValue, w tym deepcopy bez jawnej tablicy memoizacji.
+- [x] Udostępnić odczyt rejestru operatorów, argumentów, schematów i aliasów ([100 sygnatur](audit/registry.tsv)).
+- [x] Dodać TupleElements, ConstantString, krotki z deskryptorem i przypisania SymInt ([31 sygnatur](audit/tuple.tsv)).
+- [x] Dodać pozycyjne operacje na List, rozpoznawanie cykli przez Future i konwersje kodów enum z IValue.
+- [x] Udostępnić StringView, SmallVector dla int64_t, Complex dla double,
+  operacje bitowe LLVM, Bitset, QualifiedName, odczyt kształtów i AutogradState.
+- [x] Dodać WeakIValue, jawne kończenie Await i odczyt domyślnych metadanych TensorImpl.
+- [x] Przypisać interfejsy wszystkim propozycjom, w tym przeciążeniom TensorImpl,
+  ClassType, StorageImpl, IValue i SymbolicShapeMeta.
+- [x] Udostępnić specjalizacje Scalar, SymInt, SymFloat, SymBool, Device, Stream,
+  Storage, TensorOptions, ArrayRef, wartości opcjonalnych i generatorów.
+  Zakres opisują testy types_test.rb, c10_values_test.rb i factory_options_test.rb.
+- [x] Obsłużyć IValue, listy, słowniki, krotki i konwersje zagnieżdżone.
+  Przypadki aliasów, GC i wyjątków obejmują value_types_test.rb,
+  c10_optional_list_test.rb, c10_values_test.rb i final_c10_test.rb.
+- [x] Porównać 194 różne przypadki graniczne z [programem C++](tools/c10_boundary_reference.cpp).
+- [ ] Potwierdzić zgodność każdego przeciążenia z LibTorch, w tym warianty
+  SymNode, IValue i TensorOptions poza sprawdzonymi specjalizacjami.
 
 **Warunek odbioru** — dla każdego publicznego wariantu konwersja w obie strony zachowuje
 typ i wartość. Testy obejmują wartości graniczne, brak wartości, aliasy oraz GC.

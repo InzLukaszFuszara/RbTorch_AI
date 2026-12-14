@@ -75,7 +75,16 @@ VALUE script_method(int argc, VALUE* argv, VALUE self) {
 }
 }
 
+VALUE as_module(VALUE self) {
+    return checked([&] {
+        auto& box = Owned<c10::IValue>::get(self);
+        TORCH_CHECK(box.isModule());
+        return Module::create(module_class,box.toModule());
+    });
+}
 void register_jit(VALUE mod) {
+    VALUE box = rb_path2class("RbTorchAI::C10::IValue");
+    rb_define_method(box,"to_module",RUBY_METHOD_FUNC(as_module),0);
     VALUE jit = rb_define_module_under(mod, "Jit");
     module_class = rb_define_class_under(jit, "Module", rb_cObject);
     rb_global_variable(&module_class);

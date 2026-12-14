@@ -1,0 +1,395 @@
+id	cpp	type	ruby	binding	scope
+739bb8d5782b235a4dfe	c10::AllocatorRegisterer::AllocatorRegisterer<t>	void (Allocator *)	RbTorchAI::C10::AllocatorRegisterer.new	native	CPU; allocator unchanged; registry key snapshot; int parser
+5a4b2eb59f3cc9e059c7	c10::AutogradMetaInterface::fw_grad	const at::Tensor &(uint64_t, const at::TensorBase &) const	RbTorchAI::C10::AutogradMetaInterface#fw_grad	native	metadata bound to tensor; mutable_grad exposes defined tensor only
+cf1e22e98a01a9063b24	c10::AutogradMetaInterface::grad	const at::Tensor &() const	RbTorchAI::C10::AutogradMetaInterface#grad	native	metadata bound to tensor; mutable_grad exposes defined tensor only
+fc006bb30dbc3e295e2d	c10::AutogradMetaInterface::mutable_grad	at::Tensor &()	RbTorchAI::C10::AutogradMetaInterface#mutable_grad	native	metadata bound to tensor; mutable_grad exposes defined tensor only
+040d1154658c0a997747	c10::AutogradMetaInterface::requires_grad	bool () const	RbTorchAI::C10::AutogradMetaInterface#requires_grad	native	metadata bound to tensor; mutable_grad exposes defined tensor only
+b7a86188ca07c14516a6	c10::AutogradMetaInterface::set_fw_grad	void (const at::TensorBase &, const at::TensorBase &, uint64_t, bool)	RbTorchAI::C10::AutogradMetaInterface#set_fw_grad	native	metadata bound to tensor; mutable_grad exposes defined tensor only
+add5663953d181e7b33d	c10::AutogradMetaInterface::set_requires_grad	void (bool, at::TensorImpl *)	RbTorchAI::C10::AutogradMetaInterface#set_requires_grad	native	metadata bound to tensor; mutable_grad exposes defined tensor only
+65c56d5a9d0fe6d49b0d	c10::AutogradMetaInterface::~AutogradMetaInterface	void () noexcept	RbTorchAI::C10::AutogradMetaInterface#close	native	metadata bound to tensor; mutable_grad exposes defined tensor only
+39d246140754a1838f1a	c10::Await::setFn	void (std::function<IValue ()>)	RbTorchAI::C10::Await#set_fn	adapter	Ruby completion on same wrapper only
+89bf48112a763a58b3c6	c10::Await::~Await	void () noexcept	RbTorchAI::C10::Await#close	native	LibTorch CPU
+1678b943d4fc8de94483	c10::BackendMeta::clone	intrusive_ptr<BackendMeta> (const intrusive_ptr<BackendMeta> &) const	RbTorchAI::C10::BackendMeta#clone	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+a2ea91a2f6bee65e28ee	c10::BackendMeta::~BackendMeta	void () noexcept	RbTorchAI::C10::BackendMeta#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+a8c42ea653a6879d55cd	c10::BoxedKernel::callBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::CppFunction#call_boxed	adapter	Ruby block; unpacked stack; single result
+02bfb04c3a0c4d503415	c10::BoxedKernel::makeFromFunction	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_from_function	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+130b8fd3d5ab26730e85	c10::BoxedKernel::makeFromFunction	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_from_function	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+3225444e16989dd6c9ec	c10::BoxedKernel::makeFromFunctor	BoxedKernel (std::unique_ptr<KernelFunctor>)	RbTorchAI::C10::BoxedKernel.make_from_functor	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+74210abe6b7b3a5653a7	c10::C10FlagParser::success	bool ()	RbTorchAI::C10::C10FlagParser#success	native	CPU; allocator unchanged; registry key snapshot; int parser
+c51e46bf3da09973333f	c10::C10FlagsRegistry	::c10::Registry<std::string, std::unique_ptr<C10FlagParser>, const std::string &> *()	RbTorchAI::C10.c10_flags_registry	native	CPU; allocator unchanged; registry key snapshot; int parser
+106713f2352510ff90c4	c10::Capsule::Capsule	void (c10::intrusive_ptr<torch::CustomClassHolder>)	RbTorchAI::C10::Capsule.new	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+e19920ea1f5571ccf027	c10::CheckNotNull	T &(const char *, int, const char *, T &)	RbTorchAI::C10.check_not_null	adapter	Ruby containers; explicit target type
+b79b86fee75a31e9ad04	c10::CheckNotNull	T *(const char *, int, const char *, T *)	RbTorchAI::C10.check_not_null	adapter	Ruby containers; explicit target type
+156c7c632e8b6f5aee84	c10::CheckNotNullCommon	T &(const char *, int, const char *, T &)	RbTorchAI::C10.check_not_null_common	adapter	Ruby containers; explicit target type
+c98fc75de83967effc11	c10::ClassType::addForwardHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_hook	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+ea64eca7c88148af0070	c10::ClassType::addForwardPreHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_pre_hook	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+28b140cc27abf34ca21c	c10::ClassType::addMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_method	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+7de5271a0ed2e89d7cfb	c10::ClassType::addProperty	void (const std::string &, torch::jit::Function *, torch::jit::Function *)	RbTorchAI::C10::ClassType#add_property	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+0aae87f445d3c51b34d6	c10::ClassType::addStaticMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_static_method	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+6be87bc656f2f98e99c4	c10::ClassType::checkForwardHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_hook_schema	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+211309b95b3709153f19	c10::ClassType::checkForwardPreHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_pre_hook_schema	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+5d080324d425c3da704f	c10::ClassType::compilation_unit	std::shared_ptr<CompilationUnit> ()	RbTorchAI::C10::ClassType#compilation_unit	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+c6de655403f25636d3c7	c10::ClassType::compilation_unit	std::shared_ptr<const CompilationUnit> () const	RbTorchAI::C10::ClassType#compilation_unit	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+0630d75734e71ea693e9	c10::ClassType::findForwardHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_hook	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+6b8cf4f4b9635a8f5a33	c10::ClassType::findForwardPreHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_pre_hook	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+b6827cea42e97fa0a587	c10::ClassType::findHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_hook	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+313ec54244c511f5eaa5	c10::ClassType::findMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_method	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+8caf628a263d2a157550	c10::ClassType::findStaticMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_static_method	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+e35271a19cf62ac2fa95	c10::ClassType::getForwardHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_hooks	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+afa11470721a5ecf7802	c10::ClassType::getForwardPreHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_pre_hooks	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+84a1460504d30dfa33a3	c10::ClassType::getHook	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_hook	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+e1138d789bb9e4ae8193	c10::ClassType::getMethod	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_method	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+50593da99feee369d9dc	c10::ClassType::getProperty	std::optional<ClassType::Property> (const std::string &)	RbTorchAI::C10::ClassType#get_property	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+1b83482df3bbf2283d0f	c10::ClassType::methods	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#methods	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+6a7e46dd0d94f31e795a	c10::ClassType::properties	const std::vector<Property> &() const	RbTorchAI::C10::ClassType#properties	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+928e78657c2cfb2c7703	c10::ClassType::refine	ClassTypePtr (at::ArrayRef<TypePtr>) const	RbTorchAI::C10::ClassType#refine	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+7a0f361ee2b5589e3129	c10::ClassType::unsafeChangeAttributeType	void (const std::string &, const TypePtr &)	RbTorchAI::C10::ClassType#unsafe_change_attribute_type	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+d71f7ca48c4620cbd0cf	c10::ClassType::unsafeRemoveAttribute	void (const std::string &)	RbTorchAI::C10::ClassType#unsafe_remove_attribute	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+7d146e378c08c8ba7f3d	c10::ClassType::unsafeRemoveConstant	void (const std::string &)	RbTorchAI::C10::ClassType#unsafe_remove_constant	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+eae74a200ae866ccb44f	c10::ClassType::unsafeRemoveMethod	void (const std::string &)	RbTorchAI::C10::ClassType#unsafe_remove_method	native	same CompilationUnit for all methods; unsafe changes require unused descriptor
+9e903e1a6df92ab8ecfc	c10::CommandLineFlagsHasBeenParsed	bool ()	RbTorchAI::C10.command_line_flags_has_been_parsed	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+2956122e0db9dbde00c0	c10::CompileTimeFunctionPointer::func_ptr	FuncType *()	RbTorchAI::C10::CompileTimeFunctionPointer#func_ptr	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+f0495cfe47cbffca887d	c10::DataPtr::compare_exchange_deleter	bool (DeleterFnPtr, DeleterFnPtr)	RbTorchAI::C10::DataPtr#compare_exchange_deleter	native	CPU device and same allocator only
+757a067af0ea82979b73	c10::DataPtr::unsafe_set_device	void (Device)	RbTorchAI::C10::DataPtr#unsafe_set_device	native	CPU device and same allocator only
+74fce4f4ad7501a32ff1	c10::DispatchTraceNestingGuard::DispatchTraceNestingGuard	void ()	RbTorchAI::C10::DispatchTraceNestingGuard.new	adapter	same thread; explicit close
+68b5bcbb27985eacefe4	c10::DispatchTraceNestingGuard::~DispatchTraceNestingGuard	void ()	RbTorchAI::C10::DispatchTraceNestingGuard#close	adapter	same thread; explicit close
+a085f50bdcdfa47feaab	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	native	explicit registration handle; default tags
+957125f230bcdac49e81	c10::Dispatcher::registerFallback	RegistrationHandleRAII (DispatchKey, KernelFunction, std::string)	RbTorchAI::C10::Dispatcher#register_fallback	adapter	torch::Library
+cbef0d2a477fa504c717	c10::Dispatcher::registerImpl	RegistrationHandleRAII (OperatorName, std::optional<DispatchKey>, KernelFunction, std::optional<impl::CppSignature>, std::unique_ptr<FunctionSchema>, std::string)	RbTorchAI::C10::Dispatcher#register_impl	adapter	torch::Library
+db7943dd5b2ae71fb374	c10::Dispatcher::registerLibrary	RegistrationHandleRAII (std::string, std::string)	RbTorchAI::C10::Dispatcher#register_library	native	explicit registration handle; default tags
+f9d04adb1112815cd9e1	c10::Dispatcher::registerName	RegistrationHandleRAII (OperatorName)	RbTorchAI::C10::Dispatcher#register_name	native	explicit registration handle; default tags
+7230894e4cc282ddb506	c10::Dispatcher::registerPythonModule	RegistrationHandleRAII (const OperatorName &, const char *, const char *)	RbTorchAI::C10::Dispatcher#register_python_module	native	explicit registration handle; default tags
+ad42c1cedb83ca135a88	c10::Dispatcher::throwIfHasPythonModule	void (OperatorName)	RbTorchAI::C10::Dispatcher#throw_if_has_python_module	native	explicit registration handle; default tags
+233b2c8ef7acfc0c76c1	c10::Dispatcher::waitForDef	void (const FunctionSchema &)	RbTorchAI::C10::Dispatcher#wait_for_def	adapter	polling; explicit key for implementation
+b97396211403561ae949	c10::Dispatcher::waitForImpl	void (const OperatorName &, std::optional<DispatchKey>)	RbTorchAI::C10::Dispatcher#wait_for_impl	adapter	polling; explicit key for implementation
+1497ab1c15c025745d73	c10::DynamicType::Arguments::Arguments	void ()	RbTorchAI::C10::DynamicArguments.new	adapter	Ruby
+84e40d199273ad585b04	c10::DynamicType::Arguments::Arguments	void (c10::ArrayRef<TypePtr>)	RbTorchAI::C10::DynamicArguments.new	adapter	Ruby
+ad2286abe490b5be2f82	c10::DynamicType::Arguments::Arguments	void (const std::vector<std::string_view> &, c10::ArrayRef<TypePtr>)	RbTorchAI::C10::DynamicArguments.new	adapter	Ruby
+8337f22d54f3578c6bd9	c10::DynamicType::DynamicType	void (Tag, Arguments)	RbTorchAI::C10::DynamicType.new	adapter	tuple, list, named tuple or primitive via TypeFactoryBase
+4e9690b84a9c6b05ef66	c10::DynamicType::DynamicType	void (Tag, std::string_view, Arguments)	RbTorchAI::C10::DynamicType.new	adapter	tuple, list, named tuple or primitive via TypeFactoryBase
+c7594770dda7e2d4b08d	c10::DynamicTypeTrait::tagValue	auto ()	RbTorchAI::C10::DynamicTypeTrait.tag_value	adapter	native tag for named type specialization
+3ed77641c62c9829f1ba	c10::EnumerationType::equals	bool (const Type &) const	RbTorchAI::C10::ScalarTypeType#equals	native	ScalarTypeType, MemoryFormatType, LayoutType
+f6c65e2a828146fc3919	c10::EventSampledHandler::log	void (std::string_view, const std::vector<c10::IValue> &)	RbTorchAI::C10::EventSampledHandler#log	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+daf362045fa47b94add2	c10::EventSampledHandler::~EventSampledHandler	void ()	RbTorchAI::C10::EventSampledHandler#close	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+418cd0ce9068f71726c3	c10::ExtraMeta::ExtraMeta	void ()	RbTorchAI::C10::ExtraMeta.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+9e138190e311fa202b5d	c10::ExtraMeta::ExtraMeta	void (const ExtraMeta &)	RbTorchAI::C10::ExtraMeta.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+d4fc28892dee21ee34b2	c10::ExtraMeta::ExtraMeta	void (std::unique_ptr<c10::SymbolicShapeMeta>, std::unique_ptr<c10::NamedTensorMetaInterface>, intrusive_ptr<c10::BackendMeta>, std::optional<std::string>, std::optional<std::string>)	RbTorchAI::C10::ExtraMeta.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+3c1eb56967a064dba0a7	c10::ExtraMeta::clone	std::unique_ptr<ExtraMeta> () const	RbTorchAI::C10::ExtraMeta#clone	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+56b4c4cfbb75d52fc2be	c10::ExtraMeta::~ExtraMeta	void ()	RbTorchAI::C10::ExtraMeta#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+8dd2008240aa0b4d3fcc	c10::FreeMemoryCallback::Execute	bool ()	RbTorchAI::C10::FreeMemoryCallback#execute	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+4aebf7b0c9f022a82e71	c10::FreeMemoryCallback::~FreeMemoryCallback	void ()	RbTorchAI::C10::FreeMemoryCallback#close	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+316fc09e0985a2eed7a2	c10::FunctionType::create	FunctionTypePtr (torch::jit::Function *)	RbTorchAI::C10::FunctionType.create	native	LibTorch CPU
+07a86d12211f9b9155db	c10::FunctionType::equals	bool (const Type &) const	RbTorchAI::C10::FunctionType#equals	native	LibTorch CPU
+c0e93757c07cc3ccd55b	c10::FunctionType::function	torch::jit::Function *() const	RbTorchAI::C10::FunctionType#function	native	LibTorch CPU
+0059ab7ac4602c6dde4f	c10::FunctionType::str	std::string () const	RbTorchAI::C10::FunctionType#str	native	LibTorch CPU
+05d4ca2a382234a2e6f2	c10::FunctionalityOffsetAndMask::FunctionalityOffsetAndMask	void ()	RbTorchAI::C10::FunctionalityOffsetAndMask.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+6cc252c583a795fef976	c10::FunctionalityOffsetAndMask::FunctionalityOffsetAndMask	void (uint16_t, uint16_t)	RbTorchAI::C10::FunctionalityOffsetAndMask.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+4c81d596a04eee28f793	c10::Future::addCallback	void (T, bool)	RbTorchAI::C10::Future#add_callback	adapter	Ruby completion on same wrapper only
+a1714fc5bb9ee1fd7886	c10::Future::exception_ptr	std::exception_ptr () const	RbTorchAI::C10::Future#exception_ptr	native	completed futures; error represented by Ruby exception
+9100d17f0f402270cbc5	c10::Future::storages	const std::vector<WeakStorage> &() const	RbTorchAI::C10::Future#storages	native	completed futures; error represented by Ruby exception
+d40d5da2e6ac7ea2f606	c10::Future::then	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then	adapter	Ruby completion on same wrapper only
+6401a12b856107c31338	c10::Future::thenAsync	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then_async	adapter	Ruby completion on same wrapper only
+caaa58451be3e31b4af9	c10::Future::~Future	void () noexcept	RbTorchAI::C10::Future#close	native	completed futures; error represented by Ruby exception
+4c8fcfeafb6b7f5fae6a	c10::GeneratorImpl::GeneratorImpl	void (Device, DispatchKeySet)	RbTorchAI::C10::GeneratorImpl.for_device	adapter	CPU and matching key set
+025d100e01e69828456c	c10::GeneratorImpl::graphsafe_get_state	c10::intrusive_ptr<c10::GeneratorImpl> () const	RbTorchAI::C10::GeneratorImpl#graphsafe_get_state	adapter	at::Generator; graphsafe support depends on device
+fd869640b60b27bff3ee	c10::GeneratorImpl::graphsafe_set_state	void (const c10::intrusive_ptr<c10::GeneratorImpl> &)	RbTorchAI::C10::GeneratorImpl#graphsafe_set_state	adapter	at::Generator; graphsafe support depends on device
+b062af1bc4600bf2a223	c10::GeneratorImpl::key_set	DispatchKeySet () const	RbTorchAI::C10::GeneratorImpl#key_set	adapter	at::Generator; graphsafe support depends on device
+1c2ccfa6dfd5f8807e21	c10::GeneratorImpl::pyobj	PyObject *() const noexcept	RbTorchAI::C10::GeneratorImpl#pyobj	adapter	at::Generator; graphsafe support depends on device
+e1dcda059bdd373b8578	c10::GeneratorImpl::~GeneratorImpl	void () noexcept	RbTorchAI::C10::GeneratorImpl#close	adapter	at::Generator; graphsafe support depends on device
+e35fa48f96779919a2a9	c10::GetEventSampledHandler	const std::unique_ptr<EventSampledHandler> &(std::string_view)	RbTorchAI::C10.get_event_sampled_handler	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+c585592364e84b7ec42c	c10::GetExceptionString	std::string (const std::exception &)	RbTorchAI::C10.get_exception_string	adapter	Ruby containers; explicit target type
+5c41541a8d8b5b649597	c10::GetStorageImplCreate	StorageImplCreateHelper (DeviceType)	RbTorchAI::C10.get_storage_impl_create	native	CPU; allocator unchanged; registry key snapshot; int parser
+f1c2a60739e2a0c4dbbc	c10::IValue::CompAliasedIValues::operator()	bool (const IValue &, const IValue &) const	RbTorchAI::C10::IValue#same_alias	native	LibTorch CPU
+575def84e96165694070	c10::IValue::CompIdentityIValues::operator()	bool (const IValue &, const IValue &) const	RbTorchAI::C10::IValue#same_identity	native	LibTorch CPU
+6abd41be0c3f771fe03c	c10::IValue::HashAliasedIValue::hashTensor	size_t (const at::Tensor &) const	RbTorchAI::C10::IValue#hash_tensor	native	LibTorch CPU
+6d6843c6687ffa5da7f6	c10::IValue::HashAliasedIValue::operator()	size_t (const IValue &) const	RbTorchAI::C10::IValue#hash_alias	native	LibTorch CPU
+2e2bf08cbf48f35eec4d	c10::IValue::HashIdentityIValue::operator()	size_t (const IValue &) const	RbTorchAI::C10::IValue#hash_identity	native	LibTorch CPU
+4267347c93e4d7ff74ec	c10::IValue::deepcopy	IValue (HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::IValue#deepcopy	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+ce969909fe996b3245b4	c10::IValue::dump	void () const	RbTorchAI::C10::IValue#dump	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+ada02a3b3531676e8e47	c10::IValue::internalToPointer	const void *() const	RbTorchAI::C10::IValue#internal_to_pointer	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+76156b48cada2854e4e4	c10::IValue::make_capsule	IValue (intrusive_ptr<torch::CustomClassHolder>)	RbTorchAI::C10::IValue.make_capsule	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+f5cff6cbc32f24e63ab6	c10::IValue::toAwait	c10::intrusive_ptr<ivalue::Await> () &&	RbTorchAI::C10::IValue#take_await	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+1595aec0dbf8731a7e92	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () &&	RbTorchAI::C10::IValue#to_blob	native	requires correctly tagged native IValue; optional move
+7cc6999b7f38d2e80739	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () const &	RbTorchAI::C10::IValue#to_blob	native	requires correctly tagged native IValue; optional move
+e93b0cfe3875b3f3de6e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClassHolder> () &&	RbTorchAI::C10::IValue#to_capsule	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+3efba921043e17b6156e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClassHolder> () const &	RbTorchAI::C10::IValue#to_capsule	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+7c65758e11f47f0afd42	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () &&	RbTorchAI::C10::IValue#to_custom_class	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+d4571e933d7c2a98bcfb	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () const &	RbTorchAI::C10::IValue#to_custom_class	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+fc7fd718146f6acadbbf	c10::IValue::toDimname	at::Dimname () const	RbTorchAI::C10::IValue#to_dimname	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+bfc0dd86a7176d4e11f6	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () &&	RbTorchAI::C10::IValue#take_future	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+794e90f232489f3e111a	c10::IValue::toModule	torch::jit::Module () const	RbTorchAI::C10::IValue#to_module	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+57f73cac186c5ccf7dca	c10::IValue::toPyObject	PyObject *() const	RbTorchAI::C10::IValue#to_py_object	native	--enable-python
+c79158075231c7b04545	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () &&	RbTorchAI::C10::IValue#to_py_object_holder	native	--enable-python
+1dba10663cf776cd1510	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () const &	RbTorchAI::C10::IValue#to_py_object_holder	native	--enable-python
+051ba8a021515a16b509	c10::IValue::toQuantizer	c10::intrusive_ptr<at::Quantizer> () &&	RbTorchAI::C10::IValue#to_quantizer	native	requires correctly tagged native IValue; optional move
+21eb9c090b08eb73bc0b	c10::IValue::toQuantizer	c10::intrusive_ptr<at::Quantizer> () const &	RbTorchAI::C10::IValue#to_quantizer	native	requires correctly tagged native IValue; optional move
+8966b8f77c085107f00e	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () &&	RbTorchAI::C10::IValue#to_rref	native	requires correctly tagged native IValue; optional move
+dcf04663f2911849af88	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () const &	RbTorchAI::C10::IValue#to_rref	native	requires correctly tagged native IValue; optional move
+b9abdd73e86e12785167	c10::IValue::unsafeToTensorImpl	at::TensorImpl *() const	RbTorchAI::C10::IValue#unsafe_to_tensor_impl	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+165d6efe5ad0f90be3cf	c10::IValue::visit	void (const std::function<bool (const IValue &)> &) const	RbTorchAI::C10::IValue#visit	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+be96bb9c709dc3fc9324	c10::InitCaffeLogging	bool (int *, char **)	RbTorchAI::C10.init_caffe_logging	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+662908e35f2bd3f842dd	c10::InitEventSampledHandlers	void (std::vector<std::pair<std::string_view, std::unique_ptr<EventSampledHandler>>>)	RbTorchAI::C10.init_event_sampled_handlers	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+7b0881d399b251c7f061	c10::IsUsingGoogleLogging	bool ()	RbTorchAI::C10.is_using_google_logging	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+ae57266ed88ab2664ffa	c10::KernelFunction::call	Return (const OperatorHandle &, DispatchKeySet, Args...) const	RbTorchAI::CppFunction#call	adapter	Ruby block; unpacked stack; single result
+f5300dbd1adf41948079	c10::KernelFunction::callBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::CppFunction#call_boxed	adapter	Ruby block; unpacked stack; single result
+1ac4c20f96466c4a4159	c10::KernelFunction::makeFromBoxedFunction	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_from_boxed_function	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+075ebe42f2c2f8380ebf	c10::KernelFunction::makeFromBoxedFunction	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_from_boxed_function	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+429c1ac3b80ed5e17bcf	c10::KernelFunction::makeFromBoxedFunctor	KernelFunction (std::unique_ptr<KernelFunctor>)	RbTorchAI::C10::KernelFunction.make_from_boxed_functor	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+517ebc76e190c8037916	c10::KernelFunction::makeFromUnboxedFunction	KernelFunction (FuncPtr)	RbTorchAI::C10::KernelFunction.make_from_unboxed_function	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+2333fae68e3898f90bbe	c10::KernelFunction::makeFromUnboxedFunctor	KernelFunction (std::unique_ptr<OperatorKernel>)	RbTorchAI::C10::KernelFunction.make_from_unboxed_functor	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+0ecfb121ea6a01f5fb87	c10::KernelFunction::makeFromUnboxedLambda	std::enable_if_t<!guts::is_stateless_lambda<std::decay_t<Lambda>>::value, KernelFunction> (Lambda &&)	RbTorchAI::C10::KernelFunction.make_from_unboxed_lambda	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+9ba3f9686016e5e5510b	c10::KernelFunction::makeFromUnboxedLambda	std::enable_if_t<guts::is_stateless_lambda<std::decay_t<Lambda>>::value, KernelFunction> (Lambda &&)	RbTorchAI::C10::KernelFunction.make_from_unboxed_lambda	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+4aa9397170b3ae2aa266	c10::KernelFunction::makeFromUnboxedRuntimeFunction	KernelFunction (FuncType *)	RbTorchAI::C10::KernelFunction.make_from_unboxed_runtime_function	adapter	CppFunction at registration; unboxed Tensor -> Tensor
+8e16790217c8e68a5191	c10::LogAPIUsage	void (const std::string &)	RbTorchAI::C10.log_api_usage	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+8e05f0814b708d3465df	c10::LogAPIUsageMetadata	void (const std::string &, const std::map<std::string, std::string> &)	RbTorchAI::C10.log_api_usage_metadata	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+daed493b0a6f558b5712	c10::LogPyTorchDDPUsage	void (const DDPLoggingData &)	RbTorchAI::C10.log_py_torch_ddp_usage	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+ce93b24777ad74823918	c10::LoggerVoidify::LoggerVoidify	void ()	RbTorchAI::C10::LoggerVoidify.new	native	LibTorch CPU
+a7b1894279cb579f38c5	c10::LoggerVoidify::operator&	void (const std::ostream &)	RbTorchAI::C10::LoggerVoidify#&	native	LibTorch CPU
+3f154a7b962925ab2cfe	c10::MemoryReportingInfoBase::memoryProfilingEnabled	bool () const	RbTorchAI::C10::MemoryReportingInfoBase#memory_profiling_enabled	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+de5757f069268a640a7f	c10::MemoryReportingInfoBase::reportMemoryUsage	void (void *, int64_t, size_t, size_t, Device)	RbTorchAI::C10::MemoryReportingInfoBase#report_memory_usage	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+ab0cabae1ff76adc25e0	c10::MemoryReportingInfoBase::reportOutOfMemory	void (int64_t, size_t, size_t, Device)	RbTorchAI::C10::MemoryReportingInfoBase#report_out_of_memory	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+432b15818cec897ed182	c10::MessageLogger::MessageLogger	void (const char *, int, int)	RbTorchAI::C10::MessageLogger.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+6d8a42e77b4882f64109	c10::MessageLogger::stream	std::stringstream &()	RbTorchAI::C10::MessageLogger#stream	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+8fb5fe9afd7c85ea141d	c10::MessageLogger::~MessageLogger	void ()	RbTorchAI::C10::MessageLogger#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+8aab8da00554a34a6924	c10::NamedTensorMetaInterface::clone	std::unique_ptr<NamedTensorMetaInterface> () const	RbTorchAI::C10::NamedTensorMetaInterface#clone	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+6fe9a67405ac676a20f3	c10::NamedTensorMetaInterface::slow_dim	int64_t () const	RbTorchAI::C10::NamedTensorMetaInterface#slow_dim	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+2803afdf6783e66976f3	c10::NamedTensorMetaInterface::~NamedTensorMetaInterface	void () noexcept	RbTorchAI::C10::NamedTensorMetaInterface#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+e2e26ee1e4cc238254f6	c10::NamedType::name	const std::optional<QualifiedName> &() const	RbTorchAI::C10::Type#qualified_type_name	native	NamedType only
+767b4332accdc2c9f441	c10::Object::compilation_unit	std::shared_ptr<torch::jit::CompilationUnit> ()	RbTorchAI::C10::ObjectValue#compilation_unit	native	caller synchronizes slot and descriptor removal
+46d1cb7f4cf045c7a83a	c10::Object::deepcopy	c10::intrusive_ptr<Object> (IValue::HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::ObjectValue#deepcopy	native	caller synchronizes slot and descriptor removal
+94ee402e5e073732abf9	c10::Object::deepcopy	c10::intrusive_ptr<Object> (std::optional<at::Device>) const	RbTorchAI::C10::ObjectValue#deepcopy	native	caller synchronizes slot and descriptor removal
+3353116e40957ae73104	c10::Object::unsafeRemoveAttr	void (const std::string &)	RbTorchAI::C10::ObjectValue#unsafe_remove_attr	native	caller synchronizes slot and descriptor removal
+98f4dd2438f9ae164e43	c10::Object::unsafeRemoveSlot	void (size_t)	RbTorchAI::C10::ObjectValue#unsafe_remove_slot	native	caller synchronizes slot and descriptor removal
+fd797211973248994cc3	c10::Object::unsafe_make_weak_compilation_ref	void ()	RbTorchAI::C10::ObjectValue#unsafe_make_weak_compilation_ref	native	caller synchronizes slot and descriptor removal
+c8234231ce2673d4eec3	c10::ParseCommandLineFlags	bool (int *, char ***)	RbTorchAI::C10.parse_command_line_flags	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+f2a5e9227f71b3ca65c5	c10::PyHandleCache::PyHandleCache	void ()	RbTorchAI::C10::PyHandleCache.new	adapter	--enable-python; Ruby retained handle; one interpreter
+22738c54279e80075ae7	c10::PyHandleCache::ptr_or	PyObject *(impl::PyInterpreter *, F) const	RbTorchAI::C10::PyHandleCache#ptr_or	adapter	--enable-python; Ruby retained handle; one interpreter
+2a9af4b4e411d3586f88	c10::PyObjectHolder::extractTensors	std::vector<at::Tensor> ()	RbTorchAI::C10::PyObjectHolder#extract_tensors	native	--enable-python
+c4c23db2e676c52799e9	c10::PyObjectHolder::getPyObject	PyObject *()	RbTorchAI::C10::PyObjectHolder#get_py_object	native	--enable-python
+b7634b064b7c89ada742	c10::PyObjectHolder::toIValue	IValue (const TypePtr &, std::optional<int32_t>)	RbTorchAI::C10::PyObjectHolder#to_i_value	native	--enable-python
+e1d083840d29aabc559c	c10::PyObjectHolder::toStr	std::string ()	RbTorchAI::C10::PyObjectHolder#to_str	native	--enable-python
+3384662eeea4e0d16471	c10::PyObjectHolder::tryToInferType	c10::InferredType ()	RbTorchAI::C10::PyObjectHolder#try_to_infer_type	native	--enable-python
+00547c9a531d9f1d9b47	c10::PyObjectHolder::~PyObjectHolder	void () noexcept	RbTorchAI::C10::PyObjectHolder#close	native	--enable-python
+43ef7bc0a09d12a89629	c10::RRefInterface::confirmedByOwner	bool () const	RbTorchAI::C10::RRefInterface#confirmed_by_owner	native	existing native RPC reference only
+eb9209438864d662f354	c10::RRefInterface::isOwner	bool () const	RbTorchAI::C10::RRefInterface#is_owner	native	existing native RPC reference only
+df9154c58aa3ef40e38b	c10::RRefInterface::owner	worker_id_t () const	RbTorchAI::C10::RRefInterface#owner	native	existing native RPC reference only
+2957341dadac00e61403	c10::RRefInterface::ownerName	std::string () const	RbTorchAI::C10::RRefInterface#owner_name	native	existing native RPC reference only
+640a1d5dd1b068b54d15	c10::RRefInterface::type	const TypePtr () const	RbTorchAI::C10::RRefInterface#type	native	existing native RPC reference only
+3c058a2df4343a76c674	c10::RRefInterface::~RRefInterface	void () noexcept	RbTorchAI::C10::RRefInterface#close	native	existing native RPC reference only
+5a1170710c253ad6df55	c10::RegisterOperators::Options::aliasAnalysis	Options &&(AliasAnalysisKind) &&	RbTorchAI::C10::RegisterOperators::Options#alias_analysis	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+2385e568ebbfd57ecfbd	c10::RegisterOperators::Options::catchAllKernel	Options &&() &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+0405c6b64e700aa28ad9	c10::RegisterOperators::Options::catchAllKernel	std::enable_if_t<guts::is_function_type<FuncType>::value, Options &&> () &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+7049f5331d31e121115a	c10::RegisterOperators::Options::catchAllKernel	std::enable_if_t<guts::is_function_type<FuncType>::value, Options &&> (FuncType *) &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+efa3b690059f1b481de8	c10::RegisterOperators::Options::catchAllKernel	std::enable_if_t<guts::is_functor<KernelFunctor>::value, Options &&> (ConstructorParameters &&...) &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+628a4489aa20a0e805df	c10::RegisterOperators::Options::catchAllKernel	std::enable_if_t<guts::is_functor<std::decay_t<Lambda>>::value && !std::is_same_v<typename guts::infer_function_traits_t<std::decay_t<Lambda>>::func_type, KernelFunction::BoxedKernelFunction>, Options &&> (Lambda &&) &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+9d2175c570303264a6f0	c10::RegisterOperators::Options::kernel	Options &&(DispatchKey) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+1ac26f48c26400341b31	c10::RegisterOperators::Options::kernel	std::enable_if_t<guts::is_function_type<FuncType>::value, Options &&> (DispatchKey) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+c6084e0a9a3d143bc2fa	c10::RegisterOperators::Options::kernel	std::enable_if_t<guts::is_function_type<FuncType>::value, Options &&> (DispatchKey, FuncType *) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+4e49c0f0b6d8a843a318	c10::RegisterOperators::Options::kernel	std::enable_if_t<guts::is_functor<KernelFunctor>::value, Options &&> (DispatchKey, ConstructorParameters &&...) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+a53a0ff7b07e60895b14	c10::RegisterOperators::Options::kernel	std::enable_if_t<guts::is_functor<std::decay_t<Lambda>>::value && !std::is_same_v<typename guts::infer_function_traits_t<std::decay_t<Lambda>>::func_type, KernelFunction::BoxedKernelFunction>, Options &&> (DispatchKey, Lambda &&) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+6801fdb843f57efa039c	c10::RegisterOperators::Options::schema	Options &&(FunctionSchema &&)	RbTorchAI::C10::RegisterOperators::Options#schema	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+c9b18a50a70f4a0a1a62	c10::RegisterOperators::Options::schema	Options &&(const std::string &)	RbTorchAI::C10::RegisterOperators::Options#schema	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+0390c3a17ecf57ed258c	c10::RegisterOperators::RegisterOperators	void ()	RbTorchAI::C10::RegisterOperators.new	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+5c7f832c7713a1fc74b5	c10::RegisterOperators::RegisterOperators	void (RegisterOperators &&) noexcept	RbTorchAI::C10::RegisterOperators.new	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+9013f5537a199ceab55d	c10::RegisterOperators::RegisterOperators	void (const std::string &, FuncType &&, Options &&)	RbTorchAI::C10::RegisterOperators.new	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+58d90cbe3fdcbd02e3d3	c10::RegisterOperators::op	RegisterOperators &&(FunctionSchema, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+e46d851def3c515d6877	c10::RegisterOperators::op	RegisterOperators &&(Options &&) &&	RbTorchAI::C10::RegisterOperators#op	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+5a07c253b37001b310f1	c10::RegisterOperators::op	RegisterOperators &&(const std::string &, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+c74baca63c20516f5cd2	c10::RegisterOperators::op	RegisterOperators &(Options &&) &	RbTorchAI::C10::RegisterOperators#op	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+45e4141201e574a7dd12	c10::RegisterOperators::op	std::enable_if_t<guts::is_function_type<FuncType>::value && !std::is_same_v<FuncType, KernelFunction::BoxedKernelFunction>, RegisterOperators &&> (const std::string &, FuncType *, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+46f5ccc32a405fe7c3b4	c10::RegisterOperators::op	std::enable_if_t<guts::is_functor<Lambda>::value && !guts::is_stateless_lambda<std::decay_t<Lambda>>::value, RegisterOperators &&> (const std::string &, Lambda &&, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+357d7b82878637d6da63	c10::RegisterOperators::op	std::enable_if_t<guts::is_functor<Lambda>::value && guts::is_stateless_lambda<std::decay_t<Lambda>>::value, RegisterOperators &&> (const std::string &, Lambda &&, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+1830dc0055c17106230f	c10::RegisterOperators::operator=	RegisterOperators &(RegisterOperators &&) noexcept	RbTorchAI::C10::RegisterOperators#assign	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+99aad160893b30da1ed4	c10::RegisterOperators::options	Options ()	RbTorchAI::C10::RegisterOperators.options	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+766eaa65e4dda54f7c21	c10::RegisterOperators::~RegisterOperators	void ()	RbTorchAI::C10::RegisterOperators#close	adapter	qualified schema, Ruby callable, constructor or block via torch::Library
+333ef56acc6ccb9e243a	c10::SafePyHandle::SafePyHandle	void ()	RbTorchAI::C10::SafePyHandle.new	adapter	--enable-python; Ruby retained handle; one interpreter
+99f4416bd5da69bc10d6	c10::SafePyHandle::SafePyHandle	void (PyObject *, c10::impl::PyInterpreter *)	RbTorchAI::C10::SafePyHandle.new	adapter	--enable-python; Ruby retained handle; one interpreter
+eb47d8a1d341a38bad45	c10::SafePyHandle::operator bool	bool ()	RbTorchAI::C10::SafePyHandle#to_bool	adapter	--enable-python; Ruby retained handle; one interpreter
+9d72bb69c31dd943ef5d	c10::SafePyHandle::ptr	PyObject *(const c10::impl::PyInterpreter *) const	RbTorchAI::C10::SafePyHandle#ptr	adapter	--enable-python; Ruby retained handle; one interpreter
+a54f2b75d1f88728f84e	c10::SafePyHandle::pyinterpreter	c10::impl::PyInterpreter &() const	RbTorchAI::C10::SafePyHandle#pyinterpreter	adapter	--enable-python; Ruby retained handle; one interpreter
+6bb240a7cefa281b9134	c10::SafePyHandle::reset	void ()	RbTorchAI::C10::SafePyHandle#reset	adapter	--enable-python; Ruby retained handle; one interpreter
+c4ad690b0ed258a66688	c10::SafePyObject::SafePyObject	void (PyObject *, c10::impl::PyInterpreter *)	RbTorchAI::C10::SafePyObject.new	adapter	--enable-python; Ruby retained handle; one interpreter
+c157d14c67773be66808	c10::SafePyObject::SafePyObject	void (SafePyObject &&) noexcept	RbTorchAI::C10::SafePyObject.new	adapter	--enable-python; Ruby retained handle; one interpreter
+7325783bca97aba18081	c10::SafePyObject::SafePyObject	void (const SafePyObject &)	RbTorchAI::C10::SafePyObject.new	adapter	--enable-python; Ruby retained handle; one interpreter
+357070be4403b77a4ac4	c10::SafePyObject::operator=	SafePyObject &(const SafePyObject &)	RbTorchAI::C10::SafePyObject#assign	adapter	--enable-python; Ruby retained handle; one interpreter
+18edc35a8f6cbb2c0d6a	c10::SafePyObject::ptr	PyObject *(const c10::impl::PyInterpreter *) const	RbTorchAI::C10::SafePyObject#ptr	adapter	--enable-python; Ruby retained handle; one interpreter
+4f0b33d86d8cd95e895e	c10::SafePyObject::pyinterpreter	c10::impl::PyInterpreter &() const	RbTorchAI::C10::SafePyObject#pyinterpreter	adapter	--enable-python; Ruby retained handle; one interpreter
+398189ab447de8e5cdaa	c10::SafePyObject::release	PyObject *()	RbTorchAI::C10::SafePyObject#release	adapter	--enable-python; Ruby retained handle; one interpreter
+25f6ccd668d11082686e	c10::SafePyObject::~SafePyObject	void ()	RbTorchAI::C10::SafePyObject#close	adapter	--enable-python; Ruby retained handle; one interpreter
+c77270116d510775a4b3	c10::SafePyObjectT::SafePyObjectT<T>	void (PyObject *, c10::impl::PyInterpreter *)	RbTorchAI::C10::SafePyObjectT.new	adapter	--enable-python; Ruby retained handle; one interpreter
+0ea2baa20fb1e945e39f	c10::SafePyObjectT::SafePyObjectT<T>	void (SafePyObjectT<T> &&) noexcept	RbTorchAI::C10::SafePyObjectT.new	adapter	--enable-python; Ruby retained handle; one interpreter
+447de304db1b7939989e	c10::SafePyObjectT::~SafePyObjectT<T>	void ()	RbTorchAI::C10::SafePyObjectT#close	adapter	--enable-python; Ruby retained handle; one interpreter
+73b3ef5ed6316a123840	c10::Scalar::Scalar	void (Scalar &&) noexcept	RbTorchAI::Scalar.new	adapter	concrete values only
+7b1ba095b6e211796698	c10::Scalar::Scalar	void (c10::SymBool)	RbTorchAI::Scalar.new	adapter	concrete values only
+5a00e43726ffc118cee5	c10::Scalar::Scalar	void (c10::SymFloat)	RbTorchAI::Scalar.new	adapter	concrete values only
+b6f5613e25567d97a06c	c10::Scalar::Scalar	void (c10::SymInt)	RbTorchAI::Scalar.new	adapter	concrete values only
+b14de536a5fc930b20b5	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::ComplexHalf>::t))	RbTorchAI::Scalar.new	adapter	concrete values only
+890d11b191486206cce1	c10::Scalar::Scalar	void (uint64_t)	RbTorchAI::Scalar.new	adapter	native snapshot until assignment/close; uint64 via scalar conversions only
+1726c814d5b38d965168	c10::Scalar::data_ptr	const void *() const	RbTorchAI::Scalar#data_ptr	adapter	native snapshot until assignment/close; uint64 via scalar conversions only
+1f54cf681491de81e6ac	c10::Scalar::destroy	void ()	RbTorchAI::Scalar#destroy	adapter	concrete values only
+7a25a63b288cd96caaaa	c10::Scalar::operator=	Scalar &(Scalar &&) noexcept	RbTorchAI::Scalar#assign	adapter	concrete values only
+581b4f508e83bcaac812	c10::Scalar::operator=	Scalar &(const Scalar &)	RbTorchAI::Scalar#assign	adapter	concrete values only
+963cec1aac2e05b7b323	c10::Scalar::to	T () const	RbTorchAI::Scalar#to	adapter	concrete values only
+9bdebb3f3ae51ae6042c	c10::Scalar::~Scalar	void () noexcept	RbTorchAI::Scalar#close	adapter	concrete values only
+92d208cd60a4e62069e8	c10::SetAPIUsageLogger	void (std::function<void (const std::string &)>)	RbTorchAI::C10.set_api_usage_logger	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+274f25d7181d5984a2df	c10::SetAPIUsageMetadataLogger	void (std::function<void (const std::string &, const std::map<std::string, std::string> &)>)	RbTorchAI::C10.set_api_usage_metadata_logger	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+cce909dd26a7ce7dddf7	c10::SetAllocator	void (DeviceType, Allocator *, uint8_t)	RbTorchAI::C10.set_allocator	native	CPU; allocator unchanged; registry key snapshot; int parser
+61fa60d3dd4c4232f510	c10::SetGlobalRank	void (int64_t)	RbTorchAI::C10.set_global_rank	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+9f3d8b3f02f76f7e9e6a	c10::SetPyTorchDDPUsageLogger	void (std::function<void (const DDPLoggingData &)>)	RbTorchAI::C10.set_py_torch_ddp_usage_logger	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+3306f6bf95eb2ab5e9c0	c10::SetUsageMessage	void (const std::string &)	RbTorchAI::C10.set_usage_message	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+4ddfbc25be2b5d952d0f	c10::ShowLogInfoToStderr	void ()	RbTorchAI::C10.show_log_info_to_stderr	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+538c6b0c4972cde789c0	c10::SmallVector::~SmallVector<T, N>	void ()	RbTorchAI::C10::SmallVector#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+e3543fbb4c87f29a54f8	c10::SmallVectorBase::set_size	void (size_t)	RbTorchAI::C10::SmallVector#set_size	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+8d1f90b9ac25dd6718d0	c10::SmallVectorImpl::resize_for_overwrite	void (size_type)	RbTorchAI::C10::SmallVector#resize_for_overwrite	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+475f0e4b6b88eae5380f	c10::SmallVectorImpl::~SmallVectorImpl<T>	void ()	RbTorchAI::C10::SmallVector#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+77f5b1ec67ec5223f19a	c10::StorageImpl::_mutable_data_ptr_no_checks	at::DataPtr &()	RbTorchAI::C10::StorageImpl#_mutable_data_ptr_no_checks	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+d6765245c86d27bb00e0	c10::StorageImpl::get_extra_meta	StorageExtraMeta &()	RbTorchAI::C10::StorageImpl#get_extra_meta	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+2397d53ef77eb6405085	c10::StorageImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::StorageImpl#pyobj_slot	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+b6f11f05dbcf52c380cb	c10::StorageImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::StorageImpl#pyobj_slot	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+a0e5ef12e238602341a3	c10::StorageType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::StorageType#annotation_str_impl	native	Ruby block receives TypeKind symbol
+1f057c3fa1ed6e3238e4	c10::StringType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::StringType#annotation_str_impl	native	Ruby block receives TypeKind symbol
+b5c647f96cdd39bc4120	c10::SymBool::release	SymNodeImpl *() &&	RbTorchAI::C10::SymBool#release	native	owning node handles; nonnegative concrete data
+af32e365a461908b02d4	c10::SymBool::toSymNodeImplUnowned	SymNodeImpl *() const	RbTorchAI::C10::SymBool#to_sym_node_impl_unowned	native	owning node handles; nonnegative concrete data
+fe610580e62b38b85a3d	c10::SymBoolType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::SymBoolType#annotation_str_impl	native	Ruby block receives TypeKind symbol
+97d83ffb37e35d447dd8	c10::SymFloat::release	SymNodeImpl *() &&	RbTorchAI::C10::SymFloat#release	native	owning node handles; nonnegative concrete data
+daad02d1abf1ca5b116e	c10::SymFloat::toSymNodeImplUnowned	SymNodeImpl *() const	RbTorchAI::C10::SymFloat#to_sym_node_impl_unowned	native	owning node handles; nonnegative concrete data
+8a704a5fe7ec6121e5a3	c10::SymFloatType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::SymFloatType#annotation_str_impl	native	Ruby block receives TypeKind symbol
+51362ffcc56780b04fbf	c10::SymInt::release	SymNodeImpl *() &&	RbTorchAI::C10::SymInt#release	native	owning node handles; nonnegative concrete data
+56fcbf7b917aa9b21cd0	c10::SymInt::release_	void ()	RbTorchAI::C10::SymInt#release_	native	owning node handles; nonnegative concrete data
+1577239a88fcb365f059	c10::SymInt::toSymNodeImplUnowned	SymNodeImpl *() const	RbTorchAI::C10::SymInt#to_sym_node_impl_unowned	native	owning node handles; nonnegative concrete data
+5854ef4aa6db3f226d02	c10::SymInt::unsafe_set_data	void (size_t)	RbTorchAI::C10::SymInt#unsafe_set_data	native	owning node handles; nonnegative concrete data
+a9ed787923ff0d2298b9	c10::SymIntType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::SymIntType#annotation_str_impl	native	Ruby block receives TypeKind symbol
+a9157d66805c0d18e8b6	c10::SymNodeImpl::dyn_cast	c10::intrusive_ptr<T> () const	RbTorchAI::C10::SymNodeImpl#dyn_cast	native	owning node handles; nonnegative concrete data
+7b6264cdc0ac5b5ea13f	c10::SymNodeImpl::operator<<	std::ostream &(std::ostream &)	RbTorchAI::C10::SymNodeImpl#to_string	native	owning node handles; nonnegative concrete data
+4fcbdd2233f7e6419a18	c10::SymNodeImpl::~SymNodeImpl	void () noexcept	RbTorchAI::C10::SymNodeImpl#close	native	owning node handles; nonnegative concrete data
+fa0e9518312b2ab6feb5	c10::Symbol::Symbol	void ()	RbTorchAI::C10::Symbol.new	native	zero or ID of a valid Symbol
+2950f98a8605bf237285	c10::Symbol::Symbol	void (unique_t)	RbTorchAI::C10::Symbol.new	native	zero or ID of a valid Symbol
+c2ce97c0c1f2758d13a3	c10::TagType::get	c10::TypePtr (const IValue &)	RbTorchAI::C10::TagType.get	adapter	static or dynamic type
+afcedd01e658a4b5209f	c10::TagType::get	c10::TypePtr (const IValue &)	RbTorchAI::C10::TagType.get	adapter	static or dynamic type
+3db2065256f1a489e483	c10::TensorImpl::Extend	void (int64_t, float)	RbTorchAI::C10::TensorImpl#extend	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+c7bb3f63df62a3ccc788	c10::TensorImpl::ReserveSpace	void (int64_t)	RbTorchAI::C10::TensorImpl#reserve_space	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+5cb85c0c984a893072a9	c10::TensorImpl::ShareExternalPointer	void (DataPtr &&, const caffe2::TypeMeta, size_t)	RbTorchAI::C10::TensorImpl#share_external_pointer	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+84e9a4b22e6a890b6a41	c10::TensorImpl::_change_backend_component_keys	void (c10::Device)	RbTorchAI::C10::TensorImpl#_change_backend_component_keys	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+34aa402349d5078aa53d	c10::TensorImpl::_fw_grad	const at::Tensor &(uint64_t, const at::TensorBase &) const	RbTorchAI::C10::TensorImpl#_fw_grad	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+395da0e256a5559dc96b	c10::TensorImpl::_set_fw_grad	void (const at::TensorBase &, const at::TensorBase &, uint64_t, bool)	RbTorchAI::C10::TensorImpl#_set_fw_grad	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+6ab0cbd0815e1754a7b5	c10::TensorImpl::get_backend_meta_intrusive_ptr	intrusive_ptr<c10::BackendMeta> () const	RbTorchAI::C10::TensorImpl#get_backend_meta_intrusive_ptr	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+d81646dc0f42cca127f1	c10::TensorImpl::release_resources	void ()	RbTorchAI::C10::TensorImpl#release_resources	native	unique standalone CPU tensor; closes wrapper
+aa63ff8438e3de0b8e56	c10::TensorImpl::release_storage_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::TensorImpl#release_storage_and_set_meta_custom_data_ptr_error_msg_	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+32ea9d8e939f7135932d	c10::TensorImpl::set_autograd_meta	void (std::unique_ptr<c10::AutogradMetaInterface>)	RbTorchAI::C10::TensorImpl#set_autograd_meta	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+70eaf0157b361c481f80	c10::TensorImpl::set_backend_meta	void (intrusive_ptr<c10::BackendMeta>)	RbTorchAI::C10::TensorImpl#set_backend_meta	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+f40d8bbae11e4b8657e2	c10::TensorImpl::set_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_device	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+8286630af62c6ce83362	c10::TensorImpl::set_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_layout	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+d3724bb7bde091eaf993	c10::TensorImpl::set_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_custom_sizes_strides	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+f53e932fd003380b8003	c10::TensorImpl::set_named_tensor_meta	void (std::unique_ptr<c10::NamedTensorMetaInterface>)	RbTorchAI::C10::TensorImpl#set_named_tensor_meta	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+d1cff4dd69ad4164827e	c10::TensorImpl::set_python_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_device	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+5f88ad03188e6ad4869f	c10::TensorImpl::set_python_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_layout	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+9bb7cee54d364bc9bdd2	c10::TensorImpl::set_python_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_python_custom_sizes_strides	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+c6704506f61ed0b563eb	c10::TensorImpl::set_python_dispatch	void (bool)	RbTorchAI::C10::TensorImpl#set_python_dispatch	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+43e9f00f7ae8f8e65aaf	c10::TensorImpl::set_storage_and_dtype	void (at::Storage, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl#set_storage_and_dtype	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+7ab6c636d14791070b1e	c10::TensorImpl::set_storage_keep_dtype	void (at::Storage)	RbTorchAI::C10::TensorImpl#set_storage_keep_dtype	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+22aee7e0fa580395b572	c10::ThrowEnforceFiniteNotMet	void (const char *, const int, const char *, const char *, const void *)	RbTorchAI::C10.throw_enforce_finite_not_met	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+424ae3363c4c5a837055	c10::ThrowEnforceFiniteNotMet	void (const char *, const int, const char *, const std::string &, const void *)	RbTorchAI::C10.throw_enforce_finite_not_met	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+3e4b0935c38266ec6d00	c10::ThrowEnforceFiniteNotMet	void (const char *, const int, const char *, detail::CompileTimeEmptyString, const void *)	RbTorchAI::C10.throw_enforce_finite_not_met	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+97f15070788d1600e785	c10::ThrowEnforceNotMet	void (const char *, const int, const char *, const char *, const void *)	RbTorchAI::C10.throw_enforce_not_met	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+ed4b7183a17076c73e44	c10::ThrowEnforceNotMet	void (const char *, const int, const char *, const std::string &, const void *)	RbTorchAI::C10.throw_enforce_not_met	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+afd87d47bdcc8d6026b2	c10::ThrowEnforceNotMet	void (const char *, const int, const char *, detail::CompileTimeEmptyString, const void *)	RbTorchAI::C10.throw_enforce_not_met	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+a61782ffc3adec34a50e	c10::Type::annotation_str	std::string (const TypePrinter &) const	RbTorchAI::C10::Type#annotation_str	native	Ruby block receives TypeKind symbol
+d94167a5ddf3abd3fcd9	c10::UndefinedTensorImpl::set_storage_offset	void (int64_t)	RbTorchAI::C10::UndefinedTensorImpl#set_storage_offset	native	CPU; allocator unchanged; registry key snapshot; int parser
+1d243a155aa31b29eaf0	c10::UndefinedTensorImpl::singleton	TensorImpl *()	RbTorchAI::C10::UndefinedTensorImpl.singleton	native	CPU; allocator unchanged; registry key snapshot; int parser
+462bfd55259b6caddb77	c10::UpdateLoggingLevelsFromFlags	void ()	RbTorchAI::C10.update_logging_levels_from_flags	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+8d188f2304e669bce79a	c10::UsageMessage	const char *()	RbTorchAI::C10.usage_message	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+fa31368878dff1168df8	c10::WarningHandler::process	void (const Warning &)	RbTorchAI::C10::WarningHandler#process	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+a2ba43f0ae01addea263	c10::WarningHandler::~WarningHandler	void () noexcept	RbTorchAI::C10::WarningHandler#close	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+67a2ba2d60cf324a22a1	c10::WarningUtils::WarningHandlerGuard::WarningHandlerGuard	void (WarningHandler *)	RbTorchAI::C10::WarningUtils::WarningHandlerGuard.new	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+14819dbd18deb4d1ccd4	c10::WarningUtils::WarningHandlerGuard::~WarningHandlerGuard	void ()	RbTorchAI::C10::WarningUtils::WarningHandlerGuard#close	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+6b548f1b518ec903e2f1	c10::WarningUtils::get_warning_handler	WarningHandler *() noexcept(true)	RbTorchAI::C10::WarningUtils.get_warning_handler	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+c289b28630526a94afc0	c10::WarningUtils::set_warning_handler	void (WarningHandler *) noexcept(true)	RbTorchAI::C10::WarningUtils.set_warning_handler	adapter	explicit Ruby calls only; thread-local warning and usage handlers; no worker thread callbacks
+8d655daa0be32d733aff	c10::WeakIValue::~WeakIValue	void ()	RbTorchAI::C10::WeakIValue#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+8967384d6a867b23daab	c10::_fastEqualsForContainer	bool (const IValue &, const IValue &)	RbTorchAI::C10::IValue#fast_equals_for_container	native	LibTorch CPU
+fbcacb820eec327bc678	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(T::hash(o) , size_t())	RbTorchAI::C10::HashDetail.dispatch_hash	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+fdaf231a0457e0729dd0	c10::callUnboxedKernelFunction	Return (void *, OperatorKernel *, DispatchKeySet, Args &&...)	RbTorchAI::C10.call_unboxed_kernel_function	adapter	Ruby callable or IntrusivePtr specialization
+ce468b7c7c09b4e37d0c	c10::checkNoAny	void (const Type &, const char *, const std::string &, const TypePtr &)	RbTorchAI::C10.check_no_any	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+b296fec03b1b318946a4	c10::checkObjectSortSchema	torch::jit::Function *(const c10::ClassTypePtr &, std::stringstream &)	RbTorchAI::C10.check_object_sort_schema	native	CPU; allocator unchanged; registry key snapshot; int parser
+40bdd5d6e2f30bac57f5	c10::collectAll	intrusive_ptr<ivalue::Future> (const c10::List<c10::intrusive_ptr<ivalue::Future>> &)	RbTorchAI::C10.collect_all	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+be5c5af0b397f7291e9d	c10::collectAny	intrusive_ptr<ivalue::Future> (const c10::List<c10::intrusive_ptr<ivalue::Future>> &)	RbTorchAI::C10.collect_any	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+f20c696ea80843c1210b	c10::createVectorLikeFromList	T (const c10::detail::ListImpl *)	RbTorchAI::C10.create_vector_like_from_list	adapter	Ruby containers; explicit target type
+eb7e3dedbb8b70164df9	c10::demangle_type	const char *()	RbTorchAI::C10.demangle_type	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+e51e1504881fb5eac6b7	c10::detail_::convert	U (U)	RbTorchAI::C10::Detail.convert	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+995447b6030fae983ec5	c10::dispatch_trace_nesting_decr	void ()	RbTorchAI::C10.dispatch_trace_nesting_decr	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+80e2aa2acffc3f28dfb3	c10::dispatch_trace_nesting_incr	void ()	RbTorchAI::C10.dispatch_trace_nesting_incr	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+2b3037f386abf0a85079	c10::dispatch_trace_nesting_value	int64_t ()	RbTorchAI::C10.dispatch_trace_nesting_value	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+d5544b7546c6aba5b2e2	c10::dynamic_intrusive_pointer_cast	intrusive_ptr<T> (intrusive_ptr<U>)	RbTorchAI::C10.dynamic_intrusive_pointer_cast	adapter	Ruby callable or IntrusivePtr specialization
+40356eeae383cc36889d	c10::enforce_detail::enforceFailMsgImpl	std::string (const T1 &, const T2 &)	RbTorchAI::C10::EnforceDetail.enforce_fail_msg_impl	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+741112fd7e057a1a4a37	c10::enforce_detail::enforceFailMsgImpl	std::string (const T1 &, const T2 &, const Args &...)	RbTorchAI::C10::EnforceDetail.enforce_fail_msg_impl	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+15c7a10e665e35fb767a	c10::enforce_detail::enforceThatImpl	void (Pred, const T1 &, const T2 &, const char *, int, const char *, const void *, GetFailMsgFunc)	RbTorchAI::C10::EnforceDetail.enforce_that_impl	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
+7cf46123054a8af0fc6e	c10::findSchemaDifferences	std::optional<std::string> (const FunctionSchema &, const FunctionSchema &)	RbTorchAI::C10.find_schema_differences	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+5b4ae9eef219f0169d21	c10::generic_to	OptionalArray<T> (IValue, _fake_type<OptionalArray<T>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+82d0e07734d03c198419	c10::generic_to	T (IValue, _fake_type<T>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+fc1d4ff40e09760d40c3	c10::generic_to	c10::Dict<Key, Value> (IValue, _fake_type<c10::Dict<Key, Value>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+4898eca08073c1529640	c10::generic_to	c10::List<Elem> (IValue, _fake_type<c10::List<Elem>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+0113edef42ceb973767b	c10::generic_to	std::array<Elem, N> (IValue, _fake_type<std::array<Elem, N>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+1d2a4e2bb448fbcee213	c10::generic_to	std::optional<T> (IValue, _fake_type<std::optional<T>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+b358a630441029b34708	c10::generic_to	std::tuple<Args...> (const IValue &, _fake_type<std::tuple<Args...>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+1be716cefed7ff6dd791	c10::generic_to	std::unordered_map<K, V> (IValue, _fake_type<std::unordered_map<K, V>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+048727d58f4b94da176f	c10::generic_to	std::vector<Elem> (IValue, _fake_type<std::vector<Elem>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+ebd1010227f09e3b5063	c10::generic_to	tagged_capsule<T> (IValue, _fake_type<tagged_capsule<T>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type
+f36408d18eca0f23aaaf	c10::getCustomClassType	const c10::ClassTypePtr &()	RbTorchAI::C10.get_custom_class_type	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+4cec8463d39d1a28d5f6	c10::getCustomClassTypeImpl	c10::ClassTypePtr (const std::type_index &)	RbTorchAI::C10.get_custom_class_type_impl	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+bd8378d3d1fa299c739f	c10::getGreaterThanComparator	IValueComparator (const IValue &)	RbTorchAI::C10.get_greater_than_comparator	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+e8c17414ea16aee6d413	c10::getLessThanComparator	IValueComparator (const IValue &)	RbTorchAI::C10.get_less_than_comparator	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+5cac71f1f4fea85dbfc0	c10::inferFunctionSchemaFlattenedReturns	FunctionSchema ()	RbTorchAI::C10.infer_function_schema_flattened_returns	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+5e1a406dfdd742116c9e	c10::inferFunctionSchemaSingleReturn	FunctionSchema (std::string &&, std::string &&)	RbTorchAI::C10.infer_function_schema_single_return	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+301e413e419d5326fe93	c10::initLogging	void ()	RbTorchAI::C10.init_logging	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+ab4d69e5959a77b1fbae	c10::initializeFunctionalityOffsetsAndMasks	std::array<FunctionalityOffsetAndMask, num_functionality_keys> ()	RbTorchAI::C10.initialize_functionality_offsets_and_masks	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+57cc960b09c7548a30c3	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (TTarget *, raw::DontIncreaseRefcount) noexcept	RbTorchAI::C10::IntrusivePtr.from_token	native	IValue cell or owned token
+53c9be2bffc7dd2b6a70	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (std::unique_ptr<TTarget>) noexcept	RbTorchAI::C10::IntrusivePtr.from_unique	native	IValue cell or owned token
+4f9c6065ef8ff22552f7	c10::intrusive_ptr::unsafe_reclaim_from_nonowning	intrusive_ptr<T, NullType> (TTarget *)	RbTorchAI::C10::IntrusivePtr#unsafe_reclaim_from_nonowning	native	IValue cell
+169fa0e4ba43df5cc9d0	c10::intrusive_ptr::unsafe_steal_from_new	intrusive_ptr<T, NullType> (TTarget *)	RbTorchAI::C10::IntrusivePtr.unsafe_steal_from_new	native	IValue cell
+ad057b4598771e43a079	c10::ivalue::ComplexHolder::ComplexHolder	void ()	RbTorchAI::C10::ComplexHolder.new	adapter	Ruby
+305d63278a38c118d506	c10::ivalue::ComplexHolder::ComplexHolder	void (c10::complex<T>)	RbTorchAI::C10::ComplexHolder.new	adapter	Ruby
+b8f9c88d79a7216ba205	c10::ivalue::StreamData3Holder::StreamData3Holder	void (struct c10::StreamData3)	RbTorchAI::C10::StreamData3Holder.new	adapter	Ruby
+596ddf0f45140236c2a7	c10::ivalue::Tuple::hash	size_t (const Tuple &)	RbTorchAI::C10::IValue#tuple_hash	native	same arity and compatible types
+97b4a70af575e4c208ce	c10::ivalue::Tuple::setElements	void (TupleElements &&)	RbTorchAI::C10::IValue#set_elements	native	same arity and compatible types
+e8c922e70dee65bd164b	c10::ivalue::Tuple::setElements	void (std::vector<IValue> &&)	RbTorchAI::C10::IValue#set_elements	native	same arity and compatible types
+9c156920075002c5d707	c10::ivalue::Tuple::unsafeSetElement	void (size_t, IValue &&)	RbTorchAI::C10::IValue#unsafe_set_element	native	same arity and compatible types
+1a10bb71b5e4bc2c1653	c10::ivalue::Tuple::unsafeSetElement	void (size_t, const IValue &)	RbTorchAI::C10::IValue#unsafe_set_element	native	same arity and compatible types
+5465792e7baa0b6f8ee2	c10::ivalue::TupleElements::TupleElements	void (c10::ArrayRef<IValue>)	RbTorchAI::C10::TupleElements.from_array_ref	native	LibTorch CPU
+5aee5119e7141c3af8ae	c10::ivalue::TupleElements::~TupleElements	void () noexcept	RbTorchAI::C10::TupleElements#close	native	LibTorch CPU
+b5584de5379ed220f7e9	c10::ivalue::checkCustomClassType	void (const ClassType *, const Type *)	RbTorchAI::C10::IValue#check_custom_class_type	native	custom tensor holder
+2bf3709c62ad96085d37	c10::ivalue::from	IValue (T &&)	RbTorchAI::C10::IValue.from	adapter	Ruby
+a0d278b5c2525f277158	c10::matchTypeVariables	MatchTypeReturn (const TypePtr &, const TypePtr &, TypeEnv &)	RbTorchAI::C10.match_type_variables	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+e670b11260c37b7d800a	c10::maybe_bool::apply	decltype(auto) (src_t)	RbTorchAI::C10.maybe_bool	native	int64 or complex<double>
+6e4f92267a2fa0605151	c10::maybe_bool::apply	src_t (src_t)	RbTorchAI::C10.maybe_bool	native	int64 or complex<double>
+16076091a64704a4bf74	c10::maybe_real::apply	decltype(auto) (src_t)	RbTorchAI::C10.maybe_real	native	int64 or complex<double>
+8994cdb38774f75c27cd	c10::maybe_real::apply	src_t (src_t)	RbTorchAI::C10.maybe_real	native	int64 or complex<double>
+e59da765caa4b92826ca	c10::memoryProfilingEnabled	bool ()	RbTorchAI::C10.memory_profiling_enabled	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+4664cf3d331f0b6ebd42	c10::offsetsAndMasks	const std::array<FunctionalityOffsetAndMask, num_functionality_keys> &()	RbTorchAI::C10.offsets_and_masks	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+348c221a0f34e394453c	c10::operator<<	std::ostream &(std::ostream &, const SourceLocation &)	RbTorchAI::C10.location_string	adapter	SourceLocation
+e538aa51e8073df5f78e	c10::overloaded	detail::overloaded_t<Ts...> (Ts...)	RbTorchAI::C10.overloaded	adapter	Ruby containers; explicit target type
+b2024718b1dc77951ae1	c10::raw::intrusive_ptr::decref	void (intrusive_ptr_target *)	RbTorchAI::C10::IntrusivePtr#raw_decref	native	increment returns owning token; decrement consumes token
+c8319d51744a1e38cb28	c10::raw::intrusive_ptr::incref	void (intrusive_ptr_target *)	RbTorchAI::C10::IntrusivePtr#raw_incref	native	increment returns owning token; decrement consumes token
+f57908b8b001a70d1be7	c10::raw::intrusive_ptr::make_weak	T *(T *)	RbTorchAI::C10::IntrusivePtr#raw_make_weak	native	increment returns owning token; decrement consumes token
+f3a0bb0090daab840e84	c10::raw::intrusive_ptr::use_count	uint32_t (intrusive_ptr_target *)	RbTorchAI::C10::IntrusivePtr#raw_use_count	native	increment returns owning token; decrement consumes token
+1ebeb53cf8dc36d3549a	c10::raw::weak_intrusive_ptr::decref	void (weak_intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_decref	native	increment returns owning token; decrement consumes token
+b6ba60c2d196898fba35	c10::raw::weak_intrusive_ptr::incref	void (intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_incref	native	increment returns owning token; decrement consumes token
+48a15c4fc0a35b7c4b85	c10::raw::weak_intrusive_ptr::incref	void (weak_intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_incref	native	increment returns owning token; decrement consumes token
+88a7f24545a374cbec14	c10::raw::weak_intrusive_ptr::lock	T *(T *)	RbTorchAI::C10::WeakIntrusivePtr#raw_lock	native	increment returns owning token; decrement consumes token
+1c07d4b94845934ef023	c10::raw::weak_intrusive_ptr::use_count	uint32_t (weak_intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_use_count	native	increment returns owning token; decrement consumes token
+430d50d0cdbaab7c5829	c10::register_privateuse1_backend	void (const std::string &)	RbTorchAI::C10.register_privateuse1_backend	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+6de598df6b9bf96d4e0b	c10::reportMemoryUsageToProfiler	void (void *, int64_t, size_t, size_t, Device)	RbTorchAI::C10.report_memory_usage_to_profiler	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+b8195d85479884616c41	c10::reportOutOfMemoryToProfiler	void (int64_t, size_t, size_t, Device)	RbTorchAI::C10.report_out_of_memory_to_profiler	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+2f2f924d6d89eb9c7efd	c10::report_overflow	void (const char *)	RbTorchAI::C10.report_overflow	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+bafa92bebc07be0c85d4	c10::show_dispatch_trace	bool ()	RbTorchAI::C10.show_dispatch_trace	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+c03199261287d57d982a	c10::static_intrusive_pointer_cast	intrusive_ptr<T> (intrusive_ptr<U>)	RbTorchAI::C10.static_intrusive_pointer_cast	adapter	Ruby callable or IntrusivePtr specialization
+78a14f084b4d2e350358	c10::swap	void (intrusive_ptr<TTarget, NullType> &, intrusive_ptr<TTarget, NullType> &) noexcept	RbTorchAI::C10.swap	adapter	Ruby containers; explicit target type
+7c3c4c98b7922cc13308	c10::swap	void (weak_intrusive_ptr<TTarget, NullType> &, weak_intrusive_ptr<TTarget, NullType> &) noexcept	RbTorchAI::C10.swap	adapter	Ruby containers; explicit target type
+d8bd2a2fb42f565247aa	c10::throwNullDataPtrError	void ()	RbTorchAI::C10.throw_null_data_ptr_error	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+c89a7735f7464949d7d5	c10::tryEvalTypeVariables	TypePtr (const TypePtr &, TypeEnv &)	RbTorchAI::C10.try_eval_type_variables	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
+9b4114ab8a905f737d50	c10::util::get_fully_qualified_type_name	std::string_view () noexcept	RbTorchAI::C10.get_fully_qualified_type_name	native	int64, double, bool, tensor
+f24afc294d2bd3ecffe7	c10::util::get_type_index	type_index ()	RbTorchAI::C10.get_type_index	native	int64, double, bool, tensor
+a37082bec558af08ef9f	c10::util::get_type_index	type_index ()	RbTorchAI::C10.get_type_index	native	int64, double, bool, tensor
+4cd7be02b41a85a90d1f	c10::util::type_index::type_index	void (uint64_t)	RbTorchAI::C10::TypeIndex.new	native	LibTorch CPU
+f3dc7f54f154622600a7	c10::utils::bitset::~bitset	void ()	RbTorchAI::C10::Bitset#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+7e909484a6bbb390719f	c10::utils::set_env	void (const char *, const char *, bool)	RbTorchAI::C10.set_env	native	LibTorch CPU
+ef4641e2d3b076a3eebb	c10::warnDeprecatedDataPtr	void ()	RbTorchAI::C10.warn_deprecated_data_ptr	native	CPU; allocator unchanged; registry key snapshot; int parser
+8c053459901fc82692a6	c10::weak_intrusive_ptr::_unsafe_get_target	TTarget *() const noexcept	RbTorchAI::C10::WeakIntrusivePtr#_unsafe_get_target	native	address only
