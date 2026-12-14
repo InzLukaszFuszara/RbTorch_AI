@@ -114,6 +114,8 @@ extern "C" void Init_native() {
     register_library(mod);
     register_dictionary(mod);
     register_accelerators(mod, core, tensor_class);
+    extern void register_c10(VALUE, VALUE);
+    register_c10(mod, core);
     register_inputs(mod, scalar_class);
     register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });

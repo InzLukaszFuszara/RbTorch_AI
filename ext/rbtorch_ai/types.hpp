@@ -86,13 +86,48 @@ VALUE half_float(VALUE, VALUE number) {
     });
 }
 
-VALUE options_dtype(VALUE, VALUE value) {
+using Options = Owned<at::TensorOptions>;
+
+VALUE options_new(int argc, VALUE* argv, VALUE klass) {
+    rb_check_arity(argc, 0, 1);
+    return checked([&] {
+        at::TensorOptions opts;
+        if (argc && !NIL_P(argv[0]))
+            opts = opts.dtype(argument(argv[0], c10::ScalarTypeType::get()).toScalarType());
+        return Options::create(klass, opts);
+    });
+}
+
+VALUE options_read(int argc, VALUE* argv, VALUE self) {
+    ID op = rb_frame_this_func();
+    rb_check_arity(argc, 0, 1);
     return checked([&]() -> VALUE {
-        auto options = at::TensorOptions();
-        if (!NIL_P(value)) options = options.dtype(argument(value, c10::ScalarTypeType::get()).toScalarType());
+        const auto& opts = Options::get(self);
+        if (argc) {
+            VALUE arg = argv[0];
+            auto make = [&](at::TensorOptions v) { return Options::create(options_class, v); };
+            if (op == rb_intern("device")) return make(opts.device(as_device(arg)));
+            if (op == rb_intern("requires_grad")) return make(opts.requires_grad(boolean(arg)));
+            if (op == rb_intern("pinned_memory")) return make(opts.pinned_memory(boolean(arg)));
+            if (op == rb_intern("layout")) return make(opts.layout(argument(arg, c10::LayoutType::get()).toLayout()));
+            if (op == rb_intern("merge_in")) return make(opts.merge_in(Options::get(arg)));
+            if (op != rb_intern("dtype")) throw Mismatch{};
+            if (!NIL_P(arg)) return make(opts.dtype(argument(arg, c10::ScalarTypeType::get()).toScalarType()));
+        }
+        if (op == rb_intern("merge_in")) throw Mismatch{};
+#define OPTION(name, result) \
+        if (op == rb_intern("has_" #name)) return opts.has_##name() ? Qtrue : Qfalse; \
+        if (op == rb_intern(#name "_opt") && !opts.has_##name()) return Qnil; \
+        if (op == rb_intern(#name) || op == rb_intern(#name "_opt")) return result
+        OPTION(device, wrap_device(opts.device()));
+        OPTION(requires_grad, opts.requires_grad() ? Qtrue : Qfalse);
+        OPTION(pinned_memory, opts.pinned_memory() ? Qtrue : Qfalse);
+        OPTION(layout, ID2SYM(rb_intern(opts.layout() == at::kStrided ? "strided" : "sparse")));
+#undef OPTION
+        if (op == rb_intern("has_dtype")) return opts.has_dtype() ? Qtrue : Qfalse;
+        if (op == rb_intern("dtype_opt") && !opts.has_dtype()) return Qnil;
         for (auto entry : dtypes)
-            if (entry.second == c10::typeMetaToScalarType(options.dtype()))
-                return ID2SYM(rb_intern(entry.first));
+            if (entry.second == c10::typeMetaToScalarType(opts.dtype())) return ID2SYM(rb_intern(entry.first));
         throw Mismatch{};
     });
 }
@@ -155,5 +190,10 @@ void register_values(VALUE mod, VALUE core) {
     rb_define_method(scalar_class, "is_integral", RUBY_METHOD_FUNC(scalar_test), -1);
     rb_define_method(scalar_class, "is_floating_point", RUBY_METHOD_FUNC(scalar_test), -1);
     rb_define_private_method(half_class, "_convert", RUBY_METHOD_FUNC(half_float), 1);
-    rb_define_private_method(options_class, "_dtype", RUBY_METHOD_FUNC(options_dtype), 1);
+    rb_undef_alloc_func(options_class);
+    rb_define_singleton_method(options_class, "new", RUBY_METHOD_FUNC(options_new), -1);
+    for (auto name : {"dtype", "device", "layout", "requires_grad", "pinned_memory", "merge_in",
+                      "has_dtype", "has_device", "has_layout", "has_requires_grad", "has_pinned_memory",
+                      "dtype_opt", "device_opt", "layout_opt", "requires_grad_opt", "pinned_memory_opt"})
+        rb_define_method(options_class, name, RUBY_METHOD_FUNC(options_read), -1);
 }

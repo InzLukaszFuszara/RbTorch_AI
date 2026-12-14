@@ -27,3 +27,5 @@
 * Odróżniaj test konfiguracji od kompilacji na Windows. Odbiór wymaga sprawdzenia zainstalowanego rozszerzenia poza drzewem źródeł na Windows x64. Dla tej samej wersji kodu nie powtarzaj automatycznie testów.
 * Od 1.2 porównuj zmiany z audit/scope.tsv według identyfikatora, typu i profilu. Zachowuj specjalizacje oraz źródło wyłączenia. Aktualizuj podsumowanie i różnice Sphinx zgodnie z audit/README.md. Nie utożsamiaj kandydata Ruby ani nazwy symbolu z potwierdzeniem zgodności.
 * Dla zmian inwentarza uruchamiaj tylko nowe przypadki. Przy samej zmianie wersji paczki sprawdzaj instalację i ładowanie poza drzewem źródeł. Skan nagłówków CUDA i XPU nie wymaga ponawiania testów sprzętu.
+* Od 1.3 aktualizuj audit/c10-1.3.tsv i RDoc razem z bindingami c10. Odróżniaj typy konkretne od węzłów SymNode. Dla IValue waliduj typ przed odczytem i ograniczaj głębokość konwersji. Zachowuj uchwyty tensorów i pamięci, testuj ich czas życia po GC.
+* Rozróżniaj brak opcji od false. Rozwijaj TensorOptions tylko w obsługiwanych fabrykach. Na Windows uruchamiaj test nowego zakresu poza katalogiem źródeł.

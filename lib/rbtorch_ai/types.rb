@@ -3,7 +3,7 @@
 module RbTorchAI
   # Skalar ATen przekazywany do operatorów liczbowych.
   class Scalar
-    # Przyjmuje Integer, Float, true lub false.
+    # Przyjmuje Integer, Float, Complex, true lub false.
     def initialize(value)
       @value = value
       is_floating_point
@@ -20,20 +20,6 @@ module RbTorchAI
     # Sprawdza typ zmiennoprzecinkowy.
   end
 
-  # Opcje tensora. Wersja 0.4 udostępnia wybór typu elementów.
-  class TensorOptions
-    # Bez argumentu pobiera domyślny typ LibTorch.
-    def initialize(dtype = nil)
-      @dtype = _dtype(dtype)
-    end
-
-    # Zwraca symbol typu lub nowe opcje z wybranym typem.
-    def dtype(type = nil)
-      type.nil? ? @dtype : self.class.new(type)
-    end
-  end
-
-  # Typy pomocnicze LibTorch.
   module C10
     # Liczba zaokrąglona do precyzji c10::Half.
     class Half
@@ -105,6 +91,26 @@ module RbTorchAI
         raise IndexError if start.negative? || length.negative? || start + length > @values.size
 
         self.class.new(@values.slice(start, length))
+      end
+
+      # Liczba elementów widoku.
+      def size
+        @values.size
+      end
+
+      # Czy widok nie zawiera elementów.
+      def empty # rubocop:disable Naming/PredicateMethod
+        @values.empty?
+      end
+
+      # Kopia elementów widoku.
+      def vec
+        @values.dup
+      end
+
+      # Porównanie zawartości dwóch widoków.
+      def equals(other) # rubocop:disable Naming/PredicateMethod
+        other.is_a?(ArrayRef) && @values == other.values
       end
 
       protected

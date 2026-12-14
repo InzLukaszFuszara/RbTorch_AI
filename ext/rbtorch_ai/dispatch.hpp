@@ -27,16 +27,34 @@ std::string string_arg(VALUE value) {
     return std::string(RSTRING_PTR(value), RSTRING_LEN(value));
 }
 
+Box nested_argument(VALUE, const c10::TypePtr&);
+VALUE unpack_stream_box(const Box&);
+Box unbox_symbolic(VALUE);
+bool symbolic_value(VALUE);
+
 Box argument(VALUE value, const c10::TypePtr& type) {
+    if (symbolic_value(value)) {
+        auto item = unbox_symbolic(value);
+        if (type->kind() == Kind::OptionalType) return argument(value, type->cast<c10::OptionalType>()->getElementType());
+        if (item.type()->isSubtypeOf(*type) || (type->kind() == Kind::SymIntType && item.isInt())) return item;
+        throw Mismatch{};
+    }
     if (rb_obj_is_kind_of(value, optional_array_class)) value = rb_iv_get(value, "@ref");
     if (rb_obj_is_kind_of(value, array_class)) value = rb_iv_get(value, "@values");
     if (rb_obj_is_kind_of(value, scalar_class) || rb_obj_is_kind_of(value, half_class))
         value = rb_iv_get(value, "@value");
-    if (rb_obj_is_kind_of(value, options_class)) value = rb_iv_get(value, "@dtype");
+    if (rb_obj_is_kind_of(value, options_class)) {
+        auto dtype = Owned<at::TensorOptions>::get(value).dtype();
+        for (auto entry : dtypes)
+            if (entry.second == c10::typeMetaToScalarType(dtype)) value = ID2SYM(rb_intern(entry.first));
+    }
     switch (type->kind()) {
     case Kind::OptionalType:
         if (NIL_P(value)) return {};
         return argument(value, type->cast<c10::OptionalType>()->getElementType());
+    case Kind::AnyType:
+    case Kind::DictType:
+    case Kind::TupleType: return nested_argument(value, type);
     case Kind::ListType: {
         if (!RB_TYPE_P(value, T_ARRAY)) throw Mismatch{};
         auto element = type->cast<c10::ListType>()->getElementType();
@@ -123,6 +141,21 @@ VALUE unpack(const Box& box) {
     if (box.isInt()) return LL2NUM(box.toInt());
     if (box.isDouble()) return DBL2NUM(box.toDouble());
     if (box.isBool()) return box.toBool() ? Qtrue : Qfalse;
+    if (box.isStream()) return unpack_stream_box(box);
+    if (box.isTuple()) {
+        VALUE result = rb_ary_new();
+        for (const auto& item : box.toTupleRef().elements()) rb_ary_push(result, unpack(item));
+        return result;
+    }
+    if (box.isGenericDict()) {
+        VALUE result = rb_hash_new();
+        auto dict = box.toGenericDict();
+        auto convert = [&] {
+            for (const auto& pair : dict) rb_hash_aset(result, unpack(pair.key()), unpack(pair.value()));
+            return result;
+        };
+        return protect(convert);
+    }
     if (box.isList()) {
         VALUE result = rb_ary_new();
         for (const auto& item : box.toListRef()) rb_ary_push(result, unpack(item));
@@ -196,6 +229,20 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     VALUE self = instance ? receiver : Qnil;
     ID id = rb_frame_this_func();
     VALUE kwargs = rb_keyword_given_p() ? argv[--argc] : Qnil;
+    bool options = !instance && argc && rb_obj_is_kind_of(argv[argc - 1], options_class);
+    if (options) {
+        VALUE opts = argv[--argc];
+        kwargs = NIL_P(kwargs) ? rb_hash_new() : rb_hash_dup(kwargs);
+        for (auto name : {"dtype", "layout", "device", "requires_grad", "pinned_memory"}) {
+            ID reader = rb_intern((std::string(name) + "_opt").c_str());
+            VALUE v = rb_funcall(opts, reader, 0);
+            if (NIL_P(v)) continue;
+            ID key = rb_intern(strcmp(name, "pinned_memory") == 0 ? "pin_memory" : name);
+            if (rb_hash_lookup2(kwargs, ID2SYM(key), Qundef) != Qundef)
+                rb_raise(rb_eArgError, "Duplicate TensorOptions field");
+            rb_hash_aset(kwargs, ID2SYM(key), v);
+        }
+    }
     VALUE grad = Qundef;
     if (!instance && !NIL_P(kwargs)) {
         const VALUE key = ID2SYM(rb_intern("requires_grad"));
@@ -208,7 +255,7 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     }
     return checked([&]() -> VALUE {
         for (const auto& candidate : (instance ? methods : registry).at(id)) {
-            if (grad != Qundef && !candidate.factory) continue;
+            if ((options || grad != Qundef) && !candidate.factory) continue;
             Stack stack;
             Writes writes;
             try {

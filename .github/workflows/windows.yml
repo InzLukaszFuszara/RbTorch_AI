@@ -8,6 +8,7 @@ on:
       - 'rbtorch_ai.gemspec'
       - 'tools/windows_dependencies.ps1'
       - 'test/windows_install_test.rb'
+      - 'test/windows_c10_test.rb'
       - '.github/workflows/windows.yml'
   workflow_dispatch:
 
@@ -49,6 +50,6 @@ jobs:
             ruby -e 'gem "rbtorch_ai", ARGV.fetch(0); require "rbtorch_ai"; puts Gem.loaded_specs.fetch("rbtorch_ai").full_name' $version
             exit $LASTEXITCODE
           }
-          $test = Resolve-Path test\windows_install_test.rb
+          $test = Resolve-Path test\windows_c10_test.rb
           Set-Location $env:RUNNER_TEMP
           ruby $test.Path

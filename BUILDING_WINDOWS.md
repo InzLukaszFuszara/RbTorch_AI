@@ -1,9 +1,9 @@
-# Budowanie rbtorch_ai 1.2.0 na Windows x64
+# Budowanie rbtorch_ai 1.3.0 na Windows x64
 
 Natywną konfigurację CPU zweryfikowano na Windows Server 2022.
 [Wynik CI](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/49186215433)
 dla 1.1.0.pre.1 obejmuje budowę, instalację i 6 asercji poza katalogiem źródeł.
-Kod natywny w 1.2.0 jest ten sam. Alternatywną instalację w WSL opisano niżej.
+Alternatywną instalację w WSL opisano niżej.
 
 ## Natywna instalacja w PowerShell 7
 
@@ -24,7 +24,7 @@ Jeśli nie masz źródeł, pobierz je poleceniami
 ```powershell
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 Set-Location RbTorch_AI
-git fetch origin feature/1.2-audit
+git fetch origin feature/1.3-c10
 git switch --detach FETCH_HEAD
 ```
 
@@ -40,7 +40,7 @@ $sdk = Join-Path $HOME 'rbtorch-sdk'
 Get-Command cl,nmake,ruby,gem
 ruby -v
 gem build rbtorch_ai.gemspec
-gem install --local --no-document .\rbtorch_ai-1.2.0.gem
+gem install --local --no-document .\rbtorch_ai-1.3.0.gem
 ```
 
 W kolejnych sesjach ustaw ścieżki do już rozpakowanych plików. Gem dodaje
@@ -128,13 +128,13 @@ przed budową ustaw `export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorc
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 1.2.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
-W przeciwnym razie pobierz je z gałęzi zawierającej wersję 1.2.0.
+Jeśli masz już źródła 1.3.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
+W przeciwnym razie pobierz je z gałęzi zawierającej wersję 1.3.0.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 cd RbTorch_AI
-git fetch origin feature/1.2-audit
+git fetch origin feature/1.3-c10
 git switch --detach FETCH_HEAD
 ```
 
@@ -142,13 +142,13 @@ Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompilu
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-1.2.0.gem
+gem install --local --user-install --no-document rbtorch_ai-1.3.0.gem
 ```
 
 ## 4. Sprawdź działanie
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 1.2.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 1.3.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Jeśli Ruby nie znajduje gema, sprawdź `which ruby gem`

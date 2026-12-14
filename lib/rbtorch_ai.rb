@@ -10,6 +10,7 @@ end
 require 'rbtorch_ai/native'
 require_relative 'rbtorch_ai/autograd'
 require_relative 'rbtorch_ai/types'
+require_relative 'rbtorch_ai/c10_values'
 require_relative 'rbtorch_ai/modules'
 require_relative 'rbtorch_ai/layer_options'
 require_relative 'rbtorch_ai/optim'

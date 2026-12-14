@@ -2,9 +2,10 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 1.2.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
+Gem `rbtorch_ai` 1.3.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
+Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
 Dotychczasowe środowisko weryfikacji to Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -13,7 +14,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-1.2.0.gem
+gem install --local rbtorch_ai-1.3.0.gem
 ```
 
 ```ruby
@@ -30,7 +31,7 @@ p indices.sum.item # 4
 
 ## Audyt API 1.0
 
-Wersja 1.2.0 służy do weryfikacji zgodności z LibTorch 2.8.0.
+Wersja 1.3.0 służy do weryfikacji zgodności z LibTorch 2.8.0.
 [Audyt sygnatur](audit/README.md) opisuje zakres sprawdzony i otwarte braki.
 
 ```ruby
@@ -429,3 +430,27 @@ Autorzy [RbTorch_AI](https://github.com/InzLukaszFuszara/RbTorch_AI) udostępnia
 
 Materiały pochodzące z PyTorch i sama biblioteka LibTorch zachowują
 [licencję PyTorch](https://github.com/pytorch/pytorch/blob/v2.8.0/LICENSE).
+
+## Typy c10 w 1.3
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+options = RbTorchAI::TensorOptions.new(:float64).device(:cpu)
+tensor = RbTorchAI.ones([core::SymInt.new(2)], options)
+box = core::IValue.new({ 'data' => core::Tuple.create([tensor, nil]) })
+p box.to_generic_dict.fetch('data').first.sum.item # 2.0
+```
+
+[Lista mapowań](audit/c10-1.3.tsv) obejmuje stałe SymInt, SymFloat i SymBool.
+TensorOptions przekazuje dtype, device, layout (strided lub sparse),
+requires_grad i pinned_memory do obsługiwanych fabryk ATen.
+Metody z końcówką `_opt` zwracają nil dla pominiętych pól.
+
+IValue rozróżnia listę (Array) i krotkę (Tuple.create). Po rozpakowaniu obie
+są tablicami Ruby. Hash wymaga jednego typu kluczy (String, Integer, Float,
+wartości logiczne lub Tensor). Dla pustych list i niejednorodnych wartości
+typem elementu jest Any. Konwersja kopiuje kontenery, zachowuje współdzielenie
+pamięci tensorów i odrzuca cykle oraz zagnieżdżenia przekraczające 64 poziomy.
+Odczyt inną metodą niż odpowiadająca typowi zgłasza TypeError.

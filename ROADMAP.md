@@ -30,7 +30,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.0 | Inwentarz sygnatur i pierwsze porównania z C++ | 1.0.0.pre.4 |
 | 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0 |
 | 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | 7 profili, trwa weryfikacja pozostałych konfiguracji |
-| 1.3 | c10, typy wartości, pamięć i konwersje | Plan |
+| 1.3 | c10, typy wartości, pamięć i konwersje | 1.3.0 — częściowo |
 | 1.4 | ATen, Tensor, fabryki i operatory | Plan |
 | 1.5 | Autograd i sterowanie wykonaniem | Plan |
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | Plan |
@@ -4683,6 +4683,16 @@ pozycji wynosi zero. Raport podaje liczbę publicznych sygnatur dla każdego
 obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 ### 1.3 — Typy c10 i pamięć
+
+[103 mapowania C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
+Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
+
+- [x] Udostępnić konwersje Scalar, stałe SymInt, SymFloat i SymBool, opcje
+  fabryk, odczyt liczby referencji Storage i urządzenia Generator.
+- [x] Dodać IValue dla skalarów, tensorów, urządzeń, strumieni, pamięci,
+  generatorów i zagnieżdżonych Array, Hash oraz krotek.
+- [ ] Uzupełnić symboliczne węzły SymNode, pozostałe typy IValue, warianty
+  TensorOptions i dowody zgodności na poziomie poszczególnych przeciążeń.
 
 - [ ] Uzupełnić Scalar, SymInt, SymFloat, SymBool, Device, Stream, Storage,
   TensorOptions, ArrayRef, wartości opcjonalne i generatory.
