@@ -7,6 +7,7 @@
 #include <c10/util/TypeSafeSignMath.h>
 #include <c10/util/accumulate.h>
 #include "api.hpp"
+#include "accounting.hpp"
 
 namespace rbtorch {
 c10::Stream stream_value(VALUE);
@@ -436,6 +437,7 @@ VALUE version_set(VALUE self, VALUE arg) {
 }
 #undef IS
 void register_all(VALUE core) {
+    accounting::register_all(core);
     auto version = rb_define_class_under(core, "VariableVersion", rb_cObject);
     rb_undef_alloc_func(version);
     rb_define_singleton_method(version, "new", RUBY_METHOD_FUNC(version_new), -1);

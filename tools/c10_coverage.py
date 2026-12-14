@@ -12,10 +12,12 @@ def rows(filename):
         yield from csv.DictReader(stream, delimiter="\t")
 
 
-def coverage(include_batch=True, include_more=True):
+def coverage(include_batch=True, include_more=True, include_remaining=True):
     batch = {}
     if include_batch:
         files = ["c10-matches.tsv"] + (["c10-more.tsv"] if include_more else [])
+        if include_more and include_remaining:
+            files.append("c10-remaining.tsv")
         for item in chain.from_iterable(map(rows, files)):
             uid = item["id"]
             if uid in batch or item["status"] not in {"candidate", "proposed"}:

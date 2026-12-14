@@ -177,6 +177,8 @@ module RbTorchAI
 
       # Porównuje obecność oraz zawartość.
       def ==(other)
+        return has_value && @ref == other if other.is_a?(ArrayRef)
+
         other.is_a?(OptionalArrayRef) && contents == other.contents
       end
 

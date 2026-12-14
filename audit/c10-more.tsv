@@ -167,6 +167,9 @@ f7967822116c2935e032	c10::typeKindToString	const char *(TypeKind)	RbTorchAI::C10
 8e6202653e7ebb7f3757	c10::typeMetaToScalarType	ScalarType (caffe2::TypeMeta)	RbTorchAI::C10.type_meta_to_scalar_type	candidate	native	functions.cpp
 c0f0c8b56839527ca52b	c10::unifyTypes	std::optional<TypePtr> (const TypePtr &, const TypePtr &, bool, const TypePtr &)	RbTorchAI::C10.unify_types	candidate	native	functions.cpp
 d2dacb0ab1dfffa02112	c10::unshapedType	TypePtr (const TypePtr &)	RbTorchAI::C10.unshaped_type	candidate	native	functions.cpp
+f2bb9864bb7c91b1153c	c10::util::crc64	crc64_t (std::string_view)	RbTorchAI::C10::Util.crc64	candidate	native	accounting.hpp
+15882a27f5fbe0a07eba	c10::util::crc64_t::checksum	uint64_t () const	RbTorchAI::C10::Util::Crc64T#checksum	candidate	native	accounting.hpp
+e77dc67026a144011502	c10::util::crc64_t::crc64_t	void (uint64_t)	RbTorchAI::C10::Util::Crc64T.new	candidate	native	accounting.hpp
 76047a52895c098ce2d5	c10::ArrayRef::ArrayRef<T>	void (const SmallVectorTemplateCommon<T, U> &)	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
 a44a530409a7427b2122	c10::ArrayRef::ArrayRef<T>	void (const T (&)[N])	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
 c62c207ab7fd248a1c89	c10::ArrayRef::ArrayRef<T>	void (const std::array<T, N> &)	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
@@ -992,9 +995,6 @@ baddbaccbd9d3e21ffe6	c10::unifyTypeList	std::optional<TypePtr> (at::ArrayRef<Typ
 12f9cafaa79d118e7f8c	c10::unpackSymInt	typename remove_symint<c10::SymInt>::type (c10::SymInt)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
 1dbd560d2e6e18e89e97	c10::unpackSymInt	typename remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
 facdd413aa512441252f	c10::unpackSymInt	typename remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
-f2bb9864bb7c91b1153c	c10::util::crc64	crc64_t (std::string_view)	RbTorchAI::C10::Util.crc64	proposed	proposed	member
-15882a27f5fbe0a07eba	c10::util::crc64_t::checksum	uint64_t () const	RbTorchAI::C10::Util::Crc64T#checksum	proposed	proposed	member
-e77dc67026a144011502	c10::util::crc64_t::crc64_t	void (uint64_t)	RbTorchAI::C10::Util::Crc64T.new	proposed	proposed	member
 9b4114ab8a905f737d50	c10::util::get_fully_qualified_type_name	std::string_view () noexcept	RbTorchAI::C10::Util.get_fully_qualified_type_name	proposed	proposed	member
 a37082bec558af08ef9f	c10::util::get_type_index	type_index ()	RbTorchAI::C10::Util.get_type_index	proposed	proposed	member
 f24afc294d2bd3ecffe7	c10::util::get_type_index	type_index ()	RbTorchAI::C10::Util.get_type_index	proposed	proposed	member

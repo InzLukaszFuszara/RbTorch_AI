@@ -50,3 +50,6 @@
 * Drugi zestaw sygnatur generuj przez python3 -B tools/c10_more.py, następnie python3 -B tools/c10_coverage.py. Zachowuj ID z audit/c10-more.tsv i rozłączność z audit/c10-matches.tsv. Metody natywne i adaptery licz według sygnatur, oddzielnie od propozycji.
 * Przy dodawaniu wolnych funkcji c10 sprawdź eksport symboli w bibliotece docelowej. Sama deklaracja w nagłówku nie gwarantuje załadowania rozszerzenia.
 * Zakresy AutoGradMode i StreamGuard ograniczaj do bloku. Sprawdzaj odtworzenie stanu przy wyjątku. Wzorzec FUNCTIONS_REFERENCE przygotuj przed jedynym przebiegiem nowych testów.
+* Ostatnie 368 ID z inwentarza c10 odtwarzaj przez tools/c10_remaining.py po tools/c10_more.py, przed tools/c10_coverage.py. Weryfikuj rozłączność i zachowuj status proposed, dopóki brak implementacji. Komplet nazw nie oznacza zgodności przeciążeń.
+* Destruktor strażnika odwzorowuj przez zakończenie bloku lub close wewnątrz zakresu. Nie zwalniaj pożyczonych wskaźników. Dla statystyk alokatora kontroluj zakres sum przed zmianą stanu.
+* Dla funkcji arytmetycznych zwracających flagę i zapisujących wynik przez wskaźnik używaj pary [flaga, wynik]. Przygotuj ACCOUNTING_REFERENCE z tools/accounting_reference.cpp przed jednorazowym testem nowego kodu.

@@ -392,9 +392,9 @@ Aby odtworzyć tabelę, komentarze RDoc i rejestr, wykonaj kolejno
 
 | Rodzaj | Liczba ID | Znaczenie |
 | --- | ---: | --- |
-| native | 168 | Metoda zarejestrowana w rozszerzeniu |
+| native | 171 | Metoda zarejestrowana w rozszerzeniu |
 | adapter | 142 | Odwzorowanie przez interfejs Ruby |
-| proposed | 690 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
+| proposed | 687 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
 
 Test more_matches_test.rb sprawdza rozłączność obu zestawów, zgodność z rejestrem
 i dostępność metod. Nie sprawdza semantyki każdego przeciążenia.
@@ -406,3 +406,32 @@ c++ -std=c++17 -I"$LIBTORCH/include" tools/functions_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/functions_reference
 export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
 ```
+
+### Ostatnie 368 sygnatur 1.3
+
+[c10-remaining.tsv](c10-remaining.tsv) obejmuje dopełnienie dwóch poprzednich
+zestawów i pierwotnych dopasowań. Zawiera 36 pozycji natywnych, 8 adapterów
+i 324 propozycje. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
+zmieniły status na `candidate`. Wszystkie identyfikatory zachowano.
+
+Z 71 destruktorów siedem odpowiada zakończeniu zakresu strażnika, a jeden
+zwolnieniu widoku OptionalArrayRef. Pozostałe 63 propozycje `close`
+wymagają ustalenia własności. Nie wolno wywoływać destruktora na pożyczonym
+wskaźniku. Kolumna `scope` wskazuje też operacje wymagające obsługi wskaźników.
+Nazwy przy statusie `proposed` nie są obietnicą dostępności w gemie.
+
+Odtwarzanie tabel po zmianach w generatorach i przygotowanie wyników C++
+dla testu accounting_test.rb na Linuksie
+
+```sh
+python3 -B tools/c10_more.py
+python3 -B tools/c10_remaining.py
+python3 -B tools/c10_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" tools/accounting_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/accounting_reference
+export ACCOUNTING_REFERENCE="$(/tmp/accounting_reference)"
+```
+
+Test remaining_matches_test.rb kontroluje rozłączność zbiorów, zapis deklaracji
+w rejestrze i publiczną dostępność kandydatów. Wyniki C++ dotyczą liczników,
+przepełnienia iloczynu i CRC64 danych zawierających bajt zerowy.

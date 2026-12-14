@@ -68,6 +68,8 @@ module RbTorchAI
 
       # Porównuje zawartość widoku i tablicy lub dwóch widoków.
       def ==(other)
+        return other == self if other.is_a?(OptionalArrayRef)
+
         other.is_a?(Array) ? values == other : equals(other)
       end
     end

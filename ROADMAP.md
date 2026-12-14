@@ -4686,15 +4686,19 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 [220 podstawowych mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
 Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
-[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 2160 kandydatów, 1110 propozycji i 368 sygnatur bez dopasowania.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 2207 kandydatów i 1431 propozycji. Każda z 3638 sygnatur ma przypisaną nazwę.
 [Zestaw 1000 identyfikatorów](audit/c10-matches.tsv) dodaje 580 kandydatów z metodą w gemie
 oraz 420 zaprojektowanych nazw. Propozycje nie są wliczane do liczby kandydatów.
-[Drugi zestaw 1000 identyfikatorów](audit/c10-more.tsv) obejmuje 168 dopasowań do metod natywnych,
-142 do adapterów Ruby i 690 proponowanych nazw. Kilka przeciążeń może wskazywać tę samą metodę.
+[Drugi zestaw 1000 identyfikatorów](audit/c10-more.tsv) obejmuje 171 dopasowań do metod natywnych,
+142 do adapterów Ruby i 687 proponowanych nazw. Kilka przeciążeń może wskazywać tę samą metodę.
+[Ostatnie 368 sygnatur](audit/c10-remaining.tsv) obejmuje 36 dopasowań natywnych, 8 adapterów i 324 propozycje.
+Wśród 71 destruktorów 8 ma odpowiednik w zarządzaniu czasem życia obiektu w Ruby. Pozostałe wymagają weryfikacji własności.
 Wiersz tabeli oznacza deklarację w inwentarzu. Specjalizacje szablonu mogą mieć identyczny zapis typu.
 Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sygnatury typów i kolekcji](audit/value-types.tsv) oraz [82 sygnatury metadanych i kluczy](audit/tensor-impl.tsv), w tym jedną z ATen.
 [Konstruktory](audit/constructors.tsv) zawierają 8 dopasowań dla Scalar, ArrayRef i OptionalArrayRef.
 
+- [x] Przypisać nazwy Ruby wszystkim 3638 sygnaturom c10 w inwentarzu 1.3.
+- [x] Udostępnić statystyki alokatora, CRC64, kontrolę przepełnień i diagnostykę podtypów.
 - [x] Porównać 282 przeciążenia operatorów z wynikami C++ na CPU.
 - [x] Dodać deskryptory typów, jawnie typowane listy i słowniki oraz odróżnić współdzielenie danych od kopiowania.
 

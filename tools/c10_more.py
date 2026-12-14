@@ -108,7 +108,9 @@ def member(owner, func, sig):
         static = constructor
     path = PREFIX + cls + ("." if static else "#") + method
     status, note = "proposed", "member"
-    if owner in GUARDS or owner in ("GradMode", "VariableVersion"):
+    if owner in ("util", "util::crc64_t") and func in ("crc64", "crc64_t", "checksum"):
+        status, note = "native", "accounting.hpp"
+    elif owner in GUARDS or owner in ("GradMode", "VariableVersion"):
         status, note = "native", "block scope" if owner in GUARDS else "functions.cpp"
     elif owner == "Event" and "&&" not in sig:
         status, note = "native", "device dependent"
@@ -180,7 +182,7 @@ def generate():
         writer.writerow(["id", "cpp", "type", "ruby", "status", "binding", "scope"])
         for rank, cpp, sig, uid, path, kind, note in data:
             writer.writerow([uid, cpp, sig, path, "candidate" if rank < 2 else "proposed", kind, note])
-            if kind == "native":
+            if kind == "native" and note != "accounting.hpp":
                 owner, sep, name = re.split(r"([.#])", path[len(MODULE):].removeprefix("::"))
                 docs[owner][sep + name] = cpp
     missing = BOUND - {m[1:] for m in docs[""]}

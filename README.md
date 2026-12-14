@@ -448,6 +448,27 @@ core::AutoGradMode.new(false) { p core::GradMode.is_enabled } # false
 [Drugi zestaw sygnatur](audit/c10-more.tsv) opisuje zakres dopasowań.
 Wiersze oznaczone jako `proposed` to projekty nazw.
 
+### Statystyki i przepełnienia
+
+Liczniki CachingAllocator przechowują własne pomiary. Metody arytmetyczne
+zwracają parę zawierającą flagę przepełnienia i wynik. Domyślnie używają uint64.
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+stat = core::CachingAllocator::Stat.new
+stat.increase(2048)
+stat.decrease(512)
+p [stat.current, stat.peak] # [1536, 2048]
+p core.add_overflows((2**64) - 1, 1) # [true, 0]
+p core.mul_overflows(-3, 5, true) # [false, -15]
+p core.safe_multiplies_u64([2, 3, 4], 1, 3) # [false, 12]
+```
+
+[Ostatnie 368 deklaracji](audit/c10-remaining.tsv) uzupełnia tabelę nazw Ruby.
+[Rejestr](audit/c10-overloads.tsv) odróżnia kandydatów od propozycji.
+
 ### Tensor i IValue
 
 ```ruby
