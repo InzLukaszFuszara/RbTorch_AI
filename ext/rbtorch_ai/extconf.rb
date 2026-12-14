@@ -14,7 +14,7 @@ if enable_config('cuda', false)
   cuda = File.realpath(ENV.fetch('CUDA_HOME')).shellescape
   $INCFLAGS << " -isystem #{cuda}/include"
   $LDFLAGS << " -L#{cuda}/lib64"
-  $libs = "-ltorch_cuda -lc10_cuda -lcudart #{$libs}"
+  $libs = "-ltorch_cuda_linalg -ltorch_cuda -lc10_cuda -lcudart #{$libs}"
   $defs << '-DRBTORCH_CUDA'
 end
 if enable_config('xpu', false)

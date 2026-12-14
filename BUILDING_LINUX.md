@@ -116,6 +116,7 @@ Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
 
 Domyślna konfiguracja korzysta z LibTorch CPU. Dla strumieni CUDA użyj
 LibTorch z CUDA i zgodnego CUDA Toolkit z nagłówkami bibliotek matematycznych.
+Sprawdź, czy katalog lib zawiera libtorch_cuda_linalg.so, wymagany przez cuSOLVER.
 Ustaw LIBTORCH na katalog tej dystrybucji i CUDA_HOME na katalog Toolkit.
 Przykład instalacji po zbudowaniu gema
 

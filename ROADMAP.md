@@ -4590,7 +4590,9 @@ sekwencji i tensorów zagnieżdżonych, metadane, generator CPU i Storage.
 **Status wydania finalnego: zablokowane.** Zakres publicznych sygnatur wymaga
 klasyfikacji, uzupełnienia bindingów i dowodów zgodności. Inwentarz zawiera
 również elementy wewnętrzne. Nie wyliczamy z niego procentu pokrycia.
-Brakuje audytu pozostałych konfiguracji i weryfikacji CUDA oraz XPU na sprzęcie.
+Rozszerzenia CUDA 12.6 i XPU z oneAPI 2025.1 zbudowano i załadowano na Linuksie.
+Oba zgłosiły brak urządzeń, więc zakończono testy przed obliczeniami na GPU.
+Pozostaje weryfikacja pozostałych konfiguracji i działania na sprzęcie.
 [Procedura i kryteria zamknięcia](audit/README.md).
 
 ## 1.1 — Natywna kompilacja na Windows x64 (plan)
