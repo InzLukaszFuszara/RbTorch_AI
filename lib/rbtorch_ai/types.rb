@@ -21,19 +21,6 @@ module RbTorchAI
   end
 
   module C10
-    # Liczba zaokrąglona do precyzji c10::Half.
-    class Half
-      # Konwertuje liczbę do formatu float16.
-      def initialize(number)
-        @value = _convert(number)
-      end
-
-      # Zwraca wartość po konwersji do float16.
-      def to_float
-        @value
-      end
-    end
-
     # Ruby używa nil do oznaczenia braku wartości.
     module Optional
       # Sprawdza obecność wartości, także dla false.

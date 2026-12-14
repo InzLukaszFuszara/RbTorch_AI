@@ -32,8 +32,15 @@ VALUE unpack_sym_box(const Box&);
 VALUE unpack_stream_box(const Box&);
 Box unbox_symbolic(VALUE);
 bool symbolic_value(VALUE);
+bool reduced_number(VALUE, double&);
+namespace containers { bool native(VALUE, Box&); }
 
 Box argument(VALUE value, const c10::TypePtr& type) {
+    Box container;
+    if (RB_TYPE_P(value, T_DATA) && containers::native(value, container)) {
+        if (!container.type()->isSubtypeOf(*type)) throw Mismatch{};
+        return container;
+    }
     if (symbolic_value(value)) {
         auto item = unbox_symbolic(value);
         if (type->kind() == Kind::OptionalType) return argument(value, type->cast<c10::OptionalType>()->getElementType());
@@ -42,8 +49,13 @@ Box argument(VALUE value, const c10::TypePtr& type) {
     }
     if (rb_obj_is_kind_of(value, optional_array_class)) value = rb_iv_get(value, "@ref");
     if (rb_obj_is_kind_of(value, array_class)) value = rb_iv_get(value, "@values");
-    if (rb_obj_is_kind_of(value, scalar_class) || rb_obj_is_kind_of(value, half_class))
+    if (rb_obj_is_kind_of(value, scalar_class))
         value = rb_iv_get(value, "@value");
+    double reduced;
+    if (RB_TYPE_P(value, T_DATA) && reduced_number(value, reduced)) {
+        auto convert = [&] { return DBL2NUM(reduced); };
+        value = protect(convert);
+    }
     if (rb_obj_is_kind_of(value, options_class)) {
         auto dtype = Owned<at::TensorOptions>::get(value).dtype();
         for (auto entry : dtypes)

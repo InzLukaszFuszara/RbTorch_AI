@@ -79,12 +79,6 @@ VALUE scalar_test(int argc, VALUE* argv, VALUE self) {
     });
 }
 
-VALUE half_float(VALUE, VALUE number) {
-    return checked([&] {
-        c10::Half half(argument(number, c10::FloatType::get()).toDouble());
-        return DBL2NUM(static_cast<float>(half));
-    });
-}
 
 using Options = Owned<at::TensorOptions>;
 
@@ -204,17 +198,15 @@ void register_values(VALUE mod, VALUE core) {
     DEVICE_TEST(supports_as_strided);
 #undef DEVICE_TEST
     scalar_class = rb_define_class_under(mod, "Scalar", rb_cObject);
-    half_class = rb_define_class_under(core, "Half", rb_cObject);
     options_class = rb_define_class_under(mod, "TensorOptions", rb_cObject);
     array_class = rb_define_class_under(core, "ArrayRef", rb_cObject);
     optional_array_class = rb_define_class_under(core, "OptionalArrayRef", rb_cObject);
-    for (auto ptr : {&scalar_class, &half_class, &options_class, &array_class, &optional_array_class})
+    for (auto ptr : {&scalar_class, &options_class, &array_class, &optional_array_class})
         rb_global_variable(ptr);
     for (auto name : {"at", "front", "back"})
         rb_define_method(array_class, name, RUBY_METHOD_FUNC(array_read), -1);
     rb_define_method(scalar_class, "is_integral", RUBY_METHOD_FUNC(scalar_test), -1);
     rb_define_method(scalar_class, "is_floating_point", RUBY_METHOD_FUNC(scalar_test), -1);
-    rb_define_private_method(half_class, "_convert", RUBY_METHOD_FUNC(half_float), 1);
     rb_undef_alloc_func(options_class);
     rb_define_singleton_method(options_class, "new", RUBY_METHOD_FUNC(options_new), -1);
     for (auto name : {"dtype", "device", "layout", "requires_grad", "pinned_memory", "merge_in",

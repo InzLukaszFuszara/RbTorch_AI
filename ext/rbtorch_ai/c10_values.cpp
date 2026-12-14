@@ -5,7 +5,9 @@
 namespace rbtorch {
 c10::Stream stream_value(VALUE);
 VALUE wrap_stream_as(c10::Stream, VALUE);
-extern VALUE device_class, scalar_class, half_class;
+extern VALUE device_class, scalar_class;
+bool reduced_number(VALUE, double&);
+namespace containers { bool native(VALUE, c10::IValue&); }
 
 namespace {
 using Box = c10::IValue;
@@ -193,6 +195,8 @@ Box infer(VALUE obj) {
     Depth depth;
     if (NIL_P(obj)) return {};
     if (holds<Value>(obj)) return Value::get(obj);
+    Box container;
+    if (containers::native(obj, container)) return container;
     if (symbolic_value(obj)) return unbox_symbolic(obj);
     if (RB_TYPE_P(obj, T_ARRAY)) return sequence(obj, false);
     if (RB_TYPE_P(obj, T_HASH)) return dictionary(obj);
@@ -202,9 +206,10 @@ Box infer(VALUE obj) {
     if (holds<Owned<at::Generator>>(obj)) return Owned<at::Generator>::get(obj);
     if (rb_obj_is_kind_of(obj, device_class)) return as_device(obj);
     if (rb_obj_is_kind_of(obj, stream)) return stream_value(obj);
+    double reduced;
+    if (reduced_number(obj, reduced)) return reduced;
     if (RB_INTEGER_TYPE_P(obj) || RB_FLOAT_TYPE_P(obj) || RB_TYPE_P(obj, T_COMPLEX) ||
-        obj == Qtrue || obj == Qfalse || rb_obj_is_kind_of(obj, scalar_class) ||
-        rb_obj_is_kind_of(obj, half_class)) return argument(obj, c10::NumberType::get());
+        obj == Qtrue || obj == Qfalse || rb_obj_is_kind_of(obj, scalar_class)) return argument(obj, c10::NumberType::get());
     throw Mismatch{};
 }
 

@@ -13,12 +13,16 @@ def rows(filename):
 
 def coverage():
     candidates = defaultdict(set)
+    exact = {r["id"]: r["ruby"] for r in rows("numbers.tsv")}
+    exact.update({r["id"]: r["ruby"] for r in rows("value-types.tsv")})
     for row in rows("c10-1.3.tsv"):
         candidates[row["cpp"]].add(row["ruby"])
     for row in rows("scope.tsv"):
         if row["stage"] != "1.3" or row["status"] != "public":
             continue
         names = candidates[row["cpp"]].copy()
+        if row["id"] in exact:
+            names.add(exact[row["id"]])
         if row["ruby_candidate"] != "-":
             names.add(row["ruby_candidate"])
         yield (row["id"], row["cpp"], row["type"], row["profiles"],

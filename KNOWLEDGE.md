@@ -32,3 +32,6 @@
 * Po zmianach c10 uruchamiaj generator tools/c10_coverage.py. Dopasowanie nazwy nie dowodzi zgodności przeciążenia. Nowe nagłówki zapisuj osobno od zamrożonej podstawy 1.2.
 * Przed pobraniem węzła SymInt lub SymBool sprawdź is_heap_allocated. Przenoś własność przez c10::SymNode. Nie wymuszaj liczby całkowitej dla wymiaru nieregularnego. Zachowuj nil i false jako osobne wyniki.
 * Do list Tensor?[] stosuj c10::getTypePtr<std::optional<at::Tensor>>() jak w IValue::isOptionalTensorList(). Dla skalarów o ograniczonej precyzji konwertuj wartość przez odpowiedni typ LibTorch przed zwróceniem Ruby Float lub Complex.
+* Dla wolnych operatorów c10 dopasowuj identyfikator z Clang oraz typy obu operandów. Kolejność zachowuj przez protokół Ruby coerce. Przy zmianach generatorów zachowaj istniejące wyniki i wykonuj wyłącznie nowe przypadki.
+* Klasy w numbers.rb i value_types.rb opisują natywne metody w RDoc. Regeneruj je zgodnie z audit/README.md. Nie utożsamiaj liczby nazw z liczbą przeciążeń.
+* Dla List i Dict rozróżniaj kopię uchwytu i copy. Przed mutacją odrzucaj cykle referencji. Nie trzymaj iteratorów C++ po zmianie rozmiaru słownika.

@@ -13,6 +13,9 @@ namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
 void register_c10(VALUE, VALUE);
+namespace numbers { void register_all(VALUE); }
+namespace value_types { void register_all(VALUE); }
+namespace containers { void register_all(VALUE); }
 void register_inputs(VALUE, VALUE);
 void register_jit(VALUE);
 void register_frontend(VALUE, VALUE, VALUE);
@@ -55,7 +58,7 @@ VALUE wrap_tensor(const at::Tensor& value) {
     return result;
 }
 
-VALUE device_class, scalar_class, half_class, options_class, array_class, optional_array_class;
+VALUE device_class, scalar_class, options_class, array_class, optional_array_class;
 c10::Device& device_ref(VALUE obj);
 #include "dispatch.hpp"
 #include "blob.hpp"
@@ -116,6 +119,9 @@ extern "C" void Init_native() {
     register_dictionary(mod);
     register_accelerators(mod, core, tensor_class);
     register_c10(mod, core);
+    numbers::register_all(core);
+    value_types::register_all(core);
+    containers::register_all(core);
     register_inputs(mod, scalar_class);
     register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });

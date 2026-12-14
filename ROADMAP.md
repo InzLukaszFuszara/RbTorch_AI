@@ -4684,9 +4684,13 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 ### 1.3 — Typy c10 i pamięć
 
-[205 mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
+[205 podstawowych mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
 Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
-[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 405 kandydatów według nazwy i 3233 sygnatur bez dopasowania.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 922 kandydatów i 2716 sygnatur bez dopasowania.
+Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv) i [203 sygnatury typów i kolekcji](audit/value-types.tsv).
+
+- [x] Porównać 282 przeciążenia operatorów z wynikami C++ na CPU.
+- [x] Dodać deskryptory typów, jawnie typowane listy i słowniki oraz odróżnić współdzielenie danych od kopiowania.
 
 - [x] Udostępnić konwersje Scalar, stałe SymInt, SymFloat i SymBool, opcje
   fabryk, odczyt liczby referencji Storage i urządzenia Generator.

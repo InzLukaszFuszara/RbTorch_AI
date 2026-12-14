@@ -276,3 +276,26 @@ Wzorzec ośmiu konwersji skalarów w test/scalar_precision_test.rb pochodzi
 z tools/scalar_reference.cpp (CPU, ABI C++11). Przy zmianie danych wejściowych
 skompiluj program z nagłówkami LibTorch i biblioteką libc10. Kolejność
 wierszy odpowiada stałej FORMATS.
+
+### Operatory i kontenery w 1.3
+
+[numbers.tsv](numbers.tsv) wiąże operator z kolejnością i typami parametrów.
+[value-types.tsv](value-types.tsv) zawiera kandydatów dla deskryptorów i kolekcji.
+Obie tabele korzystają z identyfikatorów scope.tsv. Nie sumuj ich bez
+deduplikacji z wcześniejszymi mapowaniami. Generowanie z katalogu repozytorium
+nie wykonuje testów.
+
+```bash
+tmp=$(mktemp -d)
+python3 -B tools/c10_numbers.py "$tmp/reference.cpp"
+python3 -B tools/c10_types.py
+python3 -B tools/c10_coverage.py
+```
+
+Program referencyjny wymaga C++17, include z LibTorch oraz torch_cpu i c10.
+[numbers-reference.tsv](numbers-reference.tsv) przechowuje 282 wyniki CPU
+w kolejności identyfikator, wartość. Dla każdej nowej sygnatury porównaj
+osobno wynik z Ruby. W test/numbers_test.rb nazwa testu zawiera identyfikator.
+Zgodność dla jednej pary wartości nie rozstrzyga zachowania całego przeciążenia.
+Natywne kontenery z test/value_types_test.rb zachowują typ także bez elementów.
+Nie wystawiamy surowych iteratorów ani wskaźników w interfejsie Ruby.

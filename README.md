@@ -473,3 +473,30 @@ Użyj `maybe_as_int` do odczytu opcjonalnego. Węzły nieregularne nie mają
 stałej wartości. Listy tensorów z nil obsługuje `to_optional_tensor_list`.
 Format pamięci można usunąć przez `memory_format(nil)`. Fabryka musi
 obsługiwać argument memory_format w schemacie ATen.
+
+### Typowane kontenery i liczby
+
+```ruby
+core = RbTorchAI::C10
+values = core::List.new(core::IntType.get)
+box = core::IValue.new(values)
+values.push_back(4)
+p box.type.get_element_type.str # "int"
+p box.to_int_list              # [4]
+
+scores = core::Dict.new(core::StringType.get, core::ListType.of_ints)
+scores.insert('A', values)
+p scores.at('A') # [4]
+p (7 - core::Half.new(2.5)).to_float # 4.5
+```
+
+List.new(lista) i Dict.new(słownik) współdzielą dane. Metoda copy kopiuje
+zewnętrzny kontener. Odczyt do Array lub Hash daje migawkę. Wpis zwrócony
+przez insert albo insert_or_assign przechowuje klucz i odczytuje bieżącą
+wartość. Po usunięciu klucza jego odczyt zgłasza wyjątek.
+
+Half, BFloat16 i formaty Float8 mają konstruktory z liczby lub wzorca bitów,
+np. `core::Half.new(0x3c00, core::Half.from_bits)`. Ruby Float odpowiada
+double, a Integer wybiera int lub int64_t według zakresu. Operacje add!,
+sub!, mul! i div! modyfikują odbiorcę, podobnie jak operatory bitowe
+BFloat16 w LibTorch. Float8E8M0FNU udostępnia konwersje i isnan.
