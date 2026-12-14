@@ -1,6 +1,7 @@
 """Join the frozen 1.2 inventory with Ruby candidates without counting names as tests."""
 import csv
 from collections import defaultdict
+from itertools import chain
 from pathlib import Path
 
 AUDIT = Path(__file__).resolve().parents[1] / "audit"
@@ -11,10 +12,11 @@ def rows(filename):
         yield from csv.DictReader(stream, delimiter="\t")
 
 
-def coverage(include_batch=True):
+def coverage(include_batch=True, include_more=True):
     batch = {}
     if include_batch:
-        for item in rows("c10-matches.tsv"):
+        files = ["c10-matches.tsv"] + (["c10-more.tsv"] if include_more else [])
+        for item in chain.from_iterable(map(rows, files)):
             uid = item["id"]
             if uid in batch or item["status"] not in {"candidate", "proposed"}:
                 raise ValueError(f"Invalid or duplicate signature {uid}")

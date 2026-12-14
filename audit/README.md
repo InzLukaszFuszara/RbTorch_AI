@@ -352,7 +352,7 @@ szablonu. Pole scope opisuje wybrany wariant albo rodzinę operacji.
 | candidate | 580 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
 | proposed | 420 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
 
-W rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
+Po pierwszym zestawie w rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
 rejestracji nie dowodzi zgodności ABI ani poprawności wyniku.
 
 - 66 pozycji DynamicTypeTrait pochodzi z makr specjalizujących typy. Inwentarz
@@ -381,4 +381,28 @@ tmp=$(mktemp -d)
 g++ -std=c++17 -I"$LIBTORCH/include" tools/utilities_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o "$tmp/reference"
 UTILITIES_REFERENCE=$("$tmp/reference") ruby test/utilities_reference_test.rb
+```
+
+### Drugi zestaw 1000 sygnatur 1.3
+
+[c10-more.tsv](c10-more.tsv) zachowuje identyfikatory z inwentarza i pełny zapis typu.
+Generator wybiera pozycje spoza pierwszego zestawu i przy kolejnych zmianach zachowuje zbiór ID.
+Aby odtworzyć tabelę, komentarze RDoc i rejestr, wykonaj kolejno
+`python3 -B tools/c10_more.py` i `python3 -B tools/c10_coverage.py`.
+
+| Rodzaj | Liczba ID | Znaczenie |
+| --- | ---: | --- |
+| native | 168 | Metoda zarejestrowana w rozszerzeniu |
+| adapter | 142 | Odwzorowanie przez interfejs Ruby |
+| proposed | 690 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
+
+Test more_matches_test.rb sprawdza rozłączność obu zestawów, zgodność z rejestrem
+i dostępność metod. Nie sprawdza semantyki każdego przeciążenia.
+W celu porównania układu 3D i rozmiaru complex128 z LibTorch przed pierwszym
+uruchomieniem functions_test.rb przygotuj wzorzec na Linuksie.
+
+```sh
+c++ -std=c++17 -I"$LIBTORCH/include" tools/functions_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/functions_reference
+export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
 ```

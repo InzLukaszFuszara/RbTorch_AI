@@ -4686,9 +4686,11 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 [220 podstawowych mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
 Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
-[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 1850 kandydatów, 420 propozycji i 1368 sygnatur bez dopasowania.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 2160 kandydatów, 1110 propozycji i 368 sygnatur bez dopasowania.
 [Zestaw 1000 identyfikatorów](audit/c10-matches.tsv) dodaje 580 kandydatów z metodą w gemie
 oraz 420 zaprojektowanych nazw. Propozycje nie są wliczane do liczby kandydatów.
+[Drugi zestaw 1000 identyfikatorów](audit/c10-more.tsv) obejmuje 168 dopasowań do metod natywnych,
+142 do adapterów Ruby i 690 proponowanych nazw. Kilka przeciążeń może wskazywać tę samą metodę.
 Wiersz tabeli oznacza deklarację w inwentarzu. Specjalizacje szablonu mogą mieć identyczny zapis typu.
 Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sygnatury typów i kolekcji](audit/value-types.tsv) oraz [82 sygnatury metadanych i kluczy](audit/tensor-impl.tsv), w tym jedną z ATen.
 [Konstruktory](audit/constructors.tsv) zawierają 8 dopasowań dla Scalar, ArrayRef i OptionalArrayRef.

@@ -1,0 +1,1001 @@
+id	cpp	type	ruby	status	binding	scope
+26dfea8cf818f7e1b1e8	c10::AutoFwGradMode::AutoFwGradMode	void (bool)	RbTorchAI::C10::AutoFwGradMode.new	candidate	native	block scope
+80c4c92a8c19bb518d62	c10::AutoGradMode::AutoGradMode	void (bool)	RbTorchAI::C10::AutoGradMode.new	candidate	native	block scope
+3cf4ab65ad1759ed3b7e	c10::DeviceTypeName	std::string (DeviceType, bool)	RbTorchAI::C10.device_type_name	candidate	native	functions.cpp
+2cb41924c9f436358e3c	c10::Event::Event	void (const DeviceType, const EventFlag)	RbTorchAI::C10::Event.new	candidate	native	device dependent
+a131af128522a6d4eb49	c10::Event::block	void (const Stream &) const	RbTorchAI::C10::Event#block	candidate	native	device dependent
+7ab3995c8c2ee96b212a	c10::Event::device	Device () const noexcept	RbTorchAI::C10::Event#device	candidate	native	device dependent
+be22363c08eeccf17534	c10::Event::device_index	DeviceIndex () const noexcept	RbTorchAI::C10::Event#device_index	candidate	native	device dependent
+46a6eb710ba803e7a7f0	c10::Event::device_type	DeviceType () const noexcept	RbTorchAI::C10::Event#device_type	candidate	native	device dependent
+f08ac44733c6ff0ad167	c10::Event::elapsedTime	double (const Event &) const	RbTorchAI::C10::Event#elapsed_time	candidate	native	device dependent
+f6b6f80d5597678b1fc1	c10::Event::eventId	void *() const	RbTorchAI::C10::Event#event_id	candidate	native	device dependent
+243bb20f624ffb0fd71a	c10::Event::flag	EventFlag () const noexcept	RbTorchAI::C10::Event#flag	candidate	native	device dependent
+e7a227f58ae3bb65131f	c10::Event::query	bool () const	RbTorchAI::C10::Event#query	candidate	native	device dependent
+1191e3f9e48fdd13cf8a	c10::Event::record	void (const Stream &)	RbTorchAI::C10::Event#record	candidate	native	device dependent
+1b5a82f851e14b285160	c10::Event::recordOnce	void (const Stream &)	RbTorchAI::C10::Event#record_once	candidate	native	device dependent
+7f5330b99319a83c48b9	c10::Event::synchronize	void () const	RbTorchAI::C10::Event#synchronize	candidate	native	device dependent
+b7d032a3915c047bc25c	c10::Event::was_marked_for_recording	bool () const noexcept	RbTorchAI::C10::Event#was_marked_for_recording	candidate	native	device dependent
+7289d519cf77be3de996	c10::GradMode::is_enabled	bool ()	RbTorchAI::C10::GradMode.is_enabled	candidate	native	functions.cpp
+b979179581e059d2079b	c10::GradMode::set_enabled	void (bool)	RbTorchAI::C10::GradMode.set_enabled	candidate	native	functions.cpp
+db25a6dddaf6af8b7ec3	c10::MultiStreamGuard::MultiStreamGuard	void (ArrayRef<Stream>)	RbTorchAI::C10::MultiStreamGuard.new	candidate	native	block scope
+dc4c6f7ab7c80cfa7dce	c10::OptionalStreamGuard::OptionalStreamGuard	void ()	RbTorchAI::C10::OptionalStreamGuard.new	candidate	native	block scope
+707e9f2431277a8227ff	c10::OptionalStreamGuard::OptionalStreamGuard	void (Stream)	RbTorchAI::C10::OptionalStreamGuard.new	candidate	native	block scope
+3751f70b128f6879f27d	c10::OptionalStreamGuard::OptionalStreamGuard	void (std::optional<Stream>)	RbTorchAI::C10::OptionalStreamGuard.new	candidate	native	block scope
+6dec624569f2a72a625b	c10::OptionalStreamGuard::current_stream	std::optional<Stream> () const	RbTorchAI::C10::OptionalStreamGuard#current_stream	candidate	native	block scope
+ded1fe51cce652b3ca93	c10::OptionalStreamGuard::original_stream	std::optional<Stream> () const	RbTorchAI::C10::OptionalStreamGuard#original_stream	candidate	native	block scope
+18e227778a7ee38ed145	c10::OptionalStreamGuard::reset	void ()	RbTorchAI::C10::OptionalStreamGuard#reset	candidate	native	block scope
+2714638dc3fe66a8c827	c10::OptionalStreamGuard::reset_stream	void (Stream)	RbTorchAI::C10::OptionalStreamGuard#reset_stream	candidate	native	block scope
+0a6e224108a284c19151	c10::ParallelGuard::ParallelGuard	void (bool)	RbTorchAI::C10::ParallelGuard.new	candidate	native	block scope
+56385fc6a08abefde43a	c10::ParallelGuard::is_enabled	bool ()	RbTorchAI::C10::ParallelGuard.is_enabled	candidate	native	block scope
+748d72a505fddfcda375	c10::StreamGuard::StreamGuard	void (Stream)	RbTorchAI::C10::StreamGuard.new	candidate	native	block scope
+5c24d798101fde16bdcb	c10::StreamGuard::current_device	Device () const	RbTorchAI::C10::StreamGuard#current_device	candidate	native	block scope
+d24867dedea6b5bf3f63	c10::StreamGuard::current_stream	Stream () const	RbTorchAI::C10::StreamGuard#current_stream	candidate	native	block scope
+b4830c5faee962f8707f	c10::StreamGuard::original_device	Device () const	RbTorchAI::C10::StreamGuard#original_device	candidate	native	block scope
+47735a2114aee301687f	c10::StreamGuard::original_stream	Stream () const	RbTorchAI::C10::StreamGuard#original_stream	candidate	native	block scope
+e9281bc97dc2684cf5cc	c10::StreamGuard::reset_stream	void (Stream)	RbTorchAI::C10::StreamGuard#reset_stream	candidate	native	block scope
+8b9c6a7362ee6651d79e	c10::VariableVersion::VariableVersion	void (Disabled)	RbTorchAI::C10::VariableVersion.new	candidate	native	functions.cpp
+eecdf7c2adfd59835990	c10::VariableVersion::VariableVersion	void (uint32_t)	RbTorchAI::C10::VariableVersion.new	candidate	native	functions.cpp
+26c060ab0948abc4ba7e	c10::VariableVersion::bump	void ()	RbTorchAI::C10::VariableVersion#bump	candidate	native	functions.cpp
+8262eae6673a9b4323e1	c10::VariableVersion::current_version	uint32_t () const	RbTorchAI::C10::VariableVersion#current_version	candidate	native	functions.cpp
+0b8353e1dbacc2da0000	c10::VariableVersion::enabled	bool () const	RbTorchAI::C10::VariableVersion#enabled	candidate	native	functions.cpp
+fd984d185da86c6d11c9	c10::VariableVersion::set_version	void (int64_t)	RbTorchAI::C10::VariableVersion#set_version	candidate	native	functions.cpp
+ba8206d744f9c57e5e5a	c10::VariableVersion::unique	bool () const	RbTorchAI::C10::VariableVersion#unique	candidate	native	functions.cpp
+392df7bb937f17e21940	c10::canCast	bool (const ScalarType, const ScalarType)	RbTorchAI::C10.can_cast	candidate	native	functions.cpp
+def940080ef37c7d1226	c10::canonical_axis_index_	int (int, int)	RbTorchAI::C10.canonical_axis_index_	candidate	native	functions.cpp
+bceb1facb9a4a2df85c6	c10::computeDispatchKey	DispatchKey (std::optional<ScalarType>, std::optional<Layout>, std::optional<Device>)	RbTorchAI::C10.compute_dispatch_key	candidate	native	functions.cpp
+8f07d74d9bf3a97d7f97	c10::containsAnyType	bool (const TypePtr &)	RbTorchAI::C10.contains_any_type	candidate	native	functions.cpp
+b45c5c4c413b91d1685b	c10::contiguous_strides	DimVector (const IntArrayRef)	RbTorchAI::C10.contiguous_strides	candidate	native	functions.cpp
+60e1a21811aab40ee334	c10::device	TensorOptions (Device)	RbTorchAI::C10.device	candidate	native	functions.cpp
+0c3a20c1257c4a1b6a18	c10::device_index	TensorOptions (c10::DeviceIndex)	RbTorchAI::C10.device_index	candidate	native	functions.cpp
+c8e73248e37559d4c496	c10::device_or_default	Device (std::optional<Device>)	RbTorchAI::C10.device_or_default	candidate	native	functions.cpp
+d564c4c53671d4f66ece	c10::dispatchKeyToBackend	Backend (DispatchKey)	RbTorchAI::C10.dispatch_key_to_backend	candidate	native	functions.cpp
+eb6574bb8ee131da7263	c10::dispatchKeyToDeviceType	c10::DeviceType (DispatchKey)	RbTorchAI::C10.dispatch_key_to_device_type	candidate	native	functions.cpp
+861070c75555c6ff7d9e	c10::dispatchKeyToLayout	Layout (DispatchKey)	RbTorchAI::C10.dispatch_key_to_layout	candidate	native	functions.cpp
+a8cd25591a54bd3ff2e6	c10::dispatchKeyToTensorOptions	TensorOptions (DispatchKey)	RbTorchAI::C10.dispatch_key_to_tensor_options	candidate	native	functions.cpp
+8086f8b900f9da3b9253	c10::dtype	TensorOptions (ScalarType)	RbTorchAI::C10.dtype	candidate	native	functions.cpp
+5ef80cdf2d337512d81f	c10::dtype_or_default	ScalarType (std::optional<ScalarType>)	RbTorchAI::C10.dtype_or_default	candidate	native	functions.cpp
+cd3fdb98e4d2fe3f0238	c10::elementSize	size_t (ScalarType)	RbTorchAI::C10.element_size	candidate	native	functions.cpp
+50ae0158caddc25a4c06	c10::elementTypeCanBeInferredFromMembers	bool (const TypePtr &)	RbTorchAI::C10.element_type_can_be_inferred_from_members	candidate	native	functions.cpp
+cadb62c10dcd4553ae28	c10::ends_with	bool (const std::string_view, const char) noexcept	RbTorchAI::C10.ends_with	candidate	native	functions.cpp
+5dccfae06a20227ecb91	c10::ends_with	bool (const std::string_view, const std::string_view) noexcept	RbTorchAI::C10.ends_with	candidate	native	functions.cpp
+3cc1eab2c7c73daba05d	c10::getApproximateTime	uint64_t ()	RbTorchAI::C10.get_approximate_time	candidate	native	functions.cpp
+74adf3ef391e3e5a0624	c10::getBackendKeySetFromAutograd	DispatchKeySet (DispatchKey)	RbTorchAI::C10.get_backend_key_set_from_autograd	candidate	native	functions.cpp
+97722acc3caea93450e6	c10::getDispatchTableIndexForDispatchKey	int (DispatchKey)	RbTorchAI::C10.get_dispatch_table_index_for_dispatch_key	candidate	native	functions.cpp
+5e31477df318a1cd3add	c10::getDtypeNames	std::pair<std::string, std::string> (c10::ScalarType)	RbTorchAI::C10.get_dtype_names	candidate	native	functions.cpp
+398e44e3c17a89f83135	c10::getRuntimeDispatchKeySet	DispatchKeySet (DispatchKey)	RbTorchAI::C10.get_runtime_dispatch_key_set	candidate	native	functions.cpp
+6976c8f471ee3b6f0071	c10::getTime	time_t (bool)	RbTorchAI::C10.get_time	candidate	native	functions.cpp
+1dcdc3d4d0220ab0f669	c10::getTimeSinceEpoch	time_t ()	RbTorchAI::C10.get_time_since_epoch	candidate	native	functions.cpp
+e3601f677814ce434499	c10::get_channels_last_strides_2d	std::vector<T> (ArrayRef<T>)	RbTorchAI::C10.get_channels_last_strides_2d	candidate	native	functions.cpp
+59d6e1f7944a7881c4b9	c10::get_channels_last_strides_2d	std::vector<int64_t> (IntArrayRef)	RbTorchAI::C10.get_channels_last_strides_2d	candidate	native	functions.cpp
+a9070b3218d7b49170b6	c10::get_channels_last_strides_3d	std::vector<T> (ArrayRef<T>)	RbTorchAI::C10.get_channels_last_strides_3d	candidate	native	functions.cpp
+f5c3a704759a0057039a	c10::get_channels_last_strides_3d	std::vector<int64_t> (IntArrayRef)	RbTorchAI::C10.get_channels_last_strides_3d	candidate	native	functions.cpp
+af7ac2f34f4afd43732a	c10::get_contiguous_memory_format	MemoryFormat ()	RbTorchAI::C10.get_contiguous_memory_format	candidate	native	functions.cpp
+fa6cf0786d2cdce3c32a	c10::get_default_complex_dtype	const caffe2::TypeMeta ()	RbTorchAI::C10.get_default_complex_dtype	candidate	native	functions.cpp
+1d51595e8d1ddad39cd7	c10::get_default_dtype	const caffe2::TypeMeta ()	RbTorchAI::C10.get_default_dtype	candidate	native	functions.cpp
+c2ae311a056f9a57f231	c10::get_default_dtype_as_scalartype	ScalarType ()	RbTorchAI::C10.get_default_dtype_as_scalartype	candidate	native	functions.cpp
+2b06616b98a0b018d8f1	c10::get_privateuse1_backend	std::string (bool)	RbTorchAI::C10.get_privateuse1_backend	candidate	native	functions.cpp
+ff2008336bf7994de4d0	c10::guard_or_false	bool (bool, const char *, int64_t)	RbTorchAI::C10.guard_or_false	candidate	native	functions.cpp
+18a7925221a59d950950	c10::guard_or_false	bool (const c10::SymBool &, const char *, int64_t)	RbTorchAI::C10.guard_or_false	candidate	native	functions.cpp
+706462df82122cc15338	c10::guard_or_true	bool (bool, const char *, int64_t)	RbTorchAI::C10.guard_or_true	candidate	native	functions.cpp
+75d20d400f42d1456943	c10::guard_or_true	bool (const c10::SymBool &, const char *, int64_t)	RbTorchAI::C10.guard_or_true	candidate	native	functions.cpp
+385038e3df30aa07c820	c10::guard_size_oblivious	bool (bool, const char *, int64_t)	RbTorchAI::C10.guard_size_oblivious	candidate	native	functions.cpp
+5c975d4418175dc23696	c10::guard_size_oblivious	bool (const c10::SymBool &, const char *, int64_t)	RbTorchAI::C10.guard_size_oblivious	candidate	native	functions.cpp
+ff5f2edd7fb0def4bec1	c10::highestPriorityBackendTypeId	DispatchKey (DispatchKeySet)	RbTorchAI::C10.highest_priority_backend_type_id	candidate	native	functions.cpp
+3ba7a9739f08c97c821e	c10::isAliasDispatchKey	bool (DispatchKey)	RbTorchAI::C10.is_alias_dispatch_key	candidate	native	functions.cpp
+a2c9e693815fa489dc25	c10::isBackendDispatchKey	bool (DispatchKey)	RbTorchAI::C10.is_backend_dispatch_key	candidate	native	functions.cpp
+84d715268d21fa37c958	c10::isBarebonesUnsignedType	bool (ScalarType)	RbTorchAI::C10.is_barebones_unsigned_type	candidate	native	functions.cpp
+48b89e62da2f6a63b61a	c10::isBitsType	bool (ScalarType)	RbTorchAI::C10.is_bits_type	candidate	native	functions.cpp
+70b307f18f264ed5d7f4	c10::isComplexType	bool (ScalarType)	RbTorchAI::C10.is_complex_type	candidate	native	functions.cpp
+d4276e0a28b2fe9ef18b	c10::isFloat8Type	bool (ScalarType)	RbTorchAI::C10.is_float8_type	candidate	native	functions.cpp
+6f9623d42645dca931b5	c10::isFloatingType	bool (ScalarType)	RbTorchAI::C10.is_floating_type	candidate	native	functions.cpp
+9f5efdefd1d6f8932c76	c10::isIncludedInAlias	bool (DispatchKey, DispatchKey)	RbTorchAI::C10.is_included_in_alias	candidate	native	functions.cpp
+14c5b0eaa146db72be0e	c10::isIntegralType	bool (ScalarType)	RbTorchAI::C10.is_integral_type	candidate	native	functions.cpp
+0f5e1cb6828e91e06bef	c10::isIntegralType	bool (ScalarType, bool)	RbTorchAI::C10.is_integral_type	candidate	native	functions.cpp
+b80dc2d2f4a88463faaa	c10::isPerBackendFunctionalityKey	bool (DispatchKey)	RbTorchAI::C10.is_per_backend_functionality_key	candidate	native	functions.cpp
+fa6a93c60ee6986da7fa	c10::isPrint	bool (char)	RbTorchAI::C10.is_print	candidate	native	functions.cpp
+4e7b0f3d6533a9c8122d	c10::isQIntType	bool (ScalarType)	RbTorchAI::C10.is_q_int_type	candidate	native	functions.cpp
+08453da9f408ec6a14ea	c10::isReducedFloatingType	bool (ScalarType)	RbTorchAI::C10.is_reduced_floating_type	candidate	native	functions.cpp
+cdec4658f107390bd34c	c10::isSignedType	bool (ScalarType)	RbTorchAI::C10.is_signed_type	candidate	native	functions.cpp
+2d4daa346b10e7684b55	c10::isUnderlying	bool (ScalarType, ScalarType)	RbTorchAI::C10.is_underlying	candidate	native	functions.cpp
+be8be51f30bf678f2a9d	c10::isValidDeviceType	bool (DeviceType)	RbTorchAI::C10.is_valid_device_type	candidate	native	functions.cpp
+26b6431790e5cc86191b	c10::is_channels_last_strides_2d	bool (const ArrayRef<T>, const ArrayRef<T>)	RbTorchAI::C10.is_channels_last_strides_2d	candidate	native	functions.cpp
+b80ca99ff89a7f0dcb0f	c10::is_channels_last_strides_2d	bool (const IntArrayRef, const IntArrayRef)	RbTorchAI::C10.is_channels_last_strides_2d	candidate	native	functions.cpp
+d706b7d94035968d1601	c10::is_channels_last_strides_3d	bool (const ArrayRef<T>, const ArrayRef<T>)	RbTorchAI::C10.is_channels_last_strides_3d	candidate	native	functions.cpp
+8aca72ed96a9b32ec4bd	c10::is_channels_last_strides_3d	bool (const IntArrayRef, const IntArrayRef)	RbTorchAI::C10.is_channels_last_strides_3d	candidate	native	functions.cpp
+fdcd2e096358374bc58e	c10::is_contiguous_strides	bool (const IntArrayRef, const IntArrayRef)	RbTorchAI::C10.is_contiguous_strides	candidate	native	functions.cpp
+a0281df70f553bc5503e	c10::is_negative	bool (const T &)	RbTorchAI::C10.is_negative	candidate	native	signed int64
+26fcd02d10d8403aedd2	c10::is_negative	bool (const T &, std::false_type)	RbTorchAI::C10.is_negative	candidate	native	signed int64
+81c40136c7814b17d488	c10::is_privateuse1_backend_registered	bool ()	RbTorchAI::C10.is_privateuse1_backend_registered	candidate	native	functions.cpp
+9c21dc87c588a4bf4812	c10::layout	TensorOptions (Layout)	RbTorchAI::C10.layout	candidate	native	functions.cpp
+c3aed9f063863ce7c80d	c10::layout_or_default	Layout (std::optional<Layout>)	RbTorchAI::C10.layout_or_default	candidate	native	functions.cpp
+6525bbbf1d0d5023cbda	c10::legacyExtractDispatchKey	DispatchKey (DispatchKeySet)	RbTorchAI::C10.legacy_extract_dispatch_key	candidate	native	functions.cpp
+80cbfe0ca43eb307f084	c10::maybe_wrap_dim	c10::SymInt (c10::SymInt, c10::SymInt, bool)	RbTorchAI::C10.maybe_wrap_dim	candidate	native	functions.cpp
+6366778127c42869b5c5	c10::maybe_wrap_dim	int64_t (int64_t, int64_t, bool)	RbTorchAI::C10.maybe_wrap_dim	candidate	native	functions.cpp
+7aaea97aa5f4cb53eb9f	c10::memory_format	TensorOptions (MemoryFormat)	RbTorchAI::C10.memory_format	candidate	native	functions.cpp
+20bd7c16568e2b3a356b	c10::multiply_integers	int64_t (Iter, Iter)	RbTorchAI::C10.multiply_integers	candidate	native	Ruby array as the input range
+1c9bf47f276c35f713f0	c10::multiply_integers	int64_t (const C &)	RbTorchAI::C10.multiply_integers	candidate	native	functions.cpp
+43d19dd2d9f7f6ae443a	c10::numPerBackendFunctionalityKeys	uint8_t ()	RbTorchAI::C10.num_per_backend_functionality_keys	candidate	native	functions.cpp
+73bf6cd36535dda43b15	c10::numelements_between_dim	int64_t (int, int, const C &)	RbTorchAI::C10.numelements_between_dim	candidate	native	functions.cpp
+b788162f70b69c1d5ee4	c10::numelements_from_dim	int64_t (const int, const C &)	RbTorchAI::C10.numelements_from_dim	candidate	native	functions.cpp
+2fce2514313fde2af093	c10::numelements_to_dim	int64_t (const int, const C &)	RbTorchAI::C10.numelements_to_dim	candidate	native	functions.cpp
+d77b9c20ff005942aad8	c10::optTypeMetaToScalarType	std::optional<at::ScalarType> (std::optional<caffe2::TypeMeta>)	RbTorchAI::C10.opt_type_meta_to_scalar_type	candidate	native	functions.cpp
+5117930aef1f1445ba6a	c10::parseDispatchKey	c10::DispatchKey (const std::string &)	RbTorchAI::C10.parse_dispatch_key	candidate	native	functions.cpp
+b37d21f2b6911c7e2c52	c10::pinned_memory_or_default	bool (std::optional<bool>)	RbTorchAI::C10.pinned_memory_or_default	candidate	native	functions.cpp
+ec894fb203db25424137	c10::promoteTypes	ScalarType (ScalarType, ScalarType)	RbTorchAI::C10.promote_types	candidate	native	functions.cpp
+a2ca4b6b119aac91aa8b	c10::requires_grad	TensorOptions (bool)	RbTorchAI::C10.requires_grad	candidate	native	functions.cpp
+2833c41c1c5c16a5f9d3	c10::runtimeDispatchKeySetHas	bool (DispatchKey, DispatchKey)	RbTorchAI::C10.runtime_dispatch_key_set_has	candidate	native	functions.cpp
+3265b77a324c4b018717	c10::scalarTypeFromJitType	at::ScalarType (const Type &)	RbTorchAI::C10.scalar_type_from_jit_type	candidate	native	functions.cpp
+224f03891ca5094b8b71	c10::scalar_to_tensor	at::Tensor (const Scalar &, const Device)	RbTorchAI::C10.scalar_to_tensor	candidate	native	functions.cpp
+90d6fd33c4599addb287	c10::signum	int (const T &)	RbTorchAI::C10.signum	candidate	native	signed int64
+4211601045d275beb14d	c10::signum	int (const T &, std::false_type)	RbTorchAI::C10.signum	candidate	native	signed int64
+297b895e66d396d6fe1d	c10::size_between_dim_	int64_t (int, int, IntArrayRef)	RbTorchAI::C10.size_between_dim_	candidate	native	functions.cpp
+1df30cc6b28e2eede9a9	c10::size_from_dim_	int64_t (int, IntArrayRef)	RbTorchAI::C10.size_from_dim_	candidate	native	functions.cpp
+c423ad6d5ea709204d5d	c10::size_to_dim_	int64_t (int, IntArrayRef)	RbTorchAI::C10.size_to_dim_	candidate	native	functions.cpp
+9f8bf6b27e72add82864	c10::split	std::vector<std::string_view> (std::string_view, char)	RbTorchAI::C10.split	candidate	native	functions.cpp
+5777f8ea9e392703be10	c10::starts_with	bool (const std::string_view, const char) noexcept	RbTorchAI::C10.starts_with	candidate	native	functions.cpp
+8fdb6eb3bcc43db1a2a7	c10::starts_with	bool (const std::string_view, const std::string_view) noexcept	RbTorchAI::C10.starts_with	candidate	native	functions.cpp
+5beb8c0e50e2c922bef1	c10::statically_known_true	bool (bool, const char *, int64_t)	RbTorchAI::C10.statically_known_true	candidate	native	functions.cpp
+5c9c215062cd588455cc	c10::statically_known_true	bool (const c10::SymBool &, const char *, int64_t)	RbTorchAI::C10.statically_known_true	candidate	native	functions.cpp
+e1e3faae66626f1e7f35	c10::sum_integers	int64_t (Iter, Iter)	RbTorchAI::C10.sum_integers	candidate	native	Ruby array as the input range
+24970f4b29c32a6973c6	c10::sum_integers	int64_t (const C &)	RbTorchAI::C10.sum_integers	candidate	native	functions.cpp
+aaebf34250493496f3d2	c10::sym_eq	SymBool (const SymInt &, const SymInt &)	RbTorchAI::C10.sym_eq	candidate	native	functions.cpp
+9e4b34b4fbdb56c61bdd	c10::sym_eq	bool (int64_t, int64_t)	RbTorchAI::C10.sym_eq	candidate	native	functions.cpp
+80bcdc2e96389df448ce	c10::sym_ge	SymBool (const SymInt &, const SymInt &)	RbTorchAI::C10.sym_ge	candidate	native	functions.cpp
+6f19a982aaf5693a3039	c10::sym_ge	bool (int64_t, int64_t)	RbTorchAI::C10.sym_ge	candidate	native	functions.cpp
+cd6b19616747457accfa	c10::sym_gt	SymBool (const SymInt &, const SymInt &)	RbTorchAI::C10.sym_gt	candidate	native	functions.cpp
+b7c213f5d1b393e0a070	c10::sym_gt	bool (int64_t, int64_t)	RbTorchAI::C10.sym_gt	candidate	native	functions.cpp
+be547cf563e76501bd8e	c10::sym_le	SymBool (const SymInt &, const SymInt &)	RbTorchAI::C10.sym_le	candidate	native	functions.cpp
+876002b0c99fcac9ca01	c10::sym_le	bool (int64_t, int64_t)	RbTorchAI::C10.sym_le	candidate	native	functions.cpp
+d8f41c273c1555d1fd01	c10::sym_lt	SymBool (const SymInt &, const SymInt &)	RbTorchAI::C10.sym_lt	candidate	native	functions.cpp
+6426c06c790d64c75511	c10::sym_lt	bool (int64_t, int64_t)	RbTorchAI::C10.sym_lt	candidate	native	functions.cpp
+29d2a2efb8896e32f083	c10::sym_ne	SymBool (const SymInt &, const SymInt &)	RbTorchAI::C10.sym_ne	candidate	native	functions.cpp
+617e0237ca96b3374196	c10::sym_ne	bool (int64_t, int64_t)	RbTorchAI::C10.sym_ne	candidate	native	functions.cpp
+e6aa0ca0da19e9cf0855	c10::toBackendComponent	BackendComponent (DispatchKey)	RbTorchAI::C10.to_backend_component	candidate	native	functions.cpp
+9b752a9ed52b286d24d4	c10::toComplexType	ScalarType (ScalarType)	RbTorchAI::C10.to_complex_type	candidate	native	functions.cpp
+0f1e122ce27fdd2bc578	c10::toFunctionalityKey	DispatchKey (DispatchKey)	RbTorchAI::C10.to_functionality_key	candidate	native	functions.cpp
+bd255742694a9b989b92	c10::toQIntType	ScalarType (ScalarType)	RbTorchAI::C10.to_q_int_type	candidate	native	functions.cpp
+61f80abb8a496a9ecdc4	c10::toRealValueType	ScalarType (ScalarType)	RbTorchAI::C10.to_real_value_type	candidate	native	functions.cpp
+415f449c490bedd88ed3	c10::toUnderlying	ScalarType (ScalarType)	RbTorchAI::C10.to_underlying	candidate	native	functions.cpp
+c68763765a34173ec2f2	c10::tryScalarTypeFromJitType	std::optional<c10::ScalarType> (const Type &)	RbTorchAI::C10.try_scalar_type_from_jit_type	candidate	native	functions.cpp
+3ca54c04361aecc48986	c10::tryToNumber	std::optional<T> (const char *)	RbTorchAI::C10.try_to_number	candidate	native	functions.cpp
+e694cb510d775287274e	c10::tryToNumber	std::optional<T> (const std::string &)	RbTorchAI::C10.try_to_number	candidate	native	functions.cpp
+53193a683fc95dff33b6	c10::tryToNumber	std::optional<double> (const char *)	RbTorchAI::C10.try_to_number	candidate	native	functions.cpp
+ab6c36b25ec05e6286a8	c10::tryToNumber	std::optional<double> (const std::string &)	RbTorchAI::C10.try_to_number	candidate	native	functions.cpp
+caafd7ef8ea73357ece6	c10::tryToNumber	std::optional<int64_t> (const char *)	RbTorchAI::C10.try_to_number	candidate	native	functions.cpp
+f22aa2c57788efdbc53b	c10::tryToNumber	std::optional<int64_t> (const std::string &)	RbTorchAI::C10.try_to_number	candidate	native	functions.cpp
+f7967822116c2935e032	c10::typeKindToString	const char *(TypeKind)	RbTorchAI::C10.type_kind_to_string	candidate	native	functions.cpp
+8e6202653e7ebb7f3757	c10::typeMetaToScalarType	ScalarType (caffe2::TypeMeta)	RbTorchAI::C10.type_meta_to_scalar_type	candidate	native	functions.cpp
+c0f0c8b56839527ca52b	c10::unifyTypes	std::optional<TypePtr> (const TypePtr &, const TypePtr &, bool, const TypePtr &)	RbTorchAI::C10.unify_types	candidate	native	functions.cpp
+d2dacb0ab1dfffa02112	c10::unshapedType	TypePtr (const TypePtr &)	RbTorchAI::C10.unshaped_type	candidate	native	functions.cpp
+76047a52895c098ce2d5	c10::ArrayRef::ArrayRef<T>	void (const SmallVectorTemplateCommon<T, U> &)	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
+a44a530409a7427b2122	c10::ArrayRef::ArrayRef<T>	void (const T (&)[N])	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
+c62c207ab7fd248a1c89	c10::ArrayRef::ArrayRef<T>	void (const std::array<T, N> &)	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
+f7a87777e20952ea9f80	c10::ArrayRef::ArrayRef<T>	void (const std::initializer_list<T> &)	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
+147b63fa751ae1d10369	c10::ArrayRef::ArrayRef<T>	void (const std::vector<T, A> &)	RbTorchAI::C10::ArrayRef.new	candidate	adapter	copied Ruby Array
+d59cea72d5aa1e4ca053	c10::ArrayRef::begin	iterator () const	RbTorchAI::C10::ArrayRef#begin	candidate	adapter	index, not a pointer
+af594c8bca59c0844916	c10::ArrayRef::cbegin	const_iterator () const	RbTorchAI::C10::ArrayRef#cbegin	candidate	adapter	index, not a pointer
+800a1aa8fefb5779eb46	c10::ArrayRef::cend	const_iterator () const	RbTorchAI::C10::ArrayRef#cend	candidate	adapter	index, not a pointer
+39dcdada6584a99411b9	c10::ArrayRef::data	const T *() const	RbTorchAI::C10::ArrayRef#data	candidate	adapter	copied Ruby Array
+b9b36257ffc940f721c4	c10::ArrayRef::end	iterator () const	RbTorchAI::C10::ArrayRef#end	candidate	adapter	index, not a pointer
+b3d4a3fcff5e33e50831	c10::ArrayRef::rbegin	reverse_iterator () const	RbTorchAI::C10::ArrayRef#rbegin	candidate	adapter	index, not a pointer
+dc72550631860e065801	c10::ArrayRef::rend	reverse_iterator () const	RbTorchAI::C10::ArrayRef#rend	candidate	adapter	index, not a pointer
+6e4c590e0ce0cc97d583	c10::IListRef::IListRef<T>	void ()	RbTorchAI::C10::IListRef.new	candidate	adapter	references.rb
+22ca89e9b20046c36277	c10::IListRef::IListRef<T>	void (UnboxedConstructorArgs &&...)	RbTorchAI::C10::IListRef.new	candidate	adapter	references.rb
+03712a6e1d33598ed39f	c10::IListRef::IListRef<T>	void (const boxed_type &)	RbTorchAI::C10::IListRef.new	candidate	adapter	references.rb
+7bbe0e26ece151f5d5d8	c10::IListRef::IListRef<T>	void (const materialized_type &)	RbTorchAI::C10::IListRef.new	candidate	adapter	references.rb
+ee90354ab43c41c8ca8b	c10::IListRef::IListRef<T>	void (const std::initializer_list<T> &)	RbTorchAI::C10::IListRef.new	candidate	adapter	references.rb
+3ecdf980641726d6568d	c10::IListRef::IListRef<T>	void (const unboxed_type &)	RbTorchAI::C10::IListRef.new	candidate	adapter	references.rb
+416f6479be0475652a1b	c10::IListRef::begin	iterator () const	RbTorchAI::C10::IListRef#begin	candidate	adapter	references.rb
+1a6aa361057ef0079e99	c10::IListRef::empty	bool () const	RbTorchAI::C10::IListRef#empty	candidate	adapter	references.rb
+d15dac15925a4a219b02	c10::IListRef::end	iterator () const	RbTorchAI::C10::IListRef#end	candidate	adapter	references.rb
+9b1855c9ef40fb0881c5	c10::IListRef::front	detail::IListRefConstRef<T> () const	RbTorchAI::C10::IListRef#front	candidate	adapter	references.rb
+dfa432709bdf676d18b1	c10::IListRef::isBoxed	bool () const	RbTorchAI::C10::IListRef#is_boxed	candidate	adapter	references.rb
+50b74cb2a374dac03e6d	c10::IListRef::isMaterialized	bool () const	RbTorchAI::C10::IListRef#is_materialized	candidate	adapter	references.rb
+aba5b6751341538c9de0	c10::IListRef::isNone	bool () const	RbTorchAI::C10::IListRef#is_none	candidate	adapter	references.rb
+a7eca14bf3293f1bfa9e	c10::IListRef::isUnboxed	bool () const	RbTorchAI::C10::IListRef#is_unboxed	candidate	adapter	references.rb
+035530615fa6eb8dc1c6	c10::IListRef::materialize	detail::MaterializedIListRef<T> () const	RbTorchAI::C10::IListRef#materialize	candidate	adapter	references.rb
+0cb8770e87cb297ea826	c10::IListRef::size	size_t () const	RbTorchAI::C10::IListRef#size	candidate	adapter	references.rb
+2b2b22ab73f4ea77f4ad	c10::IListRef::toBoxed	const typename detail::IListRefTagImpl<IListRefTag::Boxed, T>::list_type &() const	RbTorchAI::C10::IListRef#to_boxed	candidate	adapter	references.rb
+a40007d6fd39218c4222	c10::IListRef::toMaterialized	const typename detail::IListRefTagImpl<IListRefTag::Materialized, T>::list_type &() const	RbTorchAI::C10::IListRef#to_materialized	candidate	adapter	references.rb
+b69a6832b3f2d51efcd1	c10::IListRef::toUnboxed	const typename detail::IListRefTagImpl<IListRefTag::Unboxed, T>::list_type &() const	RbTorchAI::C10::IListRef#to_unboxed	candidate	adapter	references.rb
+cb25f62b3c84bd89fda7	c10::IListRefIterator::IListRefIterator<T>	void ()	RbTorchAI::C10::IListRefIterator.new	candidate	adapter	references.rb
+7ba3d0b5fb1d6253fcd7	c10::IListRefIterator::IListRefIterator<T>	void (boxed_iterator_type)	RbTorchAI::C10::IListRefIterator.new	candidate	adapter	references.rb
+8c57a37af1498fcc5cf8	c10::IListRefIterator::IListRefIterator<T>	void (materialized_iterator_type)	RbTorchAI::C10::IListRefIterator.new	candidate	adapter	references.rb
+a31cbf7cb6e634d8d35c	c10::IListRefIterator::IListRefIterator<T>	void (unboxed_iterator_type)	RbTorchAI::C10::IListRefIterator.new	candidate	adapter	references.rb
+c888bc86a6dccc3d6fd0	c10::IListRefIterator::operator!=	bool (const IListRefIterator<T> &) const	RbTorchAI::C10::IListRefIterator#!=	candidate	adapter	references.rb
+eeeb2b0dfe96dac09ce5	c10::IListRefIterator::operator*	detail::IListRefConstRef<T> () const	RbTorchAI::C10::IListRefIterator#deref	candidate	adapter	references.rb
+680027382f87f712557e	c10::IListRefIterator::operator++	IListRefIterator<T> &()	RbTorchAI::C10::IListRefIterator#increment	candidate	adapter	references.rb
+ab68bb414eda730d6510	c10::IListRefIterator::operator++	IListRefIterator<T> (int)	RbTorchAI::C10::IListRefIterator#increment	candidate	adapter	references.rb
+f46f410c3201417fd97a	c10::IListRefIterator::operator--	IListRefIterator<T> &()	RbTorchAI::C10::IListRefIterator#decrement	candidate	adapter	references.rb
+51f26b6a26381c2c29a6	c10::IListRefIterator::operator--	IListRefIterator<T> (int)	RbTorchAI::C10::IListRefIterator#decrement	candidate	adapter	references.rb
+3d8035ecd1f694878f00	c10::IListRefIterator::operator==	bool (const IListRefIterator<T> &) const	RbTorchAI::C10::IListRefIterator#==	candidate	adapter	references.rb
+a56512131af53a1eaa6f	c10::InferenceMode::InferenceMode	void (bool)	RbTorchAI::InferenceMode.new	candidate	adapter	block scope
+fe302a3ac3a38977d914	c10::InferenceMode::is_enabled	bool ()	RbTorchAI::InferenceMode.is_enabled	candidate	adapter	block scope
+e0a62111f5e77442c03f	c10::NoGradGuard::NoGradGuard	void ()	RbTorchAI::NoGradGuard.new	candidate	adapter	block scope
+f5026642828ae7c30886	c10::OptionalArray::OptionalArray<T>	void ()	RbTorchAI::C10::OptionalArray.new	candidate	adapter	references.rb
+779dd9ffbdcb01aa24b6	c10::OptionalArray::OptionalArray<T>	void (std::vector<T>)	RbTorchAI::C10::OptionalArray.new	candidate	adapter	references.rb
+7f5490e9e6719afc830c	c10::OptionalArray::operator OptionalArrayRef<type-parameter-0-0>	c10::OptionalArrayRef<T> ()	RbTorchAI::C10::OptionalArray#to_optional_array_ref	candidate	adapter	references.rb
+d5c7f34bb3ac689b1817	c10::OptionalArray::operator optional<ArrayRef<type-parameter-0-0>>	std::optional<c10::ArrayRef<T>> ()	RbTorchAI::C10::OptionalArray#to_optional	candidate	adapter	references.rb
+816d90593f11c778f725	c10::OptionalArray::operator=	OptionalArray<T> &(c10::OptionalArrayRef<T>)	RbTorchAI::C10::OptionalArray#assign	candidate	adapter	references.rb
+1a0dbae9b2205670f37e	c10::OptionalArray::operator=	OptionalArray<T> &(std::optional<ArrayRef<T>>)	RbTorchAI::C10::OptionalArray#assign	candidate	adapter	references.rb
+530b16c4df534ff6291b	c10::OptionalArrayRef::OptionalArrayRef<T>	void (OptionalArrayRef<T> &&) noexcept	RbTorchAI::C10::OptionalArrayRef.new	candidate	adapter	optional Ruby Array
+15277f4289c7366cd827	c10::OptionalArrayRef::OptionalArrayRef<T>	void (U &&) noexcept(std::is_nothrow_constructible_v<ArrayRef<T>, U &&>)	RbTorchAI::C10::OptionalArrayRef.new	candidate	adapter	optional Ruby Array
+e3539fa8ff1eb6ec0bda	c10::OptionalArrayRef::OptionalArrayRef<T>	void (U &&) noexcept(std::is_nothrow_constructible_v<ArrayRef<T>, U &&>)	RbTorchAI::C10::OptionalArrayRef.new	candidate	adapter	optional Ruby Array
+e5d5b1b26bc3689f0ad9	c10::OptionalArrayRef::OptionalArrayRef<T>	void (const std::initializer_list<T> &)	RbTorchAI::C10::OptionalArrayRef.new	candidate	adapter	optional Ruby Array
+3a44b8537c85395fe804	c10::OptionalArrayRef::OptionalArrayRef<T>	void (const std::optional<ArrayRef<T>> &) noexcept	RbTorchAI::C10::OptionalArrayRef.new	candidate	adapter	optional Ruby Array
+d8fd6ac628e005108fa4	c10::OptionalArrayRef::OptionalArrayRef<T>	void (std::optional<ArrayRef<T>> &&) noexcept	RbTorchAI::C10::OptionalArrayRef.new	candidate	adapter	optional Ruby Array
+6d395eb46cdcb911b91d	c10::OptionalRef::OptionalRef<T>	void ()	RbTorchAI::C10::OptionalRef.new	candidate	adapter	references.rb
+f5f2e33dad855e4f9054	c10::OptionalRef::OptionalRef<T>	void (const T &)	RbTorchAI::C10::OptionalRef.new	candidate	adapter	references.rb
+41661f32a5b9f42db3c8	c10::OptionalRef::OptionalRef<T>	void (const T *)	RbTorchAI::C10::OptionalRef.new	candidate	adapter	references.rb
+dcc50b5d15823ad88e8b	c10::OptionalRef::get	const T &() const	RbTorchAI::C10::OptionalRef#get	candidate	adapter	references.rb
+1d3cdfe1587289b80cc0	c10::OptionalRef::has_value	bool () const	RbTorchAI::C10::OptionalRef#has_value	candidate	adapter	references.rb
+ccbe6dc1a2bd7b6c829f	c10::OptionalRef::operator bool	bool () const	RbTorchAI::C10::OptionalRef#to_bool	candidate	adapter	references.rb
+5a4fb423fee73ff62fef	c10::Scalar::Scalar	void ()	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+5ae2fedfef0a322b111b	c10::Scalar::Scalar	void (T)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+cf8ed5226be168603361	c10::Scalar::Scalar	void (T)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+f30f796f0e9e2ae5268b	c10::Scalar::Scalar	void (at::Float8_e4m3fn)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+4c465e595fdc49f846ab	c10::Scalar::Scalar	void (at::Float8_e4m3fnuz)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+c7c2d31fe598eeb2127c	c10::Scalar::Scalar	void (at::Float8_e5m2)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+c2f49cb3fad595ea3aa3	c10::Scalar::Scalar	void (at::Float8_e5m2fnuz)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+e3e71866e2fe15ba7610	c10::Scalar::Scalar	void (at::Float8_e8m0fnu)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+dd9ae38280d786ea10a0	c10::Scalar::Scalar	void (c10::complex<float>)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+8f8f5a86568f470529bd	c10::Scalar::Scalar	void (const Scalar &)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+483514eff631c67bc7fa	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t))	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+9432c24336151e48e13b	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t))	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+2a9913e66bce8b46d3b7	c10::Scalar::Scalar	void (float)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+541b0c55ffea9a678e37	c10::Scalar::Scalar	void (int)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+4fb396cd23afb28df7e0	c10::Scalar::Scalar	void (int16_t)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+e6052237db1324cd5045	c10::Scalar::Scalar	void (int8_t)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+23cfbef14581bff336e5	c10::Scalar::Scalar	void (long long)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+02d363a15e98d75b66aa	c10::Scalar::Scalar	void (long)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+3d017783ab42597193ec	c10::Scalar::Scalar	void (uint16_t)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+fb14937fb617b83b3e1b	c10::Scalar::Scalar	void (uint32_t)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+174087a24b23d1909995	c10::Scalar::Scalar	void (uint8_t)	RbTorchAI::Scalar.new	candidate	adapter	Ruby numeric converted to Scalar
+c6b6b8d82b8c9f56ce6f	c10::SmallVectorTemplateCommon::begin	const_iterator () const	RbTorchAI::C10::SmallVector#begin	candidate	adapter	index, not a pointer
+d134014e43fcb5a411a2	c10::SmallVectorTemplateCommon::begin	iterator ()	RbTorchAI::C10::SmallVector#begin	candidate	adapter	index, not a pointer
+575c11be7ab339458471	c10::SmallVectorTemplateCommon::end	const_iterator () const	RbTorchAI::C10::SmallVector#end	candidate	adapter	index, not a pointer
+938fbe9e37de0e0e7d47	c10::SmallVectorTemplateCommon::end	iterator ()	RbTorchAI::C10::SmallVector#end	candidate	adapter	index, not a pointer
+2d9ff35e1b3151a9a4e9	c10::SmallVectorTemplateCommon::rbegin	const_reverse_iterator () const	RbTorchAI::C10::SmallVector#rbegin	candidate	adapter	index, not a pointer
+bc0c1f78e54225b6e865	c10::SmallVectorTemplateCommon::rbegin	reverse_iterator ()	RbTorchAI::C10::SmallVector#rbegin	candidate	adapter	index, not a pointer
+6cd8d171fe86a6f6c3bb	c10::SmallVectorTemplateCommon::rend	const_reverse_iterator () const	RbTorchAI::C10::SmallVector#rend	candidate	adapter	index, not a pointer
+5531a666123aa6ec919c	c10::SmallVectorTemplateCommon::rend	reverse_iterator ()	RbTorchAI::C10::SmallVector#rend	candidate	adapter	index, not a pointer
+193addd12883c374a2f8	c10::SymBool::operator||	SymBool (const SymBool &) const	RbTorchAI::C10::SymBool#sym_or	candidate	adapter	symbolic disjunction
+b11059625b5ed796965b	c10::basic_string_view::begin	const_iterator () const noexcept	RbTorchAI::C10::StringView#begin	candidate	adapter	index, not a pointer
+ef375b33a5002d2435a7	c10::basic_string_view::cbegin	const_iterator () const noexcept	RbTorchAI::C10::StringView#cbegin	candidate	adapter	index, not a pointer
+10f3d89e076fd447666f	c10::basic_string_view::cend	const_iterator () const noexcept	RbTorchAI::C10::StringView#cend	candidate	adapter	index, not a pointer
+78c9c2a3a3c8671dde89	c10::basic_string_view::copy	size_type (pointer, size_type, size_type) const	RbTorchAI::C10::StringView#copy	candidate	adapter	preallocated Ruby String
+9ed01763232d9ff3f5c5	c10::basic_string_view::crbegin	const_reverse_iterator () const noexcept	RbTorchAI::C10::StringView#crbegin	candidate	adapter	index, not a pointer
+fc002348f06b823fd9ca	c10::basic_string_view::crend	const_reverse_iterator () const noexcept	RbTorchAI::C10::StringView#crend	candidate	adapter	index, not a pointer
+1b9111e0e358ab7c6985	c10::basic_string_view::end	const_iterator () const noexcept	RbTorchAI::C10::StringView#end	candidate	adapter	index, not a pointer
+b5932ad99f67932f862d	c10::basic_string_view::rbegin	const_reverse_iterator () const noexcept	RbTorchAI::C10::StringView#rbegin	candidate	adapter	index, not a pointer
+76880489bc73857b8d8f	c10::basic_string_view::rend	const_reverse_iterator () const noexcept	RbTorchAI::C10::StringView#rend	candidate	adapter	index, not a pointer
+9573e8d2459b367228dd	c10::capacity_in_bytes	size_t (const SmallVector<T, N> &)	RbTorchAI::C10::SmallVector#capacity_in_bytes	candidate	adapter	int64 vector
+35df114eac7817a826a5	c10::createVectorFromList	std::vector<T> (const c10::List<T> &)	RbTorchAI::C10.create_vector_from_list	candidate	adapter	references.rb
+a01344b1173ee890c109	c10::ivalue::ConstantString::ConstantString	void (std::string)	RbTorchAI::C10::ConstantString.create	candidate	adapter	owned string
+24a0793da03b21090744	c10::ivalue::ConstantString::ConstantString	void (std::string_view)	RbTorchAI::C10::ConstantString.create	candidate	adapter	owned string
+076afe05583e98693f2d	c10::ivalue::ConstantString::create	c10::intrusive_ptr<ConstantString> (const char *)	RbTorchAI::C10::ConstantString.create	candidate	adapter	owned string
+fd912d94bef74eccfbfd	c10::ivalue::ConstantString::create	c10::intrusive_ptr<ConstantString> (std::string_view)	RbTorchAI::C10::ConstantString.create	candidate	adapter	owned string
+1b3c425139d2dc0886db	c10::ivalue::Tuple::createNamed	c10::intrusive_ptr<Tuple> (std::initializer_list<IValue>, std::shared_ptr<TupleType>)	RbTorchAI::C10::Tuple.create_named	candidate	adapter	array and descriptor
+6f00f067b99a2ed99b71	c10::ivalue::Tuple::elements	TupleElements () &&	RbTorchAI::C10::IValue#elements	candidate	adapter	tuple wrapped in IValue
+c289e0f96153895ab290	c10::ivalue::Tuple::type	std::shared_ptr<T> () const	RbTorchAI::C10::IValue#type	candidate	adapter	tuple wrapped in IValue
+b48d92cffdb42b69212a	c10::ivalue::TupleElements::TupleElements	void (TupleElements &&) noexcept	RbTorchAI::C10::TupleElements.new	candidate	adapter	owned IValue sequence
+39a1d5f99bf6a2ff865c	c10::ivalue::TupleElements::asArrayRef	c10::ArrayRef<IValue> () const	RbTorchAI::C10::TupleElements#as_array_ref	candidate	adapter	owned IValue sequence
+ee74772cd9b1147f267c	c10::ivalue::TupleElements::begin	const_iterator () const	RbTorchAI::C10::TupleElements#begin	candidate	adapter	index, not a pointer
+095dd09b7cbb6d65e7c5	c10::ivalue::TupleElements::begin	iterator ()	RbTorchAI::C10::TupleElements#begin	candidate	adapter	index, not a pointer
+c3cad1c19e284aadf131	c10::ivalue::TupleElements::cbegin	const_iterator () const	RbTorchAI::C10::TupleElements#cbegin	candidate	adapter	index, not a pointer
+b3b7999867f269b2f1a5	c10::ivalue::TupleElements::cend	const_iterator () const	RbTorchAI::C10::TupleElements#cend	candidate	adapter	index, not a pointer
+cb701f1d43c71cfbc9ac	c10::ivalue::TupleElements::end	const_iterator () const	RbTorchAI::C10::TupleElements#end	candidate	adapter	index, not a pointer
+ec3845f4feb5c2149a2d	c10::ivalue::TupleElements::end	iterator ()	RbTorchAI::C10::TupleElements#end	candidate	adapter	index, not a pointer
+c52eb0252f4c77a85176	c10::ivalue::TupleElements::operator ArrayRef	c10::ArrayRef<IValue> () const	RbTorchAI::C10::TupleElements#as_array_ref	candidate	adapter	owned IValue sequence
+43001b2878f4581b36f4	c10::ivalue::TupleElements::operator vector	std::vector<IValue> () &&	RbTorchAI::C10::TupleElements#vec	candidate	adapter	owned IValue sequence
+2d69685977f609c3b772	c10::ivalue::TupleElements::operator vector	std::vector<IValue> () const &	RbTorchAI::C10::TupleElements#vec	candidate	adapter	owned IValue sequence
+6071adaf6aaf4ccb6992	c10::ivalue::TupleElements::operator=	TupleElements &(TupleElements &&) noexcept	RbTorchAI::C10::TupleElements#assign	candidate	adapter	owned IValue sequence
+1b63703e2c4166baaae3	c10::ivalue::TupleElements::operator=	TupleElements &(const TupleElements &)	RbTorchAI::C10::TupleElements#assign	candidate	adapter	owned IValue sequence
+f330fe630c3293e5171d	c10::ivalue::TupleElements::vec	std::vector<IValue> () &&	RbTorchAI::C10::TupleElements#vec	candidate	adapter	owned IValue sequence
+c73f336d6d86098eaf5a	c10::makeArrayRef	ArrayRef<T> &(ArrayRef<T> &)	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+35f04c70349b4e034e7c	c10::makeArrayRef	ArrayRef<T> (const ArrayRef<T> &)	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+f970b8ea1a61c32d5346	c10::makeArrayRef	ArrayRef<T> (const SmallVector<T, N> &)	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+4069fdb8072b3e63c7c5	c10::makeArrayRef	ArrayRef<T> (const SmallVectorImpl<T> &)	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+e87c651f9efbca8db4df	c10::makeArrayRef	ArrayRef<T> (const T &)	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+c7d5a840e346302c7af0	c10::makeArrayRef	ArrayRef<T> (const T (&)[N])	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+33aa5ac654426ff2f90b	c10::makeArrayRef	ArrayRef<T> (const std::array<T, N> &)	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+a3983c9647929131ccce	c10::makeArrayRef	ArrayRef<T> (const std::vector<T> &)	RbTorchAI::C10.make_array_ref	candidate	adapter	references.rb
+54e31d4d987486fef335	c10::operator!=	bool (c10::ArrayRef<T>, c10::ArrayRef<T>)	RbTorchAI::C10::ArrayRef#!=	candidate	adapter	ArrayRef on left
+d888986dd89940b6faf6	c10::operator!=	bool (c10::ArrayRef<T>, const std::vector<T> &)	RbTorchAI::C10::ArrayRef#!=	candidate	adapter	ArrayRef on left
+21a285b0e959157d4aa0	c10::operator!=	bool (const std::vector<T> &, c10::ArrayRef<T>)	RbTorchAI::C10::ArrayRef#!=	candidate	adapter	ArrayRef on left
+386ac7d8e795b1f7a766	c10::operator==	bool (c10::ArrayRef<T>, c10::ArrayRef<T>)	RbTorchAI::C10::ArrayRef#==	candidate	adapter	ArrayRef on left
+dc403146dbd5f90091f7	c10::operator==	bool (c10::ArrayRef<T>, const std::vector<T> &)	RbTorchAI::C10::ArrayRef#==	candidate	adapter	ArrayRef on left
+3ddfe40104f515a6f45a	c10::operator==	bool (const std::vector<T> &, c10::ArrayRef<T>)	RbTorchAI::C10::ArrayRef#==	candidate	adapter	ArrayRef on left
+4a4c901f97ba13e0e629	c10::swap	void (basic_string_view<CharT> &, basic_string_view<CharT> &) noexcept	RbTorchAI::C10::StringView#swap	candidate	adapter	byte view
+6d96723b325b795b4875	c10::to_vector	SmallVector<ValueTypeFromRangeType<R>, CalculateSmallVectorDefaultInlinedElements<ValueTypeFromRangeType<R>>::value> (R &&)	RbTorchAI::C10.to_vector	candidate	adapter	references.rb
+f35f0e9a6b80e4dd13a5	c10::to_vector	SmallVector<ValueTypeFromRangeType<R>, Size> (R &&)	RbTorchAI::C10.to_vector	candidate	adapter	references.rb
+ca0fbaa693dc1c93fd11	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, const std::string &)	RbTorchAI::C10::AcceleratorError.new	proposed	proposed	member
+9d206d7186edc38ab6cf	c10::AcceleratorError::get_error_code	int32_t () const	RbTorchAI::C10::AcceleratorError#get_error_code	proposed	proposed	member
+63899039b56ab2e60cc6	c10::AliasInfo::AliasInfo	void (bool, const std::set<std::string> &, const std::set<std::string> &)	RbTorchAI::C10::AliasInfo.new	proposed	proposed	member
+1c7f0ec5b167bbec0451	c10::ApproximateClockToUnixTimeConverter::ApproximateClockToUnixTimeConverter	void ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter.new	proposed	proposed	member
+a59375525b03a1ab08d9	c10::ApproximateClockToUnixTimeConverter::makeConverter	std::function<time_t (approx_time_t)> ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter#make_converter	proposed	proposed	member
+ac7a946a736326a326ab	c10::ApproximateClockToUnixTimeConverter::measurePair	UnixAndApproximateTimePair ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter#measure_pair	proposed	proposed	member
+025af14247f125fb4349	c10::Argument::Argument	void (Argument &&) noexcept	RbTorchAI::C10::Argument.new	proposed	proposed	member
+117efaf3f3a0da01c9bd	c10::Argument::Argument	void (std::string, TypePtr, TypePtr, std::optional<int32_t>, std::optional<IValue>, bool, std::optional<AliasInfo>)	RbTorchAI::C10::Argument.new	proposed	proposed	member
+fdfa009b5617b1d390cd	c10::Argument::operator=	Argument &(Argument &&)	RbTorchAI::C10::Argument#assign	proposed	proposed	member
+1cf6c8c96d1ce97bbe42	c10::Argument::operator=	Argument &(const Argument &)	RbTorchAI::C10::Argument#assign	proposed	proposed	member
+f9c16beae2a1a3ce2fc7	c10::ArrayRef::ArrayRef<T>	void (const T &)	RbTorchAI::C10::ArrayRef.new	proposed	proposed	member
+5a4b2eb59f3cc9e059c7	c10::AutogradMetaInterface::fw_grad	const at::Tensor &(uint64_t, const at::TensorBase &) const	RbTorchAI::C10::AutogradMetaInterface#fw_grad	proposed	proposed	member
+cf1e22e98a01a9063b24	c10::AutogradMetaInterface::grad	const at::Tensor &() const	RbTorchAI::C10::AutogradMetaInterface#grad	proposed	proposed	member
+fc006bb30dbc3e295e2d	c10::AutogradMetaInterface::mutable_grad	at::Tensor &()	RbTorchAI::C10::AutogradMetaInterface#mutable_grad	proposed	proposed	member
+040d1154658c0a997747	c10::AutogradMetaInterface::requires_grad	bool () const	RbTorchAI::C10::AutogradMetaInterface#requires_grad	proposed	proposed	member
+b7a86188ca07c14516a6	c10::AutogradMetaInterface::set_fw_grad	void (const at::TensorBase &, const at::TensorBase &, uint64_t, bool)	RbTorchAI::C10::AutogradMetaInterface#set_fw_grad	proposed	proposed	member
+86b77e5662c25846744a	c10::AwaitType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::AwaitType#create_with_contained	proposed	proposed	member
+cdcea9bdc25029124f80	c10::BFloat16::BFloat16	void ()	RbTorchAI::C10::BFloat16.new	proposed	proposed	member
+1678b943d4fc8de94483	c10::BackendMeta::clone	intrusive_ptr<BackendMeta> (const intrusive_ptr<BackendMeta> &) const	RbTorchAI::C10::BackendMeta#clone	proposed	proposed	member
+c0538c8a71c5c53410f6	c10::BoxedKernel::BoxedKernel	void ()	RbTorchAI::C10::BoxedKernel.new	proposed	proposed	member
+cc4869342a24a1084f6d	c10::BoxedKernel::isFallthrough	bool () const	RbTorchAI::C10::BoxedKernel#is_fallthrough	proposed	proposed	member
+a406604591394671583d	c10::BoxedKernel::isValid	bool () const	RbTorchAI::C10::BoxedKernel#is_valid	proposed	proposed	member
+ae5bccb0662133504819	c10::BoxedKernel::makeAmbiguousAutogradOther	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_ambiguous_autograd_other	proposed	proposed	member
+98621a4a60a605e8457e	c10::BoxedKernel::makeFallthrough	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_fallthrough	proposed	proposed	member
+02bfb04c3a0c4d503415	c10::BoxedKernel::makeFromFunction	BoxedKernel ()	RbTorchAI::C10::BoxedKernel#make_from_function	proposed	proposed	member
+130b8fd3d5ab26730e85	c10::BoxedKernel::makeFromFunction	BoxedKernel ()	RbTorchAI::C10::BoxedKernel#make_from_function	proposed	proposed	member
+3225444e16989dd6c9ec	c10::BoxedKernel::makeFromFunctor	BoxedKernel (std::unique_ptr<KernelFunctor>)	RbTorchAI::C10::BoxedKernel#make_from_functor	proposed	proposed	member
+be783fe52e3cc27ee71c	c10::BoxedKernel::makeNamedNotSupported	BoxedKernel ()	RbTorchAI::C10::BoxedKernel#make_named_not_supported	proposed	proposed	member
+ce0181f1df186ed25326	c10::C10_TensorImpl_Size_Check_Dummy_Class::check_sizes	bool ()	RbTorchAI::C10::C10_TensorImpl_Size_Check_Dummy_Class#check_sizes	proposed	proposed	member
+106713f2352510ff90c4	c10::Capsule::Capsule	void (c10::intrusive_ptr<torch::CustomClassHolder>)	RbTorchAI::C10::Capsule.new	proposed	proposed	member
+c1af81d1aa1c8a2e69ec	c10::ClassAttribute::ClassAttribute	void (AttributeKind, TypePtr, std::string)	RbTorchAI::C10::ClassAttribute.new	proposed	proposed	member
+72033fb6b7a4a10d7e38	c10::ClassAttribute::getKind	AttributeKind () const	RbTorchAI::C10::ClassAttribute#get_kind	proposed	proposed	member
+fae68660c4a08808b18a	c10::ClassAttribute::getName	const std::string &() const	RbTorchAI::C10::ClassAttribute#get_name	proposed	proposed	member
+e93a15cecfab722a1b0a	c10::ClassAttribute::getType	const TypePtr &() const	RbTorchAI::C10::ClassAttribute#get_type	proposed	proposed	member
+9e903e1a6df92ab8ecfc	c10::CommandLineFlagsHasBeenParsed	bool ()	RbTorchAI::C10.command_line_flags_has_been_parsed	proposed	proposed	free function
+26fb877f2fd5d07594b2	c10::DataPtr::DataPtr	void ()	RbTorchAI::C10::DataPtr.new	proposed	proposed	member
+08fef2f65b339dd90dfb	c10::DataPtr::clear	void ()	RbTorchAI::C10::DataPtr#clear	proposed	proposed	member
+f0495cfe47cbffca887d	c10::DataPtr::compare_exchange_deleter	bool (DeleterFnPtr, DeleterFnPtr)	RbTorchAI::C10::DataPtr#compare_exchange_deleter	proposed	proposed	member
+a75292e01f23c2cb24e0	c10::DataPtr::device	Device () const	RbTorchAI::C10::DataPtr#device	proposed	proposed	member
+fa27b13c79db6af2bc80	c10::DataPtr::get_deleter	DeleterFnPtr () const	RbTorchAI::C10::DataPtr#get_deleter	proposed	proposed	member
+2b3556ed73750643a5a9	c10::DataPtr::move_context	std::unique_ptr<void, DeleterFnPtr> &&()	RbTorchAI::C10::DataPtr#move_context	proposed	proposed	member
+65a8041ceef39c1ebf51	c10::DataPtr::operator bool	bool () const	RbTorchAI::C10::DataPtr#to_bool	proposed	proposed	member
+aa918e3fa2a4ed246ca5	c10::DebugInfoBase::DebugInfoBase	void ()	RbTorchAI::C10::DebugInfoBase.new	proposed	proposed	member
+f55b21250e339ba32b87	c10::DebugInfoGuard::DebugInfoGuard	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::DebugInfoGuard.new	proposed	proposed	member
+0aec25fe5761d752d215	c10::DebugInfoGuard::DebugInfoGuard	void (std::shared_ptr<ThreadLocalDebugInfo>)	RbTorchAI::C10::DebugInfoGuard.new	proposed	proposed	member
+c7937b3a2fd9ecc31008	c10::Dict::Dict<Key, Value>	void ()	RbTorchAI::C10::Dict.new	proposed	proposed	member
+44d615b144af8892dd81	c10::Dict::begin	iterator () const	RbTorchAI::C10::Dict#begin	proposed	proposed	member
+bb0613136cf10cadbece	c10::Dict::end	iterator () const	RbTorchAI::C10::Dict#end	proposed	proposed	member
+c8b2ac4cfbbdec9a33e5	c10::Dict::erase	void (iterator) const	RbTorchAI::C10::Dict#erase	proposed	proposed	member
+14582fd5acf7c6ea4abe	c10::Dict::operator=	Dict<Key, Value> &(const Dict<Key, Value> &)	RbTorchAI::C10::Dict#assign	proposed	proposed	member
+c032b3064feda415ca96	c10::DictType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::DictType#create_with_contained	proposed	proposed	member
+fd4642ac03e31d9f2eac	c10::DictType::get	TypePtr (const std::string &, TypePtr, TypePtr)	RbTorchAI::C10::DictType#get	proposed	proposed	member
+108e6449ddbd9fed9fb8	c10::DispatchKeyExtractor::checkInvariants	void (const FunctionSchema &) const	RbTorchAI::C10::DispatchKeyExtractor#check_invariants	proposed	proposed	member
+f7cd58378a5646b08f68	c10::DispatchKeyExtractor::deregisterSchema	void ()	RbTorchAI::C10::DispatchKeyExtractor#deregister_schema	proposed	proposed	member
+0379a963bd3c4e33bdfa	c10::DispatchKeyExtractor::dumpState	std::string () const	RbTorchAI::C10::DispatchKeyExtractor#dump_state	proposed	proposed	member
+a13dcc1dde84a280e13e	c10::DispatchKeyExtractor::getDispatchKeySetUnboxed	DispatchKeySet (const Args &...) const	RbTorchAI::C10::DispatchKeyExtractor#get_dispatch_key_set_unboxed	proposed	proposed	member
+56d3623a4f1d85f88646	c10::DispatchKeyExtractor::make	DispatchKeyExtractor (const FunctionSchema &)	RbTorchAI::C10::DispatchKeyExtractor.make	proposed	proposed	member
+0a055e24c418fc24d0f0	c10::DispatchKeyExtractor::makeUninitialized	DispatchKeyExtractor ()	RbTorchAI::C10::DispatchKeyExtractor#make_uninitialized	proposed	proposed	member
+9bdfc05567a4c4975bc6	c10::DispatchKeyExtractor::registerSchema	void (const FunctionSchema &)	RbTorchAI::C10::DispatchKeyExtractor#register_schema	proposed	proposed	member
+a8cf168b3dce35b0eec2	c10::DispatchKeyExtractor::setOperatorHasFallthroughForKey	void (DispatchKey, bool)	RbTorchAI::C10::DispatchKeyExtractor#set_operator_has_fallthrough_for_key	proposed	proposed	member
+dd7107664ff3e877bd2f	c10::DispatchKeySet::iterator::operator!=	bool (const self_type &) const	RbTorchAI::C10::DispatchKeySet::Iterator#!=	proposed	proposed	member
+e1f440b65b93a6228f44	c10::DispatchKeySet::iterator::operator*	DispatchKey () const	RbTorchAI::C10::DispatchKeySet::Iterator#deref	proposed	proposed	member
+3888681083f68df3a57f	c10::DispatchKeySet::iterator::operator++	self_type &()	RbTorchAI::C10::DispatchKeySet::Iterator#increment	proposed	proposed	member
+3b3d67b918290e60f978	c10::DispatchKeySet::iterator::operator++	self_type (int)	RbTorchAI::C10::DispatchKeySet::Iterator#increment	proposed	proposed	member
+2aa4f910aec80a650113	c10::DispatchKeySet::iterator::operator==	bool (const self_type &) const	RbTorchAI::C10::DispatchKeySet::Iterator#==	proposed	proposed	member
+74fce4f4ad7501a32ff1	c10::DispatchTraceNestingGuard::DispatchTraceNestingGuard	void ()	RbTorchAI::C10::DispatchTraceNestingGuard.new	proposed	proposed	member
+1497ab1c15c025745d73	c10::DynamicType::Arguments::Arguments	void ()	RbTorchAI::C10::DynamicType::Arguments.new	proposed	proposed	member
+84e40d199273ad585b04	c10::DynamicType::Arguments::Arguments	void (c10::ArrayRef<TypePtr>)	RbTorchAI::C10::DynamicType::Arguments.new	proposed	proposed	member
+ad2286abe490b5be2f82	c10::DynamicType::Arguments::Arguments	void (const std::vector<std::string_view> &, c10::ArrayRef<TypePtr>)	RbTorchAI::C10::DynamicType::Arguments.new	proposed	proposed	member
+8337f22d54f3578c6bd9	c10::DynamicType::DynamicType	void (Tag, Arguments)	RbTorchAI::C10::DynamicType.new	proposed	proposed	member
+4e9690b84a9c6b05ef66	c10::DynamicType::DynamicType	void (Tag, std::string_view, Arguments)	RbTorchAI::C10::DynamicType.new	proposed	proposed	member
+e373258a9c8b996f23e5	c10::DynamicType::arguments	const Arguments &() const	RbTorchAI::C10::DynamicType#arguments	proposed	proposed	member
+c7594770dda7e2d4b08d	c10::DynamicTypeTrait::tagValue	auto ()	RbTorchAI::C10::DynamicTypeTrait.tag_value	proposed	proposed	member
+3ed77641c62c9829f1ba	c10::EnumerationType::equals	bool (const Type &) const	RbTorchAI::C10::EnumerationType#equals	proposed	proposed	member
+82c3cf0d41e411b3ac64	c10::Error::Error	void (SourceLocation, std::string)	RbTorchAI::C10::Error.new	proposed	proposed	member
+b259eb5356c71a71761e	c10::Error::add_context	void (std::string)	RbTorchAI::C10::Error#add_context	proposed	proposed	member
+4d7020563afe54c121c9	c10::Error::backtrace	const Backtrace &() const	RbTorchAI::C10::Error#backtrace	proposed	proposed	member
+0b5e4c452beed5a579eb	c10::Error::context	const std::vector<std::string> &() const	RbTorchAI::C10::Error#context	proposed	proposed	member
+008c99740fae390d30c5	c10::Error::msg	const std::string &() const	RbTorchAI::C10::Error#msg	proposed	proposed	member
+6825697ae4fa1004c14f	c10::Event::Event	void (Event &&) noexcept	RbTorchAI::C10::Event.new	proposed	proposed	member
+c87dda4fe79c53c8fd4a	c10::Event::operator=	Event &(Event &&) noexcept	RbTorchAI::C10::Event#assign	proposed	proposed	member
+f6c65e2a828146fc3919	c10::EventSampledHandler::log	void (std::string_view, const std::vector<c10::IValue> &)	RbTorchAI::C10::EventSampledHandler#log	proposed	proposed	member
+657c2abb7e498e4364aa	c10::ExclusivelyOwned::ExclusivelyOwned<T>	void ()	RbTorchAI::C10::ExclusivelyOwned.new	proposed	proposed	member
+ee7f2cc2d1431c3e36f9	c10::ExclusivelyOwned::ExclusivelyOwned<T>	void (ExclusivelyOwned<T> &&) noexcept	RbTorchAI::C10::ExclusivelyOwned.new	proposed	proposed	member
+c765b9d2e1201bc90314	c10::ExclusivelyOwned::ExclusivelyOwned<T>	void (T &&)	RbTorchAI::C10::ExclusivelyOwned.new	proposed	proposed	member
+465f7b8c03671b2eae84	c10::ExclusivelyOwned::ExclusivelyOwned<T>	void (std::in_place_t, Args &&...)	RbTorchAI::C10::ExclusivelyOwned.new	proposed	proposed	member
+3eb767a9b435e18ebe63	c10::ExclusivelyOwned::get	typename EOT::const_pointer_type () const	RbTorchAI::C10::ExclusivelyOwned#get	proposed	proposed	member
+28544f2070a0b4a2fdb8	c10::ExclusivelyOwned::get	typename EOT::pointer_type ()	RbTorchAI::C10::ExclusivelyOwned#get	proposed	proposed	member
+d9a2b0270fe7495cf8fb	c10::ExclusivelyOwned::operator*	std::remove_pointer_t<typename EOT::const_pointer_type> &() const	RbTorchAI::C10::ExclusivelyOwned#deref	proposed	proposed	member
+99db1e85779c74197a55	c10::ExclusivelyOwned::operator*	std::remove_pointer_t<typename EOT::pointer_type> &()	RbTorchAI::C10::ExclusivelyOwned#deref	proposed	proposed	member
+505d264340ebd119729a	c10::ExclusivelyOwned::operator->	typename EOT::const_pointer_type () const	RbTorchAI::C10::ExclusivelyOwned#get	proposed	proposed	member
+44b09db546db3a770e50	c10::ExclusivelyOwned::operator->	typename EOT::pointer_type ()	RbTorchAI::C10::ExclusivelyOwned#get	proposed	proposed	member
+56bdbf7edeabb358ce62	c10::ExclusivelyOwned::operator=	ExclusivelyOwned<T> &(ExclusivelyOwned<T> &&) noexcept	RbTorchAI::C10::ExclusivelyOwned#assign	proposed	proposed	member
+329d16ea28c982695d29	c10::ExclusivelyOwned::operator=	ExclusivelyOwned<T> &(T &&) noexcept	RbTorchAI::C10::ExclusivelyOwned#assign	proposed	proposed	member
+1d516415ab16fcc50538	c10::ExclusivelyOwned::take	T () &&	RbTorchAI::C10::ExclusivelyOwned#take	proposed	proposed	member
+6e4157c77b23c70f6b1f	c10::ExclusivelyOwnedTensorTraits::createInPlace	repr_type (Args &&...)	RbTorchAI::C10::ExclusivelyOwnedTensorTraits.create_in_place	proposed	proposed	member
+a1f9ac7c03f2a4d93f37	c10::ExclusivelyOwnedTensorTraits::destroyOwned	void (TensorType &)	RbTorchAI::C10::ExclusivelyOwnedTensorTraits.destroy_owned	proposed	proposed	member
+b0cc7a7432200a40d5eb	c10::ExclusivelyOwnedTensorTraits::getImpl	const_pointer_type (const repr_type &)	RbTorchAI::C10::ExclusivelyOwnedTensorTraits.get_impl	proposed	proposed	member
+d422498ae46c94138a31	c10::ExclusivelyOwnedTensorTraits::getImpl	pointer_type (repr_type &)	RbTorchAI::C10::ExclusivelyOwnedTensorTraits.get_impl	proposed	proposed	member
+d100a184e95afc3ae63a	c10::ExclusivelyOwnedTensorTraits::moveToRepr	repr_type (TensorType &&)	RbTorchAI::C10::ExclusivelyOwnedTensorTraits.move_to_repr	proposed	proposed	member
+c65355860ac5e7db8b22	c10::ExclusivelyOwnedTensorTraits::nullRepr	repr_type ()	RbTorchAI::C10::ExclusivelyOwnedTensorTraits.null_repr	proposed	proposed	member
+a138726de249375301ee	c10::ExclusivelyOwnedTensorTraits::take	TensorType (TensorType &)	RbTorchAI::C10::ExclusivelyOwnedTensorTraits.take	proposed	proposed	member
+99e2470d4c5a8a3c57eb	c10::ExclusivelyOwnedTraits::createInPlace	repr_type (Args &&...)	RbTorchAI::C10::ExclusivelyOwnedTraits.create_in_place	proposed	proposed	member
+a32650940f03429d2616	c10::ExclusivelyOwnedTraits::createInPlace	repr_type (Args &&...)	RbTorchAI::C10::ExclusivelyOwnedTraits.create_in_place	proposed	proposed	member
+0b543fffc9495201187a	c10::ExclusivelyOwnedTraits::destroyOwned	void (at::Tensor &)	RbTorchAI::C10::ExclusivelyOwnedTraits.destroy_owned	proposed	proposed	member
+603272c34e0fc97ec4ea	c10::ExclusivelyOwnedTraits::getImpl	const_pointer_type (const repr_type &)	RbTorchAI::C10::ExclusivelyOwnedTraits.get_impl	proposed	proposed	member
+92524b8972ad70becac5	c10::ExclusivelyOwnedTraits::getImpl	const_pointer_type (const repr_type &)	RbTorchAI::C10::ExclusivelyOwnedTraits.get_impl	proposed	proposed	member
+042b85c9a55b6487bdcd	c10::ExclusivelyOwnedTraits::getImpl	pointer_type (repr_type &)	RbTorchAI::C10::ExclusivelyOwnedTraits.get_impl	proposed	proposed	member
+6517399da69e69d238c5	c10::ExclusivelyOwnedTraits::getImpl	pointer_type (repr_type &)	RbTorchAI::C10::ExclusivelyOwnedTraits.get_impl	proposed	proposed	member
+917365f5ab92c6320b91	c10::ExclusivelyOwnedTraits::moveToRepr	repr_type (at::Tensor &&)	RbTorchAI::C10::ExclusivelyOwnedTraits.move_to_repr	proposed	proposed	member
+4a93a0affb14816c58eb	c10::ExclusivelyOwnedTraits::moveToRepr	repr_type (c10::Storage &&)	RbTorchAI::C10::ExclusivelyOwnedTraits.move_to_repr	proposed	proposed	member
+49d35da7967693e129e5	c10::ExclusivelyOwnedTraits::nullRepr	repr_type ()	RbTorchAI::C10::ExclusivelyOwnedTraits.null_repr	proposed	proposed	member
+a45d56832071e0e16494	c10::ExclusivelyOwnedTraits::nullRepr	repr_type ()	RbTorchAI::C10::ExclusivelyOwnedTraits.null_repr	proposed	proposed	member
+47d5e6f1e814d2f9d2ca	c10::ExclusivelyOwnedTraits::take	at::Tensor (at::Tensor &)	RbTorchAI::C10::ExclusivelyOwnedTraits.take	proposed	proposed	member
+846cca988593a73e02d5	c10::ExclusivelyOwnedTraits::take	c10::Storage (c10::Storage &)	RbTorchAI::C10::ExclusivelyOwnedTraits.take	proposed	proposed	member
+418cd0ce9068f71726c3	c10::ExtraMeta::ExtraMeta	void ()	RbTorchAI::C10::ExtraMeta.new	proposed	proposed	member
+9e138190e311fa202b5d	c10::ExtraMeta::ExtraMeta	void (const ExtraMeta &)	RbTorchAI::C10::ExtraMeta.new	proposed	proposed	member
+d4fc28892dee21ee34b2	c10::ExtraMeta::ExtraMeta	void (std::unique_ptr<c10::SymbolicShapeMeta>, std::unique_ptr<c10::NamedTensorMetaInterface>, intrusive_ptr<c10::BackendMeta>, std::optional<std::string>, std::optional<std::string>)	RbTorchAI::C10::ExtraMeta.new	proposed	proposed	member
+3c1eb56967a064dba0a7	c10::ExtraMeta::clone	std::unique_ptr<ExtraMeta> () const	RbTorchAI::C10::ExtraMeta#clone	proposed	proposed	member
+0faf5d506f608bf060a2	c10::Float4_e2m1fn_x2::Float4_e2m1fn_x2	void ()	RbTorchAI::C10::Float4_e2m1fn_x2.new	proposed	proposed	member
+44102d1aae8acffdb434	c10::Float4_e2m1fn_x2::Float4_e2m1fn_x2	void (uint8_t)	RbTorchAI::C10::Float4_e2m1fn_x2.new	proposed	proposed	member
+1c0576a1990febd1407d	c10::Float8_e4m3fn::Float8_e4m3fn	void ()	RbTorchAI::C10::Float8E4M3FN.new	proposed	proposed	member
+82d78c725cf0e62acc00	c10::Float8_e4m3fnuz::Float8_e4m3fnuz	void ()	RbTorchAI::C10::Float8E4M3FNUZ.new	proposed	proposed	member
+1031b719553bf26e245b	c10::Float8_e5m2::Float8_e5m2	void ()	RbTorchAI::C10::Float8E5M2.new	proposed	proposed	member
+ef2b089105157ebe0c6f	c10::Float8_e5m2fnuz::Float8_e5m2fnuz	void ()	RbTorchAI::C10::Float8E5M2FNUZ.new	proposed	proposed	member
+077a3e368368429645c7	c10::Float8_e8m0fnu::Float8_e8m0fnu	void ()	RbTorchAI::C10::Float8E8M0FNU.new	proposed	proposed	member
+8dd2008240aa0b4d3fcc	c10::FreeMemoryCallback::Execute	bool ()	RbTorchAI::C10::FreeMemoryCallback#execute	proposed	proposed	member
+05d4ca2a382234a2e6f2	c10::FunctionalityOffsetAndMask::FunctionalityOffsetAndMask	void ()	RbTorchAI::C10::FunctionalityOffsetAndMask.new	proposed	proposed	member
+6cc252c583a795fef976	c10::FunctionalityOffsetAndMask::FunctionalityOffsetAndMask	void (uint16_t, uint16_t)	RbTorchAI::C10::FunctionalityOffsetAndMask.new	proposed	proposed	member
+525430785801819941dc	c10::Future::FutureError::FutureError	void ()	RbTorchAI::C10::Future::FutureError.new	proposed	proposed	member
+e373a6996ac78af53cd0	c10::Future::FutureError::FutureError	void (std::string &&)	RbTorchAI::C10::Future::FutureError.new	proposed	proposed	member
+ac13755641771926195e	c10::FutureType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::FutureType#create_with_contained	proposed	proposed	member
+e35fa48f96779919a2a9	c10::GetEventSampledHandler	const std::unique_ptr<EventSampledHandler> &(std::string_view)	RbTorchAI::C10.get_event_sampled_handler	proposed	proposed	free function
+c585592364e84b7ec42c	c10::GetExceptionString	std::string (const std::exception &)	RbTorchAI::C10.get_exception_string	proposed	proposed	free function
+5c41541a8d8b5b649597	c10::GetStorageImplCreate	StorageImplCreateHelper (DeviceType)	RbTorchAI::C10.get_storage_impl_create	proposed	proposed	free function
+f1c2a60739e2a0c4dbbc	c10::IValue::CompAliasedIValues::operator()	bool (const IValue &, const IValue &) const	RbTorchAI::C10::IValue::CompAliasedIValues#call	proposed	proposed	member
+575def84e96165694070	c10::IValue::CompIdentityIValues::operator()	bool (const IValue &, const IValue &) const	RbTorchAI::C10::IValue::CompIdentityIValues#call	proposed	proposed	member
+6abd41be0c3f771fe03c	c10::IValue::HashAliasedIValue::hashTensor	size_t (const at::Tensor &) const	RbTorchAI::C10::IValue::HashAliasedIValue#hash_tensor	proposed	proposed	member
+6d6843c6687ffa5da7f6	c10::IValue::HashAliasedIValue::operator()	size_t (const IValue &) const	RbTorchAI::C10::IValue::HashAliasedIValue#call	proposed	proposed	member
+2e2bf08cbf48f35eec4d	c10::IValue::HashIdentityIValue::operator()	size_t (const IValue &) const	RbTorchAI::C10::IValue::HashIdentityIValue#call	proposed	proposed	member
+276c79ba094e2105ade3	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (InefficientStdFunctionContext &&) noexcept	RbTorchAI::C10::InefficientStdFunctionContext.new	proposed	proposed	member
+e4d32452d23289a21f39	c10::InefficientStdFunctionContext::operator=	InefficientStdFunctionContext &(InefficientStdFunctionContext &&)	RbTorchAI::C10::InefficientStdFunctionContext#assign	proposed	proposed	member
+14eeeaefcc4718ee74ab	c10::InferredType::InferredType	void (TypePtr)	RbTorchAI::C10::InferredType.new	proposed	proposed	member
+e0503adb92216e938f97	c10::InferredType::InferredType	void (std::string)	RbTorchAI::C10::InferredType.new	proposed	proposed	member
+aea5453a92c2f791321f	c10::InferredType::reason	const std::string &() const	RbTorchAI::C10::InferredType#reason	proposed	proposed	member
+8b8077aed8a47107e627	c10::InferredType::success	bool () const	RbTorchAI::C10::InferredType#success	proposed	proposed	member
+a5a8f49c35cb7546f31c	c10::InferredType::type	TypePtr () const	RbTorchAI::C10::InferredType#type	proposed	proposed	member
+662908e35f2bd3f842dd	c10::InitEventSampledHandlers	void (std::vector<std::pair<std::string_view, std::unique_ptr<EventSampledHandler>>>)	RbTorchAI::C10.init_event_sampled_handlers	proposed	proposed	free function
+7b0881d399b251c7f061	c10::IsUsingGoogleLogging	bool ()	RbTorchAI::C10.is_using_google_logging	proposed	proposed	free function
+9f4ff4e588de646b47f6	c10::Join	std::string (const std::string &, const Container &)	RbTorchAI::C10.join	proposed	proposed	free function
+ae57266ed88ab2664ffa	c10::KernelFunction::call	Return (const OperatorHandle &, DispatchKeySet, Args...) const	RbTorchAI::C10::KernelFunction#call	proposed	proposed	member
+de684459d5b4e936790c	c10::KernelFunction::dumpState	std::string () const	RbTorchAI::C10::KernelFunction#dump_state	proposed	proposed	member
+d47c11cf2792176a1c69	c10::KernelFunction::isFallthrough	bool () const	RbTorchAI::C10::KernelFunction#is_fallthrough	proposed	proposed	member
+254bf12704d60e6d8db7	c10::KernelFunction::isValid	bool () const	RbTorchAI::C10::KernelFunction#is_valid	proposed	proposed	member
+974c9534ebdc8826daa6	c10::KernelFunction::isValidSymUnboxed	bool () const	RbTorchAI::C10::KernelFunction#is_valid_sym_unboxed	proposed	proposed	member
+5685d0817326341dac77	c10::KernelFunction::isValidUnboxed	bool () const	RbTorchAI::C10::KernelFunction#is_valid_unboxed	proposed	proposed	member
+384e75e4e6bb4b23757e	c10::KernelFunction::makeAmbiguousAutogradOther	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_ambiguous_autograd_other	proposed	proposed	member
+2415eb03c5c29b8c6a5a	c10::KernelFunction::makeFallthrough	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_fallthrough	proposed	proposed	member
+075ebe42f2c2f8380ebf	c10::KernelFunction::makeFromBoxedFunction	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_from_boxed_function	proposed	proposed	member
+1ac4c20f96466c4a4159	c10::KernelFunction::makeFromBoxedFunction	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_from_boxed_function	proposed	proposed	member
+429c1ac3b80ed5e17bcf	c10::KernelFunction::makeFromBoxedFunctor	KernelFunction (std::unique_ptr<KernelFunctor>)	RbTorchAI::C10::KernelFunction.make_from_boxed_functor	proposed	proposed	member
+8edcbc7005682035ffc4	c10::KernelFunction::makeFromBoxedKernel	KernelFunction (BoxedKernel)	RbTorchAI::C10::KernelFunction.make_from_boxed_kernel	proposed	proposed	member
+517ebc76e190c8037916	c10::KernelFunction::makeFromUnboxedFunction	KernelFunction (FuncPtr)	RbTorchAI::C10::KernelFunction.make_from_unboxed_function	proposed	proposed	member
+2333fae68e3898f90bbe	c10::KernelFunction::makeFromUnboxedFunctor	KernelFunction (std::unique_ptr<OperatorKernel>)	RbTorchAI::C10::KernelFunction.make_from_unboxed_functor	proposed	proposed	member
+0ecfb121ea6a01f5fb87	c10::KernelFunction::makeFromUnboxedLambda	std::enable_if_t<!guts::is_stateless_lambda<std::decay_t<Lambda>>::value, KernelFunction> (Lambda &&)	RbTorchAI::C10::KernelFunction.make_from_unboxed_lambda	proposed	proposed	member
+9ba3f9686016e5e5510b	c10::KernelFunction::makeFromUnboxedLambda	std::enable_if_t<guts::is_stateless_lambda<std::decay_t<Lambda>>::value, KernelFunction> (Lambda &&)	RbTorchAI::C10::KernelFunction.make_from_unboxed_lambda	proposed	proposed	member
+941f28d5ab5157ea38b7	c10::KernelFunction::makeNamedNotSupported	KernelFunction ()	RbTorchAI::C10::KernelFunction#make_named_not_supported	proposed	proposed	member
+1400ded246bde903e556	c10::KeyStrRepr	std::string (const KeyType &)	RbTorchAI::C10.key_str_repr	proposed	proposed	free function
+16bd1355119dbfa8a309	c10::KeyStrRepr	std::string (const std::string &)	RbTorchAI::C10.key_str_repr	proposed	proposed	free function
+ca094053d8308c388f4e	c10::LazyValue::get	const T &() const	RbTorchAI::C10::LazyValue#get	proposed	proposed	member
+3668d1e9989828b52751	c10::LeftRight::LeftRight<T>	void (const Args &...)	RbTorchAI::C10::LeftRight.new	proposed	proposed	member
+45bff703eefb9d52c4b2	c10::LeftRight::read	auto (F &&) const	RbTorchAI::C10::LeftRight#read	proposed	proposed	member
+1762c775cb648cea761a	c10::LeftRight::write	auto (F &&)	RbTorchAI::C10::LeftRight#write	proposed	proposed	member
+f7485ee7d51ca0a02b09	c10::List::List<T>	void ()	RbTorchAI::C10::List.new	proposed	proposed	member
+49d2905691b237d74846	c10::List::List<T>	void (ArrayRef<T>)	RbTorchAI::C10::List.new	proposed	proposed	member
+db926c80a7aba437bc7e	c10::List::List<T>	void (std::initializer_list<T>)	RbTorchAI::C10::List.new	proposed	proposed	member
+2ec89bc2a19bac6f60d0	c10::List::begin	iterator () const	RbTorchAI::C10::List#begin	proposed	proposed	member
+329bc02413862587116b	c10::List::end	iterator () const	RbTorchAI::C10::List#end	proposed	proposed	member
+10d52cd0962c0f453328	c10::List::operator=	List<T> &(const List<T> &)	RbTorchAI::C10::List#assign	proposed	proposed	member
+8e16790217c8e68a5191	c10::LogAPIUsage	void (const std::string &)	RbTorchAI::C10.log_api_usage	proposed	proposed	free function
+8e05f0814b708d3465df	c10::LogAPIUsageMetadata	void (const std::string &, const std::map<std::string, std::string> &)	RbTorchAI::C10.log_api_usage_metadata	proposed	proposed	free function
+daed493b0a6f558b5712	c10::LogPyTorchDDPUsage	void (const DDPLoggingData &)	RbTorchAI::C10.log_py_torch_ddp_usage	proposed	proposed	free function
+076f10df1504a96f5e7f	c10::MatchTypeReturn::MatchTypeReturn	void (std::string)	RbTorchAI::C10::MatchTypeReturn.new	proposed	proposed	member
+6d15cbca7d4f993c0885	c10::MatchTypeReturn::Success	MatchTypeReturn ()	RbTorchAI::C10::MatchTypeReturn#success	proposed	proposed	member
+b11e3d5fd8062ced7646	c10::MatchTypeReturn::reason	const std::string &() const	RbTorchAI::C10::MatchTypeReturn#reason	proposed	proposed	member
+4a5eb5a7a0282f405cee	c10::MatchTypeReturn::success	bool () const	RbTorchAI::C10::MatchTypeReturn#success	proposed	proposed	member
+973f33159dd541a8cfae	c10::MaybeOwned::MaybeOwned<T>	void ()	RbTorchAI::C10::MaybeOwned.new	proposed	proposed	member
+73d4726e0260ead8a954	c10::MaybeOwned::MaybeOwned<T>	void (MaybeOwned<T> &&) noexcept(std::is_nothrow_move_constructible_v<T> && std::is_nothrow_move_assignable_v<borrow_type>)	RbTorchAI::C10::MaybeOwned.new	proposed	proposed	member
+cb3a0824924917edfa8f	c10::MaybeOwned::MaybeOwned<T>	void (const MaybeOwned<T> &)	RbTorchAI::C10::MaybeOwned.new	proposed	proposed	member
+d87d7d10bd7861d904c8	c10::MaybeOwned::borrowed	MaybeOwned<T> (const T &)	RbTorchAI::C10::MaybeOwned.borrowed	proposed	proposed	member
+4de3527f2b78d32e4bf6	c10::MaybeOwned::operator*	T () &&	RbTorchAI::C10::MaybeOwned#deref	proposed	proposed	member
+57d03bc89cfaadfe9d9a	c10::MaybeOwned::operator*	const T &() const &	RbTorchAI::C10::MaybeOwned#deref	proposed	proposed	member
+1dd25dc1aa22c6cfb567	c10::MaybeOwned::operator=	MaybeOwned<T> &(MaybeOwned<T> &&) noexcept(std::is_nothrow_move_assignable_v<T> && std::is_nothrow_move_assignable_v<borrow_type> && std::is_nothrow_move_constructible_v<T> && std::is_nothrow_destructible_v<T> && std::is_nothrow_destructible_v<borrow_type>)	RbTorchAI::C10::MaybeOwned#assign	proposed	proposed	member
+577ddeccd24f1ed0babf	c10::MaybeOwned::operator=	MaybeOwned<T> &(const MaybeOwned<T> &)	RbTorchAI::C10::MaybeOwned#assign	proposed	proposed	member
+05f67d8a0e914a07357d	c10::MaybeOwned::owned	MaybeOwned<T> (T &&) noexcept(std::is_nothrow_move_constructible_v<T>)	RbTorchAI::C10::MaybeOwned.owned	proposed	proposed	member
+497feee2f98ee3aef37e	c10::MaybeOwned::owned	MaybeOwned<T> (std::in_place_t, Args &&...)	RbTorchAI::C10::MaybeOwned.owned	proposed	proposed	member
+07c989c3c461c78ceba6	c10::MaybeOwnedTraits::assignBorrow	void (borrow_type &, const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.assign_borrow	proposed	proposed	member
+6a99d8f4c52a39f8f99b	c10::MaybeOwnedTraits::assignBorrow	void (borrow_type &, const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.assign_borrow	proposed	proposed	member
+bae38c81b2bd717530e2	c10::MaybeOwnedTraits::assignBorrow	void (borrow_type &, const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.assign_borrow	proposed	proposed	member
+c1f21fe55e59e109cf44	c10::MaybeOwnedTraits::assignBorrow	void (borrow_type &, const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.assign_borrow	proposed	proposed	member
+cd3b3a1f25423bb1a787	c10::MaybeOwnedTraits::assignBorrow	void (borrow_type &, const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.assign_borrow	proposed	proposed	member
+31b7a5c8b5581f2c96bd	c10::MaybeOwnedTraits::createBorrow	borrow_type (const owned_type &)	RbTorchAI::C10::MaybeOwnedTraits.create_borrow	proposed	proposed	member
+6122b85b666be8f2f04a	c10::MaybeOwnedTraits::createBorrow	borrow_type (const owned_type &)	RbTorchAI::C10::MaybeOwnedTraits.create_borrow	proposed	proposed	member
+64170778872fe21c52bf	c10::MaybeOwnedTraits::createBorrow	borrow_type (const owned_type &)	RbTorchAI::C10::MaybeOwnedTraits.create_borrow	proposed	proposed	member
+6c89df6f443022d1cf11	c10::MaybeOwnedTraits::createBorrow	borrow_type (const owned_type &)	RbTorchAI::C10::MaybeOwnedTraits.create_borrow	proposed	proposed	member
+a7db93fe1794572787ba	c10::MaybeOwnedTraits::createBorrow	borrow_type (const owned_type &)	RbTorchAI::C10::MaybeOwnedTraits.create_borrow	proposed	proposed	member
+05136bff888bc8d829c2	c10::MaybeOwnedTraits::debugBorrowIsValid	bool (const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.debug_borrow_is_valid	proposed	proposed	member
+291f00aa9dffa0b2bcb1	c10::MaybeOwnedTraits::debugBorrowIsValid	bool (const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.debug_borrow_is_valid	proposed	proposed	member
+430267420b9b7cbc2cc9	c10::MaybeOwnedTraits::debugBorrowIsValid	bool (const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.debug_borrow_is_valid	proposed	proposed	member
+c8467ff3b48252ac9584	c10::MaybeOwnedTraits::debugBorrowIsValid	bool (const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.debug_borrow_is_valid	proposed	proposed	member
+127b5e98a783c9819c8f	c10::MaybeOwnedTraits::debugBorrowIsValid	bool (const borrow_type &) noexcept	RbTorchAI::C10::MaybeOwnedTraits.debug_borrow_is_valid	proposed	proposed	member
+1eb5733532cd55cb3ef6	c10::MaybeOwnedTraits::destroyBorrow	void (borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.destroy_borrow	proposed	proposed	member
+6616a779a70d8ab8f021	c10::MaybeOwnedTraits::destroyBorrow	void (borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.destroy_borrow	proposed	proposed	member
+90ab73f1c780cfb3d7da	c10::MaybeOwnedTraits::destroyBorrow	void (borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.destroy_borrow	proposed	proposed	member
+a2e19b008112c70bf927	c10::MaybeOwnedTraits::destroyBorrow	void (borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.destroy_borrow	proposed	proposed	member
+a598bba98dd5e2ff6750	c10::MaybeOwnedTraits::destroyBorrow	void (borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.destroy_borrow	proposed	proposed	member
+9a14eafc5a3b851560a7	c10::MaybeOwnedTraits::referenceFromBorrow	const owned_type &(const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.reference_from_borrow	proposed	proposed	member
+a8eef98f6c8a6b73cbbd	c10::MaybeOwnedTraits::referenceFromBorrow	const owned_type &(const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.reference_from_borrow	proposed	proposed	member
+e5e62251a508997e38e7	c10::MaybeOwnedTraits::referenceFromBorrow	const owned_type &(const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.reference_from_borrow	proposed	proposed	member
+f8b5f43d37061f985c74	c10::MaybeOwnedTraits::referenceFromBorrow	const owned_type &(const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraits.reference_from_borrow	proposed	proposed	member
+0a1191399d434f6bc719	c10::MaybeOwnedTraits::referenceFromBorrow	const owned_type &(const borrow_type &) noexcept	RbTorchAI::C10::MaybeOwnedTraits.reference_from_borrow	proposed	proposed	member
+ab15c7536df4125237d4	c10::MaybeOwnedTraitsGenericImpl::assignBorrow	void (borrow_type &, borrow_type)	RbTorchAI::C10::MaybeOwnedTraitsGenericImpl#assign_borrow	proposed	proposed	member
+c8f6cb483dcf9b0af1f9	c10::MaybeOwnedTraitsGenericImpl::createBorrow	borrow_type (const owned_type &)	RbTorchAI::C10::MaybeOwnedTraitsGenericImpl#create_borrow	proposed	proposed	member
+e1314bb4330427b83994	c10::MaybeOwnedTraitsGenericImpl::debugBorrowIsValid	bool (const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraitsGenericImpl#debug_borrow_is_valid	proposed	proposed	member
+68ad79088749741af8bd	c10::MaybeOwnedTraitsGenericImpl::destroyBorrow	void (borrow_type &)	RbTorchAI::C10::MaybeOwnedTraitsGenericImpl#destroy_borrow	proposed	proposed	member
+8b25bc6bf70b5d31346d	c10::MaybeOwnedTraitsGenericImpl::referenceFromBorrow	const owned_type &(const borrow_type &)	RbTorchAI::C10::MaybeOwnedTraitsGenericImpl#reference_from_borrow	proposed	proposed	member
+3f154a7b962925ab2cfe	c10::MemoryReportingInfoBase::memoryProfilingEnabled	bool () const	RbTorchAI::C10::MemoryReportingInfoBase#memory_profiling_enabled	proposed	proposed	member
+ab0cabae1ff76adc25e0	c10::MemoryReportingInfoBase::reportOutOfMemory	void (int64_t, size_t, size_t, Device)	RbTorchAI::C10::MemoryReportingInfoBase#report_out_of_memory	proposed	proposed	member
+8aab8da00554a34a6924	c10::NamedTensorMetaInterface::clone	std::unique_ptr<NamedTensorMetaInterface> () const	RbTorchAI::C10::NamedTensorMetaInterface#clone	proposed	proposed	member
+6fe9a67405ac676a20f3	c10::NamedTensorMetaInterface::slow_dim	int64_t () const	RbTorchAI::C10::NamedTensorMetaInterface#slow_dim	proposed	proposed	member
+71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	RbTorchAI::C10::NamedType.new	proposed	proposed	member
+e2e26ee1e4cc238254f6	c10::NamedType::name	const std::optional<QualifiedName> &() const	RbTorchAI::C10::NamedType#name	proposed	proposed	member
+bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	proposed	proposed	member
+787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	proposed	proposed	member
+abdadecf6e93da22a8fd	c10::OperatorNameView::OperatorNameView	void (std::string_view, std::string_view)	RbTorchAI::C10::OperatorNameView.new	proposed	proposed	member
+3ae1b5e0c80ae508424e	c10::OperatorNameView::parse	OperatorNameView (std::string_view)	RbTorchAI::C10::OperatorNameView#parse	proposed	proposed	member
+5882fff82d2d5655608f	c10::OptimisticLazy::OptimisticLazy<T>	void ()	RbTorchAI::C10::OptimisticLazy.new	proposed	proposed	member
+f02d36cfb4f6dfabf965	c10::OptimisticLazy::OptimisticLazy<T>	void (OptimisticLazy<T> &&) noexcept	RbTorchAI::C10::OptimisticLazy.new	proposed	proposed	member
+ab9df988c96e985e3849	c10::OptimisticLazy::OptimisticLazy<T>	void (const OptimisticLazy<T> &)	RbTorchAI::C10::OptimisticLazy.new	proposed	proposed	member
+feefe3bee450100accb9	c10::OptimisticLazy::ensure	T &(const Factory &)	RbTorchAI::C10::OptimisticLazy#ensure	proposed	proposed	member
+70bb3ae10b4be9fb2b83	c10::OptimisticLazy::operator=	OptimisticLazy<T> &(OptimisticLazy<T> &&) noexcept	RbTorchAI::C10::OptimisticLazy#assign	proposed	proposed	member
+b613c82a0500905529ab	c10::OptimisticLazy::operator=	OptimisticLazy<T> &(const OptimisticLazy<T> &)	RbTorchAI::C10::OptimisticLazy#assign	proposed	proposed	member
+bde359d1cadc24806d6a	c10::OptimisticLazy::reset	void ()	RbTorchAI::C10::OptimisticLazy#reset	proposed	proposed	member
+3ed502ec7bfb5942d7dc	c10::OptimisticLazyValue::get	const T &() const	RbTorchAI::C10::OptimisticLazyValue#get	proposed	proposed	member
+d7d12607e21414d8de06	c10::OptionalArrayRef::OptionalArrayRef<T>	void (const T &) noexcept	RbTorchAI::C10::OptionalArrayRef.new	proposed	proposed	member
+19e17a7c913c99e35c5a	c10::OptionalArrayRef::OptionalArrayRef<T>	void (std::in_place_t, Args &&...) noexcept	RbTorchAI::C10::OptionalArrayRef.new	proposed	proposed	member
+0bf99b07880f87f1ae4a	c10::OptionalArrayRef::OptionalArrayRef<T>	void (std::in_place_t, std::initializer_list<U>, Args &&...)	RbTorchAI::C10::OptionalArrayRef.new	proposed	proposed	member
+c2e81f93ce7dd17f9e32	c10::OptionalType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::OptionalType#create_with_contained	proposed	proposed	member
+98c78a8d1856169e7090	c10::OptionalType::get	TypePtr (TypePtr)	RbTorchAI::C10::OptionalType#get	proposed	proposed	member
+2008b32f87b3858e4647	c10::PlacementDeleteContext::PlacementDeleteContext	void (DataPtr &&, PlacementDtor, size_t)	RbTorchAI::C10::PlacementDeleteContext.new	proposed	proposed	member
+01b55791d977c0d761f7	c10::PlacementDeleteContext::makeDataPtr	DataPtr (DataPtr &&, PlacementDtor, size_t, Device)	RbTorchAI::C10::PlacementDeleteContext#make_data_ptr	proposed	proposed	member
+e8de0c9751676835377b	c10::PrecomputedLazyValue::PrecomputedLazyValue<T>	void (T)	RbTorchAI::C10::PrecomputedLazyValue.new	proposed	proposed	member
+b9f35b37315203694174	c10::PrecomputedLazyValue::get	const T &() const	RbTorchAI::C10::PrecomputedLazyValue#get	proposed	proposed	member
+5de1579114220c9dd0f7	c10::PrintSequence	void (std::ostream &, Iter, Iter)	RbTorchAI::C10.print_sequence	proposed	proposed	free function
+f2a5e9227f71b3ca65c5	c10::PyHandleCache::PyHandleCache	void ()	RbTorchAI::C10::PyHandleCache.new	proposed	proposed	member
+7e4cb072ef6f5f3bb56d	c10::RRefInterface::RRefInterface	void ()	RbTorchAI::C10::RRefInterface.new	proposed	proposed	member
+5128df25b43941df3edf	c10::RRefInterface::RRefInterface	void () noexcept	RbTorchAI::C10::RRefInterface.new	proposed	proposed	member
+43ef7bc0a09d12a89629	c10::RRefInterface::confirmedByOwner	bool () const	RbTorchAI::C10::RRefInterface#confirmed_by_owner	proposed	proposed	member
+eb9209438864d662f354	c10::RRefInterface::isOwner	bool () const	RbTorchAI::C10::RRefInterface#is_owner	proposed	proposed	member
+df9154c58aa3ef40e38b	c10::RRefInterface::owner	worker_id_t () const	RbTorchAI::C10::RRefInterface#owner	proposed	proposed	member
+2957341dadac00e61403	c10::RRefInterface::ownerName	std::string () const	RbTorchAI::C10::RRefInterface#owner_name	proposed	proposed	member
+640a1d5dd1b068b54d15	c10::RRefInterface::type	const TypePtr () const	RbTorchAI::C10::RRefInterface#type	proposed	proposed	member
+b090c46433c085fa497c	c10::RRefType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::RRefType#create_with_contained	proposed	proposed	member
+41116731a6d4948d32ff	c10::RWSafeLeftRightWrapper::RWSafeLeftRightWrapper<T>	void (const Args &...)	RbTorchAI::C10::RWSafeLeftRightWrapper.new	proposed	proposed	member
+1e0294320083151529fd	c10::RWSafeLeftRightWrapper::read	auto (F &&) const	RbTorchAI::C10::RWSafeLeftRightWrapper#read	proposed	proposed	member
+0ebfaa6bb8829b559f57	c10::RWSafeLeftRightWrapper::write	auto (F &&)	RbTorchAI::C10::RWSafeLeftRightWrapper#write	proposed	proposed	member
+5a1170710c253ad6df55	c10::RegisterOperators::Options::aliasAnalysis	Options &&(AliasAnalysisKind) &&	RbTorchAI::C10::RegisterOperators::Options#alias_analysis	proposed	proposed	member
+2385e568ebbfd57ecfbd	c10::RegisterOperators::Options::catchAllKernel	Options &&() &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	proposed	proposed	member
+0405c6b64e700aa28ad9	c10::RegisterOperators::Options::catchAllKernel	std::enable_if_t<guts::is_function_type<FuncType>::value, Options &&> () &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	proposed	proposed	member
+efa3b690059f1b481de8	c10::RegisterOperators::Options::catchAllKernel	std::enable_if_t<guts::is_functor<KernelFunctor>::value, Options &&> (ConstructorParameters &&...) &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	proposed	proposed	member
+628a4489aa20a0e805df	c10::RegisterOperators::Options::catchAllKernel	std::enable_if_t<guts::is_functor<std::decay_t<Lambda>>::value && !std::is_same_v<typename guts::infer_function_traits_t<std::decay_t<Lambda>>::func_type, KernelFunction::BoxedKernelFunction>, Options &&> (Lambda &&) &&	RbTorchAI::C10::RegisterOperators::Options#catch_all_kernel	proposed	proposed	member
+9d2175c570303264a6f0	c10::RegisterOperators::Options::kernel	Options &&(DispatchKey) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	proposed	proposed	member
+1ac26f48c26400341b31	c10::RegisterOperators::Options::kernel	std::enable_if_t<guts::is_function_type<FuncType>::value, Options &&> (DispatchKey) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	proposed	proposed	member
+4e49c0f0b6d8a843a318	c10::RegisterOperators::Options::kernel	std::enable_if_t<guts::is_functor<KernelFunctor>::value, Options &&> (DispatchKey, ConstructorParameters &&...) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	proposed	proposed	member
+a53a0ff7b07e60895b14	c10::RegisterOperators::Options::kernel	std::enable_if_t<guts::is_functor<std::decay_t<Lambda>>::value && !std::is_same_v<typename guts::infer_function_traits_t<std::decay_t<Lambda>>::func_type, KernelFunction::BoxedKernelFunction>, Options &&> (DispatchKey, Lambda &&) &&	RbTorchAI::C10::RegisterOperators::Options#kernel	proposed	proposed	member
+6801fdb843f57efa039c	c10::RegisterOperators::Options::schema	Options &&(FunctionSchema &&)	RbTorchAI::C10::RegisterOperators::Options#schema	proposed	proposed	member
+c9b18a50a70f4a0a1a62	c10::RegisterOperators::Options::schema	Options &&(const std::string &)	RbTorchAI::C10::RegisterOperators::Options#schema	proposed	proposed	member
+0390c3a17ecf57ed258c	c10::RegisterOperators::RegisterOperators	void ()	RbTorchAI::C10::RegisterOperators.new	proposed	proposed	member
+5c7f832c7713a1fc74b5	c10::RegisterOperators::RegisterOperators	void (RegisterOperators &&) noexcept	RbTorchAI::C10::RegisterOperators.new	proposed	proposed	member
+9013f5537a199ceab55d	c10::RegisterOperators::RegisterOperators	void (const std::string &, FuncType &&, Options &&)	RbTorchAI::C10::RegisterOperators.new	proposed	proposed	member
+58d90cbe3fdcbd02e3d3	c10::RegisterOperators::op	RegisterOperators &&(FunctionSchema, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	proposed	proposed	member
+e46d851def3c515d6877	c10::RegisterOperators::op	RegisterOperators &&(Options &&) &&	RbTorchAI::C10::RegisterOperators#op	proposed	proposed	member
+5a07c253b37001b310f1	c10::RegisterOperators::op	RegisterOperators &&(const std::string &, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	proposed	proposed	member
+c74baca63c20516f5cd2	c10::RegisterOperators::op	RegisterOperators &(Options &&) &	RbTorchAI::C10::RegisterOperators#op	proposed	proposed	member
+46f5ccc32a405fe7c3b4	c10::RegisterOperators::op	std::enable_if_t<guts::is_functor<Lambda>::value && !guts::is_stateless_lambda<std::decay_t<Lambda>>::value, RegisterOperators &&> (const std::string &, Lambda &&, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	proposed	proposed	member
+357d7b82878637d6da63	c10::RegisterOperators::op	std::enable_if_t<guts::is_functor<Lambda>::value && guts::is_stateless_lambda<std::decay_t<Lambda>>::value, RegisterOperators &&> (const std::string &, Lambda &&, Options &&) &&	RbTorchAI::C10::RegisterOperators#op	proposed	proposed	member
+1830dc0055c17106230f	c10::RegisterOperators::operator=	RegisterOperators &(RegisterOperators &&) noexcept	RbTorchAI::C10::RegisterOperators#assign	proposed	proposed	member
+99aad160893b30da1ed4	c10::RegisterOperators::options	Options ()	RbTorchAI::C10::RegisterOperators.options	proposed	proposed	member
+6cdbc75057b1d7e148e7	c10::Registerer::DefaultCreator	ObjectPtrType (Args...)	RbTorchAI::C10::Registerer#default_creator	proposed	proposed	member
+ce68798344344f846000	c10::RegistrationHandleRAII::RegistrationHandleRAII	void (RegistrationHandleRAII &&) noexcept	RbTorchAI::C10::RegistrationHandleRAII.new	proposed	proposed	member
+bd10a35bd841813ced5d	c10::RegistrationHandleRAII::RegistrationHandleRAII	void (std::function<void ()>)	RbTorchAI::C10::RegistrationHandleRAII.new	proposed	proposed	member
+be48d2d58b0b2a03e347	c10::RegistrationHandleRAII::operator=	RegistrationHandleRAII &(RegistrationHandleRAII &&) noexcept	RbTorchAI::C10::RegistrationHandleRAII#assign	proposed	proposed	member
+19df958076d05b42e1c6	c10::Registry::Create	ObjectPtrType (const SrcType &, Args...)	RbTorchAI::C10::Registry#create	proposed	proposed	member
+ed1ef8062a1be3a848b7	c10::Registry::Has	bool (const SrcType &)	RbTorchAI::C10::Registry#has	proposed	proposed	member
+aa570fef4d5a0a927ce3	c10::Registry::HelpMessage	const std::unordered_map<SrcType, std::string> &() const	RbTorchAI::C10::Registry#help_message	proposed	proposed	member
+4dc26f000d23dcc91899	c10::Registry::Keys	std::vector<SrcType> () const	RbTorchAI::C10::Registry#keys	proposed	proposed	member
+53d2d6a9f18eafcb3b06	c10::Registry::Register	void (const SrcType &, Creator, const RegistryPriority)	RbTorchAI::C10::Registry#register	proposed	proposed	member
+a4b25f5b3b9d2fefa48c	c10::Registry::Register	void (const SrcType &, Creator, const std::string &, const RegistryPriority)	RbTorchAI::C10::Registry#register	proposed	proposed	member
+f9243709fd75bf0d7fbf	c10::Registry::Registry<SrcType, ObjectPtrType, Args...>	void (bool)	RbTorchAI::C10::Registry.new	proposed	proposed	member
+7a1bb69ffd0dc2ed71f2	c10::Registry::SetTerminate	void (bool)	RbTorchAI::C10::Registry#set_terminate	proposed	proposed	member
+2790062bfdce3d8d4e8a	c10::ReplaceAll	size_t (std::string &, std::string_view, std::string_view)	RbTorchAI::C10.replace_all	proposed	proposed	free function
+333ef56acc6ccb9e243a	c10::SafePyHandle::SafePyHandle	void ()	RbTorchAI::C10::SafePyHandle.new	proposed	proposed	member
+eb47d8a1d341a38bad45	c10::SafePyHandle::operator bool	bool ()	RbTorchAI::C10::SafePyHandle#to_bool	proposed	proposed	member
+a54f2b75d1f88728f84e	c10::SafePyHandle::pyinterpreter	c10::impl::PyInterpreter &() const	RbTorchAI::C10::SafePyHandle#pyinterpreter	proposed	proposed	member
+6bb240a7cefa281b9134	c10::SafePyHandle::reset	void ()	RbTorchAI::C10::SafePyHandle#reset	proposed	proposed	member
+73b3ef5ed6316a123840	c10::Scalar::Scalar	void (Scalar &&) noexcept	RbTorchAI::Scalar.new	proposed	proposed	member
+7b1ba095b6e211796698	c10::Scalar::Scalar	void (c10::SymBool)	RbTorchAI::Scalar.new	proposed	proposed	member
+5a00e43726ffc118cee5	c10::Scalar::Scalar	void (c10::SymFloat)	RbTorchAI::Scalar.new	proposed	proposed	member
+b6f5613e25567d97a06c	c10::Scalar::Scalar	void (c10::SymInt)	RbTorchAI::Scalar.new	proposed	proposed	member
+b14de536a5fc930b20b5	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::ComplexHalf>::t))	RbTorchAI::Scalar.new	proposed	proposed	member
+890d11b191486206cce1	c10::Scalar::Scalar	void (uint64_t)	RbTorchAI::Scalar.new	proposed	proposed	member
+1f54cf681491de81e6ac	c10::Scalar::destroy	void ()	RbTorchAI::Scalar#destroy	proposed	proposed	member
+7a25a63b288cd96caaaa	c10::Scalar::operator=	Scalar &(Scalar &&) noexcept	RbTorchAI::Scalar#assign	proposed	proposed	member
+581b4f508e83bcaac812	c10::Scalar::operator=	Scalar &(const Scalar &)	RbTorchAI::Scalar#assign	proposed	proposed	member
+963cec1aac2e05b7b323	c10::Scalar::to	T () const	RbTorchAI::Scalar#to	proposed	proposed	member
+defb693404e64a336cb3	c10::SchemaArgument::SchemaArgument	void (SchemaArgType, size_t)	RbTorchAI::C10::SchemaArgument.new	proposed	proposed	member
+636999af81808cd201a7	c10::SchemaArgument::operator==	bool (const SchemaArgument &) const	RbTorchAI::C10::SchemaArgument#==	proposed	proposed	member
+61fa60d3dd4c4232f510	c10::SetGlobalRank	void (int64_t)	RbTorchAI::C10.set_global_rank	proposed	proposed	free function
+48424317d39614966b24	c10::SetStackTraceFetcher	void (std::function< ::c10::Backtrace ()>)	RbTorchAI::C10.set_stack_trace_fetcher	proposed	proposed	free function
+b445697f4d74a007f918	c10::SetStackTraceFetcher	void (std::function<std::string ()>)	RbTorchAI::C10.set_stack_trace_fetcher	proposed	proposed	free function
+5f3eef506fd5aa088443	c10::SetStorageImplCreate	void (DeviceType, StorageImplCreateHelper)	RbTorchAI::C10.set_storage_impl_create	proposed	proposed	free function
+3306f6bf95eb2ab5e9c0	c10::SetUsageMessage	void (const std::string &)	RbTorchAI::C10.set_usage_message	proposed	proposed	free function
+4ddfbc25be2b5d952d0f	c10::ShowLogInfoToStderr	void ()	RbTorchAI::C10.show_log_info_to_stderr	proposed	proposed	free function
+d99ff24e5ac350de86bd	c10::SingletonTypePtr::SingletonTypePtr<T>	void (std::shared_ptr<T>)	RbTorchAI::C10::SingletonTypePtr.new	proposed	proposed	member
+787f7df5588069525798	c10::SingletonTypePtr::operator bool	bool () const	RbTorchAI::C10::SingletonTypePtr#to_bool	proposed	proposed	member
+bb2dc16f56b6e4c01976	c10::SingletonTypePtr::operator*	T &() const	RbTorchAI::C10::SingletonTypePtr#deref	proposed	proposed	member
+e3543fbb4c87f29a54f8	c10::SmallVectorBase::set_size	void (size_t)	RbTorchAI::C10::SmallVector#set_size	proposed	proposed	member
+8d1f90b9ac25dd6718d0	c10::SmallVectorImpl::resize_for_overwrite	void (size_type)	RbTorchAI::C10::SmallVector#resize_for_overwrite	proposed	proposed	member
+a0e5ef12e238602341a3	c10::StorageType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::StorageType#annotation_str_impl	proposed	proposed	member
+d08b8daa41d33f6b23ce	c10::Stride::Stride	void ()	RbTorchAI::C10::Stride.new	proposed	proposed	member
+ea66363d4f8016311e00	c10::Stride::Stride	void () noexcept	RbTorchAI::C10::Stride.new	proposed	proposed	member
+de26722441d311be93d0	c10::Stride::Stride	void (const std::optional<size_t> &, std::optional<bool>, const std::optional<size_t> &)	RbTorchAI::C10::Stride.new	proposed	proposed	member
+16c2879aa533b93aa390	c10::Stride::isComplete	bool () const	RbTorchAI::C10::Stride#is_complete	proposed	proposed	member
+fe53ac34ab26ca722848	c10::Stride::operator==	bool (const Stride &) const	RbTorchAI::C10::Stride#==	proposed	proposed	member
+1f057c3fa1ed6e3238e4	c10::StringType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::StringType#annotation_str_impl	proposed	proposed	member
+314ce72f6a6aa9511e5e	c10::StrongTypePtr::StrongTypePtr	void (std::shared_ptr<torch::jit::CompilationUnit>, TypePtr)	RbTorchAI::C10::StrongTypePtr.new	proposed	proposed	member
+fe610580e62b38b85a3d	c10::SymBoolType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::SymBoolType#annotation_str_impl	proposed	proposed	member
+8a704a5fe7ec6121e5a3	c10::SymFloatType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::SymFloatType#annotation_str_impl	proposed	proposed	member
+304a71661dd7bbe84501	c10::SymInt::operator=	SymInt &(SymInt &&) noexcept	RbTorchAI::C10::SymInt#assign	proposed	proposed	member
+ad6ac77a92ba5cd0c8ff	c10::SymInt::operator=	SymInt &(const SymInt &)	RbTorchAI::C10::SymInt#assign	proposed	proposed	member
+56fcbf7b917aa9b21cd0	c10::SymInt::release_	void ()	RbTorchAI::C10::SymInt#release_	proposed	proposed	member
+a9ed787923ff0d2298b9	c10::SymIntType::annotation_str_impl	std::string (const TypePrinter &) const	RbTorchAI::C10::SymIntType#annotation_str_impl	proposed	proposed	member
+a9157d66805c0d18e8b6	c10::SymNodeImpl::dyn_cast	c10::intrusive_ptr<T> () const	RbTorchAI::C10::SymNodeImpl#dyn_cast	proposed	proposed	member
+fa0e9518312b2ab6feb5	c10::Symbol::Symbol	void ()	RbTorchAI::C10::Symbol.new	proposed	proposed	member
+2950f98a8605bf237285	c10::Symbol::Symbol	void (unique_t)	RbTorchAI::C10::Symbol.new	proposed	proposed	member
+574e8b51e41904017350	c10::SymbolicShape::dump	void () const	RbTorchAI::C10::SymbolicShape#dump	proposed	proposed	member
+a9ad53d39186756b22d9	c10::Synchronized::Synchronized<T>	void ()	RbTorchAI::C10::Synchronized.new	proposed	proposed	member
+77602b099201801ac89a	c10::Synchronized::Synchronized<T>	void (T &&)	RbTorchAI::C10::Synchronized.new	proposed	proposed	member
+0833794daf5d17348c6b	c10::Synchronized::Synchronized<T>	void (const T &)	RbTorchAI::C10::Synchronized.new	proposed	proposed	member
+dec381545b3db108983c	c10::Synchronized::withLock	auto (CB &&)	RbTorchAI::C10::Synchronized#with_lock	proposed	proposed	member
+ca78e3eb45cc8466f991	c10::Synchronized::withLock	auto (CB &&) const	RbTorchAI::C10::Synchronized#with_lock	proposed	proposed	member
+afcedd01e658a4b5209f	c10::TagType::get	c10::TypePtr (const IValue &)	RbTorchAI::C10::TagType#get	proposed	proposed	member
+c2ce97c0c1f2758d13a3	c10::TagType::get	c10::TypePtr (const IValue &)	RbTorchAI::C10::TagType#get	proposed	proposed	member
+336974b45dcf04561979	c10::ThreadLocal::ThreadLocal<Type>	void (Accessor)	RbTorchAI::C10::ThreadLocal.new	proposed	proposed	member
+b7edaac88edc1156e6d6	c10::ThreadLocal::ThreadLocal<Type>	void (ThreadLocal<Type> &&) noexcept	RbTorchAI::C10::ThreadLocal.new	proposed	proposed	member
+414a48d1216d11d170a0	c10::ThreadLocal::get	Type &()	RbTorchAI::C10::ThreadLocal#get	proposed	proposed	member
+dc5e2732f495b384c916	c10::ThreadLocal::operator*	Type &()	RbTorchAI::C10::ThreadLocal#deref	proposed	proposed	member
+da8997e0a614c174002f	c10::ThreadLocal::operator=	ThreadLocal<Type> &(ThreadLocal<Type> &&) noexcept	RbTorchAI::C10::ThreadLocal#assign	proposed	proposed	member
+6c0dc16e36dbf6aa8005	c10::ThreadLocalDebugInfo::current	std::shared_ptr<ThreadLocalDebugInfo> ()	RbTorchAI::C10::ThreadLocalDebugInfo#current	proposed	proposed	member
+5a36c1dafacc9db4b25e	c10::ToVectorint64_t	std::vector<int64_t> (const ArrayRef<int> &)	RbTorchAI::C10.to_vectorint64_t	proposed	proposed	free function
+8dcbef404527407884d3	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void ()	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+f02a2ecd49907297d3f1	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void (SingletonOrSharedTypePtr<T> &&) noexcept	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+838f49906d372c4e6124	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void (SingletonTypePtr<T>)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+5688761313a6b6eafd23	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void (SingletonTypePtr<U>)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+41e6e7b08ea3ce00e3f1	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void (const SingletonOrSharedTypePtr<T> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+75a658c3c1a8f07b87d7	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void (std::nullptr_t)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+6286bb8bc48263efaacf	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void (std::shared_ptr<T>)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+a8e7b500f846c0b41b29	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void (std::shared_ptr<U>)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	proposed	proposed	member
+c150022b8f1ee7317012	c10::Type::SingletonOrSharedTypePtr::operator bool	bool () const	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#to_bool	proposed	proposed	member
+fad951677f4e0335c705	c10::Type::SingletonOrSharedTypePtr::operator!=	bool (std::nullptr_t) const	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	proposed	proposed	member
+a57675b5b9e4b2bc8f96	c10::Type::SingletonOrSharedTypePtr::operator*	U &() const	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#deref	proposed	proposed	member
+e57fde5ca2ef05afe0ac	c10::Type::SingletonOrSharedTypePtr::operator=	SingletonOrSharedTypePtr<T> &(SingletonOrSharedTypePtr<T> &&) noexcept	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#assign	proposed	proposed	member
+42ba7b584d2bad776b52	c10::Type::SingletonOrSharedTypePtr::operator=	SingletonOrSharedTypePtr<T> &(const SingletonOrSharedTypePtr<T> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#assign	proposed	proposed	member
+56756bd26d4f8a06b085	c10::Type::SingletonOrSharedTypePtr::operator==	bool (std::nullptr_t) const	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	proposed	proposed	member
+f71899c11b37ebdf2ddd	c10::TypedOperatorHandle::TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)>	void (TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &&) noexcept	RbTorchAI::C10::TypedOperatorHandle.new	proposed	proposed	member
+490b70efd4710565b5e4	c10::TypedOperatorHandle::TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)>	void (const TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &)	RbTorchAI::C10::TypedOperatorHandle.new	proposed	proposed	member
+3e4e84b8032670418b9f	c10::TypedOperatorHandle::call	Return (Args...) const	RbTorchAI::C10::TypedOperatorHandle#call	proposed	proposed	member
+01337a1bb335cafc20a1	c10::TypedOperatorHandle::operator=	TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &(TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &&) noexcept	RbTorchAI::C10::TypedOperatorHandle#assign	proposed	proposed	member
+53ed968d1bfc8c389267	c10::TypedOperatorHandle::operator=	TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &(const TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &)	RbTorchAI::C10::TypedOperatorHandle#assign	proposed	proposed	member
+6ddfd296c472b473ac0d	c10::TypedOperatorHandle::redispatch	Return (DispatchKeySet, Args...) const	RbTorchAI::C10::TypedOperatorHandle#redispatch	proposed	proposed	member
+d94167a5ddf3abd3fcd9	c10::UndefinedTensorImpl::set_storage_offset	void (int64_t)	RbTorchAI::C10::UndefinedTensorImpl#set_storage_offset	proposed	proposed	member
+ddc9f6d0e68d57eac017	c10::UnionType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::UnionType#create_with_contained	proposed	proposed	member
+e2b5f2d16fce6cb6b11b	c10::UnionType::subtractTypeSet	std::optional<TypePtr> (std::vector<TypePtr> &) const	RbTorchAI::C10::UnionType#subtract_type_set	proposed	proposed	member
+462bfd55259b6caddb77	c10::UpdateLoggingLevelsFromFlags	void ()	RbTorchAI::C10.update_logging_levels_from_flags	proposed	proposed	free function
+7ea50ab3d249b2c4d9a7	c10::Warning::Warning	void (warning_variant_t, SourceLocation, ::c10::detail::CompileTimeEmptyString, bool)	RbTorchAI::C10::Warning.new	proposed	proposed	member
+a8fea2047469d1e8377a	c10::Warning::Warning	void (warning_variant_t, const SourceLocation &, std::string, bool)	RbTorchAI::C10::Warning.new	proposed	proposed	member
+caeca333144992a0410f	c10::Warning::msg	const std::string &() const	RbTorchAI::C10::Warning#msg	proposed	proposed	member
+f76d46d1f272a8b733c4	c10::Warning::source_location	const SourceLocation &() const	RbTorchAI::C10::Warning#source_location	proposed	proposed	member
+61c2b03bdcd58af56116	c10::Warning::type	warning_variant_t () const	RbTorchAI::C10::Warning#type	proposed	proposed	member
+47bd0dac4a39f07642d3	c10::Warning::verbatim	bool () const	RbTorchAI::C10::Warning#verbatim	proposed	proposed	member
+fa31368878dff1168df8	c10::WarningHandler::process	void (const Warning &)	RbTorchAI::C10::WarningHandler#process	proposed	proposed	member
+17eb28b0e647294d5ed2	c10::WarningUtils::WarnAlways::WarnAlways	void (bool)	RbTorchAI::C10::WarningUtils::WarnAlways.new	proposed	proposed	member
+b6bd75fea08248ed23a3	c10::WarningUtils::get_warnAlways	bool () noexcept(true)	RbTorchAI::C10::WarningUtils#get_warn_always	proposed	proposed	member
+d9342e7ffc3002444ff9	c10::WarningUtils::set_warnAlways	void (bool) noexcept(true)	RbTorchAI::C10::WarningUtils#set_warn_always	proposed	proposed	member
+9bc964328f9e2e9b98e9	c10::WeakOrStrongCompilationUnit::WeakOrStrongCompilationUnit	void (std::shared_ptr<torch::jit::CompilationUnit>)	RbTorchAI::C10::WeakOrStrongCompilationUnit.new	proposed	proposed	member
+eece6009fcb25f38594b	c10::WeakOrStrongCompilationUnit::WeakOrStrongCompilationUnit	void (std::weak_ptr<torch::jit::CompilationUnit>)	RbTorchAI::C10::WeakOrStrongCompilationUnit.new	proposed	proposed	member
+7a6919d1df38813994fd	c10::WeakOrStrongCompilationUnit::getStrongRefOrThrow	std::shared_ptr<torch::jit::CompilationUnit> () const	RbTorchAI::C10::WeakOrStrongCompilationUnit#get_strong_ref_or_throw	proposed	proposed	member
+6ec8603b20b3e364056a	c10::WeakOrStrongCompilationUnit::getWeakRefOrThrow	std::weak_ptr<torch::jit::CompilationUnit> () const	RbTorchAI::C10::WeakOrStrongCompilationUnit#get_weak_ref_or_throw	proposed	proposed	member
+9e6617c7276cdac2bea3	c10::WeakOrStrongCompilationUnit::holdingEmptyStrongRef	bool () const	RbTorchAI::C10::WeakOrStrongCompilationUnit#holding_empty_strong_ref	proposed	proposed	member
+5a30ebc4fdc7ecc7ff01	c10::WeakOrStrongCompilationUnit::holdingStrongRef	bool () const	RbTorchAI::C10::WeakOrStrongCompilationUnit#holding_strong_ref	proposed	proposed	member
+830bbed31fad5936bb8a	c10::WeakOrStrongTypePtr::WeakOrStrongTypePtr	void (StrongTypePtr)	RbTorchAI::C10::WeakOrStrongTypePtr.new	proposed	proposed	member
+9fa732f9bcab8b384781	c10::WeakOrStrongTypePtr::WeakOrStrongTypePtr	void (WeakOrStrongCompilationUnit, TypePtr)	RbTorchAI::C10::WeakOrStrongTypePtr.new	proposed	proposed	member
+b3f5272eb245242d51b1	c10::WeakOrStrongTypePtr::WeakOrStrongTypePtr	void (WeakTypePtr)	RbTorchAI::C10::WeakOrStrongTypePtr.new	proposed	proposed	member
+6e230d09743b10ab7a56	c10::WeakOrStrongTypePtr::asWeakTypePtr	WeakTypePtr () const	RbTorchAI::C10::WeakOrStrongTypePtr#as_weak_type_ptr	proposed	proposed	member
+d63af3814070d6f8b6e8	c10::WeakOrStrongTypePtr::holds_empty_strong_ref	bool () const	RbTorchAI::C10::WeakOrStrongTypePtr#holds_empty_strong_ref	proposed	proposed	member
+7b646c52afcd6061ac6e	c10::WeakOrStrongTypePtr::holds_strong_ref	bool () const	RbTorchAI::C10::WeakOrStrongTypePtr#holds_strong_ref	proposed	proposed	member
+297b5fe7724c84e3e082	c10::WeakTypePtr::WeakTypePtr	void (std::weak_ptr<torch::jit::CompilationUnit>, TypePtr)	RbTorchAI::C10::WeakTypePtr.new	proposed	proposed	member
+384eaea8f188aa26addd	c10::asIntArrayRefSlowOpt	std::optional<at::IntArrayRef> (c10::SymIntArrayRef)	RbTorchAI::C10.as_int_array_ref_slow_opt	proposed	proposed	free function
+291ca93cc2a9958038c7	c10::asIntArrayRefUnchecked	at::IntArrayRef (c10::SymIntArrayRef)	RbTorchAI::C10.as_int_array_ref_unchecked	proposed	proposed	free function
+12cce68f9ae3a57a49be	c10::backendToDeviceType	DeviceType (Backend)	RbTorchAI::C10.backend_to_device_type	proposed	proposed	free function
+a21bfeaaa149fb19ff30	c10::backendToDispatchKey	DispatchKey (Backend)	RbTorchAI::C10.backend_to_dispatch_key	proposed	proposed	free function
+f475a19ecb52d9f71eda	c10::bit_cast	std::enable_if_t<sizeof(To) == sizeof(From) && std::is_trivially_copyable_v<From> && std::is_trivially_copyable_v<To>, To> (const From &) noexcept	RbTorchAI::C10.bit_cast	proposed	proposed	free function
+62e929062e5fc3e34b70	c10::bits16::bits16	void ()	RbTorchAI::C10::Bits16.new	proposed	proposed	member
+ffa585820a63199d6576	c10::bits16::bits16	void (uint16_t)	RbTorchAI::C10::Bits16.new	proposed	proposed	member
+19bfc5a738b28c91df44	c10::bits1x8::bits1x8	void ()	RbTorchAI::C10::Bits1x8.new	proposed	proposed	member
+d110999ebbdc7fa78a47	c10::bits1x8::bits1x8	void (uint8_t)	RbTorchAI::C10::Bits1x8.new	proposed	proposed	member
+f399fb420e84621ecc3c	c10::bits2x4::bits2x4	void ()	RbTorchAI::C10::Bits2x4.new	proposed	proposed	member
+292c6776efe64f1de4bf	c10::bits2x4::bits2x4	void (uint8_t)	RbTorchAI::C10::Bits2x4.new	proposed	proposed	member
+320656efc2d4e5cc9dc7	c10::bits4x2::bits4x2	void ()	RbTorchAI::C10::Bits4x2.new	proposed	proposed	member
+3d7f817e3b0ebcf44b1e	c10::bits4x2::bits4x2	void (uint8_t)	RbTorchAI::C10::Bits4x2.new	proposed	proposed	member
+bf9093b64696ddf3de11	c10::bits8::bits8	void ()	RbTorchAI::C10::Bits8.new	proposed	proposed	member
+c4d7b1633462a14dacde	c10::bits8::bits8	void (uint8_t)	RbTorchAI::C10::Bits8.new	proposed	proposed	member
+360e6169a08c21dcb621	c10::call_once	void (Flag &, F &&, Args &&...)	RbTorchAI::C10.call_once	proposed	proposed	free function
+40bdd5d6e2f30bac57f5	c10::collectAll	intrusive_ptr<ivalue::Future> (const c10::List<c10::intrusive_ptr<ivalue::Future>> &)	RbTorchAI::C10.collect_all	proposed	proposed	free function
+be5c5af0b397f7291e9d	c10::collectAny	intrusive_ptr<ivalue::Future> (const c10::List<c10::intrusive_ptr<ivalue::Future>> &)	RbTorchAI::C10.collect_any	proposed	proposed	free function
+d170395a335b4e6dbafa	c10::complex::complex	void (const Half &, const Half &)	RbTorchAI::C10::Complex.new	proposed	proposed	member
+b9952586e34fd83ad550	c10::complex::complex	void (const c10::complex<float> &)	RbTorchAI::C10::Complex.new	proposed	proposed	member
+ecb77ca8e8025b87462f	c10::complex::complex<T>	void (const std::enable_if_t<std::is_same_v<U, double>, complex<float>> &)	RbTorchAI::C10::Complex.new	proposed	proposed	member
+99f6a8727e0a2fd59cee	c10::complex::complex<T>	void (const std::enable_if_t<std::is_same_v<U, float>, complex<double>> &)	RbTorchAI::C10::Complex.new	proposed	proposed	member
+1d4ee2116d27bea4274f	c10::complex::imag	Half () const	RbTorchAI::C10::Complex#imag	proposed	proposed	member
+a948cbaad8685d1593ef	c10::complex::operator*=	complex<Half> &(const complex<Half> &)	RbTorchAI::C10::Complex#mul!	proposed	proposed	member
+e6a7038d4a148f5aaad7	c10::complex::operator+=	complex<Half> &(const complex<Half> &)	RbTorchAI::C10::Complex#add!	proposed	proposed	member
+e36ac6fed596009c66f1	c10::complex::operator-=	complex<Half> &(const complex<Half> &)	RbTorchAI::C10::Complex#sub!	proposed	proposed	member
+65fdbbf32bbce78b6ff0	c10::complex::real	Half () const	RbTorchAI::C10::Complex#real	proposed	proposed	member
+bda9541318b77b8d9ac3	c10::convert	To (From)	RbTorchAI::C10.convert	proposed	proposed	free function
+995447b6030fae983ec5	c10::dispatch_trace_nesting_decr	void ()	RbTorchAI::C10.dispatch_trace_nesting_decr	proposed	proposed	free function
+80e2aa2acffc3f28dfb3	c10::dispatch_trace_nesting_incr	void ()	RbTorchAI::C10.dispatch_trace_nesting_incr	proposed	proposed	free function
+2b3037f386abf0a85079	c10::dispatch_trace_nesting_value	int64_t ()	RbTorchAI::C10.dispatch_trace_nesting_value	proposed	proposed	free function
+bd258dfd5dcd5d0f027d	c10::domain_prefix	const std::string &()	RbTorchAI::C10.domain_prefix	proposed	proposed	free function
+8487e82f9f5c0188d6be	c10::dtype	TensorOptions ()	RbTorchAI::C10.dtype	proposed	proposed	template parameter
+ac73be6187f3b58d7990	c10::dtype	TensorOptions (caffe2::TypeMeta)	RbTorchAI::C10.dtype	proposed	proposed	TypeMeta
+267496f9a05d348d26d4	c10::dtype_or_default	caffe2::TypeMeta (std::optional<caffe2::TypeMeta>)	RbTorchAI::C10.dtype_or_default	proposed	proposed	TypeMeta
+8bc3f1bae209545944ab	c10::dynT	DynamicTypePtr ()	RbTorchAI::C10.dyn_t	proposed	proposed	free function
+210936d4004117ea9add	c10::dynT	DynamicTypePtr (Args &&...)	RbTorchAI::C10.dyn_t	proposed	proposed	free function
+d5544b7546c6aba5b2e2	c10::dynamic_intrusive_pointer_cast	intrusive_ptr<T> (intrusive_ptr<U>)	RbTorchAI::C10.dynamic_intrusive_pointer_cast	proposed	proposed	free function
+67e8698ee767a6be6a56	c10::filter	std::vector<T> (at::ArrayRef<T>, const F &)	RbTorchAI::C10.filter	proposed	proposed	free function
+52e654cc37d8d7615fe0	c10::filter	std::vector<T> (const std::vector<T> &, const F &)	RbTorchAI::C10.filter	proposed	proposed	free function
+7cf46123054a8af0fc6e	c10::findSchemaDifferences	std::optional<std::string> (const FunctionSchema &, const FunctionSchema &)	RbTorchAI::C10.find_schema_differences	proposed	proposed	free function
+9cc548ad50a65339d9fc	c10::fmap	std::vector<R> (const T &)	RbTorchAI::C10.fmap	proposed	proposed	free function
+1009915978103414fb19	c10::fromIntArrayRefKnownNonNegative	SymIntArrayRef (IntArrayRef)	RbTorchAI::C10.from_int_array_ref_known_non_negative	proposed	proposed	free function
+0c0079d5579535f2ec49	c10::fromIntArrayRefSlow	SymIntArrayRef (IntArrayRef)	RbTorchAI::C10.from_int_array_ref_slow	proposed	proposed	free function
+b4e63ed752278670cc3f	c10::fromIntArrayRefUnchecked	SymIntArrayRef (IntArrayRef)	RbTorchAI::C10.from_int_array_ref_unchecked	proposed	proposed	free function
+6f9de77056ac4f65567d	c10::function_ref::function_ref<type-parameter-0-0 (type-parameter-0-1...)>	void ()	RbTorchAI::C10::FunctionRef.new	proposed	proposed	member
+3e10484e1678c2a0e474	c10::function_ref::function_ref<type-parameter-0-0 (type-parameter-0-1...)>	void (std::nullptr_t)	RbTorchAI::C10::FunctionRef.new	proposed	proposed	member
+c61dc14f76ed7d4eaa66	c10::function_ref::operator bool	bool () const	RbTorchAI::C10::FunctionRef#to_bool	proposed	proposed	member
+75722e87a747ab4f4e38	c10::function_ref::operator()	Ret (Params...) const	RbTorchAI::C10::FunctionRef#call	proposed	proposed	member
+5b4ae9eef219f0169d21	c10::generic_to	OptionalArray<T> (IValue, _fake_type<OptionalArray<T>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+82d0e07734d03c198419	c10::generic_to	T (IValue, _fake_type<T>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+fc1d4ff40e09760d40c3	c10::generic_to	c10::Dict<Key, Value> (IValue, _fake_type<c10::Dict<Key, Value>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+4898eca08073c1529640	c10::generic_to	c10::List<Elem> (IValue, _fake_type<c10::List<Elem>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+0113edef42ceb973767b	c10::generic_to	std::array<Elem, N> (IValue, _fake_type<std::array<Elem, N>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+1d2a4e2bb448fbcee213	c10::generic_to	std::optional<T> (IValue, _fake_type<std::optional<T>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+b358a630441029b34708	c10::generic_to	std::tuple<Args...> (const IValue &, _fake_type<std::tuple<Args...>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+1be716cefed7ff6dd791	c10::generic_to	std::unordered_map<K, V> (IValue, _fake_type<std::unordered_map<K, V>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+048727d58f4b94da176f	c10::generic_to	std::vector<Elem> (IValue, _fake_type<std::vector<Elem>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+ebd1010227f09e3b5063	c10::generic_to	tagged_capsule<T> (IValue, _fake_type<tagged_capsule<T>>)	RbTorchAI::C10.generic_to	proposed	proposed	free function
+ad50d6dee956c13dfb0b	c10::getAutocastRelatedKeySetFromBackend	DispatchKeySet (BackendComponent)	RbTorchAI::C10.get_autocast_related_key_set_from_backend	proposed	proposed	free function
+f6a6a0d1ab4d8e9c9d76	c10::getAutogradKeyFromBackend	DispatchKey (BackendComponent)	RbTorchAI::C10.get_autograd_key_from_backend	proposed	proposed	free function
+1a6ae45a813d9b317c79	c10::getAutogradRelatedKeySetFromBackend	DispatchKeySet (BackendComponent)	RbTorchAI::C10.get_autograd_related_key_set_from_backend	proposed	proposed	free function
+f36408d18eca0f23aaaf	c10::getCustomClassType	const c10::ClassTypePtr &()	RbTorchAI::C10.get_custom_class_type	proposed	proposed	free function
+4cec8463d39d1a28d5f6	c10::getCustomClassTypeImpl	c10::ClassTypePtr (const std::type_index &)	RbTorchAI::C10.get_custom_class_type_impl	proposed	proposed	free function
+6e3e4cf041f92fac3a2b	c10::getFakeTypePtr	decltype(auto) ()	RbTorchAI::C10.get_fake_type_ptr	proposed	proposed	free function
+6377ed5be22108a0dbdc	c10::getFakeTypePtrCopy	TypePtr ()	RbTorchAI::C10.get_fake_type_ptr_copy	proposed	proposed	free function
+bd8378d3d1fa299c739f	c10::getGreaterThanComparator	IValueComparator (const IValue &)	RbTorchAI::C10.get_greater_than_comparator	proposed	proposed	free function
+e8c17414ea16aee6d413	c10::getLessThanComparator	IValueComparator (const IValue &)	RbTorchAI::C10.get_less_than_comparator	proposed	proposed	free function
+aa1b2c3475da8ed6e79c	c10::getStringToDtypeMap	const std::unordered_map<std::string, ScalarType> &()	RbTorchAI::C10.get_string_to_dtype_map	proposed	proposed	free function
+688e9170600a6114e116	c10::getTypePtr	decltype(auto) ()	RbTorchAI::C10.get_type_ptr	proposed	proposed	free function
+a6f113ca6599d5a9d115	c10::getTypePtrCopy	TypePtr ()	RbTorchAI::C10.get_type_ptr_copy	proposed	proposed	free function
+5f857236b131b1734c50	c10::get_backtrace	std::string (size_t, size_t, bool)	RbTorchAI::C10.get_backtrace	proposed	proposed	free function
+a0451622976fd65221fd	c10::get_hash	size_t (const Types &...)	RbTorchAI::C10.get_hash	proposed	proposed	free function
+1fd6b55eec3cb8a2594f	c10::get_lazy_backtrace	Backtrace (size_t, size_t, bool)	RbTorchAI::C10.get_lazy_backtrace	proposed	proposed	free function
+2cd228dbc7522a914386	c10::greater_than_max	bool (const T &)	RbTorchAI::C10.greater_than_max	proposed	proposed	free function
+314ea32b8847129430ac	c10::guts::TupleTake::call	auto (Tuple)	RbTorchAI::C10::Guts::TupleTake#call	proposed	proposed	member
+cc151dd2f0f41ca8230c	c10::guts::TupleTake::call	auto (Tuple)	RbTorchAI::C10::Guts::TupleTake#call	proposed	proposed	member
+f6063ff2021d10900f75	c10::guts::apply	decltype(auto) (F &&, Tuple &&)	RbTorchAI::C10::Guts.apply	proposed	proposed	member
+359debbd1d971a2e2cfb	c10::guts::tuple_elements	auto (Tuple, std::index_sequence<Is...>)	RbTorchAI::C10::Guts.tuple_elements	proposed	proposed	member
+8441662469eb4b8f33d1	c10::guts::tuple_map	auto (std::tuple<Args...> &&, const Mapper &)	RbTorchAI::C10::Guts.tuple_map	proposed	proposed	member
+0743ddfc2483bb692b63	c10::guts::tuple_slice	auto (Tuple)	RbTorchAI::C10::Guts.tuple_slice	proposed	proposed	member
+9566256797e46d3ad537	c10::guts::tuple_take	auto (Tuple)	RbTorchAI::C10::Guts.tuple_take	proposed	proposed	member
+00d0a70e215f78e2963c	c10::guts::typelist::map_types_to_values	decltype(auto) (Func &&)	RbTorchAI::C10::Guts::Typelist#map_types_to_values	proposed	proposed	member
+8a33bd7a89ee82b82c1c	c10::hash::operator()	size_t (c10::ArrayRef<T>) const	RbTorchAI::C10::Hash#call	proposed	proposed	member
+914f9008f2b81c1e436a	c10::hash::operator()	size_t (const T &) const	RbTorchAI::C10::Hash#call	proposed	proposed	member
+317ebf585c626c647768	c10::hash::operator()	size_t (const c10::complex<T> &) const	RbTorchAI::C10::Hash#call	proposed	proposed	member
+67bd0a8e28737be590c9	c10::hash::operator()	size_t (const std::pair<T1, T2> &) const	RbTorchAI::C10::Hash#call	proposed	proposed	member
+7517dffda7bf9acf6dae	c10::hash::operator()	size_t (const std::tuple<Types...> &) const	RbTorchAI::C10::Hash#call	proposed	proposed	member
+d0f3ea1e0b0d4891900f	c10::hash::operator()	size_t (const std::vector<T> &) const	RbTorchAI::C10::Hash#call	proposed	proposed	member
+57b1dfa18b8c5305416a	c10::hash::tuple_hash::operator()	size_t (const std::tuple<Ts...> &) const	RbTorchAI::C10::Hash::TupleHash#call	proposed	proposed	member
+f4410be2c7206e9d5516	c10::hash::tuple_hash::operator()	size_t (const std::tuple<Ts...> &) const	RbTorchAI::C10::Hash::TupleHash#call	proposed	proposed	member
+da567c16fca244d02148	c10::hash_combine	size_t (size_t, size_t)	RbTorchAI::C10.hash_combine	proposed	proposed	free function
+5cac71f1f4fea85dbfc0	c10::inferFunctionSchemaFlattenedReturns	FunctionSchema ()	RbTorchAI::C10.infer_function_schema_flattened_returns	proposed	proposed	free function
+5e1a406dfdd742116c9e	c10::inferFunctionSchemaSingleReturn	FunctionSchema (std::string &&, std::string &&)	RbTorchAI::C10.infer_function_schema_single_return	proposed	proposed	free function
+301e413e419d5326fe93	c10::initLogging	void ()	RbTorchAI::C10.init_logging	proposed	proposed	free function
+ab4d69e5959a77b1fbae	c10::initializeFunctionalityOffsetsAndMasks	std::array<FunctionalityOffsetAndMask, num_functionality_keys> ()	RbTorchAI::C10.initialize_functionality_offsets_and_masks	proposed	proposed	free function
+929b2d28e9f335ddbda2	c10::integer_range::begin	iterator () const	RbTorchAI::C10::IntegerRange#begin	proposed	proposed	member
+88eb477dc489743e43b7	c10::integer_range::end	iterator () const	RbTorchAI::C10::IntegerRange#end	proposed	proposed	member
+bf3d675416195e5cf3e7	c10::integer_range::integer_range<I, one_sided, >	void (I, I)	RbTorchAI::C10::IntegerRange.new	proposed	proposed	member
+00bf20c0fac8a654e05a	c10::intrusive_ptr::defined	bool () const noexcept	RbTorchAI::C10::IntrusivePtr#defined	proposed	proposed	member
+e1493d971f2175fb46b3	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void () noexcept	RbTorchAI::C10::IntrusivePtr.new	proposed	proposed	member
+0ea3524a88fe20a5c8e2	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<From, FromNullType> &)	RbTorchAI::C10::IntrusivePtr.new	proposed	proposed	member
+a0e2dd181cbbdf281159	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<T, NullType> &)	RbTorchAI::C10::IntrusivePtr.new	proposed	proposed	member
+5c2cefc1a0ba61e6efe7	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (intrusive_ptr<From, FromNullType> &&) noexcept	RbTorchAI::C10::IntrusivePtr.new	proposed	proposed	member
+78dc0d42414cc7ba9f8f	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (intrusive_ptr<T, NullType> &&) noexcept	RbTorchAI::C10::IntrusivePtr.new	proposed	proposed	member
+1a93ed6952bd6e5c41ab	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (std::nullptr_t) noexcept	RbTorchAI::C10::IntrusivePtr.new	proposed	proposed	member
+53c9be2bffc7dd2b6a70	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (std::unique_ptr<TTarget>) noexcept	RbTorchAI::C10::IntrusivePtr.new	proposed	proposed	member
+0b67e04f57d29c824567	c10::intrusive_ptr::make	intrusive_ptr<T, NullType> (Args &&...)	RbTorchAI::C10::IntrusivePtr.make	proposed	proposed	member
+55a6889d9e8bee708c76	c10::intrusive_ptr::operator bool	bool () const noexcept	RbTorchAI::C10::IntrusivePtr#to_bool	proposed	proposed	member
+0a5c3f99396d7ec0cd21	c10::intrusive_ptr::operator*	TTarget &() const noexcept	RbTorchAI::C10::IntrusivePtr#deref	proposed	proposed	member
+0f5b6bfcff30b031db0d	c10::intrusive_ptr::operator=	intrusive_ptr<T, NullType> &(const intrusive_ptr<From, NullType> &) & noexcept	RbTorchAI::C10::IntrusivePtr#assign	proposed	proposed	member
+56e4e39b33877160b0a6	c10::intrusive_ptr::operator=	intrusive_ptr<T, NullType> &(const intrusive_ptr<T, NullType> &) & noexcept	RbTorchAI::C10::IntrusivePtr#assign	proposed	proposed	member
+51539954c93b81b02363	c10::intrusive_ptr::operator=	intrusive_ptr<T, NullType> &(intrusive_ptr<From, FromNullType> &&) & noexcept	RbTorchAI::C10::IntrusivePtr#assign	proposed	proposed	member
+a739d616a1fd1b4307c1	c10::intrusive_ptr::operator=	intrusive_ptr<T, NullType> &(intrusive_ptr<T, NullType> &&) & noexcept	RbTorchAI::C10::IntrusivePtr#assign	proposed	proposed	member
+bd0d4cfa9c5fd7f5fd5c	c10::intrusive_ptr::reset	void () noexcept	RbTorchAI::C10::IntrusivePtr#reset	proposed	proposed	member
+34e26b618a39fb604658	c10::intrusive_ptr::swap	void (intrusive_ptr<T, NullType> &) noexcept	RbTorchAI::C10::IntrusivePtr#swap	proposed	proposed	member
+7b05a2ac64367fa046d8	c10::intrusive_ptr::unique	bool () const noexcept	RbTorchAI::C10::IntrusivePtr#unique	proposed	proposed	member
+33c698bb3ee7b13e8709	c10::intrusive_ptr::use_count	uint32_t () const noexcept	RbTorchAI::C10::IntrusivePtr#use_count	proposed	proposed	member
+54568d40b51f3fb94199	c10::intrusive_ptr::weak_use_count	uint32_t () const noexcept	RbTorchAI::C10::IntrusivePtr#weak_use_count	proposed	proposed	member
+6af5fe476d8463f13283	c10::irange	integer_range<Integer, true> (Integer)	RbTorchAI::C10.irange	proposed	proposed	free function
+a165c9e9d8e913bad59c	c10::irange	integer_range<Integer2> (Integer1, Integer2)	RbTorchAI::C10.irange	proposed	proposed	free function
+62f63ea10795692195b7	c10::isSharedStorageAlias	bool (const Storage &, const Storage &)	RbTorchAI::C10.is_shared_storage_alias	proposed	proposed	free function
+420fef2d1ee2a1ce29cd	c10::isSparse	bool (Backend)	RbTorchAI::C10.is_sparse	proposed	proposed	free function
+7b8a048a8c7d892c0244	c10::isSparseCsr	bool (Backend)	RbTorchAI::C10.is_sparse_csr	proposed	proposed	free function
+ab177833ee888eb8c402	c10::is_channels_last_strides_2d_s4	bool (const ArrayRef<T>, const ArrayRef<T>)	RbTorchAI::C10.is_channels_last_strides_2d_s4	proposed	proposed	free function
+64a3c9bbf54bb36ee68f	c10::is_channels_last_strides_3d_s5	bool (const ArrayRef<T>, const ArrayRef<T>)	RbTorchAI::C10.is_channels_last_strides_3d_s5	proposed	proposed	free function
+2a7df1bb0beedf9f3dd0	c10::is_negative	bool (const T &, std::true_type)	RbTorchAI::C10.is_negative	proposed	proposed	signed int64
+ad057b4598771e43a079	c10::ivalue::ComplexHolder::ComplexHolder	void ()	RbTorchAI::C10::Ivalue::ComplexHolder.new	proposed	proposed	member
+305d63278a38c118d506	c10::ivalue::ComplexHolder::ComplexHolder	void (c10::complex<T>)	RbTorchAI::C10::Ivalue::ComplexHolder.new	proposed	proposed	member
+b8f9c88d79a7216ba205	c10::ivalue::StreamData3Holder::StreamData3Holder	void (struct c10::StreamData3)	RbTorchAI::C10::Ivalue::StreamData3Holder.new	proposed	proposed	member
+596ddf0f45140236c2a7	c10::ivalue::Tuple::hash	size_t (const Tuple &)	RbTorchAI::C10::Tuple#hash	proposed	proposed	member
+97b4a70af575e4c208ce	c10::ivalue::Tuple::setElements	void (TupleElements &&)	RbTorchAI::C10::Tuple#set_elements	proposed	proposed	member
+e8c922e70dee65bd164b	c10::ivalue::Tuple::setElements	void (std::vector<IValue> &&)	RbTorchAI::C10::Tuple#set_elements	proposed	proposed	member
+5465792e7baa0b6f8ee2	c10::ivalue::TupleElements::TupleElements	void (c10::ArrayRef<IValue>)	RbTorchAI::C10::TupleElements.new	proposed	proposed	member
+29250240887ee6be72f1	c10::ivalue::TupleTypeFactory::create	DynamicTypePtr (const std::vector<TypePtr> &)	RbTorchAI::C10::Ivalue::TupleTypeFactory.create	proposed	proposed	member
+53b50653f3f692eff5f7	c10::ivalue::TupleTypeFactory::create	TupleTypePtr (std::vector<TypePtr>)	RbTorchAI::C10::Ivalue::TupleTypeFactory.create	proposed	proposed	member
+a507a0b65fd74a43ba07	c10::ivalue::TupleTypeFactory::fallback	DynamicTypePtr (const Type &)	RbTorchAI::C10::Ivalue::TupleTypeFactory#fallback	proposed	proposed	member
+0690a19a445d9c6e09ac	c10::ivalue::TupleTypeFactory::fallback	TupleTypePtr (const Type &)	RbTorchAI::C10::Ivalue::TupleTypeFactory#fallback	proposed	proposed	member
+2bf3709c62ad96085d37	c10::ivalue::from	IValue (T &&)	RbTorchAI::C10::Ivalue#from	proposed	proposed	member
+70ca3429c30346ef6914	c10::layout_from_backend	Layout (Backend)	RbTorchAI::C10.layout_from_backend	proposed	proposed	free function
+99480ccdb8317c82b166	c10::less_than_lowest	bool (const T &)	RbTorchAI::C10.less_than_lowest	proposed	proposed	free function
+2efdbb9a3a90e81679fd	c10::less_than_lowest	bool (const T &, std::false_type, std::false_type)	RbTorchAI::C10.less_than_lowest	proposed	proposed	free function
+ce86265d3088b32b6726	c10::less_than_lowest	bool (const T &, std::false_type, std::true_type)	RbTorchAI::C10.less_than_lowest	proposed	proposed	free function
+7b5111a6512788013480	c10::less_than_lowest	bool (const T &, std::true_type, std::false_type)	RbTorchAI::C10.less_than_lowest	proposed	proposed	free function
+82eac218c531857599ed	c10::less_than_lowest	bool (const T &, std::true_type, std::true_type)	RbTorchAI::C10.less_than_lowest	proposed	proposed	free function
+cf765d0d24a796fd0fb7	c10::llvm::SignExtend32	int32_t (uint32_t)	RbTorchAI::C10::LLVM#sign_extend32	proposed	proposed	member
+d55872f7c686492fef94	c10::llvm::SignExtend64	int64_t (uint64_t)	RbTorchAI::C10::LLVM#sign_extend64	proposed	proposed	member
+61ce7eb8bb4b688af64a	c10::llvm::alignTo	uint64_t (uint64_t)	RbTorchAI::C10::LLVM#align_to	proposed	proposed	member
+03e1b2dc822bb990dfe2	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM#is_int	proposed	proposed	member
+258779c262f1d55b2040	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM#is_int	proposed	proposed	member
+a140000f81ba7b6063d3	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM#is_int	proposed	proposed	member
+f225ac8e3ddcfc4ce2e7	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM#is_int	proposed	proposed	member
+70a09355d69a0d068a4e	c10::llvm::isShiftedInt	bool (int64_t)	RbTorchAI::C10::LLVM#is_shifted_int	proposed	proposed	member
+32e42cee769b2da49785	c10::llvm::isShiftedUInt	bool (uint64_t)	RbTorchAI::C10::LLVM#is_shifted_uint	proposed	proposed	member
+750c34266a87b89607f2	c10::llvm::isUInt	bool (uint64_t)	RbTorchAI::C10::LLVM#is_uint	proposed	proposed	member
+76b57c92fc19fb6cc375	c10::llvm::isUInt	bool (uint64_t)	RbTorchAI::C10::LLVM#is_uint	proposed	proposed	member
+e9c8bbcdf76e98a2a2f0	c10::llvm::isUInt	bool (uint64_t)	RbTorchAI::C10::LLVM#is_uint	proposed	proposed	member
+d3d10d41ddd1c184be46	c10::llvm::isUInt	std::enable_if_t<(N < 64), bool> (uint64_t)	RbTorchAI::C10::LLVM#is_uint	proposed	proposed	member
+f07395f29267bae06ed6	c10::llvm::isUInt	std::enable_if_t<N >= 64, bool> (uint64_t)	RbTorchAI::C10::LLVM#is_uint	proposed	proposed	member
+d22c94459dce3b0b0e9d	c10::make_intrusive	intrusive_ptr<TTarget, NullType> (Args &&...)	RbTorchAI::C10.make_intrusive	proposed	proposed	free function
+a0d278b5c2525f277158	c10::matchTypeVariables	MatchTypeReturn (const TypePtr &, const TypePtr &, TypeEnv &)	RbTorchAI::C10.match_type_variables	proposed	proposed	free function
+e670b11260c37b7d800a	c10::maybe_bool::apply	decltype(auto) (src_t)	RbTorchAI::C10::MaybeBool.apply	proposed	proposed	member
+6e4f92267a2fa0605151	c10::maybe_bool::apply	src_t (src_t)	RbTorchAI::C10::MaybeBool.apply	proposed	proposed	member
+16076091a64704a4bf74	c10::maybe_real::apply	decltype(auto) (src_t)	RbTorchAI::C10::MaybeReal.apply	proposed	proposed	member
+8994cdb38774f75c27cd	c10::maybe_real::apply	src_t (src_t)	RbTorchAI::C10::MaybeReal.apply	proposed	proposed	member
+e59da765caa4b92826ca	c10::memoryProfilingEnabled	bool ()	RbTorchAI::C10.memory_profiling_enabled	proposed	proposed	free function
+b0d021021b9da342807e	c10::merge_primitive	ShapeSymbol (const ShapeSymbol &, const ShapeSymbol &)	RbTorchAI::C10.merge_primitive	proposed	proposed	free function
+6a305e5acafb0809abc2	c10::merge_primitive	std::optional<Stride> (const std::optional<Stride> &, const std::optional<Stride> &)	RbTorchAI::C10.merge_primitive	proposed	proposed	free function
+9247f2fa99a2a763cfe3	c10::merge_primitive	std::optional<T> (const std::optional<T> &, const std::optional<T> &)	RbTorchAI::C10.merge_primitive	proposed	proposed	free function
+b8c008b6caa9baf9e0e7	c10::multiply_integers	c10::SymInt (Iter, Iter)	RbTorchAI::C10.multiply_integers	proposed	proposed	Ruby array as the input range
+fbf061ecc2a70b961507	c10::multiply_integers	c10::SymInt (const C &)	RbTorchAI::C10.multiply_integers	proposed	proposed	symbolic elements
+4664cf3d331f0b6ebd42	c10::offsetsAndMasks	const std::array<FunctionalityOffsetAndMask, num_functionality_keys> &()	RbTorchAI::C10.offsets_and_masks	proposed	proposed	free function
+12b07f84c807f07e6502	c10::once_flag::once_flag	void () noexcept	RbTorchAI::C10::OnceFlag.new	proposed	proposed	member
+9d95cc097f9ba2778689	c10::once_flag::test_once	bool ()	RbTorchAI::C10::OnceFlag#test_once	proposed	proposed	member
+5ac932fe706f118551e0	c10::operator*=	float &(float &, const BFloat16 &)	RbTorchAI::C10.mul!	proposed	proposed	mutable float operand
+725949649888623861cb	c10::operator*=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.mul!	proposed	proposed	mutable float operand
+b1306777629701443c65	c10::operator*=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.mul!	proposed	proposed	mutable float operand
+603484810968064cdec7	c10::operator*=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.mul!	proposed	proposed	mutable float operand
+2a480a6f41a51046ed10	c10::operator*=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.mul!	proposed	proposed	mutable float operand
+2dce0650ac97a6d74c34	c10::operator*=	float &(float &, const Half &)	RbTorchAI::C10.mul!	proposed	proposed	mutable float operand
+754bde07a8d24ad3fc05	c10::operator+=	float &(float &, const BFloat16 &)	RbTorchAI::C10.add!	proposed	proposed	mutable float operand
+15d05dcf4d49951cacb0	c10::operator+=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.add!	proposed	proposed	mutable float operand
+9834f48618650ac58a2d	c10::operator+=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.add!	proposed	proposed	mutable float operand
+53bcddcfd208ce1552d4	c10::operator+=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.add!	proposed	proposed	mutable float operand
+ff3401bac21cd617bfae	c10::operator+=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.add!	proposed	proposed	mutable float operand
+b510d725c5f0579334c8	c10::operator+=	float &(float &, const Half &)	RbTorchAI::C10.add!	proposed	proposed	mutable float operand
+a0b40a596e770554d64c	c10::operator-=	float &(float &, const BFloat16 &)	RbTorchAI::C10.sub!	proposed	proposed	mutable float operand
+d0466a38567c189f1344	c10::operator-=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.sub!	proposed	proposed	mutable float operand
+9f0d6d4721730de62c20	c10::operator-=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.sub!	proposed	proposed	mutable float operand
+3661eda34b6faa19bfbd	c10::operator-=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.sub!	proposed	proposed	mutable float operand
+a9ab48eccf08f4870e71	c10::operator-=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.sub!	proposed	proposed	mutable float operand
+de660f034cc880d38ae8	c10::operator-=	float &(float &, const Half &)	RbTorchAI::C10.sub!	proposed	proposed	mutable float operand
+6eddbabd07b31b6e2a61	c10::operator/=	float &(float &, const BFloat16 &)	RbTorchAI::C10.div!	proposed	proposed	mutable float operand
+9c0ddc4dc92a8e54dfd6	c10::operator/=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.div!	proposed	proposed	mutable float operand
+b47facdec2139c55da39	c10::operator/=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.div!	proposed	proposed	mutable float operand
+102a95b89b5f1beb3f4b	c10::operator/=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.div!	proposed	proposed	mutable float operand
+d5f6b88da601b2e5acc0	c10::operator/=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.div!	proposed	proposed	mutable float operand
+c1623bead568b5e35ead	c10::operator/=	float &(float &, const Half &)	RbTorchAI::C10.div!	proposed	proposed	mutable float operand
+c87cf9fcd5d5549ff2c3	c10::operator<<	std::ostream &(std::ostream &, ArrayRef<T>)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+366bd7410db46ce14145	c10::operator<<	std::ostream &(std::ostream &, Backend)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+4b4ca2f682175cec46bb	c10::operator<<	std::ostream &(std::ostream &, BackendComponent)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+247bd36abe181e9a4ef5	c10::operator<<	std::ostream &(std::ostream &, DeviceType)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+f54070dcce1371500874	c10::operator<<	std::ostream &(std::ostream &, DispatchKey)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+8181da47ce6344eb3e86	c10::operator<<	std::ostream &(std::ostream &, at::Layout)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+1be4b30dd836c94c7ce3	c10::operator<<	std::ostream &(std::ostream &, at::MemoryFormat)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+53ad0bceabb34d79e865	c10::operator<<	std::ostream &(std::ostream &, at::ScalarType)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+ddc636ae0c5e00e9436f	c10::operator<<	std::ostream &(std::ostream &, const Device &)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+01a0d909ec25e748348c	c10::operator<<	std::ostream &(std::ostream &, const Scalar &)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+348c221a0f34e394453c	c10::operator<<	std::ostream &(std::ostream &, const SourceLocation &)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+8bfc8a6c6e3eb44d5923	c10::operator<<	std::ostream &(std::ostream &, const Stream &)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+294c4e198fd5198fa800	c10::operator<<	std::ostream &(std::ostream &, const Stride &)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+e64c4d00d7a76ac3e23c	c10::operator<<	std::ostream &(std::ostream &, const TensorOptions &)	RbTorchAI::C10.to_string	proposed	proposed	stream output
+3d0dfd38edde3a752182	c10::operator>>	std::basic_istream<CharT, Traits> &(std::basic_istream<CharT, Traits> &, complex<T> &)	RbTorchAI::C10::Complex.parse	proposed	proposed	stream input
+a730c9f011128426b89e	c10::overflows	std::enable_if_t<is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	proposed	proposed	free function
+9df5e2b57f8751b62d37	c10::overflows	std::enable_if_t<std::is_floating_point_v<From>, bool> (From, bool)	RbTorchAI::C10.overflows	proposed	proposed	free function
+c87cd19c2a3f353ec98e	c10::overflows	std::enable_if_t<std::is_integral_v<From> && !std::is_same_v<From, bool>, bool> (From, bool)	RbTorchAI::C10.overflows	proposed	proposed	free function
+16c102a04deaf2aeb44a	c10::overflows	std::enable_if_t<std::is_same_v<From, bool>, bool> (From, bool)	RbTorchAI::C10.overflows	proposed	proposed	free function
+e538aa51e8073df5f78e	c10::overloaded	detail::overloaded_t<Ts...> (Ts...)	RbTorchAI::C10.overloaded	proposed	proposed	free function
+4f5072241f705ced70c8	c10::polar	complex<T> (const T &, const T &)	RbTorchAI::C10.polar	proposed	proposed	free function
+acc8f593300bab6ebb2b	c10::printQuotedString	void (std::ostream &, const std::string_view)	RbTorchAI::C10.print_quoted_string	proposed	proposed	free function
+2e780e27e96e5d4c913c	c10::qint32::qint32	void ()	RbTorchAI::C10::Qint32.new	proposed	proposed	member
+81758d404f70a74639f1	c10::qint32::qint32	void (int32_t)	RbTorchAI::C10::Qint32.new	proposed	proposed	member
+6a6c04499b921c123661	c10::qint8::qint8	void ()	RbTorchAI::C10::Qint8.new	proposed	proposed	member
+6d6ab9bf54b1aba02f1e	c10::qint8::qint8	void (int8_t)	RbTorchAI::C10::Qint8.new	proposed	proposed	member
+cdfb86e9039a3a269cc8	c10::quint2x4::quint2x4	void ()	RbTorchAI::C10::Quint2x4.new	proposed	proposed	member
+a28fb52038a8013ca852	c10::quint2x4::quint2x4	void (uint8_t)	RbTorchAI::C10::Quint2x4.new	proposed	proposed	member
+88dc37fc6dc7bfe3da74	c10::quint4x2::quint4x2	void ()	RbTorchAI::C10::Quint4x2.new	proposed	proposed	member
+bdb875b5a6275d7b1a6e	c10::quint4x2::quint4x2	void (uint8_t)	RbTorchAI::C10::Quint4x2.new	proposed	proposed	member
+3e83350a72a35d2c6c40	c10::quint8::quint8	void ()	RbTorchAI::C10::Quint8.new	proposed	proposed	member
+fb584234f422ce64ed78	c10::quint8::quint8	void (uint8_t)	RbTorchAI::C10::Quint8.new	proposed	proposed	member
+430d50d0cdbaab7c5829	c10::register_privateuse1_backend	void (const std::string &)	RbTorchAI::C10.register_privateuse1_backend	proposed	proposed	free function
+b8195d85479884616c41	c10::reportOutOfMemoryToProfiler	void (int64_t, size_t, size_t, Device)	RbTorchAI::C10.report_out_of_memory_to_profiler	proposed	proposed	free function
+b11105cf4f95a5457475	c10::scalarTypeToTypeMeta	caffe2::TypeMeta (ScalarType)	RbTorchAI::C10.scalar_type_to_type_meta	proposed	proposed	free function
+d60e1e0e5648ae957f62	c10::set_default_dtype	void (caffe2::TypeMeta)	RbTorchAI::C10.set_default_dtype	proposed	proposed	free function
+5a85845459f640821ba6	c10::sha1::reset	void ()	RbTorchAI::C10::Sha1#reset	proposed	proposed	member
+cc8777ab3255f31e6f15	c10::sha1::sha1	void (const std::string &)	RbTorchAI::C10::Sha1.new	proposed	proposed	member
+42624dbc5c109831f15e	c10::sha1::str	std::string ()	RbTorchAI::C10::Sha1#str	proposed	proposed	member
+bafa92bebc07be0c85d4	c10::show_dispatch_trace	bool ()	RbTorchAI::C10.show_dispatch_trace	proposed	proposed	free function
+a03f461ca27926a00598	c10::signs_differ	bool (const T &, const U &)	RbTorchAI::C10.signs_differ	proposed	proposed	free function
+672c2932c0e424fd388f	c10::signum	int (const T &, std::true_type)	RbTorchAI::C10.signum	proposed	proposed	signed int64
+91718133a8e78481ac78	c10::static_cast_with_inter_type::apply	bool (src_t)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+30ea780280e4bb03ecca	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::BFloat16)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+fa8d96219d9a4f4e8d31	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::Float8_e4m3fn)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+feea30dc61a43493933c	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::Float8_e4m3fnuz)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+2e515f4c91c32f5354c6	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::Float8_e5m2)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+436843c2edf658a0dbb5	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::Float8_e5m2fnuz)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+a8d8bcb598813a276293	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::Float8_e8m0fnu)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+5dd3e9ef28d0dee0dc65	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::Half)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+6c40ccf057979fd31509	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::complex<double>)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+b96330dedf9df1ce8468	c10::static_cast_with_inter_type::apply	dest_t (src_t)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+f6f50bbd6e4b1cbd84a2	c10::static_cast_with_inter_type::apply	uint8_t (src_t)	RbTorchAI::C10::StaticCastWithInterType.apply	proposed	proposed	member
+c03199261287d57d982a	c10::static_intrusive_pointer_cast	intrusive_ptr<T> (intrusive_ptr<U>)	RbTorchAI::C10.static_intrusive_pointer_cast	proposed	proposed	free function
+f89ed33f2de82b614595	c10::str	decltype(auto) (const Args &...)	RbTorchAI::C10.str	proposed	proposed	free function
+78a14f084b4d2e350358	c10::swap	void (intrusive_ptr<TTarget, NullType> &, intrusive_ptr<TTarget, NullType> &) noexcept	RbTorchAI::C10.swap	proposed	proposed	free function
+7c3c4c98b7922cc13308	c10::swap	void (weak_intrusive_ptr<TTarget, NullType> &, weak_intrusive_ptr<TTarget, NullType> &) noexcept	RbTorchAI::C10.swap	proposed	proposed	free function
+d8bd2a2fb42f565247aa	c10::throwNullDataPtrError	void ()	RbTorchAI::C10.throw_null_data_ptr_error	proposed	proposed	free function
+5bf13ededd73b80b729d	c10::toBackendComponent	BackendComponent (DeviceType)	RbTorchAI::C10.to_backend_component	proposed	proposed	DeviceType
+cdf396bc0473552ca8d3	c10::toRuntimePerBackendFunctionalityKey	DispatchKey (DispatchKey, BackendComponent)	RbTorchAI::C10.to_runtime_per_backend_functionality_key	proposed	proposed	free function
+66d2f1ea9def482e6bb5	c10::toString	std::string (DispatchKeySet)	RbTorchAI::C10.to_string	proposed	proposed	free function
+5fc4ac981802f320971a	c10::toString	std::string (QEngine)	RbTorchAI::C10.to_string	proposed	proposed	free function
+7b0610b6449e665e429b	c10::toString	std::string (QScheme)	RbTorchAI::C10.to_string	proposed	proposed	free function
+a5fc17a1261fc762bc02	c10::toString	std::string (const FunctionSchema &)	RbTorchAI::C10.to_string	proposed	proposed	free function
+0d08418964fa3cd5786a	c10::toString	std::string (const OperatorName &)	RbTorchAI::C10.to_string	proposed	proposed	free function
+505655e9da048b9300e3	c10::toString	std::string (const Scalar &)	RbTorchAI::C10.to_string	proposed	proposed	free function
+26eae9e5634d3647a3d4	c10::toString	std::string (const TensorOptions &)	RbTorchAI::C10.to_string	proposed	proposed	free function
+a9e13308b82e683b1f92	c10::toString	std::string (const Type &)	RbTorchAI::C10.to_string	proposed	proposed	free function
+1e02d60777662e753f8f	c10::toString	std::string (const TypePtr &)	RbTorchAI::C10.to_string	proposed	proposed	free function
+c89a7735f7464949d7d5	c10::tryEvalTypeVariables	TypePtr (const TypePtr &, TypeEnv &)	RbTorchAI::C10.try_eval_type_variables	proposed	proposed	free function
+21cf8b8f5ca67714bccd	c10::twang_mix64	uint64_t (uint64_t) noexcept	RbTorchAI::C10.twang_mix64	proposed	proposed	free function
+aa7796e2741d7204dfa5	c10::type_verbosity	TypeVerbosity ()	RbTorchAI::C10.type_verbosity	proposed	proposed	free function
+baddbaccbd9d3e21ffe6	c10::unifyTypeList	std::optional<TypePtr> (at::ArrayRef<TypePtr>, std::ostream &, bool, const TypePtr &)	RbTorchAI::C10.unify_type_list	proposed	proposed	free function
+1f118d660616c750d130	c10::unpackSymInt	typename remove_symint<T>::type (T)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
+68330f35a29473e465a9	c10::unpackSymInt	typename remove_symint<at::OptionalSymIntArrayRef>::type (at::OptionalSymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
+12f9cafaa79d118e7f8c	c10::unpackSymInt	typename remove_symint<c10::SymInt>::type (c10::SymInt)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
+1dbd560d2e6e18e89e97	c10::unpackSymInt	typename remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
+facdd413aa512441252f	c10::unpackSymInt	typename remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	proposed	proposed	free function
+f2bb9864bb7c91b1153c	c10::util::crc64	crc64_t (std::string_view)	RbTorchAI::C10::Util.crc64	proposed	proposed	member
+15882a27f5fbe0a07eba	c10::util::crc64_t::checksum	uint64_t () const	RbTorchAI::C10::Util::Crc64T#checksum	proposed	proposed	member
+e77dc67026a144011502	c10::util::crc64_t::crc64_t	void (uint64_t)	RbTorchAI::C10::Util::Crc64T.new	proposed	proposed	member
+9b4114ab8a905f737d50	c10::util::get_fully_qualified_type_name	std::string_view () noexcept	RbTorchAI::C10::Util.get_fully_qualified_type_name	proposed	proposed	member
+a37082bec558af08ef9f	c10::util::get_type_index	type_index ()	RbTorchAI::C10::Util.get_type_index	proposed	proposed	member
+f24afc294d2bd3ecffe7	c10::util::get_type_index	type_index ()	RbTorchAI::C10::Util.get_type_index	proposed	proposed	member
+4cd7be02b41a85a90d1f	c10::util::type_index::type_index	void (uint64_t)	RbTorchAI::C10::Util::TypeIndex.new	proposed	proposed	member

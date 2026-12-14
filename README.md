@@ -433,6 +433,23 @@ Materiały pochodzące z PyTorch i sama biblioteka LibTorch zachowują
 
 ## Typy c10 w 1.3
 
+Funkcje modułu C10 przyjmują między innymi symbole typów i tablice wymiarów.
+AutoGradMode przywraca poprzedni stan wątku po wyjściu z bloku, również po wyjątku.
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+p core.promote_types(:float32, :int64) # :float32
+p core.contiguous_strides([2, 3, 5]) # [15, 5, 1]
+core::AutoGradMode.new(false) { p core::GradMode.is_enabled } # false
+```
+
+[Drugi zestaw sygnatur](audit/c10-more.tsv) opisuje zakres dopasowań.
+Wiersze oznaczone jako `proposed` to projekty nazw.
+
+### Tensor i IValue
+
 ```ruby
 require 'rbtorch_ai'
 

@@ -4,7 +4,7 @@ module RbTorchAI
   # Skalar ATen przekazywany do operatorów liczbowych.
   class Scalar
     # Przyjmuje Integer, Float, Complex, true lub false.
-    def initialize(value)
+    def initialize(value = 0)
       @value = value
       is_floating_point
     end
@@ -56,6 +56,7 @@ module RbTorchAI
       # Przypisuje zawartość innego widoku lub tablicy.
       def assign(values)
         values = values.values if values.is_a?(ArrayRef)
+        values = values.data if values.is_a?(SmallVector)
         raise TypeError, 'Expected Array' unless values.is_a?(Array)
 
         @values = values.dup.freeze

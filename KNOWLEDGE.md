@@ -47,3 +47,6 @@
 * Rozróżniaj candidate (metoda istnieje), proposed (projekt nazwy dla przeciążenia) i unmapped (brak nazwy). Nigdy nie sumuj proposed i candidate jako pokrycia. Porównuj z ID sprzed zmiany i zachowuj pełny typ C++.
 * tools/c10_matches.py buduje audit/c10-matches.tsv i RDoc utilities.rb. Po zmianie odtwórz rejestr przez tools/c10_coverage.py. W kolejnych partiach zachowaj poprzednie ID i sprawdź różnice w statusach.
 * W StringView używaj pozycji bajtowych, w SmallVector indeksów. Dokumentuj specjalizacje szablonów i kopiowanie buforów. Nie utrzymuj wskaźników do danych Ruby po powrocie z funkcji natywnej.
+* Drugi zestaw sygnatur generuj przez python3 -B tools/c10_more.py, następnie python3 -B tools/c10_coverage.py. Zachowuj ID z audit/c10-more.tsv i rozłączność z audit/c10-matches.tsv. Metody natywne i adaptery licz według sygnatur, oddzielnie od propozycji.
+* Przy dodawaniu wolnych funkcji c10 sprawdź eksport symboli w bibliotece docelowej. Sama deklaracja w nagłówku nie gwarantuje załadowania rozszerzenia.
+* Zakresy AutoGradMode i StreamGuard ograniczaj do bloku. Sprawdzaj odtworzenie stanu przy wyjątku. Wzorzec FUNCTIONS_REFERENCE przygotuj przed jedynym przebiegiem nowych testów.
