@@ -3,6 +3,7 @@ import csv
 import os
 import re
 import sys
+import tempfile
 from collections import defaultdict
 from pathlib import Path
 
@@ -30,9 +31,14 @@ def parse():
         args.append("-resource-dir=" + os.environ["CLANG_RESOURCE_DIR"])
     extra = os.environ.get("AUDIT_HEADERS", "").split()
     source = "".join(f"#include <{h}>\n" for h in headers + extra)
-    tu = c.Index.create().parse("inventory.cpp", args=args + sys.argv[1:],
-                                unsaved_files=[("inventory.cpp", source)],
-                                options=c.TranslationUnit.PARSE_SKIP_FUNCTION_BODIES)
+    if sys.platform == "win32":
+        args += ["-I" + p for p in os.environ["INCLUDE"].split(";") if p]
+        args += ["-fms-compatibility-version=19.44", "-D_ALLOW_COMPILER_AND_STL_VERSION_MISMATCH", "-DNOMINMAX"]
+    with tempfile.TemporaryDirectory() as folder:
+        entry = Path(folder) / "inventory.cpp"
+        entry.write_text(source)
+        tu = c.Index.create().parse(str(entry), args=args + sys.argv[1:],
+                                    options=c.TranslationUnit.PARSE_SKIP_FUNCTION_BODIES)
     errors = [str(d) for d in tu.diagnostics if d.severity >= c.Diagnostic.Error]
     if errors:
         raise SystemExit("\n".join(errors[:10]))
