@@ -53,6 +53,6 @@ create_makefile('rbtorch_ai/native')
 File.open('Makefile', 'a') do |file|
   file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc $(srcdir)/*.hpp)'
   file.puts 'layers.o modules.o training.o archive.o accelerators.o: CXXFLAGS += -O0'
-  file.puts 'numbers.o value_types.o c10_values.o: CXXFLAGS += -O0'
+  file.puts 'numbers.o value_types.o containers.o tensor_impl.o c10_values.o: CXXFLAGS += -O0'
   file.puts 'stable.o registration.o dictionary.o python.o custom.o frontend.o inputs.o jit.o: CXXFLAGS += -O0'
 end

@@ -35,3 +35,5 @@
 * Dla wolnych operatorów c10 dopasowuj identyfikator z Clang oraz typy obu operandów. Kolejność zachowuj przez protokół Ruby coerce. Przy zmianach generatorów zachowaj istniejące wyniki i wykonuj wyłącznie nowe przypadki.
 * Klasy w numbers.rb i value_types.rb opisują natywne metody w RDoc. Regeneruj je zgodnie z audit/README.md. Nie utożsamiaj liczby nazw z liczbą przeciążeń.
 * Dla List i Dict rozróżniaj kopię uchwytu i copy. Przed mutacją odrzucaj cykle referencji. Nie trzymaj iteratorów C++ po zmianie rozmiaru słownika.
+* Odwołania do TensorImpl przechowuj przez getIntrusivePtr. Nie zwracaj wskaźników po zwolnieniu właściciela. Odróżniaj klucze urządzenia i funkcjonalności w DispatchKeySet.
+* Używaj wartości TypeKind zamiast referencji do statycznych pól Kind. Nie wszystkie pola Kind są eksportowane przez biblioteki LibTorch.

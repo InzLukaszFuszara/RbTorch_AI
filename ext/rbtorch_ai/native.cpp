@@ -15,6 +15,7 @@ void register_archive(VALUE);
 void register_c10(VALUE, VALUE);
 namespace numbers { void register_all(VALUE); }
 namespace value_types { void register_all(VALUE); }
+namespace implementation { void register_all(VALUE, VALUE); }
 namespace containers { void register_all(VALUE); }
 void register_inputs(VALUE, VALUE);
 void register_jit(VALUE);
@@ -122,6 +123,7 @@ extern "C" void Init_native() {
     numbers::register_all(core);
     value_types::register_all(core);
     containers::register_all(core);
+    implementation::register_all(core, tensor_class);
     register_inputs(mod, scalar_class);
     register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });

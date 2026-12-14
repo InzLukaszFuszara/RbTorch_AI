@@ -299,3 +299,8 @@ osobno wynik z Ruby. W test/numbers_test.rb nazwa testu zawiera identyfikator.
 Zgodność dla jednej pary wartości nie rozstrzyga zachowania całego przeciążenia.
 Natywne kontenery z test/value_types_test.rb zachowują typ także bez elementów.
 Nie wystawiamy surowych iteratorów ani wskaźników w interfejsie Ruby.
+
+Tabelę [tensor-impl.tsv](tensor-impl.tsv) i RDoc odtwarza
+`python3 -B tools/c10_impl.py`. Uruchom ją przed tools/c10_coverage.py.
+Jeden wpis z ATen dotyczy wejścia przez TensorBase::getIntrusivePtr.
+Do etapu 1.3 wliczamy z tej tabeli 81 sygnatur c10.

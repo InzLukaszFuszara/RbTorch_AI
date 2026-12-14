@@ -500,3 +500,11 @@ np. `core::Half.new(0x3c00, core::Half.from_bits)`. Ruby Float odpowiada
 double, a Integer wybiera int lub int64_t według zakresu. Operacje add!,
 sub!, mul! i div! modyfikują odbiorcę, podobnie jak operatory bitowe
 BFloat16 w LibTorch. Float8E8M0FNU udostępnia konwersje i isnan.
+
+### Metadane TensorImpl
+
+`tensor.get_intrusive_ptr` zwraca obiekt C10::TensorImpl utrzymujący tensor
+przy życiu. Metody sizes i strides zwracają tablice liczb, a sym_sizes
+i sym_strides zachowują SymInt. Zbiór kluczy odczytasz przez key_set,
+np. `tensor.get_intrusive_ptr.key_set.has(:CPU)`. Operacje na DispatchKeySet
+tworzą nowe zbiory zgodnie z regułami c10 dla bitów urządzeń i funkcjonalności.

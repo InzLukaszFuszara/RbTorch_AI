@@ -123,7 +123,7 @@ VALUE tensor_change(VALUE self, VALUE arg) {
 
 template<class T>
 VALUE register_type(VALUE core, const char* name) {
-    auto& klass = classes[T::Kind];
+    auto& klass = classes[TypeKind(T::Kind)];
     klass = rb_define_class_under(core, name, base);
     rb_global_variable(&klass);
     return klass;
@@ -179,17 +179,17 @@ void register_all(VALUE core) {
     for (auto op : {"get_key_type", "get_value_type"}) rb_define_method(dict, op, RUBY_METHOD_FUNC(describe), 0);
     for (auto kind : {ListType::Kind, OptionalType::Kind, FutureType::Kind, AwaitType::Kind, RRefType::Kind})
         rb_define_method(classes.at(kind), "get_element_type", RUBY_METHOD_FUNC(describe), 0);
-    rb_define_method(classes.at(VarType::Kind), "name", RUBY_METHOD_FUNC(describe), 0);
-    rb_define_method(classes.at(TupleType::Kind), "elements", RUBY_METHOD_FUNC(describe), 0);
-    auto u = classes.at(UnionType::Kind);
+    rb_define_method(classes.at(TypeKind::VarType), "name", RUBY_METHOD_FUNC(describe), 0);
+    rb_define_method(classes.at(TypeKind::TupleType), "elements", RUBY_METHOD_FUNC(describe), 0);
+    auto u = classes.at(TypeKind::UnionType);
     rb_define_method(u, "get_types", RUBY_METHOD_FUNC(describe), 0);
     rb_define_method(u, "can_hold_type", RUBY_METHOD_FUNC(inspect_type), 1);
     rb_define_method(u, "to_optional", RUBY_METHOD_FUNC(describe), 0);
-    rb_define_singleton_method(classes.at(OptionalType::Kind), "of_tensor", RUBY_METHOD_FUNC(list_factory), 0);
+    rb_define_singleton_method(classes.at(TypeKind::OptionalType), "of_tensor", RUBY_METHOD_FUNC(list_factory), 0);
     for (auto name : {"of_tensors", "of_optional_tensors", "of_ints", "of_sym_ints", "of_floats",
                       "of_complex_doubles", "of_bools", "of_strings", "of_numbers"})
-        rb_define_singleton_method(classes.at(ListType::Kind), name, RUBY_METHOD_FUNC(list_factory), 0);
-    auto tensors = classes.at(TensorType::Kind);
+        rb_define_singleton_method(classes.at(TypeKind::ListType), name, RUBY_METHOD_FUNC(list_factory), 0);
+    auto tensors = classes.at(TypeKind::TensorType);
     rb_define_singleton_method(tensors, "create", RUBY_METHOD_FUNC(create<TensorType>), 1);
     for (auto op : {"dim", "numel", "device", "is_complete", "is_inferred_type", "is_summarized", "undefined"})
         rb_define_method(tensors, op, RUBY_METHOD_FUNC(tensor_info), 0);

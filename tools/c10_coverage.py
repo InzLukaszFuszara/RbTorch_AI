@@ -15,6 +15,7 @@ def coverage():
     candidates = defaultdict(set)
     exact = {r["id"]: r["ruby"] for r in rows("numbers.tsv")}
     exact.update({r["id"]: r["ruby"] for r in rows("value-types.tsv")})
+    exact.update({r["id"]: r["ruby"] for r in rows("tensor-impl.tsv")})
     for row in rows("c10-1.3.tsv"):
         candidates[row["cpp"]].add(row["ruby"])
     for row in rows("scope.tsv"):
