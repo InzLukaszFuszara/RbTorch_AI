@@ -57,3 +57,6 @@
 * Dla uchwytów intrusive_ptr przekazuj token zarządzany przez gem. Po przeniesieniu sprawdzaj pusty uchwyt, a przed dereferencją słabego uchwytu pobierz silną referencję. Nie przyjmuj dowolnych adresów pamięci.
 * W LibTorch 2.8 ClassType::addOrCheckAttribute wywołuje is_parameter dla istniejącego pola. Wymaga to typu modułu także przy zwykłym atrybucie. Sprawdzaj warunek przed wejściem do LibTorch.
 * Wyniki numeryczne IMPLEMENTED_REFERENCE przygotuj przed testem konwersji. Dla natywnych strażników diagnostycznych używaj tylko rodzajów test_info i test_info_2. Przywracaj wcześniejszy stan w ensure.
+* W 1.3 utrzymuj dwie rozłączne partie po 500 ID w audit/c10-implemented.tsv i audit/c10-implemented-2.tsv. Rejestruj ograniczenia specjalizacji i aktualizuj sumy w ROADMAP.md oraz audit/README.md. Widoczność metody i zgodność zachowania to osobne kontrole.
+* Dla DataPtr rozróżniaj własność, widok i przeniesienie. Przy kopiowaniu sprawdzaj obie pojemności i urządzenie. Nie przyjmuj dowolnych adresów ani funkcji zwalniających z Ruby. Zmiany kształtu sprawdzaj względem rozmiaru pamięci z uwzględnieniem offsetu i kroków.
+* Operatory odnajduj ponownie według nazwy. Sprawdzaj stos IValue względem schematu przed wywołaniem. Dla specjalizacji szablonów sprawdzaj dostępność symboli po linkowaniu, również gdy deklaracja w nagłówku jest publiczna.

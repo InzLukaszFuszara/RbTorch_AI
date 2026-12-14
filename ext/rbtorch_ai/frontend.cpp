@@ -62,6 +62,7 @@ VALUE storage(VALUE self) {
         auto& value = Store::get(self);
         auto op = rb_frame_this_func();
         if (op == rb_intern("use_count")) return SIZET2NUM(value.use_count());
+        TORCH_CHECK(value, "Empty storage");
         if (op == rb_intern("sym_nbytes")) return LL2NUM(value.sym_nbytes().expect_int());
         if (op == rb_intern("nbytes")) return SIZET2NUM(value.nbytes());
         if (op == rb_intern("data")) return ULL2NUM(reinterpret_cast<uintptr_t>(value.data()));

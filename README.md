@@ -489,9 +489,53 @@ p lhs.first # 9.5
   domyślnie zgłasza SystemExit. Wywołaj `set_terminate(false)`, aby
   otrzymać RuntimeError.
 
-[500 wdrożonych sygnatur](audit/c10-implemented.tsv) opisuje zakres specjalizacji.
+Zakres specjalizacji opisują [pierwsze 500 sygnatur](audit/c10-implemented.tsv)
+i [kolejne 500 sygnatur](audit/c10-implemented-2.tsv).
 Status `candidate` potwierdza dostępność metody. Zgodność wszystkich wariantów
 pozostaje do zweryfikowania.
+
+### Bufory CPU i metadane
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+allocator = core.get_allocator(:cpu)
+buffer = allocator.allocate(24)
+storage = core::Storage.new(24, buffer)
+impl = core::TensorImpl.new(storage, :CPU, :float32)
+impl.set_sizes_and_strides([2, 3], [3, 1])
+p impl.sizes_and_strides # [[2, 3], [3, 1]]
+```
+
+Rozmiar pamięci podaje się w bajtach. Storage przejmuje bufor i opróżnia
+źródłowy DataPtr. Widok uzyskany przez data_ptr utrzymuje pamięć przy życiu.
+Do kopiowania przekaż obiekty DataPtr. Adresy liczbowe służą do odczytu.
+Zmiana pojemności przez set_nbytes wymaga wyłącznej własności i pozwala
+wyłącznie zmniejszyć rozmiar. Operacje na wymiarach wymagają samodzielnego
+TensorImpl CPU i sprawdzają granice bufora. Warianty typowane wskaźników
+obsługują float32. Pamięć po allocate nie jest inicjalizowana.
+
+### Wywołania operatorów i typy c10
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+op = core::Dispatcher.singleton.find_schema_or_throw('aten::neg', '')
+stack = [core::IValue.new(RbTorchAI.ones([2]))]
+op.call_boxed(stack)
+p stack.first.to_tensor.sum.item # -2.0
+```
+
+Każdy element stosu musi być IValue. Po wykonaniu tablica zawiera wyniki.
+Do check_and_normalize_inputs przekaż stos i tablicę par klucz–IValue.
+Jawne wywołania z kluczem CPU przyjmują gęste tensory CPU bez gradientów.
+Wariant typed sprawdza argumenty w czasie wykonania. Do from_metadata
+przekaż typ, urządzenie, rangę i opcjonalną flagę gradientu (nil, true, false).
+TypeFactoryBase przyjmuje na końcu flagę wyboru typu dynamicznego.
+Do konwersji SymInt służą konkretne wymiary. Dla RegistrationHandleRAII
+i WarnAlways wywołuj close w ensure. WarnAlways zmienia stan całego procesu.
 
 ### Statystyki i przepełnienia
 

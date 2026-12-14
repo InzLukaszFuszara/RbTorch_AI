@@ -213,7 +213,11 @@ Box infer(VALUE obj) {
     if (RB_TYPE_P(obj, T_HASH)) return dictionary(obj);
     if (RB_TYPE_P(obj, T_STRING)) return string_arg(obj);
     if (rb_typeddata_is_kind_of(obj, &type_descriptor)) return require_tensor(obj);
-    if (holds<Owned<c10::Storage>>(obj)) return Owned<c10::Storage>::get(obj);
+    if (holds<Owned<c10::Storage>>(obj)) {
+        auto& storage=Owned<c10::Storage>::get(obj);
+        TORCH_CHECK(storage, "Empty storage");
+        return storage;
+    }
     if (holds<Owned<at::Generator>>(obj)) return Owned<at::Generator>::get(obj);
     if (rb_obj_is_kind_of(obj, device_class)) return as_device(obj);
     if (rb_obj_is_kind_of(obj, stream)) return stream_value(obj);

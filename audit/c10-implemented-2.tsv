@@ -1,0 +1,501 @@
+id	cpp	type	ruby	binding	scope
+ca0fbaa693dc1c93fd11	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, const std::string &)	RbTorchAI::C10::AcceleratorError.new	native	location [function,file,line]; nil caller
+9d206d7186edc38ab6cf	c10::AcceleratorError::get_error_code	int32_t () const	RbTorchAI::C10::AcceleratorError#get_error_code	native	location [function,file,line]; nil caller
+63899039b56ab2e60cc6	c10::AliasInfo::AliasInfo	void (bool, const std::set<std::string> &, const std::set<std::string> &)	RbTorchAI::C10::AliasInfo.from_sets	adapter	qualified symbols
+50b36f13a1cecb8f5f11	c10::Allocator::allocate	DataPtr (size_t)	RbTorchAI::C10::Allocator#allocate	native	CPU; managed buffers; concrete shapes; typed pointers float32
+a56009cfd5e23f561e49	c10::Allocator::clone	DataPtr (const void *, std::size_t)	RbTorchAI::C10::Allocator#clone	native	CPU; managed buffers; concrete shapes; typed pointers float32
+910d20c7aae53805c111	c10::Allocator::copy_data	void (void *, const void *, std::size_t) const	RbTorchAI::C10::Allocator#copy_data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+80db837760baea80f459	c10::Allocator::is_simple_data_ptr	bool (const DataPtr &) const	RbTorchAI::C10::Allocator#is_simple_data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+c22486278631a6526cef	c10::Allocator::raw_allocate	void *(size_t)	RbTorchAI::C10::Allocator#raw_allocate	native	CPU; managed buffers; concrete shapes; typed pointers float32
+dde96feb84527c674d5a	c10::Allocator::raw_deallocate	void (void *)	RbTorchAI::C10::Allocator#raw_deallocate	native	CPU; managed buffers; concrete shapes; typed pointers float32
+cfc703dfe99c631a5b2e	c10::Allocator::raw_deleter	DeleterFnPtr () const	RbTorchAI::C10::Allocator#raw_deleter	native	CPU; managed buffers; concrete shapes; typed pointers float32
+60030dfa285631be5939	c10::Allocator::~Allocator	void ()	RbTorchAI::C10::Allocator#close	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+1556c29afb7f33fc4678	c10::Allocator::~Allocator	void () noexcept	RbTorchAI::C10::Allocator#close	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+1c7f0ec5b167bbec0451	c10::ApproximateClockToUnixTimeConverter::ApproximateClockToUnixTimeConverter	void ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter.new	native	LibTorch
+a59375525b03a1ab08d9	c10::ApproximateClockToUnixTimeConverter::makeConverter	std::function<time_t (approx_time_t)> ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter#make_converter	native	LibTorch
+ac7a946a736326a326ab	c10::ApproximateClockToUnixTimeConverter::measurePair	UnixAndApproximateTimePair ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter.measure_pair	native	LibTorch
+025af14247f125fb4349	c10::Argument::Argument	void (Argument &&) noexcept	RbTorchAI::C10::Argument.copy_from	native	LibTorch
+117efaf3f3a0da01c9bd	c10::Argument::Argument	void (std::string, TypePtr, TypePtr, std::optional<int32_t>, std::optional<IValue>, bool, std::optional<AliasInfo>)	RbTorchAI::C10::Argument.new	native	LibTorch
+fdfa009b5617b1d390cd	c10::Argument::operator=	Argument &(Argument &&)	RbTorchAI::C10::Argument#assign	native	LibTorch
+1cf6c8c96d1ce97bbe42	c10::Argument::operator=	Argument &(const Argument &)	RbTorchAI::C10::Argument#assign	native	LibTorch
+b5424a26974f89e4159a	c10::Argument::~Argument	void ()	RbTorchAI::C10::Argument#close	native	LibTorch
+f9c16beae2a1a3ce2fc7	c10::ArrayRef::ArrayRef<T>	void (const T &)	RbTorchAI::C10::ArrayRef.single	adapter	array offsets
+e7034dfec8de9bebccf4	c10::ArrayRef::ArrayRef<T>	void (const T *, const T *)	RbTorchAI::C10::ArrayRef.from_buffer	adapter	array offsets
+f012ceb9ab96ecba6b68	c10::ArrayRef::ArrayRef<T>	void (const T *, size_t)	RbTorchAI::C10::ArrayRef.from_buffer	adapter	array offsets
+c0538c8a71c5c53410f6	c10::BoxedKernel::BoxedKernel	void ()	RbTorchAI::C10::BoxedKernel.new	native	LibTorch
+cc4869342a24a1084f6d	c10::BoxedKernel::isFallthrough	bool () const	RbTorchAI::C10::BoxedKernel#is_fallthrough	native	LibTorch
+a406604591394671583d	c10::BoxedKernel::isValid	bool () const	RbTorchAI::C10::BoxedKernel#is_valid	native	LibTorch
+ae5bccb0662133504819	c10::BoxedKernel::makeAmbiguousAutogradOther	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_ambiguous_autograd_other	native	LibTorch
+98621a4a60a605e8457e	c10::BoxedKernel::makeFallthrough	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_fallthrough	native	LibTorch
+be783fe52e3cc27ee71c	c10::BoxedKernel::makeNamedNotSupported	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_named_not_supported	native	LibTorch
+26fb877f2fd5d07594b2	c10::DataPtr::DataPtr	void ()	RbTorchAI::C10::DataPtr.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+2f23ef2efa65ce0d5c71	c10::DataPtr::DataPtr	void (void *, Device)	RbTorchAI::C10::DataPtr.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+012f616c03112903aeaf	c10::DataPtr::DataPtr	void (void *, void *, DeleterFnPtr, Device)	RbTorchAI::C10::DataPtr.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+acc360ede74b9115c841	c10::DataPtr::cast_context	T *(DeleterFnPtr) const	RbTorchAI::C10::DataPtr#cast_context	native	CPU; managed buffers; concrete shapes; typed pointers float32
+08fef2f65b339dd90dfb	c10::DataPtr::clear	void ()	RbTorchAI::C10::DataPtr#clear	native	CPU; managed buffers; concrete shapes; typed pointers float32
+a75292e01f23c2cb24e0	c10::DataPtr::device	Device () const	RbTorchAI::C10::DataPtr#device	native	CPU; managed buffers; concrete shapes; typed pointers float32
+0e921caba16a8ee89301	c10::DataPtr::get	void *() const	RbTorchAI::C10::DataPtr#get	native	CPU; managed buffers; concrete shapes; typed pointers float32
+99354abfc40228dfaa98	c10::DataPtr::get_context	void *() const	RbTorchAI::C10::DataPtr#get_context	native	CPU; managed buffers; concrete shapes; typed pointers float32
+fa27b13c79db6af2bc80	c10::DataPtr::get_deleter	DeleterFnPtr () const	RbTorchAI::C10::DataPtr#get_deleter	native	CPU; managed buffers; concrete shapes; typed pointers float32
+2b3556ed73750643a5a9	c10::DataPtr::move_context	std::unique_ptr<void, DeleterFnPtr> &&()	RbTorchAI::C10::DataPtr#move_context	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+9841be2bd4f596193b97	c10::DataPtr::mutable_get	void *()	RbTorchAI::C10::DataPtr#mutable_get	native	CPU; managed buffers; concrete shapes; typed pointers float32
+65a8041ceef39c1ebf51	c10::DataPtr::operator bool	bool () const	RbTorchAI::C10::DataPtr#to_bool	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+c8f18fefebca23b806e1	c10::DataPtr::operator->	void *() const	RbTorchAI::C10::DataPtr#get	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+6c106ced43106dc2174e	c10::DataPtr::release_context	void *()	RbTorchAI::C10::DataPtr#release_context	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+c7937b3a2fd9ecc31008	c10::Dict::Dict<Key, Value>	void ()	RbTorchAI::C10::Dict.new	adapter	positions; typed collections
+44d615b144af8892dd81	c10::Dict::begin	iterator () const	RbTorchAI::C10::Dict#begin	adapter	positions; typed collections
+bb0613136cf10cadbece	c10::Dict::end	iterator () const	RbTorchAI::C10::Dict#end	adapter	positions; typed collections
+c8b2ac4cfbbdec9a33e5	c10::Dict::erase	void (iterator) const	RbTorchAI::C10::Dict#erase_at	native	iteration index
+14582fd5acf7c6ea4abe	c10::Dict::operator=	Dict<Key, Value> &(const Dict<Key, Value> &)	RbTorchAI::C10::Dict#assign	native	retag empty containers only
+6671e94b21b21b3dd411	c10::Dict::unsafeSetKeyType	void (TypePtr)	RbTorchAI::C10::Dict#unsafe_set_key_type	native	retag empty containers only
+931529ada5664697784b	c10::Dict::unsafeSetValueType	void (TypePtr)	RbTorchAI::C10::Dict#unsafe_set_value_type	native	retag empty containers only
+fe75660faa6b4a5939a7	c10::Dict::~Dict<Key, Value>	void ()	RbTorchAI::C10::Dict#close	native	retag empty containers only
+fd4642ac03e31d9f2eac	c10::DictType::get	TypePtr (const std::string &, TypePtr, TypePtr)	RbTorchAI::C10::DictType.get	native	LibTorch
+108e6449ddbd9fed9fb8	c10::DispatchKeyExtractor::checkInvariants	void (const FunctionSchema &) const	RbTorchAI::C10::DispatchKeyExtractor#check_invariants	native	CPU tensors for explicit dispatch; IValue stacks
+f7cd58378a5646b08f68	c10::DispatchKeyExtractor::deregisterSchema	void ()	RbTorchAI::C10::DispatchKeyExtractor#deregister_schema	native	CPU tensors for explicit dispatch; IValue stacks
+0379a963bd3c4e33bdfa	c10::DispatchKeyExtractor::dumpState	std::string () const	RbTorchAI::C10::DispatchKeyExtractor#dump_state	native	CPU tensors for explicit dispatch; IValue stacks
+3c7786a786ee42838fbd	c10::DispatchKeyExtractor::getDispatchKeySetBoxed	DispatchKeySet (const torch::jit::Stack *) const	RbTorchAI::C10::DispatchKeyExtractor#get_dispatch_key_set_boxed	native	CPU tensors for explicit dispatch; IValue stacks
+a13dcc1dde84a280e13e	c10::DispatchKeyExtractor::getDispatchKeySetUnboxed	DispatchKeySet (const Args &...) const	RbTorchAI::C10::DispatchKeyExtractor#get_dispatch_key_set_unboxed	native	CPU tensors for explicit dispatch; IValue stacks
+56d3623a4f1d85f88646	c10::DispatchKeyExtractor::make	DispatchKeyExtractor (const FunctionSchema &)	RbTorchAI::C10::DispatchKeyExtractor.make	native	CPU tensors for explicit dispatch; IValue stacks
+0a055e24c418fc24d0f0	c10::DispatchKeyExtractor::makeUninitialized	DispatchKeyExtractor ()	RbTorchAI::C10::DispatchKeyExtractor.make_uninitialized	native	CPU tensors for explicit dispatch; IValue stacks
+9bdfc05567a4c4975bc6	c10::DispatchKeyExtractor::registerSchema	void (const FunctionSchema &)	RbTorchAI::C10::DispatchKeyExtractor#register_schema	native	CPU tensors for explicit dispatch; IValue stacks
+a8cf168b3dce35b0eec2	c10::DispatchKeyExtractor::setOperatorHasFallthroughForKey	void (DispatchKey, bool)	RbTorchAI::C10::DispatchKeyExtractor#set_operator_has_fallthrough_for_key	native	CPU tensors for explicit dispatch; IValue stacks
+6ce0a88d639dba8ad9b0	c10::DispatchKeySet::DispatchKeySet	void (BackendComponent)	RbTorchAI::C10::DispatchKeySet.from_backend	native	LibTorch
+8dd8ffaa4ae4602c7a6c	c10::DispatchKeySet::DispatchKeySet	void (Full)	RbTorchAI::C10::DispatchKeySet.full	native	LibTorch
+29437593190598313a45	c10::DispatchKeySet::DispatchKeySet	void (FullAfter, DispatchKey)	RbTorchAI::C10::DispatchKeySet.full_after	native	LibTorch
+a70b182eb544e469b678	c10::DispatchKeySet::DispatchKeySet	void (Raw, uint64_t)	RbTorchAI::C10::DispatchKeySet.from_raw_repr	native	LibTorch
+55df559794ab9da527b6	c10::DispatchKeySet::DispatchKeySet	void (std::initializer_list<BackendComponent>)	RbTorchAI::C10::DispatchKeySet.from_backends	native	LibTorch
+beb8d1020fbc49ad1ae6	c10::DispatchKeySet::backend_bits_to_repr	uint64_t (std::initializer_list<BackendComponent>)	RbTorchAI::C10::DispatchKeySet.backend_bits_to_repr	native	LibTorch
+50dfcc4863301bdc9208	c10::DispatchKeySet::begin	iterator () const	RbTorchAI::C10::DispatchKeySet#begin	adapter	snapshot
+1831e9a1462c5002e319	c10::DispatchKeySet::end	iterator () const	RbTorchAI::C10::DispatchKeySet#end	adapter	snapshot
+851bf4dce8cf1fadb9ff	c10::DispatchKeySet::from_raw_repr	DispatchKeySet (uint64_t)	RbTorchAI::C10::DispatchKeySet.from_raw_repr	native	LibTorch
+eaa2fea58ed85b00d13d	c10::DispatchKeySet::getDispatchTableIndexForDispatchKeySet	int () const	RbTorchAI::C10::DispatchKeySet#get_dispatch_table_index_for_dispatch_key_set	native	LibTorch
+970c47e8102d890ca895	c10::DispatchKeySet::has_any	bool (DispatchKeySet) const	RbTorchAI::C10::DispatchKeySet#has_any	native	LibTorch
+4ca0c5d0aa116b5fac78	c10::DispatchKeySet::has_backend	bool (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#has_backend	native	LibTorch
+338677b164b2dad291a4	c10::DispatchKeySet::iterator::iterator	void (const uint64_t *, uint8_t, uint8_t)	RbTorchAI::C10::DispatchIterator.new	adapter	snapshot
+dd7107664ff3e877bd2f	c10::DispatchKeySet::iterator::operator!=	bool (const self_type &) const	RbTorchAI::C10::DispatchIterator#!=	adapter	snapshot
+e1f440b65b93a6228f44	c10::DispatchKeySet::iterator::operator*	DispatchKey () const	RbTorchAI::C10::DispatchIterator#deref	adapter	snapshot
+3888681083f68df3a57f	c10::DispatchKeySet::iterator::operator++	self_type &()	RbTorchAI::C10::DispatchIterator#increment	adapter	snapshot
+3b3d67b918290e60f978	c10::DispatchKeySet::iterator::operator++	self_type (int)	RbTorchAI::C10::DispatchIterator#increment	adapter	snapshot
+2aa4f910aec80a650113	c10::DispatchKeySet::iterator::operator==	bool (const self_type &) const	RbTorchAI::C10::DispatchIterator#==	adapter	snapshot
+7a1a0f00dc6866990a8f	c10::DispatchKeySet::keys_to_repr	uint64_t (std::initializer_list<DispatchKey>)	RbTorchAI::C10::DispatchKeySet.keys_to_repr	native	LibTorch
+3080f6d02d1b84a1a733	c10::DispatchKeySet::remove_backend	DispatchKeySet (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#remove_backend	native	LibTorch
+079a5fe928f5d041ebf8	c10::Dispatcher::call	Return (const TypedOperatorHandle<Return (Args...)> &, Args...) const	RbTorchAI::C10::Dispatcher#call	adapter	IValue stack
+df8c92c686bd6af54f80	c10::Dispatcher::callBoxed	void (const OperatorHandle &, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed	adapter	IValue stack
+4ec907bc27fd053b873d	c10::Dispatcher::callBoxedForDispatchKey	void (const OperatorHandle &, DispatchKey, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed_for_dispatch_key	adapter	IValue stack
+ae1607fe3f28ca05ee7a	c10::Dispatcher::checkInvariants	void () const	RbTorchAI::C10::Dispatcher#check_invariants	native	LibTorch
+2a68f845e90a746f9502	c10::Dispatcher::findDanglingImpls	std::vector<OperatorHandle> () const	RbTorchAI::C10::Dispatcher#find_dangling_impls	native	LibTorch
+d0540387439cef50b482	c10::Dispatcher::getPyStub	std::optional<std::pair<const char *, const char *>> (OperatorName)	RbTorchAI::C10::Dispatcher#get_py_stub	native	LibTorch
+04798c22c79904dfb71a	c10::Dispatcher::realSingleton	Dispatcher &()	RbTorchAI::C10::Dispatcher.real_singleton	adapter	IValue stack
+4e19f7f5ebcdda595ddc	c10::Dispatcher::redispatch	Return (const TypedOperatorHandle<Return (Args...)> &, DispatchKeySet, Args...) const	RbTorchAI::C10::Dispatcher#redispatch	adapter	IValue stack
+9aa6c2919d5146edaf4d	c10::Dispatcher::redispatchBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::C10::Dispatcher#redispatch_boxed	adapter	IValue stack
+e373258a9c8b996f23e5	c10::DynamicType::arguments	const Arguments &() const	RbTorchAI::C10::DynamicType#arguments	native	non-class descriptors
+15111601a55410555682	c10::DynamicType::~DynamicType	void () noexcept	RbTorchAI::C10::DynamicType#close	native	retag empty containers only
+82c3cf0d41e411b3ac64	c10::Error::Error	void (SourceLocation, std::string)	RbTorchAI::C10::Error.new	native	location [function,file,line]; nil caller
+9361fc0f9802402e757f	c10::Error::Error	void (const char *, const uint32_t, const char *, const std::string &, Backtrace, const void *)	RbTorchAI::C10::Error.new	native	location [function,file,line]; nil caller
+cc1530b4743d9b403635	c10::Error::Error	void (std::string, Backtrace, const void *)	RbTorchAI::C10::Error.new	native	location [function,file,line]; nil caller
+b259eb5356c71a71761e	c10::Error::add_context	void (std::string)	RbTorchAI::C10::Error#add_context	native	location [function,file,line]; nil caller
+4d7020563afe54c121c9	c10::Error::backtrace	const Backtrace &() const	RbTorchAI::C10::Error#backtrace	native	location [function,file,line]; nil caller
+284b13ff3977014fa068	c10::Error::caller	const void *() const noexcept	RbTorchAI::C10::Error#caller	native	location [function,file,line]; nil caller
+0b5e4c452beed5a579eb	c10::Error::context	const std::vector<std::string> &() const	RbTorchAI::C10::Error#context	native	location [function,file,line]; nil caller
+008c99740fae390d30c5	c10::Error::msg	const std::string &() const	RbTorchAI::C10::Error#msg	native	location [function,file,line]; nil caller
+4acd039758de5a92d401	c10::Error::what	const char *() const noexcept	RbTorchAI::C10::Error#what	native	location [function,file,line]; nil caller
+1c6ccaff9b90f1c31182	c10::Error::what_without_backtrace	const char *() const noexcept	RbTorchAI::C10::Error#what_without_backtrace	native	location [function,file,line]; nil caller
+6825697ae4fa1004c14f	c10::Event::Event	void (Event &&) noexcept	RbTorchAI::C10::Event.move	native	LibTorch
+c87dda4fe79c53c8fd4a	c10::Event::operator=	Event &(Event &&) noexcept	RbTorchAI::C10::Event#assign	native	retag empty containers only
+9208966e82ec573508ba	c10::Event::~Event	void ()	RbTorchAI::C10::Event#close	native	retag empty containers only
+5682df54ff3f8384c9e2	c10::FunctionSchema::aliasAnalysis	AliasAnalysisKind () const	RbTorchAI::C10::FunctionSchema#alias_analysis	native	CPU tensors for explicit dispatch; IValue stacks
+383903665647a4b94e5b	c10::FunctionSchema::canAliasTypeSetsAlias	bool (const std::optional<AliasTypeSet> &, const std::optional<AliasTypeSet> &) const	RbTorchAI::C10::FunctionSchema#can_alias_type_sets_alias	native	CPU tensors for explicit dispatch; IValue stacks
+fb3162afd3d2b556f1cd	c10::FunctionSchema::checkAndNormalizeInputs	void (std::vector<IValue> &, const std::unordered_map<std::string, IValue> &) const	RbTorchAI::C10::FunctionSchema#check_and_normalize_inputs	native	CPU tensors for explicit dispatch; IValue stacks
+8dba4fdc6318da1e5c40	c10::FunctionSchema::cloneWithRemappedTypes	FunctionSchema (const std::function<TypePtr (TypePtr)>) const	RbTorchAI::C10::FunctionSchema#clone_with_remapped_types	native	CPU tensors for explicit dispatch; IValue stacks
+c783ce832b086f4b0dca	c10::FunctionSchema::dump	void () const	RbTorchAI::C10::FunctionSchema#dump	native	CPU tensors for explicit dispatch; IValue stacks
+80076a3e64181808cfad	c10::FunctionSchema::findErrorInKwargs	std::string (const std::vector<std::string> &) const	RbTorchAI::C10::FunctionSchema#find_error_in_kwargs	native	CPU tensors for explicit dispatch; IValue stacks
+815c5dc003d322466a42	c10::FunctionSchema::formatTypeMismatchMsg	std::string (const Argument &, const std::string &, std::optional<size_t>, std::optional<std::string>) const	RbTorchAI::C10::FunctionSchema#format_type_mismatch_msg	native	CPU tensors for explicit dispatch; IValue stacks
+e6778ecd604494926ffc	c10::FunctionSchema::getAliasTypeSetContainedTypes	std::optional<AliasTypeSet> (const std::optional<AliasTypeSet> &) const	RbTorchAI::C10::FunctionSchema#get_alias_type_set_contained_types	native	CPU tensors for explicit dispatch; IValue stacks
+5240bab8fafd6c4f6803	c10::FunctionSchema::getCorrectList	const std::vector<Argument> &(SchemaArgType) const	RbTorchAI::C10::FunctionSchema#get_correct_list	native	CPU tensors for explicit dispatch; IValue stacks
+67e37c38403b04056182	c10::FunctionSchema::is_aliasing	bool (const c10::SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#is_aliasing	native	CPU tensors for explicit dispatch; IValue stacks
+4da4b7d4c6f2d3f396ce	c10::FunctionSchema::is_mutable	bool (const c10::SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#is_mutable	native	CPU tensors for explicit dispatch; IValue stacks
+31af064c64978e470c6e	c10::FunctionSchema::mapTypeToAliasTypeSet	std::optional<AliasTypeSet> (const TypePtr &) const	RbTorchAI::C10::FunctionSchema#map_type_to_alias_type_set	native	CPU tensors for explicit dispatch; IValue stacks
+e0e39fdf1b15aece32d5	c10::FunctionSchema::may_alias	bool (const SchemaArgument &, const SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#may_alias	native	CPU tensors for explicit dispatch; IValue stacks
+5217782477924059a259	c10::FunctionSchema::may_contain_alias	bool (const SchemaArgument &, const SchemaArgument &, bool) const	RbTorchAI::C10::FunctionSchema#may_contain_alias	native	CPU tensors for explicit dispatch; IValue stacks
+d6e7edf625009f081a8d	c10::FunctionSchema::setAliasAnalysis	void (AliasAnalysisKind)	RbTorchAI::C10::FunctionSchema#set_alias_analysis	native	CPU tensors for explicit dispatch; IValue stacks
+525430785801819941dc	c10::Future::FutureError::FutureError	void ()	RbTorchAI::C10::FutureError.new	adapter	Ruby
+e373a6996ac78af53cd0	c10::Future::FutureError::FutureError	void (std::string &&)	RbTorchAI::C10::FutureError.new	adapter	Ruby
+2b02f24b52c9ccfb05ba	c10::Future::FutureError::what	const char *() const noexcept	RbTorchAI::C10::FutureError#what	adapter	Ruby
+eca227697208fa844dee	c10::GetAllocator	Allocator *(const DeviceType &)	RbTorchAI::C10.get_allocator	native	CPU, supported primitive types
+9f4ff4e588de646b47f6	c10::Join	std::string (const std::string &, const Container &)	RbTorchAI::C10.join	native	CPU, supported primitive types
+4585f0019b92cf0ad251	c10::KernelFunction::KernelFunction	void ()	RbTorchAI::C10::KernelFunction.new	native	LibTorch
+5c259b070c604967d50b	c10::KernelFunction::_equalsBoxedAndUnboxed	bool (const KernelFunction &) const	RbTorchAI::C10::KernelFunction#_equals_boxed_and_unboxed	native	LibTorch
+de684459d5b4e936790c	c10::KernelFunction::dumpState	std::string () const	RbTorchAI::C10::KernelFunction#dump_state	native	LibTorch
+d47c11cf2792176a1c69	c10::KernelFunction::isFallthrough	bool () const	RbTorchAI::C10::KernelFunction#is_fallthrough	native	LibTorch
+254bf12704d60e6d8db7	c10::KernelFunction::isValid	bool () const	RbTorchAI::C10::KernelFunction#is_valid	native	LibTorch
+974c9534ebdc8826daa6	c10::KernelFunction::isValidSymUnboxed	bool () const	RbTorchAI::C10::KernelFunction#is_valid_sym_unboxed	native	LibTorch
+5685d0817326341dac77	c10::KernelFunction::isValidUnboxed	bool () const	RbTorchAI::C10::KernelFunction#is_valid_unboxed	native	LibTorch
+384e75e4e6bb4b23757e	c10::KernelFunction::makeAmbiguousAutogradOther	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_ambiguous_autograd_other	native	LibTorch
+2415eb03c5c29b8c6a5a	c10::KernelFunction::makeFallthrough	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_fallthrough	native	LibTorch
+8edcbc7005682035ffc4	c10::KernelFunction::makeFromBoxedKernel	KernelFunction (BoxedKernel)	RbTorchAI::C10::KernelFunction.make_from_boxed_kernel	native	LibTorch
+941f28d5ab5157ea38b7	c10::KernelFunction::makeNamedNotSupported	KernelFunction ()	RbTorchAI::C10::KernelFunction.make_named_not_supported	native	LibTorch
+1400ded246bde903e556	c10::KeyStrRepr	std::string (const KeyType &)	RbTorchAI::C10.key_str_repr	native	CPU, supported primitive types
+16bd1355119dbfa8a309	c10::KeyStrRepr	std::string (const std::string &)	RbTorchAI::C10.key_str_repr	native	CPU, supported primitive types
+f7485ee7d51ca0a02b09	c10::List::List<T>	void ()	RbTorchAI::C10::List.new	adapter	positions; typed collections
+49d2905691b237d74846	c10::List::List<T>	void (ArrayRef<T>)	RbTorchAI::C10::List.new	adapter	positions; typed collections
+db926c80a7aba437bc7e	c10::List::List<T>	void (std::initializer_list<T>)	RbTorchAI::C10::List.new	adapter	positions; typed collections
+2ec89bc2a19bac6f60d0	c10::List::begin	iterator () const	RbTorchAI::C10::List#begin	adapter	positions; typed collections
+329bc02413862587116b	c10::List::end	iterator () const	RbTorchAI::C10::List#end	adapter	positions; typed collections
+10d52cd0962c0f453328	c10::List::operator=	List<T> &(const List<T> &)	RbTorchAI::C10::List#assign	native	retag empty containers only
+b600984d29e8e4039d7a	c10::List::unsafeSetElementType	void (TypePtr)	RbTorchAI::C10::List#unsafe_set_element_type	native	retag empty containers only
+cdcd34498d1a557e4ac2	c10::List::~List<T>	void ()	RbTorchAI::C10::List#close	native	retag empty containers only
+cf9b3e164f5688b64727	c10::ListType::get	TypePtr (const std::string &, TypePtr)	RbTorchAI::C10::ListType.get	native	LibTorch
+9d73785f49fe0df98f53	c10::OperatorHandle::OperatorHandle	void (OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle.new	native	CPU tensors for explicit dispatch; IValue stacks
+469552f1f69cb1a6a068	c10::OperatorHandle::OperatorHandle	void (const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle.new	native	CPU tensors for explicit dispatch; IValue stacks
+3598ea884d55e6004bbd	c10::OperatorHandle::callBoxed	void (Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_ref	native	CPU tensors for explicit dispatch; IValue stacks
+1d8a8d3a27848ea76e02	c10::OperatorHandle::callBoxed	void (Stack *) const	RbTorchAI::C10::OperatorHandle#call_boxed	native	CPU tensors for explicit dispatch; IValue stacks
+6a488c2065bf3f3ee267	c10::OperatorHandle::callBoxedForDispatchKey	void (DispatchKey, Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_for_dispatch_key	native	CPU tensors for explicit dispatch; IValue stacks
+b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	RbTorchAI::C10::OperatorHandle#check_invariants	native	CPU tensors for explicit dispatch; IValue stacks
+c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	RbTorchAI::C10::OperatorHandle#get_tags	native	CPU tensors for explicit dispatch; IValue stacks
+0702d56f1e9a5d7e84a4	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	native	CPU tensors for explicit dispatch; IValue stacks
+c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#!=	native	CPU tensors for explicit dispatch; IValue stacks
+8a486356be32dea70d9e	c10::OperatorHandle::operator=	OperatorHandle &(OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle#assign	native	CPU tensors for explicit dispatch; IValue stacks
+e237b6943bf18424f754	c10::OperatorHandle::operator=	OperatorHandle &(const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle#assign	native	CPU tensors for explicit dispatch; IValue stacks
+9cd763980431904907bd	c10::OperatorHandle::operator==	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#==	native	CPU tensors for explicit dispatch; IValue stacks
+d0da357cdfab6f16c178	c10::OperatorHandle::redispatchBoxed	void (DispatchKeySet, Stack *) const	RbTorchAI::C10::OperatorHandle#redispatch_boxed	native	CPU tensors for explicit dispatch; IValue stacks
+e1976ec26df079f81147	c10::OperatorHandle::typed	TypedOperatorHandle<FuncType> () const	RbTorchAI::C10::OperatorHandle#typed	adapter	boxed IValue
+8411ed4e608ac7ed2861	c10::OperatorHandle::~OperatorHandle	void () noexcept	RbTorchAI::C10::OperatorHandle#close	native	CPU tensors for explicit dispatch; IValue stacks
+abdadecf6e93da22a8fd	c10::OperatorNameView::OperatorNameView	void (std::string_view, std::string_view)	RbTorchAI::C10::OperatorNameView.new	adapter	Ruby
+3ae1b5e0c80ae508424e	c10::OperatorNameView::parse	OperatorNameView (std::string_view)	RbTorchAI::C10::OperatorNameView.parse	adapter	Ruby
+d7d12607e21414d8de06	c10::OptionalArrayRef::OptionalArrayRef<T>	void (const T &) noexcept	RbTorchAI::C10::OptionalArrayRef.single	adapter	array offsets
+19e17a7c913c99e35c5a	c10::OptionalArrayRef::OptionalArrayRef<T>	void (std::in_place_t, Args &&...) noexcept	RbTorchAI::C10::OptionalArrayRef.in_place	adapter	array offsets
+0bf99b07880f87f1ae4a	c10::OptionalArrayRef::OptionalArrayRef<T>	void (std::in_place_t, std::initializer_list<U>, Args &&...)	RbTorchAI::C10::OptionalArrayRef.in_place	adapter	array offsets
+98c78a8d1856169e7090	c10::OptionalType::get	TypePtr (TypePtr)	RbTorchAI::C10::OptionalType.get	native	LibTorch
+5de1579114220c9dd0f7	c10::PrintSequence	void (std::ostream &, Iter, Iter)	RbTorchAI::C10.print_sequence	native	CPU, supported primitive types
+41116731a6d4948d32ff	c10::RWSafeLeftRightWrapper::RWSafeLeftRightWrapper<T>	void (const Args &...)	RbTorchAI::C10::RWSafeLeftRightWrapper.new	adapter	LeftRight
+1e0294320083151529fd	c10::RWSafeLeftRightWrapper::read	auto (F &&) const	RbTorchAI::C10::RWSafeLeftRightWrapper#read	adapter	LeftRight
+0ebfaa6bb8829b559f57	c10::RWSafeLeftRightWrapper::write	auto (F &&)	RbTorchAI::C10::RWSafeLeftRightWrapper#write	adapter	LeftRight
+43269718cba4b794166c	c10::RWSafeLeftRightWrapper::~RWSafeLeftRightWrapper<T>	void ()	RbTorchAI::C10::RWSafeLeftRightWrapper#close	adapter	LeftRight
+6cdbc75057b1d7e148e7	c10::Registerer::DefaultCreator	ObjectPtrType (Args...)	RbTorchAI::C10::Registerer.default_creator	adapter	Registry
+b6d872124b8a14dd8420	c10::Registerer::Registerer<SrcType, ObjectPtrType, Args...>	void (const SrcType &, Registry<SrcType, ObjectPtrType, Args...> *, typename Registry<SrcType, ObjectPtrType, Args...>::Creator, const std::string &)	RbTorchAI::C10::Registerer.new	adapter	Registry
+571cd2b65a3b95aa9e79	c10::Registerer::Registerer<SrcType, ObjectPtrType, Args...>	void (const SrcType &, const RegistryPriority, Registry<SrcType, ObjectPtrType, Args...> *, typename Registry<SrcType, ObjectPtrType, Args...>::Creator, const std::string &)	RbTorchAI::C10::Registerer.new	adapter	Registry
+ce68798344344f846000	c10::RegistrationHandleRAII::RegistrationHandleRAII	void (RegistrationHandleRAII &&) noexcept	RbTorchAI::C10::RegistrationHandleRAII.new	adapter	explicit close
+bd10a35bd841813ced5d	c10::RegistrationHandleRAII::RegistrationHandleRAII	void (std::function<void ()>)	RbTorchAI::C10::RegistrationHandleRAII.new	adapter	explicit close
+be48d2d58b0b2a03e347	c10::RegistrationHandleRAII::operator=	RegistrationHandleRAII &(RegistrationHandleRAII &&) noexcept	RbTorchAI::C10::RegistrationHandleRAII#assign	adapter	explicit close
+eb47d7df8f0065bfb446	c10::RegistrationHandleRAII::~RegistrationHandleRAII	void ()	RbTorchAI::C10::RegistrationHandleRAII#close	adapter	explicit close
+2790062bfdce3d8d4e8a	c10::ReplaceAll	size_t (std::string &, std::string_view, std::string_view)	RbTorchAI::C10.replace_all	native	CPU, supported primitive types
+defb693404e64a336cb3	c10::SchemaArgument::SchemaArgument	void (SchemaArgType, size_t)	RbTorchAI::C10::SchemaArgument.new	native	LibTorch
+636999af81808cd201a7	c10::SchemaArgument::operator==	bool (const SchemaArgument &) const	RbTorchAI::C10::SchemaArgument#==	native	LibTorch
+12d7da9a53d067189132	c10::Storage::Storage	void ()	RbTorchAI::C10::Storage.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+23ca7d4620f5a5982396	c10::Storage::Storage	void (c10::intrusive_ptr<StorageImpl>)	RbTorchAI::C10::Storage.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3582e4354ff2d8aa6384	c10::Storage::Storage	void (use_byte_size_t, const SymInt &, Allocator *, bool)	RbTorchAI::C10::Storage.new	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+6e44e3955452ad1ec906	c10::Storage::Storage	void (use_byte_size_t, size_t, at::DataPtr, at::Allocator *, bool)	RbTorchAI::C10::Storage.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+5ce3d5dd21525c1ac5a8	c10::Storage::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	RbTorchAI::C10::Storage#unique_storage_share_external_pointer	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+540a20db8142723803a7	c10::Storage::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	RbTorchAI::C10::Storage#unique_storage_share_external_pointer	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+68ed4aabce0db762eb26	c10::Storage::allocator	at::Allocator *() const	RbTorchAI::C10::Storage#allocator	native	CPU; managed buffers; concrete shapes; typed pointers float32
+d20ef2a645d253286fc5	c10::Storage::data_ptr	const at::DataPtr &() const	RbTorchAI::C10::Storage#data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+c0dd4c6b6ab5ef3be1e8	c10::Storage::mutable_data	void *() const	RbTorchAI::C10::Storage#mutable_data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+8b2e6136666f9e3b7966	c10::Storage::mutable_data_ptr	at::DataPtr &() const	RbTorchAI::C10::Storage#mutable_data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+c064992a3ac4121c42cd	c10::Storage::reset_legacy	void ()	RbTorchAI::C10::Storage#reset_legacy	native	CPU; managed buffers; concrete shapes; typed pointers float32
+56534af830086c569550	c10::Storage::set_data_ptr	at::DataPtr (at::DataPtr &&) const	RbTorchAI::C10::Storage#set_data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+22b6f25d365825421081	c10::Storage::set_data_ptr_noswap	void (at::DataPtr &&) const	RbTorchAI::C10::Storage#set_data_ptr_noswap	native	CPU; managed buffers; concrete shapes; typed pointers float32
+cb6aac7dfd041590e33b	c10::Storage::set_nbytes	void (c10::SymInt) const	RbTorchAI::C10::Storage#set_nbytes	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+68fb7d9bdb47b7c7503f	c10::Storage::set_nbytes	void (size_t) const	RbTorchAI::C10::Storage#set_nbytes	native	CPU; managed buffers; concrete shapes; typed pointers float32
+31c4795fee906ae7ff12	c10::Storage::unsafeGetStorageImpl	StorageImpl *() const noexcept	RbTorchAI::C10::Storage#unsafe_get_storage_impl	native	CPU; managed buffers; concrete shapes; typed pointers float32
+c49e87be911ed110371f	c10::Storage::unsafeReleaseStorageImpl	StorageImpl *()	RbTorchAI::C10::Storage#unsafe_release_storage_impl	native	CPU; managed buffers; concrete shapes; typed pointers float32
+8ec1c5d63fe397c397e4	c10::StorageImpl::StorageImpl	void (use_byte_size_t, SymInt, at::DataPtr, at::Allocator *, bool)	RbTorchAI::C10::StorageImpl.new	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+f920167fda03f52bb89f	c10::StorageImpl::StorageImpl	void (use_byte_size_t, const SymInt &, at::Allocator *, bool)	RbTorchAI::C10::StorageImpl.new	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+920ca820b86ad46dc067	c10::StorageImpl::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+404c3ffb6c44c452c9d5	c10::StorageImpl::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+eed80fc9add60988a241	c10::StorageImpl::allocator	at::Allocator *()	RbTorchAI::C10::StorageImpl#allocator	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3b29ac428455599e4791	c10::StorageImpl::allocator	const at::Allocator *() const	RbTorchAI::C10::StorageImpl#allocator	native	CPU; managed buffers; concrete shapes; typed pointers float32
+bb11af6a3b6146c8401d	c10::StorageImpl::data_ptr	const at::DataPtr &() const	RbTorchAI::C10::StorageImpl#data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+90d1924df40dc132a32a	c10::StorageImpl::mutable_data	void *()	RbTorchAI::C10::StorageImpl#mutable_data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+2e7913baf73c6acc95b8	c10::StorageImpl::mutable_data_ptr	at::DataPtr &()	RbTorchAI::C10::StorageImpl#mutable_data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+66184a02d755563ca9a9	c10::StorageImpl::received_cuda	bool ()	RbTorchAI::C10::StorageImpl#received_cuda	native	CPU; managed buffers; concrete shapes; typed pointers float32
+e778787ae0700e83a85d	c10::StorageImpl::release_data_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::StorageImpl#release_data_and_set_meta_custom_data_ptr_error_msg_	native	CPU; managed buffers; concrete shapes; typed pointers float32
+35bc85a39f9e0cdeba2e	c10::StorageImpl::release_resources	void ()	RbTorchAI::C10::StorageImpl#release_resources	native	CPU; managed buffers; concrete shapes; typed pointers float32
+066ec58bb8850540d1ca	c10::StorageImpl::reset	void ()	RbTorchAI::C10::StorageImpl#reset	native	CPU; managed buffers; concrete shapes; typed pointers float32
+9d17cc98da84a8205400	c10::StorageImpl::set_allocator	void (at::Allocator *)	RbTorchAI::C10::StorageImpl#set_allocator	native	CPU; managed buffers; concrete shapes; typed pointers float32
+1aec9c662a8e892b8322	c10::StorageImpl::set_data_ptr	at::DataPtr (at::DataPtr &&)	RbTorchAI::C10::StorageImpl#set_data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+d43e8595a39442ea3906	c10::StorageImpl::set_data_ptr_noswap	void (at::DataPtr &&)	RbTorchAI::C10::StorageImpl#set_data_ptr_noswap	native	CPU; managed buffers; concrete shapes; typed pointers float32
+cf4b6fa3b18bffc0bef8	c10::StorageImpl::set_nbytes	void (c10::SymInt)	RbTorchAI::C10::StorageImpl#set_nbytes	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+4743e8647e0f17145691	c10::StorageImpl::set_nbytes	void (size_t)	RbTorchAI::C10::StorageImpl#set_nbytes	native	CPU; managed buffers; concrete shapes; typed pointers float32
+6c66c91122dacddb5012	c10::StorageImpl::set_received_cuda	void (bool)	RbTorchAI::C10::StorageImpl#set_received_cuda	native	CPU; managed buffers; concrete shapes; typed pointers float32
+78ccd8d4a9c9d861b4b4	c10::StorageImpl::set_resizable	void (bool)	RbTorchAI::C10::StorageImpl#set_resizable	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3ba1085bf5bb43a1ac58	c10::StorageImpl::set_throw_on_mutable_data_ptr	void ()	RbTorchAI::C10::StorageImpl#set_throw_on_mutable_data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3cbfc8ea7c84b5819db5	c10::StorageImpl::set_warn_deprecated_on_mutable_data_ptr	void ()	RbTorchAI::C10::StorageImpl#set_warn_deprecated_on_mutable_data_ptr	native	CPU; managed buffers; concrete shapes; typed pointers float32
+7748c1af02e3c002f4e1	c10::StorageImpl::throw_data_ptr_access_error	void () const	RbTorchAI::C10::StorageImpl#throw_data_ptr_access_error	native	CPU; managed buffers; concrete shapes; typed pointers float32
+529346d57bd27a5d8c10	c10::StorageImpl::unsafe_set_nbytes	void (size_t)	RbTorchAI::C10::StorageImpl#unsafe_set_nbytes	native	CPU; managed buffers; concrete shapes; typed pointers float32
+ec731928036010264adc	c10::StorageImpl::~StorageImpl	void () noexcept	RbTorchAI::C10::StorageImpl#close	native	CPU; managed buffers; concrete shapes; typed pointers float32
+d08b8daa41d33f6b23ce	c10::Stride::Stride	void ()	RbTorchAI::C10::Stride.new	native	LibTorch
+ea66363d4f8016311e00	c10::Stride::Stride	void () noexcept	RbTorchAI::C10::Stride.new	native	LibTorch
+de26722441d311be93d0	c10::Stride::Stride	void (const std::optional<size_t> &, std::optional<bool>, const std::optional<size_t> &)	RbTorchAI::C10::Stride.new	native	LibTorch
+16c2879aa533b93aa390	c10::Stride::isComplete	bool () const	RbTorchAI::C10::Stride#is_complete	native	LibTorch
+fe53ac34ab26ca722848	c10::Stride::operator==	bool (const Stride &) const	RbTorchAI::C10::Stride#==	native	LibTorch
+304a71661dd7bbe84501	c10::SymInt::operator=	SymInt &(SymInt &&) noexcept	RbTorchAI::C10::SymInt#assign	native	retag empty containers only
+ad6ac77a92ba5cd0c8ff	c10::SymInt::operator=	SymInt &(const SymInt &)	RbTorchAI::C10::SymInt#assign	native	retag empty containers only
+f22990b78d04ac7be31a	c10::SymInt::~SymInt	void () noexcept	RbTorchAI::C10::SymInt#close	native	retag empty containers only
+574e8b51e41904017350	c10::SymbolicShape::dump	void () const	RbTorchAI::C10::SymbolicShape#dump	native	LibTorch
+b1a5709eec4c095935d7	c10::TensorImpl::FreeMemory	void ()	RbTorchAI::C10::TensorImpl#free_memory	native	CPU; managed buffers; concrete shapes; typed pointers float32
+83cf7d5acf964c914417	c10::TensorImpl::Reshape	void (const std::vector<int64_t> &)	RbTorchAI::C10::TensorImpl#reshape	native	CPU; managed buffers; concrete shapes; typed pointers float32
+fbe9c60a694605970475	c10::TensorImpl::Resize	void (Ts...)	RbTorchAI::C10::TensorImpl#resize	native	CPU; managed buffers; concrete shapes; typed pointers float32
+8a734d0e8bfd0f024285	c10::TensorImpl::Resize	void (const std::vector<T> &)	RbTorchAI::C10::TensorImpl#resize	native	CPU; managed buffers; concrete shapes; typed pointers float32
+325df879d9deb6a06235	c10::TensorImpl::ShareData	void (const TensorImpl &)	RbTorchAI::C10::TensorImpl#share_data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3728282e060fbe28abe9	c10::TensorImpl::TensorImpl	void (DispatchKey, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+4aed590d1ebf0ad0b77f	c10::TensorImpl::TensorImpl	void (DispatchKeySet, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3ecc540a0c6f9e7bc3e7	c10::TensorImpl::TensorImpl	void (ImplType, Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+79d5a0b2535ada6ef1d1	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKey, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+4c0dfdd69590b793f692	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	native	CPU; managed buffers; concrete shapes; typed pointers float32
+ef0ff2852e9a6470290d	c10::TensorImpl::_generic_sizes	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_sizes	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+d80d4d42e38c4da343ee	c10::TensorImpl::_generic_sizes	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_sizes	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+7510cfc37683527e7c97	c10::TensorImpl::_generic_storage_offset	c10::SymInt (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_storage_offset	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+9ea52558a0933fcec63c	c10::TensorImpl::_generic_storage_offset	int64_t (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_storage_offset	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+879209db3872ebc3a838	c10::TensorImpl::_generic_strides	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_strides	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+7ab9c93dcfd13ba5fe66	c10::TensorImpl::_generic_strides	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_strides	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+0594551f836736a2fc48	c10::TensorImpl::_set_conj	void (bool)	RbTorchAI::C10::TensorImpl#_set_conj	native	CPU; managed buffers; concrete shapes; typed pointers float32
+6cf3d7a17930037b2bb5	c10::TensorImpl::_set_neg	void (bool)	RbTorchAI::C10::TensorImpl#_set_neg	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3373539713026dd2ba7a	c10::TensorImpl::_set_zero	void (bool)	RbTorchAI::C10::TensorImpl#_set_zero	native	CPU; managed buffers; concrete shapes; typed pointers float32
+c2ddf069788771c6284b	c10::TensorImpl::autograd_meta	c10::AutogradMetaInterface *() const	RbTorchAI::C10::TensorImpl#autograd_meta	native	CPU; managed buffers; concrete shapes; typed pointers float32
+0feb40bf1fdbeea56f81	c10::TensorImpl::bump_version	void ()	RbTorchAI::C10::TensorImpl#bump_version	native	CPU; managed buffers; concrete shapes; typed pointers float32
+83435fdbfe4dd045fde2	c10::TensorImpl::data	const void *() const	RbTorchAI::C10::TensorImpl#data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+fcdda1f649e224aebba8	c10::TensorImpl::data_dtype_initialized	const T *() const	RbTorchAI::C10::TensorImpl#data_dtype_initialized	native	CPU; managed buffers; concrete shapes; typed pointers float32
+89506abf860ef9068ab6	c10::TensorImpl::data_ptr_impl	const T *() const	RbTorchAI::C10::TensorImpl#data_ptr_impl	native	CPU; managed buffers; concrete shapes; typed pointers float32
+85687bc0cb6be349ed60	c10::TensorImpl::dtype	const caffe2::TypeMeta () const	RbTorchAI::C10::TensorImpl#dtype	native	CPU; managed buffers; concrete shapes; typed pointers float32
+1b8ac808645e42bd3e34	c10::TensorImpl::empty_tensor_restride	void (MemoryFormat)	RbTorchAI::C10::TensorImpl#empty_tensor_restride	native	CPU; managed buffers; concrete shapes; typed pointers float32
+cb7c2f3245471d5ef72b	c10::TensorImpl::empty_tensor_restride_symint	void (MemoryFormat)	RbTorchAI::C10::TensorImpl#empty_tensor_restride_symint	native	CPU; managed buffers; concrete shapes; typed pointers float32
+93d0f630882ad8aacddd	c10::TensorImpl::generic_set_sizes_contiguous	void (c10::IntArrayRef)	RbTorchAI::C10::TensorImpl#generic_set_sizes_contiguous	native	CPU; managed buffers; concrete shapes; typed pointers float32
+b1de6e087eb0cccfda3d	c10::TensorImpl::generic_set_sizes_contiguous	void (c10::SymIntArrayRef)	RbTorchAI::C10::TensorImpl#generic_set_sizes_contiguous	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+5a6f0848cdffa9916698	c10::TensorImpl::generic_sizes	ArrayRef<T> ()	RbTorchAI::C10::TensorImpl#generic_sizes	native	CPU; managed buffers; concrete shapes; typed pointers float32
+a155259fda75dde2227b	c10::TensorImpl::generic_storage_offset	T ()	RbTorchAI::C10::TensorImpl#generic_storage_offset	native	CPU; managed buffers; concrete shapes; typed pointers float32
+b4927257e48ab5886939	c10::TensorImpl::generic_strides	ArrayRef<T> ()	RbTorchAI::C10::TensorImpl#generic_strides	native	CPU; managed buffers; concrete shapes; typed pointers float32
+b6cdcd8d99e17a9e4a81	c10::TensorImpl::get_backend_meta	c10::BackendMeta *()	RbTorchAI::C10::TensorImpl#get_backend_meta	native	CPU; managed buffers; concrete shapes; typed pointers float32
+08a3889ce6c9f68a9991	c10::TensorImpl::grad	const at::Tensor &() const	RbTorchAI::C10::TensorImpl#grad	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3418c6677f7e86e4d382	c10::TensorImpl::has_compatible_shallow_copy_type	bool (DispatchKeySet)	RbTorchAI::C10::TensorImpl#has_compatible_shallow_copy_type	native	CPU; managed buffers; concrete shapes; typed pointers float32
+cdd6048e26798bda0a96	c10::TensorImpl::layout	Layout () const	RbTorchAI::C10::TensorImpl#layout	native	CPU; managed buffers; concrete shapes; typed pointers float32
+c1c3f17ccbec7c634642	c10::TensorImpl::mutable_data	T *()	RbTorchAI::C10::TensorImpl#mutable_float_data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+ceb48e390d2b0e4c64e2	c10::TensorImpl::mutable_data	void *()	RbTorchAI::C10::TensorImpl#mutable_data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+7fe0675f1a9c7d2cab0e	c10::TensorImpl::mutable_data_dtype_initialized	T *()	RbTorchAI::C10::TensorImpl#mutable_data_dtype_initialized	native	CPU; managed buffers; concrete shapes; typed pointers float32
+b341156918afd54864ec	c10::TensorImpl::mutable_data_ptr_impl	T *()	RbTorchAI::C10::TensorImpl#mutable_data_ptr_impl	native	CPU; managed buffers; concrete shapes; typed pointers float32
+e52c0736b66ce74d32b2	c10::TensorImpl::mutable_grad	at::Tensor &()	RbTorchAI::C10::TensorImpl#mutable_grad	native	CPU; managed buffers; concrete shapes; typed pointers float32
+42a0ab1bc0da8a7c9150	c10::TensorImpl::named_tensor_meta	c10::NamedTensorMetaInterface *()	RbTorchAI::C10::TensorImpl#named_tensor_meta	native	CPU; managed buffers; concrete shapes; typed pointers float32
+602c6606e3af43ded157	c10::TensorImpl::named_tensor_meta	const c10::NamedTensorMetaInterface *() const	RbTorchAI::C10::TensorImpl#named_tensor_meta	native	CPU; managed buffers; concrete shapes; typed pointers float32
+4ee94e636379b07ece7c	c10::TensorImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::TensorImpl#pyobj_slot	native	CPU; managed buffers; concrete shapes; typed pointers float32
+a7f8125c2b64b6a85648	c10::TensorImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::TensorImpl#pyobj_slot	native	CPU; managed buffers; concrete shapes; typed pointers float32
+abcf320f2746d0bf264e	c10::TensorImpl::raw_mutable_data	void *(const caffe2::TypeMeta &)	RbTorchAI::C10::TensorImpl#raw_mutable_data	native	CPU; managed buffers; concrete shapes; typed pointers float32
+039dbfffa886191ddf0d	c10::TensorImpl::remove_autograd_key	void ()	RbTorchAI::C10::TensorImpl#remove_autograd_key	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3c70846d5b887ea835a9	c10::TensorImpl::set_allow_tensor_metadata_change	void (bool)	RbTorchAI::C10::TensorImpl#set_allow_tensor_metadata_change	native	CPU; managed buffers; concrete shapes; typed pointers float32
+7602752b78be49452330	c10::TensorImpl::set_requires_grad	void (bool)	RbTorchAI::C10::TensorImpl#set_requires_grad	native	CPU; managed buffers; concrete shapes; typed pointers float32
+9dc05b9786d17c99aa72	c10::TensorImpl::set_size	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_size	native	CPU; managed buffers; concrete shapes; typed pointers float32
+71ec7865f3188857a6d5	c10::TensorImpl::set_sizes_and_strides	void (IntArrayRef, IntArrayRef, std::optional<int64_t>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	native	CPU; managed buffers; concrete shapes; typed pointers float32
+a65631f5c82426686b68	c10::TensorImpl::set_sizes_and_strides	void (c10::SymIntArrayRef, c10::SymIntArrayRef, std::optional<c10::SymInt>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+62fba62ca55730abd389	c10::TensorImpl::set_sizes_contiguous	void (IntArrayRef)	RbTorchAI::C10::TensorImpl#set_sizes_contiguous	native	CPU; managed buffers; concrete shapes; typed pointers float32
+3cc1a4b138280bee7798	c10::TensorImpl::set_storage_access_should_throw	void ()	RbTorchAI::C10::TensorImpl#set_storage_access_should_throw	native	CPU; managed buffers; concrete shapes; typed pointers float32
+e7b71af9742c04420ae4	c10::TensorImpl::set_storage_offset	void (int64_t)	RbTorchAI::C10::TensorImpl#set_storage_offset	native	CPU; managed buffers; concrete shapes; typed pointers float32
+2eb258571b1e71b4a9f6	c10::TensorImpl::set_stride	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_stride	native	CPU; managed buffers; concrete shapes; typed pointers float32
+5807c6155e95e5b0c699	c10::TensorImpl::set_version_counter	void (c10::VariableVersion &&)	RbTorchAI::C10::TensorImpl#set_version_counter	native	CPU; managed buffers; concrete shapes; typed pointers float32
+544172db49d21a481f3b	c10::TensorImpl::set_version_counter	void (const c10::VariableVersion &)	RbTorchAI::C10::TensorImpl#set_version_counter	native	CPU; managed buffers; concrete shapes; typed pointers float32
+d99ff98571d2c6c3758f	c10::TensorImpl::set_wrapped_number	void (bool)	RbTorchAI::C10::TensorImpl#set_wrapped_number	native	CPU; managed buffers; concrete shapes; typed pointers float32
+b5d14b0e9b3caafa63aa	c10::TensorImpl::shallow_copy_and_detach	c10::intrusive_ptr<TensorImpl> (c10::VariableVersion &&, bool) const	RbTorchAI::C10::TensorImpl#shallow_copy_and_detach	native	CPU; managed buffers; concrete shapes; typed pointers float32
+6d61b5c433b0440daaf8	c10::TensorImpl::shallow_copy_and_detach	c10::intrusive_ptr<TensorImpl> (const c10::VariableVersion &, bool) const	RbTorchAI::C10::TensorImpl#shallow_copy_and_detach	native	CPU; managed buffers; concrete shapes; typed pointers float32
+178f20f90a3a8dd30da0	c10::TensorImpl::shallow_copy_from	void (const c10::intrusive_ptr<TensorImpl> &)	RbTorchAI::C10::TensorImpl#shallow_copy_from	native	CPU; managed buffers; concrete shapes; typed pointers float32
+05b2a4c5b052ed537996	c10::TensorImpl::sizes_and_strides	const impl::SizesAndStrides &()	RbTorchAI::C10::TensorImpl#sizes_and_strides	native	CPU; managed buffers; concrete shapes; typed pointers float32
+44747af8e9f1f37ddc87	c10::TensorImpl::unsafe_storage	const Storage &() const	RbTorchAI::C10::TensorImpl#unsafe_storage	native	CPU; managed buffers; concrete shapes; typed pointers float32
+42d8fbb6a333f3af719a	c10::TensorImpl::version_counter	const c10::VariableVersion &() const noexcept	RbTorchAI::C10::TensorImpl#version_counter	native	CPU; managed buffers; concrete shapes; typed pointers float32
+d79b4dbac665be372255	c10::TensorImpl::~TensorImpl	void () noexcept	RbTorchAI::C10::TensorImpl#close	native	CPU; managed buffers; concrete shapes; typed pointers float32
+1db53a366a652c692e60	c10::TensorType::contiguousStridesOf	std::vector<int64_t> (at::IntArrayRef, at::MemoryFormat)	RbTorchAI::C10::TensorType.contiguous_strides_of	native	LibTorch
+3e71880dc0cca57702b3	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, SymbolicShape, VaryingShape<Stride>, std::optional<bool>, std::optional<bool>)	RbTorchAI::C10::TensorType.from_metadata	native	LibTorch
+5a35ae45213cd55c4cd2	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, const VaryingShape<int64_t> &, const VaryingShape<int64_t> &, std::optional<bool>, std::optional<bool>, bool)	RbTorchAI::C10::TensorType.from_metadata	native	LibTorch
+790faac034332fbe8903	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, std::optional<size_t>, std::optional<bool>)	RbTorchAI::C10::TensorType.from_metadata	native	LibTorch
+27dec675d14c80a2a6eb	c10::TensorType::createContiguous	TensorTypePtr (at::ScalarType, at::Device, at::IntArrayRef)	RbTorchAI::C10::TensorType.create_contiguous	native	LibTorch
+15ed74de57b1fe66c1cb	c10::TensorType::fromBoolType	TypePtr ()	RbTorchAI::C10::TensorType.from_bool_type	native	LibTorch
+9241774c5b8315c82c5d	c10::TensorType::fromNumberType	TypePtr (const Type &)	RbTorchAI::C10::TensorType.from_number_type	native	LibTorch
+0c002e14cf86fa7f3e81	c10::TensorType::merge	TensorTypePtr (const TensorType &, bool) const	RbTorchAI::C10::TensorType#merge	native	LibTorch
+6661f78aa822484a43a5	c10::TensorType::scalarType	const std::optional<at::ScalarType> &() const	RbTorchAI::C10::TensorType#scalar_type	native	LibTorch
+2a3183eb29234e1ecf30	c10::TensorType::stride_properties	const VaryingShape<Stride> &() const	RbTorchAI::C10::TensorType#stride_properties	native	LibTorch
+c992f143e17c243bab31	c10::TensorType::withSizes	TensorTypePtr (at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes	native	LibTorch
+09e9819b86242a6af71a	c10::TensorType::withSizesStrides	TensorTypePtr (at::IntArrayRef, at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes_strides	native	LibTorch
+6c37c9e2e4a6e77a6820	c10::TensorType::withStrides	TensorTypePtr (VaryingShape<Stride>) const	RbTorchAI::C10::TensorType#with_strides	native	LibTorch
+5a36c1dafacc9db4b25e	c10::ToVectorint64_t	std::vector<int64_t> (const ArrayRef<int> &)	RbTorchAI::C10.to_vector_int64	adapter	concrete SymInt, Ruby arrays and positions
+9a14ccab072d64f4c8dd	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named	native	LibTorch
+7ba50898f80835f21ee4	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &, std::vector<IValue> &)	RbTorchAI::C10::TupleType.create_named	native	LibTorch
+e097090205e75bdff289	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string_view> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named_views	native	LibTorch
+c1f31b642df16018a81c	c10::TupleType::names	std::optional<std::vector<std::string_view>> () const	RbTorchAI::C10::TupleType#names	native	LibTorch
+802e29f55a1fc8b89d0d	c10::TupleType::schema	const std::shared_ptr<FunctionSchema> &() const	RbTorchAI::C10::TupleType#schema	native	LibTorch
+ab3c30fcaa243d1a1756	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	native	int, list, tuple, named variable; dynamic flag
+f3f224c1c20a91735464	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	native	int, list, tuple, named variable; dynamic flag
+cb1d223c85a2bafbf988	c10::TypeFactoryBase::create	c10::DynamicTypePtr (TypePtr, Args &&...)	RbTorchAI::C10::TypeFactoryBase.create	adapter	DynamicType.create for int, list, tuple, named variable
+7bc2e33ded44090f6443	c10::TypeFactoryBase::create	c10::DynamicTypePtr (const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create	adapter	DynamicType.create for int, list, tuple, named variable
+401b0caa5a685a68973c	c10::TypeFactoryBase::create	c10::TypePtr (TypePtr, Args &&...)	RbTorchAI::C10::TypeFactoryBase.create	native	int, list, tuple, named variable; dynamic flag
+8cf46bb4ad696dbd01f4	c10::TypeFactoryBase::create	c10::TypePtr (std::vector<c10::TypePtr>)	RbTorchAI::C10::TypeFactoryBase.create	native	int, list, tuple, named variable; dynamic flag
+804ccaf76399d0c5bf88	c10::TypeFactoryBase::createNamed	c10::DynamicTypePtr (const std::string &)	RbTorchAI::C10::TypeFactoryBase.create_named	adapter	DynamicType.create for int, list, tuple, named variable
+6e2f646669e4fdded0c1	c10::TypeFactoryBase::createNamed	c10::TypePtr (const std::string &)	RbTorchAI::C10::TypeFactoryBase.create_named	native	int, list, tuple, named variable; dynamic flag
+a1512f4a43a1e705b86c	c10::TypeFactoryBase::createNamedTuple	c10::DynamicTypePtr (const std::string &, const std::vector<std::string_view> &, const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_named_tuple	adapter	DynamicType.create for int, list, tuple, named variable
+0f4bbbd41315e9c54a66	c10::TypeFactoryBase::createNamedTuple	c10::TypePtr (const std::string &, const std::vector<std::string_view> &, const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_named_tuple	native	int, list, tuple, named variable; dynamic flag
+e12da212c065ff9f91eb	c10::TypeFactoryBase::get	c10::TypePtr ()	RbTorchAI::C10::TypeFactoryBase.get	native	int, list, tuple, named variable; dynamic flag
+4c44b3a9ba039fce8b70	c10::TypeFactoryBase::get	decltype(auto) ()	RbTorchAI::C10::TypeFactoryBase.get	adapter	DynamicType.create for int, list, tuple, named variable
+f71899c11b37ebdf2ddd	c10::TypedOperatorHandle::TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)>	void (TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &&) noexcept	RbTorchAI::C10::TypedOperatorHandle.new	adapter	boxed IValue
+490b70efd4710565b5e4	c10::TypedOperatorHandle::TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)>	void (const TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &)	RbTorchAI::C10::TypedOperatorHandle.new	adapter	boxed IValue
+3e4e84b8032670418b9f	c10::TypedOperatorHandle::call	Return (Args...) const	RbTorchAI::C10::TypedOperatorHandle#call	adapter	boxed IValue
+01337a1bb335cafc20a1	c10::TypedOperatorHandle::operator=	TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &(TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &&) noexcept	RbTorchAI::C10::TypedOperatorHandle#assign	adapter	boxed IValue
+53ed968d1bfc8c389267	c10::TypedOperatorHandle::operator=	TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &(const TypedOperatorHandle<type-parameter-0-0 (type-parameter-0-1...)> &)	RbTorchAI::C10::TypedOperatorHandle#assign	adapter	boxed IValue
+6ddfd296c472b473ac0d	c10::TypedOperatorHandle::redispatch	Return (DispatchKeySet, Args...) const	RbTorchAI::C10::TypedOperatorHandle#redispatch	adapter	boxed IValue
+e2b5f2d16fce6cb6b11b	c10::UnionType::subtractTypeSet	std::optional<TypePtr> (std::vector<TypePtr> &) const	RbTorchAI::C10::UnionType#subtract_type_set	native	LibTorch
+7ea50ab3d249b2c4d9a7	c10::Warning::Warning	void (warning_variant_t, SourceLocation, ::c10::detail::CompileTimeEmptyString, bool)	RbTorchAI::C10::Warning.new	native	location [function,file,line]; nil caller
+c11b8c1b410922d98504	c10::Warning::Warning	void (warning_variant_t, SourceLocation, const char *, bool)	RbTorchAI::C10::Warning.new	native	location [function,file,line]; nil caller
+a8fea2047469d1e8377a	c10::Warning::Warning	void (warning_variant_t, const SourceLocation &, std::string, bool)	RbTorchAI::C10::Warning.new	native	location [function,file,line]; nil caller
+caeca333144992a0410f	c10::Warning::msg	const std::string &() const	RbTorchAI::C10::Warning#msg	native	location [function,file,line]; nil caller
+f76d46d1f272a8b733c4	c10::Warning::source_location	const SourceLocation &() const	RbTorchAI::C10::Warning#source_location	native	location [function,file,line]; nil caller
+61c2b03bdcd58af56116	c10::Warning::type	warning_variant_t () const	RbTorchAI::C10::Warning#type	native	location [function,file,line]; nil caller
+47bd0dac4a39f07642d3	c10::Warning::verbatim	bool () const	RbTorchAI::C10::Warning#verbatim	native	location [function,file,line]; nil caller
+17eb28b0e647294d5ed2	c10::WarningUtils::WarnAlways::WarnAlways	void (bool)	RbTorchAI::C10::WarnAlways.new	native	LibTorch
+dbb0fbfd6c1a76645405	c10::WarningUtils::WarnAlways::~WarnAlways	void ()	RbTorchAI::C10::WarnAlways#close	native	LibTorch
+b6bd75fea08248ed23a3	c10::WarningUtils::get_warnAlways	bool () noexcept(true)	RbTorchAI::C10.get_warn_always	native	LibTorch
+d9342e7ffc3002444ff9	c10::WarningUtils::set_warnAlways	void (bool) noexcept(true)	RbTorchAI::C10.set_warn_always	native	LibTorch
+ca519ebb2b625ce54e9e	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(std::hash<T>()(o) , type_if_not_enum<T, size_t>())	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+34ce9ec77e02168c56bf	c10::_hash_detail::dispatch_hash	std::enable_if_t<std::is_enum_v<T>, size_t> (const T &)	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+9ebc61eb1d45294bcc9c	c10::_hash_detail::simple_get_hash	size_t (const T &)	RbTorchAI::C10.simple_get_hash	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+c5187bf9ad3003aeed8e	c10::asIntArrayRefSlow	at::IntArrayRef (c10::SymIntArrayRef, const char *, int64_t)	RbTorchAI::C10.as_int_array_ref_slow	adapter	concrete SymInt, Ruby arrays and positions
+e8f5a8c6decc44e37ca9	c10::asIntArrayRefSlowAlloc	c10::DimVector (c10::SymIntArrayRef, const char *, int64_t)	RbTorchAI::C10.as_int_array_ref_slow_alloc	adapter	concrete SymInt, Ruby arrays and positions
+384eaea8f188aa26addd	c10::asIntArrayRefSlowOpt	std::optional<at::IntArrayRef> (c10::SymIntArrayRef)	RbTorchAI::C10.as_int_array_ref_slow_opt	adapter	concrete SymInt, Ruby arrays and positions
+291ca93cc2a9958038c7	c10::asIntArrayRefUnchecked	at::IntArrayRef (c10::SymIntArrayRef)	RbTorchAI::C10.as_int_array_ref_unchecked	adapter	concrete SymInt, Ruby arrays and positions
+12cce68f9ae3a57a49be	c10::backendToDeviceType	DeviceType (Backend)	RbTorchAI::C10.backend_to_device_type	native	CPU, supported primitive types
+a21bfeaaa149fb19ff30	c10::backendToDispatchKey	DispatchKey (Backend)	RbTorchAI::C10.backend_to_dispatch_key	native	CPU, supported primitive types
+f475a19ecb52d9f71eda	c10::bit_cast	std::enable_if_t<sizeof(To) == sizeof(From) && std::is_trivially_copyable_v<From> && std::is_trivially_copyable_v<To>, To> (const From &) noexcept	RbTorchAI::C10.bit_cast_double	native	float32 default, uint64, complex<double> or TypeMeta
+62e929062e5fc3e34b70	c10::bits16::bits16	void ()	RbTorchAI::C10::Bits16.new	native	zero or checked integer
+ffa585820a63199d6576	c10::bits16::bits16	void (uint16_t)	RbTorchAI::C10::Bits16.new	native	zero or checked integer
+19bfc5a738b28c91df44	c10::bits1x8::bits1x8	void ()	RbTorchAI::C10::Bits1x8.new	native	zero or checked integer
+d110999ebbdc7fa78a47	c10::bits1x8::bits1x8	void (uint8_t)	RbTorchAI::C10::Bits1x8.new	native	zero or checked integer
+f399fb420e84621ecc3c	c10::bits2x4::bits2x4	void ()	RbTorchAI::C10::Bits2x4.new	native	zero or checked integer
+292c6776efe64f1de4bf	c10::bits2x4::bits2x4	void (uint8_t)	RbTorchAI::C10::Bits2x4.new	native	zero or checked integer
+320656efc2d4e5cc9dc7	c10::bits4x2::bits4x2	void ()	RbTorchAI::C10::Bits4x2.new	native	zero or checked integer
+3d7f817e3b0ebcf44b1e	c10::bits4x2::bits4x2	void (uint8_t)	RbTorchAI::C10::Bits4x2.new	native	zero or checked integer
+bf9093b64696ddf3de11	c10::bits8::bits8	void ()	RbTorchAI::C10::Bits8.new	native	zero or checked integer
+c4d7b1633462a14dacde	c10::bits8::bits8	void (uint8_t)	RbTorchAI::C10::Bits8.new	native	zero or checked integer
+44255ab783def151504d	c10::demangle	std::string (const char *)	RbTorchAI::C10.demangle	native	CPU, supported primitive types
+8487e82f9f5c0188d6be	c10::dtype	TensorOptions ()	RbTorchAI::C10.dtype_meta	native	float32 default, uint64, complex<double> or TypeMeta
+ac73be6187f3b58d7990	c10::dtype	TensorOptions (caffe2::TypeMeta)	RbTorchAI::C10.dtype_meta	native	float32 default, uint64, complex<double> or TypeMeta
+267496f9a05d348d26d4	c10::dtype_or_default	caffe2::TypeMeta (std::optional<caffe2::TypeMeta>)	RbTorchAI::C10.dtype_meta_or_default	native	float32 default, uint64, complex<double> or TypeMeta
+8bc3f1bae209545944ab	c10::dynT	DynamicTypePtr ()	RbTorchAI::C10.dyn_t	adapter	DynamicType.create for int or list
+210936d4004117ea9add	c10::dynT	DynamicTypePtr (Args &&...)	RbTorchAI::C10.dyn_t	adapter	DynamicType.create for int or list
+67e8698ee767a6be6a56	c10::filter	std::vector<T> (at::ArrayRef<T>, const F &)	RbTorchAI::C10.filter_values	adapter	concrete SymInt, Ruby arrays and positions
+52e654cc37d8d7615fe0	c10::filter	std::vector<T> (const std::vector<T> &, const F &)	RbTorchAI::C10.filter_values	adapter	concrete SymInt, Ruby arrays and positions
+9cc548ad50a65339d9fc	c10::fmap	std::vector<R> (const T &)	RbTorchAI::C10.map_to	adapter	concrete SymInt, Ruby arrays and positions
+1009915978103414fb19	c10::fromIntArrayRefKnownNonNegative	SymIntArrayRef (IntArrayRef)	RbTorchAI::C10.from_int_array_ref_known_non_negative	adapter	concrete SymInt, Ruby arrays and positions
+0c0079d5579535f2ec49	c10::fromIntArrayRefSlow	SymIntArrayRef (IntArrayRef)	RbTorchAI::C10.from_int_array_ref_slow	adapter	concrete SymInt, Ruby arrays and positions
+b4e63ed752278670cc3f	c10::fromIntArrayRefUnchecked	SymIntArrayRef (IntArrayRef)	RbTorchAI::C10.from_int_array_ref_unchecked	adapter	concrete SymInt, Ruby arrays and positions
+ad50d6dee956c13dfb0b	c10::getAutocastRelatedKeySetFromBackend	DispatchKeySet (BackendComponent)	RbTorchAI::C10.get_autocast_related_key_set_from_backend	native	CPU, supported primitive types
+f6a6a0d1ab4d8e9c9d76	c10::getAutogradKeyFromBackend	DispatchKey (BackendComponent)	RbTorchAI::C10.get_autograd_key_from_backend	native	CPU, supported primitive types
+1a6ae45a813d9b317c79	c10::getAutogradRelatedKeySetFromBackend	DispatchKeySet (BackendComponent)	RbTorchAI::C10.get_autograd_related_key_set_from_backend	native	CPU, supported primitive types
+6e3e4cf041f92fac3a2b	c10::getFakeTypePtr	decltype(auto) ()	RbTorchAI::C10.get_fake_type_ptr	native	CPU, supported primitive types
+6377ed5be22108a0dbdc	c10::getFakeTypePtrCopy	TypePtr ()	RbTorchAI::C10.get_fake_type_ptr_copy	native	CPU, supported primitive types
+aa1b2c3475da8ed6e79c	c10::getStringToDtypeMap	const std::unordered_map<std::string, ScalarType> &()	RbTorchAI::C10.get_string_to_dtype_map	native	CPU, supported primitive types
+688e9170600a6114e116	c10::getTypePtr	decltype(auto) ()	RbTorchAI::C10.get_type_ptr	native	CPU, supported primitive types
+a6f113ca6599d5a9d115	c10::getTypePtrCopy	TypePtr ()	RbTorchAI::C10.get_type_ptr_copy	native	CPU, supported primitive types
+5f857236b131b1734c50	c10::get_backtrace	std::string (size_t, size_t, bool)	RbTorchAI::C10.get_backtrace	native	CPU, supported primitive types
+a0451622976fd65221fd	c10::get_hash	size_t (const Types &...)	RbTorchAI::C10.get_hash	native	CPU, supported primitive types
+1fd6b55eec3cb8a2594f	c10::get_lazy_backtrace	Backtrace (size_t, size_t, bool)	RbTorchAI::C10.get_lazy_backtrace	native	LibTorch
+314ea32b8847129430ac	c10::guts::TupleTake::call	auto (Tuple)	RbTorchAI::C10::Guts.tuple_take	adapter	signed count
+cc151dd2f0f41ca8230c	c10::guts::TupleTake::call	auto (Tuple)	RbTorchAI::C10::Guts.tuple_take	adapter	signed count
+f6063ff2021d10900f75	c10::guts::apply	decltype(auto) (F &&, Tuple &&)	RbTorchAI::C10::Guts.apply	adapter	Array
+359debbd1d971a2e2cfb	c10::guts::tuple_elements	auto (Tuple, std::index_sequence<Is...>)	RbTorchAI::C10::Guts.tuple_elements	adapter	Array
+8441662469eb4b8f33d1	c10::guts::tuple_map	auto (std::tuple<Args...> &&, const Mapper &)	RbTorchAI::C10::Guts.tuple_map	adapter	Array
+0743ddfc2483bb692b63	c10::guts::tuple_slice	auto (Tuple)	RbTorchAI::C10::Guts.tuple_slice	adapter	Array
+9566256797e46d3ad537	c10::guts::tuple_take	auto (Tuple)	RbTorchAI::C10::Guts.tuple_take	adapter	Array
+00d0a70e215f78e2963c	c10::guts::typelist::map_types_to_values	decltype(auto) (Func &&)	RbTorchAI::C10::Guts.map_types_to_values	adapter	Array
+8a33bd7a89ee82b82c1c	c10::hash::operator()	size_t (c10::ArrayRef<T>) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+914f9008f2b81c1e436a	c10::hash::operator()	size_t (const T &) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+317ebf585c626c647768	c10::hash::operator()	size_t (const c10::complex<T> &) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+67bd0a8e28737be590c9	c10::hash::operator()	size_t (const std::pair<T1, T2> &) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+7517dffda7bf9acf6dae	c10::hash::operator()	size_t (const std::tuple<Types...> &) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+d0f3ea1e0b0d4891900f	c10::hash::operator()	size_t (const std::vector<T> &) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+57b1dfa18b8c5305416a	c10::hash::tuple_hash::operator()	size_t (const std::tuple<Ts...> &) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+f4410be2c7206e9d5516	c10::hash::tuple_hash::operator()	size_t (const std::tuple<Ts...> &) const	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+da567c16fca244d02148	c10::hash_combine	size_t (size_t, size_t)	RbTorchAI::C10.hash_combine	native	CPU, supported primitive types
+929b2d28e9f335ddbda2	c10::integer_range::begin	iterator () const	RbTorchAI::C10::IntegerRange#begin	adapter	half-open range
+88eb477dc489743e43b7	c10::integer_range::end	iterator () const	RbTorchAI::C10::IntegerRange#end	adapter	half-open range
+bf3d675416195e5cf3e7	c10::integer_range::integer_range<I, one_sided, >	void (I, I)	RbTorchAI::C10::IntegerRange.new	adapter	half-open range
+6af5fe476d8463f13283	c10::irange	integer_range<Integer, true> (Integer)	RbTorchAI::C10.irange	adapter	concrete SymInt, Ruby arrays and positions
+a165c9e9d8e913bad59c	c10::irange	integer_range<Integer2> (Integer1, Integer2)	RbTorchAI::C10.irange	adapter	concrete SymInt, Ruby arrays and positions
+62f63ea10795692195b7	c10::isSharedStorageAlias	bool (const Storage &, const Storage &)	RbTorchAI::C10.is_shared_storage_alias	native	CPU, supported primitive types
+420fef2d1ee2a1ce29cd	c10::isSparse	bool (Backend)	RbTorchAI::C10.is_sparse	native	CPU, supported primitive types
+7b8a048a8c7d892c0244	c10::isSparseCsr	bool (Backend)	RbTorchAI::C10.is_sparse_csr	native	CPU, supported primitive types
+ab177833ee888eb8c402	c10::is_channels_last_strides_2d_s4	bool (const ArrayRef<T>, const ArrayRef<T>)	RbTorchAI::C10.is_channels_last_strides_2d_s4	native	CPU, supported primitive types
+64a3c9bbf54bb36ee68f	c10::is_channels_last_strides_3d_s5	bool (const ArrayRef<T>, const ArrayRef<T>)	RbTorchAI::C10.is_channels_last_strides_3d_s5	native	CPU, supported primitive types
+2a7df1bb0beedf9f3dd0	c10::is_negative	bool (const T &, std::true_type)	RbTorchAI::C10.unsigned_negative	native	float32 default, uint64, complex<double> or TypeMeta
+29250240887ee6be72f1	c10::ivalue::TupleTypeFactory::create	DynamicTypePtr (const std::vector<TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_tuple	native	dynamic flag
+53b50653f3f692eff5f7	c10::ivalue::TupleTypeFactory::create	TupleTypePtr (std::vector<TypePtr>)	RbTorchAI::C10::TypeFactoryBase.create_tuple	native	dynamic flag
+a507a0b65fd74a43ba07	c10::ivalue::TupleTypeFactory::fallback	DynamicTypePtr (const Type &)	RbTorchAI::C10::TypeFactoryBase.fallback	native	dynamic flag
+0690a19a445d9c6e09ac	c10::ivalue::TupleTypeFactory::fallback	TupleTypePtr (const Type &)	RbTorchAI::C10::TypeFactoryBase.fallback	native	dynamic flag
+70ca3429c30346ef6914	c10::layout_from_backend	Layout (Backend)	RbTorchAI::C10.layout_from_backend	native	CPU, supported primitive types
+8006602ac4e9ebe42c1d	c10::load	T (const void *)	RbTorchAI::C10.load_bytes	native	local uint64
+4a8a12d44de6714a7d83	c10::load	scalar_t (const scalar_t *)	RbTorchAI::C10.load_word	native	local uint64
+dffced0d91d8a58b117a	c10::makeArrayRef	ArrayRef<T> (const T *, const T *)	RbTorchAI::C10.array_ref_from_buffer	adapter	concrete SymInt, Ruby arrays and positions
+6b3e661a05bb9e116f4e	c10::makeArrayRef	ArrayRef<T> (const T *, size_t)	RbTorchAI::C10.array_ref_from_buffer	adapter	concrete SymInt, Ruby arrays and positions
+f97a00a40af0dd6da121	c10::make_storage_impl	c10::intrusive_ptr<c10::StorageImpl> (c10::StorageImpl::use_byte_size_t, c10::SymInt, c10::DataPtr, c10::Allocator *, bool, std::optional<at::Device>)	RbTorchAI::C10.make_storage_impl	native	CPU, supported primitive types
+b0d021021b9da342807e	c10::merge_primitive	ShapeSymbol (const ShapeSymbol &, const ShapeSymbol &)	RbTorchAI::C10.merge_symbol	native	nonnegative integer, ShapeSymbol or Stride
+6a305e5acafb0809abc2	c10::merge_primitive	std::optional<Stride> (const std::optional<Stride> &, const std::optional<Stride> &)	RbTorchAI::C10.merge_stride	native	nonnegative integer, ShapeSymbol or Stride
+9247f2fa99a2a763cfe3	c10::merge_primitive	std::optional<T> (const std::optional<T> &, const std::optional<T> &)	RbTorchAI::C10.merge_primitive	native	nonnegative integer, ShapeSymbol or Stride
+b8c008b6caa9baf9e0e7	c10::multiply_integers	c10::SymInt (Iter, Iter)	RbTorchAI::C10.multiply_sym_ints	adapter	concrete SymInt, Ruby arrays and positions
+fbf061ecc2a70b961507	c10::multiply_integers	c10::SymInt (const C &)	RbTorchAI::C10.multiply_sym_ints	adapter	concrete SymInt, Ruby arrays and positions
+658614b3bc6945630990	c10::operator!=	bool (ScalarType, caffe2::TypeMeta)	RbTorchAI::C10.dtype_not_equal	native	LibTorch
+b689aa9dfcc8b77d637a	c10::operator!=	bool (caffe2::TypeMeta, ScalarType)	RbTorchAI::C10.dtype_not_equal	native	LibTorch
+8dcbaafe4553442b43b3	c10::operator!=	bool (const DataPtr &, std::nullptr_t) noexcept	RbTorchAI::C10::DataPtr#!=	adapter	nil, pointer receiver
+034073111fe313f3d4d7	c10::operator!=	bool (std::nullptr_t, const DataPtr &) noexcept	RbTorchAI::C10::DataPtr#!=	adapter	nil, pointer receiver
+c87cf9fcd5d5549ff2c3	c10::operator<<	std::ostream &(std::ostream &, ArrayRef<T>)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+366bd7410db46ce14145	c10::operator<<	std::ostream &(std::ostream &, Backend)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+4b4ca2f682175cec46bb	c10::operator<<	std::ostream &(std::ostream &, BackendComponent)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+247bd36abe181e9a4ef5	c10::operator<<	std::ostream &(std::ostream &, DeviceType)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+f54070dcce1371500874	c10::operator<<	std::ostream &(std::ostream &, DispatchKey)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+8181da47ce6344eb3e86	c10::operator<<	std::ostream &(std::ostream &, at::Layout)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+1be4b30dd836c94c7ce3	c10::operator<<	std::ostream &(std::ostream &, at::MemoryFormat)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+53ad0bceabb34d79e865	c10::operator<<	std::ostream &(std::ostream &, at::ScalarType)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+ddc636ae0c5e00e9436f	c10::operator<<	std::ostream &(std::ostream &, const Device &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+01a0d909ec25e748348c	c10::operator<<	std::ostream &(std::ostream &, const Scalar &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+8bfc8a6c6e3eb44d5923	c10::operator<<	std::ostream &(std::ostream &, const Stream &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+294c4e198fd5198fa800	c10::operator<<	std::ostream &(std::ostream &, const Stride &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+e64c4d00d7a76ac3e23c	c10::operator<<	std::ostream &(std::ostream &, const TensorOptions &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+c9562831a9495be0170f	c10::operator==	bool (ScalarType, caffe2::TypeMeta)	RbTorchAI::C10.dtype_equal	native	LibTorch
+9323d4d362aa46dfbc7c	c10::operator==	bool (caffe2::TypeMeta, ScalarType)	RbTorchAI::C10.dtype_equal	native	LibTorch
+19fbedfea9642e361e1e	c10::operator==	bool (const DataPtr &, std::nullptr_t) noexcept	RbTorchAI::C10::DataPtr#==	adapter	nil, pointer receiver
+49efee2943fa9604d36f	c10::operator==	bool (std::nullptr_t, const DataPtr &) noexcept	RbTorchAI::C10::DataPtr#==	adapter	nil, pointer receiver
+3d0dfd38edde3a752182	c10::operator>>	std::basic_istream<CharT, Traits> &(std::basic_istream<CharT, Traits> &, complex<T> &)	RbTorchAI::C10.read_complex	native	float32 default, uint64, complex<double> or TypeMeta
+acc8f593300bab6ebb2b	c10::printQuotedString	void (std::ostream &, const std::string_view)	RbTorchAI::C10.print_quoted_string	native	CPU, supported primitive types
+2e780e27e96e5d4c913c	c10::qint32::qint32	void ()	RbTorchAI::C10::QInt32.new	native	zero or checked integer
+81758d404f70a74639f1	c10::qint32::qint32	void (int32_t)	RbTorchAI::C10::QInt32.new	native	zero or checked integer
+6a6c04499b921c123661	c10::qint8::qint8	void ()	RbTorchAI::C10::QInt8.new	native	zero or checked integer
+6d6ab9bf54b1aba02f1e	c10::qint8::qint8	void (int8_t)	RbTorchAI::C10::QInt8.new	native	zero or checked integer
+cdfb86e9039a3a269cc8	c10::quint2x4::quint2x4	void ()	RbTorchAI::C10::QUInt2x4.new	native	zero or checked integer
+a28fb52038a8013ca852	c10::quint2x4::quint2x4	void (uint8_t)	RbTorchAI::C10::QUInt2x4.new	native	zero or checked integer
+88dc37fc6dc7bfe3da74	c10::quint4x2::quint4x2	void ()	RbTorchAI::C10::QUInt4x2.new	native	zero or checked integer
+bdb875b5a6275d7b1a6e	c10::quint4x2::quint4x2	void (uint8_t)	RbTorchAI::C10::QUInt4x2.new	native	zero or checked integer
+3e83350a72a35d2c6c40	c10::quint8::quint8	void ()	RbTorchAI::C10::QUInt8.new	native	zero or checked integer
+fb584234f422ce64ed78	c10::quint8::quint8	void (uint8_t)	RbTorchAI::C10::QUInt8.new	native	zero or checked integer
+b11105cf4f95a5457475	c10::scalarTypeToTypeMeta	caffe2::TypeMeta (ScalarType)	RbTorchAI::C10.scalar_type_to_type_meta	native	CPU, supported primitive types
+d60e1e0e5648ae957f62	c10::set_default_dtype	void (caffe2::TypeMeta)	RbTorchAI::C10.set_default_dtype	native	CPU, supported primitive types
+5a85845459f640821ba6	c10::sha1::reset	void ()	RbTorchAI::C10::Sha1#reset	native	LibTorch
+cc8777ab3255f31e6f15	c10::sha1::sha1	void (const std::string &)	RbTorchAI::C10::Sha1.new	native	LibTorch
+42624dbc5c109831f15e	c10::sha1::str	std::string ()	RbTorchAI::C10::Sha1#str	native	LibTorch
+672c2932c0e424fd388f	c10::signum	int (const T &, std::true_type)	RbTorchAI::C10.unsigned_signum	native	float32 default, uint64, complex<double> or TypeMeta
+f89ed33f2de82b614595	c10::str	decltype(auto) (const Args &...)	RbTorchAI::C10.str	adapter	strings and integers
+5bf13ededd73b80b729d	c10::toBackendComponent	BackendComponent (DeviceType)	RbTorchAI::C10.device_backend_component	adapter	via TensorOptions
+cdf396bc0473552ca8d3	c10::toRuntimePerBackendFunctionalityKey	DispatchKey (DispatchKey, BackendComponent)	RbTorchAI::C10.to_runtime_per_backend_functionality_key	native	CPU, supported primitive types
+08f6953ec9ed70a8b477	c10::toString	const char *(AliasAnalysisKind)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+6912aba040b4a760aa85	c10::toString	const char *(Backend)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+3504f92e84387d2306bd	c10::toString	const char *(BackendComponent)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+70f2f8804ede1b3919eb	c10::toString	const char *(DispatchKey)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+e4c2e508155fdb01cec6	c10::toString	const char *(ScalarType)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+66d2f1ea9def482e6bb5	c10::toString	std::string (DispatchKeySet)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+5fc4ac981802f320971a	c10::toString	std::string (QEngine)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+7b0610b6449e665e429b	c10::toString	std::string (QScheme)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+a5fc17a1261fc762bc02	c10::toString	std::string (const FunctionSchema &)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+0d08418964fa3cd5786a	c10::toString	std::string (const OperatorName &)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+505655e9da048b9300e3	c10::toString	std::string (const Scalar &)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+26eae9e5634d3647a3d4	c10::toString	std::string (const TensorOptions &)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+a9e13308b82e683b1f92	c10::toString	std::string (const Type &)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+1e02d60777662e753f8f	c10::toString	std::string (const TypePtr &)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
+21cf8b8f5ca67714bccd	c10::twang_mix64	uint64_t (uint64_t) noexcept	RbTorchAI::C10.twang_mix64	native	CPU, supported primitive types
+aa7796e2741d7204dfa5	c10::type_verbosity	TypeVerbosity ()	RbTorchAI::C10.type_verbosity	native	CPU, supported primitive types
+baddbaccbd9d3e21ffe6	c10::unifyTypeList	std::optional<TypePtr> (at::ArrayRef<TypePtr>, std::ostream &, bool, const TypePtr &)	RbTorchAI::C10.unify_type_list	native	CPU, supported primitive types
+1f118d660616c750d130	c10::unpackSymInt	typename remove_symint<T>::type (T)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+68330f35a29473e465a9	c10::unpackSymInt	typename remove_symint<at::OptionalSymIntArrayRef>::type (at::OptionalSymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+12f9cafaa79d118e7f8c	c10::unpackSymInt	typename remove_symint<c10::SymInt>::type (c10::SymInt)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+1dbd560d2e6e18e89e97	c10::unpackSymInt	typename remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+facdd413aa512441252f	c10::unpackSymInt	typename remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+0d346794cac6bee5cbf8	c10::warn	void (const Warning &)	RbTorchAI::C10.warn	native	LibTorch

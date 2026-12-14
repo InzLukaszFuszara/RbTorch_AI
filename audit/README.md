@@ -245,7 +245,7 @@ spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
 
 ## Wersja 1.3.0
 
-[c10-1.3.tsv](c10-1.3.tsv) rejestruje 542 pary nazw, również z obszaru ATen.
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 926 par nazw, również z obszaru ATen.
 Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
 test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
 tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
@@ -349,8 +349,8 @@ szablonu. Pole scope opisuje wybrany wariant albo rodzinę operacji.
 
 | Status | Liczba | Znaczenie |
 |---|---:|---|
-| candidate | 712 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
-| proposed | 288 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
+| candidate | 898 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
+| proposed | 102 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
 
 Po pierwszym zestawie w rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
 rejestracji nie dowodzi zgodności ABI ani poprawności wyniku.
@@ -392,9 +392,9 @@ Aby odtworzyć tabelę, komentarze RDoc i rejestr, wykonaj kolejno
 
 | Rodzaj | Liczba ID | Znaczenie |
 | --- | ---: | --- |
-| native | 275 | Metoda zarejestrowana w rozszerzeniu |
-| adapter | 303 | Odwzorowanie przez interfejs Ruby |
-| proposed | 422 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
+| native | 443 | Metoda zarejestrowana w rozszerzeniu |
+| adapter | 373 | Odwzorowanie przez interfejs Ruby |
+| proposed | 184 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
 
 Test more_matches_test.rb sprawdza rozłączność obu zestawów, zgodność z rejestrem
 i dostępność metod. Nie sprawdza semantyki każdego przeciążenia.
@@ -410,12 +410,12 @@ export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
 ### Ostatnie 368 sygnatur 1.3
 
 [c10-remaining.tsv](c10-remaining.tsv) obejmuje dopełnienie dwóch poprzednich
-zestawów i pierwotnych dopasowań. Zawiera 84 pozycje natywne, 63 adaptery
-i 221 propozycji. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
+zestawów i pierwotnych dopasowań. Zawiera 140 pozycji natywnych, 83 adaptery
+i 145 propozycji. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
 zmieniły status na `candidate`. Wszystkie identyfikatory zachowano.
 
-Z 71 destruktorów 26 ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
-zwolnienie widoku OptionalArrayRef. Pozostałe 45 propozycje `close`
+Z 71 destruktorów 40 ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
+zwolnienie widoku OptionalArrayRef. Pozostałe 31 propozycji `close`
 wymagają ustalenia własności. Nie wolno wywoływać destruktora na pożyczonym
 wskaźniku. Kolumna `scope` wskazuje też operacje wymagające obsługi wskaźników.
 Nazwy przy statusie `proposed` nie są obietnicą dostępności w gemie.
@@ -443,7 +443,22 @@ nazwy Ruby i ograniczenia implementacji. Jest to podzbiór trzech zestawów.
 Z pierwszego pochodzi 132 ID, z drugiego 265, z ostatniego 103.
 Wspólnie wskazują 299 metod Ruby. Wśród 500 wpisów jest 266 powiązań
 natywnych i 234 adaptery. Liczby dotyczą sygnatur, również specjalizacji
-szablonów o identycznym zapisie. W rejestrze pozostaje 931 propozycji.
+szablonów o identycznym zapisie. Po tej partii pozostało 931 propozycji.
+
+### Kolejne 500 propozycji z b2e1e69
+
+[c10-implemented-2.tsv](c10-implemented-2.tsv) obejmuje 186 ID z pierwszej
+tabeli, 238 z drugiej i 76 z ostatniej. Zbiór jest rozłączny z pierwszymi
+500 wdrożeniami. W rejestrze 1.3 pozostają 3207 kandydatów i 431 propozycji.
+
+379 wpisów wskazuje metody rozszerzenia, 121 korzysta z adapterów.
+Kolumna scope określa zakres specjalizacji. Wskaźniki są zarządzane przez
+gem, a pozycje w kolekcjach to indeksy. Specjalizacje dynamiczne korzystają
+z DynamicType::create, gdy symbol konstruktora nie jest eksportowany.
+TypedOperatorHandle używa schematu i stosu IValue. Kontrola typów następuje
+podczas wywołania. Test implemented_second_test.rb sprawdza widoczność
+metod i zgodność identyfikatorów. Osobne testy zachowania obejmują wybrane
+operacje na buforach, schematach i typach.
 
 Przy generowaniu od podstaw zachowaj kolejność poleceń.
 

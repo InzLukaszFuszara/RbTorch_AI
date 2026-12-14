@@ -101,9 +101,18 @@ VALUE alias_write(VALUE self, VALUE value) {
     });
 }
 VALUE arg_new(int argc, VALUE* argv, VALUE) {
-    rb_check_arity(argc, 1, 6);
+    rb_check_arity(argc, 1, 7);
     return checked([&] {
         if (argc == 1) return wrap(get<Arg>(argv[0]));
+        if (argc==7) {
+            std::optional<int32_t> count;
+            if(!NIL_P(argv[3])){auto n=integer(argv[3]);TORCH_CHECK(n>=0 && n<=INT32_MAX);count=n;}
+            std::optional<IValue> initial;
+            std::optional<Alias> alias;
+            if(!NIL_P(argv[4])) initial=get<IValue>(argv[4]);
+            if(!NIL_P(argv[6])) alias=get<Alias>(argv[6]);
+            return wrap(Arg(text(argv[0]),get<TypePtr>(argv[1]),get<TypePtr>(argv[2]),count,initial,boolean(argv[5]),alias));
+        }
         std::optional<int32_t> size;
         std::optional<IValue> initial;
         std::optional<Alias> alias;
@@ -189,6 +198,7 @@ VALUE schema_query(int argc, VALUE* argv, VALUE self) {
         auto& s = get<Schema>(self);
         if (!argc) return flag(s.is_mutable());
         VALUE v = argv[0];
+        if (IS(is_mutable) && rb_typeddata_is_kind_of(v,&Owned<SchemaArgument>::type)) return flag(s.is_mutable(get<SchemaArgument>(v)));
         if (IS(is_mutable)) return flag(s.is_mutable(text(v)));
         if (IS(argument_index_with_name)) {
             auto index = s.argumentIndexWithName(text(v));
@@ -263,6 +273,233 @@ VALUE handle_query(VALUE self, VALUE arg) {
         return flag(h.isKernelFallthroughKernel(k));
     });
 }
+using SA=SchemaArgument;
+using Extract=DispatchKeyExtractor;
+VALUE position(VALUE,VALUE kind,VALUE index){
+    return checked([&]{
+        auto n=integer(index);
+        auto k=text(kind);
+        TORCH_CHECK(n>=0 && (k=="input" || k=="output"));
+        return wrap(SA(k=="input"?SchemaArgType::input:SchemaArgType::output,n));
+    });
+}
+VALUE pos_equal(VALUE self,VALUE v){
+    return checked([&]{return flag(rb_typeddata_is_kind_of(v,&Owned<SA>::type) && get<SA>(self)==get<SA>(v));});
+}
+Stack9 stack(VALUE a){
+    if(!RB_TYPE_P(a,T_ARRAY)) throw Mismatch{};
+    Stack9 items;
+    for(long i=0;i<RARRAY_LEN(a);++i) items.push_back(get<IValue>(rb_ary_entry(a,i)));
+    return items;
+}
+VALUE replace(VALUE a,const Stack9& stack){
+    VALUE out=rb_ary_new();
+    for(auto& item:stack) rb_ary_push(out,Owned<IValue>::create(box,item));
+    return rb_ary_replace(a,out);
+}
+VALUE normalize(VALUE self,VALUE a,VALUE pairs){
+    Check_Type(a,T_ARRAY);
+    rb_check_frozen(a);
+    return checked([&]{
+        if(!RB_TYPE_P(pairs,T_ARRAY)) throw Mismatch{};
+        auto items=stack(a);
+        std::unordered_map<std::string,IValue> kwargs;
+        for(long i=0;i<RARRAY_LEN(pairs);++i){
+            auto pair=rb_ary_entry(pairs,i);
+            if(!RB_TYPE_P(pair,T_ARRAY)||RARRAY_LEN(pair)!=2) throw Mismatch{};
+            kwargs.emplace(text(rb_ary_entry(pair,0)),get<IValue>(rb_ary_entry(pair,1)));
+        }
+        get<Schema>(self).checkAndNormalizeInputs(items,kwargs);
+        return replace(a,items);
+    });
+}
+VALUE boxed(int n,VALUE* a,VALUE self){
+    ID op=rb_frame_this_func();
+    bool direct=IS(call_boxed)||IS(call_boxed_ref);
+    rb_check_arity(n,direct?1:2,direct?1:2);
+    VALUE out=a[n-1];
+    Check_Type(out,T_ARRAY);
+    rb_check_frozen(out);
+    return checked([&]{
+        auto h=resolve(self);
+        auto items=stack(out);
+        h.schema().checkAndNormalizeInputs(items);
+        if(IS(call_boxed)) h.callBoxed(&items);
+        else if(IS(call_boxed_ref)) h.callBoxed(items);
+        else {
+            auto cpu=DispatchKeySet(DispatchKey::CPU);
+            TORCH_CHECK(h.hasKernelForDispatchKey(DispatchKey::CPU) && !h.isKernelFallthroughKernel(DispatchKey::CPU));
+            for(auto& v:items) TORCH_CHECK(v.isTensor() && v.toTensor().defined() && v.toTensor().device().is_cpu()
+                && v.toTensor().layout()==kStrided && !v.toTensor().requires_grad() && !v.toTensor().is_quantized(),
+                "Expected dense CPU tensor arguments without gradients");
+            if(IS(redispatch_boxed)){
+                TORCH_CHECK(get<DispatchKeySet>(a[0])==cpu);
+                h.redispatchBoxed(cpu,&items);
+            } else {
+                TORCH_CHECK(implementation::key(a[0])==DispatchKey::CPU);
+                h.callBoxedForDispatchKey(DispatchKey::CPU,items);
+            }
+        }
+        return replace(out,items);
+    });
+}
+VALUE tags(VALUE self){
+    return checked([&]() -> VALUE {
+        ID op=rb_frame_this_func();
+        auto h=resolve(self);
+        if(IS(check_invariants)){h.checkInvariants();return Qnil;}
+        VALUE a=rb_ary_new();
+        for(auto tag:h.getTags()) rb_ary_push(a,INT2NUM(static_cast<int>(tag)));
+        return a;
+    });
+}
+VALUE lookup_compare(VALUE self,VALUE v){
+    return checked([&]{
+        ID op=rb_frame_this_func();
+        auto h=resolve(self);
+        if(IS(has_tag)){
+            auto n=integer(v);
+            for(auto t:h.getTags()) if(n==static_cast<int>(t)) return flag(h.hasTag(t));
+            return flag(false);
+        }
+        if(!rb_typeddata_is_kind_of(v,&Owned<Lookup>::type)) return flag(IS(!=));
+        return flag(IS(==)?h==resolve(v):h!=resolve(v));
+    });
+}
+VALUE inspect_dispatch(VALUE){
+    return checked([]() -> VALUE {
+        ID op=rb_frame_this_func();
+        if(IS(check_invariants)){instance().checkInvariants();return Qnil;}
+        VALUE out=rb_ary_new();
+        for(auto& h:instance().findDanglingImpls()) rb_ary_push(out,wrap(Lookup{h.operator_name()}));
+        return out;
+    });
+}
+VALUE stub(VALUE,VALUE v){
+    return checked([&]() -> VALUE {
+        auto p=instance().getPyStub(get<Name>(v));
+        return p ? rb_ary_new_from_args(2,ruby_string(p->first),p->second?ruby_string(p->second):Qnil):Qnil;
+    });
+}
+template<class A> VALUE assign(int n,VALUE* a,VALUE self){
+    rb_check_arity(n,1,2);
+    return checked([&]{
+        auto& src=get<A>(a[0]);
+        if(self!=a[0]){
+            if(n==2 && boolean(a[1])){
+                get<A>(self)=std::move(src);
+                Owned<A>::close(a[0]);
+            } else get<A>(self)=src;
+        }
+        return self;
+    });
+}
+template<class A> VALUE duplicate(int n,VALUE* a,VALUE){
+    rb_check_arity(n,1,2);
+    return checked([&]{
+        auto& src=get<A>(a[0]);
+        if(n==1 || !boolean(a[1])) return wrap(src);
+        auto result=Owned<A>::create(klass<A>,std::move(src));
+        Owned<A>::close(a[0]);
+        return result;
+    });
+}
+std::optional<AliasTypeSet> alias_types(VALUE a){
+    if(NIL_P(a)) return {};
+    if(!RB_TYPE_P(a,T_ARRAY)) throw Mismatch{};
+    AliasTypeSet types;
+    for(long i=0;i<RARRAY_LEN(a);++i) types.push_back(get<TypePtr>(rb_ary_entry(a,i)));
+    return types;
+}
+VALUE alias_read_set(VALUE self,VALUE v){
+    return checked([&]() -> VALUE {
+        auto& s=get<Schema>(self);
+        ID op=rb_frame_this_func();
+        if(IS(is_aliasing)) return flag(s.is_aliasing(get<SA>(v)));
+        if(IS(get_correct_list)) return array(s.getCorrectList(get<SA>(v).type));
+        if(IS(set_alias_analysis)){
+            auto n=integer(v);
+            TORCH_CHECK(n>=0 && n<=3);
+            s.setAliasAnalysis(AliasAnalysisKind(n));
+            return Qnil;
+        }
+        if(IS(find_error_in_kwargs)){
+            if(!RB_TYPE_P(v,T_ARRAY)) throw Mismatch{};
+            std::vector<std::string> keys;
+            for(long i=0;i<RARRAY_LEN(v);++i) keys.push_back(text(rb_ary_entry(v,i)));
+            return ruby_string(s.findErrorInKwargs(keys));
+        }
+        auto types=IS(map_type_to_alias_type_set)?s.mapTypeToAliasTypeSet(get<TypePtr>(v)):s.getAliasTypeSetContainedTypes(alias_types(v));
+        if(!types) return Qnil;
+        VALUE result=rb_ary_new();
+        for(auto& t:*types) rb_ary_push(result,value_types::wrap_type(t));
+        return result;
+    });
+}
+VALUE schema_pair(VALUE self,VALUE a,VALUE b){
+    return checked([&]{
+        auto& s=get<Schema>(self);
+        ID op=rb_frame_this_func();
+        if(IS(may_alias)) return flag(s.may_alias(get<SA>(a),get<SA>(b)));
+        return flag(s.canAliasTypeSetsAlias(alias_types(a),alias_types(b)));
+    });
+}
+VALUE contain(VALUE self,VALUE a,VALUE b,VALUE both){
+    return checked([&]{return flag(get<Schema>(self).may_contain_alias(get<SA>(a),get<SA>(b),boolean(both)));});
+}
+VALUE mismatch(VALUE self,VALUE a,VALUE b,VALUE i,VALUE x){
+    return checked([&]{
+        std::optional<size_t> index;
+        std::optional<std::string> value;
+        if(!NIL_P(i)){auto n=integer(i);TORCH_CHECK(n>=0);index=n;}
+        if(!NIL_P(x)) value=text(x);
+        return ruby_string(get<Schema>(self).formatTypeMismatchMsg(get<Arg>(a),text(b),index,value));
+    });
+}
+VALUE details(VALUE self){
+    return checked([&]() -> VALUE {
+        ID op=rb_frame_this_func();
+        Schema s=get<Schema>(self);
+        if(IS(dump)){s.dump();return Qnil;}
+        if(IS(alias_analysis)) return INT2NUM(static_cast<int>(s.aliasAnalysis()));
+        return wrap(s.cloneWithRemappedTypes([](TypePtr t){
+            VALUE x=value_types::wrap_type(t);
+            auto yield=[&]{return rb_yield(x);};
+            return get<TypePtr>(protect(yield));
+        }));
+    });
+}
+VALUE extractor_new(VALUE,VALUE schema){return checked([&]{VALUE obj=wrap(Extract::make(get<Schema>(schema)));rb_iv_set(obj,"@schema",schema);return obj;});}
+VALUE blank(VALUE){return checked([]{return wrap(Extract::makeUninitialized());});}
+VALUE extractor_read(VALUE self){
+    return checked([&]() -> VALUE {
+        ID op=rb_frame_this_func();
+        auto& e=get<Extract>(self);
+        if(IS(dump_state)) return ruby_string(e.dumpState());
+        e.deregisterSchema();
+        rb_iv_set(self,"@schema",Qnil);
+        return Qnil;
+    });
+}
+VALUE extractor_write(VALUE self,VALUE v){
+    return checked([&]() -> VALUE {
+        ID op=rb_frame_this_func();
+        auto& e=get<Extract>(self);
+        if(IS(register_schema)){e.registerSchema(get<Schema>(v));rb_iv_set(self,"@schema",v);return Qnil;}
+        if(IS(check_invariants)){e.checkInvariants(get<Schema>(v));return Qnil;}
+        auto k=rb_const_get(rb_path2class("RbTorchAI::C10"),rb_intern("DispatchKeySet"));
+        if(IS(get_dispatch_key_set_unboxed)) return Owned<DispatchKeySet>::create(k,e.getDispatchKeySetUnboxed(require_tensor(v)));
+        auto items=stack(v);
+        auto& schema=get<Schema>(rb_iv_get(self,"@schema"));
+        schema.checkAndNormalizeInputs(items);
+        TORCH_CHECK(items.size()==schema.arguments().size());
+        return Owned<DispatchKeySet>::create(k,e.getDispatchKeySetBoxed(&items));
+    });
+}
+VALUE fallthrough(VALUE self,VALUE k,VALUE value){
+    return checked([&]{get<Extract>(self).setOperatorHasFallthroughForKey(implementation::key(k),boolean(value));return Qnil;});
+}
+
 #undef IS
 template<class T> void define(VALUE core, const char* name) {
     klass<T> = rb_define_class_under(core, name, rb_cObject);
@@ -320,6 +557,34 @@ void register_all(VALUE core) {
     GROUP(Lookup, handle_read, 0, "operator_name", "has_schema", "dump_state", "dump_computed_table", "debug", "schema");
     GROUP(Lookup, handle_query, 1, "has_kernel_for_any_dispatch_key", "has_kernel_for_dispatch_key",
           "has_computed_kernel_for_dispatch_key", "is_kernel_fallthrough_kernel");
+    define<SA>(core,"SchemaArgument");
+    STATIC(SA,position,2,"new");
+    GROUP(SA,pos_equal,1,"==");
+    GROUP(Schema,normalize,2,"check_and_normalize_inputs");
+    GROUP(Schema,alias_read_set,1,"is_aliasing","get_correct_list","set_alias_analysis","find_error_in_kwargs",
+        "map_type_to_alias_type_set","get_alias_type_set_contained_types");
+    GROUP(Schema,schema_pair,2,"may_alias","can_alias_type_sets_alias");
+    GROUP(Schema,contain,3,"may_contain_alias");
+    GROUP(Schema,mismatch,4,"format_type_mismatch_msg");
+    GROUP(Schema,details,0,"alias_analysis","dump","clone_with_remapped_types");
+    GROUP(Arg,assign<Arg>,-1,"assign");
+    STATIC(Arg,duplicate<Arg>,-1,"copy_from");
+    GROUP(Arg,Owned<Arg>::close,0,"close");
+    GROUP(Lookup,assign<Lookup>,-1,"assign");
+    STATIC(Lookup,duplicate<Lookup>,-1,"new");
+    GROUP(Lookup,Owned<Lookup>::close,0,"close");
+    GROUP(Lookup,boxed,-1,"call_boxed","call_boxed_ref","call_boxed_for_dispatch_key","redispatch_boxed");
+    GROUP(Lookup,tags,0,"get_tags","check_invariants");
+    GROUP(Lookup,lookup_compare,1,"==","!=","has_tag");
+    GROUP(Dispatcher,inspect_dispatch,0,"check_invariants","find_dangling_impls");
+    GROUP(Dispatcher,stub,1,"get_py_stub");
+    define<Extract>(core,"DispatchKeyExtractor");
+    STATIC(Extract,extractor_new,1,"make");
+    STATIC(Extract,blank,0,"make_uninitialized");
+    GROUP(Extract,extractor_read,0,"dump_state","deregister_schema");
+    GROUP(Extract,extractor_write,1,"register_schema","check_invariants","get_dispatch_key_set_boxed","get_dispatch_key_set_unboxed");
+    GROUP(Extract,fallthrough,2,"set_operator_has_fallthrough_for_key");
+
 #undef GROUP
 #undef STATIC
 }

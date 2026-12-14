@@ -15,6 +15,11 @@ VALUE tensor_class;
 void register_archive(VALUE);
 void register_c10(VALUE, VALUE);
 namespace descriptors { void register_all(VALUE); }
+namespace buffers { void register_all(VALUE); }
+namespace dispatching { void register_all(VALUE); }
+namespace type_tools { void register_all(VALUE); }
+namespace diagnostics { void register_all(VALUE); }
+namespace extras { void register_all(VALUE); }
 namespace conversions { void register_all(VALUE); }
 namespace handles { void register_all(VALUE); }
 namespace functions { void register_all(VALUE); }
@@ -170,6 +175,11 @@ extern "C" void Init_native() {
     handles::register_all(core);
     descriptors::register_all(core);
     conversions::register_all(core);
+    buffers::register_all(core);
+    dispatching::register_all(core);
+    type_tools::register_all(core);
+    extras::register_all(core);
+    diagnostics::register_all(core);
     register_inputs(mod, scalar_class);
     register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });

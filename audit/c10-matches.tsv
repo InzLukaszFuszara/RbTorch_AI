@@ -579,19 +579,19 @@ cdc57eee376b8c030826	c10::utils::bitset::operator=	bitset &(bitset &&) noexcept	
 48cae16cef85bb590dd3	c10::utils::bitset::operator=	bitset &(const bitset &) noexcept	RbTorchAI::C10::Bitset#assign	candidate	Zbiór bitów o stałej szerokości. Iteracja używa kopii.
 871f197eeaec597bd4a8	c10::utils::bitset::set	void (size_t) noexcept	RbTorchAI::C10::Bitset#set	candidate	Zbiór bitów o stałej szerokości. Iteracja używa kopii.
 63f34c7bc1e3f592a06d	c10::utils::bitset::unset	void (size_t) noexcept	RbTorchAI::C10::Bitset#unset	candidate	Zbiór bitów o stałej szerokości. Iteracja używa kopii.
-1db53a366a652c692e60	c10::TensorType::contiguousStridesOf	std::vector<int64_t> (at::IntArrayRef, at::MemoryFormat)	RbTorchAI::C10::TensorType.contiguous_strides_of	proposed	design only
-3e71880dc0cca57702b3	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, SymbolicShape, VaryingShape<Stride>, std::optional<bool>, std::optional<bool>)	RbTorchAI::C10::TensorType.create	proposed	design only
-5a35ae45213cd55c4cd2	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, const VaryingShape<int64_t> &, const VaryingShape<int64_t> &, std::optional<bool>, std::optional<bool>, bool)	RbTorchAI::C10::TensorType.create	proposed	design only
-790faac034332fbe8903	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, std::optional<size_t>, std::optional<bool>)	RbTorchAI::C10::TensorType.create	proposed	design only
-27dec675d14c80a2a6eb	c10::TensorType::createContiguous	TensorTypePtr (at::ScalarType, at::Device, at::IntArrayRef)	RbTorchAI::C10::TensorType.create_contiguous	proposed	design only
-15ed74de57b1fe66c1cb	c10::TensorType::fromBoolType	TypePtr ()	RbTorchAI::C10::TensorType.from_bool_type	proposed	design only
-9241774c5b8315c82c5d	c10::TensorType::fromNumberType	TypePtr (const Type &)	RbTorchAI::C10::TensorType.from_number_type	proposed	design only
-0c002e14cf86fa7f3e81	c10::TensorType::merge	TensorTypePtr (const TensorType &, bool) const	RbTorchAI::C10::TensorType#merge	proposed	design only
-6661f78aa822484a43a5	c10::TensorType::scalarType	const std::optional<at::ScalarType> &() const	RbTorchAI::C10::TensorType#scalar_type	proposed	design only
-2a3183eb29234e1ecf30	c10::TensorType::stride_properties	const VaryingShape<Stride> &() const	RbTorchAI::C10::TensorType#stride_properties	proposed	design only
-c992f143e17c243bab31	c10::TensorType::withSizes	TensorTypePtr (at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes	proposed	design only
-09e9819b86242a6af71a	c10::TensorType::withSizesStrides	TensorTypePtr (at::IntArrayRef, at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes_strides	proposed	design only
-6c37c9e2e4a6e77a6820	c10::TensorType::withStrides	TensorTypePtr (VaryingShape<Stride>) const	RbTorchAI::C10::TensorType#with_strides	proposed	design only
+1db53a366a652c692e60	c10::TensorType::contiguousStridesOf	std::vector<int64_t> (at::IntArrayRef, at::MemoryFormat)	RbTorchAI::C10::TensorType.contiguous_strides_of	candidate	LibTorch
+3e71880dc0cca57702b3	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, SymbolicShape, VaryingShape<Stride>, std::optional<bool>, std::optional<bool>)	RbTorchAI::C10::TensorType.from_metadata	candidate	LibTorch
+5a35ae45213cd55c4cd2	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, const VaryingShape<int64_t> &, const VaryingShape<int64_t> &, std::optional<bool>, std::optional<bool>, bool)	RbTorchAI::C10::TensorType.from_metadata	candidate	LibTorch
+790faac034332fbe8903	c10::TensorType::create	TensorTypePtr (std::optional<at::ScalarType>, std::optional<Device>, std::optional<size_t>, std::optional<bool>)	RbTorchAI::C10::TensorType.from_metadata	candidate	LibTorch
+27dec675d14c80a2a6eb	c10::TensorType::createContiguous	TensorTypePtr (at::ScalarType, at::Device, at::IntArrayRef)	RbTorchAI::C10::TensorType.create_contiguous	candidate	LibTorch
+15ed74de57b1fe66c1cb	c10::TensorType::fromBoolType	TypePtr ()	RbTorchAI::C10::TensorType.from_bool_type	candidate	LibTorch
+9241774c5b8315c82c5d	c10::TensorType::fromNumberType	TypePtr (const Type &)	RbTorchAI::C10::TensorType.from_number_type	candidate	LibTorch
+0c002e14cf86fa7f3e81	c10::TensorType::merge	TensorTypePtr (const TensorType &, bool) const	RbTorchAI::C10::TensorType#merge	candidate	LibTorch
+6661f78aa822484a43a5	c10::TensorType::scalarType	const std::optional<at::ScalarType> &() const	RbTorchAI::C10::TensorType#scalar_type	candidate	LibTorch
+2a3183eb29234e1ecf30	c10::TensorType::stride_properties	const VaryingShape<Stride> &() const	RbTorchAI::C10::TensorType#stride_properties	candidate	LibTorch
+c992f143e17c243bab31	c10::TensorType::withSizes	TensorTypePtr (at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes	candidate	LibTorch
+09e9819b86242a6af71a	c10::TensorType::withSizesStrides	TensorTypePtr (at::IntArrayRef, at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes_strides	candidate	LibTorch
+6c37c9e2e4a6e77a6820	c10::TensorType::withStrides	TensorTypePtr (VaryingShape<Stride>) const	RbTorchAI::C10::TensorType#with_strides	candidate	LibTorch
 a61782ffc3adec34a50e	c10::Type::annotation_str	std::string (const TypePrinter &) const	RbTorchAI::C10::Type#annotation_str	proposed	design only
 674067940ff1cc976001	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
 e9841a42dfcda1408428	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
@@ -688,85 +688,85 @@ e13851aab2e6b2214983	c10::EnumType::qualifiedClassName	const QualifiedName &() c
 07a86d12211f9b9155db	c10::FunctionType::equals	bool (const Type &) const	RbTorchAI::C10::FunctionType#equals	proposed	design only
 c0e93757c07cc3ccd55b	c10::FunctionType::function	torch::jit::Function *() const	RbTorchAI::C10::FunctionType#function	proposed	design only
 0059ab7ac4602c6dde4f	c10::FunctionType::str	std::string () const	RbTorchAI::C10::FunctionType#str	proposed	design only
-9a14ccab072d64f4c8dd	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named	proposed	design only
-7ba50898f80835f21ee4	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &, std::vector<IValue> &)	RbTorchAI::C10::TupleType.create_named	proposed	design only
-e097090205e75bdff289	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string_view> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named	proposed	design only
+9a14ccab072d64f4c8dd	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named	candidate	LibTorch
+7ba50898f80835f21ee4	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &, std::vector<IValue> &)	RbTorchAI::C10::TupleType.create_named	candidate	LibTorch
+e097090205e75bdff289	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string_view> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named_views	candidate	LibTorch
 566a47853fdc8540da98	c10::TupleType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::TupleType#create_with_contained	candidate	Type#with_contained; matching arity
 6f0bda33fed6d2e5e710	c10::TupleType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::TupleType#is_subtype_of_ext	candidate	descriptors.cpp
-c1f31b642df16018a81c	c10::TupleType::names	std::optional<std::vector<std::string_view>> () const	RbTorchAI::C10::TupleType#names	proposed	design only
-802e29f55a1fc8b89d0d	c10::TupleType::schema	const std::shared_ptr<FunctionSchema> &() const	RbTorchAI::C10::TupleType#schema	proposed	design only
+c1f31b642df16018a81c	c10::TupleType::names	std::optional<std::vector<std::string_view>> () const	RbTorchAI::C10::TupleType#names	candidate	LibTorch
+802e29f55a1fc8b89d0d	c10::TupleType::schema	const std::shared_ptr<FunctionSchema> &() const	RbTorchAI::C10::TupleType#schema	candidate	LibTorch
 53b905282902a35eb473	c10::ListType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::ListType#create_with_contained	candidate	Type#with_contained; matching arity
-cf9b3e164f5688b64727	c10::ListType::get	TypePtr (const std::string &, TypePtr)	RbTorchAI::C10::ListType#get	proposed	design only
+cf9b3e164f5688b64727	c10::ListType::get	TypePtr (const std::string &, TypePtr)	RbTorchAI::C10::ListType.get	candidate	LibTorch
 d9657aeaa163ad41ce79	c10::ListType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::ListType#is_subtype_of_ext	candidate	descriptors.cpp
-ab3c30fcaa243d1a1756	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	proposed	design only
-f3f224c1c20a91735464	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	proposed	design only
-cb1d223c85a2bafbf988	c10::TypeFactoryBase::create	c10::DynamicTypePtr (TypePtr, Args &&...)	RbTorchAI::C10::TypeFactoryBase.create	proposed	design only
-7bc2e33ded44090f6443	c10::TypeFactoryBase::create	c10::DynamicTypePtr (const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create	proposed	design only
-401b0caa5a685a68973c	c10::TypeFactoryBase::create	c10::TypePtr (TypePtr, Args &&...)	RbTorchAI::C10::TypeFactoryBase.create	proposed	design only
-8cf46bb4ad696dbd01f4	c10::TypeFactoryBase::create	c10::TypePtr (std::vector<c10::TypePtr>)	RbTorchAI::C10::TypeFactoryBase.create	proposed	design only
-804ccaf76399d0c5bf88	c10::TypeFactoryBase::createNamed	c10::DynamicTypePtr (const std::string &)	RbTorchAI::C10::TypeFactoryBase.create_named	proposed	design only
-6e2f646669e4fdded0c1	c10::TypeFactoryBase::createNamed	c10::TypePtr (const std::string &)	RbTorchAI::C10::TypeFactoryBase.create_named	proposed	design only
-a1512f4a43a1e705b86c	c10::TypeFactoryBase::createNamedTuple	c10::DynamicTypePtr (const std::string &, const std::vector<std::string_view> &, const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_named_tuple	proposed	design only
-0f4bbbd41315e9c54a66	c10::TypeFactoryBase::createNamedTuple	c10::TypePtr (const std::string &, const std::vector<std::string_view> &, const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_named_tuple	proposed	design only
-e12da212c065ff9f91eb	c10::TypeFactoryBase::get	c10::TypePtr ()	RbTorchAI::C10::TypeFactoryBase.get	proposed	design only
-4c44b3a9ba039fce8b70	c10::TypeFactoryBase::get	decltype(auto) ()	RbTorchAI::C10::TypeFactoryBase.get	proposed	design only
+ab3c30fcaa243d1a1756	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	candidate	int, list, tuple, named variable; dynamic flag
+f3f224c1c20a91735464	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	candidate	int, list, tuple, named variable; dynamic flag
+cb1d223c85a2bafbf988	c10::TypeFactoryBase::create	c10::DynamicTypePtr (TypePtr, Args &&...)	RbTorchAI::C10::TypeFactoryBase.create	candidate	DynamicType.create for int, list, tuple, named variable
+7bc2e33ded44090f6443	c10::TypeFactoryBase::create	c10::DynamicTypePtr (const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create	candidate	DynamicType.create for int, list, tuple, named variable
+401b0caa5a685a68973c	c10::TypeFactoryBase::create	c10::TypePtr (TypePtr, Args &&...)	RbTorchAI::C10::TypeFactoryBase.create	candidate	int, list, tuple, named variable; dynamic flag
+8cf46bb4ad696dbd01f4	c10::TypeFactoryBase::create	c10::TypePtr (std::vector<c10::TypePtr>)	RbTorchAI::C10::TypeFactoryBase.create	candidate	int, list, tuple, named variable; dynamic flag
+804ccaf76399d0c5bf88	c10::TypeFactoryBase::createNamed	c10::DynamicTypePtr (const std::string &)	RbTorchAI::C10::TypeFactoryBase.create_named	candidate	DynamicType.create for int, list, tuple, named variable
+6e2f646669e4fdded0c1	c10::TypeFactoryBase::createNamed	c10::TypePtr (const std::string &)	RbTorchAI::C10::TypeFactoryBase.create_named	candidate	int, list, tuple, named variable; dynamic flag
+a1512f4a43a1e705b86c	c10::TypeFactoryBase::createNamedTuple	c10::DynamicTypePtr (const std::string &, const std::vector<std::string_view> &, const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_named_tuple	candidate	DynamicType.create for int, list, tuple, named variable
+0f4bbbd41315e9c54a66	c10::TypeFactoryBase::createNamedTuple	c10::TypePtr (const std::string &, const std::vector<std::string_view> &, const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_named_tuple	candidate	int, list, tuple, named variable; dynamic flag
+e12da212c065ff9f91eb	c10::TypeFactoryBase::get	c10::TypePtr ()	RbTorchAI::C10::TypeFactoryBase.get	candidate	int, list, tuple, named variable; dynamic flag
+4c44b3a9ba039fce8b70	c10::TypeFactoryBase::get	decltype(auto) ()	RbTorchAI::C10::TypeFactoryBase.get	candidate	DynamicType.create for int, list, tuple, named variable
 3db2065256f1a489e483	c10::TensorImpl::Extend	void (int64_t, float)	RbTorchAI::C10::TensorImpl#extend	proposed	design only
-b1a5709eec4c095935d7	c10::TensorImpl::FreeMemory	void ()	RbTorchAI::C10::TensorImpl#free_memory	proposed	design only
+b1a5709eec4c095935d7	c10::TensorImpl::FreeMemory	void ()	RbTorchAI::C10::TensorImpl#free_memory	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 c7bb3f63df62a3ccc788	c10::TensorImpl::ReserveSpace	void (int64_t)	RbTorchAI::C10::TensorImpl#reserve_space	proposed	design only
-83cf7d5acf964c914417	c10::TensorImpl::Reshape	void (const std::vector<int64_t> &)	RbTorchAI::C10::TensorImpl#reshape	proposed	design only
-fbe9c60a694605970475	c10::TensorImpl::Resize	void (Ts...)	RbTorchAI::C10::TensorImpl#resize	proposed	design only
-8a734d0e8bfd0f024285	c10::TensorImpl::Resize	void (const std::vector<T> &)	RbTorchAI::C10::TensorImpl#resize	proposed	design only
-325df879d9deb6a06235	c10::TensorImpl::ShareData	void (const TensorImpl &)	RbTorchAI::C10::TensorImpl#share_data	proposed	design only
+83cf7d5acf964c914417	c10::TensorImpl::Reshape	void (const std::vector<int64_t> &)	RbTorchAI::C10::TensorImpl#reshape	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+fbe9c60a694605970475	c10::TensorImpl::Resize	void (Ts...)	RbTorchAI::C10::TensorImpl#resize	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+8a734d0e8bfd0f024285	c10::TensorImpl::Resize	void (const std::vector<T> &)	RbTorchAI::C10::TensorImpl#resize	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+325df879d9deb6a06235	c10::TensorImpl::ShareData	void (const TensorImpl &)	RbTorchAI::C10::TensorImpl#share_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 5cb85c0c984a893072a9	c10::TensorImpl::ShareExternalPointer	void (DataPtr &&, const caffe2::TypeMeta, size_t)	RbTorchAI::C10::TensorImpl#share_external_pointer	proposed	design only
-3728282e060fbe28abe9	c10::TensorImpl::TensorImpl	void (DispatchKey, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	proposed	design only
-4aed590d1ebf0ad0b77f	c10::TensorImpl::TensorImpl	void (DispatchKeySet, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	proposed	design only
-3ecc540a0c6f9e7bc3e7	c10::TensorImpl::TensorImpl	void (ImplType, Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	proposed	design only
-79d5a0b2535ada6ef1d1	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKey, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	proposed	design only
-4c0dfdd69590b793f692	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	proposed	design only
+3728282e060fbe28abe9	c10::TensorImpl::TensorImpl	void (DispatchKey, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+4aed590d1ebf0ad0b77f	c10::TensorImpl::TensorImpl	void (DispatchKeySet, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3ecc540a0c6f9e7bc3e7	c10::TensorImpl::TensorImpl	void (ImplType, Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+79d5a0b2535ada6ef1d1	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKey, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+4c0dfdd69590b793f692	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 84e9a4b22e6a890b6a41	c10::TensorImpl::_change_backend_component_keys	void (c10::Device)	RbTorchAI::C10::TensorImpl#_change_backend_component_keys	proposed	design only
 34aa402349d5078aa53d	c10::TensorImpl::_fw_grad	const at::Tensor &(uint64_t, const at::TensorBase &) const	RbTorchAI::C10::TensorImpl#_fw_grad	proposed	design only
-ef0ff2852e9a6470290d	c10::TensorImpl::_generic_sizes	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_sizes	proposed	design only
-d80d4d42e38c4da343ee	c10::TensorImpl::_generic_sizes	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_sizes	proposed	design only
-7510cfc37683527e7c97	c10::TensorImpl::_generic_storage_offset	c10::SymInt (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_storage_offset	proposed	design only
-9ea52558a0933fcec63c	c10::TensorImpl::_generic_storage_offset	int64_t (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_storage_offset	proposed	design only
-879209db3872ebc3a838	c10::TensorImpl::_generic_strides	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_strides	proposed	design only
-7ab9c93dcfd13ba5fe66	c10::TensorImpl::_generic_strides	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_strides	proposed	design only
-0594551f836736a2fc48	c10::TensorImpl::_set_conj	void (bool)	RbTorchAI::C10::TensorImpl#_set_conj	proposed	design only
+ef0ff2852e9a6470290d	c10::TensorImpl::_generic_sizes	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_sizes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+d80d4d42e38c4da343ee	c10::TensorImpl::_generic_sizes	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_sizes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+7510cfc37683527e7c97	c10::TensorImpl::_generic_storage_offset	c10::SymInt (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_storage_offset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+9ea52558a0933fcec63c	c10::TensorImpl::_generic_storage_offset	int64_t (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_storage_offset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+879209db3872ebc3a838	c10::TensorImpl::_generic_strides	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+7ab9c93dcfd13ba5fe66	c10::TensorImpl::_generic_strides	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+0594551f836736a2fc48	c10::TensorImpl::_set_conj	void (bool)	RbTorchAI::C10::TensorImpl#_set_conj	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 395da0e256a5559dc96b	c10::TensorImpl::_set_fw_grad	void (const at::TensorBase &, const at::TensorBase &, uint64_t, bool)	RbTorchAI::C10::TensorImpl#_set_fw_grad	proposed	design only
-6cf3d7a17930037b2bb5	c10::TensorImpl::_set_neg	void (bool)	RbTorchAI::C10::TensorImpl#_set_neg	proposed	design only
-3373539713026dd2ba7a	c10::TensorImpl::_set_zero	void (bool)	RbTorchAI::C10::TensorImpl#_set_zero	proposed	design only
-c2ddf069788771c6284b	c10::TensorImpl::autograd_meta	c10::AutogradMetaInterface *() const	RbTorchAI::C10::TensorImpl#autograd_meta	proposed	design only
-0feb40bf1fdbeea56f81	c10::TensorImpl::bump_version	void ()	RbTorchAI::C10::TensorImpl#bump_version	proposed	design only
-83435fdbfe4dd045fde2	c10::TensorImpl::data	const void *() const	RbTorchAI::C10::TensorImpl#data	proposed	design only
-fcdda1f649e224aebba8	c10::TensorImpl::data_dtype_initialized	const T *() const	RbTorchAI::C10::TensorImpl#data_dtype_initialized	proposed	design only
-89506abf860ef9068ab6	c10::TensorImpl::data_ptr_impl	const T *() const	RbTorchAI::C10::TensorImpl#data_ptr_impl	proposed	design only
-85687bc0cb6be349ed60	c10::TensorImpl::dtype	const caffe2::TypeMeta () const	RbTorchAI::C10::TensorImpl#dtype	proposed	design only
-1b8ac808645e42bd3e34	c10::TensorImpl::empty_tensor_restride	void (MemoryFormat)	RbTorchAI::C10::TensorImpl#empty_tensor_restride	proposed	design only
-cb7c2f3245471d5ef72b	c10::TensorImpl::empty_tensor_restride_symint	void (MemoryFormat)	RbTorchAI::C10::TensorImpl#empty_tensor_restride_symint	proposed	design only
-93d0f630882ad8aacddd	c10::TensorImpl::generic_set_sizes_contiguous	void (c10::IntArrayRef)	RbTorchAI::C10::TensorImpl#generic_set_sizes_contiguous	proposed	design only
-b1de6e087eb0cccfda3d	c10::TensorImpl::generic_set_sizes_contiguous	void (c10::SymIntArrayRef)	RbTorchAI::C10::TensorImpl#generic_set_sizes_contiguous	proposed	design only
-5a6f0848cdffa9916698	c10::TensorImpl::generic_sizes	ArrayRef<T> ()	RbTorchAI::C10::TensorImpl#generic_sizes	proposed	design only
-a155259fda75dde2227b	c10::TensorImpl::generic_storage_offset	T ()	RbTorchAI::C10::TensorImpl#generic_storage_offset	proposed	design only
-b4927257e48ab5886939	c10::TensorImpl::generic_strides	ArrayRef<T> ()	RbTorchAI::C10::TensorImpl#generic_strides	proposed	design only
-b6cdcd8d99e17a9e4a81	c10::TensorImpl::get_backend_meta	c10::BackendMeta *()	RbTorchAI::C10::TensorImpl#get_backend_meta	proposed	design only
+6cf3d7a17930037b2bb5	c10::TensorImpl::_set_neg	void (bool)	RbTorchAI::C10::TensorImpl#_set_neg	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3373539713026dd2ba7a	c10::TensorImpl::_set_zero	void (bool)	RbTorchAI::C10::TensorImpl#_set_zero	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+c2ddf069788771c6284b	c10::TensorImpl::autograd_meta	c10::AutogradMetaInterface *() const	RbTorchAI::C10::TensorImpl#autograd_meta	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+0feb40bf1fdbeea56f81	c10::TensorImpl::bump_version	void ()	RbTorchAI::C10::TensorImpl#bump_version	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+83435fdbfe4dd045fde2	c10::TensorImpl::data	const void *() const	RbTorchAI::C10::TensorImpl#data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+fcdda1f649e224aebba8	c10::TensorImpl::data_dtype_initialized	const T *() const	RbTorchAI::C10::TensorImpl#data_dtype_initialized	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+89506abf860ef9068ab6	c10::TensorImpl::data_ptr_impl	const T *() const	RbTorchAI::C10::TensorImpl#data_ptr_impl	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+85687bc0cb6be349ed60	c10::TensorImpl::dtype	const caffe2::TypeMeta () const	RbTorchAI::C10::TensorImpl#dtype	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+1b8ac808645e42bd3e34	c10::TensorImpl::empty_tensor_restride	void (MemoryFormat)	RbTorchAI::C10::TensorImpl#empty_tensor_restride	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+cb7c2f3245471d5ef72b	c10::TensorImpl::empty_tensor_restride_symint	void (MemoryFormat)	RbTorchAI::C10::TensorImpl#empty_tensor_restride_symint	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+93d0f630882ad8aacddd	c10::TensorImpl::generic_set_sizes_contiguous	void (c10::IntArrayRef)	RbTorchAI::C10::TensorImpl#generic_set_sizes_contiguous	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+b1de6e087eb0cccfda3d	c10::TensorImpl::generic_set_sizes_contiguous	void (c10::SymIntArrayRef)	RbTorchAI::C10::TensorImpl#generic_set_sizes_contiguous	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+5a6f0848cdffa9916698	c10::TensorImpl::generic_sizes	ArrayRef<T> ()	RbTorchAI::C10::TensorImpl#generic_sizes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+a155259fda75dde2227b	c10::TensorImpl::generic_storage_offset	T ()	RbTorchAI::C10::TensorImpl#generic_storage_offset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+b4927257e48ab5886939	c10::TensorImpl::generic_strides	ArrayRef<T> ()	RbTorchAI::C10::TensorImpl#generic_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+b6cdcd8d99e17a9e4a81	c10::TensorImpl::get_backend_meta	c10::BackendMeta *()	RbTorchAI::C10::TensorImpl#get_backend_meta	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 6ab0cbd0815e1754a7b5	c10::TensorImpl::get_backend_meta_intrusive_ptr	intrusive_ptr<c10::BackendMeta> () const	RbTorchAI::C10::TensorImpl#get_backend_meta_intrusive_ptr	proposed	design only
-08a3889ce6c9f68a9991	c10::TensorImpl::grad	const at::Tensor &() const	RbTorchAI::C10::TensorImpl#grad	proposed	design only
-3418c6677f7e86e4d382	c10::TensorImpl::has_compatible_shallow_copy_type	bool (DispatchKeySet)	RbTorchAI::C10::TensorImpl#has_compatible_shallow_copy_type	proposed	design only
-cdd6048e26798bda0a96	c10::TensorImpl::layout	Layout () const	RbTorchAI::C10::TensorImpl#layout	proposed	design only
-c1c3f17ccbec7c634642	c10::TensorImpl::mutable_data	T *()	RbTorchAI::C10::TensorImpl#mutable_data	proposed	design only
-ceb48e390d2b0e4c64e2	c10::TensorImpl::mutable_data	void *()	RbTorchAI::C10::TensorImpl#mutable_data	proposed	design only
-7fe0675f1a9c7d2cab0e	c10::TensorImpl::mutable_data_dtype_initialized	T *()	RbTorchAI::C10::TensorImpl#mutable_data_dtype_initialized	proposed	design only
-b341156918afd54864ec	c10::TensorImpl::mutable_data_ptr_impl	T *()	RbTorchAI::C10::TensorImpl#mutable_data_ptr_impl	proposed	design only
-e52c0736b66ce74d32b2	c10::TensorImpl::mutable_grad	at::Tensor &()	RbTorchAI::C10::TensorImpl#mutable_grad	proposed	design only
-42a0ab1bc0da8a7c9150	c10::TensorImpl::named_tensor_meta	c10::NamedTensorMetaInterface *()	RbTorchAI::C10::TensorImpl#named_tensor_meta	proposed	design only
-602c6606e3af43ded157	c10::TensorImpl::named_tensor_meta	const c10::NamedTensorMetaInterface *() const	RbTorchAI::C10::TensorImpl#named_tensor_meta	proposed	design only
-4ee94e636379b07ece7c	c10::TensorImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::TensorImpl#pyobj_slot	proposed	design only
-a7f8125c2b64b6a85648	c10::TensorImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::TensorImpl#pyobj_slot	proposed	design only
-abcf320f2746d0bf264e	c10::TensorImpl::raw_mutable_data	void *(const caffe2::TypeMeta &)	RbTorchAI::C10::TensorImpl#raw_mutable_data	proposed	design only
+08a3889ce6c9f68a9991	c10::TensorImpl::grad	const at::Tensor &() const	RbTorchAI::C10::TensorImpl#grad	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3418c6677f7e86e4d382	c10::TensorImpl::has_compatible_shallow_copy_type	bool (DispatchKeySet)	RbTorchAI::C10::TensorImpl#has_compatible_shallow_copy_type	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+cdd6048e26798bda0a96	c10::TensorImpl::layout	Layout () const	RbTorchAI::C10::TensorImpl#layout	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+c1c3f17ccbec7c634642	c10::TensorImpl::mutable_data	T *()	RbTorchAI::C10::TensorImpl#mutable_float_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+ceb48e390d2b0e4c64e2	c10::TensorImpl::mutable_data	void *()	RbTorchAI::C10::TensorImpl#mutable_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+7fe0675f1a9c7d2cab0e	c10::TensorImpl::mutable_data_dtype_initialized	T *()	RbTorchAI::C10::TensorImpl#mutable_data_dtype_initialized	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+b341156918afd54864ec	c10::TensorImpl::mutable_data_ptr_impl	T *()	RbTorchAI::C10::TensorImpl#mutable_data_ptr_impl	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+e52c0736b66ce74d32b2	c10::TensorImpl::mutable_grad	at::Tensor &()	RbTorchAI::C10::TensorImpl#mutable_grad	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+42a0ab1bc0da8a7c9150	c10::TensorImpl::named_tensor_meta	c10::NamedTensorMetaInterface *()	RbTorchAI::C10::TensorImpl#named_tensor_meta	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+602c6606e3af43ded157	c10::TensorImpl::named_tensor_meta	const c10::NamedTensorMetaInterface *() const	RbTorchAI::C10::TensorImpl#named_tensor_meta	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+4ee94e636379b07ece7c	c10::TensorImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::TensorImpl#pyobj_slot	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+a7f8125c2b64b6a85648	c10::TensorImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::TensorImpl#pyobj_slot	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+abcf320f2746d0bf264e	c10::TensorImpl::raw_mutable_data	void *(const caffe2::TypeMeta &)	RbTorchAI::C10::TensorImpl#raw_mutable_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 d81646dc0f42cca127f1	c10::TensorImpl::release_resources	void ()	RbTorchAI::C10::TensorImpl#release_resources	proposed	design only
 aa63ff8438e3de0b8e56	c10::TensorImpl::release_storage_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::TensorImpl#release_storage_and_set_meta_custom_data_ptr_error_msg_	proposed	design only
-039dbfffa886191ddf0d	c10::TensorImpl::remove_autograd_key	void ()	RbTorchAI::C10::TensorImpl#remove_autograd_key	proposed	design only
-3c70846d5b887ea835a9	c10::TensorImpl::set_allow_tensor_metadata_change	void (bool)	RbTorchAI::C10::TensorImpl#set_allow_tensor_metadata_change	proposed	design only
+039dbfffa886191ddf0d	c10::TensorImpl::remove_autograd_key	void ()	RbTorchAI::C10::TensorImpl#remove_autograd_key	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3c70846d5b887ea835a9	c10::TensorImpl::set_allow_tensor_metadata_change	void (bool)	RbTorchAI::C10::TensorImpl#set_allow_tensor_metadata_change	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 32ea9d8e939f7135932d	c10::TensorImpl::set_autograd_meta	void (std::unique_ptr<c10::AutogradMetaInterface>)	RbTorchAI::C10::TensorImpl#set_autograd_meta	proposed	design only
 70eaf0157b361c481f80	c10::TensorImpl::set_backend_meta	void (intrusive_ptr<c10::BackendMeta>)	RbTorchAI::C10::TensorImpl#set_backend_meta	proposed	design only
 f40d8bbae11e4b8657e2	c10::TensorImpl::set_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_device	proposed	design only
@@ -777,86 +777,86 @@ d1cff4dd69ad4164827e	c10::TensorImpl::set_python_custom_device	void (bool)	RbTor
 5f88ad03188e6ad4869f	c10::TensorImpl::set_python_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_layout	proposed	design only
 9bb7cee54d364bc9bdd2	c10::TensorImpl::set_python_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_python_custom_sizes_strides	proposed	design only
 c6704506f61ed0b563eb	c10::TensorImpl::set_python_dispatch	void (bool)	RbTorchAI::C10::TensorImpl#set_python_dispatch	proposed	design only
-7602752b78be49452330	c10::TensorImpl::set_requires_grad	void (bool)	RbTorchAI::C10::TensorImpl#set_requires_grad	proposed	design only
-9dc05b9786d17c99aa72	c10::TensorImpl::set_size	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_size	proposed	design only
-71ec7865f3188857a6d5	c10::TensorImpl::set_sizes_and_strides	void (IntArrayRef, IntArrayRef, std::optional<int64_t>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	proposed	design only
-a65631f5c82426686b68	c10::TensorImpl::set_sizes_and_strides	void (c10::SymIntArrayRef, c10::SymIntArrayRef, std::optional<c10::SymInt>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	proposed	design only
-62fba62ca55730abd389	c10::TensorImpl::set_sizes_contiguous	void (IntArrayRef)	RbTorchAI::C10::TensorImpl#set_sizes_contiguous	proposed	design only
-3cc1a4b138280bee7798	c10::TensorImpl::set_storage_access_should_throw	void ()	RbTorchAI::C10::TensorImpl#set_storage_access_should_throw	proposed	design only
+7602752b78be49452330	c10::TensorImpl::set_requires_grad	void (bool)	RbTorchAI::C10::TensorImpl#set_requires_grad	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+9dc05b9786d17c99aa72	c10::TensorImpl::set_size	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_size	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+71ec7865f3188857a6d5	c10::TensorImpl::set_sizes_and_strides	void (IntArrayRef, IntArrayRef, std::optional<int64_t>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+a65631f5c82426686b68	c10::TensorImpl::set_sizes_and_strides	void (c10::SymIntArrayRef, c10::SymIntArrayRef, std::optional<c10::SymInt>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+62fba62ca55730abd389	c10::TensorImpl::set_sizes_contiguous	void (IntArrayRef)	RbTorchAI::C10::TensorImpl#set_sizes_contiguous	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3cc1a4b138280bee7798	c10::TensorImpl::set_storage_access_should_throw	void ()	RbTorchAI::C10::TensorImpl#set_storage_access_should_throw	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 43e9f00f7ae8f8e65aaf	c10::TensorImpl::set_storage_and_dtype	void (at::Storage, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl#set_storage_and_dtype	proposed	design only
 7ab6c636d14791070b1e	c10::TensorImpl::set_storage_keep_dtype	void (at::Storage)	RbTorchAI::C10::TensorImpl#set_storage_keep_dtype	proposed	design only
-e7b71af9742c04420ae4	c10::TensorImpl::set_storage_offset	void (int64_t)	RbTorchAI::C10::TensorImpl#set_storage_offset	proposed	design only
-2eb258571b1e71b4a9f6	c10::TensorImpl::set_stride	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_stride	proposed	design only
-5807c6155e95e5b0c699	c10::TensorImpl::set_version_counter	void (c10::VariableVersion &&)	RbTorchAI::C10::TensorImpl#set_version_counter	proposed	design only
-544172db49d21a481f3b	c10::TensorImpl::set_version_counter	void (const c10::VariableVersion &)	RbTorchAI::C10::TensorImpl#set_version_counter	proposed	design only
-d99ff98571d2c6c3758f	c10::TensorImpl::set_wrapped_number	void (bool)	RbTorchAI::C10::TensorImpl#set_wrapped_number	proposed	design only
-b5d14b0e9b3caafa63aa	c10::TensorImpl::shallow_copy_and_detach	c10::intrusive_ptr<TensorImpl> (c10::VariableVersion &&, bool) const	RbTorchAI::C10::TensorImpl#shallow_copy_and_detach	proposed	design only
-6d61b5c433b0440daaf8	c10::TensorImpl::shallow_copy_and_detach	c10::intrusive_ptr<TensorImpl> (const c10::VariableVersion &, bool) const	RbTorchAI::C10::TensorImpl#shallow_copy_and_detach	proposed	design only
-178f20f90a3a8dd30da0	c10::TensorImpl::shallow_copy_from	void (const c10::intrusive_ptr<TensorImpl> &)	RbTorchAI::C10::TensorImpl#shallow_copy_from	proposed	design only
-05b2a4c5b052ed537996	c10::TensorImpl::sizes_and_strides	const impl::SizesAndStrides &()	RbTorchAI::C10::TensorImpl#sizes_and_strides	proposed	design only
-42d8fbb6a333f3af719a	c10::TensorImpl::version_counter	const c10::VariableVersion &() const noexcept	RbTorchAI::C10::TensorImpl#version_counter	proposed	design only
-8ec1c5d63fe397c397e4	c10::StorageImpl::StorageImpl	void (use_byte_size_t, SymInt, at::DataPtr, at::Allocator *, bool)	RbTorchAI::C10::StorageImpl.new	proposed	design only
-f920167fda03f52bb89f	c10::StorageImpl::StorageImpl	void (use_byte_size_t, const SymInt &, at::Allocator *, bool)	RbTorchAI::C10::StorageImpl.new	proposed	design only
-920ca820b86ad46dc067	c10::StorageImpl::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	proposed	design only
-404c3ffb6c44c452c9d5	c10::StorageImpl::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	proposed	design only
+e7b71af9742c04420ae4	c10::TensorImpl::set_storage_offset	void (int64_t)	RbTorchAI::C10::TensorImpl#set_storage_offset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+2eb258571b1e71b4a9f6	c10::TensorImpl::set_stride	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_stride	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+5807c6155e95e5b0c699	c10::TensorImpl::set_version_counter	void (c10::VariableVersion &&)	RbTorchAI::C10::TensorImpl#set_version_counter	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+544172db49d21a481f3b	c10::TensorImpl::set_version_counter	void (const c10::VariableVersion &)	RbTorchAI::C10::TensorImpl#set_version_counter	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+d99ff98571d2c6c3758f	c10::TensorImpl::set_wrapped_number	void (bool)	RbTorchAI::C10::TensorImpl#set_wrapped_number	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+b5d14b0e9b3caafa63aa	c10::TensorImpl::shallow_copy_and_detach	c10::intrusive_ptr<TensorImpl> (c10::VariableVersion &&, bool) const	RbTorchAI::C10::TensorImpl#shallow_copy_and_detach	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+6d61b5c433b0440daaf8	c10::TensorImpl::shallow_copy_and_detach	c10::intrusive_ptr<TensorImpl> (const c10::VariableVersion &, bool) const	RbTorchAI::C10::TensorImpl#shallow_copy_and_detach	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+178f20f90a3a8dd30da0	c10::TensorImpl::shallow_copy_from	void (const c10::intrusive_ptr<TensorImpl> &)	RbTorchAI::C10::TensorImpl#shallow_copy_from	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+05b2a4c5b052ed537996	c10::TensorImpl::sizes_and_strides	const impl::SizesAndStrides &()	RbTorchAI::C10::TensorImpl#sizes_and_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+42d8fbb6a333f3af719a	c10::TensorImpl::version_counter	const c10::VariableVersion &() const noexcept	RbTorchAI::C10::TensorImpl#version_counter	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+8ec1c5d63fe397c397e4	c10::StorageImpl::StorageImpl	void (use_byte_size_t, SymInt, at::DataPtr, at::Allocator *, bool)	RbTorchAI::C10::StorageImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+f920167fda03f52bb89f	c10::StorageImpl::StorageImpl	void (use_byte_size_t, const SymInt &, at::Allocator *, bool)	RbTorchAI::C10::StorageImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+920ca820b86ad46dc067	c10::StorageImpl::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+404c3ffb6c44c452c9d5	c10::StorageImpl::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 77f5b1ec67ec5223f19a	c10::StorageImpl::_mutable_data_ptr_no_checks	at::DataPtr &()	RbTorchAI::C10::StorageImpl#_mutable_data_ptr_no_checks	proposed	design only
-eed80fc9add60988a241	c10::StorageImpl::allocator	at::Allocator *()	RbTorchAI::C10::StorageImpl#allocator	proposed	design only
-3b29ac428455599e4791	c10::StorageImpl::allocator	const at::Allocator *() const	RbTorchAI::C10::StorageImpl#allocator	proposed	design only
-bb11af6a3b6146c8401d	c10::StorageImpl::data_ptr	const at::DataPtr &() const	RbTorchAI::C10::StorageImpl#data_ptr	proposed	design only
+eed80fc9add60988a241	c10::StorageImpl::allocator	at::Allocator *()	RbTorchAI::C10::StorageImpl#allocator	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3b29ac428455599e4791	c10::StorageImpl::allocator	const at::Allocator *() const	RbTorchAI::C10::StorageImpl#allocator	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+bb11af6a3b6146c8401d	c10::StorageImpl::data_ptr	const at::DataPtr &() const	RbTorchAI::C10::StorageImpl#data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 d6765245c86d27bb00e0	c10::StorageImpl::get_extra_meta	StorageExtraMeta &()	RbTorchAI::C10::StorageImpl#get_extra_meta	proposed	design only
-90d1924df40dc132a32a	c10::StorageImpl::mutable_data	void *()	RbTorchAI::C10::StorageImpl#mutable_data	proposed	design only
-2e7913baf73c6acc95b8	c10::StorageImpl::mutable_data_ptr	at::DataPtr &()	RbTorchAI::C10::StorageImpl#mutable_data_ptr	proposed	design only
+90d1924df40dc132a32a	c10::StorageImpl::mutable_data	void *()	RbTorchAI::C10::StorageImpl#mutable_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+2e7913baf73c6acc95b8	c10::StorageImpl::mutable_data_ptr	at::DataPtr &()	RbTorchAI::C10::StorageImpl#mutable_data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 2397d53ef77eb6405085	c10::StorageImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::StorageImpl#pyobj_slot	proposed	design only
 b6f11f05dbcf52c380cb	c10::StorageImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::StorageImpl#pyobj_slot	proposed	design only
-66184a02d755563ca9a9	c10::StorageImpl::received_cuda	bool ()	RbTorchAI::C10::StorageImpl#received_cuda	proposed	design only
-e778787ae0700e83a85d	c10::StorageImpl::release_data_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::StorageImpl#release_data_and_set_meta_custom_data_ptr_error_msg_	proposed	design only
-35bc85a39f9e0cdeba2e	c10::StorageImpl::release_resources	void ()	RbTorchAI::C10::StorageImpl#release_resources	proposed	design only
-066ec58bb8850540d1ca	c10::StorageImpl::reset	void ()	RbTorchAI::C10::StorageImpl#reset	proposed	design only
-9d17cc98da84a8205400	c10::StorageImpl::set_allocator	void (at::Allocator *)	RbTorchAI::C10::StorageImpl#set_allocator	proposed	design only
-1aec9c662a8e892b8322	c10::StorageImpl::set_data_ptr	at::DataPtr (at::DataPtr &&)	RbTorchAI::C10::StorageImpl#set_data_ptr	proposed	design only
-d43e8595a39442ea3906	c10::StorageImpl::set_data_ptr_noswap	void (at::DataPtr &&)	RbTorchAI::C10::StorageImpl#set_data_ptr_noswap	proposed	design only
-cf4b6fa3b18bffc0bef8	c10::StorageImpl::set_nbytes	void (c10::SymInt)	RbTorchAI::C10::StorageImpl#set_nbytes	proposed	design only
-4743e8647e0f17145691	c10::StorageImpl::set_nbytes	void (size_t)	RbTorchAI::C10::StorageImpl#set_nbytes	proposed	design only
-6c66c91122dacddb5012	c10::StorageImpl::set_received_cuda	void (bool)	RbTorchAI::C10::StorageImpl#set_received_cuda	proposed	design only
-78ccd8d4a9c9d861b4b4	c10::StorageImpl::set_resizable	void (bool)	RbTorchAI::C10::StorageImpl#set_resizable	proposed	design only
-3ba1085bf5bb43a1ac58	c10::StorageImpl::set_throw_on_mutable_data_ptr	void ()	RbTorchAI::C10::StorageImpl#set_throw_on_mutable_data_ptr	proposed	design only
-3cbfc8ea7c84b5819db5	c10::StorageImpl::set_warn_deprecated_on_mutable_data_ptr	void ()	RbTorchAI::C10::StorageImpl#set_warn_deprecated_on_mutable_data_ptr	proposed	design only
-7748c1af02e3c002f4e1	c10::StorageImpl::throw_data_ptr_access_error	void () const	RbTorchAI::C10::StorageImpl#throw_data_ptr_access_error	proposed	design only
-12d7da9a53d067189132	c10::Storage::Storage	void ()	RbTorchAI::C10::Storage.new	proposed	design only
-23ca7d4620f5a5982396	c10::Storage::Storage	void (c10::intrusive_ptr<StorageImpl>)	RbTorchAI::C10::Storage.new	proposed	design only
-3582e4354ff2d8aa6384	c10::Storage::Storage	void (use_byte_size_t, const SymInt &, Allocator *, bool)	RbTorchAI::C10::Storage.new	proposed	design only
-6e44e3955452ad1ec906	c10::Storage::Storage	void (use_byte_size_t, size_t, at::DataPtr, at::Allocator *, bool)	RbTorchAI::C10::Storage.new	proposed	design only
-5ce3d5dd21525c1ac5a8	c10::Storage::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	RbTorchAI::C10::Storage#unique_storage_share_external_pointer	proposed	design only
-540a20db8142723803a7	c10::Storage::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	RbTorchAI::C10::Storage#unique_storage_share_external_pointer	proposed	design only
-68ed4aabce0db762eb26	c10::Storage::allocator	at::Allocator *() const	RbTorchAI::C10::Storage#allocator	proposed	design only
-d20ef2a645d253286fc5	c10::Storage::data_ptr	const at::DataPtr &() const	RbTorchAI::C10::Storage#data_ptr	proposed	design only
-c0dd4c6b6ab5ef3be1e8	c10::Storage::mutable_data	void *() const	RbTorchAI::C10::Storage#mutable_data	proposed	design only
-8b2e6136666f9e3b7966	c10::Storage::mutable_data_ptr	at::DataPtr &() const	RbTorchAI::C10::Storage#mutable_data_ptr	proposed	design only
-c064992a3ac4121c42cd	c10::Storage::reset_legacy	void ()	RbTorchAI::C10::Storage#reset_legacy	proposed	design only
-56534af830086c569550	c10::Storage::set_data_ptr	at::DataPtr (at::DataPtr &&) const	RbTorchAI::C10::Storage#set_data_ptr	proposed	design only
-22b6f25d365825421081	c10::Storage::set_data_ptr_noswap	void (at::DataPtr &&) const	RbTorchAI::C10::Storage#set_data_ptr_noswap	proposed	design only
-cb6aac7dfd041590e33b	c10::Storage::set_nbytes	void (c10::SymInt) const	RbTorchAI::C10::Storage#set_nbytes	proposed	design only
-68fb7d9bdb47b7c7503f	c10::Storage::set_nbytes	void (size_t) const	RbTorchAI::C10::Storage#set_nbytes	proposed	design only
+66184a02d755563ca9a9	c10::StorageImpl::received_cuda	bool ()	RbTorchAI::C10::StorageImpl#received_cuda	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+e778787ae0700e83a85d	c10::StorageImpl::release_data_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::StorageImpl#release_data_and_set_meta_custom_data_ptr_error_msg_	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+35bc85a39f9e0cdeba2e	c10::StorageImpl::release_resources	void ()	RbTorchAI::C10::StorageImpl#release_resources	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+066ec58bb8850540d1ca	c10::StorageImpl::reset	void ()	RbTorchAI::C10::StorageImpl#reset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+9d17cc98da84a8205400	c10::StorageImpl::set_allocator	void (at::Allocator *)	RbTorchAI::C10::StorageImpl#set_allocator	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+1aec9c662a8e892b8322	c10::StorageImpl::set_data_ptr	at::DataPtr (at::DataPtr &&)	RbTorchAI::C10::StorageImpl#set_data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+d43e8595a39442ea3906	c10::StorageImpl::set_data_ptr_noswap	void (at::DataPtr &&)	RbTorchAI::C10::StorageImpl#set_data_ptr_noswap	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+cf4b6fa3b18bffc0bef8	c10::StorageImpl::set_nbytes	void (c10::SymInt)	RbTorchAI::C10::StorageImpl#set_nbytes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+4743e8647e0f17145691	c10::StorageImpl::set_nbytes	void (size_t)	RbTorchAI::C10::StorageImpl#set_nbytes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+6c66c91122dacddb5012	c10::StorageImpl::set_received_cuda	void (bool)	RbTorchAI::C10::StorageImpl#set_received_cuda	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+78ccd8d4a9c9d861b4b4	c10::StorageImpl::set_resizable	void (bool)	RbTorchAI::C10::StorageImpl#set_resizable	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3ba1085bf5bb43a1ac58	c10::StorageImpl::set_throw_on_mutable_data_ptr	void ()	RbTorchAI::C10::StorageImpl#set_throw_on_mutable_data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3cbfc8ea7c84b5819db5	c10::StorageImpl::set_warn_deprecated_on_mutable_data_ptr	void ()	RbTorchAI::C10::StorageImpl#set_warn_deprecated_on_mutable_data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+7748c1af02e3c002f4e1	c10::StorageImpl::throw_data_ptr_access_error	void () const	RbTorchAI::C10::StorageImpl#throw_data_ptr_access_error	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+12d7da9a53d067189132	c10::Storage::Storage	void ()	RbTorchAI::C10::Storage.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+23ca7d4620f5a5982396	c10::Storage::Storage	void (c10::intrusive_ptr<StorageImpl>)	RbTorchAI::C10::Storage.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+3582e4354ff2d8aa6384	c10::Storage::Storage	void (use_byte_size_t, const SymInt &, Allocator *, bool)	RbTorchAI::C10::Storage.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+6e44e3955452ad1ec906	c10::Storage::Storage	void (use_byte_size_t, size_t, at::DataPtr, at::Allocator *, bool)	RbTorchAI::C10::Storage.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+5ce3d5dd21525c1ac5a8	c10::Storage::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	RbTorchAI::C10::Storage#unique_storage_share_external_pointer	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+540a20db8142723803a7	c10::Storage::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	RbTorchAI::C10::Storage#unique_storage_share_external_pointer	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+68ed4aabce0db762eb26	c10::Storage::allocator	at::Allocator *() const	RbTorchAI::C10::Storage#allocator	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+d20ef2a645d253286fc5	c10::Storage::data_ptr	const at::DataPtr &() const	RbTorchAI::C10::Storage#data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+c0dd4c6b6ab5ef3be1e8	c10::Storage::mutable_data	void *() const	RbTorchAI::C10::Storage#mutable_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+8b2e6136666f9e3b7966	c10::Storage::mutable_data_ptr	at::DataPtr &() const	RbTorchAI::C10::Storage#mutable_data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+c064992a3ac4121c42cd	c10::Storage::reset_legacy	void ()	RbTorchAI::C10::Storage#reset_legacy	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+56534af830086c569550	c10::Storage::set_data_ptr	at::DataPtr (at::DataPtr &&) const	RbTorchAI::C10::Storage#set_data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+22b6f25d365825421081	c10::Storage::set_data_ptr_noswap	void (at::DataPtr &&) const	RbTorchAI::C10::Storage#set_data_ptr_noswap	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+cb6aac7dfd041590e33b	c10::Storage::set_nbytes	void (c10::SymInt) const	RbTorchAI::C10::Storage#set_nbytes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
+68fb7d9bdb47b7c7503f	c10::Storage::set_nbytes	void (size_t) const	RbTorchAI::C10::Storage#set_nbytes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 4c8fcfeafb6b7f5fae6a	c10::GeneratorImpl::GeneratorImpl	void (Device, DispatchKeySet)	RbTorchAI::C10::GeneratorImpl.new	proposed	design only
 025d100e01e69828456c	c10::GeneratorImpl::graphsafe_get_state	c10::intrusive_ptr<c10::GeneratorImpl> () const	RbTorchAI::C10::GeneratorImpl#graphsafe_get_state	proposed	design only
 fd869640b60b27bff3ee	c10::GeneratorImpl::graphsafe_set_state	void (const c10::intrusive_ptr<c10::GeneratorImpl> &)	RbTorchAI::C10::GeneratorImpl#graphsafe_set_state	proposed	design only
 b062af1bc4600bf2a223	c10::GeneratorImpl::key_set	DispatchKeySet () const	RbTorchAI::C10::GeneratorImpl#key_set	proposed	design only
 1c2ccfa6dfd5f8807e21	c10::GeneratorImpl::pyobj	PyObject *() const noexcept	RbTorchAI::C10::GeneratorImpl#pyobj	proposed	design only
 4c17a61326fb27412eb7	c10::GeneratorImpl::set_pyobj	void (PyObject *) noexcept	RbTorchAI::C10::GeneratorImpl#set_pyobj	proposed	design only
-6ce0a88d639dba8ad9b0	c10::DispatchKeySet::DispatchKeySet	void (BackendComponent)	RbTorchAI::C10::DispatchKeySet.new	proposed	design only
-8dd8ffaa4ae4602c7a6c	c10::DispatchKeySet::DispatchKeySet	void (Full)	RbTorchAI::C10::DispatchKeySet.new	proposed	design only
-29437593190598313a45	c10::DispatchKeySet::DispatchKeySet	void (FullAfter, DispatchKey)	RbTorchAI::C10::DispatchKeySet.new	proposed	design only
-a70b182eb544e469b678	c10::DispatchKeySet::DispatchKeySet	void (Raw, uint64_t)	RbTorchAI::C10::DispatchKeySet.new	proposed	design only
-55df559794ab9da527b6	c10::DispatchKeySet::DispatchKeySet	void (std::initializer_list<BackendComponent>)	RbTorchAI::C10::DispatchKeySet.new	proposed	design only
-beb8d1020fbc49ad1ae6	c10::DispatchKeySet::backend_bits_to_repr	uint64_t (std::initializer_list<BackendComponent>)	RbTorchAI::C10::DispatchKeySet#backend_bits_to_repr	proposed	design only
-50dfcc4863301bdc9208	c10::DispatchKeySet::begin	iterator () const	RbTorchAI::C10::DispatchKeySet#begin	proposed	design only
-1831e9a1462c5002e319	c10::DispatchKeySet::end	iterator () const	RbTorchAI::C10::DispatchKeySet#end	proposed	design only
-851bf4dce8cf1fadb9ff	c10::DispatchKeySet::from_raw_repr	DispatchKeySet (uint64_t)	RbTorchAI::C10::DispatchKeySet.from_raw_repr	proposed	design only
-eaa2fea58ed85b00d13d	c10::DispatchKeySet::getDispatchTableIndexForDispatchKeySet	int () const	RbTorchAI::C10::DispatchKeySet#get_dispatch_table_index_for_dispatch_key_set	proposed	design only
-970c47e8102d890ca895	c10::DispatchKeySet::has_any	bool (DispatchKeySet) const	RbTorchAI::C10::DispatchKeySet#has_any	proposed	design only
-4ca0c5d0aa116b5fac78	c10::DispatchKeySet::has_backend	bool (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#has_backend	proposed	design only
-7a1a0f00dc6866990a8f	c10::DispatchKeySet::keys_to_repr	uint64_t (std::initializer_list<DispatchKey>)	RbTorchAI::C10::DispatchKeySet#keys_to_repr	proposed	design only
-3080f6d02d1b84a1a733	c10::DispatchKeySet::remove_backend	DispatchKeySet (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#remove_backend	proposed	design only
+6ce0a88d639dba8ad9b0	c10::DispatchKeySet::DispatchKeySet	void (BackendComponent)	RbTorchAI::C10::DispatchKeySet.from_backend	candidate	LibTorch
+8dd8ffaa4ae4602c7a6c	c10::DispatchKeySet::DispatchKeySet	void (Full)	RbTorchAI::C10::DispatchKeySet.full	candidate	LibTorch
+29437593190598313a45	c10::DispatchKeySet::DispatchKeySet	void (FullAfter, DispatchKey)	RbTorchAI::C10::DispatchKeySet.full_after	candidate	LibTorch
+a70b182eb544e469b678	c10::DispatchKeySet::DispatchKeySet	void (Raw, uint64_t)	RbTorchAI::C10::DispatchKeySet.from_raw_repr	candidate	LibTorch
+55df559794ab9da527b6	c10::DispatchKeySet::DispatchKeySet	void (std::initializer_list<BackendComponent>)	RbTorchAI::C10::DispatchKeySet.from_backends	candidate	LibTorch
+beb8d1020fbc49ad1ae6	c10::DispatchKeySet::backend_bits_to_repr	uint64_t (std::initializer_list<BackendComponent>)	RbTorchAI::C10::DispatchKeySet.backend_bits_to_repr	candidate	LibTorch
+50dfcc4863301bdc9208	c10::DispatchKeySet::begin	iterator () const	RbTorchAI::C10::DispatchKeySet#begin	candidate	snapshot
+1831e9a1462c5002e319	c10::DispatchKeySet::end	iterator () const	RbTorchAI::C10::DispatchKeySet#end	candidate	snapshot
+851bf4dce8cf1fadb9ff	c10::DispatchKeySet::from_raw_repr	DispatchKeySet (uint64_t)	RbTorchAI::C10::DispatchKeySet.from_raw_repr	candidate	LibTorch
+eaa2fea58ed85b00d13d	c10::DispatchKeySet::getDispatchTableIndexForDispatchKeySet	int () const	RbTorchAI::C10::DispatchKeySet#get_dispatch_table_index_for_dispatch_key_set	candidate	LibTorch
+970c47e8102d890ca895	c10::DispatchKeySet::has_any	bool (DispatchKeySet) const	RbTorchAI::C10::DispatchKeySet#has_any	candidate	LibTorch
+4ca0c5d0aa116b5fac78	c10::DispatchKeySet::has_backend	bool (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#has_backend	candidate	LibTorch
+7a1a0f00dc6866990a8f	c10::DispatchKeySet::keys_to_repr	uint64_t (std::initializer_list<DispatchKey>)	RbTorchAI::C10::DispatchKeySet.keys_to_repr	candidate	LibTorch
+3080f6d02d1b84a1a733	c10::DispatchKeySet::remove_backend	DispatchKeySet (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#remove_backend	candidate	LibTorch
 a1535e1550f1eaea556d	c10::SymbolicShapeMeta::SymbolicShapeMeta	void ()	RbTorchAI::C10::SymbolicShapeMeta.new	candidate	handles.cpp
 f134ef0d5c2b4ed24fb6	c10::SymbolicShapeMeta::SymbolicShapeMeta	void (const SymbolicShapeMeta &)	RbTorchAI::C10::SymbolicShapeMeta.new	candidate	handles.cpp
 1ef9ec8e40159c97feab	c10::SymbolicShapeMeta::assume_channels_last	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last	candidate	handles.cpp
@@ -947,32 +947,32 @@ fc595970b453410040eb	c10::EnumHolder::is	bool (const ivalue::EnumHolder &)	RbTor
 28bc9bf5a7d4f0acf8e9	c10::EnumHolder::type	std::shared_ptr<EnumType> () const	RbTorchAI::C10::EnumHolder#type	candidate	descriptors.cpp
 de5e6eb5acdcbbaa565a	c10::EnumHolder::unqualifiedClassName	const std::string &() const	RbTorchAI::C10::EnumHolder#unqualified_class_name	candidate	descriptors.cpp
 77b7db1b04c1bb66254e	c10::EnumHolder::value	const IValue &() const	RbTorchAI::C10::EnumHolder#value	candidate	descriptors.cpp
-5682df54ff3f8384c9e2	c10::FunctionSchema::aliasAnalysis	AliasAnalysisKind () const	RbTorchAI::C10::FunctionSchema#alias_analysis	proposed	design only
-383903665647a4b94e5b	c10::FunctionSchema::canAliasTypeSetsAlias	bool (const std::optional<AliasTypeSet> &, const std::optional<AliasTypeSet> &) const	RbTorchAI::C10::FunctionSchema#can_alias_type_sets_alias	proposed	design only
-fb3162afd3d2b556f1cd	c10::FunctionSchema::checkAndNormalizeInputs	void (std::vector<IValue> &, const std::unordered_map<std::string, IValue> &) const	RbTorchAI::C10::FunctionSchema#check_and_normalize_inputs	proposed	design only
-8dba4fdc6318da1e5c40	c10::FunctionSchema::cloneWithRemappedTypes	FunctionSchema (const std::function<TypePtr (TypePtr)>) const	RbTorchAI::C10::FunctionSchema#clone_with_remapped_types	proposed	design only
-c783ce832b086f4b0dca	c10::FunctionSchema::dump	void () const	RbTorchAI::C10::FunctionSchema#dump	proposed	design only
-80076a3e64181808cfad	c10::FunctionSchema::findErrorInKwargs	std::string (const std::vector<std::string> &) const	RbTorchAI::C10::FunctionSchema#find_error_in_kwargs	proposed	design only
-815c5dc003d322466a42	c10::FunctionSchema::formatTypeMismatchMsg	std::string (const Argument &, const std::string &, std::optional<size_t>, std::optional<std::string>) const	RbTorchAI::C10::FunctionSchema#format_type_mismatch_msg	proposed	design only
-e6778ecd604494926ffc	c10::FunctionSchema::getAliasTypeSetContainedTypes	std::optional<AliasTypeSet> (const std::optional<AliasTypeSet> &) const	RbTorchAI::C10::FunctionSchema#get_alias_type_set_contained_types	proposed	design only
-5240bab8fafd6c4f6803	c10::FunctionSchema::getCorrectList	const std::vector<Argument> &(SchemaArgType) const	RbTorchAI::C10::FunctionSchema#get_correct_list	proposed	design only
-67e37c38403b04056182	c10::FunctionSchema::is_aliasing	bool (const c10::SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#is_aliasing	proposed	design only
-4da4b7d4c6f2d3f396ce	c10::FunctionSchema::is_mutable	bool (const c10::SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#is_mutable	proposed	design only
-31af064c64978e470c6e	c10::FunctionSchema::mapTypeToAliasTypeSet	std::optional<AliasTypeSet> (const TypePtr &) const	RbTorchAI::C10::FunctionSchema#map_type_to_alias_type_set	proposed	design only
-e0e39fdf1b15aece32d5	c10::FunctionSchema::may_alias	bool (const SchemaArgument &, const SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#may_alias	proposed	design only
-5217782477924059a259	c10::FunctionSchema::may_contain_alias	bool (const SchemaArgument &, const SchemaArgument &, bool) const	RbTorchAI::C10::FunctionSchema#may_contain_alias	proposed	design only
-d6e7edf625009f081a8d	c10::FunctionSchema::setAliasAnalysis	void (AliasAnalysisKind)	RbTorchAI::C10::FunctionSchema#set_alias_analysis	proposed	design only
+5682df54ff3f8384c9e2	c10::FunctionSchema::aliasAnalysis	AliasAnalysisKind () const	RbTorchAI::C10::FunctionSchema#alias_analysis	candidate	CPU tensors for explicit dispatch; IValue stacks
+383903665647a4b94e5b	c10::FunctionSchema::canAliasTypeSetsAlias	bool (const std::optional<AliasTypeSet> &, const std::optional<AliasTypeSet> &) const	RbTorchAI::C10::FunctionSchema#can_alias_type_sets_alias	candidate	CPU tensors for explicit dispatch; IValue stacks
+fb3162afd3d2b556f1cd	c10::FunctionSchema::checkAndNormalizeInputs	void (std::vector<IValue> &, const std::unordered_map<std::string, IValue> &) const	RbTorchAI::C10::FunctionSchema#check_and_normalize_inputs	candidate	CPU tensors for explicit dispatch; IValue stacks
+8dba4fdc6318da1e5c40	c10::FunctionSchema::cloneWithRemappedTypes	FunctionSchema (const std::function<TypePtr (TypePtr)>) const	RbTorchAI::C10::FunctionSchema#clone_with_remapped_types	candidate	CPU tensors for explicit dispatch; IValue stacks
+c783ce832b086f4b0dca	c10::FunctionSchema::dump	void () const	RbTorchAI::C10::FunctionSchema#dump	candidate	CPU tensors for explicit dispatch; IValue stacks
+80076a3e64181808cfad	c10::FunctionSchema::findErrorInKwargs	std::string (const std::vector<std::string> &) const	RbTorchAI::C10::FunctionSchema#find_error_in_kwargs	candidate	CPU tensors for explicit dispatch; IValue stacks
+815c5dc003d322466a42	c10::FunctionSchema::formatTypeMismatchMsg	std::string (const Argument &, const std::string &, std::optional<size_t>, std::optional<std::string>) const	RbTorchAI::C10::FunctionSchema#format_type_mismatch_msg	candidate	CPU tensors for explicit dispatch; IValue stacks
+e6778ecd604494926ffc	c10::FunctionSchema::getAliasTypeSetContainedTypes	std::optional<AliasTypeSet> (const std::optional<AliasTypeSet> &) const	RbTorchAI::C10::FunctionSchema#get_alias_type_set_contained_types	candidate	CPU tensors for explicit dispatch; IValue stacks
+5240bab8fafd6c4f6803	c10::FunctionSchema::getCorrectList	const std::vector<Argument> &(SchemaArgType) const	RbTorchAI::C10::FunctionSchema#get_correct_list	candidate	CPU tensors for explicit dispatch; IValue stacks
+67e37c38403b04056182	c10::FunctionSchema::is_aliasing	bool (const c10::SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#is_aliasing	candidate	CPU tensors for explicit dispatch; IValue stacks
+4da4b7d4c6f2d3f396ce	c10::FunctionSchema::is_mutable	bool (const c10::SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#is_mutable	candidate	CPU tensors for explicit dispatch; IValue stacks
+31af064c64978e470c6e	c10::FunctionSchema::mapTypeToAliasTypeSet	std::optional<AliasTypeSet> (const TypePtr &) const	RbTorchAI::C10::FunctionSchema#map_type_to_alias_type_set	candidate	CPU tensors for explicit dispatch; IValue stacks
+e0e39fdf1b15aece32d5	c10::FunctionSchema::may_alias	bool (const SchemaArgument &, const SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#may_alias	candidate	CPU tensors for explicit dispatch; IValue stacks
+5217782477924059a259	c10::FunctionSchema::may_contain_alias	bool (const SchemaArgument &, const SchemaArgument &, bool) const	RbTorchAI::C10::FunctionSchema#may_contain_alias	candidate	CPU tensors for explicit dispatch; IValue stacks
+d6e7edf625009f081a8d	c10::FunctionSchema::setAliasAnalysis	void (AliasAnalysisKind)	RbTorchAI::C10::FunctionSchema#set_alias_analysis	candidate	CPU tensors for explicit dispatch; IValue stacks
 78cf0dcb952c85905901	c10::Dispatcher::addRegistrationListener	RegistrationHandleRAII (std::unique_ptr<OpRegistrationListener>)	RbTorchAI::C10::Dispatcher#add_registration_listener	proposed	design only
-079a5fe928f5d041ebf8	c10::Dispatcher::call	Return (const TypedOperatorHandle<Return (Args...)> &, Args...) const	RbTorchAI::C10::Dispatcher#call	proposed	design only
-df8c92c686bd6af54f80	c10::Dispatcher::callBoxed	void (const OperatorHandle &, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed	proposed	design only
-4ec907bc27fd053b873d	c10::Dispatcher::callBoxedForDispatchKey	void (const OperatorHandle &, DispatchKey, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed_for_dispatch_key	proposed	design only
+079a5fe928f5d041ebf8	c10::Dispatcher::call	Return (const TypedOperatorHandle<Return (Args...)> &, Args...) const	RbTorchAI::C10::Dispatcher#call	candidate	IValue stack
+df8c92c686bd6af54f80	c10::Dispatcher::callBoxed	void (const OperatorHandle &, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed	candidate	IValue stack
+4ec907bc27fd053b873d	c10::Dispatcher::callBoxedForDispatchKey	void (const OperatorHandle &, DispatchKey, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed_for_dispatch_key	candidate	IValue stack
 ae2996acee80823cfc6b	c10::Dispatcher::callWithDispatchKeySlowPath	Return (const TypedOperatorHandle<Return (Args...)> &, at::StepCallbacks &, DispatchKeySet, const KernelFunction &, Args...)	RbTorchAI::C10::Dispatcher#call_with_dispatch_key_slow_path	proposed	design only
-ae1607fe3f28ca05ee7a	c10::Dispatcher::checkInvariants	void () const	RbTorchAI::C10::Dispatcher#check_invariants	proposed	design only
-2a68f845e90a746f9502	c10::Dispatcher::findDanglingImpls	std::vector<OperatorHandle> () const	RbTorchAI::C10::Dispatcher#find_dangling_impls	proposed	design only
-d0540387439cef50b482	c10::Dispatcher::getPyStub	std::optional<std::pair<const char *, const char *>> (OperatorName)	RbTorchAI::C10::Dispatcher#get_py_stub	proposed	design only
-04798c22c79904dfb71a	c10::Dispatcher::realSingleton	Dispatcher &()	RbTorchAI::C10::Dispatcher.real_singleton	proposed	design only
-4e19f7f5ebcdda595ddc	c10::Dispatcher::redispatch	Return (const TypedOperatorHandle<Return (Args...)> &, DispatchKeySet, Args...) const	RbTorchAI::C10::Dispatcher#redispatch	proposed	design only
-9aa6c2919d5146edaf4d	c10::Dispatcher::redispatchBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::C10::Dispatcher#redispatch_boxed	proposed	design only
+ae1607fe3f28ca05ee7a	c10::Dispatcher::checkInvariants	void () const	RbTorchAI::C10::Dispatcher#check_invariants	candidate	LibTorch
+2a68f845e90a746f9502	c10::Dispatcher::findDanglingImpls	std::vector<OperatorHandle> () const	RbTorchAI::C10::Dispatcher#find_dangling_impls	candidate	LibTorch
+d0540387439cef50b482	c10::Dispatcher::getPyStub	std::optional<std::pair<const char *, const char *>> (OperatorName)	RbTorchAI::C10::Dispatcher#get_py_stub	candidate	LibTorch
+04798c22c79904dfb71a	c10::Dispatcher::realSingleton	Dispatcher &()	RbTorchAI::C10::Dispatcher.real_singleton	candidate	IValue stack
+4e19f7f5ebcdda595ddc	c10::Dispatcher::redispatch	Return (const TypedOperatorHandle<Return (Args...)> &, DispatchKeySet, Args...) const	RbTorchAI::C10::Dispatcher#redispatch	candidate	IValue stack
+9aa6c2919d5146edaf4d	c10::Dispatcher::redispatchBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::C10::Dispatcher#redispatch_boxed	candidate	IValue stack
 a085f50bdcdfa47feaab	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	proposed	design only
 957125f230bcdac49e81	c10::Dispatcher::registerFallback	RegistrationHandleRAII (DispatchKey, KernelFunction, std::string)	RbTorchAI::C10::Dispatcher#register_fallback	proposed	design only
 cbef0d2a477fa504c717	c10::Dispatcher::registerImpl	RegistrationHandleRAII (OperatorName, std::optional<DispatchKey>, KernelFunction, std::optional<impl::CppSignature>, std::unique_ptr<FunctionSchema>, std::string)	RbTorchAI::C10::Dispatcher#register_impl	proposed	design only
@@ -982,20 +982,20 @@ f9d04adb1112815cd9e1	c10::Dispatcher::registerName	RegistrationHandleRAII (Opera
 ad42c1cedb83ca135a88	c10::Dispatcher::throwIfHasPythonModule	void (OperatorName)	RbTorchAI::C10::Dispatcher#throw_if_has_python_module	proposed	design only
 233b2c8ef7acfc0c76c1	c10::Dispatcher::waitForDef	void (const FunctionSchema &)	RbTorchAI::C10::Dispatcher#wait_for_def	proposed	design only
 b97396211403561ae949	c10::Dispatcher::waitForImpl	void (const OperatorName &, std::optional<DispatchKey>)	RbTorchAI::C10::Dispatcher#wait_for_impl	proposed	design only
-9d73785f49fe0df98f53	c10::OperatorHandle::OperatorHandle	void (OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle.new	proposed	design only
-469552f1f69cb1a6a068	c10::OperatorHandle::OperatorHandle	void (const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle.new	proposed	design only
-3598ea884d55e6004bbd	c10::OperatorHandle::callBoxed	void (Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed	proposed	design only
-1d8a8d3a27848ea76e02	c10::OperatorHandle::callBoxed	void (Stack *) const	RbTorchAI::C10::OperatorHandle#call_boxed	proposed	design only
-6a488c2065bf3f3ee267	c10::OperatorHandle::callBoxedForDispatchKey	void (DispatchKey, Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_for_dispatch_key	proposed	design only
-b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	RbTorchAI::C10::OperatorHandle#check_invariants	proposed	design only
+9d73785f49fe0df98f53	c10::OperatorHandle::OperatorHandle	void (OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle.new	candidate	CPU tensors for explicit dispatch; IValue stacks
+469552f1f69cb1a6a068	c10::OperatorHandle::OperatorHandle	void (const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle.new	candidate	CPU tensors for explicit dispatch; IValue stacks
+3598ea884d55e6004bbd	c10::OperatorHandle::callBoxed	void (Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_ref	candidate	CPU tensors for explicit dispatch; IValue stacks
+1d8a8d3a27848ea76e02	c10::OperatorHandle::callBoxed	void (Stack *) const	RbTorchAI::C10::OperatorHandle#call_boxed	candidate	CPU tensors for explicit dispatch; IValue stacks
+6a488c2065bf3f3ee267	c10::OperatorHandle::callBoxedForDispatchKey	void (DispatchKey, Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_for_dispatch_key	candidate	CPU tensors for explicit dispatch; IValue stacks
+b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	RbTorchAI::C10::OperatorHandle#check_invariants	candidate	CPU tensors for explicit dispatch; IValue stacks
 446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	RbTorchAI::C10::OperatorHandle#get_python_op	proposed	design only
-c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	RbTorchAI::C10::OperatorHandle#get_tags	proposed	design only
-0702d56f1e9a5d7e84a4	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	proposed	design only
-c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#!=	proposed	design only
-8a486356be32dea70d9e	c10::OperatorHandle::operator=	OperatorHandle &(OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle#assign	proposed	design only
-e237b6943bf18424f754	c10::OperatorHandle::operator=	OperatorHandle &(const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle#assign	proposed	design only
-9cd763980431904907bd	c10::OperatorHandle::operator==	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#==	proposed	design only
-d0da357cdfab6f16c178	c10::OperatorHandle::redispatchBoxed	void (DispatchKeySet, Stack *) const	RbTorchAI::C10::OperatorHandle#redispatch_boxed	proposed	design only
+c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	RbTorchAI::C10::OperatorHandle#get_tags	candidate	CPU tensors for explicit dispatch; IValue stacks
+0702d56f1e9a5d7e84a4	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	candidate	CPU tensors for explicit dispatch; IValue stacks
+c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#!=	candidate	CPU tensors for explicit dispatch; IValue stacks
+8a486356be32dea70d9e	c10::OperatorHandle::operator=	OperatorHandle &(OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle#assign	candidate	CPU tensors for explicit dispatch; IValue stacks
+e237b6943bf18424f754	c10::OperatorHandle::operator=	OperatorHandle &(const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle#assign	candidate	CPU tensors for explicit dispatch; IValue stacks
+9cd763980431904907bd	c10::OperatorHandle::operator==	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#==	candidate	CPU tensors for explicit dispatch; IValue stacks
+d0da357cdfab6f16c178	c10::OperatorHandle::redispatchBoxed	void (DispatchKeySet, Stack *) const	RbTorchAI::C10::OperatorHandle#redispatch_boxed	candidate	CPU tensors for explicit dispatch; IValue stacks
 837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	proposed	design only
-e1976ec26df079f81147	c10::OperatorHandle::typed	TypedOperatorHandle<FuncType> () const	RbTorchAI::C10::OperatorHandle#typed	proposed	design only
-4585f0019b92cf0ad251	c10::KernelFunction::KernelFunction	void ()	RbTorchAI::C10::KernelFunction.new	proposed	design only
+e1976ec26df079f81147	c10::OperatorHandle::typed	TypedOperatorHandle<FuncType> () const	RbTorchAI::C10::OperatorHandle#typed	candidate	boxed IValue
+4585f0019b92cf0ad251	c10::KernelFunction::KernelFunction	void ()	RbTorchAI::C10::KernelFunction.new	candidate	LibTorch

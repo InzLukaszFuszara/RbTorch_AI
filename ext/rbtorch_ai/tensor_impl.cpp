@@ -145,7 +145,9 @@ VALUE contiguous(int argc, VALUE* argv, VALUE self) {
 
 VALUE storage_device(VALUE self) {
     return checked([&] {
-        auto device = Owned<c10::Storage>::get(self).device_type();
+        auto& storage = Owned<c10::Storage>::get(self);
+        TORCH_CHECK(storage, "Empty storage");
+        auto device = storage.device_type();
         return ID2SYM(rb_intern(c10::DeviceTypeName(device, true).c_str()));
     });
 }

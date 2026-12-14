@@ -32,7 +32,8 @@ def coverage(include_batch=True, include_more=True, include_remaining=True):
     exact.update({r["id"]: r["ruby"] for r in rows("registry.tsv")})
     exact.update({r["id"]: r["ruby"] for r in rows("tuple.tsv")})
     # New names are scoped by declaration ID in the source batches.
-    scoped = {(row["cpp"], row["ruby"]) for row in rows("c10-implemented.tsv")}
+    from c10_implemented import implementations
+    scoped = {(row["cpp"], row["ruby"]) for row in implementations()}
     for row in rows("c10-1.3.tsv"):
         if (row["cpp"], row["ruby"]) in scoped:
             continue

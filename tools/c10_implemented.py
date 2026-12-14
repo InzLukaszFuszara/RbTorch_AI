@@ -8,12 +8,23 @@ AUDIT = ROOT / "audit"
 SOURCES = ("c10-matches.tsv", "c10-more.tsv", "c10-remaining.tsv")
 
 
+MANIFESTS = ("c10-implemented.tsv", "c10-implemented-2.tsv")
+
+
+def implementations():
+    for name in MANIFESTS:
+        with (AUDIT / name).open(encoding="utf-8") as stream:
+            entries = list(csv.DictReader(stream, delimiter="\t"))
+        if len(entries) != 500:
+            raise ValueError(f"Expected 500 IDs in {name}")
+        yield from entries
+
+
 def apply():
-    with (AUDIT / "c10-implemented.tsv").open(encoding="utf-8") as stream:
-        entries = list(csv.DictReader(stream, delimiter="\t"))
+    entries = list(implementations())
     pending = {item["id"]: item for item in entries}
-    if len(pending) != len(entries) or len(entries) != 500:
-        raise ValueError("Expected 500 distinct implementation IDs")
+    if len(pending) != len(entries):
+        raise ValueError("Duplicate implementation ID")
     outputs = {}
     for filename in SOURCES:
         with (AUDIT / filename).open(encoding="utf-8") as stream:
