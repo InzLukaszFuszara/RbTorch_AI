@@ -135,9 +135,10 @@ void register_stable(VALUE mod) {
     rb_define_method(generator_class, "get", RUBY_METHOD_FUNC(stable::generator_get), 0);
     rb_define_singleton_method(cpu, "get_cpu_capability", RUBY_METHOD_FUNC(stable::capability), 0);
     rb_define_singleton_method(accelerator, "get_current_device_index", RUBY_METHOD_FUNC(stable::current_device), 0);
-    rb_define_singleton_method(ns, "get_num_threads", RUBY_METHOD_FUNC(+[](VALUE) -> VALUE {
+    VALUE (*threads)(VALUE) = [](VALUE) -> VALUE {
         return checked([] { return INT2NUM(at::get_num_threads()); });
-    }), 0);
+    };
+    rb_define_singleton_method(ns, "get_num_threads", RUBY_METHOD_FUNC(threads), 0);
     rb_define_singleton_method(ns, "parallel_for", RUBY_METHOD_FUNC(stable::parallel), 3);
     auto sym = rb_define_class_under(ns, "SymInt", rb_cObject);
     rb_define_singleton_method(sym, "inline_value", RUBY_METHOD_FUNC(stable::symint), 1);

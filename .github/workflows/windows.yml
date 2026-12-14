@@ -1,7 +1,7 @@
 name: Windows x64 MSVC
 on:
   pull_request:
-    types: [opened]
+    types: [opened, synchronize]
     paths:
       - 'ext/**'
       - 'lib/**'
@@ -19,7 +19,7 @@ jobs:
     runs-on: windows-2022
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Build, install and verify the installed gem
