@@ -1,0 +1,36 @@
+# frozen_string_literal: true
+
+# Konfiguracja mkmf dla dystrybucji LibTorch Release z ABI MSVC.
+class WindowsBuild
+  LIBRARIES = %w[torch torch_cpu c10].freeze
+  HEADERS = %w[include/ATen/ATen.h include/torch/csrc/api/include/torch/torch.h].freeze
+  FLAGS = %w[/std:c++17 /EHsc /bigobj /utf-8 /MD /DNOMINMAX /Zc:__cplusplus].freeze
+
+  def initialize(root, arch:, compiler:, features: [])
+    raise ArgumentError, 'Use x64-mswin64 Ruby with MSVC, not MinGW' unless arch.match?(/\Ax64-mswin64/) &&
+                                                                            compiler.match?(/\Acl(?:\.exe)?(?: |$)/i)
+    raise ArgumentError, "Windows CPU build does not support #{features.join(', ')}" unless features.empty?
+    raise ArgumentError, 'Invalid LIBTORCH path for NMAKE' if root.match?(/["$%\r\n]/)
+
+    @root = root.tr('\\', '/')
+    validate_files
+  end
+
+  # Cudzysłowy zachowują spacje w ścieżkach przekazanych do cl.exe.
+  def includes
+    %w[include include/torch/csrc/api/include].map { |path| %(/I"#{@root}/#{path}") }.join(' ')
+  end
+
+  # Pełne ścieżki wykluczają przypadkowy wybór innej biblioteki importowej.
+  def libraries
+    LIBRARIES.map { |name| %("#{@root}/lib/#{name}.lib") }.join(' ')
+  end
+
+  private
+
+  def validate_files
+    required = HEADERS + LIBRARIES.product(%w[lib dll]).map { |name, ext| "lib/#{name}.#{ext}" }
+    missing = required.reject { |path| File.file?(File.join(@root, path)) }
+    raise ArgumentError, "Incomplete Windows LibTorch: #{missing.join(', ')}" unless missing.empty?
+  end
+end

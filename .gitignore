@@ -5,3 +5,8 @@
 /ext/*/mkmf.log
 /doc/
 /.bundle/
+/ext/*/*.obj
+/ext/*/*.pdb
+/ext/*/*.exp
+/ext/*/*.lib
+/ext/*/*.def

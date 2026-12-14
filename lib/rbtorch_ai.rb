@@ -1,5 +1,12 @@
 # frozen_string_literal: true
 
+# Ruby MSVC ładuje native.so przez LoadLibraryW. Zachowaj katalog DLL
+# w PATH również dla opóźnionego ładowania zależności LibTorch.
+if RUBY_PLATFORM.include?('mswin') && ENV.key?('LIBTORCH')
+  dll_dir = File.realpath(File.join(ENV.fetch('LIBTORCH'), 'lib'))
+  ENV['PATH'] = ([dll_dir] + ENV.fetch('PATH', '').split(';')).uniq.join(';')
+end
+
 require 'rbtorch_ai/native'
 require_relative 'rbtorch_ai/autograd'
 require_relative 'rbtorch_ai/types'

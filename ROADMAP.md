@@ -22,7 +22,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 0.8 | Serializacja i akceleratory | 95 |
 | 0.9 | Pozostałe API, rejestracja i ABI stabilne | 184 |
 | 1.0 | Audyt wszystkich sygnatur i zamknięcie braków | Cel 100% |
-| 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | — |
+| 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0.pre.1 |
 
 Każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Przed 1.0 wygeneruj spis deklaracji publicznych
@@ -4602,10 +4602,12 @@ Oba zgłosiły brak urządzeń, więc zakończono testy przed obliczeniami na GP
 Pozostaje weryfikacja pozostałych konfiguracji i działania na sprzęcie.
 [Procedura i kryteria zamknięcia](audit/README.md).
 
-## 1.1 — Natywna kompilacja na Windows x64 (plan)
+## 1.1 — Natywna kompilacja na Windows x64 (1.1.0.pre.1)
 
-Celem jest zbudowanie i uruchomienie gema bezpośrednio na Windows, bez WSL,
-z zachowaniem zakresu API wersji 1.0.
+Wariant CPU wykorzystuje CRuby 3.4.11 x64-mswin64_140, MSVC v143 i LibTorch 2.8.0 Release.
+Zakres API pochodzi z 1.0.0.pre.4. Audyt 1.0 pozostaje otwarty.
+Konfigurację narzędzi sprawdzają 4 testy z 19 asercjami.
+Odbiór wymaga pozytywnego wyniku [CI na Windows](.github/workflows/windows.yml).
 
 ### Kryteria odbioru
 

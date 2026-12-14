@@ -1,9 +1,10 @@
 # RbTorch_AI
 
-[Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
+[Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 1.0.0.pre.4 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
-Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
+Gem `rbtorch_ai` 1.1.0.pre.1 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
+Wersja 1.1.0.pre.1 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
+Dotychczasowe środowisko weryfikacji to Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
 Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
@@ -11,7 +12,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-1.0.0.pre.4.gem
+gem install --local rbtorch_ai-1.1.0.pre.1.gem
 ```
 
 ```ruby
@@ -26,9 +27,9 @@ p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
 
-## Przygotowanie 1.0
+## Audyt API 1.0
 
-Wersja 1.0.0.pre.4 służy do weryfikacji zgodności z LibTorch 2.8.0.
+Wersja 1.1.0.pre.1 służy do weryfikacji zgodności z LibTorch 2.8.0.
 [Audyt sygnatur](audit/README.md) opisuje zakres sprawdzony i otwarte braki.
 
 ```ruby
