@@ -14,6 +14,8 @@ VALUE results(const Stack9&, const c10::FunctionSchema&, const Writes&);
 template<class T>
 struct Owned {
     static const rb_data_type_t type;
+    // Keep the finalizer symbol specific to T even under MSVC COMDAT folding.
+    static void release_owned(void* p) { delete static_cast<T*>(p); }
 
     static T& get(VALUE obj) {
         if (!rb_typeddata_is_kind_of(obj, &type)) throw Mismatch{};
@@ -50,7 +52,7 @@ struct Owned {
 
 template<class T>
 const rb_data_type_t Owned<T>::type = {
-    "RbTorchAI::Native", {nullptr, [](void* p) { delete static_cast<T*>(p); }},
+    "RbTorchAI::Native", {nullptr, Owned<T>::release_owned},
     nullptr, nullptr, RUBY_TYPED_FREE_IMMEDIATELY
 };
 

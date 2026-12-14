@@ -1,3 +1,4 @@
+#include <algorithm>
 #include "api.hpp"
 
 namespace rbtorch {
@@ -34,6 +35,9 @@ Box infer(VALUE obj);
 
 c10::TypePtr common_type(const std::vector<Box>& items) {
     if (items.empty()) return c10::AnyType::get();
+    // Tensor IValue types may carry sizes and strides. Tensor[] uses the generic type.
+    if (std::all_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor(); }))
+        return c10::TensorType::get();
     auto type = items.front().type();
     for (const auto& item : items)
         if (*item.type() != *type) return c10::AnyType::get();

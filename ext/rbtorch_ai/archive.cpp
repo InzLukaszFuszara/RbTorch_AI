@@ -17,6 +17,7 @@ static VALUE unit_class;
 template<class T>
 struct Object {
     static const rb_data_type_t type;
+    static void release_archive(void* p) { delete static_cast<T*>(p); }
 
     static T& ref(VALUE obj) {
         if (!rb_typeddata_is_kind_of(obj, &type)) throw Mismatch{};
@@ -53,7 +54,7 @@ struct Object {
 
 template<class T>
 const rb_data_type_t Object<T>::type = {
-    "RbTorchAI::Serialize", {nullptr, [](void* p) { delete static_cast<T*>(p); }},
+    "RbTorchAI::Serialize", {nullptr, Object<T>::release_archive},
     nullptr, nullptr, RUBY_TYPED_FREE_IMMEDIATELY
 };
 

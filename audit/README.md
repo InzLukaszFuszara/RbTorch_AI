@@ -242,3 +242,20 @@ Następnie na Linuksie z GNU nm uruchom
 Generowanie manifestów nie uruchamia testów. Profil distributed obejmuje
 wspólne interfejsy c10d. Osobne konfiguracje NCCL, Gloo, MPI i platformy
 spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
+
+## Wersja 1.3.0
+
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 103 nazwy, również z obszaru ATen.
+Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
+test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
+tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
+Wykonaj raz dla nowych przypadków w środowisku z zainstalowanym gemem.
+
+```bash
+tmp=$(mktemp -d)
+g++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" \
+  tools/c10_reference.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
+  -ltorch -ltorch_cpu -lc10 -o "$tmp/reference"
+export C10_MODEL="$tmp/nested.pt"
+C10_RESULT=$("$tmp/reference" "$C10_MODEL") ruby test/c10_jit_test.rb
+```
