@@ -4,6 +4,7 @@
 * Stosuj Ruby snake_case dla metod i CamelCase dla klas. Jedna metoda może obsługiwać kilka przeciążeń. Sprawdzaj kolizje z Ruby i rejestruj każdą sygnaturę osobno przy ocenie pokrycia.
 * Każda zmiana API wymaga aktualizacji ROADMAP.md, RDoc i testów Minitest. Porównuj z LibTorch na tych samych danych. Testuj kształt, typ, wartości, błędy i przypadki brzegowe. Dla sprzętu wymagaj testów na właściwym urządzeniu.
 * Uruchamiaj tylko testy nowego kodu, każdy jeden raz. Nie powtarzaj automatycznie tych samych testów, także po instalacji gema.
+* Nie uruchamiaj automatycznie CI GitHub Actions. Zachowuj tylko workflow_dispatch i uruchamiaj procesy wyłącznie na wyraźne polecenie użytkownika. Przy wysyłaniu zmian używaj [skip ci].
 * Aktualizuj KNOWLEDGE.md przy zmianach zasad i sposobu pracy. W 0.6 definicje warstw w tools/generate_modules.rb generują layers.inc oraz RDoc w layers.rb.
 * Utrzymuj małe metody i czytelne nazwy. Uruchom polecenia z README, sprawdź RuboCop, budowę i instalację gema. Uzasadniaj wyjątki od reguł lokalnie.
 * Używaj TypedData dla obiektów natywnych. Nie przepuszczaj wyjątków C++ przez ABI Ruby. Nie wywołuj rb_raise z aktywnymi obiektami wymagającymi destrukcji.

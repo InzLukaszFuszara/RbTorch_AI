@@ -1,10 +1,5 @@
 name: LibTorch Windows API inventory
 on:
-  push:
-    branches: [feature/1.2-audit]
-    paths:
-      - 'tools/scan_profile.py'
-      - '.github/workflows/api-inventory.yml'
   workflow_dispatch:
 
 permissions:
