@@ -27,6 +27,20 @@ odziedziczone wymagają ręcznego przypisania. Brak nagłówków opcjonalnych
 w jednostce translacji może pomijać publiczne API. Dlatego liczba wierszy
 nie jest mianownikiem pokrycia.
 
+## Powiązania w pre.2
+
+[Tabela ATen](overloads.tsv) łączy deklarację z wywołaniem at::_ops
+w następnym wierszu nagłówka. Nazwa operatora i identyfikator przeciążenia
+pochodzą z nagłówków *_ops.h. Puste pole overload oznacza domyślny schemat.
+W kolumnie ruby podajemy wyłącznie rejestrację o zgodnej nazwie metody,
+operatorze i przeciążeniu. Znak `-` może też oznaczać inną nazwę w Ruby.
+Tabela obejmuje funkcje wolne, w tym warianty symint.
+
+[Fabryki](factories.tsv) zawierają warianty torch z TensorOptions.
+Parametr `requires_grad:` przyjmuje true lub false. Dla normal dotyczy
+tylko przeciążenia float_float. Brak parametru zachowuje wywołanie ATen.
+Dopasowanie fabryki nie potwierdza wszystkich typów argumentów.
+
 ## Odtworzenie audytu
 
 Do pracy nad audytem potrzebne są Python, biblioteka libclang, odpowiadające
@@ -40,6 +54,9 @@ export CLANG_RESOURCE_DIR=/usr/lib/llvm-19/lib/clang/19
 python3 -m pip install clang==19.1.7
 python3 tools/audit_api.py > inventory.tmp && mv inventory.tmp audit/libtorch-2.8.0-cpu.tsv
 python3 tools/frontend.py
+python3 tools/factories.py
+ruby tools/generate.rb
+python3 tools/overloads.py
 ```
 
 Dodatkowe nagłówki podaj w zmiennej AUDIT_HEADERS rozdzielone spacjami.
@@ -47,7 +64,22 @@ Argumenty narzędzia po nazwie skryptu trafiają do Clang, np. `-I` lub `-D`.
 Wyniki innej konfiguracji zapisuj osobno. Generator przerywa analizę po
 błędzie Clang lub dla innej wersji LibTorch.
 
+Po zmianie listy fabryk odśwież inwentarz AST, aby uwzględnił nowe sygnatury.
+
 ## Porównania z C++
+
+Dla ATen program C++ wybiera przeciążenie przez wskaźnik do funkcji
+o typie z AST. Test Ruby sprawdza typ, kształt i wartości oraz tożsamość
+zapisywanego tensora dla operacji w miejscu i wariantów out oraz outf.
+Wygeneruj wzorce w osobnym katalogu i wybierz tylko nowe przypadki.
+Przykład dla nowego przeciążenia, przed jego pierwszym uruchomieniem
+
+```bash
+export RBTORCH_ATEN_REFERENCE="$(mktemp -d)"
+python3 tools/aten_reference.py "$RBTORCH_ATEN_REFERENCE"
+ruby test/aten_parity_test.rb --name test_abs_line_27
+```
+
 
 Dla nowych wariantów fft i special narzędzie generuje wywołania funkcji C++,
 kompiluje niezależny program i zapisuje wyniki przez torch::save. Test Ruby
@@ -75,3 +107,27 @@ ruby test/frontend_parity_test.rb --name test_fft_fft_line_18
    dotyczące modułów, danych, Stable i urządzeń.
 4. Potwierdzić kompletność na sprzęcie docelowym. Do tego czasu wydanie
    pozostaje wstępne.
+
+## Nagłówki akceleratorów w pre.2
+
+Do inwentarza CPU dodano dwa niezależne zestawienia różnic dla Linuksa x86_64.
+Każdy wiersz z plusem dodaje deklarację, a wiersz z minusem usuwa ją z bazowego
+TSV. W analizowanym zakresie [CUDA 12.6](cuda-delta.tsv) dodaje 69 deklaracji
+i [XPU z oneAPI 2025.1](xpu-delta.tsv) dodaje 37. Tabele obejmują nagłówki
+używane przez rozszerzenie i ich zależności. Nie potwierdzają działania na GPU.
+
+Przed każdym poleceniem ustaw LIBTORCH na katalog odpowiedniej dystrybucji
+2.8.0. Dla XPU można wskazać katalog torch z pakietu 2.8.0+xpu.
+ONEAPI_INCLUDE powinien zawierać podkatalog sycl.
+
+```bash
+AUDIT_HEADERS="ATen/cuda/CUDAContextLight.h c10/cuda/CUDAStream.h c10/cuda/CUDAFunctions.h torch/cuda.h" \
+  python3 tools/audit_api.py -isystem "$CUDA_HOME/include" > cuda.tsv &&
+  python3 tools/backend_delta.py cuda.tsv > audit/cuda-delta.tsv
+```
+
+```bash
+AUDIT_HEADERS="c10/xpu/XPUStream.h torch/xpu.h" \
+  python3 tools/audit_api.py -isystem "$ONEAPI_INCLUDE" -isystem "$ONEAPI_INCLUDE/sycl" > xpu.tsv &&
+  python3 tools/backend_delta.py xpu.tsv > audit/xpu-delta.tsv
+```

@@ -236,6 +236,7 @@ module RbTorchAI
   # :singleton-method: arange
   #
   # at::arange
+  # torch::arange przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   arange(Scalar end, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   arange.start(Scalar start, Scalar end, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   arange.start_step(Scalar start, Scalar end, Scalar step=1, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -442,6 +443,7 @@ module RbTorchAI
   # :singleton-method: bartlett_window
   #
   # at::bartlett_window
+  # torch::bartlett_window przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   bartlett_window(int window_length, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   bartlett_window.periodic(int window_length, bool periodic, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -599,6 +601,7 @@ module RbTorchAI
   # :singleton-method: blackman_window
   #
   # at::blackman_window
+  # torch::blackman_window przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   blackman_window(int window_length, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   blackman_window.periodic(int window_length, bool periodic, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -1437,6 +1440,7 @@ module RbTorchAI
   # :singleton-method: empty
   #
   # at::empty
+  # torch::empty przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty.names(int[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   empty.memory_format(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
@@ -1444,42 +1448,49 @@ module RbTorchAI
   # :singleton-method: empty_like
   #
   # at::empty_like
+  # torch::empty_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: empty_permuted
   #
   # at::empty_permuted
+  # torch::empty_permuted przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty_permuted(SymInt[] size, int[] physical_layout, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
   # :singleton-method: empty_permuted_symint
   #
   # at::empty_permuted_symint
+  # torch::empty_permuted_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty_permuted(SymInt[] size, int[] physical_layout, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
   # :singleton-method: empty_quantized
   #
   # at::empty_quantized
+  # torch::empty_quantized przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty_quantized(int[] size, Tensor qtensor, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: empty_strided
   #
   # at::empty_strided
+  # torch::empty_strided przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty_strided(SymInt[] size, SymInt[] stride, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
   # :singleton-method: empty_strided_symint
   #
   # at::empty_strided_symint
+  # torch::empty_strided_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty_strided(SymInt[] size, SymInt[] stride, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
   # :singleton-method: empty_symint
   #
   # at::empty_symint
+  # torch::empty_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   empty.memory_format(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
@@ -1553,6 +1564,7 @@ module RbTorchAI
   # :singleton-method: eye
   #
   # at::eye
+  # torch::eye przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   eye(SymInt n, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   eye.m(SymInt n, SymInt m, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -1560,6 +1572,7 @@ module RbTorchAI
   # :singleton-method: eye_symint
   #
   # at::eye_symint
+  # torch::eye_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   eye(SymInt n, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   eye.m(SymInt n, SymInt m, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -1683,6 +1696,7 @@ module RbTorchAI
   # :singleton-method: fft_fftfreq
   #
   # at::fft_fftfreq
+  # torch::fft_fftfreq przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   fft_fftfreq(int n, float d=1.0, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -1881,6 +1895,7 @@ module RbTorchAI
   # :singleton-method: fft_rfftfreq
   #
   # at::fft_rfftfreq
+  # torch::fft_rfftfreq przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   fft_rfftfreq(int n, float d=1.0, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -2027,12 +2042,14 @@ module RbTorchAI
   # :singleton-method: from_file
   #
   # at::from_file
+  # torch::from_file przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   from_file(str filename, bool? shared=None, int? size=0, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
   # :singleton-method: full
   #
   # at::full
+  # torch::full przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   full.names(int[] size, Scalar fill_value, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   full(SymInt[] size, Scalar fill_value, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -2040,12 +2057,14 @@ module RbTorchAI
   # :singleton-method: full_like
   #
   # at::full_like
+  # torch::full_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   full_like(Tensor self, Scalar fill_value, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: full_symint
   #
   # at::full_symint
+  # torch::full_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   full(SymInt[] size, Scalar fill_value, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -2220,6 +2239,7 @@ module RbTorchAI
   # :singleton-method: hamming_window
   #
   # at::hamming_window
+  # torch::hamming_window przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   hamming_window(int window_length, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   hamming_window.periodic(int window_length, bool periodic, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   hamming_window.periodic_alpha(int window_length, bool periodic, float alpha, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -2229,6 +2249,7 @@ module RbTorchAI
   # :singleton-method: hann_window
   #
   # at::hann_window
+  # torch::hann_window przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   hann_window(int window_length, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   hann_window.periodic(int window_length, bool periodic, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -2560,6 +2581,7 @@ module RbTorchAI
   # :singleton-method: kaiser_window
   #
   # at::kaiser_window
+  # torch::kaiser_window przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   kaiser_window(int window_length, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   kaiser_window.periodic(int window_length, bool periodic, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   kaiser_window.beta(int window_length, bool periodic, float beta, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -2961,6 +2983,7 @@ module RbTorchAI
   # :singleton-method: linspace
   #
   # at::linspace
+  # torch::linspace przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   linspace(Scalar start, Scalar end, int steps, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   linspace.Tensor_Tensor(Tensor start, Tensor end, int steps, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   linspace.Tensor_Scalar(Tensor start, Scalar end, int steps, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -3086,6 +3109,7 @@ module RbTorchAI
   # :singleton-method: logspace
   #
   # at::logspace
+  # torch::logspace przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   logspace(Scalar start, Scalar end, int steps, float base=10.0, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   logspace.Tensor_Tensor(Tensor start, Tensor end, int steps, float base=10.0, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   logspace.Tensor_Scalar(Tensor start, Scalar end, int steps, float base=10.0, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -3992,6 +4016,7 @@ module RbTorchAI
   # :singleton-method: normal
   #
   # at::normal
+  # torch::normal przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   normal.Tensor_float(Tensor mean, float std=1, *, Generator? generator=None) -> Tensor
   #   normal.float_Tensor(float mean, Tensor std, *, Generator? generator=None) -> Tensor
   #   normal.Tensor_Tensor(Tensor mean, Tensor std, *, Generator? generator=None) -> Tensor
@@ -4007,6 +4032,7 @@ module RbTorchAI
   # :singleton-method: normal_symint
   #
   # at::normal_symint
+  # torch::normal_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   normal.float_float(float mean, float std, SymInt[] size, *, Generator? generator=None, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -4033,6 +4059,7 @@ module RbTorchAI
   # :singleton-method: ones
   #
   # at::ones
+  # torch::ones przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   ones.names(int[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   ones(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -4040,12 +4067,14 @@ module RbTorchAI
   # :singleton-method: ones_like
   #
   # at::ones_like
+  # torch::ones_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   ones_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: ones_symint
   #
   # at::ones_symint
+  # torch::ones_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   ones(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -4311,6 +4340,7 @@ module RbTorchAI
   # :singleton-method: rand
   #
   # at::rand
+  # torch::rand przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   rand.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand.generator_with_names(SymInt[] size, *, Generator? generator, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -4320,12 +4350,14 @@ module RbTorchAI
   # :singleton-method: rand_like
   #
   # at::rand_like
+  # torch::rand_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   rand_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: rand_symint
   #
   # at::rand_symint
+  # torch::rand_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   rand.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand.generator_with_names(SymInt[] size, *, Generator? generator, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -4335,6 +4367,7 @@ module RbTorchAI
   # :singleton-method: randint
   #
   # at::randint
+  # torch::randint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randint(SymInt high, SymInt[] size, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randint.generator(SymInt high, SymInt[] size, *, Generator? generator, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randint.low(SymInt low, SymInt high, SymInt[] size, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -4344,6 +4377,7 @@ module RbTorchAI
   # :singleton-method: randint_like
   #
   # at::randint_like
+  # torch::randint_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randint_like(Tensor self, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   randint_like.Tensor(Tensor self, Tensor high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   randint_like.low_dtype(Tensor self, SymInt low, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
@@ -4352,6 +4386,7 @@ module RbTorchAI
   # :singleton-method: randint_like_symint
   #
   # at::randint_like_symint
+  # torch::randint_like_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randint_like(Tensor self, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   randint_like.low_dtype(Tensor self, SymInt low, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
@@ -4359,6 +4394,7 @@ module RbTorchAI
   # :singleton-method: randint_symint
   #
   # at::randint_symint
+  # torch::randint_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randint(SymInt high, SymInt[] size, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randint.generator(SymInt high, SymInt[] size, *, Generator? generator, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randint.low(SymInt low, SymInt high, SymInt[] size, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -4368,6 +4404,7 @@ module RbTorchAI
   # :singleton-method: randn
   #
   # at::randn
+  # torch::randn przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randn(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randn.generator(SymInt[] size, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randn.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -4377,12 +4414,14 @@ module RbTorchAI
   # :singleton-method: randn_like
   #
   # at::randn_like
+  # torch::randn_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randn_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: randn_symint
   #
   # at::randn_symint
+  # torch::randn_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randn(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randn.generator(SymInt[] size, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randn.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
@@ -4400,6 +4439,7 @@ module RbTorchAI
   # :singleton-method: randperm
   #
   # at::randperm
+  # torch::randperm przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randperm(SymInt n, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randperm.generator(SymInt n, *, Generator? generator, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -4407,6 +4447,7 @@ module RbTorchAI
   # :singleton-method: randperm_symint
   #
   # at::randperm_symint
+  # torch::randperm_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randperm(SymInt n, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randperm.generator(SymInt n, *, Generator? generator, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -4414,6 +4455,7 @@ module RbTorchAI
   # :singleton-method: range
   #
   # at::range
+  # torch::range przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   range.step(Scalar start, Scalar end, Scalar step=1, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   range(Scalar start, Scalar end, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -4794,6 +4836,7 @@ module RbTorchAI
   # :singleton-method: scalar_tensor
   #
   # at::scalar_tensor
+  # torch::scalar_tensor przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   scalar_tensor(Scalar s, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -5978,6 +6021,7 @@ module RbTorchAI
   # :singleton-method: tril_indices
   #
   # at::tril_indices
+  # torch::tril_indices przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   tril_indices(int row, int col, int offset=0, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -5996,6 +6040,7 @@ module RbTorchAI
   # :singleton-method: triu_indices
   #
   # at::triu_indices
+  # torch::triu_indices przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   triu_indices(int row, int col, int offset=0, *, ScalarType? dtype=long, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -6438,6 +6483,7 @@ module RbTorchAI
   # :singleton-method: zeros
   #
   # at::zeros
+  # torch::zeros przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   zeros.names(int[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   zeros(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -6445,11 +6491,13 @@ module RbTorchAI
   # :singleton-method: zeros_like
   #
   # at::zeros_like
+  # torch::zeros_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   zeros_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: zeros_symint
   #
   # at::zeros_symint
+  # torch::zeros_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   zeros(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 end

@@ -12441,9 +12441,9 @@ torch::aot_inductor::unwrap_raii_handle_if_needed	const ConstantHandle &(const C
 torch::aot_inductor::wrap_with_raii_handle_if_needed	AtenTensorHandle (const ConstantHandle &)	torch/csrc/inductor/aoti_runtime/utils.h	346	-
 torch::aot_inductor::wrap_with_raii_handle_if_needed	RAIIAtenTensorHandle (AtenTensorHandle)	torch/csrc/inductor/aoti_runtime/utils.h	290	-
 torch::apply	void (Function, Ts &&...)	torch/csrc/utils/variadic.h	74	-
-torch::arange	at::Tensor (const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	237	-
-torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	241	-
-torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	245	-
+torch::arange	at::Tensor (const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	237	RbTorchAI.arange
+torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	241	RbTorchAI.arange
+torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	245	RbTorchAI.arange
 torch::arg::arg	void (std::string)	torch/custom_class_detail.h	51	-
 torch::arg::none	c10::IValue ()	torch/custom_class_detail.h	46	-
 torch::arg::operator=	arg &(const c10::IValue &)	torch/custom_class_detail.h	55	-
@@ -12855,10 +12855,10 @@ torch::autograd::to_output_type	std::enable_if_t<std::is_same_v<T, variable_list
 torch::autograd::utils::DelayWarningHandler::replay_warnings	void ()	torch/csrc/autograd/utils/warnings.h	15	-
 torch::autograd::utils::DelayWarningHandler::~DelayWarningHandler	void () noexcept	torch/csrc/autograd/utils/warnings.h	14	-
 torch::autograd::utils::has_same_meta	bool (const Variable &, const Variable &)	torch/csrc/autograd/variable.h	947	-
-torch::bartlett_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	249	-
-torch::bartlett_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	253	-
-torch::blackman_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	257	-
-torch::blackman_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	261	-
+torch::bartlett_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	249	RbTorchAI.bartlett_window
+torch::bartlett_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	253	RbTorchAI.bartlett_window
+torch::blackman_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	257	RbTorchAI.blackman_window
+torch::blackman_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	261	RbTorchAI.blackman_window
 torch::class_::_def_unboxed	class_<CurClass> &(const std::string &, std::function<void (jit::Stack &)>, c10::FunctionSchema, std::string)	torch/custom_class.h	261	RbTorchAI::Class_#_def_unboxed
 torch::class_::class_<CurClass>	void (const std::string &, const std::string &, std::string)	torch/custom_class.h	76	-
 torch::class_::def	class_<CurClass> &(InitLambda<Func, c10::guts::typelist::typelist<ParameterTypes...>>, std::string, std::initializer_list<arg>)	torch/custom_class.h	114	RbTorchAI::Class_#def
@@ -13273,15 +13273,15 @@ torch::dynamo::autograd::get_input_metadata	std::vector<std::optional<InputMetad
 torch::dynamo::autograd::optTypeMetaToScalarType	std::optional<at::ScalarType> (const std::optional<caffe2::TypeMeta> &)	torch/csrc/dynamo/compiled_autograd.h	1244	-
 torch::dynamo::autograd::pack_TensorOptions	packed_tensoroptions_t (const at::TensorOptions &)	torch/csrc/dynamo/compiled_autograd.h	1261	-
 torch::dynamo::autograd::unpack_TensorOptions	at::TensorOptions (const packed_tensoroptions_t &)	torch/csrc/dynamo/compiled_autograd.h	1271	-
-torch::empty	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	265	-
-torch::empty	at::Tensor (at::IntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	269	-
-torch::empty_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	305	-
-torch::empty_permuted	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	277	-
-torch::empty_permuted_symint	at::Tensor (c10::SymIntArrayRef, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	281	-
-torch::empty_quantized	at::Tensor (at::IntArrayRef, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	301	-
-torch::empty_strided	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	309	-
-torch::empty_strided_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	313	-
-torch::empty_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	273	-
+torch::empty	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	265	RbTorchAI.empty
+torch::empty	at::Tensor (at::IntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	269	RbTorchAI.empty
+torch::empty_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	305	RbTorchAI.empty_like
+torch::empty_permuted	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	277	RbTorchAI.empty_permuted
+torch::empty_permuted_symint	at::Tensor (c10::SymIntArrayRef, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	281	RbTorchAI.empty_permuted_symint
+torch::empty_quantized	at::Tensor (at::IntArrayRef, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	301	RbTorchAI.empty_quantized
+torch::empty_strided	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	309	RbTorchAI.empty_strided
+torch::empty_strided_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	313	RbTorchAI.empty_strided_symint
+torch::empty_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	273	RbTorchAI.empty_symint
 torch::enumtype::_compute_enum_name::operator()	std::string (const enumtype::kArea &) const	torch/csrc/api/include/torch/enum.h	170	-
 torch::enumtype::_compute_enum_name::operator()	std::string (const enumtype::kBatchMean &) const	torch/csrc/api/include/torch/enum.h	176	-
 torch::enumtype::_compute_enum_name::operator()	std::string (const enumtype::kBicubic &) const	torch/csrc/api/include/torch/enum.h	168	-
@@ -13365,10 +13365,10 @@ torch::enumtype::kValid::kValid	void ()	torch/csrc/api/include/torch/enum.h	140	
 torch::enumtype::kZeros::kZeros	void ()	torch/csrc/api/include/torch/enum.h	133	-
 torch::enumtype::reduction_get_enum	at::Reduction::Reduction (V)	torch/csrc/api/include/torch/enum.h	194	-
 torch::equal_if_defined	bool (const Tensor &, const Tensor &)	torch/csrc/api/include/torch/utils.h	92	-
-torch::eye	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	317	-
-torch::eye	at::Tensor (int64_t, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	325	-
-torch::eye_symint	at::Tensor (c10::SymInt, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	321	-
-torch::eye_symint	at::Tensor (c10::SymInt, c10::SymInt, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	329	-
+torch::eye	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	317	RbTorchAI.eye
+torch::eye	at::Tensor (int64_t, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	325	RbTorchAI.eye
+torch::eye_symint	at::Tensor (c10::SymInt, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	321	RbTorchAI.eye_symint
+torch::eye_symint	at::Tensor (c10::SymInt, c10::SymInt, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	329	RbTorchAI.eye_symint
 torch::fft::fft	Tensor (const Tensor &, std::optional<SymInt>, int64_t, std::optional<std::string_view>)	torch/csrc/api/include/torch/fft.h	18	RbTorchAI::Fft.fft
 torch::fft::fft2	Tensor (const Tensor &, OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	torch/csrc/api/include/torch/fft.h	50	RbTorchAI::Fft.fft2
 torch::fft::fftfreq	Tensor (int64_t, const TensorOptions &)	torch/csrc/api/include/torch/fft.h	336	RbTorchAI::Fft.fftfreq
@@ -13393,25 +13393,25 @@ torch::fft::rfft2	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, 
 torch::fft::rfftfreq	Tensor (int64_t, const TensorOptions &)	torch/csrc/api/include/torch/fft.h	353	RbTorchAI::Fft.rfftfreq
 torch::fft::rfftfreq	Tensor (int64_t, double, const TensorOptions &)	torch/csrc/api/include/torch/fft.h	349	RbTorchAI::Fft.rfftfreq
 torch::fft::rfftn	Tensor (const Tensor &, at::OptionalIntArrayRef, at::OptionalIntArrayRef, std::optional<std::string_view>)	torch/csrc/api/include/torch/fft.h	182	RbTorchAI::Fft.rfftn
-torch::fft_fftfreq	at::Tensor (int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	737	-
-torch::fft_rfftfreq	at::Tensor (int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	741	-
+torch::fft_fftfreq	at::Tensor (int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	737	RbTorchAI.fft_fftfreq
+torch::fft_rfftfreq	at::Tensor (int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	741	RbTorchAI.fft_rfftfreq
 torch::from_blob	at::Tensor (void *, at::IntArrayRef, at::IntArrayRef, const Deleter &, const at::TensorOptions &)	torch/csrc/autograd/generated/variable_factories.h	162	-
 torch::from_blob	at::Tensor (void *, at::IntArrayRef, at::IntArrayRef, const at::TensorOptions &)	torch/csrc/autograd/generated/variable_factories.h	181	-
 torch::from_blob	at::Tensor (void *, at::IntArrayRef, const Deleter &, const at::TensorOptions &)	torch/csrc/autograd/generated/variable_factories.h	200	-
 torch::from_blob	at::Tensor (void *, at::IntArrayRef, const at::TensorOptions &)	torch/csrc/autograd/generated/variable_factories.h	217	-
-torch::from_file	at::Tensor (c10::string_view, ::std::optional<bool>, ::std::optional<int64_t>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	349	-
-torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	333	-
-torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	337	-
-torch::full_like	at::Tensor (const at::Tensor &, const at::Scalar &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	345	-
-torch::full_symint	at::Tensor (c10::SymIntArrayRef, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	341	-
+torch::from_file	at::Tensor (c10::string_view, ::std::optional<bool>, ::std::optional<int64_t>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	349	RbTorchAI.from_file
+torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	333	RbTorchAI.full
+torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	337	RbTorchAI.full
+torch::full_like	at::Tensor (const at::Tensor &, const at::Scalar &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	345	RbTorchAI.full_like
+torch::full_symint	at::Tensor (c10::SymIntArrayRef, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	341	RbTorchAI.full_symint
 torch::getAllCustomClassesNames	const std::unordered_set<std::string> ()	torch/custom_class.h	494	-
 torch::getCustomClass	at::ClassTypePtr (const std::string &)	torch/custom_class_detail.h	226	-
-torch::hamming_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	361	-
-torch::hamming_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	365	-
-torch::hamming_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	369	-
-torch::hamming_window	at::Tensor (int64_t, bool, double, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	373	-
-torch::hann_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	353	-
-torch::hann_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	357	-
+torch::hamming_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	361	RbTorchAI.hamming_window
+torch::hamming_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	365	RbTorchAI.hamming_window
+torch::hamming_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	369	RbTorchAI.hamming_window
+torch::hamming_window	at::Tensor (int64_t, bool, double, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	373	RbTorchAI.hamming_window
+torch::hann_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	353	RbTorchAI.hann_window
+torch::hann_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	357	RbTorchAI.hann_window
 torch::init	decltype(auto) (Func &&)	torch/custom_class.h	36	-
 torch::init	detail::types<void, Types...> ()	torch/custom_class.h	26	-
 torch::isCustomClass	bool (const c10::IValue &)	ATen/core/ivalue_inl.h	37	-
@@ -14765,19 +14765,19 @@ torch::jit::utils::get_module_info	std::string (const ModuleInstanceInfo &)	torc
 torch::jit::variable_tensor_list::variable_tensor_list	void ()	torch/csrc/jit/runtime/variable_tensor_list.h	9	-
 torch::jit::variable_tensor_list::variable_tensor_list	void (InputIt, InputIt)	torch/csrc/jit/runtime/variable_tensor_list.h	11	-
 torch::jit::variable_tensor_list::variable_tensor_list	void (std::vector<at::Tensor> &&)	torch/csrc/jit/runtime/variable_tensor_list.h	13	-
-torch::kaiser_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	377	-
-torch::kaiser_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	381	-
-torch::kaiser_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	385	-
-torch::linspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	389	-
-torch::linspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	401	-
-torch::linspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	397	-
-torch::linspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	393	-
+torch::kaiser_window	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	377	RbTorchAI.kaiser_window
+torch::kaiser_window	at::Tensor (int64_t, bool, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	381	RbTorchAI.kaiser_window
+torch::kaiser_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	385	RbTorchAI.kaiser_window
+torch::linspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	389	RbTorchAI.linspace
+torch::linspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	401	RbTorchAI.linspace
+torch::linspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	397	RbTorchAI.linspace
+torch::linspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	393	RbTorchAI.linspace
 torch::load	void (Value &, LoadFromArgs &&...)	torch/csrc/api/include/torch/serialize.h	105	RbTorchAI.load
 torch::load	void (std::vector<torch::Tensor> &, LoadFromArgs &&...)	torch/csrc/api/include/torch/serialize.h	128	RbTorchAI.load
-torch::logspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	405	-
-torch::logspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	417	-
-torch::logspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	413	-
-torch::logspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	409	-
+torch::logspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	405	RbTorchAI.logspace
+torch::logspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	417	RbTorchAI.logspace
+torch::logspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	413	RbTorchAI.logspace
+torch::logspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, double, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	409	RbTorchAI.logspace
 torch::make_custom_class	c10::IValue (CtorArgs &&...)	torch/custom_class.h	440	-
 torch::mps::commit	void ()	torch/csrc/api/include/torch/mps.h	33	-
 torch::mps::get_command_buffer	MTLCommandBuffer_t ()	torch/csrc/api/include/torch/mps.h	36	-
@@ -17323,12 +17323,12 @@ torch::nn::utils::rnn::pack_sequence	PackedSequence (ArrayRef<Tensor>, bool)	tor
 torch::nn::utils::rnn::pad_packed_sequence	std::tuple<Tensor, Tensor> (const PackedSequence &, bool, double, std::optional<int64_t>)	torch/csrc/api/include/torch/nn/utils/rnn.h	243	RbTorchAI::Nn::Utils::Rnn.pad_packed_sequence
 torch::nn::utils::rnn::pad_sequence	Tensor (ArrayRef<Tensor>, bool, double, std::string_view)	torch/csrc/api/include/torch/nn/utils/rnn.h	306	RbTorchAI::Nn::Utils::Rnn.pad_sequence
 torch::nn::utils::vector_to_parameters	void (const torch::Tensor &, const std::vector<torch::Tensor> &)	torch/csrc/api/include/torch/nn/utils/convert_parameters.h	55	RbTorchAI::Nn::Utils.vector_to_parameters
-torch::normal	at::Tensor (double, double, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	729	-
-torch::normal_symint	at::Tensor (double, double, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	733	-
-torch::ones	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	421	-
-torch::ones	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	425	-
-torch::ones_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	433	-
-torch::ones_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	429	-
+torch::normal	at::Tensor (double, double, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	729	RbTorchAI.normal
+torch::normal_symint	at::Tensor (double, double, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	733	RbTorchAI.normal_symint
+torch::ones	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	421	RbTorchAI.ones
+torch::ones	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	425	RbTorchAI.ones
+torch::ones_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	433	RbTorchAI.ones_like
+torch::ones_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	429	RbTorchAI.ones_symint
 torch::operator<<	serialize::OutputArchive &(serialize::OutputArchive &, const Tensor &)	torch/csrc/api/include/torch/serialize/tensor.h	7	-
 torch::operator<<	std::ostream &(std::ostream &, const ExpandingArray<D, T> &)	torch/csrc/api/include/torch/expanding_array.h	97	-
 torch::operator<<	std::ostream &(std::ostream &, const ExpandingArrayWithOptionalElem<D, T> &)	torch/csrc/api/include/torch/expanding_array.h	165	-
@@ -17715,48 +17715,48 @@ torch::optim::serialize	void (serialize::OutputArchive &, const std::string &, c
 torch::optim::serialize	void (serialize::OutputArchive &, const std::string &, const std::vector<int64_t> &)	torch/csrc/api/include/torch/optim/serialize.h	134	-
 torch::pickle_load	torch::IValue (const std::vector<char> &)	torch/csrc/api/include/torch/serialize.h	76	-
 torch::pickle_save	std::vector<char> (const torch::IValue &)	torch/csrc/api/include/torch/serialize.h	75	-
-torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	441	-
-torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	449	-
-torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	465	-
-torch::rand	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	457	-
-torch::rand_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	473	-
-torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	445	-
-torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	453	-
-torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	469	-
-torch::rand_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	461	-
-torch::randint	at::Tensor (int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	485	-
-torch::randint	at::Tensor (int64_t, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	477	-
-torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	501	-
-torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	493	-
-torch::randint_like	at::Tensor (const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	517	-
-torch::randint_like	at::Tensor (const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	509	-
-torch::randint_like	at::Tensor (const at::Tensor &, int64_t, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	521	-
-torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	513	-
-torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	525	-
-torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	505	-
-torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	497	-
-torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	489	-
-torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	481	-
-torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	545	-
-torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	553	-
-torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	537	-
-torch::randn	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	529	-
-torch::randn_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	561	-
-torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	549	-
-torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	557	-
-torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	541	-
-torch::randn_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	533	-
-torch::randperm	at::Tensor (int64_t, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	573	-
-torch::randperm	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	565	-
-torch::randperm_symint	at::Tensor (c10::SymInt, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	577	-
-torch::randperm_symint	at::Tensor (c10::SymInt, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	569	-
-torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	585	-
-torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	581	-
+torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	441	RbTorchAI.rand
+torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	449	RbTorchAI.rand
+torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	465	RbTorchAI.rand
+torch::rand	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	457	RbTorchAI.rand
+torch::rand_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	473	RbTorchAI.rand_like
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	445	RbTorchAI.rand_symint
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	453	RbTorchAI.rand_symint
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	469	RbTorchAI.rand_symint
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	461	RbTorchAI.rand_symint
+torch::randint	at::Tensor (int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	485	RbTorchAI.randint
+torch::randint	at::Tensor (int64_t, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	477	RbTorchAI.randint
+torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	501	RbTorchAI.randint
+torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	493	RbTorchAI.randint
+torch::randint_like	at::Tensor (const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	517	RbTorchAI.randint_like
+torch::randint_like	at::Tensor (const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	509	RbTorchAI.randint_like
+torch::randint_like	at::Tensor (const at::Tensor &, int64_t, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	521	RbTorchAI.randint_like
+torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	513	RbTorchAI.randint_like_symint
+torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	525	RbTorchAI.randint_like_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	505	RbTorchAI.randint_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	497	RbTorchAI.randint_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	489	RbTorchAI.randint_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	481	RbTorchAI.randint_symint
+torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	545	RbTorchAI.randn
+torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	553	RbTorchAI.randn
+torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	537	RbTorchAI.randn
+torch::randn	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	529	RbTorchAI.randn
+torch::randn_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	561	RbTorchAI.randn_like
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	549	RbTorchAI.randn_symint
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	557	RbTorchAI.randn_symint
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	541	RbTorchAI.randn_symint
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	533	RbTorchAI.randn_symint
+torch::randperm	at::Tensor (int64_t, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	573	RbTorchAI.randperm
+torch::randperm	at::Tensor (int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	565	RbTorchAI.randperm
+torch::randperm_symint	at::Tensor (c10::SymInt, ::std::optional<at::Generator>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	577	RbTorchAI.randperm_symint
+torch::randperm_symint	at::Tensor (c10::SymInt, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	569	RbTorchAI.randperm_symint
+torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	585	RbTorchAI.range
+torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	581	RbTorchAI.range
 torch::registerCustomClass	void (at::ClassTypePtr)	torch/custom_class_detail.h	220	-
 torch::registerCustomClassMethod	void (std::unique_ptr<jit::Function>)	torch/custom_class_detail.h	221	-
 torch::save	void (const Value &, SaveToArgs &&...)	torch/csrc/api/include/torch/serialize.h	41	RbTorchAI.save
 torch::save	void (const std::vector<torch::Tensor> &, SaveToArgs &&...)	torch/csrc/api/include/torch/serialize.h	66	RbTorchAI.save
-torch::scalar_tensor	at::Tensor (const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	437	-
+torch::scalar_tensor	at::Tensor (const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	437	RbTorchAI.scalar_tensor
 torch::schema	c10::FunctionSchema &&(c10::FunctionSchema &&)	torch/library.h	431	-
 torch::schema	c10::FunctionSchema (const char *, bool)	torch/library.h	421	-
 torch::schema	c10::FunctionSchema (const char *, c10::AliasAnalysisKind, bool)	torch/library.h	412	-
@@ -17995,8 +17995,8 @@ torch::torch_dispatch_mode::StashTorchDispatchModeGuard::get_cur_mode	const std:
 torch::torch_dispatch_mode::StashTorchDispatchModeGuard::~StashTorchDispatchModeGuard	void ()	torch/csrc/utils/torch_dispatch_mode.h	21	-
 torch::torch_dispatch_mode::StashTorchDispatchStackGuard::StashTorchDispatchStackGuard	void ()	torch/csrc/utils/torch_dispatch_mode.h	48	-
 torch::torch_dispatch_mode::StashTorchDispatchStackGuard::~StashTorchDispatchStackGuard	void ()	torch/csrc/utils/torch_dispatch_mode.h	60	-
-torch::tril_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	721	-
-torch::triu_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	725	-
+torch::tril_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	721	RbTorchAI.tril_indices
+torch::triu_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	725	RbTorchAI.triu_indices
 torch::unpack	ReturnType (Function, Accessor)	torch/csrc/utils/variadic.h	91	-
 torch::unpack	ReturnType (Function, Accessor, Indices<Is...>)	torch/csrc/utils/variadic.h	104	-
 torch::utils::SchemaInfo::SchemaInfo	void (c10::FunctionSchema)	torch/csrc/utils/schema_info.h	19	-
@@ -18017,7 +18017,7 @@ torch::xpu::is_available	bool ()	torch/csrc/api/include/torch/xpu.h	14	RbTorchAI
 torch::xpu::manual_seed	void (uint64_t)	torch/csrc/api/include/torch/xpu.h	17	RbTorchAI::Xpu.manual_seed
 torch::xpu::manual_seed_all	void (uint64_t)	torch/csrc/api/include/torch/xpu.h	20	RbTorchAI::Xpu.manual_seed_all
 torch::xpu::synchronize	void (int64_t)	torch/csrc/api/include/torch/xpu.h	23	RbTorchAI::Xpu.synchronize
-torch::zeros	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	589	-
-torch::zeros	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	601	-
-torch::zeros_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	609	-
-torch::zeros_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	605	-
+torch::zeros	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	589	RbTorchAI.zeros
+torch::zeros	at::Tensor (at::IntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	601	RbTorchAI.zeros
+torch::zeros_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	torch/csrc/autograd/generated/variable_factories.h	609	RbTorchAI.zeros_like
+torch::zeros_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	605	RbTorchAI.zeros_symint

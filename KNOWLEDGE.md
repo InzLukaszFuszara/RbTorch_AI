@@ -17,3 +17,5 @@
 * Do testów rejestracji używaj odrębnych przestrzeni nazw i zwalniaj Library w ensure. Rejestracja specjalizacji torch::class_ trwa do końca procesu. Testy CPython uruchamiaj osobno, wyłącznie w wariancie --enable-python z jednym zgodnym pakietem torch.
 * Referencją audytu 1.0 jest LibTorch 2.8.0. Przechowuj inwentarze Clang AST osobno dla konfiguracji. Dopasowanie nazwy, liczba asercji i procent RDoc nie są wynikiem pokrycia sygnatur.
 * Przy dodawaniu metod do Fft i Special aktualizuj audit/bindings.tsv i generuj kod przez tools/frontend.py. Porównuj nowe przypadki z niezależnym programem C++ według audit/README.md.
+* Od pre.2 weryfikuj przeciążenia ATen przez nazwę operatora, identyfikator schematu i wywołanie C++ o typie z AST. Generatory tabel i wzorców opisuje audit/README.md.
+* Buduj CUDA i XPU osobno. Po załadowaniu właściwego wariantu uruchom tools/device_probe.rb raz dla danego backendu. Po wykryciu braku urządzenia zakończ jego testy. Błąd kompilacji, linkowania lub ładowania biblioteki nie jest wynikiem wykrywania sprzętu.

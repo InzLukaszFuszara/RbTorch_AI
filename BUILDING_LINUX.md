@@ -1,8 +1,8 @@
-# Budowanie rbtorch_ai 1.0.0.pre.1 na Linuksie
+# Budowanie rbtorch_ai 1.0.0.pre.2 na Linuksie
 
 Instrukcja dotyczy Linux x86_64, MRI Ruby od 3.1 i **LibTorch 2.8.0 CPU**.
 LibTorch zawiera nagłówki i biblioteki [PyTorch C++ API](https://docs.pytorch.org/cppdocs/).
-Wersja 1.0.0.pre.1 korzysta ze schematów operatorów z tego konkretnego wydania.
+Wersja 1.0.0.pre.2 korzysta ze schematów operatorów z tego konkretnego wydania.
 Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++17 i Make.
 Python, CUDA i CMake są zbędne w tym wariancie.
 
@@ -70,8 +70,8 @@ export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorch"
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli pracujesz już w katalogu źródłowym 1.0.0.pre.1, pomiń klonowanie. Poniższy przykład
-pobiera źródła z gałęzi wydania 1.0.0.pre.1.
+Jeśli pracujesz już w katalogu źródłowym 1.0.0.pre.2, pomiń klonowanie. Poniższy przykład
+pobiera źródła z gałęzi wydania 1.0.0.pre.2.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
@@ -84,7 +84,7 @@ W katalogu z `rbtorch_ai.gemspec` wykonaj jako zwykły użytkownik poniższe pol
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-1.0.0.pre.1.gem
+gem install --local --user-install --no-document rbtorch_ai-1.0.0.pre.2.gem
 ```
 
 `gem build` pakuje źródła. Dopiero `gem install` uruchamia `extconf.rb`, kompiluje
@@ -95,7 +95,7 @@ instalację z opcją `--force`.
 ## 4. Sprawdź zainstalowaną wersję
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 1.0.0.pre.1"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 1.0.0.pre.2"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
@@ -122,17 +122,22 @@ Przykład instalacji po zbudowaniu gema
 ```bash
 export CUDA_HOME=/usr/local/cuda
 export LD_LIBRARY_PATH="$LIBTORCH/lib:$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
-gem install --local rbtorch_ai-1.0.0.pre.1.gem -- --enable-cuda
+gem install --local rbtorch_ai-1.0.0.pre.2.gem -- --enable-cuda
+ruby tools/device_probe.rb cuda
 ```
 
 Dla XPU potrzebujesz LibTorch XPU i środowiska oneAPI z kompilatorem SYCL,
 nagłówkami i biblioteką libsycl widocznymi dla kompilatora rozszerzenia.
 
 ```bash
-gem install --local rbtorch_ai-1.0.0.pre.1.gem -- --enable-xpu
+gem install --local rbtorch_ai-1.0.0.pre.2.gem -- --enable-xpu
+ruby tools/device_probe.rb xpu
 ```
 
-Obie konfiguracje wymagają osobnej weryfikacji na docelowych urządzeniach.
+Dla każdego wariantu użyj osobnego środowiska gemów i właściwego LIBTORCH.
+Skrypt sprawdza tylko dostępność urządzenia. Po komunikacie o braku urządzenia
+zakończ testy danego wariantu. Błąd ładowania wymaga sprawdzenia zależności
+native.so i ścieżek do bibliotek. Testy obliczeń wymagają docelowego sprzętu.
 
 ## Opcjonalna integracja z CPythonem
 
@@ -145,7 +150,7 @@ export LIBTORCH="$(python3 -c 'import pathlib, torch; print(pathlib.Path(torch._
 export PYTHONHOME="$(python3 -c 'import sys; print(sys.base_prefix)')"
 export PYTHONPATH="$(dirname "$LIBTORCH")${PYTHONPATH:+:$PYTHONPATH}"
 export LD_LIBRARY_PATH="$PYTHONHOME/lib:$LIBTORCH/lib:${LD_LIBRARY_PATH:-}"
-gem install --local rbtorch_ai-1.0.0.pre.1.gem -- --enable-python
+gem install --local rbtorch_ai-1.0.0.pre.2.gem -- --enable-python
 LD_PRELOAD=libpython3.12.so ruby -rrbtorch_ai -e 'p RbTorchAI::Stable.int64_to_pyobject(42)'
 ```
 

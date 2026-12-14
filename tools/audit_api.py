@@ -92,9 +92,13 @@ if __name__ == "__main__":
         raise SystemExit("Empty Clang inventory")
     writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
     index = candidates()
+    with open("audit/factories.tsv") as data:
+        factories = {(r["cpp"], r["type"]): r["ruby"] for r in csv.DictReader(data, delimiter="\t")}
     writer.writerow(["cpp", "type", "header", "line", "ruby_candidates"])
     for name, signature, header, line in rows:
         possible = index[name]
+        if header.endswith("/variable_factories.h") and (name, signature) in factories:
+            possible = possible | {factories[name, signature]}
         if name.startswith("at::TensorBase::"):
             possible = possible | index[name.replace("TensorBase", "Tensor", 1)]
         writer.writerow([name, signature, header, line, ";".join(sorted(possible)) or "-"])

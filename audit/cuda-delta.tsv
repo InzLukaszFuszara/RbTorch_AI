@@ -1,0 +1,70 @@
+change	cpp	type	header	line	ruby_candidates
++	at::cuda::canDeviceAccessPeer	bool (c10::DeviceIndex, c10::DeviceIndex)	ATen/cuda/CUDAContextLight.h	79	RbTorchAI::Cuda.can_device_access_peer
++	at::cuda::clearCublasWorkspaces	void ()	ATen/cuda/CUDAContextLight.h	90	-
++	at::cuda::cublas_handle_stream_to_workspace	std::map<std::tuple<void *, void *>, at::DataPtr> &()	ATen/cuda/CUDAContextLight.h	91	-
++	at::cuda::getCUDADeviceAllocator	c10::Allocator *()	ATen/cuda/CUDAContextLight.h	83	-
++	at::cuda::getChosenWorkspaceSize	size_t ()	ATen/cuda/CUDAContextLight.h	92	-
++	at::cuda::getCurrentCUDABlasHandle	cublasHandle_t ()	ATen/cuda/CUDAContextLight.h	87	RbTorchAI::Cuda.get_current_cudablas_handle
++	at::cuda::getCurrentCUDABlasLtHandle	cublasLtHandle_t ()	ATen/cuda/CUDAContextLight.h	88	RbTorchAI::Cuda.get_current_cudablas_lt_handle
++	at::cuda::getCurrentCUDASolverDnHandle	cusolverDnHandle_t ()	ATen/cuda/CUDAContextLight.h	95	RbTorchAI::Cuda.get_current_cudasolver_dn_handle
++	at::cuda::getCurrentCUDASparseHandle	cusparseHandle_t ()	ATen/cuda/CUDAContextLight.h	86	RbTorchAI::Cuda.get_current_cudasparse_handle
++	at::cuda::getCurrentDeviceProperties	cudaDeviceProp *()	ATen/cuda/CUDAContextLight.h	73	RbTorchAI::Cuda.get_current_device_properties
++	at::cuda::getDeviceProperties	cudaDeviceProp *(c10::DeviceIndex)	ATen/cuda/CUDAContextLight.h	77	RbTorchAI::Cuda.get_device_properties
++	at::cuda::getNumGPUs	int64_t ()	ATen/cuda/CUDAContextLight.h	60	-
++	at::cuda::is_available	bool ()	ATen/cuda/CUDAContextLight.h	69	-
++	at::cuda::warp_size	int ()	ATen/cuda/CUDAContextLight.h	75	RbTorchAI::Cuda.warp_size
++	c10::cuda::CUDAKernelLaunchRegistry::CUDAKernelLaunchRegistry	void ()	c10/cuda/CUDADeviceAssertionHost.h	114	-
++	c10::cuda::CUDAKernelLaunchRegistry::get_singleton_ref	CUDAKernelLaunchRegistry &()	c10/cuda/CUDADeviceAssertionHost.h	134	-
++	c10::cuda::CUDAKernelLaunchRegistry::get_uvm_assertions_ptr_for_current_device	DeviceAssertionsData *()	c10/cuda/CUDADeviceAssertionHost.h	132	-
++	c10::cuda::CUDAKernelLaunchRegistry::has_failed	bool () const	c10/cuda/CUDADeviceAssertionHost.h	143	-
++	c10::cuda::CUDAKernelLaunchRegistry::insert	uint32_t (const char *, const char *, const uint32_t, const char *, const int32_t)	c10/cuda/CUDADeviceAssertionHost.h	117	-
++	c10::cuda::CUDAKernelLaunchRegistry::snapshot	std::pair<std::vector<DeviceAssertionsData>, std::vector<CUDAKernelLaunchInfo>> () const	c10/cuda/CUDADeviceAssertionHost.h	127	-
++	c10::cuda::CUDAStream::CUDAStream	void (Stream)	c10/cuda/CUDAStream.h	66	RbTorchAI::C10::Cuda::CUDAStream.new
++	c10::cuda::CUDAStream::CUDAStream	void (Unchecked, Stream)	c10/cuda/CUDAStream.h	73	RbTorchAI::C10::Cuda::CUDAStream.new
++	c10::cuda::CUDAStream::device	Device () const	c10/cuda/CUDAStream.h	106	RbTorchAI::C10::Cuda::CUDAStream#device
++	c10::cuda::CUDAStream::device_index	DeviceIndex () const	c10/cuda/CUDAStream.h	100	RbTorchAI::C10::Cuda::CUDAStream#device_index
++	c10::cuda::CUDAStream::device_type	DeviceType () const	c10/cuda/CUDAStream.h	95	RbTorchAI::C10::Cuda::CUDAStream#device_type
++	c10::cuda::CUDAStream::id	StreamId () const	c10/cuda/CUDAStream.h	111	RbTorchAI::C10::Cuda::CUDAStream#id
++	c10::cuda::CUDAStream::operator CUstream_st *	cudaStream_t () const	c10/cuda/CUDAStream.h	84	-
++	c10::cuda::CUDAStream::operator Stream	Stream () const	c10/cuda/CUDAStream.h	90	RbTorchAI::C10::Cuda::CUDAStream#to_stream
++	c10::cuda::CUDAStream::operator!=	bool (const CUDAStream &) const noexcept	c10/cuda/CUDAStream.h	79	RbTorchAI::C10::Cuda::CUDAStream#!=
++	c10::cuda::CUDAStream::operator==	bool (const CUDAStream &) const noexcept	c10/cuda/CUDAStream.h	75	RbTorchAI::C10::Cuda::CUDAStream#==
++	c10::cuda::CUDAStream::pack3	struct c10::StreamData3 () const	c10/cuda/CUDAStream.h	160	RbTorchAI::C10::Cuda::CUDAStream#pack3
++	c10::cuda::CUDAStream::priority	int () const	c10/cuda/CUDAStream.h	136	RbTorchAI::C10::Cuda::CUDAStream#priority
++	c10::cuda::CUDAStream::priority_range	std::tuple<int, int> ()	c10/cuda/CUDAStream.h	172	RbTorchAI::C10::Cuda::CUDAStream.priority_range
++	c10::cuda::CUDAStream::query	bool () const	c10/cuda/CUDAStream.h	115	RbTorchAI::C10::Cuda::CUDAStream#query
++	c10::cuda::CUDAStream::stream	cudaStream_t () const	c10/cuda/CUDAStream.h	144	RbTorchAI::C10::Cuda::CUDAStream#stream
++	c10::cuda::CUDAStream::synchronize	void () const	c10/cuda/CUDAStream.h	131	RbTorchAI::C10::Cuda::CUDAStream#synchronize
++	c10::cuda::CUDAStream::unpack3	CUDAStream (StreamId, DeviceIndex, DeviceType)	c10/cuda/CUDAStream.h	165	RbTorchAI::C10::Cuda::CUDAStream.unpack3
++	c10::cuda::CUDAStream::unwrap	Stream () const	c10/cuda/CUDAStream.h	147	RbTorchAI::C10::Cuda::CUDAStream#unwrap
++	c10::cuda::ExchangeDevice	DeviceIndex (DeviceIndex)	c10/cuda/CUDAFunctions.h	46	-
++	c10::cuda::GetDevice	cudaError_t (DeviceIndex *)	c10/cuda/CUDAFunctions.h	39	-
++	c10::cuda::GetDeviceCount	cudaError_t (int *)	c10/cuda/CUDAFunctions.h	37	-
++	c10::cuda::MaybeExchangeDevice	DeviceIndex (DeviceIndex)	c10/cuda/CUDAFunctions.h	48	-
++	c10::cuda::MaybeSetDevice	cudaError_t (DeviceIndex)	c10/cuda/CUDAFunctions.h	44	-
++	c10::cuda::SetDevice	cudaError_t (DeviceIndex, const bool)	c10/cuda/CUDAFunctions.h	42	-
++	c10::cuda::SetTargetDevice	void ()	c10/cuda/CUDAFunctions.h	50	-
++	c10::cuda::WarningState::get_sync_debug_mode	SyncDebugMode ()	c10/cuda/CUDAFunctions.h	64	-
++	c10::cuda::WarningState::set_sync_debug_mode	void (SyncDebugMode)	c10/cuda/CUDAFunctions.h	60	-
++	c10::cuda::c10_cuda_check_implementation	void (const int32_t, const char *, const char *, const int, const bool)	c10/cuda/CUDAException.h	90	-
++	c10::cuda::c10_retrieve_device_side_assertion_info	std::string ()	c10/cuda/CUDADeviceAssertionHost.h	151	-
++	c10::cuda::current_device	DeviceIndex ()	c10/cuda/CUDAFunctions.h	28	RbTorchAI::C10::Cuda.current_device
++	c10::cuda::device_count	DeviceIndex () noexcept	c10/cuda/CUDAFunctions.h	23	-
++	c10::cuda::device_count_ensure_non_zero	DeviceIndex ()	c10/cuda/CUDAFunctions.h	26	-
++	c10::cuda::device_synchronize	void ()	c10/cuda/CUDAFunctions.h	32	-
++	c10::cuda::getCurrentCUDAStream	CUDAStream (DeviceIndex)	c10/cuda/CUDAStream.h	243	RbTorchAI::C10::Cuda.get_current_cudastream
++	c10::cuda::getDefaultCUDAStream	CUDAStream (DeviceIndex)	c10/cuda/CUDAStream.h	234	RbTorchAI::C10::Cuda.get_default_cuda_stream
++	c10::cuda::getDeviceIndexWithPrimaryContext	std::optional<DeviceIndex> ()	c10/cuda/CUDAFunctions.h	115	-
++	c10::cuda::getFreeMutex	std::mutex *()	c10/cuda/CUDAMiscFunctions.h	11	-
++	c10::cuda::getStreamFromExternal	CUDAStream (cudaStream_t, DeviceIndex)	c10/cuda/CUDAStream.h	226	RbTorchAI::C10::Cuda.get_stream_from_external
++	c10::cuda::getStreamFromPool	CUDAStream (const bool, DeviceIndex)	c10/cuda/CUDAStream.h	213	RbTorchAI::C10::Cuda.get_stream_from_pool
++	c10::cuda::getStreamFromPool	CUDAStream (const int, DeviceIndex)	c10/cuda/CUDAStream.h	216	RbTorchAI::C10::Cuda.get_stream_from_pool
++	c10::cuda::get_cuda_check_suffix	const char *() noexcept	c10/cuda/CUDAMiscFunctions.h	10	-
++	c10::cuda::hasPrimaryContext	bool (DeviceIndex)	c10/cuda/CUDAFunctions.h	114	-
++	c10::cuda::memcpy_and_sync	void (void *, const void *, int64_t, cudaMemcpyKind, cudaStream_t)	c10/cuda/CUDAFunctions.h	78	-
++	c10::cuda::operator<<	std::ostream &(std::ostream &, const CUDAStream &)	c10/cuda/CUDAStream.h	257	-
++	c10::cuda::setCurrentCUDAStream	void (CUDAStream)	c10/cuda/CUDAStream.h	255	RbTorchAI::C10::Cuda.set_current_cudastream
++	c10::cuda::set_device	void (DeviceIndex, const bool)	c10/cuda/CUDAFunctions.h	30	-
++	c10::cuda::stream_synchronize	void (cudaStream_t)	c10/cuda/CUDAFunctions.h	101	-
++	c10::cuda::warn_or_error_on_sync	void ()	c10/cuda/CUDAFunctions.h	34	-
++	c10::cuda::warning_state	WarningState &()	c10/cuda/CUDAFunctions.h	72	-
