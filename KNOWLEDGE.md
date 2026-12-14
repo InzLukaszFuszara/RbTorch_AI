@@ -25,3 +25,5 @@
 * Dla operatorów ze skalarem po lewej używaj at::operator z ATen/TensorOperators.h. Nie zamieniaj kolejności argumentów w odejmowaniu, dzieleniu i obliczaniu reszty.
 * Od 1.1 buduj natywny wariant Windows CPU przez MSVC x64, NMAKE i CRuby mswin64 z bibliotekami importowymi LibTorch Release. Nie mieszaj go z RubyInstaller MinGW. Utrzymuj sumy SHA-256 i wersje w tools/windows_dependencies.ps1 oraz BUILDING_WINDOWS.md.
 * Odróżniaj test konfiguracji od kompilacji na Windows. Odbiór wymaga sprawdzenia zainstalowanego rozszerzenia poza drzewem źródeł na Windows x64. Dla tej samej wersji kodu nie powtarzaj automatycznie testów.
+* Od 1.2 porównuj zmiany z audit/scope.tsv według identyfikatora, typu i profilu. Zachowuj specjalizacje oraz źródło wyłączenia. Aktualizuj podsumowanie i różnice Sphinx zgodnie z audit/README.md. Nie utożsamiaj kandydata Ruby ani nazwy symbolu z potwierdzeniem zgodności.
+* Dla zmian inwentarza uruchamiaj tylko nowe przypadki. Przy samej zmianie wersji paczki sprawdzaj instalację i ładowanie poza drzewem źródeł. Skan nagłówków CUDA i XPU nie wymaga ponawiania testów sprzętu.

@@ -39,11 +39,11 @@ jobs:
           gem install --local --no-document $package.FullName
           # A version-only update needs a packaging check, without repeating native tests.
           $before = '${{ github.event.before }}'
-          if (!$before) { $before = 'HEAD^' }
-          if ('${{ github.event.action }}' -eq 'synchronize') {
+          if (!$before) { $before = '${{ github.event.pull_request.base.sha }}' }
+          if ($before) {
             $changed = git diff --name-only $before HEAD -- ext lib tools/windows_dependencies.ps1
           }
-          if ('${{ github.event.action }}' -eq 'synchronize' -and !$changed) {
+          if ($before -and !$changed) {
             $version = $package.BaseName.Substring('rbtorch_ai-'.Length)
             Set-Location $env:RUNNER_TEMP
             ruby -e 'gem "rbtorch_ai", ARGV.fetch(0); require "rbtorch_ai"; puts Gem.loaded_specs.fetch("rbtorch_ai").full_name' $version
