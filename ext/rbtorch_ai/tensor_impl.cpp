@@ -102,6 +102,13 @@ VALUE read(VALUE self) {
             TORCH_CHECK(t.has_storage(), "Tensor has no storage");
             return flag(t.storage_initialized());
         }
+#define DEFAULT_QUERY(name) if (op == rb_intern(#name)) return output(t.name())
+        DEFAULT_QUERY(dim_default); DEFAULT_QUERY(numel_default); DEFAULT_QUERY(storage_offset_default);
+        DEFAULT_QUERY(sizes_default); DEFAULT_QUERY(strides_default); DEFAULT_QUERY(sym_sizes_default);
+        DEFAULT_QUERY(sym_numel_default); DEFAULT_QUERY(sym_strides_default); DEFAULT_QUERY(sym_storage_offset_default);
+        DEFAULT_QUERY(is_non_overlapping_and_dense_default); DEFAULT_QUERY(is_python_dispatch);
+        DEFAULT_QUERY(_is_zerotensor);
+#undef DEFAULT_QUERY
 #define QUERY(name) if (op == rb_intern(#name)) return output(t.name())
 #include "tensor_impl.inc"
 #undef QUERY
@@ -127,7 +134,12 @@ VALUE contiguous(int argc, VALUE* argv, VALUE self) {
     return checked([&] {
         auto format = argc ? argument(argv[0], c10::MemoryFormatType::get()).toMemoryFormat() :
                              at::MemoryFormat::Contiguous;
-        return flag(Impl::get(self)->is_contiguous(format));
+        auto& t = *Impl::get(self);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("is_contiguous_default")) return flag(t.is_contiguous_default(format));
+        if (op == rb_intern("is_strides_like")) return flag(t.is_strides_like(format));
+        if (op == rb_intern("is_strides_like_default")) return flag(t.is_strides_like_default(format));
+        return flag(t.is_contiguous(format));
     });
 }
 
@@ -159,7 +171,12 @@ void register_all(VALUE core, VALUE tensors) {
 #include "tensor_impl.inc"
 #undef QUERY
     for (auto name : {"size", "sym_size", "stride"}) rb_define_method(impl_class, name, RUBY_METHOD_FUNC(dimension), 1);
-    rb_define_method(impl_class, "is_contiguous", RUBY_METHOD_FUNC(contiguous), -1);
+    for (auto name : {"dim_default", "numel_default", "storage_offset_default", "sizes_default", "strides_default",
+                      "sym_sizes_default", "sym_numel_default", "sym_strides_default", "sym_storage_offset_default",
+                      "is_non_overlapping_and_dense_default", "is_python_dispatch", "_is_zerotensor"})
+        rb_define_method(impl_class, name, RUBY_METHOD_FUNC(read), 0);
+    for (auto name : {"is_contiguous", "is_contiguous_default", "is_strides_like", "is_strides_like_default"})
+        rb_define_method(impl_class, name, RUBY_METHOD_FUNC(contiguous), -1);
 }
 }
 }

@@ -553,3 +553,27 @@ zachowują współdzielone uchwyty do tensorów i kontenerów.
 domyślny. Przy powiększaniu listy przez `resize` bez wypełnienia oraz
 przy `extract` obsługiwane są liczby całkowite, rzeczywiste i zespolone,
 wartości logiczne, napisy oraz typy dopuszczające None.
+
+### Widoki, wektory i wymiary w 1.3
+
+```ruby
+core = RbTorchAI::C10
+view = core::StringView.new("ab\0cd")
+view.find("\0c") # 2
+dims = core::SmallVector.new([2, 5])
+dims.insert(1, 3)
+dims.data # [2, 3, 5]
+shape = core::SymbolicShape.new([nil, 3, 5])
+shape.symbolic_dims # [true, false, false]
+core::Complex.new(2, 3).to_c # (2+3i)
+```
+
+`StringView` przechowuje własną kopię bajtów, aby odczyt pozostał poprawny
+po modyfikacji napisu Ruby i po GC. Indeksy dotyczą bajtów. Wyszukiwanie
+zwraca `nil` przy braku dopasowania. `SmallVector` przechowuje liczby int64_t,
+a `data` zwraca kopię. Operacje na `Complex` używają precyzji double.
+`AutogradState.get_tls_state` zwraca kopię. Po wywołaniu `set_tls_state`
+przywróć poprzedni stan w bloku `ensure` tego samego wątku.
+
+[Zestawienie sygnatur](audit/c10-matches.tsv) rozróżnia potencjalne
+odpowiedniki w gemie i nazwy zaplanowane do implementacji.

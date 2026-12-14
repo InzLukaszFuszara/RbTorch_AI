@@ -145,7 +145,7 @@ Box argument(VALUE value, const c10::TypePtr& type) {
 }
 
 VALUE unpack(const Box& box) {
-    if (box.isFuture()) return lifetime::wrap_future(box);
+    if (box.isFuture() || box.isAwait()) return lifetime::wrap_future(box);
     if (box.isSymInt() || box.isSymFloat() || box.isSymBool()) return unpack_sym_box(box);
     if (box.isNone()) return Qnil;
     if (box.isTensor()) {

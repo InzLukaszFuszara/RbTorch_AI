@@ -4686,7 +4686,10 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 [220 podstawowych mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
 Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
-[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 1270 kandydatów i 2368 sygnatur bez dopasowania.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 1850 kandydatów, 420 propozycji i 1368 sygnatur bez dopasowania.
+[Zestaw 1000 identyfikatorów](audit/c10-matches.tsv) dodaje 580 kandydatów z metodą w gemie
+oraz 420 zaprojektowanych nazw. Propozycje nie są wliczane do liczby kandydatów.
+Wiersz tabeli oznacza deklarację w inwentarzu. Specjalizacje szablonu mogą mieć identyczny zapis typu.
 Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sygnatury typów i kolekcji](audit/value-types.tsv) oraz [82 sygnatury metadanych i kluczy](audit/tensor-impl.tsv), w tym jedną z ATen.
 [Konstruktory](audit/constructors.tsv) zawierają 8 dopasowań dla Scalar, ArrayRef i OptionalArrayRef.
 
@@ -4703,6 +4706,11 @@ Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sy
 - [x] Udostępnić odczyt rejestru operatorów, argumentów, schematów i aliasów ([100 sygnatur](audit/registry.tsv)).
 - [x] Dodać TupleElements, ConstantString, krotki z deskryptorem i przypisania SymInt ([31 sygnatur](audit/tuple.tsv)).
 - [x] Dodać pozycyjne operacje na List, rozpoznawanie cykli przez Future i konwersje kodów enum z IValue.
+- [x] Udostępnić StringView, SmallVector dla int64_t, Complex dla double,
+  operacje bitowe LLVM, Bitset, QualifiedName, odczyt kształtów i AutogradState.
+- [x] Dodać WeakIValue, jawne kończenie Await i odczyt domyślnych metadanych TensorImpl.
+- [ ] Zaimplementować proponowane interfejsy, w tym pozostałe przeciążenia TensorImpl,
+  ClassType, StorageImpl, IValue i SymbolicShapeMeta.
 - [ ] Uzupełnić pozostałe implementacje SymNode, typy IValue, warianty
   TensorOptions i dowody zgodności na poziomie poszczególnych przeciążeń.
 

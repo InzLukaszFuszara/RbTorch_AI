@@ -11,7 +11,14 @@ def rows(filename):
         yield from csv.DictReader(stream, delimiter="\t")
 
 
-def coverage():
+def coverage(include_batch=True):
+    batch = {}
+    if include_batch:
+        for item in rows("c10-matches.tsv"):
+            uid = item["id"]
+            if uid in batch or item["status"] not in {"candidate", "proposed"}:
+                raise ValueError(f"Invalid or duplicate signature {uid}")
+            batch[uid] = item
     candidates = defaultdict(set)
     exact = {r["id"]: r["ruby"] for r in rows("numbers.tsv")}
     exact.update({r["id"]: r["ruby"] for r in rows("value-types.tsv")})
@@ -30,12 +37,22 @@ def coverage():
             names.add(exact[row["id"]])
         if row["ruby_candidate"] != "-":
             names.add(row["ruby_candidate"])
-        yield (row["id"], row["cpp"], row["type"], row["profiles"],
-               " | ".join(sorted(names)) or "-", "candidate" if names else "unmapped")
+        item = batch.pop(row["id"], None)
+        if item:
+            if (item["cpp"], item["type"]) != (row["cpp"], row["type"]):
+                raise ValueError(f"Changed declaration {row['id']}")
+            if item["status"] == "candidate":
+                names.add(item["ruby"])
+        target = " | ".join(sorted(names)) or (item["ruby"] if item else "-")
+        status = "candidate" if names else "proposed" if item else "unmapped"
+        yield row["id"], row["cpp"], row["type"], row["profiles"], target, status
+    if batch:
+        raise ValueError(f"Unknown signature IDs: {sorted(batch)}")
 
 
 if __name__ == "__main__":
+    data = list(coverage())
     with (AUDIT / "c10-overloads.tsv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(["id", "cpp", "type", "profiles", "ruby_candidates", "status"])
-        writer.writerows(coverage())
+        writer.writerows(data)

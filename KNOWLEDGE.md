@@ -44,3 +44,6 @@
 * Rejestruj metody schematów grupami w registry.cpp. Po zmianach uruchom generatory tools/c10_registry.py i tools/c10_tuple.py dla odpowiednich tabel, następnie tools/c10_coverage.py. Weryfikuj zachowanie oddzielnie od mapowań.
 * OperatorHandle przechowuje nazwę i przeciążenie. Ponawiaj wyszukanie przed użyciem, bo wyrejestrowanie operatora unieważnia uchwyt C++. Zwracaj kopie deskryptorów i argumentów.
 * Kontroluj granice przed zamianą pozycji Ruby na iterator. Sprawdzaj cykle także przez ukończone Future. Dla kolekcji z jawnym typem nie wstawiaj None jako wypełnienia, jeśli typ go nie akceptuje.
+* Rozróżniaj candidate (metoda istnieje), proposed (projekt nazwy dla przeciążenia) i unmapped (brak nazwy). Nigdy nie sumuj proposed i candidate jako pokrycia. Porównuj z ID sprzed zmiany i zachowuj pełny typ C++.
+* tools/c10_matches.py buduje audit/c10-matches.tsv i RDoc utilities.rb. Po zmianie odtwórz rejestr przez tools/c10_coverage.py. W kolejnych partiach zachowaj poprzednie ID i sprawdź różnice w statusach.
+* W StringView używaj pozycji bajtowych, w SmallVector indeksów. Dokumentuj specjalizacje szablonów i kopiowanie buforów. Nie utrzymuj wskaźników do danych Ruby po powrocie z funkcji natywnej.

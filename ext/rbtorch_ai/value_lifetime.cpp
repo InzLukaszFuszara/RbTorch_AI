@@ -101,13 +101,97 @@ VALUE box_hash(int argc, VALUE* argv, VALUE) {
     return checked([&] { return SIZET2NUM(Box::hash(Value::get(obj))); });
 }
 
+using Pending = Owned<c10::intrusive_ptr<c10::ivalue::Await>>;
+using WeakBox = Owned<c10::WeakIValue>;
+VALUE pending_class, weak_box_class;
+
+VALUE weak_box_new(int argc, VALUE* argv, VALUE klass) {
+    rb_check_arity(argc, 0, 1);
+    return checked([&] {
+        if (!argc) return WeakBox::create(klass, Box{});
+        if (rb_typeddata_is_kind_of(argv[0], &WeakBox::type)) return WeakBox::create(klass, WeakBox::get(argv[0]));
+        return WeakBox::create(klass, Value::get(argv[0]));
+    });
+}
+VALUE weak_box_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& w = WeakBox::get(self);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("use_count")) return SIZET2NUM(w.use_count());
+        if (op == rb_intern("weak_use_count")) return SIZET2NUM(w.weak_use_count());
+        if (op == rb_intern("hash")) return SIZET2NUM(w.hash());
+        return Value::create(box_class, w.lock());
+    });
+}
+VALUE weak_box_change(VALUE self, VALUE other) {
+    auto op = rb_frame_this_func();
+    if (op != rb_intern("is_same_identity")) rb_check_frozen(self);
+    if (op == rb_intern("swap")) rb_check_frozen(other);
+    return checked([&]() -> VALUE {
+        auto& a = WeakBox::get(self);
+        auto& b = WeakBox::get(other);
+        if (op == rb_intern("is_same_identity")) return flag(a.isSameIdentity(b));
+        if (op == rb_intern("swap")) { a.swap(b); return Qnil; }
+        a = b;
+        return self;
+    });
+}
+VALUE pending_new(VALUE klass, VALUE type) {
+    return checked([&] { return Pending::create(klass, c10::make_intrusive<c10::ivalue::Await>(Type::get(type))); });
+}
+VALUE pending_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto& a = Pending::get(self);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("completed")) return flag(a->completed());
+        if (op == rb_intern("type")) return value_types::wrap_type(a->type());
+        if (op == rb_intern("element_type")) return value_types::wrap_type(a->elementType());
+        if (op == rb_intern("args")) {
+            VALUE result = rb_ary_new();
+            for (const auto& item : a->args()) rb_ary_push(result, Value::create(box_class, item));
+            return result;
+        }
+        return Value::create(box_class, op == rb_intern("wait") ? a->wait() : a->value());
+    });
+}
+VALUE pending_write(VALUE self, VALUE arg) {
+    rb_check_frozen(self);
+    return checked([&] {
+        auto& a = Pending::get(self);
+        if (rb_frame_this_func() == rb_intern("set_args")) {
+            if (!RB_TYPE_P(arg, T_ARRAY)) throw Mismatch{};
+            std::vector<Box> args;
+            for (long i = 0; i < RARRAY_LEN(arg); ++i) {
+                auto& item = Value::get(rb_ary_entry(arg, i));
+                containers::reject_cycle(Box(a), item, 0);
+                args.push_back(item);
+            }
+            a->setArgs(std::move(args));
+        } else {
+            auto& item = Value::get(arg);
+            if (!item.type()->isSubtypeOf(*a->elementType())) throw Mismatch{};
+            containers::reject_cycle(Box(a), item, 0);
+            a->markCompleted(item);
+        }
+        return Qnil;
+    });
+}
+VALUE to_pending(VALUE self) {
+    return checked([&] {
+        auto& box = Value::get(self);
+        if (!box.isAwait()) throw Mismatch{};
+        return Pending::create(pending_class, box.toAwait());
+    });
+}
 bool future_box(VALUE obj, Box& out) {
+    if (rb_typeddata_is_kind_of(obj, &Pending::type)) { out = Pending::get(obj); return true; }
     if (!rb_typeddata_is_kind_of(obj, &Future::type)) return false;
     out = Future::get(obj);
     return true;
 }
 
 VALUE wrap_future(const Box& box) {
+    if (box.isAwait()) return Pending::create(pending_class, box.toAwait());
     return Future::create(future_class, box.toFuture());
 }
 
@@ -181,6 +265,23 @@ VALUE future_wait(VALUE self) {
 
 void register_all(VALUE core) {
     box_class = rb_const_get(core, rb_intern("IValue"));
+    weak_box_class = rb_define_class_under(core, "WeakIValue", rb_cObject);
+    pending_class = rb_define_class_under(core, "Await", rb_cObject);
+    for (auto ptr : {&weak_box_class, &pending_class}) {
+        rb_global_variable(ptr);
+        rb_undef_alloc_func(*ptr);
+    }
+    rb_define_singleton_method(weak_box_class, "new", RUBY_METHOD_FUNC(weak_box_new), -1);
+    for (auto name : {"lock", "hash", "use_count", "weak_use_count"})
+        rb_define_method(weak_box_class, name, RUBY_METHOD_FUNC(weak_box_read), 0);
+    for (auto name : {"swap", "assign", "is_same_identity"})
+        rb_define_method(weak_box_class, name, RUBY_METHOD_FUNC(weak_box_change), 1);
+    rb_define_singleton_method(pending_class, "new", RUBY_METHOD_FUNC(pending_new), 1);
+    for (auto name : {"value", "wait", "completed", "element_type", "type", "args"})
+        rb_define_method(pending_class, name, RUBY_METHOD_FUNC(pending_read), 0);
+    for (auto name : {"mark_completed", "set_args"})
+        rb_define_method(pending_class, name, RUBY_METHOD_FUNC(pending_write), 1);
+    rb_define_method(box_class, "to_await", RUBY_METHOD_FUNC(to_pending), 0);
     weak_class = rb_define_class_under(core, "WeakStorage", rb_cObject);
     future_class = rb_define_class_under(core, "Future", rb_cObject);
     for (auto ptr : {&box_class, &weak_class, &future_class}) rb_global_variable(ptr);

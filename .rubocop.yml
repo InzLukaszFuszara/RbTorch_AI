@@ -15,6 +15,7 @@ Lint/EmptyClass:
     - lib/rbtorch_ai/lifetime.rb
     - lib/rbtorch_ai/registry.rb
     - lib/rbtorch_ai/tuple.rb
+    - lib/rbtorch_ai/utilities.rb
     - lib/rbtorch_ai/list_positions.rb
     - lib/rbtorch_ai/tensor_impl.rb
     - lib/rbtorch_ai.rb

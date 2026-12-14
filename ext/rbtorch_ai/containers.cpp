@@ -33,7 +33,12 @@ VALUE read_box(const Box& box) {
 // Intrusive references cannot collect cycles. Reject back edges before mutation.
 void reject_cycle(const Box& root, const Box& item, unsigned depth = 0) {
     TORCH_CHECK(depth < 64, "Excessive container nesting");
-    if (item.isFuture()) {
+    if (item.isAwait()) {
+        auto a = item.toAwait();
+        TORCH_CHECK(!root.isAwait() || root.toAwait() != a, "Cyclic await");
+        for (const auto& arg : a->args()) reject_cycle(root, arg, depth + 1);
+        if (a->completed()) reject_cycle(root, a->value(), depth + 1);
+    } else if (item.isFuture()) {
         auto f = item.toFuture();
         TORCH_CHECK(!root.isFuture() || root.toFuture() != f, "Cyclic future");
         if (f->hasValue()) reject_cycle(root, f->constValue(), depth + 1);

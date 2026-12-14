@@ -339,3 +339,46 @@ g++ -std=c++17 -I"$LIBTORCH/include" tools/registry_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o "$tmp/reference"
 REGISTRY_REFERENCE=$("$tmp/reference") ruby test/registry_reference_test.rb
 ```
+
+### 1000 dodatkowych identyfikatorów 1.3
+
+[c10-matches.tsv](c10-matches.tsv) zawiera po jednym wpisie dla 1000 różnych
+identyfikatorów oznaczonych jako unmapped w 95b5de8. Pole type pochodzi z
+zamrożonego inwentarza. Nazwa i tekst typu nie zawsze identyfikują specjalizację
+szablonu. Pole scope opisuje wybrany wariant albo rodzinę operacji.
+
+| Status | Liczba | Znaczenie |
+|---|---:|---|
+| candidate | 580 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
+| proposed | 420 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
+
+W rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
+rejestracji nie dowodzi zgodności ABI ani poprawności wyniku.
+
+- 66 pozycji DynamicTypeTrait pochodzi z makr specjalizujących typy. Inwentarz
+  nie przechowuje nazwy specjalizacji przy każdym ID. get_base_type akceptuje
+  tylko typy bazowe, korzystając z publicznego DynamicType::create.
+- Dla SymInt adaptery Ruby używają liczb ze znakiem i double. Zakres uint64_t
+  powyżej INT64_MAX oraz zaokrąglenia float wymagają osobnego sprawdzenia.
+- Warianty operatorów w odwrotnej kolejności korzystają z konwersji Ruby.
+  Warianty przenoszące własność mogą zwracać kopię. Adaptery generatorów
+  i pamięci korzystają z istniejących klas Generator i Storage.
+- Pozycje iteratorów SmallVector reprezentują indeksy. Kod nie udostępnia
+  niezainicjalizowanego bufora. StringView zwraca kopię danych.
+- Await obsługuje jawne przekazanie wyniku. Nie udostępnia setFn.
+
+Odtworzenie tabel i RDoc w tej wersji wymaga dwóch poleceń.
+
+```bash
+python3 -B tools/c10_matches.py
+python3 -B tools/c10_coverage.py
+```
+
+Porównanie dla nowego przypadku CPU korzysta z lokalnego programu C++.
+
+```bash
+tmp=$(mktemp -d)
+g++ -std=c++17 -I"$LIBTORCH/include" tools/utilities_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o "$tmp/reference"
+UTILITIES_REFERENCE=$("$tmp/reference") ruby test/utilities_reference_test.rb
+```
