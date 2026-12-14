@@ -245,7 +245,7 @@ spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
 
 ## Wersja 1.3.0
 
-[c10-1.3.tsv](c10-1.3.tsv) rejestruje 926 par nazw, również z obszaru ATen.
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 1250 par nazw, również z obszaru ATen.
 Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
 test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
 tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
@@ -349,8 +349,8 @@ szablonu. Pole scope opisuje wybrany wariant albo rodzinę operacji.
 
 | Status | Liczba | Znaczenie |
 |---|---:|---|
-| candidate | 898 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
-| proposed | 102 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
+| candidate | 995 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
+| proposed | 5 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
 
 Po pierwszym zestawie w rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
 rejestracji nie dowodzi zgodności ABI ani poprawności wyniku.
@@ -392,9 +392,9 @@ Aby odtworzyć tabelę, komentarze RDoc i rejestr, wykonaj kolejno
 
 | Rodzaj | Liczba ID | Znaczenie |
 | --- | ---: | --- |
-| native | 443 | Metoda zarejestrowana w rozszerzeniu |
-| adapter | 373 | Odwzorowanie przez interfejs Ruby |
-| proposed | 184 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
+| native | 527 | Metoda zarejestrowana w rozszerzeniu |
+| adapter | 459 | Odwzorowanie przez interfejs Ruby |
+| proposed | 14 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
 
 Test more_matches_test.rb sprawdza rozłączność obu zestawów, zgodność z rejestrem
 i dostępność metod. Nie sprawdza semantyki każdego przeciążenia.
@@ -410,12 +410,12 @@ export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
 ### Ostatnie 368 sygnatur 1.3
 
 [c10-remaining.tsv](c10-remaining.tsv) obejmuje dopełnienie dwóch poprzednich
-zestawów i pierwotnych dopasowań. Zawiera 140 pozycji natywnych, 83 adaptery
-i 145 propozycji. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
+zestawów i pierwotnych dopasowań. Zawiera 220 pozycji natywnych, 130 adapterów
+i 18 propozycji. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
 zmieniły status na `candidate`. Wszystkie identyfikatory zachowano.
 
-Z 71 destruktorów 40 ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
-zwolnienie widoku OptionalArrayRef. Pozostałe 31 propozycji `close`
+Z 71 destruktorów 65 ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
+zwolnienie widoku OptionalArrayRef. Pozostałe 6 propozycji `close`
 wymagają ustalenia własności. Nie wolno wywoływać destruktora na pożyczonym
 wskaźniku. Kolumna `scope` wskazuje też operacje wymagające obsługi wskaźników.
 Nazwy przy statusie `proposed` nie są obietnicą dostępności w gemie.
@@ -449,7 +449,7 @@ szablonów o identycznym zapisie. Po tej partii pozostało 931 propozycji.
 
 [c10-implemented-2.tsv](c10-implemented-2.tsv) obejmuje 186 ID z pierwszej
 tabeli, 238 z drugiej i 76 z ostatniej. Zbiór jest rozłączny z pierwszymi
-500 wdrożeniami. W rejestrze 1.3 pozostają 3207 kandydatów i 431 propozycji.
+500 wdrożeniami. W rejestrze 1.3 pozostają 3601 kandydatów i 37 propozycji.
 
 379 wpisów wskazuje metody rozszerzenia, 121 korzysta z adapterów.
 Kolumna scope określa zakres specjalizacji. Wskaźniki są zarządzane przez
@@ -486,3 +486,12 @@ export IMPLEMENTED_REFERENCE="$(/tmp/implemented_reference)"
 
 Program porównuje operatory float z sześcioma typami o obniżonej precyzji,
 konwersję do complex<Half> oraz początkowe metadane kształtu.
+
+### Trzecia partia 1.3
+
+[c10-implemented-3.tsv](c10-implemented-3.tsv) obejmuje 394 z 431 propozycji.
+248 ID wskazuje wiązania natywne, 146 wskazuje adaptery. Łącznie prowadzą
+do 322 metod. [Otwarte ID](c10-open.tsv) zawierają 37 pozostałych deklaracji.
+Kolumna scope opisuje ograniczenia. Test manifestu porównuje identyfikatory,
+typy i nazwy oraz sprawdza dostępność metod. Testy zachowania dotyczą
+wybranych przypadków, w tym czasu życia obiektów Python i rejestracji operatorów.

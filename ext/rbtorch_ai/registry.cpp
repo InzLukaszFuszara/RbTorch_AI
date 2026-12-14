@@ -500,6 +500,55 @@ VALUE fallthrough(VALUE self,VALUE k,VALUE value){
     return checked([&]{get<Extract>(self).setOperatorHasFallthroughForKey(implementation::key(k),boolean(value));return Qnil;});
 }
 
+struct Registration {
+    std::string module, context;
+    std::optional<RegistrationHandleRAII> token;
+    explicit Registration(RegistrationHandleRAII value) : token(std::move(value)) {}
+    Registration(const Name& name, std::string m, std::string c)
+        : module(std::move(m)), context(std::move(c)) {
+        token.emplace(instance().registerPythonModule(name,module.c_str(),context.c_str()));
+    }
+};
+VALUE register_item(int argc, VALUE* args, VALUE) {
+    ID op = rb_frame_this_func();
+    int n = IS(register_python_module) ? 3 : IS(register_name) || IS(throw_if_has_python_module) ? 1 : 2;
+    rb_check_arity(argc,n,n);
+    return checked([&]() -> VALUE {
+        using Token = Owned<Registration>;
+        auto k = klass<Registration>;
+        auto& d = instance();
+        if (IS(register_library)) return Token::create(k,d.registerLibrary(text(args[0]),text(args[1])));
+        if (IS(register_def)) return Token::create(k,d.registerDef(get<Schema>(args[0]),text(args[1])));
+        auto name = get<Name>(args[0]);
+        if (IS(register_name)) return Token::create(k,d.registerName(name));
+        if (IS(register_python_module)) return Token::create(k,name,text(args[1]),text(args[2]));
+        d.throwIfHasPythonModule(name);
+        return Qnil;
+    });
+}
+VALUE trace(VALUE) {
+    return checked([]() -> VALUE {
+        ID op = rb_frame_this_func();
+        if (IS(show_dispatch_trace)) return flag(show_dispatch_trace());
+        if (IS(dispatch_trace_nesting_value)) return LL2NUM(dispatch_trace_nesting_value());
+        if (IS(dispatch_trace_nesting_incr)) dispatch_trace_nesting_incr();
+        else {
+            TORCH_CHECK(dispatch_trace_nesting_value() > 0, "Unbalanced dispatch trace");
+            dispatch_trace_nesting_decr();
+        }
+        return Qnil;
+    });
+}
+VALUE symbol_new(int n,VALUE* a,VALUE) {
+    rb_check_arity(n,0,1);
+    return checked([&] {
+        if (!n) return wrap(Sym{});
+        auto value = static_cast<c10::unique_t>(get<Sym>(a[0]));
+        Sym s(static_cast<c10::unique_t>(value));
+        s.toQualString();
+        return wrap(s);
+    });
+}
 #undef IS
 template<class T> void define(VALUE core, const char* name) {
     klass<T> = rb_define_class_under(core, name, rb_cObject);
@@ -585,6 +634,12 @@ void register_all(VALUE core) {
     GROUP(Extract,extractor_write,1,"register_schema","check_invariants","get_dispatch_key_set_boxed","get_dispatch_key_set_unboxed");
     GROUP(Extract,fallthrough,2,"set_operator_has_fallthrough_for_key");
 
+    define<Registration>(core,"DispatcherRegistration");
+    GROUP(Registration,Owned<Registration>::close,0,"close");
+    GROUP(Dispatcher,register_item,-1,"register_def","register_library","register_name","register_python_module","throw_if_has_python_module");
+    STATIC(Sym,symbol_new,-1,"new");
+    for (auto name : {"show_dispatch_trace","dispatch_trace_nesting_incr","dispatch_trace_nesting_decr","dispatch_trace_nesting_value"})
+        rb_define_singleton_method(core,name,RUBY_METHOD_FUNC(trace),0);
 #undef GROUP
 #undef STATIC
 }

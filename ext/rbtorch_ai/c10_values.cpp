@@ -3,6 +3,7 @@
 #include "api.hpp"
 
 namespace rbtorch {
+namespace utilities { uint64_t unsigned_word(VALUE); }
 c10::Stream stream_value(VALUE);
 VALUE wrap_stream_as(c10::Stream, VALUE);
 extern VALUE device_class, scalar_class;
@@ -458,6 +459,58 @@ VALUE box_read(VALUE self) {
 
 #include "sym_operations.inc"
 
+template<class T> VALUE node_ref(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto& value = Owned<T>::get(self);
+        bool has;
+        if constexpr (std::is_same_v<T,c10::SymFloat>) has = value.is_symbolic();
+        else has = value.is_heap_allocated();
+        if (!has) return Qnil;
+        if (rb_frame_this_func()==rb_intern("release"))
+            return wrap_node(c10::SymNode::reclaim(std::move(value).release()));
+        return wrap_node(c10::SymNode::reclaim_copy(value.toSymNodeImplUnowned()));
+    });
+}
+VALUE release_int(VALUE self) {
+    return checked([&] { Int::get(self) = c10::SymInt(0); return Qnil; });
+}
+VALUE set_int(VALUE self,VALUE value) {
+    return checked([&] {
+        auto n = integer(value);
+        auto& target = Int::get(self);
+        TORCH_CHECK(n>=0 && !target.is_heap_allocated());
+        target.unsafe_set_data(n);
+        return Qnil;
+    });
+}
+VALUE cast_node(VALUE self,VALUE v) {
+    return checked([&]() -> VALUE {
+        auto& node = Node::get(self);
+        auto k = string_arg(v);
+        c10::SymNode result;
+        if (k=="int") { if (dynamic_cast<c10::ConstantSymNodeImpl<int64_t>*>(node.get())) result = node; }
+        else if (k=="bool") { if (dynamic_cast<c10::ConstantSymNodeImpl<bool>*>(node.get())) result = node; }
+        else if (k=="nested") { if (dynamic_cast<at::NestedIntSymNodeImpl*>(node.get())) result = node; }
+        else throw Mismatch{};
+        return result ? wrap_node(std::move(result)) : Qnil;
+    });
+}
+VALUE display_node(VALUE self) {
+    return checked([&] {
+        std::ostringstream s;
+        Node::get(self)->operator<<(s);
+        return ruby_string(s.str());
+    });
+}
+VALUE elements_view(VALUE k,VALUE view) {
+    return checked([&] {
+        auto items = rb_iv_get(view,"@values");
+        if (!RB_TYPE_P(items,T_ARRAY)) throw Mismatch{};
+        auto tuple = sequence(items,true).toTuple();
+        auto data = tuple->elements().vec();
+        return Elements::create(k,c10::ArrayRef<Box>(data));
+    });
+}
 VALUE sym_new(VALUE klass, VALUE value) {
     return checked([&] {
         if (holds<Node>(value)) {
@@ -552,7 +605,17 @@ VALUE sym_binary(VALUE self, VALUE other) {
 
 VALUE scalar_read(VALUE self) {
     return checked([&]() -> VALUE {
-        auto s = argument(self, c10::NumberType::get()).toScalar();
+        auto raw = rb_iv_get(self,"@value");
+        auto s = RB_TYPE_P(raw,T_BIGNUM) && RBIGNUM_POSITIVE_P(raw) ?
+            c10::Scalar(utilities::unsigned_word(raw)) : argument(self, c10::NumberType::get()).toScalar();
+        if (rb_frame_this_func() == rb_intern("data_ptr")) {
+            auto holder = rb_iv_get(self,"@scalar_storage");
+            if (NIL_P(holder)) {
+                holder = Owned<c10::Scalar>::create(rb_cObject,s);
+                rb_iv_set(self,"@scalar_storage",holder);
+            }
+            return ULL2NUM(reinterpret_cast<uintptr_t>(Owned<c10::Scalar>::get(holder).data_ptr()));
+        }
         ID op = rb_frame_this_func();
         if (op == rb_intern("is_boolean")) return truth(s.isBoolean());
         if (op == rb_intern("is_complex")) return truth(s.isComplex());
@@ -684,6 +747,17 @@ void register_c10(VALUE, VALUE core) {
         rb_define_method(sym_int, name, RUBY_METHOD_FUNC(sym_read), 0);
     for (auto name : {"is_heap_allocated", "maybe_as_bool", "to_sym_node_impl"})
         rb_define_method(sym_bool, name, RUBY_METHOD_FUNC(sym_read), 0);
+    for (auto name : {"release","to_sym_node_impl_unowned"}) {
+        rb_define_method(sym_int,name,RUBY_METHOD_FUNC(node_ref<c10::SymInt>),0);
+        rb_define_method(sym_float,name,RUBY_METHOD_FUNC(node_ref<c10::SymFloat>),0);
+        rb_define_method(sym_bool,name,RUBY_METHOD_FUNC(node_ref<c10::SymBool>),0);
+    }
+    rb_define_method(sym_int,"release_",RUBY_METHOD_FUNC(release_int),0);
+    rb_define_method(sym_int,"unsafe_set_data",RUBY_METHOD_FUNC(set_int),1);
+    rb_define_method(node_class,"close",RUBY_METHOD_FUNC(Node::close),0);
+    rb_define_method(node_class,"dyn_cast",RUBY_METHOD_FUNC(cast_node),1);
+    rb_define_method(node_class,"to_string",RUBY_METHOD_FUNC(display_node),0);
+    rb_define_singleton_method(elements_class,"from_array_ref",RUBY_METHOD_FUNC(elements_view),1);
     rb_define_method(sym_int, "expect_int", RUBY_METHOD_FUNC(sym_read), 0);
     rb_define_method(sym_float, "expect_float", RUBY_METHOD_FUNC(sym_read), 0);
     rb_define_method(sym_bool, "expect_bool", RUBY_METHOD_FUNC(sym_read), 0);
@@ -708,5 +782,6 @@ void register_c10(VALUE, VALUE core) {
                       "is_boolean", "is_complex", "is_symbolic", "to_bool", "to_long", "to_double",
                       "to_complex_double", "conj", "log", "-@"})
         rb_define_method(scalar_class, name, RUBY_METHOD_FUNC(scalar_read), 0);
+    rb_define_method(scalar_class,"data_ptr",RUBY_METHOD_FUNC(scalar_read),0);
 }
 }

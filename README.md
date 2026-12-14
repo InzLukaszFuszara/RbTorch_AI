@@ -704,3 +704,30 @@ przywróć poprzedni stan w bloku `ensure` tego samego wątku.
 
 [Zestawienie sygnatur](audit/c10-matches.tsv) rozróżnia potencjalne
 odpowiedniki w gemie i nazwy zaplanowane do implementacji.
+
+### Kontynuacje i rejestracja operatorów w 1.3
+
+```ruby
+require 'rbtorch_ai'
+
+c10 = RbTorchAI::C10
+type = c10::IntType.get
+source = c10::Future.new(type)
+result = source.then(type) { |parent| c10::IValue.new(parent.value.to_int + 1) }
+source.mark_completed(c10::IValue.new(3))
+result.value.to_int # => 4
+
+registry = c10::RegisterOperators.new
+begin
+  registry.op('example::identity(Tensor x) -> Tensor') { |x| x }
+  c10::Dispatcher.singleton.find_schema_or_throw('example::identity', '').schema
+ensure
+  registry.close
+end
+```
+
+Kontynuacje wymagają zakończenia przez ten sam obiekt Ruby. Obsługa ostrzeżeń
+i logowania z Ruby działa w bieżącym wątku. Wątki robocze LibTorch zachowują
+własne mechanizmy obsługi. PyObjectHolder wymaga kompilacji z `--enable-python`.
+[Zakres 394 dopasowań](audit/c10-implemented-3.tsv) i [37 otwartych propozycji](audit/c10-open.tsv)
+opisują stan prac nad 1.3.

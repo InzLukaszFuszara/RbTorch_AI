@@ -194,6 +194,56 @@ VALUE debug_push(VALUE, VALUE k, VALUE v) {
     });
 }
 
+// Each raw increment returns an additional owning token; decrement consumes it.
+VALUE raw_strong(VALUE self) {
+    return checked([&]() -> VALUE {
+        ID id = rb_frame_this_func();
+        auto& p = Owned<Strong>::get(self);
+        TORCH_CHECK(p);
+        if (OP(raw_use_count)) return UINT2NUM(raw::intrusive_ptr::use_count(p.get()));
+        if (OP(raw_decref)) { raw::intrusive_ptr::decref(p.release()); return Qnil; }
+        if (OP(raw_make_weak)) {
+            auto w = Weak::reclaim(raw::intrusive_ptr::make_weak(p.get()));
+            return Owned<Weak>::create(weak, std::move(w));
+        }
+        if (OP(unsafe_reclaim_from_nonowning))
+            return Owned<Strong>::create(strong, Strong::unsafe_reclaim_from_nonowning(p.get()));
+        raw::intrusive_ptr::incref(p.get());
+        auto ref = Strong::reclaim(p.get());
+        return Owned<Strong>::create(strong,std::move(ref));
+    });
+}
+VALUE raw_weak(VALUE self) {
+    return checked([&]() -> VALUE {
+        ID id = rb_frame_this_func();
+        auto& p = Owned<Weak>::get(self);
+        auto target = p._unsafe_get_target();
+        TORCH_CHECK(target);
+        if (OP(raw_use_count)) return UINT2NUM(raw::weak_intrusive_ptr::use_count(target));
+        if (OP(raw_decref)) { raw::weak_intrusive_ptr::decref(p.release()); return Qnil; }
+        if (OP(raw_lock)) {
+            auto s = Strong::reclaim(raw::weak_intrusive_ptr::lock(target));
+            return Owned<Strong>::create(strong,std::move(s));
+        }
+        if (OP(_unsafe_get_target)) return ULL2NUM(reinterpret_cast<uintptr_t>(target));
+        raw::weak_intrusive_ptr::incref(target);
+        return Owned<Weak>::create(weak,Weak::reclaim(target));
+    });
+}
+VALUE transfer_ptr(VALUE klass, VALUE v) {
+    return checked([&] {
+        ID id = rb_frame_this_func();
+        if (OP(from_token)) {
+            auto& p = Owned<Strong>::get(v);
+            TORCH_CHECK(p);
+            Strong result(p.release(), raw::DontIncreaseRefcount{});
+            return Owned<Strong>::create(klass,std::move(result));
+        }
+        auto item = std::make_unique<Cell>(Owned<IValue>::get(v));
+        auto ptr = OP(from_unique) ? Strong(std::move(item)) : Strong::unsafe_steal_from_new(item.release());
+        return Owned<Strong>::create(klass,std::move(ptr));
+    });
+}
 void register_all(VALUE core) {
     debug_class = rb_define_class_under(core, "DebugInfoBase", rb_cObject);
     rb_global_variable(&debug_class);
@@ -212,6 +262,12 @@ void register_all(VALUE core) {
     boolean_class = rb_const_get(core, rb_intern("SymBool"));
     integer_class = rb_const_get(core, rb_intern("SymInt"));
     for (auto addr : {&strong, &weak, &box, &boolean_class, &integer_class}) rb_global_variable(addr);
+    for (auto k : {"raw_incref","raw_decref","raw_make_weak","raw_use_count","unsafe_reclaim_from_nonowning"})
+        rb_define_method(strong,k,RUBY_METHOD_FUNC(raw_strong),0);
+    for (auto k : {"raw_incref","raw_decref","raw_lock","raw_use_count","_unsafe_get_target"})
+        rb_define_method(weak,k,RUBY_METHOD_FUNC(raw_weak),0);
+    for (auto k : {"from_token","from_unique","unsafe_steal_from_new"})
+        rb_define_singleton_method(strong,k,RUBY_METHOD_FUNC(transfer_ptr),1);
     pointer<Strong>(strong);
     pointer<Weak>(weak);
     for (auto k : {"unique", "defined", "to_bool", "reset", "get", "deref"})

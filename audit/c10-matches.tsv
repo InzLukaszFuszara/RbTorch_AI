@@ -592,7 +592,7 @@ cdc57eee376b8c030826	c10::utils::bitset::operator=	bitset &(bitset &&) noexcept	
 c992f143e17c243bab31	c10::TensorType::withSizes	TensorTypePtr (at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes	candidate	LibTorch
 09e9819b86242a6af71a	c10::TensorType::withSizesStrides	TensorTypePtr (at::IntArrayRef, at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes_strides	candidate	LibTorch
 6c37c9e2e4a6e77a6820	c10::TensorType::withStrides	TensorTypePtr (VaryingShape<Stride>) const	RbTorchAI::C10::TensorType#with_strides	candidate	LibTorch
-a61782ffc3adec34a50e	c10::Type::annotation_str	std::string (const TypePrinter &) const	RbTorchAI::C10::Type#annotation_str	proposed	design only
+a61782ffc3adec34a50e	c10::Type::annotation_str	std::string (const TypePrinter &) const	RbTorchAI::C10::Type#annotation_str	candidate	Ruby block receives TypeKind symbol
 674067940ff1cc976001	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
 e9841a42dfcda1408428	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
 e53c7749dda8275014bf	c10::Type::cast	typename detail::CastReturnType<T>::type ()	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
@@ -610,17 +610,17 @@ e482fa3b3613bf7974bb	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_
 583eb6090967c569e476	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_v<Type, T>, bool> (const std::shared_ptr<T> &, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of_ext	candidate	descriptors.cpp
 808530129eaf333564c7	c10::ClassType::addAttribute	size_t (const std::string &, TypePtr, bool, bool)	RbTorchAI::C10::ClassType#add_attribute	candidate	descriptors.cpp
 421fe782f0187a8893a0	c10::ClassType::addConstant	size_t (const std::string &, const IValue &)	RbTorchAI::C10::ClassType#add_constant	candidate	descriptors.cpp
-c98fc75de83967effc11	c10::ClassType::addForwardHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_hook	proposed	design only
-ea64eca7c88148af0070	c10::ClassType::addForwardPreHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_pre_hook	proposed	design only
-28b140cc27abf34ca21c	c10::ClassType::addMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_method	proposed	design only
+c98fc75de83967effc11	c10::ClassType::addForwardHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_hook	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+ea64eca7c88148af0070	c10::ClassType::addForwardPreHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_pre_hook	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+28b140cc27abf34ca21c	c10::ClassType::addMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_method	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
 1278166db04b39f9e12f	c10::ClassType::addOrCheckAttribute	size_t (const std::string &, TypePtr, bool, bool)	RbTorchAI::C10::ClassType#add_or_check_attribute	candidate	descriptors.cpp
-7de5271a0ed2e89d7cfb	c10::ClassType::addProperty	void (const std::string &, torch::jit::Function *, torch::jit::Function *)	RbTorchAI::C10::ClassType#add_property	proposed	design only
-0aae87f445d3c51b34d6	c10::ClassType::addStaticMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_static_method	proposed	design only
-6be87bc656f2f98e99c4	c10::ClassType::checkForwardHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_hook_schema	proposed	design only
-211309b95b3709153f19	c10::ClassType::checkForwardPreHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_pre_hook_schema	proposed	design only
+7de5271a0ed2e89d7cfb	c10::ClassType::addProperty	void (const std::string &, torch::jit::Function *, torch::jit::Function *)	RbTorchAI::C10::ClassType#add_property	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+0aae87f445d3c51b34d6	c10::ClassType::addStaticMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_static_method	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+6be87bc656f2f98e99c4	c10::ClassType::checkForwardHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_hook_schema	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+211309b95b3709153f19	c10::ClassType::checkForwardPreHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_pre_hook_schema	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
 6582b3f36fec199e4988	c10::ClassType::checkNotExist	void (const std::string &, const std::string &) const	RbTorchAI::C10::ClassType#check_not_exist	candidate	descriptors.cpp
-5d080324d425c3da704f	c10::ClassType::compilation_unit	std::shared_ptr<CompilationUnit> ()	RbTorchAI::C10::ClassType#compilation_unit	proposed	design only
-c6de655403f25636d3c7	c10::ClassType::compilation_unit	std::shared_ptr<const CompilationUnit> () const	RbTorchAI::C10::ClassType#compilation_unit	proposed	design only
+5d080324d425c3da704f	c10::ClassType::compilation_unit	std::shared_ptr<CompilationUnit> ()	RbTorchAI::C10::ClassType#compilation_unit	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+c6de655403f25636d3c7	c10::ClassType::compilation_unit	std::shared_ptr<const CompilationUnit> () const	RbTorchAI::C10::ClassType#compilation_unit	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
 490c677bde640d73cd42	c10::ClassType::constantNames	at::ArrayRef<std::string> () const	RbTorchAI::C10::ClassType#constant_names	candidate	descriptors.cpp
 c859397803cd916d7e17	c10::ClassType::constantValues	at::ArrayRef<IValue> () const	RbTorchAI::C10::ClassType#constant_values	candidate	descriptors.cpp
 81998055ee290a1ee6ba	c10::ClassType::containedTypes	at::ArrayRef<TypePtr> () const	RbTorchAI::C10::ClassType#contained_types	candidate	inherited native Type method
@@ -632,11 +632,11 @@ e322f150094eb3d07e03	c10::ClassType::findAttribute	TypePtr (const std::string &)
 f4d86160d0d28acc9746	c10::ClassType::findAttributeSlot	std::optional<size_t> (const std::string &) const	RbTorchAI::C10::ClassType#find_attribute_slot	candidate	descriptors.cpp
 87caf1cd7927199ae2b7	c10::ClassType::findConstant	std::optional<IValue> (const std::string &) const	RbTorchAI::C10::ClassType#find_constant	candidate	descriptors.cpp
 e1da4d94c9306fb56043	c10::ClassType::findConstantSlot	std::optional<size_t> (const std::string &) const	RbTorchAI::C10::ClassType#find_constant_slot	candidate	descriptors.cpp
-0630d75734e71ea693e9	c10::ClassType::findForwardHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_hook	proposed	design only
-6b8cf4f4b9635a8f5a33	c10::ClassType::findForwardPreHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_pre_hook	proposed	design only
-b6827cea42e97fa0a587	c10::ClassType::findHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_hook	proposed	design only
-313ec54244c511f5eaa5	c10::ClassType::findMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_method	proposed	design only
-8caf628a263d2a157550	c10::ClassType::findStaticMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_static_method	proposed	design only
+0630d75734e71ea693e9	c10::ClassType::findForwardHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_hook	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+6b8cf4f4b9635a8f5a33	c10::ClassType::findForwardPreHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_pre_hook	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+b6827cea42e97fa0a587	c10::ClassType::findHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_hook	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+313ec54244c511f5eaa5	c10::ClassType::findMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_method	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+8caf628a263d2a157550	c10::ClassType::findStaticMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_static_method	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
 f8d1b2baf1d9c28bbcc9	c10::ClassType::getAttribute	const TypePtr &(const std::string &) const	RbTorchAI::C10::ClassType#get_attribute	candidate	descriptors.cpp
 e886795d92db379e0843	c10::ClassType::getAttribute	const TypePtr &(size_t) const	RbTorchAI::C10::ClassType#get_attribute	candidate	descriptors.cpp
 db2e579a9e7f206b644f	c10::ClassType::getAttributeName	const std::string (size_t) const	RbTorchAI::C10::ClassType#get_attribute_name	candidate	descriptors.cpp
@@ -646,11 +646,11 @@ b6224edb3081ff63d1a8	c10::ClassType::getConstant	IValue (const std::string &) co
 9cebbab18081bc5ef460	c10::ClassType::getConstant	IValue (size_t) const	RbTorchAI::C10::ClassType#get_constant	candidate	descriptors.cpp
 9cb32b70d7fd70d6d926	c10::ClassType::getConstantName	const std::string &(size_t) const	RbTorchAI::C10::ClassType#get_constant_name	candidate	descriptors.cpp
 517bf037ffeac2fa7618	c10::ClassType::getConstantSlot	size_t (const std::string &) const	RbTorchAI::C10::ClassType#get_constant_slot	candidate	descriptors.cpp
-e35271a19cf62ac2fa95	c10::ClassType::getForwardHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_hooks	proposed	design only
-afa11470721a5ecf7802	c10::ClassType::getForwardPreHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_pre_hooks	proposed	design only
-84a1460504d30dfa33a3	c10::ClassType::getHook	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_hook	proposed	design only
-e1138d789bb9e4ae8193	c10::ClassType::getMethod	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_method	proposed	design only
-50593da99feee369d9dc	c10::ClassType::getProperty	std::optional<ClassType::Property> (const std::string &)	RbTorchAI::C10::ClassType#get_property	proposed	design only
+e35271a19cf62ac2fa95	c10::ClassType::getForwardHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_hooks	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+afa11470721a5ecf7802	c10::ClassType::getForwardPreHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_pre_hooks	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+84a1460504d30dfa33a3	c10::ClassType::getHook	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_hook	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+e1138d789bb9e4ae8193	c10::ClassType::getMethod	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_method	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+50593da99feee369d9dc	c10::ClassType::getProperty	std::optional<ClassType::Property> (const std::string &)	RbTorchAI::C10::ClassType#get_property	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
 6dc8178f3ac195d5c18c	c10::ClassType::hasAttribute	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_attribute	candidate	descriptors.cpp
 b95932a11d89ef74b16f	c10::ClassType::hasConstant	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_constant	candidate	descriptors.cpp
 6d3c11f637fa3615f367	c10::ClassType::hasMethod	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_method	candidate	descriptors.cpp
@@ -659,11 +659,11 @@ c4983a2474fa08890abd	c10::ClassType::isSubtypeOfExt	bool (const Type &, std::ost
 3ea7dea90ed181e98723	c10::ClassType::is_buffer	bool (size_t) const	RbTorchAI::C10::ClassType#is_buffer	candidate	descriptors.cpp
 e37c2862644b56794343	c10::ClassType::is_module	bool () const	RbTorchAI::C10::ClassType#is_module	candidate	inherited native Type method
 61a8d2b5607875fbf507	c10::ClassType::is_parameter	bool (size_t) const	RbTorchAI::C10::ClassType#is_parameter	candidate	descriptors.cpp
-1b83482df3bbf2283d0f	c10::ClassType::methods	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#methods	proposed	design only
+1b83482df3bbf2283d0f	c10::ClassType::methods	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#methods	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
 b0e6c2069a215f9bc618	c10::ClassType::numAttributes	size_t () const	RbTorchAI::C10::ClassType#num_attributes	candidate	descriptors.cpp
 96caa3b5a92134fa06eb	c10::ClassType::numConstants	size_t () const	RbTorchAI::C10::ClassType#num_constants	candidate	descriptors.cpp
-6a7e46dd0d94f31e795a	c10::ClassType::properties	const std::vector<Property> &() const	RbTorchAI::C10::ClassType#properties	proposed	design only
-928e78657c2cfb2c7703	c10::ClassType::refine	ClassTypePtr (at::ArrayRef<TypePtr>) const	RbTorchAI::C10::ClassType#refine	proposed	design only
+6a7e46dd0d94f31e795a	c10::ClassType::properties	const std::vector<Property> &() const	RbTorchAI::C10::ClassType#properties	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
+928e78657c2cfb2c7703	c10::ClassType::refine	ClassTypePtr (at::ArrayRef<TypePtr>) const	RbTorchAI::C10::ClassType#refine	candidate	same CompilationUnit for all methods; unsafe changes require unused descriptor
 fc765765ba2ea29f6d6b	c10::ClassType::repr_str	std::string () const	RbTorchAI::C10::ClassType#repr_str	candidate	inherited native Type method
 d034b6413408bd4e8229	c10::ClassType::str	std::string () const	RbTorchAI::C10::ClassType#str	candidate	inherited native Type method
 151b71fff0ad321d2ff7	c10::InterfaceType::addMethod	void (FunctionSchema)	RbTorchAI::C10::InterfaceType#add_method	candidate	descriptors.cpp
@@ -684,10 +684,10 @@ be68cb1e5af6ba046ee3	c10::EnumType::isSubtypeOfExt	bool (const Type &, std::ostr
 e13851aab2e6b2214983	c10::EnumType::qualifiedClassName	const QualifiedName &() const	RbTorchAI::C10::EnumType#qualified_class_name	candidate	descriptors.cpp
 45c2779629c2347a158f	c10::EnumType::repr_str	std::string () const	RbTorchAI::C10::EnumType#repr_str	candidate	inherited native Type method
 7ade031ad9212717c073	c10::EnumType::str	std::string () const	RbTorchAI::C10::EnumType#str	candidate	inherited native Type method
-316fc09e0985a2eed7a2	c10::FunctionType::create	FunctionTypePtr (torch::jit::Function *)	RbTorchAI::C10::FunctionType.create	proposed	design only
-07a86d12211f9b9155db	c10::FunctionType::equals	bool (const Type &) const	RbTorchAI::C10::FunctionType#equals	proposed	design only
-c0e93757c07cc3ccd55b	c10::FunctionType::function	torch::jit::Function *() const	RbTorchAI::C10::FunctionType#function	proposed	design only
-0059ab7ac4602c6dde4f	c10::FunctionType::str	std::string () const	RbTorchAI::C10::FunctionType#str	proposed	design only
+316fc09e0985a2eed7a2	c10::FunctionType::create	FunctionTypePtr (torch::jit::Function *)	RbTorchAI::C10::FunctionType.create	candidate	LibTorch CPU
+07a86d12211f9b9155db	c10::FunctionType::equals	bool (const Type &) const	RbTorchAI::C10::FunctionType#equals	candidate	LibTorch CPU
+c0e93757c07cc3ccd55b	c10::FunctionType::function	torch::jit::Function *() const	RbTorchAI::C10::FunctionType#function	candidate	LibTorch CPU
+0059ab7ac4602c6dde4f	c10::FunctionType::str	std::string () const	RbTorchAI::C10::FunctionType#str	candidate	LibTorch CPU
 9a14ccab072d64f4c8dd	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named	candidate	LibTorch
 7ba50898f80835f21ee4	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &, std::vector<IValue> &)	RbTorchAI::C10::TupleType.create_named	candidate	LibTorch
 e097090205e75bdff289	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string_view> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named_views	candidate	LibTorch
@@ -710,21 +710,21 @@ a1512f4a43a1e705b86c	c10::TypeFactoryBase::createNamedTuple	c10::DynamicTypePtr 
 0f4bbbd41315e9c54a66	c10::TypeFactoryBase::createNamedTuple	c10::TypePtr (const std::string &, const std::vector<std::string_view> &, const std::vector<c10::TypePtr> &)	RbTorchAI::C10::TypeFactoryBase.create_named_tuple	candidate	int, list, tuple, named variable; dynamic flag
 e12da212c065ff9f91eb	c10::TypeFactoryBase::get	c10::TypePtr ()	RbTorchAI::C10::TypeFactoryBase.get	candidate	int, list, tuple, named variable; dynamic flag
 4c44b3a9ba039fce8b70	c10::TypeFactoryBase::get	decltype(auto) ()	RbTorchAI::C10::TypeFactoryBase.get	candidate	DynamicType.create for int, list, tuple, named variable
-3db2065256f1a489e483	c10::TensorImpl::Extend	void (int64_t, float)	RbTorchAI::C10::TensorImpl#extend	proposed	design only
+3db2065256f1a489e483	c10::TensorImpl::Extend	void (int64_t, float)	RbTorchAI::C10::TensorImpl#extend	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 b1a5709eec4c095935d7	c10::TensorImpl::FreeMemory	void ()	RbTorchAI::C10::TensorImpl#free_memory	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-c7bb3f63df62a3ccc788	c10::TensorImpl::ReserveSpace	void (int64_t)	RbTorchAI::C10::TensorImpl#reserve_space	proposed	design only
+c7bb3f63df62a3ccc788	c10::TensorImpl::ReserveSpace	void (int64_t)	RbTorchAI::C10::TensorImpl#reserve_space	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 83cf7d5acf964c914417	c10::TensorImpl::Reshape	void (const std::vector<int64_t> &)	RbTorchAI::C10::TensorImpl#reshape	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 fbe9c60a694605970475	c10::TensorImpl::Resize	void (Ts...)	RbTorchAI::C10::TensorImpl#resize	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 8a734d0e8bfd0f024285	c10::TensorImpl::Resize	void (const std::vector<T> &)	RbTorchAI::C10::TensorImpl#resize	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 325df879d9deb6a06235	c10::TensorImpl::ShareData	void (const TensorImpl &)	RbTorchAI::C10::TensorImpl#share_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-5cb85c0c984a893072a9	c10::TensorImpl::ShareExternalPointer	void (DataPtr &&, const caffe2::TypeMeta, size_t)	RbTorchAI::C10::TensorImpl#share_external_pointer	proposed	design only
+5cb85c0c984a893072a9	c10::TensorImpl::ShareExternalPointer	void (DataPtr &&, const caffe2::TypeMeta, size_t)	RbTorchAI::C10::TensorImpl#share_external_pointer	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 3728282e060fbe28abe9	c10::TensorImpl::TensorImpl	void (DispatchKey, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 4aed590d1ebf0ad0b77f	c10::TensorImpl::TensorImpl	void (DispatchKeySet, const caffe2::TypeMeta, std::optional<c10::Device>)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 3ecc540a0c6f9e7bc3e7	c10::TensorImpl::TensorImpl	void (ImplType, Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 79d5a0b2535ada6ef1d1	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKey, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 4c0dfdd69590b793f692	c10::TensorImpl::TensorImpl	void (Storage &&, DispatchKeySet, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-84e9a4b22e6a890b6a41	c10::TensorImpl::_change_backend_component_keys	void (c10::Device)	RbTorchAI::C10::TensorImpl#_change_backend_component_keys	proposed	design only
-34aa402349d5078aa53d	c10::TensorImpl::_fw_grad	const at::Tensor &(uint64_t, const at::TensorBase &) const	RbTorchAI::C10::TensorImpl#_fw_grad	proposed	design only
+84e9a4b22e6a890b6a41	c10::TensorImpl::_change_backend_component_keys	void (c10::Device)	RbTorchAI::C10::TensorImpl#_change_backend_component_keys	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+34aa402349d5078aa53d	c10::TensorImpl::_fw_grad	const at::Tensor &(uint64_t, const at::TensorBase &) const	RbTorchAI::C10::TensorImpl#_fw_grad	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 ef0ff2852e9a6470290d	c10::TensorImpl::_generic_sizes	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_sizes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 d80d4d42e38c4da343ee	c10::TensorImpl::_generic_sizes	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_sizes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 7510cfc37683527e7c97	c10::TensorImpl::_generic_storage_offset	c10::SymInt (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_storage_offset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
@@ -732,7 +732,7 @@ d80d4d42e38c4da343ee	c10::TensorImpl::_generic_sizes	ArrayRef<int64_t> (identity
 879209db3872ebc3a838	c10::TensorImpl::_generic_strides	ArrayRef<c10::SymInt> (identity<c10::SymInt>)	RbTorchAI::C10::TensorImpl#_generic_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 7ab9c93dcfd13ba5fe66	c10::TensorImpl::_generic_strides	ArrayRef<int64_t> (identity<int64_t>)	RbTorchAI::C10::TensorImpl#_generic_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 0594551f836736a2fc48	c10::TensorImpl::_set_conj	void (bool)	RbTorchAI::C10::TensorImpl#_set_conj	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-395da0e256a5559dc96b	c10::TensorImpl::_set_fw_grad	void (const at::TensorBase &, const at::TensorBase &, uint64_t, bool)	RbTorchAI::C10::TensorImpl#_set_fw_grad	proposed	design only
+395da0e256a5559dc96b	c10::TensorImpl::_set_fw_grad	void (const at::TensorBase &, const at::TensorBase &, uint64_t, bool)	RbTorchAI::C10::TensorImpl#_set_fw_grad	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 6cf3d7a17930037b2bb5	c10::TensorImpl::_set_neg	void (bool)	RbTorchAI::C10::TensorImpl#_set_neg	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 3373539713026dd2ba7a	c10::TensorImpl::_set_zero	void (bool)	RbTorchAI::C10::TensorImpl#_set_zero	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 c2ddf069788771c6284b	c10::TensorImpl::autograd_meta	c10::AutogradMetaInterface *() const	RbTorchAI::C10::TensorImpl#autograd_meta	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
@@ -749,7 +749,7 @@ b1de6e087eb0cccfda3d	c10::TensorImpl::generic_set_sizes_contiguous	void (c10::Sy
 a155259fda75dde2227b	c10::TensorImpl::generic_storage_offset	T ()	RbTorchAI::C10::TensorImpl#generic_storage_offset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 b4927257e48ab5886939	c10::TensorImpl::generic_strides	ArrayRef<T> ()	RbTorchAI::C10::TensorImpl#generic_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 b6cdcd8d99e17a9e4a81	c10::TensorImpl::get_backend_meta	c10::BackendMeta *()	RbTorchAI::C10::TensorImpl#get_backend_meta	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-6ab0cbd0815e1754a7b5	c10::TensorImpl::get_backend_meta_intrusive_ptr	intrusive_ptr<c10::BackendMeta> () const	RbTorchAI::C10::TensorImpl#get_backend_meta_intrusive_ptr	proposed	design only
+6ab0cbd0815e1754a7b5	c10::TensorImpl::get_backend_meta_intrusive_ptr	intrusive_ptr<c10::BackendMeta> () const	RbTorchAI::C10::TensorImpl#get_backend_meta_intrusive_ptr	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 08a3889ce6c9f68a9991	c10::TensorImpl::grad	const at::Tensor &() const	RbTorchAI::C10::TensorImpl#grad	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 3418c6677f7e86e4d382	c10::TensorImpl::has_compatible_shallow_copy_type	bool (DispatchKeySet)	RbTorchAI::C10::TensorImpl#has_compatible_shallow_copy_type	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 cdd6048e26798bda0a96	c10::TensorImpl::layout	Layout () const	RbTorchAI::C10::TensorImpl#layout	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
@@ -763,28 +763,28 @@ e52c0736b66ce74d32b2	c10::TensorImpl::mutable_grad	at::Tensor &()	RbTorchAI::C10
 4ee94e636379b07ece7c	c10::TensorImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::TensorImpl#pyobj_slot	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 a7f8125c2b64b6a85648	c10::TensorImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::TensorImpl#pyobj_slot	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 abcf320f2746d0bf264e	c10::TensorImpl::raw_mutable_data	void *(const caffe2::TypeMeta &)	RbTorchAI::C10::TensorImpl#raw_mutable_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-d81646dc0f42cca127f1	c10::TensorImpl::release_resources	void ()	RbTorchAI::C10::TensorImpl#release_resources	proposed	design only
-aa63ff8438e3de0b8e56	c10::TensorImpl::release_storage_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::TensorImpl#release_storage_and_set_meta_custom_data_ptr_error_msg_	proposed	design only
+d81646dc0f42cca127f1	c10::TensorImpl::release_resources	void ()	RbTorchAI::C10::TensorImpl#release_resources	candidate	unique standalone CPU tensor; closes wrapper
+aa63ff8438e3de0b8e56	c10::TensorImpl::release_storage_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::TensorImpl#release_storage_and_set_meta_custom_data_ptr_error_msg_	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 039dbfffa886191ddf0d	c10::TensorImpl::remove_autograd_key	void ()	RbTorchAI::C10::TensorImpl#remove_autograd_key	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 3c70846d5b887ea835a9	c10::TensorImpl::set_allow_tensor_metadata_change	void (bool)	RbTorchAI::C10::TensorImpl#set_allow_tensor_metadata_change	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-32ea9d8e939f7135932d	c10::TensorImpl::set_autograd_meta	void (std::unique_ptr<c10::AutogradMetaInterface>)	RbTorchAI::C10::TensorImpl#set_autograd_meta	proposed	design only
-70eaf0157b361c481f80	c10::TensorImpl::set_backend_meta	void (intrusive_ptr<c10::BackendMeta>)	RbTorchAI::C10::TensorImpl#set_backend_meta	proposed	design only
-f40d8bbae11e4b8657e2	c10::TensorImpl::set_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_device	proposed	design only
-8286630af62c6ce83362	c10::TensorImpl::set_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_layout	proposed	design only
-d3724bb7bde091eaf993	c10::TensorImpl::set_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_custom_sizes_strides	proposed	design only
-f53e932fd003380b8003	c10::TensorImpl::set_named_tensor_meta	void (std::unique_ptr<c10::NamedTensorMetaInterface>)	RbTorchAI::C10::TensorImpl#set_named_tensor_meta	proposed	design only
-d1cff4dd69ad4164827e	c10::TensorImpl::set_python_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_device	proposed	design only
-5f88ad03188e6ad4869f	c10::TensorImpl::set_python_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_layout	proposed	design only
-9bb7cee54d364bc9bdd2	c10::TensorImpl::set_python_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_python_custom_sizes_strides	proposed	design only
-c6704506f61ed0b563eb	c10::TensorImpl::set_python_dispatch	void (bool)	RbTorchAI::C10::TensorImpl#set_python_dispatch	proposed	design only
+32ea9d8e939f7135932d	c10::TensorImpl::set_autograd_meta	void (std::unique_ptr<c10::AutogradMetaInterface>)	RbTorchAI::C10::TensorImpl#set_autograd_meta	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+70eaf0157b361c481f80	c10::TensorImpl::set_backend_meta	void (intrusive_ptr<c10::BackendMeta>)	RbTorchAI::C10::TensorImpl#set_backend_meta	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+f40d8bbae11e4b8657e2	c10::TensorImpl::set_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_device	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+8286630af62c6ce83362	c10::TensorImpl::set_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_layout	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+d3724bb7bde091eaf993	c10::TensorImpl::set_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_custom_sizes_strides	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+f53e932fd003380b8003	c10::TensorImpl::set_named_tensor_meta	void (std::unique_ptr<c10::NamedTensorMetaInterface>)	RbTorchAI::C10::TensorImpl#set_named_tensor_meta	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+d1cff4dd69ad4164827e	c10::TensorImpl::set_python_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_device	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+5f88ad03188e6ad4869f	c10::TensorImpl::set_python_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_layout	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+9bb7cee54d364bc9bdd2	c10::TensorImpl::set_python_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_python_custom_sizes_strides	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+c6704506f61ed0b563eb	c10::TensorImpl::set_python_dispatch	void (bool)	RbTorchAI::C10::TensorImpl#set_python_dispatch	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 7602752b78be49452330	c10::TensorImpl::set_requires_grad	void (bool)	RbTorchAI::C10::TensorImpl#set_requires_grad	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 9dc05b9786d17c99aa72	c10::TensorImpl::set_size	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_size	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 71ec7865f3188857a6d5	c10::TensorImpl::set_sizes_and_strides	void (IntArrayRef, IntArrayRef, std::optional<int64_t>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 a65631f5c82426686b68	c10::TensorImpl::set_sizes_and_strides	void (c10::SymIntArrayRef, c10::SymIntArrayRef, std::optional<c10::SymInt>)	RbTorchAI::C10::TensorImpl#set_sizes_and_strides	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 62fba62ca55730abd389	c10::TensorImpl::set_sizes_contiguous	void (IntArrayRef)	RbTorchAI::C10::TensorImpl#set_sizes_contiguous	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 3cc1a4b138280bee7798	c10::TensorImpl::set_storage_access_should_throw	void ()	RbTorchAI::C10::TensorImpl#set_storage_access_should_throw	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-43e9f00f7ae8f8e65aaf	c10::TensorImpl::set_storage_and_dtype	void (at::Storage, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl#set_storage_and_dtype	proposed	design only
-7ab6c636d14791070b1e	c10::TensorImpl::set_storage_keep_dtype	void (at::Storage)	RbTorchAI::C10::TensorImpl#set_storage_keep_dtype	proposed	design only
+43e9f00f7ae8f8e65aaf	c10::TensorImpl::set_storage_and_dtype	void (at::Storage, const caffe2::TypeMeta)	RbTorchAI::C10::TensorImpl#set_storage_and_dtype	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
+7ab6c636d14791070b1e	c10::TensorImpl::set_storage_keep_dtype	void (at::Storage)	RbTorchAI::C10::TensorImpl#set_storage_keep_dtype	candidate	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 e7b71af9742c04420ae4	c10::TensorImpl::set_storage_offset	void (int64_t)	RbTorchAI::C10::TensorImpl#set_storage_offset	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 2eb258571b1e71b4a9f6	c10::TensorImpl::set_stride	void (int64_t, int64_t)	RbTorchAI::C10::TensorImpl#set_stride	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 5807c6155e95e5b0c699	c10::TensorImpl::set_version_counter	void (c10::VariableVersion &&)	RbTorchAI::C10::TensorImpl#set_version_counter	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
@@ -799,15 +799,15 @@ b5d14b0e9b3caafa63aa	c10::TensorImpl::shallow_copy_and_detach	c10::intrusive_ptr
 f920167fda03f52bb89f	c10::StorageImpl::StorageImpl	void (use_byte_size_t, const SymInt &, at::Allocator *, bool)	RbTorchAI::C10::StorageImpl.new	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 920ca820b86ad46dc067	c10::StorageImpl::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 404c3ffb6c44c452c9d5	c10::StorageImpl::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	RbTorchAI::C10::StorageImpl#unique_storage_share_external_pointer	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-77f5b1ec67ec5223f19a	c10::StorageImpl::_mutable_data_ptr_no_checks	at::DataPtr &()	RbTorchAI::C10::StorageImpl#_mutable_data_ptr_no_checks	proposed	design only
+77f5b1ec67ec5223f19a	c10::StorageImpl::_mutable_data_ptr_no_checks	at::DataPtr &()	RbTorchAI::C10::StorageImpl#_mutable_data_ptr_no_checks	candidate	CPU; nonfatal logging; int64 vector; set_size shrinks only
 eed80fc9add60988a241	c10::StorageImpl::allocator	at::Allocator *()	RbTorchAI::C10::StorageImpl#allocator	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 3b29ac428455599e4791	c10::StorageImpl::allocator	const at::Allocator *() const	RbTorchAI::C10::StorageImpl#allocator	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 bb11af6a3b6146c8401d	c10::StorageImpl::data_ptr	const at::DataPtr &() const	RbTorchAI::C10::StorageImpl#data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-d6765245c86d27bb00e0	c10::StorageImpl::get_extra_meta	StorageExtraMeta &()	RbTorchAI::C10::StorageImpl#get_extra_meta	proposed	design only
+d6765245c86d27bb00e0	c10::StorageImpl::get_extra_meta	StorageExtraMeta &()	RbTorchAI::C10::StorageImpl#get_extra_meta	candidate	CPU; nonfatal logging; int64 vector; set_size shrinks only
 90d1924df40dc132a32a	c10::StorageImpl::mutable_data	void *()	RbTorchAI::C10::StorageImpl#mutable_data	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 2e7913baf73c6acc95b8	c10::StorageImpl::mutable_data_ptr	at::DataPtr &()	RbTorchAI::C10::StorageImpl#mutable_data_ptr	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-2397d53ef77eb6405085	c10::StorageImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::StorageImpl#pyobj_slot	proposed	design only
-b6f11f05dbcf52c380cb	c10::StorageImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::StorageImpl#pyobj_slot	proposed	design only
+2397d53ef77eb6405085	c10::StorageImpl::pyobj_slot	const impl::PyObjectSlot *() const	RbTorchAI::C10::StorageImpl#pyobj_slot	candidate	CPU; nonfatal logging; int64 vector; set_size shrinks only
+b6f11f05dbcf52c380cb	c10::StorageImpl::pyobj_slot	impl::PyObjectSlot *()	RbTorchAI::C10::StorageImpl#pyobj_slot	candidate	CPU; nonfatal logging; int64 vector; set_size shrinks only
 66184a02d755563ca9a9	c10::StorageImpl::received_cuda	bool ()	RbTorchAI::C10::StorageImpl#received_cuda	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 e778787ae0700e83a85d	c10::StorageImpl::release_data_and_set_meta_custom_data_ptr_error_msg_	void (std::optional<std::string>)	RbTorchAI::C10::StorageImpl#release_data_and_set_meta_custom_data_ptr_error_msg_	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 35bc85a39f9e0cdeba2e	c10::StorageImpl::release_resources	void ()	RbTorchAI::C10::StorageImpl#release_resources	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
@@ -837,11 +837,11 @@ c064992a3ac4121c42cd	c10::Storage::reset_legacy	void ()	RbTorchAI::C10::Storage#
 22b6f25d365825421081	c10::Storage::set_data_ptr_noswap	void (at::DataPtr &&) const	RbTorchAI::C10::Storage#set_data_ptr_noswap	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 cb6aac7dfd041590e33b	c10::Storage::set_nbytes	void (c10::SymInt) const	RbTorchAI::C10::Storage#set_nbytes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
 68fb7d9bdb47b7c7503f	c10::Storage::set_nbytes	void (size_t) const	RbTorchAI::C10::Storage#set_nbytes	candidate	CPU; managed buffers; concrete shapes; typed pointers float32
-4c8fcfeafb6b7f5fae6a	c10::GeneratorImpl::GeneratorImpl	void (Device, DispatchKeySet)	RbTorchAI::C10::GeneratorImpl.new	proposed	design only
-025d100e01e69828456c	c10::GeneratorImpl::graphsafe_get_state	c10::intrusive_ptr<c10::GeneratorImpl> () const	RbTorchAI::C10::GeneratorImpl#graphsafe_get_state	proposed	design only
-fd869640b60b27bff3ee	c10::GeneratorImpl::graphsafe_set_state	void (const c10::intrusive_ptr<c10::GeneratorImpl> &)	RbTorchAI::C10::GeneratorImpl#graphsafe_set_state	proposed	design only
-b062af1bc4600bf2a223	c10::GeneratorImpl::key_set	DispatchKeySet () const	RbTorchAI::C10::GeneratorImpl#key_set	proposed	design only
-1c2ccfa6dfd5f8807e21	c10::GeneratorImpl::pyobj	PyObject *() const noexcept	RbTorchAI::C10::GeneratorImpl#pyobj	proposed	design only
+4c8fcfeafb6b7f5fae6a	c10::GeneratorImpl::GeneratorImpl	void (Device, DispatchKeySet)	RbTorchAI::C10::GeneratorImpl.for_device	candidate	CPU and matching key set
+025d100e01e69828456c	c10::GeneratorImpl::graphsafe_get_state	c10::intrusive_ptr<c10::GeneratorImpl> () const	RbTorchAI::C10::GeneratorImpl#graphsafe_get_state	candidate	at::Generator; graphsafe support depends on device
+fd869640b60b27bff3ee	c10::GeneratorImpl::graphsafe_set_state	void (const c10::intrusive_ptr<c10::GeneratorImpl> &)	RbTorchAI::C10::GeneratorImpl#graphsafe_set_state	candidate	at::Generator; graphsafe support depends on device
+b062af1bc4600bf2a223	c10::GeneratorImpl::key_set	DispatchKeySet () const	RbTorchAI::C10::GeneratorImpl#key_set	candidate	at::Generator; graphsafe support depends on device
+1c2ccfa6dfd5f8807e21	c10::GeneratorImpl::pyobj	PyObject *() const noexcept	RbTorchAI::C10::GeneratorImpl#pyobj	candidate	at::Generator; graphsafe support depends on device
 4c17a61326fb27412eb7	c10::GeneratorImpl::set_pyobj	void (PyObject *) noexcept	RbTorchAI::C10::GeneratorImpl#set_pyobj	proposed	design only
 6ce0a88d639dba8ad9b0	c10::DispatchKeySet::DispatchKeySet	void (BackendComponent)	RbTorchAI::C10::DispatchKeySet.from_backend	candidate	LibTorch
 8dd8ffaa4ae4602c7a6c	c10::DispatchKeySet::DispatchKeySet	void (Full)	RbTorchAI::C10::DispatchKeySet.full	candidate	LibTorch
@@ -882,49 +882,49 @@ bdfdf4dfb0717ecd6469	c10::SymbolicShapeMeta::has_is_channels_last	bool () const	
 e25cda95dbbd3bc576bd	c10::SymbolicShapeMeta::numel	const SymInt &() const	RbTorchAI::C10::SymbolicShapeMeta#numel	candidate	handles.cpp
 1c25cd37d061b431c582	c10::SymbolicShapeMeta::refresh_contiguous	void ()	RbTorchAI::C10::SymbolicShapeMeta#refresh_contiguous	candidate	handles.cpp
 e36927b92c1c6159f7b5	c10::SymbolicShapeMeta::refresh_numel	void ()	RbTorchAI::C10::SymbolicShapeMeta#refresh_numel	candidate	handles.cpp
-4267347c93e4d7ff74ec	c10::IValue::deepcopy	IValue (HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::IValue#deepcopy	proposed	design only
-ce969909fe996b3245b4	c10::IValue::dump	void () const	RbTorchAI::C10::IValue#dump	proposed	design only
-ada02a3b3531676e8e47	c10::IValue::internalToPointer	const void *() const	RbTorchAI::C10::IValue#internal_to_pointer	proposed	design only
-76156b48cada2854e4e4	c10::IValue::make_capsule	IValue (intrusive_ptr<torch::CustomClassHolder>)	RbTorchAI::C10::IValue.make_capsule	proposed	design only
+4267347c93e4d7ff74ec	c10::IValue::deepcopy	IValue (HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::IValue#deepcopy	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+ce969909fe996b3245b4	c10::IValue::dump	void () const	RbTorchAI::C10::IValue#dump	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+ada02a3b3531676e8e47	c10::IValue::internalToPointer	const void *() const	RbTorchAI::C10::IValue#internal_to_pointer	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+76156b48cada2854e4e4	c10::IValue::make_capsule	IValue (intrusive_ptr<torch::CustomClassHolder>)	RbTorchAI::C10::IValue.make_capsule	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 95f7f62e2eae47e135b1	c10::IValue::operator=	IValue &(IValue &&) & noexcept	RbTorchAI::C10::IValue#assign	candidate	descriptors.cpp
 9d0236247cff62dccd42	c10::IValue::operator=	IValue &(const IValue &) &	RbTorchAI::C10::IValue#assign	candidate	descriptors.cpp
 e70ef8111f2fbcda5886	c10::IValue::to	T () &&	RbTorchAI::C10::IValue#to	candidate	IValue::TARGETS
 8ed3508131afaf2121cd	c10::IValue::to	typename c10::detail::ivalue_to_const_ref_overload_return<T>::type () const &	RbTorchAI::C10::IValue#to	candidate	IValue::TARGETS
-f5cff6cbc32f24e63ab6	c10::IValue::toAwait	c10::intrusive_ptr<ivalue::Await> () &&	RbTorchAI::C10::IValue#to_await	proposed	design only
-1595aec0dbf8731a7e92	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () &&	RbTorchAI::C10::IValue#to_blob	proposed	design only
-7cc6999b7f38d2e80739	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () const &	RbTorchAI::C10::IValue#to_blob	proposed	design only
-e93b0cfe3875b3f3de6e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClassHolder> () &&	RbTorchAI::C10::IValue#to_capsule	proposed	design only
-3efba921043e17b6156e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClassHolder> () const &	RbTorchAI::C10::IValue#to_capsule	proposed	design only
-7c65758e11f47f0afd42	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () &&	RbTorchAI::C10::IValue#to_custom_class	proposed	design only
-d4571e933d7c2a98bcfb	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () const &	RbTorchAI::C10::IValue#to_custom_class	proposed	design only
-fc7fd718146f6acadbbf	c10::IValue::toDimname	at::Dimname () const	RbTorchAI::C10::IValue#to_dimname	proposed	design only
+f5cff6cbc32f24e63ab6	c10::IValue::toAwait	c10::intrusive_ptr<ivalue::Await> () &&	RbTorchAI::C10::IValue#take_await	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+1595aec0dbf8731a7e92	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () &&	RbTorchAI::C10::IValue#to_blob	candidate	requires correctly tagged native IValue; optional move
+7cc6999b7f38d2e80739	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () const &	RbTorchAI::C10::IValue#to_blob	candidate	requires correctly tagged native IValue; optional move
+e93b0cfe3875b3f3de6e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClassHolder> () &&	RbTorchAI::C10::IValue#to_capsule	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+3efba921043e17b6156e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClassHolder> () const &	RbTorchAI::C10::IValue#to_capsule	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+7c65758e11f47f0afd42	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () &&	RbTorchAI::C10::IValue#to_custom_class	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+d4571e933d7c2a98bcfb	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () const &	RbTorchAI::C10::IValue#to_custom_class	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+fc7fd718146f6acadbbf	c10::IValue::toDimname	at::Dimname () const	RbTorchAI::C10::IValue#to_dimname	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 979b1bda2df1b4edb9f8	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () &&	RbTorchAI::C10::IValue#to_enum_holder	candidate	IValue cell; owning token, move via true
 cce93befe18f0dc1cc85	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () const &	RbTorchAI::C10::IValue#to_enum_holder	candidate	IValue cell; owning token, move via true
-bfc0dd86a7176d4e11f6	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () &&	RbTorchAI::C10::IValue#to_future	proposed	design only
-794e90f232489f3e111a	c10::IValue::toModule	torch::jit::Module () const	RbTorchAI::C10::IValue#to_module	proposed	design only
+bfc0dd86a7176d4e11f6	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () &&	RbTorchAI::C10::IValue#take_future	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
+794e90f232489f3e111a	c10::IValue::toModule	torch::jit::Module () const	RbTorchAI::C10::IValue#to_module	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 c87b98be0ef8eaf8b8d1	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () &&	RbTorchAI::C10::IValue#to_object	candidate	IValue cell; owning token, move via true
 44f78b658e092780fb34	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () const &	RbTorchAI::C10::IValue#to_object	candidate	IValue cell; owning token, move via true
 e5b468bf49d7ae2fd14a	c10::IValue::toObjectRef	ivalue::Object &() const	RbTorchAI::C10::IValue#to_object_ref	candidate	descriptors.cpp
 97b0020b41508eab4678	c10::IValue::toOptional	std::optional<T> ()	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
 06067a75d189ef1aa4df	c10::IValue::toOptional	std::optional<T> () const	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
-57f73cac186c5ccf7dca	c10::IValue::toPyObject	PyObject *() const	RbTorchAI::C10::IValue#to_py_object	proposed	design only
-c79158075231c7b04545	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () &&	RbTorchAI::C10::IValue#to_py_object_holder	proposed	design only
-1dba10663cf776cd1510	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () const &	RbTorchAI::C10::IValue#to_py_object_holder	proposed	design only
-051ba8a021515a16b509	c10::IValue::toQuantizer	c10::intrusive_ptr<at::Quantizer> () &&	RbTorchAI::C10::IValue#to_quantizer	proposed	design only
-21eb9c090b08eb73bc0b	c10::IValue::toQuantizer	c10::intrusive_ptr<at::Quantizer> () const &	RbTorchAI::C10::IValue#to_quantizer	proposed	design only
-8966b8f77c085107f00e	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () &&	RbTorchAI::C10::IValue#to_rref	proposed	design only
-dcf04663f2911849af88	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () const &	RbTorchAI::C10::IValue#to_rref	proposed	design only
-165d6efe5ad0f90be3cf	c10::IValue::visit	void (const std::function<bool (const IValue &)> &) const	RbTorchAI::C10::IValue#visit	proposed	design only
+57f73cac186c5ccf7dca	c10::IValue::toPyObject	PyObject *() const	RbTorchAI::C10::IValue#to_py_object	candidate	--enable-python
+c79158075231c7b04545	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () &&	RbTorchAI::C10::IValue#to_py_object_holder	candidate	--enable-python
+1dba10663cf776cd1510	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () const &	RbTorchAI::C10::IValue#to_py_object_holder	candidate	--enable-python
+051ba8a021515a16b509	c10::IValue::toQuantizer	c10::intrusive_ptr<at::Quantizer> () &&	RbTorchAI::C10::IValue#to_quantizer	candidate	requires correctly tagged native IValue; optional move
+21eb9c090b08eb73bc0b	c10::IValue::toQuantizer	c10::intrusive_ptr<at::Quantizer> () const &	RbTorchAI::C10::IValue#to_quantizer	candidate	requires correctly tagged native IValue; optional move
+8966b8f77c085107f00e	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () &&	RbTorchAI::C10::IValue#to_rref	candidate	requires correctly tagged native IValue; optional move
+dcf04663f2911849af88	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () const &	RbTorchAI::C10::IValue#to_rref	candidate	requires correctly tagged native IValue; optional move
+165d6efe5ad0f90be3cf	c10::IValue::visit	void (const std::function<bool (const IValue &)> &) const	RbTorchAI::C10::IValue#visit	candidate	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 3daa880b6d7b8b6fa48f	c10::Object::Object	void (StrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.new	candidate	ObjectValue; slot count must match ClassType
 622fa8cc7fc6fe5987f7	c10::Object::Object	void (WeakOrStrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.new	candidate	ObjectValue; slot count must match ClassType
-767b4332accdc2c9f441	c10::Object::compilation_unit	std::shared_ptr<torch::jit::CompilationUnit> ()	RbTorchAI::C10::Object#compilation_unit	proposed	design only
+767b4332accdc2c9f441	c10::Object::compilation_unit	std::shared_ptr<torch::jit::CompilationUnit> ()	RbTorchAI::C10::ObjectValue#compilation_unit	candidate	caller synchronizes slot and descriptor removal
 24f18af33b36f178a626	c10::Object::copy	c10::intrusive_ptr<Object> () const	RbTorchAI::C10::ObjectValue#copy	candidate	ObjectValue; slot count must match ClassType
 24c154d32214d4e59852	c10::Object::copy_to_weak_compilation_ref	c10::intrusive_ptr<Object> () const	RbTorchAI::C10::ObjectValue#copy_to_weak_compilation_ref	candidate	ObjectValue; slot count must match ClassType
 10110fc9cb1c4b303283	c10::Object::create	c10::intrusive_ptr<Object> (ClassTypePtr, size_t)	RbTorchAI::C10::ObjectValue.create	candidate	ObjectValue; slot count must match ClassType
 24106ee3e766fec91b5c	c10::Object::create	c10::intrusive_ptr<Object> (StrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.create	candidate	ObjectValue; slot count must match ClassType
 6bfaca8bda2c6de564ae	c10::Object::create	c10::intrusive_ptr<Object> (WeakOrStrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.create	candidate	ObjectValue; slot count must match ClassType
-46d1cb7f4cf045c7a83a	c10::Object::deepcopy	c10::intrusive_ptr<Object> (IValue::HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::Object#deepcopy	proposed	design only
-94ee402e5e073732abf9	c10::Object::deepcopy	c10::intrusive_ptr<Object> (std::optional<at::Device>) const	RbTorchAI::C10::Object#deepcopy	proposed	design only
+46d1cb7f4cf045c7a83a	c10::Object::deepcopy	c10::intrusive_ptr<Object> (IValue::HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::ObjectValue#deepcopy	candidate	caller synchronizes slot and descriptor removal
+94ee402e5e073732abf9	c10::Object::deepcopy	c10::intrusive_ptr<Object> (std::optional<at::Device>) const	RbTorchAI::C10::ObjectValue#deepcopy	candidate	caller synchronizes slot and descriptor removal
 dcd0819fbc765113ea09	c10::Object::getAttr	IValue (const std::string &) const	RbTorchAI::C10::ObjectValue#get_attr	candidate	ObjectValue; slot count must match ClassType
 656a5b4f8095da62ad1f	c10::Object::getSlot	const IValue &(size_t) const	RbTorchAI::C10::ObjectValue#get_slot	candidate	ObjectValue; slot count must match ClassType
 faabb421746e8797522e	c10::Object::is_empty_strong_compilation_ref	bool () const	RbTorchAI::C10::ObjectValue#is_empty_strong_compilation_ref	candidate	ObjectValue; slot count must match ClassType
@@ -934,12 +934,12 @@ b822a7d6e10cadcaec7a	c10::Object::setAttr	void (const std::string &, IValue)	RbT
 583016ed15195384d632	c10::Object::setSlot	void (size_t, IValue)	RbTorchAI::C10::ObjectValue#set_slot	candidate	ObjectValue; slot count must match ClassType
 6c2d664453265954e234	c10::Object::slots	const std::vector<IValue> &() const	RbTorchAI::C10::ObjectValue#slots	candidate	ObjectValue; slot count must match ClassType
 861e91bee66c4122e666	c10::Object::type	std::shared_ptr<ClassType> () const	RbTorchAI::C10::ObjectValue#type	candidate	ObjectValue; slot count must match ClassType
-4c81d596a04eee28f793	c10::Future::addCallback	void (T, bool)	RbTorchAI::C10::Future#add_callback	proposed	design only
-a1714fc5bb9ee1fd7886	c10::Future::exception_ptr	std::exception_ptr () const	RbTorchAI::C10::Future#exception_ptr	proposed	design only
-9100d17f0f402270cbc5	c10::Future::storages	const std::vector<WeakStorage> &() const	RbTorchAI::C10::Future#storages	proposed	design only
-d40d5da2e6ac7ea2f606	c10::Future::then	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then	proposed	design only
-6401a12b856107c31338	c10::Future::thenAsync	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then_async	proposed	design only
-39d246140754a1838f1a	c10::Await::setFn	void (std::function<IValue ()>)	RbTorchAI::C10::Await#set_fn	proposed	design only
+4c81d596a04eee28f793	c10::Future::addCallback	void (T, bool)	RbTorchAI::C10::Future#add_callback	candidate	Ruby completion on same wrapper only
+a1714fc5bb9ee1fd7886	c10::Future::exception_ptr	std::exception_ptr () const	RbTorchAI::C10::Future#exception_ptr	candidate	completed futures; error represented by Ruby exception
+9100d17f0f402270cbc5	c10::Future::storages	const std::vector<WeakStorage> &() const	RbTorchAI::C10::Future#storages	candidate	completed futures; error represented by Ruby exception
+d40d5da2e6ac7ea2f606	c10::Future::then	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then	candidate	Ruby completion on same wrapper only
+6401a12b856107c31338	c10::Future::thenAsync	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then_async	candidate	Ruby completion on same wrapper only
+39d246140754a1838f1a	c10::Await::setFn	void (std::function<IValue ()>)	RbTorchAI::C10::Await#set_fn	candidate	Ruby completion on same wrapper only
 56d4b8b525cab332e1d4	c10::EnumHolder::EnumHolder	void (std::shared_ptr<EnumType>, std::string, IValue)	RbTorchAI::C10::EnumHolder.new	candidate	descriptors.cpp
 fc595970b453410040eb	c10::EnumHolder::is	bool (const ivalue::EnumHolder &)	RbTorchAI::C10::EnumHolder#is	candidate	descriptors.cpp
 00641e00d15547b67f3d	c10::EnumHolder::name	const std::string &() const	RbTorchAI::C10::EnumHolder#name	candidate	descriptors.cpp
@@ -973,15 +973,15 @@ d0540387439cef50b482	c10::Dispatcher::getPyStub	std::optional<std::pair<const ch
 04798c22c79904dfb71a	c10::Dispatcher::realSingleton	Dispatcher &()	RbTorchAI::C10::Dispatcher.real_singleton	candidate	IValue stack
 4e19f7f5ebcdda595ddc	c10::Dispatcher::redispatch	Return (const TypedOperatorHandle<Return (Args...)> &, DispatchKeySet, Args...) const	RbTorchAI::C10::Dispatcher#redispatch	candidate	IValue stack
 9aa6c2919d5146edaf4d	c10::Dispatcher::redispatchBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::C10::Dispatcher#redispatch_boxed	candidate	IValue stack
-a085f50bdcdfa47feaab	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	proposed	design only
-957125f230bcdac49e81	c10::Dispatcher::registerFallback	RegistrationHandleRAII (DispatchKey, KernelFunction, std::string)	RbTorchAI::C10::Dispatcher#register_fallback	proposed	design only
-cbef0d2a477fa504c717	c10::Dispatcher::registerImpl	RegistrationHandleRAII (OperatorName, std::optional<DispatchKey>, KernelFunction, std::optional<impl::CppSignature>, std::unique_ptr<FunctionSchema>, std::string)	RbTorchAI::C10::Dispatcher#register_impl	proposed	design only
-db7943dd5b2ae71fb374	c10::Dispatcher::registerLibrary	RegistrationHandleRAII (std::string, std::string)	RbTorchAI::C10::Dispatcher#register_library	proposed	design only
-f9d04adb1112815cd9e1	c10::Dispatcher::registerName	RegistrationHandleRAII (OperatorName)	RbTorchAI::C10::Dispatcher#register_name	proposed	design only
-7230894e4cc282ddb506	c10::Dispatcher::registerPythonModule	RegistrationHandleRAII (const OperatorName &, const char *, const char *)	RbTorchAI::C10::Dispatcher#register_python_module	proposed	design only
-ad42c1cedb83ca135a88	c10::Dispatcher::throwIfHasPythonModule	void (OperatorName)	RbTorchAI::C10::Dispatcher#throw_if_has_python_module	proposed	design only
-233b2c8ef7acfc0c76c1	c10::Dispatcher::waitForDef	void (const FunctionSchema &)	RbTorchAI::C10::Dispatcher#wait_for_def	proposed	design only
-b97396211403561ae949	c10::Dispatcher::waitForImpl	void (const OperatorName &, std::optional<DispatchKey>)	RbTorchAI::C10::Dispatcher#wait_for_impl	proposed	design only
+a085f50bdcdfa47feaab	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	candidate	explicit registration handle; default tags
+957125f230bcdac49e81	c10::Dispatcher::registerFallback	RegistrationHandleRAII (DispatchKey, KernelFunction, std::string)	RbTorchAI::C10::Dispatcher#register_fallback	candidate	torch::Library
+cbef0d2a477fa504c717	c10::Dispatcher::registerImpl	RegistrationHandleRAII (OperatorName, std::optional<DispatchKey>, KernelFunction, std::optional<impl::CppSignature>, std::unique_ptr<FunctionSchema>, std::string)	RbTorchAI::C10::Dispatcher#register_impl	candidate	torch::Library
+db7943dd5b2ae71fb374	c10::Dispatcher::registerLibrary	RegistrationHandleRAII (std::string, std::string)	RbTorchAI::C10::Dispatcher#register_library	candidate	explicit registration handle; default tags
+f9d04adb1112815cd9e1	c10::Dispatcher::registerName	RegistrationHandleRAII (OperatorName)	RbTorchAI::C10::Dispatcher#register_name	candidate	explicit registration handle; default tags
+7230894e4cc282ddb506	c10::Dispatcher::registerPythonModule	RegistrationHandleRAII (const OperatorName &, const char *, const char *)	RbTorchAI::C10::Dispatcher#register_python_module	candidate	explicit registration handle; default tags
+ad42c1cedb83ca135a88	c10::Dispatcher::throwIfHasPythonModule	void (OperatorName)	RbTorchAI::C10::Dispatcher#throw_if_has_python_module	candidate	explicit registration handle; default tags
+233b2c8ef7acfc0c76c1	c10::Dispatcher::waitForDef	void (const FunctionSchema &)	RbTorchAI::C10::Dispatcher#wait_for_def	candidate	polling; explicit key for implementation
+b97396211403561ae949	c10::Dispatcher::waitForImpl	void (const OperatorName &, std::optional<DispatchKey>)	RbTorchAI::C10::Dispatcher#wait_for_impl	candidate	polling; explicit key for implementation
 9d73785f49fe0df98f53	c10::OperatorHandle::OperatorHandle	void (OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle.new	candidate	CPU tensors for explicit dispatch; IValue stacks
 469552f1f69cb1a6a068	c10::OperatorHandle::OperatorHandle	void (const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle.new	candidate	CPU tensors for explicit dispatch; IValue stacks
 3598ea884d55e6004bbd	c10::OperatorHandle::callBoxed	void (Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_ref	candidate	CPU tensors for explicit dispatch; IValue stacks

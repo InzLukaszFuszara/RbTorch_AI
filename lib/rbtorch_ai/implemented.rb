@@ -25,14 +25,44 @@ module RbTorchAI
     # Odpowiednik c10::bit_cast.
 
     ##
+    # :singleton-method: c10_flags_registry
+    #
+    # Odpowiednik c10::C10FlagsRegistry.
+
+    ##
     # :singleton-method: cast_and_store
     #
     # Odpowiednik c10::cast_and_store.
 
     ##
+    # :singleton-method: check_no_any
+    #
+    # Odpowiednik c10::checkNoAny.
+
+    ##
+    # :singleton-method: check_object_sort_schema
+    #
+    # Odpowiednik c10::checkObjectSortSchema.
+
+    ##
     # :singleton-method: checked_convert
     #
     # Odpowiednik c10::checked_convert.
+
+    ##
+    # :singleton-method: collect_all
+    #
+    # Odpowiednik c10::collectAll.
+
+    ##
+    # :singleton-method: collect_any
+    #
+    # Odpowiednik c10::collectAny.
+
+    ##
+    # :singleton-method: command_line_flags_has_been_parsed
+    #
+    # Odpowiednik c10::CommandLineFlagsHasBeenParsed.
 
     ##
     # :singleton-method: convert
@@ -43,6 +73,26 @@ module RbTorchAI
     # :singleton-method: demangle
     #
     # Odpowiednik c10::demangle.
+
+    ##
+    # :singleton-method: demangle_type
+    #
+    # Odpowiednik c10::demangle_type.
+
+    ##
+    # :singleton-method: dispatch_trace_nesting_decr
+    #
+    # Odpowiednik c10::dispatch_trace_nesting_decr.
+
+    ##
+    # :singleton-method: dispatch_trace_nesting_incr
+    #
+    # Odpowiednik c10::dispatch_trace_nesting_incr.
+
+    ##
+    # :singleton-method: dispatch_trace_nesting_value
+    #
+    # Odpowiednik c10::dispatch_trace_nesting_value.
 
     ##
     # :singleton-method: div!
@@ -75,6 +125,11 @@ module RbTorchAI
     # Odpowiednik c10::fetch_and_cast.
 
     ##
+    # :singleton-method: find_schema_differences
+    #
+    # Odpowiednik c10::findSchemaDifferences.
+
+    ##
     # :singleton-method: format_value
     #
     # Odpowiednik c10::toString.
@@ -105,6 +160,16 @@ module RbTorchAI
     # Odpowiednik c10::get_backtrace.
 
     ##
+    # :singleton-method: get_custom_class_type
+    #
+    # Odpowiednik c10::getCustomClassType.
+
+    ##
+    # :singleton-method: get_custom_class_type_impl
+    #
+    # Odpowiednik c10::getCustomClassTypeImpl.
+
+    ##
     # :singleton-method: get_fake_type_ptr
     #
     # Odpowiednik c10::getFakeTypePtr.
@@ -113,6 +178,16 @@ module RbTorchAI
     # :singleton-method: get_fake_type_ptr_copy
     #
     # Odpowiednik c10::getFakeTypePtrCopy.
+
+    ##
+    # :singleton-method: get_fully_qualified_type_name
+    #
+    # Odpowiednik c10::util::get_fully_qualified_type_name.
+
+    ##
+    # :singleton-method: get_greater_than_comparator
+    #
+    # Odpowiednik c10::getGreaterThanComparator.
 
     ##
     # :singleton-method: get_hash
@@ -125,9 +200,24 @@ module RbTorchAI
     # Odpowiednik c10::get_lazy_backtrace.
 
     ##
+    # :singleton-method: get_less_than_comparator
+    #
+    # Odpowiednik c10::getLessThanComparator.
+
+    ##
+    # :singleton-method: get_storage_impl_create
+    #
+    # Odpowiednik c10::GetStorageImplCreate.
+
+    ##
     # :singleton-method: get_string_to_dtype_map
     #
     # Odpowiednik c10::getStringToDtypeMap.
+
+    ##
+    # :singleton-method: get_type_index
+    #
+    # Odpowiednik c10::util::get_type_index.
 
     ##
     # :singleton-method: get_type_ptr
@@ -160,6 +250,31 @@ module RbTorchAI
     # Odpowiednik c10::hash::tuple_hash::operator().
 
     ##
+    # :singleton-method: infer_function_schema_flattened_returns
+    #
+    # Odpowiednik c10::inferFunctionSchemaFlattenedReturns.
+
+    ##
+    # :singleton-method: infer_function_schema_single_return
+    #
+    # Odpowiednik c10::inferFunctionSchemaSingleReturn.
+
+    ##
+    # :singleton-method: init_caffe_logging
+    #
+    # Odpowiednik c10::InitCaffeLogging.
+
+    ##
+    # :singleton-method: init_logging
+    #
+    # Odpowiednik c10::initLogging.
+
+    ##
+    # :singleton-method: initialize_functionality_offsets_and_masks
+    #
+    # Odpowiednik c10::initializeFunctionalityOffsetsAndMasks.
+
+    ##
     # :singleton-method: is_channels_last_strides_2d_s4
     #
     # Odpowiednik c10::is_channels_last_strides_2d_s4.
@@ -183,6 +298,11 @@ module RbTorchAI
     # :singleton-method: is_sparse_csr
     #
     # Odpowiednik c10::isSparseCsr.
+
+    ##
+    # :singleton-method: is_using_google_logging
+    #
+    # Odpowiednik c10::IsUsingGoogleLogging.
 
     ##
     # :singleton-method: join
@@ -215,9 +335,44 @@ module RbTorchAI
     # Odpowiednik c10::load.
 
     ##
+    # :singleton-method: log_api_usage
+    #
+    # Odpowiednik c10::LogAPIUsage.
+
+    ##
+    # :singleton-method: log_api_usage_metadata
+    #
+    # Odpowiednik c10::LogAPIUsageMetadata.
+
+    ##
+    # :singleton-method: log_py_torch_ddp_usage
+    #
+    # Odpowiednik c10::LogPyTorchDDPUsage.
+
+    ##
     # :singleton-method: make_storage_impl
     #
     # Odpowiednik c10::make_storage_impl.
+
+    ##
+    # :singleton-method: match_type_variables
+    #
+    # Odpowiednik c10::matchTypeVariables.
+
+    ##
+    # :singleton-method: maybe_bool
+    #
+    # Odpowiednik c10::maybe_bool::apply.
+
+    ##
+    # :singleton-method: maybe_real
+    #
+    # Odpowiednik c10::maybe_real::apply.
+
+    ##
+    # :singleton-method: memory_profiling_enabled
+    #
+    # Odpowiednik c10::memoryProfilingEnabled.
 
     ##
     # :singleton-method: merge_primitive
@@ -240,9 +395,19 @@ module RbTorchAI
     # Odpowiednik c10::operator*=.
 
     ##
+    # :singleton-method: offsets_and_masks
+    #
+    # Odpowiednik c10::offsetsAndMasks.
+
+    ##
     # :singleton-method: overflows
     #
     # Odpowiednik c10::overflows.
+
+    ##
+    # :singleton-method: parse_command_line_flags
+    #
+    # Odpowiednik c10::ParseCommandLineFlags.
 
     ##
     # :singleton-method: polar
@@ -265,9 +430,29 @@ module RbTorchAI
     # Odpowiednik c10::operator>>.
 
     ##
+    # :singleton-method: register_privateuse1_backend
+    #
+    # Odpowiednik c10::register_privateuse1_backend.
+
+    ##
     # :singleton-method: replace_all
     #
     # Odpowiednik c10::ReplaceAll.
+
+    ##
+    # :singleton-method: report_memory_usage_to_profiler
+    #
+    # Odpowiednik c10::reportMemoryUsageToProfiler.
+
+    ##
+    # :singleton-method: report_out_of_memory_to_profiler
+    #
+    # Odpowiednik c10::reportOutOfMemoryToProfiler.
+
+    ##
+    # :singleton-method: report_overflow
+    #
+    # Odpowiednik c10::report_overflow.
 
     ##
     # :singleton-method: scalar_type_to_type_meta
@@ -275,14 +460,44 @@ module RbTorchAI
     # Odpowiednik c10::scalarTypeToTypeMeta.
 
     ##
+    # :singleton-method: set_allocator
+    #
+    # Odpowiednik c10::SetAllocator.
+
+    ##
     # :singleton-method: set_default_dtype
     #
     # Odpowiednik c10::set_default_dtype.
 
     ##
+    # :singleton-method: set_env
+    #
+    # Odpowiednik c10::utils::set_env.
+
+    ##
+    # :singleton-method: set_global_rank
+    #
+    # Odpowiednik c10::SetGlobalRank.
+
+    ##
+    # :singleton-method: set_usage_message
+    #
+    # Odpowiednik c10::SetUsageMessage.
+
+    ##
     # :singleton-method: set_warn_always
     #
     # Odpowiednik c10::WarningUtils::set_warnAlways.
+
+    ##
+    # :singleton-method: show_dispatch_trace
+    #
+    # Odpowiednik c10::show_dispatch_trace.
+
+    ##
+    # :singleton-method: show_log_info_to_stderr
+    #
+    # Odpowiednik c10::ShowLogInfoToStderr.
 
     ##
     # :singleton-method: signs_differ
@@ -305,9 +520,29 @@ module RbTorchAI
     # Odpowiednik c10::operator-=.
 
     ##
+    # :singleton-method: throw_enforce_finite_not_met
+    #
+    # Odpowiednik c10::ThrowEnforceFiniteNotMet.
+
+    ##
+    # :singleton-method: throw_enforce_not_met
+    #
+    # Odpowiednik c10::ThrowEnforceNotMet.
+
+    ##
+    # :singleton-method: throw_null_data_ptr_error
+    #
+    # Odpowiednik c10::throwNullDataPtrError.
+
+    ##
     # :singleton-method: to_runtime_per_backend_functionality_key
     #
     # Odpowiednik c10::toRuntimePerBackendFunctionalityKey.
+
+    ##
+    # :singleton-method: try_eval_type_variables
+    #
+    # Odpowiednik c10::tryEvalTypeVariables.
 
     ##
     # :singleton-method: twang_mix64
@@ -335,9 +570,24 @@ module RbTorchAI
     # Odpowiednik c10::signum.
 
     ##
+    # :singleton-method: update_logging_levels_from_flags
+    #
+    # Odpowiednik c10::UpdateLoggingLevelsFromFlags.
+
+    ##
+    # :singleton-method: usage_message
+    #
+    # Odpowiednik c10::UsageMessage.
+
+    ##
     # :singleton-method: warn
     #
     # Odpowiednik c10::warn.
+
+    ##
+    # :singleton-method: warn_deprecated_data_ptr
+    #
+    # Odpowiednik c10::warnDeprecatedDataPtr.
 
     # Interfejs c10 dla AcceleratorError.
     class AcceleratorError
@@ -390,6 +640,14 @@ module RbTorchAI
       # Odpowiednik c10::Allocator::raw_deleter.
     end
 
+    # Interfejs c10 dla AllocatorRegisterer.
+    class AllocatorRegisterer
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::AllocatorRegisterer::AllocatorRegisterer<t>.
+    end
+
     # Interfejs c10 dla ApproximateClockToUnixTimeConverter.
     class ApproximateClockToUnixTimeConverter
       ##
@@ -431,12 +689,71 @@ module RbTorchAI
       # Odpowiednik c10::Argument::Argument.
     end
 
+    # Interfejs c10 dla AutogradMetaInterface.
+    class AutogradMetaInterface
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::AutogradMetaInterface::~AutogradMetaInterface.
+
+      ##
+      # :method: fw_grad
+      #
+      # Odpowiednik c10::AutogradMetaInterface::fw_grad.
+
+      ##
+      # :method: grad
+      #
+      # Odpowiednik c10::AutogradMetaInterface::grad.
+
+      ##
+      # :method: mutable_grad
+      #
+      # Odpowiednik c10::AutogradMetaInterface::mutable_grad.
+
+      ##
+      # :method: requires_grad
+      #
+      # Odpowiednik c10::AutogradMetaInterface::requires_grad.
+
+      ##
+      # :method: set_fw_grad
+      #
+      # Odpowiednik c10::AutogradMetaInterface::set_fw_grad.
+
+      ##
+      # :method: set_requires_grad
+      #
+      # Odpowiednik c10::AutogradMetaInterface::set_requires_grad.
+    end
+
+    # Interfejs c10 dla Await.
+    class Await
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::Await::~Await.
+    end
+
     # Interfejs c10 dla BFloat16.
     class BFloat16
       ##
       # :singleton-method: new
       #
       # Odpowiednik c10::BFloat16::BFloat16.
+    end
+
+    # Interfejs c10 dla BackendMeta.
+    class BackendMeta
+      ##
+      # :method: clone
+      #
+      # Odpowiednik c10::BackendMeta::clone.
+
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::BackendMeta::~BackendMeta.
     end
 
     # Interfejs c10 dla Bits16.
@@ -479,6 +796,14 @@ module RbTorchAI
       # Odpowiednik c10::bits8::bits8.
     end
 
+    # Interfejs c10 dla Bitset.
+    class Bitset
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::utils::bitset::~bitset.
+    end
+
     # Interfejs c10 dla BoxedKernel.
     class BoxedKernel
       ##
@@ -510,6 +835,14 @@ module RbTorchAI
       # :singleton-method: new
       #
       # Odpowiednik c10::BoxedKernel::BoxedKernel.
+    end
+
+    # Interfejs c10 dla C10FlagParser.
+    class C10FlagParser
+      ##
+      # :method: success
+      #
+      # Odpowiednik c10::C10FlagParser::success.
     end
 
     # Interfejs c10 dla ClassAttribute.
@@ -548,14 +881,54 @@ module RbTorchAI
       # Odpowiednik c10::ClassType::addConstant.
 
       ##
+      # :method: add_forward_hook
+      #
+      # Odpowiednik c10::ClassType::addForwardHook.
+
+      ##
+      # :method: add_forward_pre_hook
+      #
+      # Odpowiednik c10::ClassType::addForwardPreHook.
+
+      ##
+      # :method: add_method
+      #
+      # Odpowiednik c10::ClassType::addMethod.
+
+      ##
       # :method: add_or_check_attribute
       #
       # Odpowiednik c10::ClassType::addOrCheckAttribute.
 
       ##
+      # :method: add_property
+      #
+      # Odpowiednik c10::ClassType::addProperty.
+
+      ##
+      # :method: add_static_method
+      #
+      # Odpowiednik c10::ClassType::addStaticMethod.
+
+      ##
+      # :method: check_forward_hook_schema
+      #
+      # Odpowiednik c10::ClassType::checkForwardHookSchema.
+
+      ##
+      # :method: check_forward_pre_hook_schema
+      #
+      # Odpowiednik c10::ClassType::checkForwardPreHookSchema.
+
+      ##
       # :method: check_not_exist
       #
       # Odpowiednik c10::ClassType::checkNotExist.
+
+      ##
+      # :method: compilation_unit
+      #
+      # Odpowiednik c10::ClassType::compilation_unit.
 
       ##
       # :method: constant_names
@@ -603,6 +976,31 @@ module RbTorchAI
       # Odpowiednik c10::ClassType::findConstantSlot.
 
       ##
+      # :method: find_forward_hook
+      #
+      # Odpowiednik c10::ClassType::findForwardHook.
+
+      ##
+      # :method: find_forward_pre_hook
+      #
+      # Odpowiednik c10::ClassType::findForwardPreHook.
+
+      ##
+      # :method: find_hook
+      #
+      # Odpowiednik c10::ClassType::findHook.
+
+      ##
+      # :method: find_method
+      #
+      # Odpowiednik c10::ClassType::findMethod.
+
+      ##
+      # :method: find_static_method
+      #
+      # Odpowiednik c10::ClassType::findStaticMethod.
+
+      ##
       # :method: get_attribute
       #
       # Odpowiednik c10::ClassType::getAttribute.
@@ -636,6 +1034,31 @@ module RbTorchAI
       # :method: get_constant_slot
       #
       # Odpowiednik c10::ClassType::getConstantSlot.
+
+      ##
+      # :method: get_forward_hooks
+      #
+      # Odpowiednik c10::ClassType::getForwardHooks.
+
+      ##
+      # :method: get_forward_pre_hooks
+      #
+      # Odpowiednik c10::ClassType::getForwardPreHooks.
+
+      ##
+      # :method: get_hook
+      #
+      # Odpowiednik c10::ClassType::getHook.
+
+      ##
+      # :method: get_method
+      #
+      # Odpowiednik c10::ClassType::getMethod.
+
+      ##
+      # :method: get_property
+      #
+      # Odpowiednik c10::ClassType::getProperty.
 
       ##
       # :method: has_attribute
@@ -678,6 +1101,11 @@ module RbTorchAI
       # Odpowiednik c10::ClassType::isUnresolvedClassAttribute.
 
       ##
+      # :method: methods
+      #
+      # Odpowiednik c10::ClassType::methods.
+
+      ##
       # :method: num_attributes
       #
       # Odpowiednik c10::ClassType::numAttributes.
@@ -688,6 +1116,16 @@ module RbTorchAI
       # Odpowiednik c10::ClassType::numConstants.
 
       ##
+      # :method: properties
+      #
+      # Odpowiednik c10::ClassType::properties.
+
+      ##
+      # :method: refine
+      #
+      # Odpowiednik c10::ClassType::refine.
+
+      ##
       # :method: repr_str
       #
       # Odpowiednik c10::ClassType::repr_str.
@@ -696,6 +1134,26 @@ module RbTorchAI
       # :method: str
       #
       # Odpowiednik c10::ClassType::str.
+
+      ##
+      # :method: unsafe_change_attribute_type
+      #
+      # Odpowiednik c10::ClassType::unsafeChangeAttributeType.
+
+      ##
+      # :method: unsafe_remove_attribute
+      #
+      # Odpowiednik c10::ClassType::unsafeRemoveAttribute.
+
+      ##
+      # :method: unsafe_remove_constant
+      #
+      # Odpowiednik c10::ClassType::unsafeRemoveConstant.
+
+      ##
+      # :method: unsafe_remove_method
+      #
+      # Odpowiednik c10::ClassType::unsafeRemoveMethod.
 
       ##
       # :singleton-method: create
@@ -801,6 +1259,11 @@ module RbTorchAI
       # Odpowiednik c10::DataPtr::clear.
 
       ##
+      # :method: compare_exchange_deleter
+      #
+      # Odpowiednik c10::DataPtr::compare_exchange_deleter.
+
+      ##
       # :method: device
       #
       # Odpowiednik c10::DataPtr::device.
@@ -824,6 +1287,11 @@ module RbTorchAI
       # :method: mutable_get
       #
       # Odpowiednik c10::DataPtr::mutable_get.
+
+      ##
+      # :method: unsafe_set_device
+      #
+      # Odpowiednik c10::DataPtr::unsafe_set_device.
 
       ##
       # :singleton-method: new
@@ -1002,6 +1470,31 @@ module RbTorchAI
       # :method: get_py_stub
       #
       # Odpowiednik c10::Dispatcher::getPyStub.
+
+      ##
+      # :method: register_def
+      #
+      # Odpowiednik c10::Dispatcher::registerDef.
+
+      ##
+      # :method: register_library
+      #
+      # Odpowiednik c10::Dispatcher::registerLibrary.
+
+      ##
+      # :method: register_name
+      #
+      # Odpowiednik c10::Dispatcher::registerName.
+
+      ##
+      # :method: register_python_module
+      #
+      # Odpowiednik c10::Dispatcher::registerPythonModule.
+
+      ##
+      # :method: throw_if_has_python_module
+      #
+      # Odpowiednik c10::Dispatcher::throwIfHasPythonModule.
     end
 
     # Interfejs c10 dla DynamicType.
@@ -1169,6 +1662,24 @@ module RbTorchAI
       # Odpowiednik c10::Event::Event.
     end
 
+    # Interfejs c10 dla ExtraMeta.
+    class ExtraMeta
+      ##
+      # :method: clone
+      #
+      # Odpowiednik c10::ExtraMeta::clone.
+
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::ExtraMeta::~ExtraMeta.
+
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::ExtraMeta::ExtraMeta.
+    end
+
     # Interfejs c10 dla Float4E2M1FNX2.
     class Float4E2M1FNX2
       ##
@@ -1300,6 +1811,55 @@ module RbTorchAI
       # Odpowiednik c10::FunctionSchema::setAliasAnalysis.
     end
 
+    # Interfejs c10 dla FunctionType.
+    class FunctionType
+      ##
+      # :method: equals
+      #
+      # Odpowiednik c10::FunctionType::equals.
+
+      ##
+      # :method: function
+      #
+      # Odpowiednik c10::FunctionType::function.
+
+      ##
+      # :method: str
+      #
+      # Odpowiednik c10::FunctionType::str.
+
+      ##
+      # :singleton-method: create
+      #
+      # Odpowiednik c10::FunctionType::create.
+    end
+
+    # Interfejs c10 dla FunctionalityOffsetAndMask.
+    class FunctionalityOffsetAndMask
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::FunctionalityOffsetAndMask::FunctionalityOffsetAndMask.
+    end
+
+    # Interfejs c10 dla Future.
+    class Future
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::Future::~Future.
+
+      ##
+      # :method: exception_ptr
+      #
+      # Odpowiednik c10::Future::exception_ptr.
+
+      ##
+      # :method: storages
+      #
+      # Odpowiednik c10::Future::storages.
+    end
+
     # Interfejs c10 dla IValue.
     class IValue
       ##
@@ -1308,14 +1868,104 @@ module RbTorchAI
       # Odpowiednik c10::IValue::operator=.
 
       ##
+      # :method: check_custom_class_type
+      #
+      # Odpowiednik c10::ivalue::checkCustomClassType.
+
+      ##
       # :method: close
       #
       # Odpowiednik c10::IValue::~IValue.
 
       ##
+      # :method: deepcopy
+      #
+      # Odpowiednik c10::IValue::deepcopy.
+
+      ##
+      # :method: dump
+      #
+      # Odpowiednik c10::IValue::dump.
+
+      ##
+      # :method: fast_equals_for_container
+      #
+      # Odpowiednik c10::_fastEqualsForContainer.
+
+      ##
+      # :method: hash_alias
+      #
+      # Odpowiednik c10::IValue::HashAliasedIValue::operator().
+
+      ##
+      # :method: hash_identity
+      #
+      # Odpowiednik c10::IValue::HashIdentityIValue::operator().
+
+      ##
+      # :method: hash_tensor
+      #
+      # Odpowiednik c10::IValue::HashAliasedIValue::hashTensor.
+
+      ##
+      # :method: internal_to_pointer
+      #
+      # Odpowiednik c10::IValue::internalToPointer.
+
+      ##
+      # :method: same_alias
+      #
+      # Odpowiednik c10::IValue::CompAliasedIValues::operator().
+
+      ##
+      # :method: same_identity
+      #
+      # Odpowiednik c10::IValue::CompIdentityIValues::operator().
+
+      ##
+      # :method: set_elements
+      #
+      # Odpowiednik c10::ivalue::Tuple::setElements.
+
+      ##
+      # :method: take_await
+      #
+      # Odpowiednik c10::IValue::toAwait.
+
+      ##
+      # :method: take_future
+      #
+      # Odpowiednik c10::IValue::toFuture.
+
+      ##
+      # :method: to_blob
+      #
+      # Odpowiednik c10::IValue::toBlob.
+
+      ##
+      # :method: to_capsule
+      #
+      # Odpowiednik c10::IValue::toCapsule.
+
+      ##
+      # :method: to_custom_class
+      #
+      # Odpowiednik c10::IValue::toCustomClass.
+
+      ##
+      # :method: to_dimname
+      #
+      # Odpowiednik c10::IValue::toDimname.
+
+      ##
       # :method: to_enum_holder
       #
       # Odpowiednik c10::IValue::toEnumHolder.
+
+      ##
+      # :method: to_module
+      #
+      # Odpowiednik c10::IValue::toModule.
 
       ##
       # :method: to_object
@@ -1326,6 +1976,51 @@ module RbTorchAI
       # :method: to_object_ref
       #
       # Odpowiednik c10::IValue::toObjectRef.
+
+      ##
+      # :method: to_py_object
+      #
+      # Odpowiednik c10::IValue::toPyObject.
+
+      ##
+      # :method: to_py_object_holder
+      #
+      # Odpowiednik c10::IValue::toPyObjectHolder.
+
+      ##
+      # :method: to_quantizer
+      #
+      # Odpowiednik c10::IValue::toQuantizer.
+
+      ##
+      # :method: to_rref
+      #
+      # Odpowiednik c10::IValue::toRRef.
+
+      ##
+      # :method: tuple_hash
+      #
+      # Odpowiednik c10::ivalue::Tuple::hash.
+
+      ##
+      # :method: unsafe_set_element
+      #
+      # Odpowiednik c10::ivalue::Tuple::unsafeSetElement.
+
+      ##
+      # :method: unsafe_to_tensor_impl
+      #
+      # Odpowiednik c10::IValue::unsafeToTensorImpl.
+
+      ##
+      # :method: visit
+      #
+      # Odpowiednik c10::IValue::visit.
+
+      ##
+      # :singleton-method: make_capsule
+      #
+      # Odpowiednik c10::IValue::make_capsule.
     end
 
     # Interfejs c10 dla InterfaceType.
@@ -1404,6 +2099,26 @@ module RbTorchAI
       # Odpowiednik c10::intrusive_ptr::operator->.
 
       ##
+      # :method: raw_decref
+      #
+      # Odpowiednik c10::raw::intrusive_ptr::decref.
+
+      ##
+      # :method: raw_incref
+      #
+      # Odpowiednik c10::raw::intrusive_ptr::incref.
+
+      ##
+      # :method: raw_make_weak
+      #
+      # Odpowiednik c10::raw::intrusive_ptr::make_weak.
+
+      ##
+      # :method: raw_use_count
+      #
+      # Odpowiednik c10::raw::intrusive_ptr::use_count.
+
+      ##
       # :method: release
       #
       # Odpowiednik c10::intrusive_ptr::release.
@@ -1429,6 +2144,11 @@ module RbTorchAI
       # Odpowiednik c10::intrusive_ptr::unique.
 
       ##
+      # :method: unsafe_reclaim_from_nonowning
+      #
+      # Odpowiednik c10::intrusive_ptr::unsafe_reclaim_from_nonowning.
+
+      ##
       # :method: use_count
       #
       # Odpowiednik c10::intrusive_ptr::use_count.
@@ -1437,6 +2157,16 @@ module RbTorchAI
       # :method: weak_use_count
       #
       # Odpowiednik c10::intrusive_ptr::weak_use_count.
+
+      ##
+      # :singleton-method: from_token
+      #
+      # Odpowiednik c10::intrusive_ptr::intrusive_ptr<T, NullType>.
+
+      ##
+      # :singleton-method: from_unique
+      #
+      # Odpowiednik c10::intrusive_ptr::intrusive_ptr<T, NullType>.
 
       ##
       # :singleton-method: make
@@ -1457,6 +2187,11 @@ module RbTorchAI
       # :singleton-method: reclaim_copy
       #
       # Odpowiednik c10::intrusive_ptr::reclaim_copy.
+
+      ##
+      # :singleton-method: unsafe_steal_from_new
+      #
+      # Odpowiednik c10::intrusive_ptr::unsafe_steal_from_new.
     end
 
     # Interfejs c10 dla KernelFunction.
@@ -1548,8 +2283,62 @@ module RbTorchAI
       # Odpowiednik c10::ListType::get.
     end
 
+    # Interfejs c10 dla LoggerVoidify.
+    class LoggerVoidify
+      ##
+      # :method: &
+      #
+      # Odpowiednik c10::LoggerVoidify::operator&.
+
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::LoggerVoidify::LoggerVoidify.
+    end
+
+    # Interfejs c10 dla MessageLogger.
+    class MessageLogger
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::MessageLogger::~MessageLogger.
+
+      ##
+      # :method: stream
+      #
+      # Odpowiednik c10::MessageLogger::stream.
+
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::MessageLogger::MessageLogger.
+    end
+
+    # Interfejs c10 dla NamedTensorMetaInterface.
+    class NamedTensorMetaInterface
+      ##
+      # :method: clone
+      #
+      # Odpowiednik c10::NamedTensorMetaInterface::clone.
+
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::NamedTensorMetaInterface::~NamedTensorMetaInterface.
+
+      ##
+      # :method: slow_dim
+      #
+      # Odpowiednik c10::NamedTensorMetaInterface::slow_dim.
+    end
+
     # Interfejs c10 dla ObjectValue.
     class ObjectValue
+      ##
+      # :method: compilation_unit
+      #
+      # Odpowiednik c10::Object::compilation_unit.
+
       ##
       # :method: copy
       #
@@ -1559,6 +2348,11 @@ module RbTorchAI
       # :method: copy_to_weak_compilation_ref
       #
       # Odpowiednik c10::Object::copy_to_weak_compilation_ref.
+
+      ##
+      # :method: deepcopy
+      #
+      # Odpowiednik c10::Object::deepcopy.
 
       ##
       # :method: get_attr
@@ -1604,6 +2398,21 @@ module RbTorchAI
       # :method: type
       #
       # Odpowiednik c10::Object::type.
+
+      ##
+      # :method: unsafe_make_weak_compilation_ref
+      #
+      # Odpowiednik c10::Object::unsafe_make_weak_compilation_ref.
+
+      ##
+      # :method: unsafe_remove_attr
+      #
+      # Odpowiednik c10::Object::unsafeRemoveAttr.
+
+      ##
+      # :method: unsafe_remove_slot
+      #
+      # Odpowiednik c10::Object::unsafeRemoveSlot.
 
       ##
       # :singleton-method: create
@@ -1687,6 +2496,42 @@ module RbTorchAI
       # Odpowiednik c10::OptionalType::get.
     end
 
+    # Metody dostępne po kompilacji z --enable-python.
+    if defined?(PyObjectHolder)
+      # Uchwyt obiektu Pythona w IValue.
+      class PyObjectHolder
+        ##
+        # :method: close
+        #
+        # Odpowiednik c10::PyObjectHolder::~PyObjectHolder.
+
+        ##
+        # :method: extract_tensors
+        #
+        # Odpowiednik c10::PyObjectHolder::extractTensors.
+
+        ##
+        # :method: get_py_object
+        #
+        # Odpowiednik c10::PyObjectHolder::getPyObject.
+
+        ##
+        # :method: to_i_value
+        #
+        # Odpowiednik c10::PyObjectHolder::toIValue.
+
+        ##
+        # :method: to_str
+        #
+        # Odpowiednik c10::PyObjectHolder::toStr.
+
+        ##
+        # :method: try_to_infer_type
+        #
+        # Odpowiednik c10::PyObjectHolder::tryToInferType.
+      end
+    end
+
     # Interfejs c10 dla QInt32.
     class QInt32
       ##
@@ -1727,6 +2572,47 @@ module RbTorchAI
       # Odpowiednik c10::quint8::quint8.
     end
 
+    # Interfejs c10 dla RRefInterface.
+    class RRefInterface
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::RRefInterface::~RRefInterface.
+
+      ##
+      # :method: confirmed_by_owner
+      #
+      # Odpowiednik c10::RRefInterface::confirmedByOwner.
+
+      ##
+      # :method: is_owner
+      #
+      # Odpowiednik c10::RRefInterface::isOwner.
+
+      ##
+      # :method: owner
+      #
+      # Odpowiednik c10::RRefInterface::owner.
+
+      ##
+      # :method: owner_name
+      #
+      # Odpowiednik c10::RRefInterface::ownerName.
+
+      ##
+      # :method: type
+      #
+      # Odpowiednik c10::RRefInterface::type.
+    end
+
+    # Interfejs c10 dla ScalarTypeType.
+    class ScalarTypeType
+      ##
+      # :method: equals
+      #
+      # Odpowiednik c10::EnumerationType::equals.
+    end
+
     # Interfejs c10 dla SchemaArgument.
     class SchemaArgument
       ##
@@ -1756,6 +2642,24 @@ module RbTorchAI
       # :singleton-method: new
       #
       # Odpowiednik c10::sha1::sha1.
+    end
+
+    # Interfejs c10 dla SmallVector.
+    class SmallVector
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::SmallVectorImpl::~SmallVectorImpl<T>.
+
+      ##
+      # :method: resize_for_overwrite
+      #
+      # Odpowiednik c10::SmallVectorImpl::resize_for_overwrite.
+
+      ##
+      # :method: set_size
+      #
+      # Odpowiednik c10::SmallVectorBase::set_size.
     end
 
     # Interfejs c10 dla StaticCastWithInterType.
@@ -1827,6 +2731,11 @@ module RbTorchAI
     # Interfejs c10 dla StorageImpl.
     class StorageImpl
       ##
+      # :method: _mutable_data_ptr_no_checks
+      #
+      # Odpowiednik c10::StorageImpl::_mutable_data_ptr_no_checks.
+
+      ##
       # :method: allocator
       #
       # Odpowiednik c10::StorageImpl::allocator.
@@ -1842,6 +2751,11 @@ module RbTorchAI
       # Odpowiednik c10::StorageImpl::data_ptr.
 
       ##
+      # :method: get_extra_meta
+      #
+      # Odpowiednik c10::StorageImpl::get_extra_meta.
+
+      ##
       # :method: mutable_data
       #
       # Odpowiednik c10::StorageImpl::mutable_data.
@@ -1850,6 +2764,11 @@ module RbTorchAI
       # :method: mutable_data_ptr
       #
       # Odpowiednik c10::StorageImpl::mutable_data_ptr.
+
+      ##
+      # :method: pyobj_slot
+      #
+      # Odpowiednik c10::StorageImpl::pyobj_slot.
 
       ##
       # :method: received_cuda
@@ -1922,6 +2841,14 @@ module RbTorchAI
       # Odpowiednik c10::StorageImpl::unsafe_set_nbytes.
     end
 
+    # Interfejs c10 dla StorageType.
+    class StorageType
+      ##
+      # :method: annotation_str_impl
+      #
+      # Odpowiednik c10::StorageType::annotation_str_impl.
+    end
+
     # Interfejs c10 dla Stride.
     class Stride
       ##
@@ -1940,12 +2867,62 @@ module RbTorchAI
       # Odpowiednik c10::Stride::Stride.
     end
 
+    # Interfejs c10 dla StringType.
+    class StringType
+      ##
+      # :method: annotation_str_impl
+      #
+      # Odpowiednik c10::StringType::annotation_str_impl.
+    end
+
     # Interfejs c10 dla StrongTypePtr.
     class StrongTypePtr
       ##
       # :singleton-method: new
       #
       # Odpowiednik c10::StrongTypePtr::StrongTypePtr.
+    end
+
+    # Interfejs c10 dla SymBool.
+    class SymBool
+      ##
+      # :method: release
+      #
+      # Odpowiednik c10::SymBool::release.
+
+      ##
+      # :method: to_sym_node_impl_unowned
+      #
+      # Odpowiednik c10::SymBool::toSymNodeImplUnowned.
+    end
+
+    # Interfejs c10 dla SymBoolType.
+    class SymBoolType
+      ##
+      # :method: annotation_str_impl
+      #
+      # Odpowiednik c10::SymBoolType::annotation_str_impl.
+    end
+
+    # Interfejs c10 dla SymFloat.
+    class SymFloat
+      ##
+      # :method: release
+      #
+      # Odpowiednik c10::SymFloat::release.
+
+      ##
+      # :method: to_sym_node_impl_unowned
+      #
+      # Odpowiednik c10::SymFloat::toSymNodeImplUnowned.
+    end
+
+    # Interfejs c10 dla SymFloatType.
+    class SymFloatType
+      ##
+      # :method: annotation_str_impl
+      #
+      # Odpowiednik c10::SymFloatType::annotation_str_impl.
     end
 
     # Interfejs c10 dla SymInt.
@@ -1959,6 +2936,60 @@ module RbTorchAI
       # :method: close
       #
       # Odpowiednik c10::SymInt::~SymInt.
+
+      ##
+      # :method: release
+      #
+      # Odpowiednik c10::SymInt::release.
+
+      ##
+      # :method: release_
+      #
+      # Odpowiednik c10::SymInt::release_.
+
+      ##
+      # :method: to_sym_node_impl_unowned
+      #
+      # Odpowiednik c10::SymInt::toSymNodeImplUnowned.
+
+      ##
+      # :method: unsafe_set_data
+      #
+      # Odpowiednik c10::SymInt::unsafe_set_data.
+    end
+
+    # Interfejs c10 dla SymIntType.
+    class SymIntType
+      ##
+      # :method: annotation_str_impl
+      #
+      # Odpowiednik c10::SymIntType::annotation_str_impl.
+    end
+
+    # Interfejs c10 dla SymNodeImpl.
+    class SymNodeImpl
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::SymNodeImpl::~SymNodeImpl.
+
+      ##
+      # :method: dyn_cast
+      #
+      # Odpowiednik c10::SymNodeImpl::dyn_cast.
+
+      ##
+      # :method: to_string
+      #
+      # Odpowiednik c10::SymNodeImpl::operator<<.
+    end
+
+    # Interfejs c10 dla Symbol.
+    class Symbol
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::Symbol::Symbol.
     end
 
     # Interfejs c10 dla SymbolicShape.
@@ -2100,9 +3131,24 @@ module RbTorchAI
     # Interfejs c10 dla TensorImpl.
     class TensorImpl
       ##
+      # :method: _change_backend_component_keys
+      #
+      # Odpowiednik c10::TensorImpl::_change_backend_component_keys.
+
+      ##
+      # :method: _fw_grad
+      #
+      # Odpowiednik c10::TensorImpl::_fw_grad.
+
+      ##
       # :method: _set_conj
       #
       # Odpowiednik c10::TensorImpl::_set_conj.
+
+      ##
+      # :method: _set_fw_grad
+      #
+      # Odpowiednik c10::TensorImpl::_set_fw_grad.
 
       ##
       # :method: _set_neg
@@ -2160,6 +3206,11 @@ module RbTorchAI
       # Odpowiednik c10::TensorImpl::empty_tensor_restride_symint.
 
       ##
+      # :method: extend
+      #
+      # Odpowiednik c10::TensorImpl::Extend.
+
+      ##
       # :method: free_memory
       #
       # Odpowiednik c10::TensorImpl::FreeMemory.
@@ -2188,6 +3239,11 @@ module RbTorchAI
       # :method: get_backend_meta
       #
       # Odpowiednik c10::TensorImpl::get_backend_meta.
+
+      ##
+      # :method: get_backend_meta_intrusive_ptr
+      #
+      # Odpowiednik c10::TensorImpl::get_backend_meta_intrusive_ptr.
 
       ##
       # :method: grad
@@ -2245,9 +3301,24 @@ module RbTorchAI
       # Odpowiednik c10::TensorImpl::raw_mutable_data.
 
       ##
+      # :method: release_resources
+      #
+      # Odpowiednik c10::TensorImpl::release_resources.
+
+      ##
+      # :method: release_storage_and_set_meta_custom_data_ptr_error_msg_
+      #
+      # Odpowiednik c10::TensorImpl::release_storage_and_set_meta_custom_data_ptr_error_msg_.
+
+      ##
       # :method: remove_autograd_key
       #
       # Odpowiednik c10::TensorImpl::remove_autograd_key.
+
+      ##
+      # :method: reserve_space
+      #
+      # Odpowiednik c10::TensorImpl::ReserveSpace.
 
       ##
       # :method: reshape
@@ -2263,6 +3334,56 @@ module RbTorchAI
       # :method: set_allow_tensor_metadata_change
       #
       # Odpowiednik c10::TensorImpl::set_allow_tensor_metadata_change.
+
+      ##
+      # :method: set_autograd_meta
+      #
+      # Odpowiednik c10::TensorImpl::set_autograd_meta.
+
+      ##
+      # :method: set_backend_meta
+      #
+      # Odpowiednik c10::TensorImpl::set_backend_meta.
+
+      ##
+      # :method: set_custom_device
+      #
+      # Odpowiednik c10::TensorImpl::set_custom_device.
+
+      ##
+      # :method: set_custom_layout
+      #
+      # Odpowiednik c10::TensorImpl::set_custom_layout.
+
+      ##
+      # :method: set_custom_sizes_strides
+      #
+      # Odpowiednik c10::TensorImpl::set_custom_sizes_strides.
+
+      ##
+      # :method: set_named_tensor_meta
+      #
+      # Odpowiednik c10::TensorImpl::set_named_tensor_meta.
+
+      ##
+      # :method: set_python_custom_device
+      #
+      # Odpowiednik c10::TensorImpl::set_python_custom_device.
+
+      ##
+      # :method: set_python_custom_layout
+      #
+      # Odpowiednik c10::TensorImpl::set_python_custom_layout.
+
+      ##
+      # :method: set_python_custom_sizes_strides
+      #
+      # Odpowiednik c10::TensorImpl::set_python_custom_sizes_strides.
+
+      ##
+      # :method: set_python_dispatch
+      #
+      # Odpowiednik c10::TensorImpl::set_python_dispatch.
 
       ##
       # :method: set_requires_grad
@@ -2288,6 +3409,16 @@ module RbTorchAI
       # :method: set_storage_access_should_throw
       #
       # Odpowiednik c10::TensorImpl::set_storage_access_should_throw.
+
+      ##
+      # :method: set_storage_and_dtype
+      #
+      # Odpowiednik c10::TensorImpl::set_storage_and_dtype.
+
+      ##
+      # :method: set_storage_keep_dtype
+      #
+      # Odpowiednik c10::TensorImpl::set_storage_keep_dtype.
 
       ##
       # :method: set_storage_offset
@@ -2323,6 +3454,11 @@ module RbTorchAI
       # :method: share_data
       #
       # Odpowiednik c10::TensorImpl::ShareData.
+
+      ##
+      # :method: share_external_pointer
+      #
+      # Odpowiednik c10::TensorImpl::ShareExternalPointer.
 
       ##
       # :method: sizes_and_strides
@@ -2436,6 +3572,19 @@ module RbTorchAI
       # Odpowiednik c10::ThreadLocalDebugInfo::get.
     end
 
+    # Interfejs c10 dla TupleElements.
+    class TupleElements
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::ivalue::TupleElements::~TupleElements.
+
+      ##
+      # :singleton-method: from_array_ref
+      #
+      # Odpowiednik c10::ivalue::TupleElements::TupleElements.
+    end
+
     # Interfejs c10 dla TupleType.
     class TupleType
       ##
@@ -2467,6 +3616,11 @@ module RbTorchAI
     # Interfejs c10 dla Type.
     class Type
       ##
+      # :method: annotation_str
+      #
+      # Odpowiednik c10::Type::annotation_str.
+
+      ##
       # :method: close
       #
       # Odpowiednik c10::Type::~Type.
@@ -2475,6 +3629,11 @@ module RbTorchAI
       # :method: is_subtype_of_ext
       #
       # Odpowiednik c10::Type::isSubtypeOfExt.
+
+      ##
+      # :method: qualified_type_name
+      #
+      # Odpowiednik c10::NamedType::name.
     end
 
     # Interfejs c10 dla TypeFactoryBase.
@@ -2513,6 +3672,27 @@ module RbTorchAI
       # :singleton-method: get
       #
       # Odpowiednik c10::TypeFactoryBase::get.
+    end
+
+    # Interfejs c10 dla TypeIndex.
+    class TypeIndex
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::util::type_index::type_index.
+    end
+
+    # Interfejs c10 dla UndefinedTensorImpl.
+    class UndefinedTensorImpl
+      ##
+      # :method: set_storage_offset
+      #
+      # Odpowiednik c10::UndefinedTensorImpl::set_storage_offset.
+
+      ##
+      # :singleton-method: singleton
+      #
+      # Odpowiednik c10::UndefinedTensorImpl::singleton.
     end
 
     # Interfejs c10 dla UnionType.
@@ -2564,8 +3744,21 @@ module RbTorchAI
       # Odpowiednik c10::Warning::Warning.
     end
 
+    # Interfejs c10 dla WeakIValue.
+    class WeakIValue
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::WeakIValue::~WeakIValue.
+    end
+
     # Interfejs c10 dla WeakIntrusivePtr.
     class WeakIntrusivePtr
+      ##
+      # :method: _unsafe_get_target
+      #
+      # Odpowiednik c10::weak_intrusive_ptr::_unsafe_get_target.
+
       ##
       # :method: assign
       #
@@ -2580,6 +3773,26 @@ module RbTorchAI
       # :method: lock
       #
       # Odpowiednik c10::weak_intrusive_ptr::lock.
+
+      ##
+      # :method: raw_decref
+      #
+      # Odpowiednik c10::raw::weak_intrusive_ptr::decref.
+
+      ##
+      # :method: raw_incref
+      #
+      # Odpowiednik c10::raw::weak_intrusive_ptr::incref.
+
+      ##
+      # :method: raw_lock
+      #
+      # Odpowiednik c10::raw::weak_intrusive_ptr::lock.
+
+      ##
+      # :method: raw_use_count
+      #
+      # Odpowiednik c10::raw::weak_intrusive_ptr::use_count.
 
       ##
       # :method: release

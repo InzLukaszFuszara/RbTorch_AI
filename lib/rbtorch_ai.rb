@@ -35,6 +35,8 @@ require_relative 'rbtorch_ai/data'
 require_relative 'rbtorch_ai/serialize'
 require_relative 'rbtorch_ai/ordered_dict'
 require_relative 'rbtorch_ai/library'
+require_relative 'rbtorch_ai/operator_registration'
+require_relative 'rbtorch_ai/value_adapters'
 require_relative 'rbtorch_ai/stable'
 require_relative 'rbtorch_ai/frontend'
 require_relative 'rbtorch_ai/tensor_access'
@@ -170,3 +172,6 @@ module RbTorchAI
     # Rejestruje blok zwracający tensor lub nil. Zwraca identyfikator. Blok wymaga GVL i żywego obiektu Ruby.
   end
 end
+require_relative 'rbtorch_ai/completion'
+require_relative 'rbtorch_ai/runtime_adapters'
+require_relative 'rbtorch_ai/notifications'

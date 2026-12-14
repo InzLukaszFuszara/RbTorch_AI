@@ -3,6 +3,7 @@
 
 namespace rbtorch {
 torch::Library& library_ref(VALUE);
+namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
 namespace custom {
 struct Box final : torch::CustomClassHolder {
     at::Tensor value;
@@ -72,6 +73,51 @@ VALUE pickle(VALUE self) {
             [](at::Tensor value) { return c10::make_intrusive<Box>(std::move(value)); });
         return self;
     });
+}
+VALUE custom_type(VALUE) {
+    return checked([] {
+        auto type = rb_frame_this_func() == rb_intern("get_custom_class_type") ?
+            c10::getCustomClassType<Ptr>() : c10::getCustomClassTypeImpl(std::type_index(typeid(Ptr)));
+        return value_types::wrap_type(type);
+    });
+}
+using Value = Owned<c10::IValue>;
+VALUE box_value(VALUE k, VALUE tensor) {
+    return checked([&] {
+        auto p = c10::make_intrusive<Box>(require_tensor(tensor));
+        return Value::create(k,rb_frame_this_func()==rb_intern("make_capsule") ?
+            c10::IValue::make_capsule(p) : c10::IValue(p));
+    });
+}
+VALUE extract(int n,VALUE* a,VALUE self) {
+    rb_check_arity(n,0,1);
+    return checked([&]() -> VALUE {
+        auto& v = Value::get(self);
+        bool move = n && boolean(a[0]);
+        auto id = rb_frame_this_func();
+        if (id == rb_intern("to_capsule")) {
+            TORCH_CHECK(v.isCapsule());
+            auto ptr = v.toCapsule();
+            auto p = dynamic_cast<Box*>(ptr.get());
+            TORCH_CHECK(p, "Expected tensor capsule");
+            if (move) std::move(v).toCapsule();
+            return wrap_tensor(p->value);
+        }
+        TORCH_CHECK(v.isCustomClass());
+        c10::ivalue::checkCustomClassType(c10::getCustomClassType<Ptr>().get(),v.type().get());
+        if (id == rb_intern("check_custom_class_type")) return Qnil;
+        auto p = move ? std::move(v).toCustomClass<Box>() : v.toCustomClass<Box>();
+        return wrap_tensor(p->value);
+    });
+}
+void register_values(VALUE core) {
+    auto k = rb_const_get(core,rb_intern("IValue"));
+    for (auto name : {"make_capsule","from_custom_class"})
+        rb_define_singleton_method(k,name,RUBY_METHOD_FUNC(box_value),1);
+    for (auto name : {"to_capsule","to_custom_class","check_custom_class_type"})
+        rb_define_method(k,name,RUBY_METHOD_FUNC(extract),-1);
+    for (auto name : {"get_custom_class_type","get_custom_class_type_impl"})
+        rb_define_singleton_method(core,name,RUBY_METHOD_FUNC(custom_type),0);
 }
 } // namespace custom
 

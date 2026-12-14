@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
+#include <ATen/core/NamedTensor.h>
+#include <c10/core/SymbolicShapeMeta.h>
 #include "api.hpp"
 #include <c10/core/CPUAllocator.h>
 
@@ -71,6 +73,22 @@ VALUE get_allocator(VALUE, VALUE v) {
         return Alloc::create(allocator, GetAllocator(kCPU));
     });
 }
+VALUE allocator_set(VALUE,VALUE device,VALUE value) {
+    return checked([&] {
+        auto a = Alloc::get(value);
+        TORCH_CHECK(as_device(device).is_cpu() && a == GetAllocator(kCPU), "Expected current CPU allocator");
+        SetAllocator(kCPU,a);
+        return Qnil;
+    });
+}
+VALUE allocator_init(VALUE klass,VALUE value) {
+    return checked([&] {
+        auto a = Alloc::get(value);
+        TORCH_CHECK(a == GetAllocator(kCPU), "Expected current CPU allocator");
+        return Owned<AllocatorRegisterer<kCPU>>::create(klass,AllocatorRegisterer<kCPU>(a));
+    });
+}
+VALUE deprecated(VALUE) { return checked([] { warnDeprecatedDataPtr(); return Qnil; }); }
 VALUE alloc_read(VALUE self) {
     return checked([&] { return wrap_deleter(Alloc::get(self)->raw_deleter()); });
 }
@@ -254,6 +272,197 @@ VALUE shared(VALUE, VALUE a, VALUE b) {
 #define CLASS(k, name, parent) k = rb_define_class_under(core, name, parent); rb_undef_alloc_func(k)
 #define METHODS(k, fn, n, ...) for (auto m : {__VA_ARGS__}) rb_define_method(k, m, RUBY_METHOD_FUNC(fn), n)
 #define FACTORY(k, fn, n, ...) for (auto m : {__VA_ARGS__}) rb_define_singleton_method(k, m, RUBY_METHOD_FUNC(fn), n)
+TensorImpl& writable(VALUE);
+using Backend = Owned<intrusive_ptr<c10::BackendMeta>>;
+using Names = Owned<std::unique_ptr<NamedTensorMetaInterface>>;
+using Extra = Owned<std::unique_ptr<ExtraMeta>>;
+VALUE backend_class, names_class, extra_class;
+std::optional<std::string> message(VALUE v) {
+    return NIL_P(v) ? std::nullopt : std::optional<std::string>(string_arg(v));
+}
+VALUE new_backend(VALUE k) {
+    return checked([&] { return Backend::create(k,make_intrusive<c10::BackendMeta>()); });
+}
+VALUE clone_backend(VALUE self) {
+    return checked([&] {
+        auto p = Backend::get(self);
+        return Backend::create(backend_class,p->clone(p));
+    });
+}
+VALUE new_names(VALUE k, VALUE array) {
+    return checked([&] {
+        if (!RB_TYPE_P(array,T_ARRAY) || !RARRAY_LEN(array)) throw Mismatch{};
+        std::vector<at::Dimname> names;
+        for (long i=0; i<RARRAY_LEN(array); ++i) {
+            auto name = string_arg(rb_ary_entry(array,i));
+            TORCH_CHECK(at::Dimname::isValidName(name));
+            auto dim = at::Dimname::fromSymbol(Symbol::dimname(name));
+            TORCH_CHECK(std::find(names.begin(),names.end(),dim)==names.end());
+            names.push_back(dim);
+        }
+        return Names::create(k,std::make_unique<at::NamedTensorMeta>(at::NamedTensorMeta::HasNonWildcard,std::move(names)));
+    });
+}
+VALUE names_info(VALUE self) {
+    return checked([&]() -> VALUE {
+        ID id = rb_frame_this_func();
+        auto& p = Names::get(self);
+        return IS(clone) ? Names::create(names_class,p->clone()) : LL2NUM(p->slow_dim());
+    });
+}
+VALUE new_extra(int n,VALUE* a,VALUE k) {
+    rb_check_arity(n,0,5);
+    return checked([&] {
+        if (!n) return Extra::create(k,std::make_unique<ExtraMeta>());
+        if (n==1 && rb_typeddata_is_kind_of(a[0],&Extra::type))
+            return Extra::create(k,std::make_unique<ExtraMeta>(*Extra::get(a[0])));
+        return Extra::create(k,std::make_unique<ExtraMeta>(
+            NIL_P(a[0]) ? nullptr : std::make_unique<SymbolicShapeMeta>(Owned<SymbolicShapeMeta>::get(a[0])),
+            n>1 && !NIL_P(a[1]) ? Names::get(a[1])->clone() : nullptr,
+            n>2 && !NIL_P(a[2]) ? Backend::get(a[2]) : nullptr,
+            n>3 ? message(a[3]) : std::nullopt, n>4 ? message(a[4]) : std::nullopt));
+    });
+}
+VALUE clone_extra(VALUE self) {
+    return checked([&] { return Extra::create(extra_class,Extra::get(self)->clone()); });
+}
+VALUE storage_meta(VALUE self) {
+    return checked([&]() -> VALUE {
+        ID id = rb_frame_this_func();
+        auto& s = store(self);
+        auto p = s.unsafeGetStorageImpl();
+        if (IS(pyobj_slot)) return address(p->pyobj_slot());
+        if (IS(get_extra_meta)) {
+            auto& msg = p->get_extra_meta().custom_data_ptr_error_msg_;
+            return msg ? ruby_string(*msg) : Qnil;
+        }
+        exclusive(s);
+        s.mutable_data_ptr();
+        p->_mutable_data_ptr_no_checks();
+        return Buf::create(ptr,s,true);
+    });
+}
+VALUE replace_deleter(VALUE self,VALUE expected,VALUE replacement) {
+    return checked([&] {
+        auto& b = Buf::get(self);
+        auto d = Deleter::get(replacement);
+        TORCH_CHECK(!b.owner && d==b.data.get_deleter(), "Cannot change allocator");
+        return flag(b.data.compare_exchange_deleter(Deleter::get(expected),d));
+    });
+}
+VALUE tag_buffer(VALUE self,VALUE device) {
+    return checked([&] {
+        auto& b = Buf::get(self);
+        auto d = as_device(device);
+        TORCH_CHECK(!b.owner && d.is_cpu());
+        b.data.unsafe_set_device(d);
+        return Qnil;
+    });
+}
+VALUE metadata(VALUE self,VALUE value) {
+    return checked([&] {
+        ID id = rb_frame_this_func();
+        auto& t = writable(self);
+        if (IS(set_backend_meta)) t.set_backend_meta(NIL_P(value) ? nullptr : Backend::get(value));
+        else if (IS(set_named_tensor_meta)) {
+            TORCH_CHECK(NIL_P(value) || Names::get(value)->slow_dim()==t.dim());
+            t.set_named_tensor_meta(NIL_P(value) ? nullptr : Names::get(value)->clone());
+        } else if (IS(set_autograd_meta)) {
+            TORCH_CHECK(NIL_P(value));
+            t.set_autograd_meta(nullptr);
+        } else if (IS(release_storage_and_set_meta_custom_data_ptr_error_msg_))
+            t.release_storage_and_set_meta_custom_data_ptr_error_msg_(message(value));
+        else if (IS(_change_backend_component_keys)) {
+            auto d = as_device(value);
+            TORCH_CHECK(d.is_cpu());
+            t._change_backend_component_keys(d);
+        } else if (IS(set_custom_sizes_strides) || IS(set_python_custom_sizes_strides)) {
+            auto policy = integer(value);
+            TORCH_CHECK(policy>=0 && policy<=2);
+            auto mode = TensorImpl::SizesStridesPolicy(policy);
+            if (IS(set_custom_sizes_strides)) t.set_custom_sizes_strides(mode);
+            else { TORCH_CHECK(!policy); t.set_python_custom_sizes_strides(mode); }
+        } else if (IS(set_custom_device)) t.set_custom_device(boolean(value));
+        else if (IS(set_custom_layout)) t.set_custom_layout(boolean(value));
+        else {
+            TORCH_CHECK(!boolean(value), "Python interpreter required for activation");
+            if (IS(set_python_custom_device)) t.set_python_custom_device(false);
+            else if (IS(set_python_custom_layout)) t.set_python_custom_layout(false);
+            else t.set_python_dispatch(false);
+        }
+        return Qnil;
+    });
+}
+VALUE backend_info(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto p = Impl::get(self)->get_backend_meta_intrusive_ptr();
+        return p ? Backend::create(backend_class,std::move(p)) : Qnil;
+    });
+}
+VALUE replace_storage(int n,VALUE* a,VALUE self) {
+    ID id = rb_frame_this_func();
+    int count = IS(set_storage_keep_dtype) ? 1 : IS(set_storage_and_dtype) ? 2 : 3;
+    rb_check_arity(n,count,count);
+    return checked([&] {
+        auto& t = writable(self);
+        TORCH_CHECK(t.is_contiguous() && t.storage_offset()==0);
+        auto type = n==1 ? t.dtype() : scalarTypeToTypeMeta(functions::dtype_arg(a[1]));
+        TORCH_CHECK(!isQIntType(typeMetaToScalarType(type)));
+        if (n==3) {
+            auto size = bytes(a[2]);
+            TORCH_CHECK(uint64_t(t.numel())<=size/type.itemsize());
+            t.ShareExternalPointer(Buf::get(a[0]).take(size),type,size);
+        } else {
+            auto s = store(a[0]);
+            TORCH_CHECK(s.device().is_cpu() && uint64_t(t.numel())<=s.nbytes()/type.itemsize());
+            TORCH_CHECK(!t.numel() || s.data());
+            if (n==1) t.set_storage_keep_dtype(s);
+            else t.set_storage_and_dtype(s,type);
+        }
+        return Qnil;
+    });
+}
+VALUE grow(int n,VALUE* a,VALUE self) {
+    ID id = rb_frame_this_func();
+    int count = IS(reserve_space) ? 1 : 2;
+    rb_check_arity(n,count,count);
+    return checked([&] {
+        auto& t = writable(self);
+        auto size = integer(a[0]);
+        TORCH_CHECK(t.dim()>0 && t.is_contiguous() && !t.storage_offset() && t.storage().unique() &&
+                    t.storage().resizable() && size>=0 && size<=INT32_MAX && t.size(0)<=INT32_MAX);
+        int64_t bytes_per_row = t.itemsize();
+        for (int i=1;i<t.dim();++i) {
+            TORCH_CHECK(t.size(i)>0 && t.size(i)<=INT64_MAX/bytes_per_row);
+            bytes_per_row *= t.size(i);
+        }
+        TORCH_CHECK(size+t.size(0)<=INT64_MAX/bytes_per_row/2);
+        if (n==1) t.ReserveSpace(size);
+        else {
+            auto growth = integer(a[1]);
+            TORCH_CHECK(growth>=0 && growth<=100);
+            t.Extend(size,float(growth));
+        }
+        return Qnil;
+    });
+}
+VALUE forward_grad(int n,VALUE* a,VALUE self) {
+    ID id = rb_frame_this_func();
+    int count = IS(_fw_grad) ? 2 : 4;
+    rb_check_arity(n,count,count);
+    return checked([&]() -> VALUE {
+        auto tensor = require_tensor(a[n==2?0:1]);
+        auto& impl = Impl::get(self);
+        TORCH_CHECK(tensor.unsafeGetTensorImpl()==impl.get());
+        auto level = bytes(a[n==2?1:2]);
+        if (n==4) {
+            impl->_set_fw_grad(require_tensor(a[0]),tensor,level,boolean(a[3]));
+            return Qnil;
+        }
+        auto& grad = impl->_fw_grad(level,tensor);
+        return grad.defined() ? wrap_tensor(grad) : Qnil;
+    });
+}
 void register_tensor(VALUE);
 void register_all(VALUE core) {
     CLASS(ptr,"DataPtr",rb_cObject);
@@ -264,6 +473,11 @@ void register_all(VALUE core) {
     sym = rb_const_get(core, rb_intern("SymInt"));
     for (auto p : {&ptr,&allocator,&storage_impl,&deleter,&version,&sym}) rb_global_variable(p);
     FACTORY(core,get_allocator,1,"get_allocator");
+    auto reg = rb_define_class_under(core,"AllocatorRegisterer",rb_cObject);
+    rb_undef_alloc_func(reg);
+    FACTORY(reg,allocator_init,1,"new");
+    FACTORY(core,allocator_set,2,"set_allocator");
+    FACTORY(core,deprecated,0,"warn_deprecated_data_ptr");
     FACTORY(core,make_store,-1,"make_storage_impl");
     FACTORY(core,shared,2,"is_shared_storage_alias");
     METHODS(allocator,allocate,1,"allocate","raw_allocate");
@@ -286,6 +500,31 @@ void register_all(VALUE core) {
     METHODS(storage_impl,storage_write,1,"set_resizable","set_allocator","set_received_cuda","unsafe_set_nbytes",
         "release_data_and_set_meta_custom_data_ptr_error_msg_");
     METHODS(storage_impl,Store::close,0,"close");
+    CLASS(backend_class,"BackendMeta",rb_cObject);
+    CLASS(names_class,"NamedTensorMetaInterface",rb_cObject);
+    CLASS(extra_class,"ExtraMeta",rb_cObject);
+    for (auto p : {&backend_class,&names_class,&extra_class}) rb_global_variable(p);
+    FACTORY(backend_class,new_backend,0,"new");
+    METHODS(backend_class,clone_backend,0,"clone");
+    METHODS(backend_class,Backend::close,0,"close");
+    FACTORY(names_class,new_names,1,"new");
+    METHODS(names_class,names_info,0,"clone","slow_dim");
+    METHODS(names_class,Names::close,0,"close");
+    FACTORY(extra_class,new_extra,-1,"new");
+    METHODS(extra_class,clone_extra,0,"clone");
+    METHODS(extra_class,Extra::close,0,"close");
+    METHODS(storage_impl,storage_meta,0,"pyobj_slot","get_extra_meta","_mutable_data_ptr_no_checks");
+    METHODS(ptr,replace_deleter,2,"compare_exchange_deleter");
+    METHODS(ptr,tag_buffer,1,"unsafe_set_device");
+    VALUE k = implementation::impl_class;
+    METHODS(k,metadata,1,"set_backend_meta","set_named_tensor_meta","set_autograd_meta","_change_backend_component_keys",
+        "release_storage_and_set_meta_custom_data_ptr_error_msg_","set_custom_device","set_custom_layout",
+        "set_python_custom_device","set_python_custom_layout","set_custom_sizes_strides","set_python_custom_sizes_strides",
+        "set_python_dispatch");
+    METHODS(k,backend_info,0,"get_backend_meta_intrusive_ptr");
+    METHODS(k,replace_storage,-1,"set_storage_keep_dtype","set_storage_and_dtype","share_external_pointer");
+    METHODS(k,grow,-1,"reserve_space","extend");
+    METHODS(k,forward_grad,-1,"_fw_grad","_set_fw_grad");
     register_tensor(implementation::impl_class);
 }
 }}
@@ -372,6 +611,7 @@ VALUE tensor_read(VALUE self) {
         if (IS(data)) return address(t.data());
         if (IS(mutable_data)) return address(t.mutable_data());
         if (IS(mutable_float_data)) { TORCH_CHECK(t.dtype()==scalarTypeToTypeMeta(kFloat) && t.is_contiguous() && t.storage_offset()==0 && t.numel()<=INT64_MAX/4); return address(writable(self).mutable_data<float>()); }
+        if (IS(release_resources)) { writable(self).release_resources(); return Impl::close(self); }
         if (IS(free_memory)) { writable(self).FreeMemory(); return Qnil; }
         if (IS(remove_autograd_key)) { writable(self).remove_autograd_key(); return Qnil; }
         if (IS(set_storage_access_should_throw)) { writable(self).set_storage_access_should_throw(); return Qnil; }
@@ -510,7 +750,7 @@ void register_tensor(VALUE k) {
             "generic_storage_offset","_generic_storage_offset");
     METHODS(k,tensor_read,0,"dtype","layout","version_counter","bump_version","unsafe_storage","grad","mutable_grad",
             "sizes_and_strides","get_backend_meta","autograd_meta","named_tensor_meta","pyobj_slot","data","mutable_data","mutable_float_data",
-            "free_memory","remove_autograd_key","set_storage_access_should_throw","data_ptr_impl","data_dtype_initialized",
+            "free_memory","release_resources","remove_autograd_key","set_storage_access_should_throw","data_ptr_impl","data_dtype_initialized",
             "mutable_data_ptr_impl","mutable_data_dtype_initialized");
     METHODS(k,tensor_write,1,"has_compatible_shallow_copy_type","set_requires_grad","set_allow_tensor_metadata_change",
             "set_wrapped_number","_set_neg","_set_conj","_set_zero","shallow_copy_from","raw_mutable_data",

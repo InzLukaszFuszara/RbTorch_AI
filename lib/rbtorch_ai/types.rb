@@ -4,9 +4,14 @@ module RbTorchAI
   # Skalar ATen przekazywany do operatorów liczbowych.
   class Scalar
     # Przyjmuje Integer, Float, Complex, true lub false.
-    def initialize(value = 0)
-      @value = value
-      is_floating_point
+    def initialize(value = 0, move: false)
+      if value.is_a?(Scalar)
+        assign(value, move: move)
+        return
+      end
+
+      @value = concrete(value)
+      @value.is_a?(Integer) && @value >= 2**63 ? to_uint64 : is_floating_point
     end
 
     ##

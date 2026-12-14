@@ -8,15 +8,15 @@ AUDIT = ROOT / "audit"
 SOURCES = ("c10-matches.tsv", "c10-more.tsv", "c10-remaining.tsv")
 
 
-MANIFESTS = ("c10-implemented.tsv", "c10-implemented-2.tsv")
+MANIFESTS = {"c10-implemented.tsv": 500, "c10-implemented-2.tsv": 500, "c10-implemented-3.tsv": 394}
 
 
 def implementations():
-    for name in MANIFESTS:
+    for name, count in MANIFESTS.items():
         with (AUDIT / name).open(encoding="utf-8") as stream:
             entries = list(csv.DictReader(stream, delimiter="\t"))
-        if len(entries) != 500:
-            raise ValueError(f"Expected 500 IDs in {name}")
+        if len(entries) != count:
+            raise ValueError(f"Expected {count} IDs in {name}")
         yield from entries
 
 
@@ -75,14 +75,19 @@ def document(entries):
              "module RbTorchAI", "  # Typy i funkcje natywne c10.", "  module C10"]
     for owner, methods in sorted(groups.items()):
         indent = "      " if owner else "    "
-        if owner:
+        if owner == "PyObjectHolder":
+            lines.extend(["    # Metody dostępne po kompilacji z --enable-python.", "    if defined?(PyObjectHolder)", "      # Uchwyt obiektu Pythona w IValue.", "      class PyObjectHolder"])
+            indent = "        "
+        elif owner:
             kind = "module" if owner in ("ComplexLiterals", "StaticCastWithInterType") else "class"
             lines.extend(["    # Interfejs c10 dla " + owner + ".", f"    {kind} {owner}"])
         for entry, cpp in sorted(methods.items()):
             prefix = "singleton-method" if entry.startswith(".") else "method"
             lines.extend([indent + "##", f"{indent}# :{prefix}: {entry[1:]}", indent + "#",
                           f"{indent}# Odpowiednik {cpp}.", ""])
-        if owner:
+        if owner == "PyObjectHolder":
+            lines[-1:] = ["      end", "    end", ""]
+        elif owner:
             lines[-1:] = ["    end", ""]
     lines[-1:] = ["  end", "end"]
     (ROOT / "lib/rbtorch_ai/implemented.rb").write_text("\n".join(lines) + "\n", encoding="utf-8")

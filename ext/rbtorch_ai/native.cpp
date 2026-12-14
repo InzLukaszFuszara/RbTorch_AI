@@ -14,10 +14,13 @@ namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
 void register_c10(VALUE, VALUE);
+void register_python_values(VALUE);
 namespace descriptors { void register_all(VALUE); }
 namespace buffers { void register_all(VALUE); }
 namespace dispatching { void register_all(VALUE); }
 namespace type_tools { void register_all(VALUE); }
+namespace custom { void register_values(VALUE); }
+namespace support { void register_all(VALUE); }
 namespace diagnostics { void register_all(VALUE); }
 namespace extras { void register_all(VALUE); }
 namespace conversions { void register_all(VALUE); }
@@ -162,6 +165,7 @@ extern "C" void Init_native() {
     register_dictionary(mod);
     register_accelerators(mod, core, tensor_class);
     register_c10(mod, core);
+    register_python_values(core);
     numbers::register_all(core);
     lifetime::register_all(core);
     schemas::register_all(core);
@@ -180,6 +184,8 @@ extern "C" void Init_native() {
     type_tools::register_all(core);
     extras::register_all(core);
     diagnostics::register_all(core);
+    support::register_all(core);
+    custom::register_values(core);
     register_inputs(mod, scalar_class);
     register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });

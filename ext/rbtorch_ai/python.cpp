@@ -1,5 +1,6 @@
 #ifdef RBTORCH_PYTHON
 #include <Python.h>
+#include <torch/csrc/jit/python/python_ivalue.h>
 #include <torch/csrc/autograd/python_variable.h>
 #include <torch/csrc/Device.h>
 #include <torch/csrc/Dtype.h>
@@ -11,6 +12,7 @@
 #include "api.hpp"
 
 namespace rbtorch {
+namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
 namespace python {
 #ifdef RBTORCH_PYTHON
 static VALUE klass;
@@ -113,6 +115,71 @@ VALUE from_python(const std::string& kind, PyObject* obj) {
     }
     throw Mismatch{};
 }
+using Holder = Owned<c10::intrusive_ptr<c10::ivalue::PyObjectHolder>>;
+using Value = Owned<c10::IValue>;
+VALUE holder_class,box_class;
+VALUE make_holder(VALUE k,VALUE value) {
+    return checked([&] {
+        auto object = Owned<Object>::get(value).value;
+        Lock lock;
+        return Holder::create(k,c10::ivalue::ConcretePyObjectHolder::create(py::handle(object)));
+    });
+}
+VALUE holder_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto p = Holder::get(self);
+        auto id = rb_frame_this_func();
+        Lock lock;
+        if (id==rb_intern("get_py_object")) return Owned<Object>::create(klass,Py_NewRef(p->getPyObject()));
+        if (id==rb_intern("to_str")) return ruby_string(p->toStr());
+        if (id==rb_intern("boxed")) return Value::create(box_class,c10::IValue(p));
+        if (id==rb_intern("try_to_infer_type")) {
+            auto result = p->tryToInferType();
+            VALUE arg = result.success() ? value_types::wrap_type(result.type()) : ruby_string(result.reason());
+            auto call = [&] { return rb_class_new_instance(1,&arg,rb_path2class("RbTorchAI::C10::InferredType")); };
+            return protect(call);
+        }
+        auto tensors = p->extractTensors();
+        VALUE items = rb_ary_new();
+        for (auto& t : tensors) rb_ary_push(items,wrap_tensor(t));
+        return items;
+    });
+}
+VALUE convert_holder(int n,VALUE* a,VALUE self) {
+    rb_check_arity(n,1,2);
+    return checked([&] {
+        auto p = Holder::get(self);
+        std::optional<int32_t> count;
+        if (n==2 && !NIL_P(a[1])) {
+            auto size = integer(a[1]);
+            TORCH_CHECK(size>=0 && size<=INT32_MAX);
+            count = size;
+        }
+        auto type = Owned<c10::TypePtr>::get(a[0]);
+        Lock lock;
+        return Value::create(box_class,p->toIValue(type,count));
+    });
+}
+VALUE extract(int n,VALUE* a,VALUE self) {
+    rb_check_arity(n,0,1);
+    return checked([&] {
+        auto& value = Value::get(self);
+        if (!value.isPyObject()) throw Mismatch{};
+        Lock lock;
+        if (rb_frame_this_func()==rb_intern("to_py_object"))
+            return Owned<Object>::create(klass,Py_NewRef(value.toPyObject()));
+        auto p = n && boolean(a[0]) ? std::move(value).toPyObjectHolder() : value.toPyObjectHolder();
+        return Holder::create(holder_class,std::move(p));
+    });
+}
+VALUE interpreter(VALUE self) {
+    return checked([&] {
+        Lock lock;
+        auto obj = Owned<Object>::get(self).value;
+        TORCH_CHECK(!THPVariable_Check(obj),"Store tensors via TensorImpl");
+        return ULL2NUM(reinterpret_cast<uintptr_t>(PyInterpreterState_Get()));
+    });
+}
 #endif
 
 VALUE convert(VALUE, VALUE tag, VALUE value, VALUE export_value) {
@@ -132,6 +199,25 @@ VALUE convert(VALUE, VALUE tag, VALUE value, VALUE export_value) {
 #endif
 }
 } // namespace python
+
+void register_python_values(VALUE core) {
+#ifdef RBTORCH_PYTHON
+    using namespace python;
+    holder_class = rb_define_class_under(core,"PyObjectHolder",rb_cObject);
+    rb_global_variable(&holder_class);
+    rb_undef_alloc_func(holder_class);
+    box_class = rb_const_get(core,rb_intern("IValue"));
+    rb_global_variable(&box_class);
+    rb_define_singleton_method(holder_class,"new",RUBY_METHOD_FUNC(make_holder),1);
+    rb_define_method(holder_class,"close",RUBY_METHOD_FUNC(Holder::close),0);
+    rb_define_method(holder_class,"to_i_value",RUBY_METHOD_FUNC(convert_holder),-1);
+    for (auto name : {"get_py_object","to_str","try_to_infer_type","extract_tensors","boxed"})
+        rb_define_method(holder_class,name,RUBY_METHOD_FUNC(holder_read),0);
+    for (auto name : {"to_py_object","to_py_object_holder"})
+        rb_define_method(box_class,name,RUBY_METHOD_FUNC(python::extract),-1);
+    rb_define_method(python::klass,"interpreter_id",RUBY_METHOD_FUNC(interpreter),0);
+#endif
+}
 
 void register_python(VALUE ns) {
 #ifdef RBTORCH_PYTHON

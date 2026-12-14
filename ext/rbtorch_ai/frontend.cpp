@@ -73,7 +73,7 @@ VALUE storage(VALUE self) {
 }
 
 VALUE storage_alias(VALUE self, VALUE other) {
-    return checked([&] { return flag(Store::get(self).is_alias_of(Store::get(other))); });
+    return checked([&] { TORCH_CHECK(Store::get(self) && Store::get(other), "Undefined storage"); return flag(Store::get(self).is_alias_of(Store::get(other))); });
 }
 
 VALUE tensor_value(VALUE self) {

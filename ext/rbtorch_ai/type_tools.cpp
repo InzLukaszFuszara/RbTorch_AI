@@ -2,6 +2,7 @@
 #include <ATen/core/dispatch/Dispatcher.h>
 #include <ATen/core/dynamic_type.h>
 #include <ATen/core/type_factory.h>
+#include <ATen/core/op_registration/infer_schema.h>
 #include "api.hpp"
 namespace rbtorch {
 namespace functions {
@@ -265,6 +266,69 @@ VALUE arguments(VALUE self){
 VALUE list_type(VALUE,VALUE name,VALUE t){return checked([&]{return wrap_type(ListType::get(string_arg(name),T::get(t)));});}
 VALUE dict_type(VALUE,VALUE name,VALUE key,VALUE t){return checked([&]{return wrap_type(DictType::get(string_arg(name),T::get(key),T::get(t)));});}
 VALUE optional(VALUE,VALUE t){return checked([&]{return wrap_type(OptionalType::get(T::get(t)));});}
+using Env = Owned<TypeEnv>;
+VALUE env_new(VALUE k) { return checked([&] { return Env::create(k); }); }
+VALUE match(VALUE,VALUE formal,VALUE actual,VALUE env) {
+    return checked([&] {
+        auto result = matchTypeVariables(T::get(formal),T::get(actual),Env::get(env));
+        auto reason = result.success() ? Qnil : ruby_string(result.reason());
+        auto call = [&] { return rb_class_new_instance(1,&reason,rb_path2class("RbTorchAI::C10::MatchTypeReturn")); };
+        return protect(call);
+    });
+}
+VALUE evaluate(VALUE,VALUE type,VALUE env) {
+    return checked([&]() -> VALUE {
+        auto result = tryEvalTypeVariables(T::get(type),Env::get(env));
+        return result ? wrap_type(result) : Qnil;
+    });
+}
+VALUE annotation(VALUE self) {
+    bool custom = rb_block_given_p();
+    return checked([&] {
+        auto type = T::get(self);
+        if (!custom) return ruby_string(type->annotation_str());
+        return ruby_string(type->annotation_str([](const Type& t) -> std::optional<std::string> {
+            auto kind = ID2SYM(rb_intern(typeKindToString(t.kind())));
+            auto call = [&] { return rb_yield(kind); };
+            auto replacement = protect(call);
+            if (NIL_P(replacement)) return std::nullopt;
+            return string_arg(replacement);
+        }));
+    });
+}
+VALUE no_any(VALUE,VALUE base,VALUE what,VALUE name,VALUE type) {
+    return checked([&] {
+        checkNoAny(*T::get(base),string_arg(what).c_str(),string_arg(name),T::get(type));
+        return Qnil;
+    });
+}
+VALUE differences(VALUE,VALUE inferred,VALUE specified) {
+    return checked([&]() -> VALUE {
+        auto message = findSchemaDifferences(Owned<FunctionSchema>::get(inferred),Owned<FunctionSchema>::get(specified));
+        return message ? ruby_string(*message) : Qnil;
+    });
+}
+VALUE single_schema(VALUE,VALUE name,VALUE overload) {
+    return checked([&] {
+        auto result = inferFunctionSchemaSingleReturn<at::Tensor(const at::Tensor&)>(string_arg(name),string_arg(overload));
+        return Owned<FunctionSchema>::create(schema,std::move(result));
+    });
+}
+VALUE flattened(VALUE) {
+    return checked([] {
+        using Signature = std::tuple<at::Tensor,at::Tensor>(const at::Tensor&);
+        return Owned<FunctionSchema>::create(schema,inferFunctionSchemaFlattenedReturns<Signature>());
+    });
+}
+VALUE enum_equal(VALUE self,VALUE other) {
+    return checked([&] { return flag(*T::get(self)==*T::get(other)); });
+}
+VALUE named_name(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto t = T::get(self)->expect<NamedType>();
+        return t->name() ? ruby_string(t->name()->qualifiedName()) : Qnil;
+    });
+}
 void register_all(VALUE core) {
     stride=rb_define_class_under(core,"Stride",rb_cObject);
     schema=rb_const_get(core,rb_intern("FunctionSchema"));
@@ -274,6 +338,21 @@ void register_all(VALUE core) {
 #define GET(name) rb_const_get(core,rb_intern(#name))
 #define F(k,f,n,...) for(auto name:{__VA_ARGS__}) rb_define_singleton_method(k,name,RUBY_METHOD_FUNC(f),n)
 #define M(k,f,n,...) for(auto name:{__VA_ARGS__}) rb_define_method(k,name,RUBY_METHOD_FUNC(f),n)
+    auto env = rb_define_class_under(core,"TypeEnv",rb_cObject);
+    rb_undef_alloc_func(env);
+    F(env,env_new,0,"new");
+    F(core,match,3,"match_type_variables");
+    F(core,evaluate,2,"try_eval_type_variables");
+    M(GET(Type),annotation,0,"annotation_str");
+    for (auto k : {GET(StorageType),GET(StringType),GET(SymBoolType),GET(SymIntType),GET(SymFloatType)})
+        M(k,annotation,0,"annotation_str_impl");
+    F(core,no_any,4,"check_no_any");
+    F(core,differences,2,"find_schema_differences");
+    F(core,single_schema,2,"infer_function_schema_single_return");
+    F(core,flattened,0,"infer_function_schema_flattened_returns");
+    for (auto k : {GET(ScalarTypeType),GET(MemoryFormatType),GET(LayoutType)})
+        M(k,enum_equal,1,"equals");
+    M(GET(Type),named_name,0,"qualified_type_name");
     VALUE factory_class=rb_define_class_under(core,"TypeFactoryBase",rb_cObject);
     rb_undef_alloc_func(factory_class);
     F(factory_class,factory,2,"create","create_named","create_tuple","fallback");

@@ -109,8 +109,10 @@ VALUE class_new(int argc, VALUE* args, VALUE) {
         if (!NIL_P(args[0])) name.emplace(string_arg(args[0]));
         auto cu = argc > 1 ? unit(args[1]) : CU{};
         auto unresolved = argc > 4 ? strings(args[4]) : std::vector<std::string>{};
-        return wrap_type(ClassType::create(name, cu, argc > 2 && boolean(args[2]),
+        auto result = wrap_type(ClassType::create(name, cu, argc > 2 && boolean(args[2]),
             argc > 3 ? string_arg(args[3]) : "", std::move(unresolved)));
+        if (cu) rb_iv_set(result, "@compilation_unit", args[1]);
+        return result;
     });
 }
 VALUE attribute(VALUE klass, VALUE kind, VALUE type, VALUE name) {
@@ -344,6 +346,216 @@ VALUE assign(int argc, VALUE* args, VALUE self) {
         return self;
     });
 }
+// Functions are owned by the compilation unit. Never expose a bare Function*.
+using Fn = torch::jit::Function;
+struct Method { CU owner; Fn* function; };
+using F = Owned<Method>;
+VALUE method_class, function_class;
+VALUE wrap_method(const CU& cu, Fn* fn) {
+    if (!fn) return Qnil;
+    TORCH_CHECK(cu, "Expired compilation unit");
+    return F::create(method_class, Method{cu, fn});
+}
+Fn* member(const CU& cu, VALUE value) {
+    auto& method = F::get(value);
+    TORCH_CHECK(cu && method.owner == cu, "Different compilation unit");
+    return method.function;
+}
+VALUE compile(VALUE klass, VALUE source) {
+    return checked([&] {
+        return Unit::create(klass, std::make_shared<torch::jit::CompilationUnit>(string_arg(source)));
+    });
+}
+VALUE lookup_function(VALUE self, VALUE name) {
+    return checked([&] {
+        auto cu = unit(self);
+        return wrap_method(cu, cu->find_function(QualifiedName(string_arg(name))));
+    });
+}
+VALUE method_info(VALUE self) {
+    return checked([&] {
+        auto& m = F::get(self);
+        ID id = rb_frame_this_func();
+        if (IS(name)) return ruby_string(m.function->name());
+        return S::create(schema, m.function->getSchema());
+    });
+}
+VALUE function_new(VALUE klass, VALUE method) {
+    return checked([&] {
+        auto& m = F::get(method);
+        auto type = FunctionType::create(m.function);
+        VALUE result = D::create(klass, TypePtr(type));
+        rb_iv_set(result, "@function", method);
+        return result;
+    });
+}
+VALUE function_info(VALUE self) {
+    return checked([&] {
+        auto t = D::get(self)->expect<FunctionType>();
+        auto method = rb_iv_get(self, "@function");
+        TORCH_CHECK(t->function() == F::get(method).function);
+        return method;
+    });
+}
+VALUE equals(VALUE self, VALUE other) {
+    return checked([&] { return flag(D::get(self)->expect<FunctionType>()->equals(*D::get(other))); });
+}
+VALUE property(const CU& cu, const ClassType::Property& p) {
+    return rb_ary_new_from_args(3, ruby_string(p.name), wrap_method(cu, p.getter), wrap_method(cu, p.setter));
+}
+VALUE members(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto t = D::get(self)->expect<ClassType>();
+        auto cu = t->compilation_unit();
+        ID id = rb_frame_this_func();
+        if (IS(compilation_unit)) return cu ? Unit::create(unit_class, cu) : Qnil;
+        if (IS(properties)) return list(t->properties(), [&](auto& p) { return property(cu, p); });
+        auto& items = IS(methods) ? t->methods() : IS(get_forward_hooks) ? t->getForwardHooks() : t->getForwardPreHooks();
+        return list(items, [&](Fn* f) { return wrap_method(cu, f); });
+    });
+}
+VALUE add_function(VALUE self, VALUE value) {
+    return checked([&] {
+        auto t = D::get(self)->expect<ClassType>();
+        auto fn = member(t->compilation_unit(), value);
+        ID id = rb_frame_this_func();
+        if (IS(add_method)) t->addMethod(fn);
+        else if (IS(add_static_method)) t->addStaticMethod(fn);
+        else if (IS(add_forward_hook)) t->addForwardHook(fn);
+        else t->addForwardPreHook(fn);
+        return Qnil;
+    });
+}
+VALUE add_property(VALUE self, VALUE name, VALUE getter, VALUE setter) {
+    return checked([&] {
+        auto t = D::get(self)->expect<ClassType>();
+        auto cu = t->compilation_unit();
+        t->addProperty(string_arg(name), member(cu, getter), NIL_P(setter) ? nullptr : member(cu, setter));
+        return Qnil;
+    });
+}
+VALUE find_member(VALUE self, VALUE key) {
+    return checked([&]() -> VALUE {
+        auto t = D::get(self)->expect<ClassType>();
+        auto cu = t->compilation_unit();
+        TORCH_CHECK(cu, "Expired compilation unit");
+        ID id = rb_frame_this_func();
+        auto name = string_arg(key);
+        if (IS(get_property)) {
+            auto p = t->getProperty(name);
+            return p ? property(cu, *p) : Qnil;
+        }
+        if (IS(find_hook)) return wrap_method(cu, t->findHook(name));
+        if (IS(get_hook)) return wrap_method(cu, &t->getHook(name));
+        if (IS(find_forward_hook)) return wrap_method(cu, t->findForwardHook(name));
+        if (IS(find_forward_pre_hook)) return wrap_method(cu, t->findForwardPreHook(name));
+        if (IS(find_static_method)) return wrap_method(cu, t->findStaticMethod(name));
+        if (IS(find_method)) return wrap_method(cu, t->findMethod(name));
+        return wrap_method(cu, &t->getMethod(name));
+    });
+}
+VALUE check_hook(VALUE self, VALUE pos, VALUE signature) {
+    return checked([&] {
+        auto t = D::get(self)->expect<ClassType>();
+        TORCH_CHECK(t->compilation_unit());
+        ID id = rb_frame_this_func();
+        auto& s = S::get(signature);
+        if (IS(check_forward_hook_schema)) t->checkForwardHookSchema(index(pos,t->getForwardHooks().size()), s);
+        else t->checkForwardPreHookSchema(index(pos,t->getForwardPreHooks().size()), s);
+        return Qnil;
+    });
+}
+VALUE refine(VALUE self, VALUE values) {
+    return checked([&] {
+        auto t = D::get(self)->expect<ClassType>();
+        TORCH_CHECK(RB_TYPE_P(values,T_ARRAY) && size_t(RARRAY_LEN(values)) == t->numAttributes());
+        std::vector<TypePtr> types;
+        for (long i=0; i<RARRAY_LEN(values); ++i) {
+            auto v = D::get(rb_ary_entry(values,i));
+            TORCH_CHECK(v->isSubtypeOf(*t->getAttribute(i)));
+            types.push_back(v);
+        }
+        return wrap_type(t->refine(types));
+    });
+}
+VALUE remove_member(VALUE self, VALUE key) {
+    return checked([&] {
+        auto t = D::get(self)->expect<ClassType>();
+        auto name = string_arg(key);
+        ID id = rb_frame_this_func();
+        if (IS(unsafe_remove_method)) {
+            TORCH_CHECK(t->compilation_unit() && t->findMethod(name));
+            t->unsafeRemoveMethod(name);
+        } else if (IS(unsafe_remove_constant)) {
+            TORCH_CHECK(t->hasConstant(name));
+            t->unsafeRemoveConstant(name);
+        } else {
+            TORCH_CHECK(t->hasAttribute(name));
+            t->unsafeRemoveAttribute(name);
+        }
+        return Qnil;
+    });
+}
+VALUE change_type(VALUE self, VALUE key, VALUE type) {
+    return checked([&] {
+        auto t = D::get(self)->expect<ClassType>();
+        auto name = string_arg(key);
+        TORCH_CHECK(t->hasAttribute(name));
+        t->unsafeChangeAttributeType(name,D::get(type));
+        return Qnil;
+    });
+}
+VALUE object_unit(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto& p = O::get(self);
+        ID id = rb_frame_this_func();
+        if (IS(unsafe_make_weak_compilation_ref)) {
+            TORCH_CHECK(!p->is_weak_compilation_ref() && p->compilation_unit());
+            p->unsafe_make_weak_compilation_ref();
+            return Qnil;
+        }
+        auto cu = p->compilation_unit();
+        return cu ? Unit::create(unit_class,cu) : Qnil;
+    });
+}
+VALUE remove_slot(VALUE self, VALUE key) {
+    return checked([&] {
+        auto& p = O::get(self);
+        ID id = rb_frame_this_func();
+        if (IS(unsafe_remove_slot)) p->unsafeRemoveSlot(index(key,p->slots().size()));
+        else {
+            auto name = string_arg(key);
+            TORCH_CHECK(p->type()->getAttributeSlot(name) < p->slots().size());
+            p->unsafeRemoveAttr(name);
+        }
+        return Qnil;
+    });
+}
+using Memo = Owned<IValue::HashIdentityIValueMap>;
+VALUE memo_new(VALUE k) { return checked([&] { return Memo::create(k); }); }
+VALUE object_copy(int n, VALUE* args, VALUE self) {
+    rb_check_arity(n,0,2);
+    return checked([&] {
+        std::optional<Device> device;
+        if (n && !NIL_P(args[0])) device = as_device(args[0]);
+        auto& p = O::get(self);
+        return O::create(obj, n==2 ? p->deepcopy(Memo::get(args[1]),device) : p->deepcopy(device));
+    });
+}
+VALUE schema_string(VALUE self) {
+    return checked([&] { return ruby_string(c10::toString(S::get(self))); });
+}
+VALUE check_sort(VALUE,VALUE type) {
+    return checked([&] {
+        auto t = D::get(type)->expect<ClassType>();
+        auto cu = t->compilation_unit();
+        TORCH_CHECK(cu,"Expired compilation unit");
+        std::stringstream reason;
+        auto fn = checkObjectSortSchema(t,reason);
+        TORCH_CHECK(fn,reason.str());
+        return wrap_method(cu,fn);
+    });
+}
 void register_all(VALUE core) {
 #define GET(name) rb_const_get(core, rb_intern(name))
 #define CLASS(k, name) k = rb_define_class_under(core, name, rb_cObject); rb_undef_alloc_func(k)
@@ -357,6 +569,7 @@ void register_all(VALUE core) {
     CLASS(either_class, "WeakOrStrongTypePtr");
     for (auto addr : {&unit_class, &both_class, &weak_class}) rb_global_variable(addr);
     FACTORY(unit_class, "new", new_unit, 0);
+    FACTORY(core, "check_object_sort_schema", check_sort, 1);
     FACTORY(both_class, "new", unit_ref, -1);
     FACTORY(weak_class, "new", type_ref, 2);
     FACTORY(strong_class, "new", type_ref, 2);
@@ -372,6 +585,33 @@ void register_all(VALUE core) {
     schema = GET("FunctionSchema");
     for (auto addr : {&attr,&obj,&holder,&box,&schema}) rb_global_variable(addr);
     VALUE cls = GET("ClassType"), iface = GET("InterfaceType"), en = GET("EnumType");
+    CLASS(method_class,"JitFunction");
+    rb_global_variable(&method_class);
+    function_class = rb_define_class_under(core,"FunctionType",GET("Type"));
+    rb_global_variable(&function_class);
+    rb_undef_alloc_func(function_class);
+    VALUE memo;
+    CLASS(memo,"IdentityMemo");
+    FACTORY(memo,"new",memo_new,0);
+    FACTORY(unit_class,"compile",compile,1);
+    METHODS(unit_class,lookup_function,1,"find_function");
+    METHODS(method_class,method_info,0,"name","schema");
+    FACTORY(function_class,"create",function_new,1);
+    METHODS(function_class,function_info,0,"function");
+    METHODS(function_class,equals,1,"equals");
+    METHODS(cls,members,0,"methods","get_forward_hooks","get_forward_pre_hooks","properties","compilation_unit");
+    METHODS(cls,add_function,1,"add_method","add_static_method","add_forward_hook","add_forward_pre_hook");
+    METHODS(cls,add_property,3,"add_property");
+    METHODS(cls,find_member,1,"get_property","get_hook","find_hook","find_method","get_method",
+            "find_forward_hook","find_forward_pre_hook","find_static_method");
+    METHODS(cls,check_hook,2,"check_forward_hook_schema","check_forward_pre_hook_schema");
+    METHODS(cls,refine,1,"refine");
+    METHODS(cls,change_type,2,"unsafe_change_attribute_type");
+    METHODS(cls,remove_member,1,"unsafe_remove_method","unsafe_remove_constant","unsafe_remove_attribute");
+    METHODS(obj,object_unit,0,"compilation_unit","unsafe_make_weak_compilation_ref");
+    METHODS(obj,remove_slot,1,"unsafe_remove_attr","unsafe_remove_slot");
+    METHODS(obj,object_copy,-1,"deepcopy");
+    METHODS(schema,schema_string,0,"to_s");
     FACTORY(cls, "create", class_new, -1);
     FACTORY(attr, "new", attribute, 3);
     METHODS(attr, attr_read, 0, "get_kind", "get_type", "get_name");

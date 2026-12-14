@@ -4684,15 +4684,15 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 ### 1.3 — Typy c10 i pamięć
 
-[926 mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
+[1250 mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
 Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
-[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 3207 kandydatów i 431 propozycji. Każda z 3638 sygnatur ma przypisaną nazwę.
-[Zestaw 1000 identyfikatorów](audit/c10-matches.tsv) obejmuje 898 kandydatów z metodą w gemie
-oraz 102 zaprojektowane nazwy. Propozycje nie są wliczane do liczby kandydatów.
-[Drugi zestaw 1000 identyfikatorów](audit/c10-more.tsv) obejmuje 443 dopasowania do metod natywnych,
-373 do adapterów Ruby i 184 propozycje. Kilka przeciążeń może wskazywać tę samą metodę.
-[Ostatnie 368 sygnatur](audit/c10-remaining.tsv) obejmuje 140 dopasowań natywnych, 83 adaptery i 145 propozycji.
-Wśród 71 destruktorów 40 ma odpowiednik w zarządzaniu czasem życia obiektu w Ruby. Pozostałe wymagają weryfikacji własności.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 3601 kandydatów i 37 propozycji. Każda z 3638 sygnatur ma przypisaną nazwę.
+[Zestaw 1000 identyfikatorów](audit/c10-matches.tsv) obejmuje 995 kandydatów z metodą w gemie
+oraz 5 zaprojektowanych nazw. Propozycje nie są wliczane do liczby kandydatów.
+[Drugi zestaw 1000 identyfikatorów](audit/c10-more.tsv) obejmuje 527 dopasowań do metod natywnych,
+459 do adapterów Ruby i 14 propozycji. Kilka przeciążeń może wskazywać tę samą metodę.
+[Ostatnie 368 sygnatur](audit/c10-remaining.tsv) obejmuje 220 dopasowań natywnych, 130 adapterów i 18 propozycji.
+Wśród 71 destruktorów 65 ma odpowiednik w zarządzaniu czasem życia obiektu w Ruby. Pozostałe wymagają weryfikacji własności.
 Wiersz tabeli oznacza deklarację w inwentarzu. Specjalizacje szablonu mogą mieć identyczny zapis typu.
 Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sygnatury typów i kolekcji](audit/value-types.tsv) oraz [82 sygnatury metadanych i kluczy](audit/tensor-impl.tsv), w tym jedną z ATen.
 [Konstruktory](audit/constructors.tsv) zawierają 8 dopasowań dla Scalar, ArrayRef i OptionalArrayRef.
@@ -4702,6 +4702,8 @@ Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sy
 - [x] Udostępnić [kolejne 500 sygnatur](audit/c10-implemented-2.tsv) przez 379 metod Ruby.
   Zakres obejmuje pamięć CPU, metadane TensorImpl, wywołania ze stosem IValue, typy i diagnostykę.
   379 wpisów wskazuje powiązania natywne, 121 wskazuje adaptery.
+- [x] Dodać [394 dopasowania](audit/c10-implemented-3.tsv) przez 322 metody Ruby, w tym 248 wpisów natywnych i 146 adapterów.
+- [ ] Zrealizować [37 otwartych propozycji](audit/c10-open.tsv) i zweryfikować zgodność zachowania przeciążeń z LibTorch.
 - [x] Przypisać nazwy Ruby wszystkim 3638 sygnaturom c10 w inwentarzu 1.3.
 - [x] Udostępnić statystyki alokatora, CRC64, kontrolę przepełnień i diagnostykę podtypów.
 - [x] Porównać 282 przeciążenia operatorów z wynikami C++ na CPU.
