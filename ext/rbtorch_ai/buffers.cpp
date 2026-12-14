@@ -463,9 +463,89 @@ VALUE forward_grad(int n,VALUE* a,VALUE self) {
         return grad.defined() ? wrap_tensor(grad) : Qnil;
     });
 }
+using Context = Owned<InefficientStdFunctionContext>;
+using Placement = Owned<PlacementDeleteContext>;
+
+// Only native deleters may run on allocator threads.
+VALUE context_new(VALUE klass, VALUE source) {
+    return checked([&] {
+        if (rb_typeddata_is_kind_of(source,&Context::type))
+            return Context::create(klass,std::move(Context::get(source)));
+        auto& b = Buf::get(source);
+        auto data = std::make_shared<DataPtr>(b.take(b.size));
+        return Context::create(klass,data->get(),[data](void*) { data->clear(); });
+    });
+}
+VALUE context_move(VALUE self,VALUE other) {
+    return checked([&] {
+        auto& target = Context::get(self);
+        auto& source = Context::get(other);
+        if (self != other) {
+            target.~InefficientStdFunctionContext();
+            new (&target) InefficientStdFunctionContext(std::move(source));
+        }
+        return self;
+    });
+}
+void destroy_bytes(void*,size_t) {} // uint8_t has a trivial destructor.
+VALUE placement_new(VALUE klass, VALUE source) {
+    return checked([&] {
+        auto& b = Buf::get(source);
+        auto size = b.size;
+        return Placement::create(klass,b.take(size),destroy_bytes,size);
+    });
+}
+template<bool placement> VALUE context_ptr(VALUE,VALUE source) {
+    return checked([&] {
+        auto& b = Buf::get(source);
+        auto size = b.size;
+        auto raw = b.take(size);
+        if constexpr (placement)
+            return Buf::create(ptr,PlacementDeleteContext::makeDataPtr(std::move(raw),destroy_bytes,size,kCPU),size);
+        auto data = std::make_shared<DataPtr>(std::move(raw));
+        return Buf::create(ptr,InefficientStdFunctionContext::makeDataPtr(
+            data->get(),[data](void*) { data->clear(); },kCPU),size);
+    });
+}
+VALUE reset_ptr(VALUE self,VALUE value) {
+    return checked([&] {
+        auto& b = Buf::get(self);
+        TORCH_CHECK(!b.owner && NIL_P(value),"Only null reset of standalone buffers is supported");
+        bool done = b.write().unsafe_reset_data_and_ctx(nullptr);
+        if (done) b.size = 0;
+        return done ? Qtrue : Qfalse;
+    });
+}
+VALUE size_check(VALUE) {
+    return C10_TensorImpl_Size_Check_Dummy_Class<>::check_sizes() ? Qtrue : Qfalse;
+}
+VALUE borrow_tag(VALUE klass) {
+    return checked([&] { return Owned<Storage::unsafe_borrow_t>::create(klass); });
+}
+VALUE gathered(VALUE klass) {
+    return checked([&] { return Owned<GatheredContext>::create(klass); });
+}
 void register_tensor(VALUE);
 void register_all(VALUE core) {
     CLASS(ptr,"DataPtr",rb_cObject);
+    VALUE context, placement, gathered_class;
+    CLASS(context,"InefficientStdFunctionContext",rb_cObject);
+    CLASS(placement,"PlacementDeleteContext",rb_cObject);
+    CLASS(gathered_class,"GatheredContext",rb_cObject);
+    FACTORY(context,context_new,1,"new");
+    FACTORY(placement,placement_new,1,"new");
+    FACTORY(gathered_class,gathered,0,"new");
+    FACTORY(context,context_ptr<false>,1,"make_data_ptr");
+    FACTORY(placement,context_ptr<true>,1,"make_data_ptr");
+    METHODS(context,context_move,1,"assign");
+    METHODS(context,Context::close,0,"close");
+    METHODS(placement,Placement::close,0,"close");
+    METHODS(gathered_class,Owned<GatheredContext>::close,0,"close");
+    METHODS(ptr,reset_ptr,1,"unsafe_reset_data_and_ctx");
+    FACTORY(core,size_check,0,"check_tensor_impl_sizes");
+    auto tag = rb_define_class_under(storage_class,"UnsafeBorrowT",rb_cObject);
+    rb_undef_alloc_func(tag);
+    FACTORY(tag,borrow_tag,0,"new");
     CLASS(allocator,"Allocator",rb_cObject);
     CLASS(deleter,"Deleter",rb_cObject);
     CLASS(storage_impl,"StorageImpl",storage_class);

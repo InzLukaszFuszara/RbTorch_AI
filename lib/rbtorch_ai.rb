@@ -175,3 +175,4 @@ end
 require_relative 'rbtorch_ai/completion'
 require_relative 'rbtorch_ai/runtime_adapters'
 require_relative 'rbtorch_ai/notifications'
+require_relative 'rbtorch_ai/registration_listener'

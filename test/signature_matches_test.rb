@@ -2,6 +2,7 @@
 
 require 'minitest/autorun'
 require 'rbtorch_ai'
+require_relative 'c10_profile'
 
 # Sprawdza obecność metod dla każdego ID. Semantykę sprawdza utilities_test.
 class SignatureMatchesTest < Minitest::Test
@@ -12,6 +13,7 @@ class SignatureMatchesTest < Minitest::Test
     records.each do |row|
       id, _, _, path, status = row
       next if status == 'proposed'
+      next if C10Profile.optional?(path)
 
       assert registered?(path), "#{id} #{path}"
     end

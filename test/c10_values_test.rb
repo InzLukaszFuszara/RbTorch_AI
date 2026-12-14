@@ -2,6 +2,7 @@
 
 require 'minitest/autorun'
 require 'rbtorch_ai'
+require_relative 'c10_profile'
 
 # Wartości c10 oraz konwersje zagnieżdżone.
 class C10ValuesTest < Minitest::Test
@@ -11,7 +12,10 @@ class C10ValuesTest < Minitest::Test
 
   def test_mapping
     File.readlines(File.expand_path('../audit/c10-1.3.tsv', __dir__), chomp: true).drop(1).each do |row|
-      owner, separator, method = row.split("\t").last.split(/([.#])/, 2)
+      path = row.split("\t").last
+      next if C10Profile.optional?(path)
+
+      owner, separator, method = path.split(/([.#])/, 2)
       klass = Object.const_get(owner)
       assert separator == '.' ? klass.respond_to?(method) : klass.method_defined?(method), row
     end

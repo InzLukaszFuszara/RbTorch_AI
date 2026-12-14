@@ -244,6 +244,14 @@ VALUE transfer_ptr(VALUE klass, VALUE v) {
         return Owned<Strong>::create(klass,std::move(ptr));
     });
 }
+// The stack cell outlives the adapted pointer. Only an owning IValue copy escapes.
+VALUE stack_cell(VALUE,VALUE value) {
+    return checked([&] {
+        Cell local(Owned<IValue>::get(value));
+        auto borrowed = Strong::unsafe_adapt_non_heap_allocated(&local,1);
+        return Owned<IValue>::create(box,borrowed->value);
+    });
+}
 void register_all(VALUE core) {
     debug_class = rb_define_class_under(core, "DebugInfoBase", rb_cObject);
     rb_global_variable(&debug_class);
@@ -257,6 +265,7 @@ void register_all(VALUE core) {
     for (auto key : {"_peek", "_pop", "get", "_force_current_debug_info"})
         rb_define_singleton_method(info, key, RUBY_METHOD_FUNC(debug_read), 1);
     strong = rb_define_class_under(core, "IntrusivePtr", rb_cObject);
+    rb_define_singleton_method(strong,"unsafe_adapt_non_heap_allocated",RUBY_METHOD_FUNC(stack_cell),1);
     weak = rb_define_class_under(core, "WeakIntrusivePtr", rb_cObject);
     box = rb_const_get(core, rb_intern("IValue"));
     boolean_class = rb_const_get(core, rb_intern("SymBool"));

@@ -165,10 +165,10 @@ extern "C" void Init_native() {
     register_dictionary(mod);
     register_accelerators(mod, core, tensor_class);
     register_c10(mod, core);
-    register_python_values(core);
     numbers::register_all(core);
     lifetime::register_all(core);
     schemas::register_all(core);
+    register_python_values(core);
     for (auto name : {"to_layout", "to_scalar_type", "to_memory_format", "to_q_scheme"})
         rb_define_method(rb_const_get(core, rb_intern("IValue")), name, RUBY_METHOD_FUNC(enum_value), 0);
     value_types::register_all(core);

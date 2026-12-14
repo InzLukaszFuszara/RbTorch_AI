@@ -3,7 +3,7 @@
 #include "api.hpp"
 
 namespace rbtorch {
-namespace utilities { uint64_t unsigned_word(VALUE); }
+c10::Scalar concrete_scalar(VALUE);
 c10::Stream stream_value(VALUE);
 VALUE wrap_stream_as(c10::Stream, VALUE);
 extern VALUE device_class, scalar_class;
@@ -605,9 +605,7 @@ VALUE sym_binary(VALUE self, VALUE other) {
 
 VALUE scalar_read(VALUE self) {
     return checked([&]() -> VALUE {
-        auto raw = rb_iv_get(self,"@value");
-        auto s = RB_TYPE_P(raw,T_BIGNUM) && RBIGNUM_POSITIVE_P(raw) ?
-            c10::Scalar(utilities::unsigned_word(raw)) : argument(self, c10::NumberType::get()).toScalar();
+        auto s = concrete_scalar(self);
         if (rb_frame_this_func() == rb_intern("data_ptr")) {
             auto holder = rb_iv_get(self,"@scalar_storage");
             if (NIL_P(holder)) {

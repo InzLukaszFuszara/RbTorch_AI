@@ -8,7 +8,7 @@ AUDIT = ROOT / "audit"
 SOURCES = ("c10-matches.tsv", "c10-more.tsv", "c10-remaining.tsv")
 
 
-MANIFESTS = {"c10-implemented.tsv": 500, "c10-implemented-2.tsv": 500, "c10-implemented-3.tsv": 394}
+MANIFESTS = {"c10-implemented.tsv": 500, "c10-implemented-2.tsv": 500, "c10-implemented-3.tsv": 394, "c10-implemented-4.tsv": 37}
 
 
 def implementations():
@@ -67,6 +67,11 @@ def document(entries):
         separator = "#" if "#" in path else "."
         owner, method = path.split(separator)
         groups[owner][separator + method] = row["cpp"]
+    groups[""][".log_message_fatal"] = "c10::LogMessageFatal. UWAGA! Kończy proces. Używać wyłącznie w osobnym procesie"
+    groups[""][".set_storage_impl_create"] = "c10::SetStorageImplCreate. Rejestracja PrivateUse1 jest globalna i jednorazowa"
+    groups[""][".set_stack_trace_fetcher"] = "c10::SetStackTraceFetcher. Tryby lazy i string zmieniają ustawienie całego procesu"
+    groups["Dispatcher"]["#close"] = "zamknięcia uchwytu Ruby bez niszczenia singletonu LibTorch"
+    groups["RegistrationSubscription"]["#drain"] = "odczytu kolejki zdarzeń OpRegistrationListener"
     groups["CompilationUnit"][".new"] = "torch::jit::CompilationUnit"
     groups["ComplexFloat"].update({"#real": "c10::complex<float>::real", "#imag": "c10::complex<float>::imag"})
     groups["Float4E2M1FNX2"]["#val_"] = "c10::Float4_e2m1fn_x2::val_"
@@ -78,6 +83,9 @@ def document(entries):
         if owner == "PyObjectHolder":
             lines.extend(["    # Metody dostępne po kompilacji z --enable-python.", "    if defined?(PyObjectHolder)", "      # Uchwyt obiektu Pythona w IValue.", "      class PyObjectHolder"])
             indent = "        "
+        elif owner == "Storage::UnsafeBorrowT":
+            lines.extend(["    class Storage", "      # Znacznik pożyczonego magazynu.", "      class UnsafeBorrowT"])
+            indent = "        "
         elif owner:
             kind = "module" if owner in ("ComplexLiterals", "StaticCastWithInterType") else "class"
             lines.extend(["    # Interfejs c10 dla " + owner + ".", f"    {kind} {owner}"])
@@ -85,7 +93,7 @@ def document(entries):
             prefix = "singleton-method" if entry.startswith(".") else "method"
             lines.extend([indent + "##", f"{indent}# :{prefix}: {entry[1:]}", indent + "#",
                           f"{indent}# Odpowiednik {cpp}.", ""])
-        if owner == "PyObjectHolder":
+        if owner in ("PyObjectHolder", "Storage::UnsafeBorrowT"):
             lines[-1:] = ["      end", "    end", ""]
         elif owner:
             lines[-1:] = ["    end", ""]

@@ -729,5 +729,34 @@ end
 Kontynuacje wymagają zakończenia przez ten sam obiekt Ruby. Obsługa ostrzeżeń
 i logowania z Ruby działa w bieżącym wątku. Wątki robocze LibTorch zachowują
 własne mechanizmy obsługi. PyObjectHolder wymaga kompilacji z `--enable-python`.
-[Zakres 394 dopasowań](audit/c10-implemented-3.tsv) i [37 otwartych propozycji](audit/c10-open.tsv)
+[Zakres 394 dopasowań](audit/c10-implemented-3.tsv) i [ostatnich 37 dopasowań](audit/c10-implemented-4.tsv)
 opisują stan prac nad 1.3.
+
+### Nasłuch rejestru operatorów
+
+```ruby
+require 'rbtorch_ai'
+
+c10 = RbTorchAI::C10
+listener = c10::OpRegistrationListener.new do |event, handle|
+  puts event if handle.operator_name.get_namespace == 'example'
+end
+subscription = c10::Dispatcher.singleton.add_registration_listener(listener)
+begin
+  subscription.poll
+ensure
+  subscription.close
+  listener.close
+end
+```
+
+Pierwszy odczyt uwzględnia istniejące operatory. Kolejne wywołania `poll`
+opróżniają natywną kolejkę pod blokadą interpretera. Po wyrejestrowaniu
+operatora można odczytać jego nazwę. `Dispatcher#close` unieważnia bieżący
+uchwyt Ruby. Kolejne `Dispatcher.singleton` zwraca nowy uchwyt.
+
+Konteksty pamięci przejmują samodzielny bufor CPU i korzystają z natywnej
+funkcji zwalniającej. `RRefInterface.new` tworzy lokalny opis właściciela.
+Nie nawiązuje połączenia RPC. `set_storage_impl_create` rejestruje jednorazowo
+fabrykę PrivateUse1, a `set_stack_trace_fetcher` zmienia ustawienie procesu.
+**Wywołanie `log_message_fatal` kończy proces.** Testuj je w osobnym procesie.

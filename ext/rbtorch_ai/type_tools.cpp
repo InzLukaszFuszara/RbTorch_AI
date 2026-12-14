@@ -329,6 +329,47 @@ VALUE named_name(VALUE self) {
         return t->name() ? ruby_string(t->name()->qualifiedName()) : Qnil;
     });
 }
+// standardizeVectorForUnion is not exported by the 2.8 shared library.
+// Use exported type operations in the order used by aten/core/union_type.cpp.
+void flatten(const TypePtr& t,std::vector<TypePtr>& types) {
+    if (t->kind()==TypeKind::OptionalType) {
+        flatten(t->expect<OptionalType>()->getElementType(),types);
+        types.push_back(NoneType::get());
+    } else if (t->kind()==TypeKind::UnionType) {
+        for (auto& inner : t->containedTypes()) flatten(inner,types);
+    } else if (t->kind()==TypeKind::NumberType) {
+        types.insert(types.end(),{IntType::get(),FloatType::get(),ComplexType::get()});
+    } else types.push_back(t);
+}
+VALUE standardize(int n,VALUE* a,VALUE) {
+    rb_check_arity(n,1,2);
+    VALUE dest = a[n-1];
+    rb_check_type(a[0],T_ARRAY);
+    rb_check_type(dest,T_ARRAY);
+    rb_check_frozen(dest);
+    return checked([&] {
+        std::vector<TypePtr> types;
+        if (n==2) for (long i=0;i<RARRAY_LEN(dest);++i) types.push_back(T::get(rb_ary_entry(dest,i)));
+        for (long i=0;i<RARRAY_LEN(a[0]);++i) flatten(T::get(rb_ary_entry(a[0],i)),types);
+        for (size_t i=types.size();i-- > 1;) {
+            for (size_t j=i;j-- > 0;) {
+                if (types[i]->isSubtypeOf(*NoneType::get()) != types[j]->isSubtypeOf(*NoneType::get())) continue;
+                if (auto common = unifyTypes(types[i],types[j],false)) {
+                    types[j] = *common;
+                    types[i] = types.back();
+                    types.pop_back();
+                    break;
+                }
+            }
+        }
+        std::sort(types.begin(),types.end(),[](auto& x,auto& y) {
+            return x->kind()==y->kind() ? x->str()<y->str() : x->kind()<y->kind();
+        });
+        auto out = rb_ary_new();
+        for (auto& type : types) rb_ary_push(out,wrap_type(type));
+        return rb_ary_replace(dest,out);
+    });
+}
 void register_all(VALUE core) {
     stride=rb_define_class_under(core,"Stride",rb_cObject);
     schema=rb_const_get(core,rb_intern("FunctionSchema"));
@@ -337,6 +378,7 @@ void register_all(VALUE core) {
     rb_undef_alloc_func(stride);
 #define GET(name) rb_const_get(core,rb_intern(#name))
 #define F(k,f,n,...) for(auto name:{__VA_ARGS__}) rb_define_singleton_method(k,name,RUBY_METHOD_FUNC(f),n)
+    F(core,standardize,-1,"standardize_vector_for_union");
 #define M(k,f,n,...) for(auto name:{__VA_ARGS__}) rb_define_method(k,name,RUBY_METHOD_FUNC(f),n)
     auto env = rb_define_class_under(core,"TypeEnv",rb_cObject);
     rb_undef_alloc_func(env);

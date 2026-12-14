@@ -2,6 +2,7 @@
 
 require 'minitest/autorun'
 require 'rbtorch_ai'
+require_relative 'c10_profile'
 
 # Ostatnia partia deklaracji inwentarza 1.3.
 class RemainingMatchesTest < Minitest::Test
@@ -26,6 +27,7 @@ class RemainingMatchesTest < Minitest::Test
       id, path, status, binding = row.values_at(0, 3, 4, 5)
       assert_equal binding == 'proposed' ? 'proposed' : 'candidate', status, id
       next unless status == 'candidate'
+      next if C10Profile.optional?(path)
 
       name, sep, method = path.partition(/[.#]/)
       owner = Object.const_get(name)

@@ -67,3 +67,15 @@ if __name__ == "__main__":
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(["id", "cpp", "type", "profiles", "ruby_candidates", "status"])
         writer.writerows(data)
+
+    # Keep explanations only for declarations that are still open.
+    pending = {row[0] for row in data if row[-1] == "proposed"}
+    reasons = {row["id"]: row["remaining"] for row in rows("c10-open.tsv")}
+    if pending - reasons.keys():
+        raise ValueError(f"Missing proposal notes: {sorted(pending - reasons.keys())}")
+    with (AUDIT / "c10-open.tsv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(["id", "cpp", "type", "ruby", "remaining"])
+        for uid, cpp, sig, _, target, status in data:
+            if status == "proposed":
+                writer.writerow([uid, cpp, sig, target, reasons[uid]])

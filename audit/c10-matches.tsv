@@ -842,7 +842,7 @@ cb6aac7dfd041590e33b	c10::Storage::set_nbytes	void (c10::SymInt) const	RbTorchAI
 fd869640b60b27bff3ee	c10::GeneratorImpl::graphsafe_set_state	void (const c10::intrusive_ptr<c10::GeneratorImpl> &)	RbTorchAI::C10::GeneratorImpl#graphsafe_set_state	candidate	at::Generator; graphsafe support depends on device
 b062af1bc4600bf2a223	c10::GeneratorImpl::key_set	DispatchKeySet () const	RbTorchAI::C10::GeneratorImpl#key_set	candidate	at::Generator; graphsafe support depends on device
 1c2ccfa6dfd5f8807e21	c10::GeneratorImpl::pyobj	PyObject *() const noexcept	RbTorchAI::C10::GeneratorImpl#pyobj	candidate	at::Generator; graphsafe support depends on device
-4c17a61326fb27412eb7	c10::GeneratorImpl::set_pyobj	void (PyObject *) noexcept	RbTorchAI::C10::GeneratorImpl#set_pyobj	proposed	design only
+4c17a61326fb27412eb7	c10::GeneratorImpl::set_pyobj	void (PyObject *) noexcept	RbTorchAI::C10::GeneratorImpl#set_pyobj	candidate	--enable-python; matching THPGenerator only
 6ce0a88d639dba8ad9b0	c10::DispatchKeySet::DispatchKeySet	void (BackendComponent)	RbTorchAI::C10::DispatchKeySet.from_backend	candidate	LibTorch
 8dd8ffaa4ae4602c7a6c	c10::DispatchKeySet::DispatchKeySet	void (Full)	RbTorchAI::C10::DispatchKeySet.full	candidate	LibTorch
 29437593190598313a45	c10::DispatchKeySet::DispatchKeySet	void (FullAfter, DispatchKey)	RbTorchAI::C10::DispatchKeySet.full_after	candidate	LibTorch
@@ -962,11 +962,11 @@ e6778ecd604494926ffc	c10::FunctionSchema::getAliasTypeSetContainedTypes	std::opt
 e0e39fdf1b15aece32d5	c10::FunctionSchema::may_alias	bool (const SchemaArgument &, const SchemaArgument &) const	RbTorchAI::C10::FunctionSchema#may_alias	candidate	CPU tensors for explicit dispatch; IValue stacks
 5217782477924059a259	c10::FunctionSchema::may_contain_alias	bool (const SchemaArgument &, const SchemaArgument &, bool) const	RbTorchAI::C10::FunctionSchema#may_contain_alias	candidate	CPU tensors for explicit dispatch; IValue stacks
 d6e7edf625009f081a8d	c10::FunctionSchema::setAliasAnalysis	void (AliasAnalysisKind)	RbTorchAI::C10::FunctionSchema#set_alias_analysis	candidate	CPU tensors for explicit dispatch; IValue stacks
-78cf0dcb952c85905901	c10::Dispatcher::addRegistrationListener	RegistrationHandleRAII (std::unique_ptr<OpRegistrationListener>)	RbTorchAI::C10::Dispatcher#add_registration_listener	proposed	design only
+78cf0dcb952c85905901	c10::Dispatcher::addRegistrationListener	RegistrationHandleRAII (std::unique_ptr<OpRegistrationListener>)	RbTorchAI::C10::Dispatcher#add_registration_listener	candidate	explicit poll under GVL, includes initial registrations
 079a5fe928f5d041ebf8	c10::Dispatcher::call	Return (const TypedOperatorHandle<Return (Args...)> &, Args...) const	RbTorchAI::C10::Dispatcher#call	candidate	IValue stack
 df8c92c686bd6af54f80	c10::Dispatcher::callBoxed	void (const OperatorHandle &, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed	candidate	IValue stack
 4ec907bc27fd053b873d	c10::Dispatcher::callBoxedForDispatchKey	void (const OperatorHandle &, DispatchKey, Stack *) const	RbTorchAI::C10::Dispatcher#call_boxed_for_dispatch_key	candidate	IValue stack
-ae2996acee80823cfc6b	c10::Dispatcher::callWithDispatchKeySlowPath	Return (const TypedOperatorHandle<Return (Args...)> &, at::StepCallbacks &, DispatchKeySet, const KernelFunction &, Args...)	RbTorchAI::C10::Dispatcher#call_with_dispatch_key_slow_path	proposed	design only
+ae2996acee80823cfc6b	c10::Dispatcher::callWithDispatchKeySlowPath	Return (const TypedOperatorHandle<Return (Args...)> &, at::StepCallbacks &, DispatchKeySet, const KernelFunction &, Args...)	RbTorchAI::C10::Dispatcher#call_with_dispatch_key_slow_path	candidate	CPU strided unary Tensor -> Tensor, no gradients
 ae1607fe3f28ca05ee7a	c10::Dispatcher::checkInvariants	void () const	RbTorchAI::C10::Dispatcher#check_invariants	candidate	LibTorch
 2a68f845e90a746f9502	c10::Dispatcher::findDanglingImpls	std::vector<OperatorHandle> () const	RbTorchAI::C10::Dispatcher#find_dangling_impls	candidate	LibTorch
 d0540387439cef50b482	c10::Dispatcher::getPyStub	std::optional<std::pair<const char *, const char *>> (OperatorName)	RbTorchAI::C10::Dispatcher#get_py_stub	candidate	LibTorch
@@ -988,7 +988,7 @@ b97396211403561ae949	c10::Dispatcher::waitForImpl	void (const OperatorName &, st
 1d8a8d3a27848ea76e02	c10::OperatorHandle::callBoxed	void (Stack *) const	RbTorchAI::C10::OperatorHandle#call_boxed	candidate	CPU tensors for explicit dispatch; IValue stacks
 6a488c2065bf3f3ee267	c10::OperatorHandle::callBoxedForDispatchKey	void (DispatchKey, Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_for_dispatch_key	candidate	CPU tensors for explicit dispatch; IValue stacks
 b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	RbTorchAI::C10::OperatorHandle#check_invariants	candidate	CPU tensors for explicit dispatch; IValue stacks
-446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	RbTorchAI::C10::OperatorHandle#get_python_op	proposed	design only
+446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	RbTorchAI::C10::OperatorHandle#get_python_op	candidate	--enable-python; current interpreter; native Python callback
 c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	RbTorchAI::C10::OperatorHandle#get_tags	candidate	CPU tensors for explicit dispatch; IValue stacks
 0702d56f1e9a5d7e84a4	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	candidate	CPU tensors for explicit dispatch; IValue stacks
 c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#!=	candidate	CPU tensors for explicit dispatch; IValue stacks
@@ -996,6 +996,6 @@ c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle 
 e237b6943bf18424f754	c10::OperatorHandle::operator=	OperatorHandle &(const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle#assign	candidate	CPU tensors for explicit dispatch; IValue stacks
 9cd763980431904907bd	c10::OperatorHandle::operator==	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#==	candidate	CPU tensors for explicit dispatch; IValue stacks
 d0da357cdfab6f16c178	c10::OperatorHandle::redispatchBoxed	void (DispatchKeySet, Stack *) const	RbTorchAI::C10::OperatorHandle#redispatch_boxed	candidate	CPU tensors for explicit dispatch; IValue stacks
-837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	proposed	design only
+837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	candidate	--enable-python; current interpreter; native Python callback
 e1976ec26df079f81147	c10::OperatorHandle::typed	TypedOperatorHandle<FuncType> () const	RbTorchAI::C10::OperatorHandle#typed	candidate	boxed IValue
 4585f0019b92cf0ad251	c10::KernelFunction::KernelFunction	void ()	RbTorchAI::C10::KernelFunction.new	candidate	LibTorch

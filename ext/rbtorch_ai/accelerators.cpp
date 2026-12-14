@@ -8,6 +8,7 @@
 #include <ATen/cuda/CUDAContextLight.h>
 #include <c10/cuda/CUDAStream.h>
 #include <c10/cuda/CUDAFunctions.h>
+#include <c10/cuda/CUDACachingAllocator.h>
 #endif
 #ifdef RBTORCH_XPU
 #include <c10/xpu/XPUStream.h>
@@ -302,7 +303,20 @@ VALUE streams(int argc, VALUE* argv, VALUE mod) {
 }
 } // namespace accelerators
 
+#ifdef RBTORCH_CUDA
+VALUE cuda_callbacks(VALUE) {
+    return checked([] {
+        VALUE keys = rb_ary_new();
+        for (auto& key : c10::FreeCudaMemoryCallbacksRegistry()->Keys())
+            rb_ary_push(keys,rb_str_new_cstr(key.c_str()));
+        return keys;
+    });
+}
+#endif
 void register_accelerators(VALUE mod, VALUE core, VALUE tensors) {
+#ifdef RBTORCH_CUDA
+    rb_define_singleton_method(core,"free_cuda_memory_callbacks_registry",RUBY_METHOD_FUNC(cuda_callbacks),0);
+#endif
     using namespace accelerators;
     auto cuda = rb_define_module_under(mod, "Cuda");
     auto xpu = rb_define_module_under(mod, "Xpu");

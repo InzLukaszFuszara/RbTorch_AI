@@ -340,7 +340,7 @@ ae5bccb0662133504819	c10::BoxedKernel::makeAmbiguousAutogradOther	BoxedKernel ()
 130b8fd3d5ab26730e85	c10::BoxedKernel::makeFromFunction	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_from_function	candidate	adapter	CppFunction at registration; unboxed Tensor -> Tensor
 3225444e16989dd6c9ec	c10::BoxedKernel::makeFromFunctor	BoxedKernel (std::unique_ptr<KernelFunctor>)	RbTorchAI::C10::BoxedKernel.make_from_functor	candidate	adapter	CppFunction at registration; unboxed Tensor -> Tensor
 be783fe52e3cc27ee71c	c10::BoxedKernel::makeNamedNotSupported	BoxedKernel ()	RbTorchAI::C10::BoxedKernel.make_named_not_supported	candidate	native	LibTorch
-ce0181f1df186ed25326	c10::C10_TensorImpl_Size_Check_Dummy_Class::check_sizes	bool ()	RbTorchAI::C10::C10_TensorImpl_Size_Check_Dummy_Class#check_sizes	proposed	proposed	member
+ce0181f1df186ed25326	c10::C10_TensorImpl_Size_Check_Dummy_Class::check_sizes	bool ()	RbTorchAI::C10.check_tensor_impl_sizes	candidate	native	constexpr check for the current ABI
 106713f2352510ff90c4	c10::Capsule::Capsule	void (c10::intrusive_ptr<torch::CustomClassHolder>)	RbTorchAI::C10::Capsule.new	candidate	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
 c1af81d1aa1c8a2e69ec	c10::ClassAttribute::ClassAttribute	void (AttributeKind, TypePtr, std::string)	RbTorchAI::C10::ClassAttribute.new	candidate	native	descriptors.cpp
 72033fb6b7a4a10d7e38	c10::ClassAttribute::getKind	AttributeKind () const	RbTorchAI::C10::ClassAttribute#get_kind	candidate	native	descriptors.cpp
@@ -452,8 +452,8 @@ f1c2a60739e2a0c4dbbc	c10::IValue::CompAliasedIValues::operator()	bool (const IVa
 6abd41be0c3f771fe03c	c10::IValue::HashAliasedIValue::hashTensor	size_t (const at::Tensor &) const	RbTorchAI::C10::IValue#hash_tensor	candidate	native	LibTorch CPU
 6d6843c6687ffa5da7f6	c10::IValue::HashAliasedIValue::operator()	size_t (const IValue &) const	RbTorchAI::C10::IValue#hash_alias	candidate	native	LibTorch CPU
 2e2bf08cbf48f35eec4d	c10::IValue::HashIdentityIValue::operator()	size_t (const IValue &) const	RbTorchAI::C10::IValue#hash_identity	candidate	native	LibTorch CPU
-276c79ba094e2105ade3	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (InefficientStdFunctionContext &&) noexcept	RbTorchAI::C10::InefficientStdFunctionContext.new	proposed	proposed	member
-e4d32452d23289a21f39	c10::InefficientStdFunctionContext::operator=	InefficientStdFunctionContext &(InefficientStdFunctionContext &&)	RbTorchAI::C10::InefficientStdFunctionContext#assign	proposed	proposed	member
+276c79ba094e2105ade3	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (InefficientStdFunctionContext &&) noexcept	RbTorchAI::C10::InefficientStdFunctionContext.new	candidate	native	move CPU DataPtr; native deleter only
+e4d32452d23289a21f39	c10::InefficientStdFunctionContext::operator=	InefficientStdFunctionContext &(InefficientStdFunctionContext &&)	RbTorchAI::C10::InefficientStdFunctionContext#assign	candidate	native	move CPU DataPtr; native deleter only
 14eeeaefcc4718ee74ab	c10::InferredType::InferredType	void (TypePtr)	RbTorchAI::C10::InferredType.new	candidate	adapter	ownership.rb
 e0503adb92216e938f97	c10::InferredType::InferredType	void (std::string)	RbTorchAI::C10::InferredType.new	candidate	adapter	ownership.rb
 aea5453a92c2f791321f	c10::InferredType::reason	const std::string &() const	RbTorchAI::C10::InferredType#reason	candidate	adapter	ownership.rb
@@ -542,10 +542,10 @@ e1314bb4330427b83994	c10::MaybeOwnedTraitsGenericImpl::debugBorrowIsValid	bool (
 ab0cabae1ff76adc25e0	c10::MemoryReportingInfoBase::reportOutOfMemory	void (int64_t, size_t, size_t, Device)	RbTorchAI::C10::MemoryReportingInfoBase#report_out_of_memory	candidate	adapter	Ruby specialization; profiler uses null address; capsule holds tensor
 8aab8da00554a34a6924	c10::NamedTensorMetaInterface::clone	std::unique_ptr<NamedTensorMetaInterface> () const	RbTorchAI::C10::NamedTensorMetaInterface#clone	candidate	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
 6fe9a67405ac676a20f3	c10::NamedTensorMetaInterface::slow_dim	int64_t () const	RbTorchAI::C10::NamedTensorMetaInterface#slow_dim	candidate	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
-71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	RbTorchAI::C10::NamedType.new	proposed	proposed	member
+71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	RbTorchAI::C10::NamedType.new	candidate	adapter	ClassType specialization
 e2e26ee1e4cc238254f6	c10::NamedType::name	const std::optional<QualifiedName> &() const	RbTorchAI::C10::Type#qualified_type_name	candidate	native	NamedType only
-bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	proposed	proposed	member
-787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	proposed	proposed	member
+bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	candidate	adapter	queued events; explicit poll on Ruby thread
+787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	candidate	adapter	queued events; explicit poll on Ruby thread
 abdadecf6e93da22a8fd	c10::OperatorNameView::OperatorNameView	void (std::string_view, std::string_view)	RbTorchAI::C10::OperatorNameView.new	candidate	adapter	Ruby
 3ae1b5e0c80ae508424e	c10::OperatorNameView::parse	OperatorNameView (std::string_view)	RbTorchAI::C10::OperatorNameView.parse	candidate	adapter	Ruby
 5882fff82d2d5655608f	c10::OptimisticLazy::OptimisticLazy<T>	void ()	RbTorchAI::C10::OptimisticLazy.new	candidate	adapter	synchronization.rb
@@ -561,14 +561,14 @@ d7d12607e21414d8de06	c10::OptionalArrayRef::OptionalArrayRef<T>	void (const T &)
 0bf99b07880f87f1ae4a	c10::OptionalArrayRef::OptionalArrayRef<T>	void (std::in_place_t, std::initializer_list<U>, Args &&...)	RbTorchAI::C10::OptionalArrayRef.in_place	candidate	adapter	array offsets
 c2e81f93ce7dd17f9e32	c10::OptionalType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::OptionalType#create_with_contained	candidate	adapter	Type#with_contained; matching arity
 98c78a8d1856169e7090	c10::OptionalType::get	TypePtr (TypePtr)	RbTorchAI::C10::OptionalType.get	candidate	native	LibTorch
-2008b32f87b3858e4647	c10::PlacementDeleteContext::PlacementDeleteContext	void (DataPtr &&, PlacementDtor, size_t)	RbTorchAI::C10::PlacementDeleteContext.new	proposed	proposed	member
-01b55791d977c0d761f7	c10::PlacementDeleteContext::makeDataPtr	DataPtr (DataPtr &&, PlacementDtor, size_t, Device)	RbTorchAI::C10::PlacementDeleteContext#make_data_ptr	proposed	proposed	member
+2008b32f87b3858e4647	c10::PlacementDeleteContext::PlacementDeleteContext	void (DataPtr &&, PlacementDtor, size_t)	RbTorchAI::C10::PlacementDeleteContext.new	candidate	native	move CPU DataPtr; trivial uint8 destructor
+01b55791d977c0d761f7	c10::PlacementDeleteContext::makeDataPtr	DataPtr (DataPtr &&, PlacementDtor, size_t, Device)	RbTorchAI::C10::PlacementDeleteContext.make_data_ptr	candidate	native	move CPU DataPtr; trivial uint8 destructor
 e8de0c9751676835377b	c10::PrecomputedLazyValue::PrecomputedLazyValue<T>	void (T)	RbTorchAI::C10::PrecomputedLazyValue.new	candidate	adapter	synchronization.rb
 b9f35b37315203694174	c10::PrecomputedLazyValue::get	const T &() const	RbTorchAI::C10::PrecomputedLazyValue#get	candidate	adapter	synchronization.rb
 5de1579114220c9dd0f7	c10::PrintSequence	void (std::ostream &, Iter, Iter)	RbTorchAI::C10.print_sequence	candidate	native	CPU, supported primitive types
 f2a5e9227f71b3ca65c5	c10::PyHandleCache::PyHandleCache	void ()	RbTorchAI::C10::PyHandleCache.new	candidate	adapter	--enable-python; Ruby retained handle; one interpreter
-7e4cb072ef6f5f3bb56d	c10::RRefInterface::RRefInterface	void ()	RbTorchAI::C10::RRefInterface.new	proposed	proposed	member
-5128df25b43941df3edf	c10::RRefInterface::RRefInterface	void () noexcept	RbTorchAI::C10::RRefInterface.new	proposed	proposed	member
+7e4cb072ef6f5f3bb56d	c10::RRefInterface::RRefInterface	void ()	RbTorchAI::C10::RRefInterface.new	candidate	native	local owner descriptor; no RPC transport
+5128df25b43941df3edf	c10::RRefInterface::RRefInterface	void () noexcept	RbTorchAI::C10::RRefInterface.new	candidate	native	local owner descriptor; no RPC transport
 43ef7bc0a09d12a89629	c10::RRefInterface::confirmedByOwner	bool () const	RbTorchAI::C10::RRefInterface#confirmed_by_owner	candidate	native	existing native RPC reference only
 eb9209438864d662f354	c10::RRefInterface::isOwner	bool () const	RbTorchAI::C10::RRefInterface#is_owner	candidate	native	existing native RPC reference only
 df9154c58aa3ef40e38b	c10::RRefInterface::owner	worker_id_t () const	RbTorchAI::C10::RRefInterface#owner	candidate	native	existing native RPC reference only
@@ -630,9 +630,9 @@ b14de536a5fc930b20b5	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeT
 defb693404e64a336cb3	c10::SchemaArgument::SchemaArgument	void (SchemaArgType, size_t)	RbTorchAI::C10::SchemaArgument.new	candidate	native	LibTorch
 636999af81808cd201a7	c10::SchemaArgument::operator==	bool (const SchemaArgument &) const	RbTorchAI::C10::SchemaArgument#==	candidate	native	LibTorch
 61fa60d3dd4c4232f510	c10::SetGlobalRank	void (int64_t)	RbTorchAI::C10.set_global_rank	candidate	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
-48424317d39614966b24	c10::SetStackTraceFetcher	void (std::function< ::c10::Backtrace ()>)	RbTorchAI::C10.set_stack_trace_fetcher	proposed	proposed	free function
-b445697f4d74a007f918	c10::SetStackTraceFetcher	void (std::function<std::string ()>)	RbTorchAI::C10.set_stack_trace_fetcher	proposed	proposed	free function
-5f3eef506fd5aa088443	c10::SetStorageImplCreate	void (DeviceType, StorageImplCreateHelper)	RbTorchAI::C10.set_storage_impl_create	proposed	proposed	free function
+48424317d39614966b24	c10::SetStackTraceFetcher	void (std::function< ::c10::Backtrace ()>)	RbTorchAI::C10.set_stack_trace_fetcher	candidate	native	native lazy or string mode; process-wide
+b445697f4d74a007f918	c10::SetStackTraceFetcher	void (std::function<std::string ()>)	RbTorchAI::C10.set_stack_trace_fetcher	candidate	native	native lazy or string mode; process-wide
+5f3eef506fd5aa088443	c10::SetStorageImplCreate	void (DeviceType, StorageImplCreateHelper)	RbTorchAI::C10.set_storage_impl_create	candidate	native	PrivateUse1 standard storage only; one-time process registration
 3306f6bf95eb2ab5e9c0	c10::SetUsageMessage	void (const std::string &)	RbTorchAI::C10.set_usage_message	candidate	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
 4ddfbc25be2b5d952d0f	c10::ShowLogInfoToStderr	void ()	RbTorchAI::C10.show_log_info_to_stderr	candidate	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
 d99ff24e5ac350de86bd	c10::SingletonTypePtr::SingletonTypePtr<T>	void (std::shared_ptr<T>)	RbTorchAI::C10::SingletonTypePtr.new	candidate	adapter	ownership.rb
@@ -750,7 +750,7 @@ bda9541318b77b8d9ac3	c10::convert	To (From)	RbTorchAI::C10.convert	candidate	nat
 995447b6030fae983ec5	c10::dispatch_trace_nesting_decr	void ()	RbTorchAI::C10.dispatch_trace_nesting_decr	candidate	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
 80e2aa2acffc3f28dfb3	c10::dispatch_trace_nesting_incr	void ()	RbTorchAI::C10.dispatch_trace_nesting_incr	candidate	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
 2b3037f386abf0a85079	c10::dispatch_trace_nesting_value	int64_t ()	RbTorchAI::C10.dispatch_trace_nesting_value	candidate	native	CPU; inferred Tensor -> Tensor or tensor pair; metadata as pairs; null caller
-bd258dfd5dcd5d0f027d	c10::domain_prefix	const std::string &()	RbTorchAI::C10.domain_prefix	proposed	proposed	free function
+bd258dfd5dcd5d0f027d	c10::domain_prefix	const std::string &()	RbTorchAI::C10.domain_prefix	candidate	adapter	derived from Symbol.domainString for aten
 8487e82f9f5c0188d6be	c10::dtype	TensorOptions ()	RbTorchAI::C10.dtype_meta	candidate	native	float32 default, uint64, complex<double> or TypeMeta
 ac73be6187f3b58d7990	c10::dtype	TensorOptions (caffe2::TypeMeta)	RbTorchAI::C10.dtype_meta	candidate	native	float32 default, uint64, complex<double> or TypeMeta
 267496f9a05d348d26d4	c10::dtype_or_default	caffe2::TypeMeta (std::optional<caffe2::TypeMeta>)	RbTorchAI::C10.dtype_meta_or_default	candidate	native	float32 default, uint64, complex<double> or TypeMeta

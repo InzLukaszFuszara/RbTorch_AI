@@ -1,5 +1,7 @@
 #ifdef RBTORCH_PYTHON
 #include <Python.h>
+#include <torch/csrc/PyInterpreter.h>
+#include <ATen/core/dispatch/Dispatcher.h>
 #include <torch/csrc/jit/python/python_ivalue.h>
 #include <torch/csrc/autograd/python_variable.h>
 #include <torch/csrc/Device.h>
@@ -13,6 +15,9 @@
 
 namespace rbtorch {
 namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
+#ifdef RBTORCH_PYTHON
+namespace schemas { c10::OperatorHandle resolve(VALUE); }
+#endif
 namespace python {
 #ifdef RBTORCH_PYTHON
 static VALUE klass;
@@ -172,6 +177,38 @@ VALUE extract(int n,VALUE* a,VALUE self) {
         return Holder::create(holder_class,std::move(p));
     });
 }
+VALUE python_op(VALUE self) {
+    return checked([&] {
+        auto op = schemas::resolve(self);
+        Lock lock;
+        // LibTorch owns the cache and resolves the overload via getPythonOp.
+        auto obj = torch::detail::getTorchApiFunction(op).ptr();
+        TORCH_CHECK(obj && obj != Py_None,"No Python operator");
+        return Owned<Object>::create(klass,Py_NewRef(obj));
+    });
+}
+VALUE report_callback(VALUE self,VALUE value) {
+    return checked([&] {
+        auto op = schemas::resolve(self);
+        Lock lock;
+        auto fn = Owned<Object>::get(value).value;
+        TORCH_CHECK(PyCallable_Check(fn),"Expected a Python callable");
+        auto safe = std::make_unique<c10::SafePyObject>(Py_NewRef(fn),getPyInterpreter());
+        op.setReportErrorCallback_(std::move(safe));
+        return Qnil;
+    });
+}
+VALUE generator_object(VALUE self,VALUE value) {
+    return checked([&] {
+        auto& g = Owned<at::Generator>::get(self);
+        auto obj = Owned<Object>::get(value).value;
+        Lock lock;
+        TORCH_CHECK(THPGenerator_Check(obj)==1 && THPGenerator_Unwrap(obj)==g,"Different generator");
+        TORCH_CHECK(!g.pyobj() || g.pyobj()==obj);
+        g.set_pyobj(obj);
+        return Qnil;
+    });
+}
 VALUE interpreter(VALUE self) {
     return checked([&] {
         Lock lock;
@@ -203,6 +240,10 @@ VALUE convert(VALUE, VALUE tag, VALUE value, VALUE export_value) {
 void register_python_values(VALUE core) {
 #ifdef RBTORCH_PYTHON
     using namespace python;
+    auto op = rb_const_get(core,rb_intern("OperatorHandle"));
+    rb_define_method(op,"get_python_op",RUBY_METHOD_FUNC(python_op),0);
+    rb_define_method(op,"set_report_error_callback_",RUBY_METHOD_FUNC(report_callback),1);
+    rb_define_method(generator_class,"set_pyobj",RUBY_METHOD_FUNC(generator_object),1);
     holder_class = rb_define_class_under(core,"PyObjectHolder",rb_cObject);
     rb_global_variable(&holder_class);
     rb_undef_alloc_func(holder_class);

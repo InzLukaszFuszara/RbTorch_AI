@@ -68,9 +68,22 @@ VALUE set_index(VALUE self, VALUE value) {
     });
 }
 
+namespace utilities { uint64_t unsigned_word(VALUE); }
+
+// NumberType uses a signed IValue payload. Preserve the Scalar uint64 tag.
+c10::Scalar concrete_scalar(VALUE self) {
+    auto raw = rb_iv_get(self, "@value");
+    if (RB_TYPE_P(raw, T_BIGNUM) && RBIGNUM_POSITIVE_P(raw))
+        return c10::Scalar(utilities::unsigned_word(raw));
+    return argument(raw, c10::NumberType::get()).toScalar();
+}
+
 VALUE scalar_equal(VALUE self, VALUE other) {
     return checked([&] {
-        auto left = argument(rb_iv_get(self, "@value"), c10::NumberType::get()).toScalar();
+        auto left = concrete_scalar(self);
+        auto raw = rb_obj_is_kind_of(other, scalar_class) ? rb_iv_get(other, "@value") : other;
+        if (RB_TYPE_P(raw, T_BIGNUM) && RBIGNUM_POSITIVE_P(raw))
+            return left.equal(utilities::unsigned_word(raw)) ? Qtrue : Qfalse;
         auto right = argument(other, c10::NumberType::get());
         TORCH_CHECK(!left.isSymbolic(), "Expected concrete Scalar");
         bool same;
@@ -87,7 +100,7 @@ VALUE scalar_test(int argc, VALUE* argv, VALUE self) {
     bool integral = rb_frame_this_func() == rb_intern("is_integral");
     rb_check_arity(argc, 0, integral ? 1 : 0);
     return checked([&] {
-        auto scalar = argument(rb_iv_get(self, "@value"), c10::NumberType::get()).toScalar();
+        auto scalar = concrete_scalar(self);
         bool result = integral ? scalar.isIntegral(argc ? boolean(argv[0]) : true)
                                : scalar.isFloatingPoint();
         return result ? Qtrue : Qfalse;

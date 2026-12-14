@@ -154,7 +154,7 @@ ae5bccb0662133504819	c10::BoxedKernel::makeAmbiguousAutogradOther	BoxedKernel ()
 be783fe52e3cc27ee71c	c10::BoxedKernel::makeNamedNotSupported	BoxedKernel ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::BoxedKernel.make_named_not_supported	candidate
 74210abe6b7b3a5653a7	c10::C10FlagParser::success	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::C10FlagParser#success	candidate
 c51e46bf3da09973333f	c10::C10FlagsRegistry	::c10::Registry<std::string, std::unique_ptr<C10FlagParser>, const std::string &> *()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.c10_flags_registry	candidate
-ce0181f1df186ed25326	c10::C10_TensorImpl_Size_Check_Dummy_Class::check_sizes	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::C10_TensorImpl_Size_Check_Dummy_Class#check_sizes	proposed
+ce0181f1df186ed25326	c10::C10_TensorImpl_Size_Check_Dummy_Class::check_sizes	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.check_tensor_impl_sizes	candidate
 2846d2c2dcaa9bed2850	c10::CachingAllocator::DurationStat::increase	void (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::CachingAllocator::DurationStat#increase	candidate
 527df85e29f47e70524b	c10::CachingAllocator::DurationStat::reset_accumulated	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::CachingAllocator::DurationStat#reset_accumulated	candidate
 b457ee365624b098ec27	c10::CachingAllocator::DurationStat::reset_peak	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::CachingAllocator::DurationStat#reset_peak	candidate
@@ -258,7 +258,7 @@ fa27b13c79db6af2bc80	c10::DataPtr::get_deleter	DeleterFnPtr () const	cpu,windows
 65a8041ceef39c1ebf51	c10::DataPtr::operator bool	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DataPtr#to_bool	candidate
 c8f18fefebca23b806e1	c10::DataPtr::operator->	void *() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DataPtr#get	candidate
 6c106ced43106dc2174e	c10::DataPtr::release_context	void *()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DataPtr#release_context	candidate
-64990658943b485f5809	c10::DataPtr::unsafe_reset_data_and_ctx	bool (void *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DataPtr#unsafe_reset_data_and_ctx	proposed
+64990658943b485f5809	c10::DataPtr::unsafe_reset_data_and_ctx	bool (void *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DataPtr#unsafe_reset_data_and_ctx	candidate
 757a067af0ea82979b73	c10::DataPtr::unsafe_set_device	void (Device)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DataPtr#unsafe_set_device	candidate
 aa918e3fa2a4ed246ca5	c10::DebugInfoBase::DebugInfoBase	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DebugInfoBase.new	candidate
 33bb3d68d5632401d914	c10::DebugInfoBase::~DebugInfoBase	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DebugInfoBase#close	candidate
@@ -389,11 +389,11 @@ e346f472fb08930b9d50	c10::DispatchKeySet::raw_repr	uint64_t () const	cpu,windows
 3080f6d02d1b84a1a733	c10::DispatchKeySet::remove_backend	DispatchKeySet (BackendComponent) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DispatchKeySet#remove_backend	candidate
 74fce4f4ad7501a32ff1	c10::DispatchTraceNestingGuard::DispatchTraceNestingGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DispatchTraceNestingGuard.new	candidate
 68b5bcbb27985eacefe4	c10::DispatchTraceNestingGuard::~DispatchTraceNestingGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DispatchTraceNestingGuard#close	candidate
-78cf0dcb952c85905901	c10::Dispatcher::addRegistrationListener	RegistrationHandleRAII (std::unique_ptr<OpRegistrationListener>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#add_registration_listener	proposed
+78cf0dcb952c85905901	c10::Dispatcher::addRegistrationListener	RegistrationHandleRAII (std::unique_ptr<OpRegistrationListener>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#add_registration_listener	candidate
 079a5fe928f5d041ebf8	c10::Dispatcher::call	Return (const TypedOperatorHandle<Return (Args...)> &, Args...) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#call	candidate
 df8c92c686bd6af54f80	c10::Dispatcher::callBoxed	void (const OperatorHandle &, Stack *) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#call_boxed	candidate
 4ec907bc27fd053b873d	c10::Dispatcher::callBoxedForDispatchKey	void (const OperatorHandle &, DispatchKey, Stack *) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#call_boxed_for_dispatch_key	candidate
-ae2996acee80823cfc6b	c10::Dispatcher::callWithDispatchKeySlowPath	Return (const TypedOperatorHandle<Return (Args...)> &, at::StepCallbacks &, DispatchKeySet, const KernelFunction &, Args...)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#call_with_dispatch_key_slow_path	proposed
+ae2996acee80823cfc6b	c10::Dispatcher::callWithDispatchKeySlowPath	Return (const TypedOperatorHandle<Return (Args...)> &, at::StepCallbacks &, DispatchKeySet, const KernelFunction &, Args...)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#call_with_dispatch_key_slow_path	candidate
 ae1607fe3f28ca05ee7a	c10::Dispatcher::checkInvariants	void () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#check_invariants	candidate
 2a68f845e90a746f9502	c10::Dispatcher::findDanglingImpls	std::vector<OperatorHandle> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#find_dangling_impls	candidate
 71dc5aae877de333999d	c10::Dispatcher::findOp	std::optional<OperatorHandle> (const OperatorName &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#find_op	candidate
@@ -417,7 +417,7 @@ f9d04adb1112815cd9e1	c10::Dispatcher::registerName	RegistrationHandleRAII (Opera
 ad42c1cedb83ca135a88	c10::Dispatcher::throwIfHasPythonModule	void (OperatorName)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#throw_if_has_python_module	candidate
 233b2c8ef7acfc0c76c1	c10::Dispatcher::waitForDef	void (const FunctionSchema &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#wait_for_def	candidate
 b97396211403561ae949	c10::Dispatcher::waitForImpl	void (const OperatorName &, std::optional<DispatchKey>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#wait_for_impl	candidate
-2b794b4a4b3d69bd65ed	c10::Dispatcher::~Dispatcher	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#close	proposed
+2b794b4a4b3d69bd65ed	c10::Dispatcher::~Dispatcher	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Dispatcher#close	candidate
 1497ab1c15c025745d73	c10::DynamicType::Arguments::Arguments	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DynamicArguments.new	candidate
 84e40d199273ad585b04	c10::DynamicType::Arguments::Arguments	void (c10::ArrayRef<TypePtr>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DynamicArguments.new	candidate
 ad2286abe490b5be2f82	c10::DynamicType::Arguments::Arguments	void (const std::vector<std::string_view> &, c10::ArrayRef<TypePtr>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::DynamicArguments.new	candidate
@@ -626,7 +626,7 @@ cee042caa723b06a2dc0	c10::Float8_e8m0fnu::from_bits	from_bits_t ()	cpu,windows,c
 d95a2d9043a325cd9539	c10::FloatType::get	FloatTypePtr ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FloatType.get	candidate
 ac8637abdd79e48247fa	c10::FloatType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FloatType#is_subtype_of_ext	candidate
 fe6aea5488c3a4ed8546	c10::FloatType::str	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FloatType#str	candidate
-0032667225fdb6e1f66d	c10::FreeCudaMemoryCallbacksRegistry	::c10::Registry<std::string, std::unique_ptr<FreeMemoryCallback>> *()	cuda	RbTorchAI::C10.free_cuda_memory_callbacks_registry	proposed
+0032667225fdb6e1f66d	c10::FreeCudaMemoryCallbacksRegistry	::c10::Registry<std::string, std::unique_ptr<FreeMemoryCallback>> *()	cuda	RbTorchAI::C10.free_cuda_memory_callbacks_registry	candidate
 8dd2008240aa0b4d3fcc	c10::FreeMemoryCallback::Execute	bool ()	cuda	RbTorchAI::C10::FreeMemoryCallback#execute	candidate
 4aebf7b0c9f022a82e71	c10::FreeMemoryCallback::~FreeMemoryCallback	void ()	cuda	RbTorchAI::C10::FreeMemoryCallback#close	candidate
 d3dd7762bf2f6451aac0	c10::FunctionSchema::FunctionSchema	void (Symbol, std::string, std::vector<Argument>, std::vector<Argument>, bool, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FunctionSchema.new	candidate
@@ -701,7 +701,7 @@ eec872bd0e35d470fb52	c10::FutureType::create	FutureTypePtr (TypePtr)	cpu,windows
 ac13755641771926195e	c10::FutureType::createWithContained	TypePtr (std::vector<TypePtr>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FutureType#create_with_contained	candidate
 520d6008881c0209b533	c10::FutureType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FutureType#is_subtype_of_ext	candidate
 b72cc9db22982a8264b8	c10::FutureType::str	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FutureType#str	candidate
-0991497d5cbdccad07a7	c10::GatheredContext::~GatheredContext	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::GatheredContext#close	proposed
+0991497d5cbdccad07a7	c10::GatheredContext::~GatheredContext	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::GatheredContext#close	candidate
 4c8fcfeafb6b7f5fae6a	c10::GeneratorImpl::GeneratorImpl	void (Device, DispatchKeySet)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::GeneratorImpl.for_device	candidate
 1b962bcc401aecd3d6da	c10::GeneratorImpl::clone	c10::intrusive_ptr<GeneratorImpl> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Generator#clone	candidate
 73c7cdaa5e0f0019a26f	c10::GeneratorImpl::current_seed	uint64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Generator#current_seed	candidate
@@ -715,7 +715,7 @@ b062af1bc4600bf2a223	c10::GeneratorImpl::key_set	DispatchKeySet () const	cpu,win
 3eb1471a58808b66da8b	c10::GeneratorImpl::seed	uint64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Generator#seed	candidate
 2de15f573714ff73745f	c10::GeneratorImpl::set_current_seed	void (uint64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Generator#set_current_seed	candidate
 033f9b81a08573596c71	c10::GeneratorImpl::set_offset	void (uint64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Generator#set_offset	candidate
-4c17a61326fb27412eb7	c10::GeneratorImpl::set_pyobj	void (PyObject *) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::GeneratorImpl#set_pyobj	proposed
+4c17a61326fb27412eb7	c10::GeneratorImpl::set_pyobj	void (PyObject *) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::GeneratorImpl#set_pyobj	candidate
 79c45a6d77ce3456e74c	c10::GeneratorImpl::set_state	void (const c10::TensorImpl &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Generator#set_state	candidate
 e1dcda059bdd373b8578	c10::GeneratorImpl::~GeneratorImpl	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::GeneratorImpl#close	candidate
 0f8f10a0f61a98431449	c10::GeneratorType::equals	bool (const Type &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::GeneratorType#equals	candidate
@@ -977,11 +977,11 @@ b9abdd73e86e12785167	c10::IValue::unsafeToTensorImpl	at::TensorImpl *() const	cp
 91351d01520e9f6f118b	c10::IValue::use_count	size_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#use_count	candidate
 165d6efe5ad0f90be3cf	c10::IValue::visit	void (const std::function<bool (const IValue &)> &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#visit	candidate
 d3d03d604d54ce468822	c10::IValue::~IValue	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#close	candidate
-276c79ba094e2105ade3	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (InefficientStdFunctionContext &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext.new	proposed
-0606be898c5da9170ed1	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (void *, std::function<void (void *)>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext.new	proposed
-2e1e25b1a7fb39dec8de	c10::InefficientStdFunctionContext::makeDataPtr	DataPtr (void *, std::function<void (void *)>, Device)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext.make_data_ptr	proposed
-e4d32452d23289a21f39	c10::InefficientStdFunctionContext::operator=	InefficientStdFunctionContext &(InefficientStdFunctionContext &&)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext#assign	proposed
-c95ae3215d25ea26cd01	c10::InefficientStdFunctionContext::~InefficientStdFunctionContext	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext#close	proposed
+276c79ba094e2105ade3	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (InefficientStdFunctionContext &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext.new	candidate
+0606be898c5da9170ed1	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (void *, std::function<void (void *)>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext.new	candidate
+2e1e25b1a7fb39dec8de	c10::InefficientStdFunctionContext::makeDataPtr	DataPtr (void *, std::function<void (void *)>, Device)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext.make_data_ptr	candidate
+e4d32452d23289a21f39	c10::InefficientStdFunctionContext::operator=	InefficientStdFunctionContext &(InefficientStdFunctionContext &&)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext#assign	candidate
+c95ae3215d25ea26cd01	c10::InefficientStdFunctionContext::~InefficientStdFunctionContext	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::InefficientStdFunctionContext#close	candidate
 a56512131af53a1eaa6f	c10::InferenceMode::InferenceMode	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::InferenceMode.new	candidate
 fe302a3ac3a38977d914	c10::InferenceMode::is_enabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::InferenceMode.is_enabled	candidate
 2b6b65b4805a93a709fc	c10::InferenceMode::~InferenceMode	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::InferenceMode#close	candidate
@@ -1091,7 +1091,7 @@ eca87c847ea5efa9f1e7	c10::ListType::ofSymInts	ListTypePtr ()	cpu,windows,cuda,xp
 23514a0882ac10f6fd35	c10::ListType::str	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ListType#str	candidate
 8e16790217c8e68a5191	c10::LogAPIUsage	void (const std::string &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.log_api_usage	candidate
 8e05f0814b708d3465df	c10::LogAPIUsageMetadata	void (const std::string &, const std::map<std::string, std::string> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.log_api_usage_metadata	candidate
-d92e56ada44f81731a05	c10::LogMessageFatal	void (const char *, int, const T &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.log_message_fatal	proposed
+d92e56ada44f81731a05	c10::LogMessageFatal	void (const char *, int, const T &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.log_message_fatal	candidate
 daed493b0a6f558b5712	c10::LogPyTorchDDPUsage	void (const DDPLoggingData &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.log_py_torch_ddp_usage	candidate
 ce93b24777ad74823918	c10::LoggerVoidify::LoggerVoidify	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::LoggerVoidify.new	candidate
 a7b1894279cb579f38c5	c10::LoggerVoidify::operator&	void (const std::ostream &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::LoggerVoidify#&	candidate
@@ -1161,7 +1161,7 @@ db25a6dddaf6af8b7ec3	c10::MultiStreamGuard::MultiStreamGuard	void (ArrayRef<Stre
 8aab8da00554a34a6924	c10::NamedTensorMetaInterface::clone	std::unique_ptr<NamedTensorMetaInterface> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::NamedTensorMetaInterface#clone	candidate
 6fe9a67405ac676a20f3	c10::NamedTensorMetaInterface::slow_dim	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::NamedTensorMetaInterface#slow_dim	candidate
 2803afdf6783e66976f3	c10::NamedTensorMetaInterface::~NamedTensorMetaInterface	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::NamedTensorMetaInterface#close	candidate
-71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::NamedType.new	proposed
+71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::NamedType.new	candidate
 e2e26ee1e4cc238254f6	c10::NamedType::name	const std::optional<QualifiedName> &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Type#qualified_type_name	candidate
 e0a62111f5e77442c03f	c10::NoGradGuard::NoGradGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::NoGradGuard.new	candidate
 821c0afda9be5597b385	c10::NoneType::equals	bool (const Type &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::NoneType#equals	candidate
@@ -1194,9 +1194,9 @@ b822a7d6e10cadcaec7a	c10::Object::setAttr	void (const std::string &, IValue)	cpu
 3353116e40957ae73104	c10::Object::unsafeRemoveAttr	void (const std::string &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ObjectValue#unsafe_remove_attr	candidate
 98f4dd2438f9ae164e43	c10::Object::unsafeRemoveSlot	void (size_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ObjectValue#unsafe_remove_slot	candidate
 fd797211973248994cc3	c10::Object::unsafe_make_weak_compilation_ref	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ObjectValue#unsafe_make_weak_compilation_ref	candidate
-bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	proposed
-787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	proposed
-9b758b981e75d3ff04bd	c10::OpRegistrationListener::~OpRegistrationListener	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OpRegistrationListener#close	proposed
+bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	candidate
+787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	candidate
+9b758b981e75d3ff04bd	c10::OpRegistrationListener::~OpRegistrationListener	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OpRegistrationListener#close	candidate
 9d73785f49fe0df98f53	c10::OperatorHandle::OperatorHandle	void (OperatorHandle &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle.new	candidate
 469552f1f69cb1a6a068	c10::OperatorHandle::OperatorHandle	void (const OperatorHandle &) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle.new	candidate
 3598ea884d55e6004bbd	c10::OperatorHandle::callBoxed	void (Stack &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#call_boxed_ref	candidate
@@ -1206,7 +1206,7 @@ b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	cpu,wind
 f07fc5c29ebf41d98e52	c10::OperatorHandle::debug	const std::string &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#debug	candidate
 394b0598c195f8160757	c10::OperatorHandle::dumpComputedTable	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#dump_computed_table	candidate
 0b3474f7bf9a6b273235	c10::OperatorHandle::dumpState	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#dump_state	candidate
-446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#get_python_op	proposed
+446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#get_python_op	candidate
 c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#get_tags	candidate
 40d05714d75df0004560	c10::OperatorHandle::hasComputedKernelForDispatchKey	bool (DispatchKey) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#has_computed_kernel_for_dispatch_key	candidate
 03ea1ec884bec2e35591	c10::OperatorHandle::hasKernelForAnyDispatchKey	bool (DispatchKeySet) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#has_kernel_for_any_dispatch_key	candidate
@@ -1221,10 +1221,10 @@ e237b6943bf18424f754	c10::OperatorHandle::operator=	OperatorHandle &(const Opera
 07aff151d13c5104622a	c10::OperatorHandle::operator_name	const OperatorName &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#operator_name	candidate
 d0da357cdfab6f16c178	c10::OperatorHandle::redispatchBoxed	void (DispatchKeySet, Stack *) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#redispatch_boxed	candidate
 fa796f66e77ccdac0e2b	c10::OperatorHandle::schema	const FunctionSchema &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#schema	candidate
-837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	proposed
+837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	candidate
 e1976ec26df079f81147	c10::OperatorHandle::typed	TypedOperatorHandle<FuncType> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#typed	candidate
 8411ed4e608ac7ed2861	c10::OperatorHandle::~OperatorHandle	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorHandle#close	candidate
-f208179328508cb71844	c10::OperatorKernel::~OperatorKernel	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorKernel#close	proposed
+f208179328508cb71844	c10::OperatorKernel::~OperatorKernel	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorKernel#close	candidate
 ce7087419be2028ceea5	c10::OperatorName::OperatorName	void (std::string, std::string)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorName.new	candidate
 2aa2155e7c51d97bd039	c10::OperatorName::getNamespace	std::optional<std::string_view> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorName#get_namespace	candidate
 c53cb3ee0934f3725624	c10::OperatorName::setNamespaceIfNotSet	bool (const char *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::OperatorName#set_namespace_if_not_set	candidate
@@ -1319,9 +1319,9 @@ a1b0b2d0c9768ed018e6	c10::OptionalType::getElementType	const TypePtr &() const	c
 56385fc6a08abefde43a	c10::ParallelGuard::is_enabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ParallelGuard.is_enabled	candidate
 fab698fd7b6276d008ee	c10::ParallelGuard::~ParallelGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ParallelGuard#close	candidate
 c8234231ce2673d4eec3	c10::ParseCommandLineFlags	bool (int *, char ***)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.parse_command_line_flags	candidate
-2008b32f87b3858e4647	c10::PlacementDeleteContext::PlacementDeleteContext	void (DataPtr &&, PlacementDtor, size_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PlacementDeleteContext.new	proposed
-01b55791d977c0d761f7	c10::PlacementDeleteContext::makeDataPtr	DataPtr (DataPtr &&, PlacementDtor, size_t, Device)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PlacementDeleteContext#make_data_ptr	proposed
-4a4f81d2fc615e4e5408	c10::PlacementDeleteContext::~PlacementDeleteContext	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PlacementDeleteContext#close	proposed
+2008b32f87b3858e4647	c10::PlacementDeleteContext::PlacementDeleteContext	void (DataPtr &&, PlacementDtor, size_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PlacementDeleteContext.new	candidate
+01b55791d977c0d761f7	c10::PlacementDeleteContext::makeDataPtr	DataPtr (DataPtr &&, PlacementDtor, size_t, Device)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PlacementDeleteContext.make_data_ptr	candidate
+4a4f81d2fc615e4e5408	c10::PlacementDeleteContext::~PlacementDeleteContext	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PlacementDeleteContext#close	candidate
 e8de0c9751676835377b	c10::PrecomputedLazyValue::PrecomputedLazyValue<T>	void (T)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PrecomputedLazyValue.new	candidate
 b9f35b37315203694174	c10::PrecomputedLazyValue::get	const T &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::PrecomputedLazyValue#get	candidate
 5de1579114220c9dd0f7	c10::PrintSequence	void (std::ostream &, Iter, Iter)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.print_sequence	candidate
@@ -1354,8 +1354,8 @@ ce78c894d9ae73c4317d	c10::QualifiedName::operator!=	bool (const QualifiedName &)
 d34574d8017a12708842	c10::QuantizerType::equals	bool (const Type &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::QuantizerType#equals	candidate
 3be6e6a31ddbbac74568	c10::QuantizerType::get	QuantizerTypePtr ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::QuantizerType.get	candidate
 6bc5d6831b666acc9528	c10::QuantizerType::str	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::QuantizerType#str	candidate
-7e4cb072ef6f5f3bb56d	c10::RRefInterface::RRefInterface	void ()	cpu,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::RRefInterface.new	proposed
-5128df25b43941df3edf	c10::RRefInterface::RRefInterface	void () noexcept	windows	RbTorchAI::C10::RRefInterface.new	proposed
+7e4cb072ef6f5f3bb56d	c10::RRefInterface::RRefInterface	void ()	cpu,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::RRefInterface.new	candidate
+5128df25b43941df3edf	c10::RRefInterface::RRefInterface	void () noexcept	windows	RbTorchAI::C10::RRefInterface.new	candidate
 43ef7bc0a09d12a89629	c10::RRefInterface::confirmedByOwner	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::RRefInterface#confirmed_by_owner	candidate
 eb9209438864d662f354	c10::RRefInterface::isOwner	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::RRefInterface#is_owner	candidate
 df9154c58aa3ef40e38b	c10::RRefInterface::owner	worker_id_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::RRefInterface#owner	candidate
@@ -1515,9 +1515,9 @@ defb693404e64a336cb3	c10::SchemaArgument::SchemaArgument	void (SchemaArgType, si
 cce909dd26a7ce7dddf7	c10::SetAllocator	void (DeviceType, Allocator *, uint8_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_allocator	candidate
 61fa60d3dd4c4232f510	c10::SetGlobalRank	void (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_global_rank	candidate
 9f3d8b3f02f76f7e9e6a	c10::SetPyTorchDDPUsageLogger	void (std::function<void (const DDPLoggingData &)>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_py_torch_ddp_usage_logger	candidate
-48424317d39614966b24	c10::SetStackTraceFetcher	void (std::function< ::c10::Backtrace ()>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_stack_trace_fetcher	proposed
-b445697f4d74a007f918	c10::SetStackTraceFetcher	void (std::function<std::string ()>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_stack_trace_fetcher	proposed
-5f3eef506fd5aa088443	c10::SetStorageImplCreate	void (DeviceType, StorageImplCreateHelper)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_storage_impl_create	proposed
+48424317d39614966b24	c10::SetStackTraceFetcher	void (std::function< ::c10::Backtrace ()>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_stack_trace_fetcher	candidate
+b445697f4d74a007f918	c10::SetStackTraceFetcher	void (std::function<std::string ()>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_stack_trace_fetcher	candidate
+5f3eef506fd5aa088443	c10::SetStorageImplCreate	void (DeviceType, StorageImplCreateHelper)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_storage_impl_create	candidate
 3306f6bf95eb2ab5e9c0	c10::SetUsageMessage	void (const std::string &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.set_usage_message	candidate
 861d37a903cd14762f79	c10::ShapeSymbol::ShapeSymbol	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ShapeSymbol.new	candidate
 499884fe953d53cc2b1a	c10::ShapeSymbol::fromStaticSize	ShapeSymbol (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::ShapeSymbol.from_static_size	candidate
@@ -1641,7 +1641,7 @@ cb6aac7dfd041590e33b	c10::Storage::set_nbytes	void (c10::SymInt) const	cpu,windo
 8fac8e000b241458d2bd	c10::Storage::unique	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#unique	candidate
 31c4795fee906ae7ff12	c10::Storage::unsafeGetStorageImpl	StorageImpl *() const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#unsafe_get_storage_impl	candidate
 c49e87be911ed110371f	c10::Storage::unsafeReleaseStorageImpl	StorageImpl *()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#unsafe_release_storage_impl	candidate
-4638964eb0365d1899e0	c10::Storage::unsafe_borrow_t::unsafe_borrow_t	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage::UnsafeBorrowT.new	proposed
+4638964eb0365d1899e0	c10::Storage::unsafe_borrow_t::unsafe_borrow_t	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage::UnsafeBorrowT.new	candidate
 bfe6e2f521290ff8ea83	c10::Storage::use_count	size_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#use_count	candidate
 8ec1c5d63fe397c397e4	c10::StorageImpl::StorageImpl	void (use_byte_size_t, SymInt, at::DataPtr, at::Allocator *, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::StorageImpl.new	candidate
 f920167fda03f52bb89f	c10::StorageImpl::StorageImpl	void (use_byte_size_t, const SymInt &, at::Allocator *, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::StorageImpl.new	candidate
@@ -2416,7 +2416,7 @@ ca519ebb2b625ce54e9e	c10::_hash_detail::dispatch_hash	auto (const T &) -> declty
 9ebc61eb1d45294bcc9c	c10::_hash_detail::simple_get_hash	size_t (const T &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.simple_get_hash	candidate
 31c0040c8c21df31e591	c10::_maybe_wrap_dim	T (T, T, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.maybe_wrap_dim	candidate
 4c13eda8ed3bb5b14f79	c10::add_overflows	bool (uint64_t, uint64_t, uint64_t *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.add_overflows	candidate
-cbe180ad4ae6a4f0fb75	c10::ambiguous_autogradother_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.ambiguous_autogradother_kernel	proposed
+cbe180ad4ae6a4f0fb75	c10::ambiguous_autogradother_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.ambiguous_autogradother_kernel	candidate
 c5187bf9ad3003aeed8e	c10::asIntArrayRefSlow	at::IntArrayRef (c10::SymIntArrayRef, const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.as_int_array_ref_slow	candidate
 e8f5a8c6decc44e37ca9	c10::asIntArrayRefSlowAlloc	c10::DimVector (c10::SymIntArrayRef, const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.as_int_array_ref_slow_alloc	candidate
 384eaea8f188aa26addd	c10::asIntArrayRefSlowOpt	std::optional<at::IntArrayRef> (c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.as_int_array_ref_slow_opt	candidate
@@ -2572,7 +2572,7 @@ a8cd25591a54bd3ff2e6	c10::dispatchKeyToTensorOptions	TensorOptions (DispatchKey)
 995447b6030fae983ec5	c10::dispatch_trace_nesting_decr	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.dispatch_trace_nesting_decr	candidate
 80e2aa2acffc3f28dfb3	c10::dispatch_trace_nesting_incr	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.dispatch_trace_nesting_incr	candidate
 2b3037f386abf0a85079	c10::dispatch_trace_nesting_value	int64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.dispatch_trace_nesting_value	candidate
-bd258dfd5dcd5d0f027d	c10::domain_prefix	const std::string &()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.domain_prefix	proposed
+bd258dfd5dcd5d0f027d	c10::domain_prefix	const std::string &()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.domain_prefix	candidate
 8487e82f9f5c0188d6be	c10::dtype	TensorOptions ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.dtype_meta	candidate
 8086f8b900f9da3b9253	c10::dtype	TensorOptions (ScalarType)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.dtype	candidate
 ac73be6187f3b58d7990	c10::dtype	TensorOptions (caffe2::TypeMeta)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.dtype_meta	candidate
@@ -2588,7 +2588,7 @@ cadb62c10dcd4553ae28	c10::ends_with	bool (const std::string_view, const char) no
 40356eeae383cc36889d	c10::enforce_detail::enforceFailMsgImpl	std::string (const T1 &, const T2 &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::EnforceDetail.enforce_fail_msg_impl	candidate
 741112fd7e057a1a4a37	c10::enforce_detail::enforceFailMsgImpl	std::string (const T1 &, const T2 &, const Args &...)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::EnforceDetail.enforce_fail_msg_impl	candidate
 15c7a10e665e35fb767a	c10::enforce_detail::enforceThatImpl	void (Pred, const T1 &, const T2 &, const char *, int, const char *, const void *, GetFailMsgFunc)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::EnforceDetail.enforce_that_impl	candidate
-e64c7534343fd8219ebe	c10::fallthrough_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.fallthrough_kernel	proposed
+e64c7534343fd8219ebe	c10::fallthrough_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.fallthrough_kernel	candidate
 5387788fe580a018d912	c10::fetch_and_cast	c10::qint32 (const ScalarType, const void *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.fetch_and_cast	candidate
 9562314df669135dacf6	c10::fetch_and_cast	c10::qint8 (const ScalarType, const void *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.fetch_and_cast	candidate
 4feb08024c60cb1ccf98	c10::fetch_and_cast	c10::quint2x4 (const ScalarType, const void *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.fetch_and_cast	candidate
@@ -2705,7 +2705,7 @@ a739d616a1fd1b4307c1	c10::intrusive_ptr::operator=	intrusive_ptr<T, NullType> &(
 bd0d4cfa9c5fd7f5fd5c	c10::intrusive_ptr::reset	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr#reset	candidate
 34e26b618a39fb604658	c10::intrusive_ptr::swap	void (intrusive_ptr<T, NullType> &) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr#swap	candidate
 7b05a2ac64367fa046d8	c10::intrusive_ptr::unique	bool () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr#unique	candidate
-ddcdf12623c6e07fbaec	c10::intrusive_ptr::unsafe_adapt_non_heap_allocated	intrusive_ptr<T, NullType> (TTarget *, uint32_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr#unsafe_adapt_non_heap_allocated	proposed
+ddcdf12623c6e07fbaec	c10::intrusive_ptr::unsafe_adapt_non_heap_allocated	intrusive_ptr<T, NullType> (TTarget *, uint32_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr.unsafe_adapt_non_heap_allocated	candidate
 4f9c6065ef8ff22552f7	c10::intrusive_ptr::unsafe_reclaim_from_nonowning	intrusive_ptr<T, NullType> (TTarget *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr#unsafe_reclaim_from_nonowning	candidate
 169fa0e4ba43df5cc9d0	c10::intrusive_ptr::unsafe_steal_from_new	intrusive_ptr<T, NullType> (TTarget *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr.unsafe_steal_from_new	candidate
 33c698bb3ee7b13e8709	c10::intrusive_ptr::use_count	uint32_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IntrusivePtr#use_count	candidate
@@ -2921,7 +2921,7 @@ b8c008b6caa9baf9e0e7	c10::multiply_integers	c10::SymInt (Iter, Iter)	cpu,windows
 fbf061ecc2a70b961507	c10::multiply_integers	c10::SymInt (const C &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.multiply_sym_ints	candidate
 20bd7c16568e2b3a356b	c10::multiply_integers	int64_t (Iter, Iter)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.multiply_integers	candidate
 1c9bf47f276c35f713f0	c10::multiply_integers	int64_t (const C &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.multiply_integers	candidate
-9429b88900b0a5fe2387	c10::named_not_supported_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.named_not_supported_kernel	proposed
+9429b88900b0a5fe2387	c10::named_not_supported_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.named_not_supported_kernel	candidate
 43d19dd2d9f7f6ae443a	c10::numPerBackendFunctionalityKeys	uint8_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.num_per_backend_functionality_keys	candidate
 73bf6cd36535dda43b15	c10::numelements_between_dim	int64_t (int, int, const C &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.numelements_between_dim	candidate
 b788162f70b69c1d5ee4	c10::numelements_from_dim	int64_t (const int, const C &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.numelements_from_dim	candidate
@@ -3505,8 +3505,8 @@ a03f461ca27926a00598	c10::signs_differ	bool (const T &, const U &)	cpu,windows,c
 1df30cc6b28e2eede9a9	c10::size_from_dim_	int64_t (int, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.size_from_dim_	candidate
 c423ad6d5ea709204d5d	c10::size_to_dim_	int64_t (int, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.size_to_dim_	candidate
 9f8bf6b27e72add82864	c10::split	std::vector<std::string_view> (std::string_view, char)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.split	candidate
-5b38a5c7abc64d7af86a	c10::standardizeVectorForUnion	void (std::vector<TypePtr> &, std::vector<TypePtr> *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.standardize_vector_for_union	proposed
-1787fe7df26f39d1e853	c10::standardizeVectorForUnion	void (std::vector<TypePtr> *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.standardize_vector_for_union	proposed
+5b38a5c7abc64d7af86a	c10::standardizeVectorForUnion	void (std::vector<TypePtr> &, std::vector<TypePtr> *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.standardize_vector_for_union	candidate
+1787fe7df26f39d1e853	c10::standardizeVectorForUnion	void (std::vector<TypePtr> *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.standardize_vector_for_union	candidate
 5777f8ea9e392703be10	c10::starts_with	bool (const std::string_view, const char) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.starts_with	candidate
 8fdb6eb3bcc43db1a2a7	c10::starts_with	bool (const std::string_view, const std::string_view) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10.starts_with	candidate
 91718133a8e78481ac78	c10::static_cast_with_inter_type::apply	bool (src_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::StaticCastWithInterType.apply	candidate

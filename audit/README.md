@@ -245,7 +245,7 @@ spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
 
 ## Wersja 1.3.0
 
-[c10-1.3.tsv](c10-1.3.tsv) rejestruje 1250 par nazw, również z obszaru ATen.
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 1283 pary nazw, również z obszaru ATen.
 Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
 test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
 tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
@@ -349,8 +349,8 @@ szablonu. Pole scope opisuje wybrany wariant albo rodzinę operacji.
 
 | Status | Liczba | Znaczenie |
 |---|---:|---|
-| candidate | 995 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
-| proposed | 5 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
+| candidate | 1000 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
+| proposed | 0 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
 
 Po pierwszym zestawie w rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
 rejestracji nie dowodzi zgodności ABI ani poprawności wyniku.
@@ -392,9 +392,9 @@ Aby odtworzyć tabelę, komentarze RDoc i rejestr, wykonaj kolejno
 
 | Rodzaj | Liczba ID | Znaczenie |
 | --- | ---: | --- |
-| native | 527 | Metoda zarejestrowana w rozszerzeniu |
-| adapter | 459 | Odwzorowanie przez interfejs Ruby |
-| proposed | 14 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
+| native | 537 | Metoda zarejestrowana w rozszerzeniu |
+| adapter | 463 | Odwzorowanie przez interfejs Ruby |
+| proposed | 0 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
 
 Test more_matches_test.rb sprawdza rozłączność obu zestawów, zgodność z rejestrem
 i dostępność metod. Nie sprawdza semantyki każdego przeciążenia.
@@ -410,13 +410,11 @@ export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
 ### Ostatnie 368 sygnatur 1.3
 
 [c10-remaining.tsv](c10-remaining.tsv) obejmuje dopełnienie dwóch poprzednich
-zestawów i pierwotnych dopasowań. Zawiera 220 pozycji natywnych, 130 adapterów
-i 18 propozycji. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
+zestawów i pierwotnych dopasowań. Zawiera 234 pozycje natywne i 134 adaptery. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
 zmieniły status na `candidate`. Wszystkie identyfikatory zachowano.
 
-Z 71 destruktorów 65 ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
-zwolnienie widoku OptionalArrayRef. Pozostałe 6 propozycji `close`
-wymagają ustalenia własności. Nie wolno wywoływać destruktora na pożyczonym
+Wszystkie 71 destruktorów ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
+zwolnienie widoku OptionalArrayRef. Nie wolno wywoływać destruktora na pożyczonym
 wskaźniku. Kolumna `scope` wskazuje też operacje wymagające obsługi wskaźników.
 Nazwy przy statusie `proposed` nie są obietnicą dostępności w gemie.
 
@@ -449,7 +447,7 @@ szablonów o identycznym zapisie. Po tej partii pozostało 931 propozycji.
 
 [c10-implemented-2.tsv](c10-implemented-2.tsv) obejmuje 186 ID z pierwszej
 tabeli, 238 z drugiej i 76 z ostatniej. Zbiór jest rozłączny z pierwszymi
-500 wdrożeniami. W rejestrze 1.3 pozostają 3601 kandydatów i 37 propozycji.
+500 wdrożeniami. Po trzeciej partii rejestr zawierał 3601 kandydatów i 37 propozycji.
 
 379 wpisów wskazuje metody rozszerzenia, 121 korzysta z adapterów.
 Kolumna scope określa zakres specjalizacji. Wskaźniki są zarządzane przez
@@ -491,7 +489,37 @@ konwersję do complex<Half> oraz początkowe metadane kształtu.
 
 [c10-implemented-3.tsv](c10-implemented-3.tsv) obejmuje 394 z 431 propozycji.
 248 ID wskazuje wiązania natywne, 146 wskazuje adaptery. Łącznie prowadzą
-do 322 metod. [Otwarte ID](c10-open.tsv) zawierają 37 pozostałych deklaracji.
+do 322 metod. Pozostałe 37 deklaracji obejmuje czwarta partia.
 Kolumna scope opisuje ograniczenia. Test manifestu porównuje identyfikatory,
 typy i nazwy oraz sprawdza dostępność metod. Testy zachowania dotyczą
 wybranych przypadków, w tym czasu życia obiektów Python i rejestracji operatorów.
+
+### Czwarta partia 1.3
+
+[c10-implemented-4.tsv](c10-implemented-4.tsv) obejmuje ostatnie 37 ID.
+27 wpisów natywnych i 10 adapterów wskazuje 34 metody. Inwentarz zawiera
+3638 kandydatów. [Lista propozycji](c10-open.tsv) zawiera już tylko nagłówek.
+Generator c10_coverage.py zachowuje opis każdej nadal otwartej pozycji.
+
+Dostępność zależy od profilu. Python udostępnia operacje na obiektach
+interpretera, CUDA udostępnia odczyt kluczy rejestru zwalniania pamięci.
+Test final_c10_test.rb sprawdza czwartą partię i wybrane przypadki zachowania.
+Test c10_process_test.rb izoluje globalne ustawienia oraz diagnostykę fatalną.
+Pełna równoważność semantyczna wszystkich przeciążeń pozostaje do potwierdzenia.
+
+### Granice liczbowe i krotki
+
+Plik c10-boundary.txt zawiera wynik programu C++ dla LibTorch 2.8.0 CPU.
+Dla każdej z 64 potęg dwójki program zapisuje trzy sąsiednie wartości uint64.
+Dodatkowe pięć krotek łączy SymInt, None i false. Z 197 wierszy powstają
+194 unikatowe porównania. Test c10_boundary_test.rb usuwa powtórzenia przed
+sprawdzeniem wartości Ruby i wymusza GC po pobraniu elementów krotki.
+
+```sh
+c++ -std=c++17 -I"$LIBTORCH/include" tools/c10_boundary_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/c10_boundary
+/tmp/c10_boundary > audit/c10-boundary.txt
+```
+
+Dla profilu CUDA ustaw RBTORCH_CUDA=1 w testach rejestru, aby brak funkcji
+free_cuda_memory_callbacks_registry był zgłaszany jako błąd.

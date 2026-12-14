@@ -217,6 +217,12 @@ VALUE schema_query(int argc, VALUE* argv, VALUE self) {
 }
 Dispatcher& instance() { return Dispatcher::singleton(); }
 VALUE singleton(VALUE) { return dispatcher; }
+// LibTorch owns the singleton. Retire only the Ruby handle under the GVL.
+VALUE retire(VALUE self) {
+    if (self == dispatcher)
+        dispatcher = rb_obj_freeze(rb_get_alloc_func(rb_cObject)(klass<Dispatcher>));
+    return Qnil;
+}
 VALUE names(VALUE) { return checked([] { return array(instance().getAllOpNames()); }); }
 VALUE lookup(VALUE, VALUE name) {
     return checked([&]() -> VALUE {
@@ -250,9 +256,9 @@ OperatorHandle resolve(VALUE self) {
 }
 VALUE handle_read(VALUE self) {
     return checked([&] {
-        auto h = resolve(self);
         ID op = rb_frame_this_func();
-        if (IS(operator_name)) return wrap(h.operator_name());
+        if (IS(operator_name)) return wrap(get<Lookup>(self).name);
+        auto h = resolve(self);
         if (IS(has_schema)) return flag(h.hasSchema());
         if (IS(dump_state)) return ruby_string(h.dumpState());
         if (IS(dump_computed_table)) return ruby_string(h.dumpComputedTable());
@@ -549,6 +555,82 @@ VALUE symbol_new(int n,VALUE* a,VALUE) {
         return wrap(s);
     });
 }
+struct Events {
+    std::mutex mutex;
+    std::vector<std::pair<bool,Name>> items;
+    void append(bool registered,const OperatorHandle& h) {
+        std::lock_guard<std::mutex> guard(mutex);
+        items.emplace_back(registered,h.operator_name());
+    }
+};
+struct Listener final : OpRegistrationListener {
+    std::shared_ptr<Events> events;
+    explicit Listener(std::shared_ptr<Events> e) : events(std::move(e)) {}
+    void onOperatorRegistered(const OperatorHandle& h) override { events->append(true,h); }
+    void onOperatorDeregistered(const OperatorHandle& h) override { events->append(false,h); }
+};
+struct Subscription {
+    std::shared_ptr<Events> events = std::make_shared<Events>();
+    RegistrationHandleRAII token = instance().addRegistrationListener(std::make_unique<Listener>(events));
+};
+VALUE subscribe(VALUE) {
+    return checked([] { return Owned<Subscription>::create(klass<Subscription>); });
+}
+VALUE drain(VALUE self) {
+    return checked([&] {
+        auto events = get<Subscription>(self).events;
+        std::vector<std::pair<bool,Name>> items;
+        {
+            std::lock_guard<std::mutex> guard(events->mutex);
+            items.swap(events->items);
+        }
+        VALUE out = rb_ary_new_capa(items.size());
+        for (auto& item : items)
+            rb_ary_push(out,rb_ary_new_from_args(2,flag(item.first),wrap(Lookup{item.second})));
+        return out;
+    });
+}
+VALUE prefix(VALUE) {
+    return checked([] {
+        auto domain = Sym::aten("add").domainString();
+        TORCH_CHECK(domain.size() >= 4 && domain.substr(domain.size()-4) == "aten");
+        return ruby_string(domain.substr(0,domain.size()-4));
+    });
+}
+VALUE kernel_new(VALUE klass) {
+    return checked([&] { return Owned<OperatorKernel>::create(klass); });
+}
+VALUE special_kernel(VALUE,VALUE handle,VALUE keys,VALUE values) {
+    return checked([&] {
+        auto h = resolve(handle);
+        auto k = get<DispatchKeySet>(keys);
+        auto args = stack(values);
+        ID op = rb_frame_this_func();
+        auto fn = IS(fallthrough_kernel) ? fallthrough_kernel :
+            IS(ambiguous_autogradother_kernel) ? ambiguous_autogradother_kernel : named_not_supported_kernel;
+        fn(nullptr,h,k,&args);
+        return replace(values,args);
+    });
+}
+void forward_cpu(const OperatorHandle& op, Stack9* args) {
+    Dispatcher::singleton().callBoxedForDispatchKey(op,DispatchKey::CPU,args);
+}
+VALUE slow(VALUE,VALUE handle,VALUE input) {
+    return checked([&] {
+        auto h = resolve(handle);
+        auto t = require_tensor(input);
+        TORCH_CHECK(t.is_cpu() && t.layout()==kStrided && !t.requires_grad() && !t.is_quantized());
+        TORCH_CHECK(h.hasKernelForDispatchKey(DispatchKey::CPU));
+        TORCH_CHECK(h.schema().arguments().size()==1 && h.schema().returns().size()==1 &&
+            h.schema().arguments()[0].type()->kind()==TypeKind::TensorType &&
+            h.schema().returns()[0].type()->kind()==TypeKind::TensorType);
+        auto typed = h.typed<at::Tensor(const at::Tensor&)>();
+        auto callbacks = at::getStepCallbacks(at::RecordScope::FUNCTION);
+        auto kernel = KernelFunction::makeFromBoxedFunction<&forward_cpu>();
+        return wrap_tensor(Dispatcher::callWithDispatchKeySlowPath<at::Tensor,const at::Tensor&>(
+            typed,callbacks,DispatchKeySet(DispatchKey::CPU),kernel,t));
+    });
+}
 #undef IS
 template<class T> void define(VALUE core, const char* name) {
     klass<T> = rb_define_class_under(core, name, rb_cObject);
@@ -571,6 +653,18 @@ void register_all(VALUE core) {
     rb_undef_alloc_func(klass<Dispatcher>);
 #define GROUP(T, fn, arity, ...) for (auto name : {__VA_ARGS__}) rb_define_method(klass<T>, name, RUBY_METHOD_FUNC(fn), arity)
 #define STATIC(T, fn, arity, ...) for (auto name : {__VA_ARGS__}) rb_define_singleton_method(klass<T>, name, RUBY_METHOD_FUNC(fn), arity)
+    define<Subscription>(core,"RegistrationSubscription");
+    define<OperatorKernel>(core,"OperatorKernel");
+    STATIC(OperatorKernel,kernel_new,0,"new");
+    GROUP(OperatorKernel,Owned<OperatorKernel>::close,0,"close");
+    GROUP(Dispatcher,retire,0,"close");
+    GROUP(Dispatcher,subscribe,0,"subscribe_native");
+    GROUP(Dispatcher,slow,2,"call_with_dispatch_key_slow_path");
+    GROUP(Subscription,drain,0,"drain");
+    GROUP(Subscription,Owned<Subscription>::close,0,"close");
+    rb_define_singleton_method(core,"domain_prefix",RUBY_METHOD_FUNC(prefix),0);
+    for (auto name : {"fallthrough_kernel","ambiguous_autogradother_kernel","named_not_supported_kernel"})
+        rb_define_singleton_method(core,name,RUBY_METHOD_FUNC(special_kernel),3);
     STATIC(Sym, symbol_factory, -1, "from_qual_string", "from_domain_and_unqual_string", "aten", "prim", "attr",
            "scope", "user", "onnx", "cuda", "caffe2", "dimname");
     GROUP(Sym, symbol_read, 0, "ns", "to_i", "domain_string", "to_qual_string", "to_unqual_string",

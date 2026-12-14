@@ -344,6 +344,55 @@ VALUE storage_factory(VALUE,VALUE device) {
         return fn ? ULL2NUM(reinterpret_cast<uintptr_t>(fn)) : Qnil;
     });
 }
+// A concrete, local owner descriptor. No simulated transport or remote worker.
+struct LocalRef final : RRefInterface {
+    TypePtr descriptor;
+    worker_id_t id;
+    std::string name;
+    LocalRef(TypePtr t,worker_id_t i,std::string n) : descriptor(std::move(t)),id(i),name(std::move(n)) {}
+    worker_id_t owner() const override { return id; }
+    std::string ownerName() const override { return name; }
+    bool isOwner() const override { return true; }
+    bool confirmedByOwner() const override { return true; }
+    const TypePtr type() const override { return descriptor; }
+};
+VALUE local_ref(VALUE klass,VALUE type,VALUE id,VALUE name) {
+    return checked([&] {
+        auto i = integer(id);
+        TORCH_CHECK(i>=0 && i<=INT16_MAX);
+        return Ref::create(klass,make_intrusive<LocalRef>(Owned<TypePtr>::get(type),i,text(name)));
+    });
+}
+VALUE fetcher(VALUE,VALUE mode) {
+    return checked([&] {
+        auto m = text(mode);
+        if (m=="lazy") SetStackTraceFetcher([] {return get_lazy_backtrace();});
+        else if (m=="string") SetStackTraceFetcher([] {return get_backtrace();});
+        else throw Mismatch{};
+        return Qnil;
+    });
+}
+VALUE fatal(VALUE,VALUE file,VALUE line,VALUE message) {
+    return checked([&] {
+        auto n = integer(line);
+        TORCH_CHECK(n>=0 && n<=INT_MAX);
+        LogMessageFatal(text(file).c_str(),static_cast<int>(n),text(message));
+        return Qnil;
+    });
+}
+intrusive_ptr<StorageImpl> standard_storage(StorageImpl::use_byte_size_t tag,SymInt bytes,
+        DataPtr data,Allocator* allocator,bool resizable) {
+    if (!data) return make_intrusive<StorageImpl>(tag,std::move(bytes),allocator,resizable);
+    return make_intrusive<StorageImpl>(tag,std::move(bytes),std::move(data),allocator,resizable);
+}
+VALUE set_storage_factory(VALUE,VALUE device,VALUE factory) {
+    return checked([&] {
+        TORCH_CHECK(text(device)=="privateuseone" && text(factory)=="standard",
+            "Expected privateuseone and standard");
+        SetStorageImplCreate(DeviceType::PrivateUse1,standard_storage);
+        return Qnil;
+    });
+}
 void register_all(VALUE core) {
 #define GET(n) rb_const_get(core,rb_intern(#n))
 #define M(k,f,n,...) for (auto name : {__VA_ARGS__}) rb_define_method(k,name,RUBY_METHOD_FUNC(f),n)
@@ -372,6 +421,10 @@ void register_all(VALUE core) {
     F(undef,undefined_singleton,0,"singleton");
     M(undef,undefined_offset,1,"set_storage_offset");
     ref_class = klass("RRefInterface");
+    F(ref_class,local_ref,3,"new");
+    F(core,fetcher,1,"set_stack_trace_fetcher");
+    F(core,fatal,3,"log_message_fatal");
+    F(core,set_storage_factory,2,"set_storage_impl_create");
     quant_class = klass("Quantizer");
     blob_class = klass("Blob");
     for (auto k : {&ref_class,&quant_class,&blob_class}) rb_global_variable(k);

@@ -10,6 +10,11 @@ module RbTorchAI
     # Odpowiednik c10::operator+=.
 
     ##
+    # :singleton-method: ambiguous_autogradother_kernel
+    #
+    # Odpowiednik c10::ambiguous_autogradother_kernel.
+
+    ##
     # :singleton-method: backend_to_device_type
     #
     # Odpowiednik c10::backendToDeviceType.
@@ -43,6 +48,11 @@ module RbTorchAI
     # :singleton-method: check_object_sort_schema
     #
     # Odpowiednik c10::checkObjectSortSchema.
+
+    ##
+    # :singleton-method: check_tensor_impl_sizes
+    #
+    # Odpowiednik c10::C10_TensorImpl_Size_Check_Dummy_Class::check_sizes.
 
     ##
     # :singleton-method: checked_convert
@@ -120,6 +130,11 @@ module RbTorchAI
     # Odpowiednik c10::operator!=.
 
     ##
+    # :singleton-method: fallthrough_kernel
+    #
+    # Odpowiednik c10::fallthrough_kernel.
+
+    ##
     # :singleton-method: fetch_and_cast
     #
     # Odpowiednik c10::fetch_and_cast.
@@ -133,6 +148,11 @@ module RbTorchAI
     # :singleton-method: format_value
     #
     # Odpowiednik c10::toString.
+
+    ##
+    # :singleton-method: free_cuda_memory_callbacks_registry
+    #
+    # Odpowiednik c10::FreeCudaMemoryCallbacksRegistry.
 
     ##
     # :singleton-method: get_allocator
@@ -345,6 +365,11 @@ module RbTorchAI
     # Odpowiednik c10::LogAPIUsageMetadata.
 
     ##
+    # :singleton-method: log_message_fatal
+    #
+    # Odpowiednik c10::LogMessageFatal. UWAGA! Kończy proces. Używać wyłącznie w osobnym procesie.
+
+    ##
     # :singleton-method: log_py_torch_ddp_usage
     #
     # Odpowiednik c10::LogPyTorchDDPUsage.
@@ -393,6 +418,11 @@ module RbTorchAI
     # :singleton-method: mul!
     #
     # Odpowiednik c10::operator*=.
+
+    ##
+    # :singleton-method: named_not_supported_kernel
+    #
+    # Odpowiednik c10::named_not_supported_kernel.
 
     ##
     # :singleton-method: offsets_and_masks
@@ -478,6 +508,16 @@ module RbTorchAI
     # :singleton-method: set_global_rank
     #
     # Odpowiednik c10::SetGlobalRank.
+
+    ##
+    # :singleton-method: set_stack_trace_fetcher
+    #
+    # Odpowiednik c10::SetStackTraceFetcher. Tryby lazy i string zmieniają ustawienie całego procesu.
+
+    ##
+    # :singleton-method: set_storage_impl_create
+    #
+    # Odpowiednik c10::SetStorageImplCreate. Rejestracja PrivateUse1 jest globalna i jednorazowa.
 
     ##
     # :singleton-method: set_usage_message
@@ -1289,6 +1329,11 @@ module RbTorchAI
       # Odpowiednik c10::DataPtr::mutable_get.
 
       ##
+      # :method: unsafe_reset_data_and_ctx
+      #
+      # Odpowiednik c10::DataPtr::unsafe_reset_data_and_ctx.
+
+      ##
       # :method: unsafe_set_device
       #
       # Odpowiednik c10::DataPtr::unsafe_set_device.
@@ -1457,9 +1502,19 @@ module RbTorchAI
     # Interfejs c10 dla Dispatcher.
     class Dispatcher
       ##
+      # :method: call_with_dispatch_key_slow_path
+      #
+      # Odpowiednik c10::Dispatcher::callWithDispatchKeySlowPath.
+
+      ##
       # :method: check_invariants
       #
       # Odpowiednik c10::Dispatcher::checkInvariants.
+
+      ##
+      # :method: close
+      #
+      # Odpowiednik zamknięcia uchwytu Ruby bez niszczenia singletonu LibTorch.
 
       ##
       # :method: find_dangling_impls
@@ -1860,6 +1915,14 @@ module RbTorchAI
       # Odpowiednik c10::Future::storages.
     end
 
+    # Interfejs c10 dla GatheredContext.
+    class GatheredContext
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::GatheredContext::~GatheredContext.
+    end
+
     # Interfejs c10 dla IValue.
     class IValue
       ##
@@ -2021,6 +2084,29 @@ module RbTorchAI
       # :singleton-method: make_capsule
       #
       # Odpowiednik c10::IValue::make_capsule.
+    end
+
+    # Interfejs c10 dla InefficientStdFunctionContext.
+    class InefficientStdFunctionContext
+      ##
+      # :method: assign
+      #
+      # Odpowiednik c10::InefficientStdFunctionContext::operator=.
+
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::InefficientStdFunctionContext::~InefficientStdFunctionContext.
+
+      ##
+      # :singleton-method: make_data_ptr
+      #
+      # Odpowiednik c10::InefficientStdFunctionContext::makeDataPtr.
+
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::InefficientStdFunctionContext::InefficientStdFunctionContext.
     end
 
     # Interfejs c10 dla InterfaceType.
@@ -2187,6 +2273,11 @@ module RbTorchAI
       # :singleton-method: reclaim_copy
       #
       # Odpowiednik c10::intrusive_ptr::reclaim_copy.
+
+      ##
+      # :singleton-method: unsafe_adapt_non_heap_allocated
+      #
+      # Odpowiednik c10::intrusive_ptr::unsafe_adapt_non_heap_allocated.
 
       ##
       # :singleton-method: unsafe_steal_from_new
@@ -2468,6 +2559,11 @@ module RbTorchAI
       # Odpowiednik c10::OperatorHandle::~OperatorHandle.
 
       ##
+      # :method: get_python_op
+      #
+      # Odpowiednik c10::OperatorHandle::getPythonOp.
+
+      ##
       # :method: get_tags
       #
       # Odpowiednik c10::OperatorHandle::getTags.
@@ -2483,9 +2579,22 @@ module RbTorchAI
       # Odpowiednik c10::OperatorHandle::redispatchBoxed.
 
       ##
+      # :method: set_report_error_callback_
+      #
+      # Odpowiednik c10::OperatorHandle::setReportErrorCallback_.
+
+      ##
       # :singleton-method: new
       #
       # Odpowiednik c10::OperatorHandle::OperatorHandle.
+    end
+
+    # Interfejs c10 dla OperatorKernel.
+    class OperatorKernel
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::OperatorKernel::~OperatorKernel.
     end
 
     # Interfejs c10 dla OptionalType.
@@ -2494,6 +2603,24 @@ module RbTorchAI
       # :singleton-method: get
       #
       # Odpowiednik c10::OptionalType::get.
+    end
+
+    # Interfejs c10 dla PlacementDeleteContext.
+    class PlacementDeleteContext
+      ##
+      # :method: close
+      #
+      # Odpowiednik c10::PlacementDeleteContext::~PlacementDeleteContext.
+
+      ##
+      # :singleton-method: make_data_ptr
+      #
+      # Odpowiednik c10::PlacementDeleteContext::makeDataPtr.
+
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::PlacementDeleteContext::PlacementDeleteContext.
     end
 
     # Metody dostępne po kompilacji z --enable-python.
@@ -2603,6 +2730,19 @@ module RbTorchAI
       # :method: type
       #
       # Odpowiednik c10::RRefInterface::type.
+
+      ##
+      # :singleton-method: new
+      #
+      # Odpowiednik c10::RRefInterface::RRefInterface.
+    end
+
+    # Interfejs c10 dla RegistrationSubscription.
+    class RegistrationSubscription
+      ##
+      # :method: drain
+      #
+      # Odpowiednik odczytu kolejki zdarzeń OpRegistrationListener.
     end
 
     # Interfejs c10 dla ScalarTypeType.
@@ -2726,6 +2866,16 @@ module RbTorchAI
       # :singleton-method: new
       #
       # Odpowiednik c10::Storage::Storage.
+    end
+
+    class Storage
+      # Znacznik pożyczonego magazynu.
+      class UnsafeBorrowT
+        ##
+        # :singleton-method: new
+        #
+        # Odpowiednik c10::Storage::unsafe_borrow_t::unsafe_borrow_t.
+      end
     end
 
     # Interfejs c10 dla StorageImpl.
