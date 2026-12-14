@@ -1,0 +1,59 @@
+cpp	type	ruby
+at::Tensor::conj	Tensor () const	RbTorchAI::Tensor#conj
+at::Tensor::cpu	Tensor () const	RbTorchAI::Tensor#cpu
+at::Tensor::operator-	Tensor () const	RbTorchAI::Tensor#-@
+at::Tensor::operator[]	Tensor (const Scalar &) const	RbTorchAI::Tensor#[]
+at::Tensor::operator[]	Tensor (const Tensor &) const	RbTorchAI::Tensor#[]
+at::Tensor::operator[]	Tensor (int64_t) const	RbTorchAI::Tensor#[]
+at::Tensor::operator~	Tensor () const	RbTorchAI::Tensor#~
+at::Tensor::set_requires_grad	const Tensor &(bool) const	RbTorchAI::Tensor#set_requires_grad
+at::Tensor::tensor_data	at::Tensor () const	RbTorchAI::Tensor#tensor_data
+at::Tensor::variable_data	at::Tensor () const	RbTorchAI::Tensor#variable_data
+at::TensorBase::get_device	DeviceIndex () const	RbTorchAI::Tensor#get_device
+at::TensorBase::has_names	bool () const	RbTorchAI::Tensor#has_names
+at::TensorBase::is_alias_of	bool (const at::TensorBase &) const	RbTorchAI::Tensor#is_alias_of
+at::TensorBase::is_leaf	bool () const	RbTorchAI::Tensor#is_leaf
+at::TensorBase::is_same	bool (const TensorBase &) const noexcept	RbTorchAI::Tensor#is_same
+at::TensorBase::itemsize	size_t () const	RbTorchAI::Tensor#itemsize
+at::TensorBase::ndimension	int64_t () const	RbTorchAI::Tensor#ndimension
+at::TensorBase::output_nr	int64_t () const	RbTorchAI::Tensor#output_nr
+at::TensorBase::retain_grad	void () const	RbTorchAI::Tensor#retain_grad
+at::TensorBase::retains_grad	bool () const	RbTorchAI::Tensor#retains_grad
+at::TensorBase::set_requires_grad	const TensorBase &(bool) const	RbTorchAI::Tensor#set_requires_grad
+at::TensorBase::sym_nbytes	c10::SymInt () const	RbTorchAI::Tensor#sym_nbytes
+at::TensorBase::sym_numel	c10::SymInt () const	RbTorchAI::Tensor#sym_numel
+at::TensorBase::sym_size	c10::SymInt (int64_t) const	RbTorchAI::Tensor#sym_size
+at::TensorBase::sym_sizes	c10::SymIntArrayRef () const	RbTorchAI::Tensor#sym_sizes
+at::TensorBase::sym_storage_offset	c10::SymInt () const	RbTorchAI::Tensor#sym_storage_offset
+at::TensorBase::sym_stride	c10::SymInt (int64_t) const	RbTorchAI::Tensor#sym_stride
+at::TensorBase::sym_strides	c10::SymIntArrayRef () const	RbTorchAI::Tensor#sym_strides
+at::TensorBase::tensor_data	at::TensorBase () const	RbTorchAI::Tensor#tensor_data
+at::TensorBase::variable_data	at::TensorBase () const	RbTorchAI::Tensor#variable_data
+at::operator!=	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#ne
+at::operator!=	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#ne
+at::operator%	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#%
+at::operator%	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#%
+at::operator&	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#&
+at::operator&	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#&
+at::operator*	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#*
+at::operator*	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#*
+at::operator+	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#+
+at::operator+	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#+
+at::operator-	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#-
+at::operator-	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#-
+at::operator/	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#/
+at::operator/	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#/
+at::operator<	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#<
+at::operator<	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#<
+at::operator<=	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#<=
+at::operator<=	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#<=
+at::operator==	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#eq
+at::operator==	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#eq
+at::operator>	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#>
+at::operator>	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#>
+at::operator>=	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#>=
+at::operator>=	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#>=
+at::operator^	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#^
+at::operator^	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#^
+at::operator|	Tensor (const Tensor &, const Scalar &)	RbTorchAI::Tensor#|
+at::operator|	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Tensor#|

@@ -94,11 +94,21 @@ if __name__ == "__main__":
     index = candidates()
     with open("audit/factories.tsv") as data:
         factories = {(r["cpp"], r["type"]): r["ruby"] for r in csv.DictReader(data, delimiter="\t")}
+    with open("audit/tensor_access.tsv") as data:
+        access = {(r["cpp"], r["type"]): r["ruby"] for r in csv.DictReader(data, delimiter="\t")}
+    with open("audit/overloads.tsv") as data:
+        wrappers = {(r["cpp"], r["type"], r["header"], int(r["line"])): r["ruby"]
+                    for r in csv.DictReader(data, delimiter="\t") if r["ruby"] != "-"}
     writer.writerow(["cpp", "type", "header", "line", "ruby_candidates"])
     for name, signature, header, line in rows:
         possible = index[name]
         if header.endswith("/variable_factories.h") and (name, signature) in factories:
             possible = possible | {factories[name, signature]}
+        if (name, signature) in access:
+            possible = possible | {access[name, signature]}
+        wrapper = wrappers.get((name, signature, header, line))
+        if wrapper:
+            possible = possible | {wrapper}
         if name.startswith("at::TensorBase::"):
             possible = possible | index[name.replace("TensorBase", "Tensor", 1)]
         writer.writerow([name, signature, header, line, ";".join(sorted(possible)) or "-"])

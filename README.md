@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows przez WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 1.0.0.pre.2 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
+Gem `rbtorch_ai` 1.0.0.pre.3 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
 Sprawdzono na Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -11,7 +11,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-1.0.0.pre.2.gem
+gem install --local rbtorch_ai-1.0.0.pre.3.gem
 ```
 
 ```ruby
@@ -28,15 +28,16 @@ p indices.sum.item # 4
 
 ## Przygotowanie 1.0
 
-Wersja 1.0.0.pre.2 służy do weryfikacji zgodności z LibTorch 2.8.0.
+Wersja 1.0.0.pre.3 służy do weryfikacji zgodności z LibTorch 2.8.0.
 [Audyt sygnatur](audit/README.md) opisuje zakres sprawdzony i otwarte braki.
 
 ```ruby
 require 'rbtorch_ai'
 
 x = RbTorchAI.full([2], 3.0, requires_grad: true)
-x.square.sum.backward
+(x * x).sum.backward
 x.grad.sum.item # => 12.0
+x.grad[-1].item # => 6.0
 
 rng = RbTorchAI::Generator.new(42)
 samples = RbTorchAI.randn([8], generator: rng)
@@ -49,6 +50,11 @@ RbTorchAI::Nn::Init.xavier_uniform_(layer.parameters.first)
 flat = RbTorchAI::Nn::Utils.parameters_to_vector(layer.parameters)
 p flat.numel # 8
 ```
+
+Operatory arytmetyczne, bitowe i porównania przyjmują tensor po lewej
+stronie. Użyj `x.eq(y)` i `x.ne(y)` do porównań elementowych.
+Indeksowanie `x[i]` zwraca widok w pierwszym wymiarze.
+Metody `sym_*` odczytują wyłącznie konkretne wartości SymInt.
 
 `Fft` i `Special` przekazują argumenty do odpowiednich operatorów ATen.
 Warianty `_out` przyjmują bufor wyjściowy jako pierwszy argument.

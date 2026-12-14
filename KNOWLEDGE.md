@@ -20,3 +20,4 @@
 * Od pre.2 weryfikuj przeciążenia ATen przez nazwę operatora, identyfikator schematu i wywołanie C++ o typie z AST. Generatory tabel i wzorców opisuje audit/README.md.
 * Buduj CUDA i XPU osobno. Po załadowaniu właściwego wariantu uruchom tools/device_probe.rb raz dla danego backendu. Po wykryciu braku urządzenia zakończ jego testy. Błąd kompilacji, linkowania lub ładowania biblioteki nie jest wynikiem wykrywania sprzętu.
 * LibTorch 2.8.0+cu126 eksportuje getCurrentCUDASolverDnHandle z libtorch_cuda_linalg.so. Przy zmianie wersji sprawdzaj zależności rozszerzenia przed wykrywaniem urządzeń.
+* Od pre.3 sprawdzaj pozycję odbiorcy metod Tensor w tabeli tensor_overloads.tsv. Dla operatorów zachowuj semantykę Ruby dla == i !=, porównania elementowe mapuj na eq i ne. W testach widoków odróżniaj is_same od is_alias_of.

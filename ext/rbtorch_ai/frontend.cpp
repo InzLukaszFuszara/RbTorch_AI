@@ -78,6 +78,23 @@ VALUE tensor_value(VALUE self) {
         auto op = rb_frame_this_func();
         if (op == rb_intern("defined")) return flag(t.defined());
         TORCH_CHECK(t.defined(), "Undefined tensor");
+        if (op == rb_intern("itemsize")) return SIZET2NUM(t.itemsize());
+        if (op == rb_intern("ndimension")) return LL2NUM(t.ndimension());
+        if (op == rb_intern("get_device")) return INT2NUM(t.get_device());
+        if (op == rb_intern("sym_numel")) return LL2NUM(t.sym_numel().expect_int());
+        if (op == rb_intern("sym_nbytes")) return LL2NUM(t.sym_nbytes().expect_int());
+        if (op == rb_intern("sym_storage_offset")) return LL2NUM(t.sym_storage_offset().expect_int());
+        if (op == rb_intern("sym_sizes") || op == rb_intern("sym_strides")) {
+            auto values = op == rb_intern("sym_sizes") ? t.sym_sizes() : t.sym_strides();
+            VALUE array = rb_ary_new_capa(values.size());
+            for (const auto& value : values) rb_ary_push(array, LL2NUM(value.expect_int()));
+            return array;
+        }
+        if (op == rb_intern("output_nr")) return INT2NUM(t.output_nr());
+        if (op == rb_intern("retain_grad")) {
+            t.retain_grad();
+            return Qnil;
+        }
         if (op == rb_intern("storage")) return Store::create(storage_class, t.storage());
         if (op == rb_intern("storage_offset")) return LL2NUM(t.storage_offset());
         if (op == rb_intern("element_size")) return LL2NUM(t.element_size());
@@ -85,6 +102,28 @@ VALUE tensor_value(VALUE self) {
         if (op == rb_intern("nbytes")) return SIZET2NUM(t.nbytes());
         if (op == rb_intern("const_data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(t.const_data_ptr()));
         if (op == rb_intern("mutable_data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(t.mutable_data_ptr()));
+        throw Mismatch{};
+    });
+}
+
+VALUE tensor_argument(VALUE self, VALUE value) {
+    return checked([&]() -> VALUE {
+        auto& t = tensor(self);
+        TORCH_CHECK(t.defined(), "Undefined tensor");
+        ID op = rb_frame_this_func();
+        if (op == rb_intern("sym_size")) return LL2NUM(t.sym_size(integer(value)).expect_int());
+        if (op == rb_intern("sym_stride")) return LL2NUM(t.sym_stride(integer(value)).expect_int());
+        if (op == rb_intern("set_requires_grad")) {
+            t.set_requires_grad(boolean(value));
+            return self;
+        }
+        if (op == rb_intern("[]") && !rb_typeddata_is_kind_of(value, &type_descriptor))
+            return wrap_tensor(t[argument(value, c10::NumberType::get()).toScalar()]);
+        auto& other = tensor(value);
+        if (op == rb_intern("is_same")) return flag(t.is_same(other));
+        TORCH_CHECK(other.defined(), "Undefined tensor");
+        if (op == rb_intern("is_alias_of")) return flag(t.is_alias_of(other));
+        if (op == rb_intern("[]")) return wrap_tensor(t[other]);
         throw Mismatch{};
     });
 }
@@ -291,12 +330,27 @@ VALUE nested(int argc, VALUE* argv, VALUE) {
 
 void bind_tensor(VALUE klass) {
     for (auto name : {"defined","storage","storage_offset","element_size","numel","nbytes",
-                      "mutable_data_ptr","const_data_ptr"})
+                      "mutable_data_ptr","const_data_ptr","itemsize","ndimension","get_device",
+                      "sym_numel","sym_nbytes","sym_storage_offset","sym_sizes","sym_strides",
+                      "output_nr","retain_grad"})
         rb_define_method(klass, name, RUBY_METHOD_FUNC(tensor_value), 0);
     rb_define_method(klass, "is_contiguous", RUBY_METHOD_FUNC(contiguous), -1);
 #define PROPERTY(name) rb_define_method(klass, #name, RUBY_METHOD_FUNC(+[](VALUE self) -> VALUE { \
     return checked([&] { auto& t = tensor(self); TORCH_CHECK(t.defined(), "Undefined tensor"); \
                          return flag(t.name()); }); }), 0)
+    for (auto name : {"sym_size", "sym_stride", "set_requires_grad", "is_same", "is_alias_of", "[]"})
+        rb_define_method(klass, name, RUBY_METHOD_FUNC(tensor_argument), 1);
+#define TENSOR_RESULT(name) rb_define_method(klass, #name, RUBY_METHOD_FUNC(+[](VALUE self) -> VALUE { \
+    return wrap([&] { auto& t = tensor(self); TORCH_CHECK(t.defined(), "Undefined tensor"); \
+                       return t.name(); }); }), 0)
+    TENSOR_RESULT(cpu);
+    TENSOR_RESULT(conj);
+    TENSOR_RESULT(tensor_data);
+    TENSOR_RESULT(variable_data);
+#undef TENSOR_RESULT
+    PROPERTY(is_leaf);
+    PROPERTY(retains_grad);
+    PROPERTY(has_names);
     PROPERTY(is_complex);
     PROPERTY(is_floating_point);
     PROPERTY(is_signed);

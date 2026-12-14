@@ -41,6 +41,21 @@ Parametr `requires_grad:` przyjmuje true lub false. Dla normal dotyczy
 tylko przeciążenia float_float. Brak parametru zachowuje wywołanie ATen.
 Dopasowanie fabryki nie potwierdza wszystkich typów argumentów.
 
+## Powiązania w pre.3
+
+[Tabela operatorów i dostępu do danych](tensor_access.tsv) wiąże pary
+nazwa–typ z metodami Ruby. Dla binarnych operatorów C++ obejmuje tensor
+po lewej stronie. Porównania równości korzystają z eq i ne. Zapis
+`x += y` w Ruby przypisuje wynik dodawania. Do mutacji służy `x.add_(y)`.
+
+[Tabela metod](tensor_overloads.tsv) łączy deklaracje w ATen/core/TensorBody.h
+z definicjami inline po usunięciu wartości domyślnych. Kolumna receiver
+określa pozycję tensora od zera. Dopasowanie wymaga zgodności tej pozycji,
+nazwy metody Ruby, operatora i przeciążenia. Spośród 68 pozycji bez
+rejestracji 67 ma nazwę zaczynającą się od podkreślenia, a item obsługuje
+ręczny kod w native.cpp. Inwentarz CPU uwzględnia też dopasowania z tabeli
+overloads.tsv według nazwy, typu i lokalizacji deklaracji.
+
 ## Odtworzenie audytu
 
 Do pracy nad audytem potrzebne są Python, biblioteka libclang, odpowiadające
@@ -57,6 +72,7 @@ python3 tools/frontend.py
 python3 tools/factories.py
 ruby tools/generate.rb
 python3 tools/overloads.py
+python3 tools/tensor_overloads.py
 ```
 
 Dodatkowe nagłówki podaj w zmiennej AUDIT_HEADERS rozdzielone spacjami.
@@ -64,9 +80,17 @@ Argumenty narzędzia po nazwie skryptu trafiają do Clang, np. `-I` lub `-D`.
 Wyniki innej konfiguracji zapisuj osobno. Generator przerywa analizę po
 błędzie Clang lub dla innej wersji LibTorch.
 
-Po zmianie listy fabryk odśwież inwentarz AST, aby uwzględnił nowe sygnatury.
+Po zmianie tabel fabryk, operatorów lub przeciążeń odśwież inwentarz AST, aby uwzględnił nowe sygnatury.
 
 ## Porównania z C++
+
+Dla metod Tensor program referencyjny korzysta ze wskaźników do metod
+o typach pobranych z AST. Operatory sprawdza za pomocą wyrażeń C++.
+Wygeneruj przypadki poleceniem `python3 tools/tensor_reference.py "$RBTORCH_TENSOR_REFERENCE"`
+po ustawieniu tej zmiennej na osobny katalog. W test/tensor_parity_test.rb
+wybieraj nowe przypadki przez --name. Dane obejmują tensory float64 i int64,
+argumenty skalarne i tensorowe oraz mutacje.
+
 
 Dla ATen program C++ wybiera przeciążenie przez wskaźnik do funkcji
 o typie z AST. Test Ruby sprawdza typ, kształt i wartości oraz tożsamość

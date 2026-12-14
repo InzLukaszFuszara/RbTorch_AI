@@ -1,7 +1,7 @@
 # Plan wydań i kamienie milowe
 
 Celem 1.0 jest 100% publicznych funkcji i przeciążeń PyTorch C++ 2.8.0.
-[Audyt 1.0.0.pre.2](audit/README.md) jest w toku. Wydanie finalne pozostaje zablokowane.
+[Audyt 1.0.0.pre.3](audit/README.md) jest w toku. Wydanie finalne pozostaje zablokowane.
 Wersja 0.1.0 korzysta z LibTorch 2.8.0 CPU. Tabela łączy 1480 wpisów cpp:function
 z [indeksu Sphinx main](https://docs.pytorch.org/cppdocs/objects.inv) oraz nazwy
 z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
@@ -4568,7 +4568,7 @@ Metody `unpack3` i `priority_range` są statyczne.
 | `torch::stable::view` | `RbTorchAI::Stable.view` |
 | `torch::stable::zero_` | `RbTorchAI::Stable.zero_` |
 
-## 1.0 — Audyt sygnatur (1.0.0.pre.2)
+## 1.0 — Audyt sygnatur (1.0.0.pre.3)
 
 Referencja LibTorch 2.8.0, Linux x86_64, CPU. [Tabela 216 mapowań](audit/bindings.tsv)
 obejmuje funkcje FFT i specjalne, inicjalizację wag, obsługę gradientów,
@@ -4577,20 +4577,24 @@ sekwencji i tensorów zagnieżdżonych, metadane, generator CPU i Storage.
 | Wynik prac | Liczba |
 |---|---:|
 | [Pozycje Clang AST](audit/libtorch-2.8.0-cpu.tsv) w wybranych nagłówkach i zależnościach | 18 022 |
-| Pozycje z co najmniej jednym kandydatem Ruby według nazwy | 5 887 |
-| Pozycje bez automatycznego dopasowania | 12 135 |
+| Pozycje z co najmniej jednym kandydatem Ruby według nazwy lub sygnatury | 6 975 |
+| Pozycje bez automatycznego dopasowania | 11 047 |
 | Przeciążenia porównane z C++ w nowych testach fft i special | 24 + 170 |
 | [Deklaracje ATen ze schematem](audit/overloads.tsv) / z pasującą rejestracją | 6 134 / 4 629 |
 | [Sygnatury fabryk z TensorOptions](audit/factories.tsv) / nazwy metod Ruby | 94 / 48 |
 | Przeciążenia ATen porównane z C++ w pre.2 | 329 |
 | Testy i asercje na CPU w pre.1 | 220 / 953 |
 | Testy i asercje na CPU w pre.2 | 334 / 1 237 |
+| [Sygnatury operatorów i metod Tensor w pre.3](audit/tensor_access.tsv) | 58 |
+| [Wywołania w TensorBody.h](audit/tensor_overloads.tsv) / zgodne rejestracje dyspozytora | 835 / 767 |
+| Porównania metod i operatorów z C++ w pre.3 | 207 + 31 |
+| Testy i asercje na CPU w pre.3 | 249 / 855 |
 | Dodatkowe deklaracje w nagłówkach [CUDA](audit/cuda-delta.tsv) / [XPU](audit/xpu-delta.tsv) | 69 / 37 |
 
 **Status wydania finalnego: zablokowane.** Zakres publicznych sygnatur wymaga
 klasyfikacji, uzupełnienia bindingów i dowodów zgodności. Inwentarz zawiera
 również elementy wewnętrzne. Nie wyliczamy z niego procentu pokrycia.
-Rozszerzenia CUDA 12.6 i XPU z oneAPI 2025.1 zbudowano i załadowano na Linuksie.
+W pre.2 rozszerzenia CUDA 12.6 i XPU z oneAPI 2025.1 zbudowano i załadowano na Linuksie.
 Oba zgłosiły brak urządzeń, więc zakończono testy przed obliczeniami na GPU.
 Pozostaje weryfikacja pozostałych konfiguracji i działania na sprzęcie.
 [Procedura i kryteria zamknięcia](audit/README.md).
