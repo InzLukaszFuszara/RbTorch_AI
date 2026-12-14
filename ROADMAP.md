@@ -1,7 +1,13 @@
 # Plan wydań i kamienie milowe
 
-Celem 1.0 jest 100% publicznych funkcji i przeciążeń PyTorch C++ 2.8.0.
-[Audyt 1.0.0.pre.4](audit/README.md) jest w toku. Wydanie finalne pozostaje zablokowane.
+**Cel 2.0 to 100% publicznych funkcji i przeciążeń PyTorch C++ API w LibTorch 2.8.0.**
+Wersja 1.0 rozpoczęła [audyt](audit/README.md), a 1.1 dodała natywną kompilację
+na Windows x64. [Plan 1.2–2.0](#plan-pokrycia-api) rozdziela dalsze prace
+i określa, kiedy można potwierdzić pełną zgodność.
+
+## Kamienie milowe
+
+
 Wersja 0.1.0 korzysta z LibTorch 2.8.0 CPU. Tabela łączy 1480 wpisów cpp:function
 z [indeksu Sphinx main](https://docs.pytorch.org/cppdocs/objects.inv) oraz nazwy
 z nagłówków ATen/ops i ATen/core/TensorBody.h wersji 2.8.0.
@@ -10,7 +16,7 @@ Wiersze grupują przeciążenia. Liczby oznaczają nazwy w etapie, nie procent z
 Metody 0.1 powtarzają się tam, gdzie trzeba sprawdzić pełny zestaw wariantów.
 Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTorch 2.8.
 
-| Milestone | Zakres | Nazwy |
+| Milestone | Zakres | Liczba nazw w 0.x lub stan etapu |
 |---|---|---:|
 | 0.1 | Tensor CPU i podstawowe obliczenia | 39 |
 | 0.2 | Fabryki i funkcje ATen | 1022 |
@@ -21,16 +27,21 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 0.7 | Dane i optymalizatory | 178 |
 | 0.8 | Serializacja i akceleratory | 95 |
 | 0.9 | Pozostałe API, rejestracja i ABI stabilne | 184 |
-| 1.0 | Audyt wszystkich sygnatur i zamknięcie braków | Cel 100% |
+| 1.0 | Inwentarz sygnatur i pierwsze porównania z C++ | 1.0.0.pre.4 |
 | 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0 |
+| 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | Plan |
+| 1.3 | c10, typy wartości, pamięć i konwersje | Plan |
+| 1.4 | ATen, Tensor, fabryki i operatory | Plan |
+| 1.5 | Autograd i sterowanie wykonaniem | Plan |
+| 1.6 | torch::nn, opcje i funkcje sieci neuronowych | Plan |
+| 1.7 | Optymalizatory, harmonogramy i dane | Plan |
+| 1.8 | TorchScript, serializacja i wymiana modeli | Plan |
+| 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | Plan |
+| 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | Cel 100% |
 
-Każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
-Przed 1.0 wygeneruj spis deklaracji publicznych
-z nagłówków przez Clang AST dla wszystkich obsługiwanych konfiguracji.
-Uzgodnij go z dokumentacją, dodaj brakujące funkcje, konstruktory, szablony,
-operatory i warianty sprzętowe. Każda sygnatura wymaga mapowania oraz testu
-porównawczego. Pokrycie = liczba zgodnych sygnatur / liczba publicznych sygnatur.
-Każdy brak, nieustalony zakres lub nieprzetestowany wariant blokuje 1.0.
+Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
+Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
+wyliczamy po zatwierdzeniu zakresu w 1.2.
 
 W kolumnie Ruby kropka oznacza wywołanie na module lub klasie, a # na instancji.
 
@@ -83,7 +94,7 @@ W kolumnie Ruby kropka oznacza wywołanie na module lub klasie, a # na instancji
 Zarejestrowano 1022 nazwy, w tym 1020 przez dispatcher LibTorch i dwie funkcje
 buforów. Test porównuje listę metod z poniższą tabelą. Testy numeryczne obejmują
 wybrane operacje CPU. Ograniczenia konwersji i przeciążeń opisano w [README](README.md).
-Pełny audyt sygnatur pozostaje warunkiem wydania 1.0.
+Pełny audyt sygnatur pozostaje warunkiem wydania 2.0.
 
 | PyTorch C++ | Ruby |
 |---|---|
@@ -3538,7 +3549,7 @@ Przypisanie InferenceMode jest usunięte. Nie liczymy adapterów jako stabilnego
 Generator odczytuje nagłówki frontendu C++ i tworzy kod wywołań oraz
 [sygnatury Ruby](lib/rbtorch_ai/functional.rb). Testy obejmują operacje na CPU,
 propagację wsteczną, bufory wyjściowe, indeksy i obsługę błędów.
-Pełna weryfikacja przeciążeń i akceleratorów pozostaje w planie 1.0.
+Etapy 1.4 i 1.9 obejmują pełną weryfikację przeciążeń i akceleratorów.
 
 | PyTorch C++ | Ruby |
 |---|---|
@@ -4379,7 +4390,7 @@ Metody `unpack3` i `priority_range` są statyczne.
   zgodności binarnej między wydaniami. Konwersje PyObject wymagają libtorch_python.
 * Fabryki CppFunction i SymInt.reclaim są statyczne. Metody torch::class_ są instancyjne.
   Usunięte impl_UNBOXED korzysta z impl. Zakres szablonów i przeciążenia
-  pozostają do sprawdzenia przed 1.0.
+  pozostają do sprawdzenia przed 2.0.
 
 | PyTorch C++ | Ruby |
 |---|---|
@@ -4594,7 +4605,7 @@ sekwencji i tensorów zagnieżdżonych, metadane, generator CPU i Storage.
 | Testy i asercje na CPU w pre.4 | 25 / 86 |
 | Dodatkowe deklaracje w nagłówkach [CUDA](audit/cuda-delta.tsv) / [XPU](audit/xpu-delta.tsv) | 69 / 37 |
 
-**Status wydania finalnego: zablokowane.** Zakres publicznych sygnatur wymaga
+**Wynik audytu 1.0 jest częściowy.** Zakres publicznych sygnatur wymaga
 klasyfikacji, uzupełnienia bindingów i dowodów zgodności. Inwentarz zawiera
 również elementy wewnętrzne. Nie wyliczamy z niego procentu pokrycia.
 W pre.2 rozszerzenia CUDA 12.6 i XPU z oneAPI 2025.1 zbudowano i załadowano na Linuksie.
@@ -4605,7 +4616,7 @@ Pozostaje weryfikacja pozostałych konfiguracji i działania na sprzęcie.
 ## 1.1 — Natywna kompilacja na Windows x64 (1.1.0)
 
 Wariant CPU wykorzystuje CRuby 3.4.11 x64-mswin64_140, MSVC v143 i LibTorch 2.8.0 Release.
-Zakres API pochodzi z 1.0.0.pre.4. Audyt 1.0 pozostaje otwarty.
+Zakres API pochodzi z 1.0.0.pre.4. Dalszą weryfikację obejmuje plan 1.2–2.0.
 Konfigurację narzędzi sprawdzają 4 testy z 19 asercjami.
 [CI na Windows Server 2022](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/49186215433)
 potwierdziło kompilację i instalację 1.1.0.pre.1. Test spoza repozytorium
@@ -4619,3 +4630,168 @@ wykonał 6 asercji bez błędów i pominięć. Wydanie 1.1.0 zachowuje ten kod n
   podczas `gem install --local` i wykonanie testów na zainstalowanym gemie.
 - [x] Uzupełnić [BUILDING_WINDOWS.md](BUILDING_WINDOWS.md) o sprawdzone polecenia PowerShell
   oraz diagnostykę błędów kompilacji i ładowania DLL.
+
+## Plan pokrycia API
+
+### Punkt wyjścia po 1.1
+
+[Inwentarz CPU](audit/libtorch-2.8.0-cpu.tsv) zawiera **18 022 deklaracje**.
+Dla 7 004 wskazano co najmniej jednego kandydata Ruby. Każdy z nich nadal
+wymaga sprawdzenia na poziomie przeciążenia. Pozostałe **11 018** wierszy
+podzielono poniżej według pola `header` dla `ruby_candidates = -`.
+Ścieżki są względne wobec katalogu include. Skrót `frontend/` oznacza
+`torch/csrc/api/include/torch/`.
+
+| Etap | Nagłówki do przeglądu | Wiersze bez dopasowania |
+|---|---|---:|
+| 1.3 | `c10/` | 2 147 |
+| 1.4 | `ATen/` | 4 494 |
+| 1.5 | `torch/csrc/autograd/` | 432 |
+| 1.6 | `frontend/nn/` | 1 860 |
+| 1.7 | `frontend/optim/` i `frontend/data/` | 290 + 68 |
+| 1.8 | `torch/csrc/jit/`, `frontend/serialize/` i `frontend/serialize.h` | 1 278 + 4 |
+| 1.9 | Wszystkie pozostałe nagłówki CPU | 445 |
+| **Razem** | **Każdy wiersz CPU przypisano raz** | **11 018** |
+
+To liczby do przeglądu. Część pozycji to duplikaty lub szczegóły implementacji.
+Po ustaleniu właściciela można przenieść pozycję między etapami, zachowując
+jej identyfikator. Przykładowo `c10::IValue` występuje w nagłówkach ATen,
+ale konwersje wartości należą do 1.3. [CUDA](audit/cuda-delta.tsv) i
+[XPU](audit/xpu-delta.tsv) dodają odpowiednio 69 i 37 deklaracji względem CPU.
+Ich zakresy mogą się przecinać. Nie dodajemy tych liczb wprost do mianownika.
+
+### 1.2 — Ustalenie zakresu
+
+- [ ] Porównać nagłówki [LibTorch 2.8.0](https://github.com/pytorch/pytorch/tree/v2.8.0)
+  z dokumentacją C++, eksportowanymi symbolami i schematami dyspozytora.
+  Sprawdzić również nagłówki pominięte przez dotychczasową jednostkę Clang.
+- [ ] Oddzielnie zinwentaryzować Linux CPU, Windows x64 CPU, CUDA, XPU,
+  integrację CPython oraz pozostałe publiczne konfiguracje wydania, w tym
+  rozproszone API i backendy zależne od platformy. Zapisać wersje i flagi kompilacji.
+- [ ] Każdej deklaracji przypisać status publiczna, wewnętrzna, duplikat
+  albo do wyjaśnienia. Uzasadnić wyłączenia źródłem. Dla duplikatu wskazać
+  wpis główny. Zachować odrębne przeciążenia, kwalifikatory i publiczne
+  specjalizacje szablonów. Uzgodnić obsługiwane typy dla szablonów otwartych.
+- [ ] Zapisać dla publicznych pozycji pełną sygnaturę, nagłówek, konfiguracje,
+  wersję docelową, metodę Ruby, ograniczenia i odnośnik do dowodu zgodności.
+  Ująć też brakujące mapowania i częściowo obsługiwane metody.
+
+**Warunek odbioru** — każda deklaracja ma decyzję i właściciela. Liczba nierozstrzygniętych
+pozycji wynosi zero. Raport podaje liczbę publicznych sygnatur dla każdego
+obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
+
+### 1.3 — Typy c10 i pamięć
+
+- [ ] Uzupełnić Scalar, SymInt, SymFloat, SymBool, Device, Stream, Storage,
+  TensorOptions, ArrayRef, wartości opcjonalne i generatory.
+- [ ] Obsłużyć IValue, listy, słowniki, krotki i konwersje zagnieżdżone.
+  Sprawdzić własność bufora, referencje, czas życia i wyjątki na granicy Ruby/C++.
+
+**Warunek odbioru** — dla każdego publicznego wariantu konwersja w obie strony zachowuje
+typ i wartość. Testy obejmują wartości graniczne, brak wartości, aliasy oraz GC.
+
+### 1.4 — ATen i Tensor
+
+- [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
+  [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).
+  Sprawdzić również ręcznie rejestrowane metody, domyślne argumenty i indeksowanie.
+- [ ] Uzupełnić warianty funkcyjne, mutujące, out, outf i symboliczne,
+  operacje na widokach, tensorach rzadkich, kwantowanych i zagnieżdżonych,
+  algebrę liniową, FFT, funkcje specjalne i losowanie.
+
+**Warunek odbioru** — każde publiczne przeciążenie ma porównanie z właściwym wywołaniem C++.
+Zgadzają się wartości, typ, kształt, kroki, urządzenie, mutacja oraz współdzielenie pamięci.
+
+### 1.5 — Autograd
+
+- [ ] Domknąć backward, grad, Function, kontekst, zapisane tensory, hooki
+  i ich usuwanie, pochodne wyższych rzędów, tryby gradientu i inferencji.
+- [ ] Sprawdzić zwalnianie grafu, wyjątki w blokach Ruby oraz współpracę z GVL.
+
+**Warunek odbioru** — dla każdego wariantu zgadzają się gradienty, stan grafu i błędy.
+Po wyjątku przywracany jest poprzedni tryb, a usunięty hook nie jest wywoływany.
+
+### 1.6 — Sieci neuronowe
+
+- [ ] Zweryfikować konstruktory, klasy Options, gettery i settery, wartości
+  domyślne, moduły, kontenery, funkcje functional, inicjalizację oraz utils.
+- [ ] Porównać forward i backward, tryby train i eval, klonowanie,
+  rejestrację parametrów, buforów i podmodułów oraz przenoszenie między urządzeniami.
+
+**Warunek odbioru** — każdy publiczny wariant opcji działa z właściwym modułem lub funkcją.
+Porównania wykorzystują te same wagi, dane wejściowe i tryb wykonania.
+
+### 1.7 — Trening i dane
+
+- [ ] Uzupełnić optymalizatory, grupy parametrów, opcje i stan, harmonogramy
+  uczenia, zbiory danych, transformacje, samplery, iteratory i DataLoader.
+- [ ] Porównać kolejne kroki treningu, wznowienie z zapisu, kolejność próbek,
+  ostatnią niepełną partię oraz zamykanie wątków po przerwaniu iteracji.
+
+**Warunek odbioru** — przebieg treningu po wznowieniu zgadza się z referencją C++.
+Każdy wariant ładowania danych zwraca oczekiwane partie i zwalnia zasoby.
+
+### 1.8 — TorchScript i serializacja
+
+- [ ] Uzupełnić [częściowe powiązania](audit/inputs.tsv) dla Jit.load,
+  Module.forward i save. Uwzględnić ExtraFilesMap, ReadAdapterInterface,
+  argumenty nazwane, metody, parametry, bufory, grafy i typy wyników.
+- [ ] Rozliczyć osobno torch::save/load, archiwa wejściowe i wyjściowe,
+  strumienie oraz publiczne narzędzia eksportu i importu obecne w wersji odniesienia.
+
+**Warunek odbioru** — zaufane modele i stany zapisane przez C++ można odczytać w Ruby
+i odwrotnie. Zgadzają się wyniki, metadane, dodatkowe pliki i obsługa błędów.
+
+### 1.9 — Rozszerzenia i konfiguracje sprzętowe
+
+- [ ] Zamknąć wszystkie pozostałe publiczne pozycje, w tym rejestrację
+  operatorów i klas, Stable ABI, integrację z CPythonem, API rozproszone,
+  profilowanie i publiczne narzędzia kompilacji wskazane w 1.2.
+- [ ] Sprawdzić budowę i instalację dla macierzy z 1.2, w tym CUDA i XPU
+  na Windows, jeśli LibTorch dostarcza dany wariant. Zweryfikować urządzenia,
+  strumienie, synchronizację, transfery i obliczenia na właściwym sprzęcie.
+- [ ] Gdy backend zgłosi brak urządzenia, zakończyć jego testy i zapisać
+  wynik „brak sprzętu”. Pozostawić otwarte tylko niewykonane przypadki
+  do sprawdzenia na odpowiednim urządzeniu.
+
+**Warunek odbioru** — każdy wymagany wariant ma wynik instalacji i dowód działania.
+Brak sprzętu, sama rejestracja metody lub udane linkowanie nie potwierdzają obliczeń.
+
+### Przykładowe mapowania do uzupełnienia lub sprawdzenia
+
+Nazwy Ruby w tej tabeli są docelowe. Część istniejących metod wymaga
+rozszerzenia o kolejne przeciążenia. Tabela nie deklaruje ich dostępności.
+
+| Etap | PyTorch C++ API | Ruby | Co sprawdzić |
+|---|---|---|---|
+| 1.3 | `c10::IValue::toGenericDict` | `RbTorchAI::C10::IValue#to_generic_dict` | Typy kluczy i wartości |
+| 1.4 | `at::Tensor::index` | `RbTorchAI::Tensor#index` | Lista TensorIndex i opcjonalne tensory |
+| 1.5 | `at::TensorBase::remove_hook` | `RbTorchAI::Tensor#remove_hook` | Identyfikator z register_hook |
+| 1.6 | `torch::nn::LinearOptions::bias` | `RbTorchAI::Nn::LinearOptions#bias` | Odczyt i oba warianty zapisu |
+| 1.7 | `torch::optim::AdamOptions::lr` | `RbTorchAI::Optim::AdamOptions#lr` | Zmiana kroku uczenia |
+| 1.8 | `torch::jit::Module::named_parameters` | `RbTorchAI::Jit::Module#named_parameters` | Rekurencja i nazwy |
+| 1.9 | `torch::cuda::synchronize` | `RbTorchAI::Cuda.synchronize` | Bieżące i wskazane urządzenie |
+
+### 2.0 — Warunki pełnego pokrycia
+
+**Pokrycie = 100 × liczba zweryfikowanych publicznych sygnatur / liczba
+wszystkich publicznych sygnatur LibTorch 2.8.0.** Sygnaturę zaliczamy raz,
+po potwierdzeniu wszystkich konfiguracji, w których obowiązuje. Dla każdej
+konfiguracji publikujemy również oddzielny wynik. Kilka przeciążeń może
+korzystać z tej samej metody Ruby, ale każde wymaga osobnego dowodu.
+
+- [ ] Porównać końcowy inwentarz z zakresem 1.2. Wyjaśnić wszystkie różnice,
+  przypisać przeoczone deklaracje i zaktualizować liczbę wymaganych sygnatur.
+- [ ] Opublikować pełną tabelę C++ → Ruby z wynikami, wersją kodu i konfiguracją.
+  Oddzielić wiązania natywne od adapterów. Nie dodawać funkcji spoza PyTorch.
+- [ ] Potwierdzić zgodność wszystkich argumentów, wyników, skutków ubocznych
+  i błędów. Wykorzystać zapisane wyniki dla niezmienionego kodu. Każdy nowy
+  przypadek wykonać raz zgodnie z [KNOWLEDGE.md](KNOWLEDGE.md).
+- [ ] Sprawdzić kompletność RDoc, RuboCop, instrukcji budowania i instalacji
+  z paczki na obsługiwanych platformach. Udokumentować zmiany względem 1.1.
+- [ ] Wymagać równości licznika i mianownika bez zaokrąglania, globalnie
+  i w każdej konfiguracji. Liczba braków, częściowych implementacji,
+  nierozstrzygniętych deklaracji i niewykonanych wymaganych przypadków musi wynosić zero.
+
+Jeżeli publicznej sygnatury nie da się jeszcze odwzorować w Ruby, pozostaje
+ona w mianowniku i blokuje deklarację 100% oraz wydanie 2.0.
