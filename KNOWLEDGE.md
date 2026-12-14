@@ -15,3 +15,11 @@
 * Wczytuj tylko zaufane archiwa. Nie zapisuj surowych uchwytów urządzeń jako trwałych identyfikatorów. W testach używaj plików tymczasowych albo binarnego StringIO.
 * Od 0.9 sprawdzaj, które metody Stable korzystają z nagłówków torch::stable, a które z ATen i c10. Nie deklaruj stabilności binarnej całego gema bez jej potwierdzenia.
 * Do testów rejestracji używaj odrębnych przestrzeni nazw i zwalniaj Library w ensure. Rejestracja specjalizacji torch::class_ trwa do końca procesu. Testy CPython uruchamiaj osobno, wyłącznie w wariancie --enable-python z jednym zgodnym pakietem torch.
+* Referencją audytu 1.0 jest LibTorch 2.8.0. Przechowuj inwentarze Clang AST osobno dla konfiguracji. Dopasowanie nazwy, liczba asercji i procent RDoc nie są wynikiem pokrycia sygnatur.
+* Przy dodawaniu metod do Fft i Special aktualizuj audit/bindings.tsv i generuj kod przez tools/frontend.py. Porównuj nowe przypadki z niezależnym programem C++ według audit/README.md.
+* Od pre.2 weryfikuj przeciążenia ATen przez nazwę operatora, identyfikator schematu i wywołanie C++ o typie z AST. Generatory tabel i wzorców opisuje audit/README.md.
+* Buduj CUDA i XPU osobno. Po załadowaniu właściwego wariantu uruchom tools/device_probe.rb raz dla danego backendu. Po wykryciu braku urządzenia zakończ jego testy. Błąd kompilacji, linkowania lub ładowania biblioteki nie jest wynikiem wykrywania sprzętu.
+* LibTorch 2.8.0+cu126 eksportuje getCurrentCUDASolverDnHandle z libtorch_cuda_linalg.so. Przy zmianie wersji sprawdzaj zależności rozszerzenia przed wykrywaniem urządzeń.
+* Od pre.3 sprawdzaj pozycję odbiorcy metod Tensor w tabeli tensor_overloads.tsv. Dla operatorów zachowuj semantykę Ruby dla == i !=, porównania elementowe mapuj na eq i ne. W testach widoków odróżniaj is_same od is_alias_of.
+* Od pre.4 rozróżniaj torch::load i torch::jit::load. Do testów TorchScript twórz lokalne modele w tools/inputs_reference.cpp. Nie wczytuj nieznanych archiwów. Sprawdzaj typy argumentów forward według schematu modelu i dokumentuj obsługiwane typy IValue.
+* Dla operatorów ze skalarem po lewej używaj at::operator z ATen/TensorOperators.h. Nie zamieniaj kolejności argumentów w odejmowaniu, dzieleniu i obliczaniu reszty.

@@ -52,7 +52,21 @@ Box argument(VALUE value, const c10::TypePtr& type) {
         return tensor(value);
     case Kind::IntType:
     case Kind::SymIntType: return integer(value);
+    case Kind::GeneratorType: return Owned<at::Generator>::get(value);
+    case Kind::StorageType: return Owned<c10::Storage>::get(value);
+    case Kind::StreamObjType: return stream_value(value);
+    case Kind::ComplexType:
     case Kind::NumberType:
+        if (RB_TYPE_P(value, T_COMPLEX)) {
+            c10::complex<double> z;
+            auto convert = [&]() -> VALUE {
+                z = c10::complex<double>(NUM2DBL(rb_complex_real(value)), NUM2DBL(rb_complex_imag(value)));
+                return Qnil;
+            };
+            protect(convert);
+            return z;
+        }
+        if (type->kind() == Kind::ComplexType) throw Mismatch{};
         if (value == Qtrue || value == Qfalse) return value == Qtrue;
         if (RB_FLOAT_TYPE_P(value)) return RFLOAT_VALUE(value);
         return integer(value);
@@ -98,6 +112,14 @@ VALUE unpack(const Box& box) {
         RTYPEDDATA_DATA(result) = new Handle(box.toTensor());
         return result;
     }
+    if (box.isComplexDouble()) {
+        auto z = box.toComplexDouble();
+        return rb_complex_new(DBL2NUM(z.real()), DBL2NUM(z.imag()));
+    }
+    if (box.isString()) return ruby_string(box.toStringRef());
+    if (box.isDevice()) return wrap_device(box.toDevice());
+    if (box.isGenerator()) return Owned<at::Generator>::create(generator_class, box.toGenerator());
+    if (box.isStorage()) return Owned<c10::Storage>::create(storage_class, box.toStorage());
     if (box.isInt()) return LL2NUM(box.toInt());
     if (box.isDouble()) return DBL2NUM(box.toDouble());
     if (box.isBool()) return box.toBool() ? Qtrue : Qfalse;
@@ -133,6 +155,7 @@ VALUE results(const Stack& stack, const c10::FunctionSchema& schema, const Write
 }
 
 struct Overload {
+    bool factory;
     c10::OperatorHandle op;
     std::vector<ID> keys;
     std::vector<int> positions;
@@ -173,8 +196,19 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     VALUE self = instance ? receiver : Qnil;
     ID id = rb_frame_this_func();
     VALUE kwargs = rb_keyword_given_p() ? argv[--argc] : Qnil;
+    VALUE grad = Qundef;
+    if (!instance && !NIL_P(kwargs)) {
+        const VALUE key = ID2SYM(rb_intern("requires_grad"));
+        grad = rb_hash_lookup2(kwargs, key, Qundef);
+        if (grad != Qundef) {
+            if (grad != Qtrue && grad != Qfalse) rb_raise(rb_eTypeError, "requires_grad must be boolean");
+            kwargs = rb_hash_dup(kwargs);
+            rb_hash_delete(kwargs, key);
+        }
+    }
     return checked([&]() -> VALUE {
         for (const auto& candidate : (instance ? methods : registry).at(id)) {
+            if (grad != Qundef && !candidate.factory) continue;
             Stack stack;
             Writes writes;
             try {
@@ -182,7 +216,14 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
             } catch (const Mismatch&) {
                 continue;
             }
-            candidate.op.callBoxed(&stack);
+            if (grad == Qundef) {
+                candidate.op.callBoxed(&stack);
+            } else {
+                // Follow torch/csrc/autograd/generated/variable_factories.h.
+                at::AutoDispatchBelowADInplaceOrView guard;
+                candidate.op.callBoxed(&stack);
+                stack.at(0) = torch::autograd::make_variable(stack.at(0).toTensor(), grad == Qtrue);
+            }
             auto convert = [&] { return results(stack, candidate.op.schema(), writes); };
             return protect(convert);
         }
@@ -198,6 +239,9 @@ void register_operators(VALUE mod) {
 #include "operators.inc"
 #include "tensor.inc"
     };
+    static const std::string_view factories[] = {
+#include "factories.inc"
+    };
     for (auto spec : specs) {
         ID id = rb_intern(spec.ruby);
         bool instance = spec.receiver >= 0;
@@ -209,7 +253,11 @@ void register_operators(VALUE mod) {
                 rb_define_singleton_method(mod, spec.ruby, RUBY_METHOD_FUNC(dispatch<false>), -1);
         }
         auto op = c10::Dispatcher::singleton().findSchemaOrThrow(spec.name, spec.overload);
-        Overload candidate{op, {}, {}};
+        bool factory = !instance && std::find(std::begin(factories), std::end(factories),
+                                               spec.ruby) != std::end(factories);
+        if (op.schema().name() == "aten::normal" && op.schema().overload_name() != "float_float")
+            factory = false;
+        Overload candidate{factory, op, {}, {}};
         const auto& args = op.schema().arguments();
         // ATen _out puts writable outputs first, _outf follows schema order.
         bool first = !instance && c10::ends_with(std::string_view(spec.ruby), "_out");

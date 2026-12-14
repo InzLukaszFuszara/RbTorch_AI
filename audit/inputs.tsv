@@ -1,0 +1,30 @@
+cpp	type	ruby	scope
+at::operator!=	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#ne	pełna sygnatura
+at::operator%	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#%	pełna sygnatura
+at::operator&	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#&	pełna sygnatura
+at::operator*	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#*	pełna sygnatura
+at::operator+	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#+	pełna sygnatura
+at::operator-	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#-	pełna sygnatura
+at::operator/	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#/	pełna sygnatura
+at::operator<	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#<	pełna sygnatura
+at::operator<=	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#<=	pełna sygnatura
+at::operator==	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#eq	pełna sygnatura
+at::operator>	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#>	pełna sygnatura
+at::operator>=	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#>=	pełna sygnatura
+at::operator^	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#^	pełna sygnatura
+at::operator|	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Scalar#|	pełna sygnatura
+torch::cuda::cudnn_is_available	bool ()	RbTorchAI::Cuda.cudnn_is_available	bez testu na GPU
+torch::cuda::is_available	bool ()	RbTorchAI::Cuda.is_available	bez testu na GPU
+torch::cuda::manual_seed	void (uint64_t)	RbTorchAI::Cuda.manual_seed	bez testu na GPU
+torch::cuda::manual_seed_all	void (uint64_t)	RbTorchAI::Cuda.manual_seed_all	bez testu na GPU
+torch::cuda::synchronize	void (int64_t)	RbTorchAI::Cuda.synchronize	bez testu na GPU
+torch::jit::Module::buffers	buffer_list (bool) const	RbTorchAI::Jit::Module#buffers	pełna sygnatura
+torch::jit::Module::eval	void ()	RbTorchAI::Jit::Module#eval	pełna sygnatura
+torch::jit::Module::forward	IValue (std::vector<IValue>, const Kwargs &)	RbTorchAI::Jit::Module#forward	argumenty pozycyjne obsługiwane przez konwerter IValue
+torch::jit::Module::is_training	bool () const	RbTorchAI::Jit::Module#is_training	pełna sygnatura
+torch::jit::Module::parameters	parameter_list (bool) const	RbTorchAI::Jit::Module#parameters	pełna sygnatura
+torch::jit::Module::save	void (const std::string &, const ExtraFilesMap &) const	RbTorchAI::Jit::Module#save	bez extra_files
+torch::jit::Module::train	void (bool)	RbTorchAI::Jit::Module#train	pełna sygnatura
+torch::jit::load	Module (const std::string &, std::optional<c10::Device>, bool)	RbTorchAI::Jit.load	pełna sygnatura
+torch::jit::load	Module (std::istream &, std::optional<c10::Device>, bool)	RbTorchAI::Jit.load	pełna sygnatura
+torch::tensor	at::Tensor (detail::TensorDataContainer, const at::TensorOptions &)	RbTorchAI.tensor	skalary i tablice jednego typu, dtype, device, requires_grad

@@ -192,6 +192,7 @@ module RbTorchAI
 
     # Uchwyt do modułu. nil oznacza pusty uchwyt.
     class ModuleHolder
+      # Przechowuje moduł lub tworzy pusty uchwyt.
       def initialize(layer = nil)
         raise TypeError unless layer.nil? || layer.is_a?(Module)
 

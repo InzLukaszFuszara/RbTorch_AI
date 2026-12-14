@@ -25,6 +25,7 @@ Layout/LineLength:
 # Wygenerowane deklaracje RDoc dla klas z LibTorch.
 Metrics/ModuleLength:
   Exclude:
+    - lib/rbtorch_ai/frontend.rb
     - lib/rbtorch_ai/layers.rb
 
 # Sygnatury i nazwy parametrów odpowiadają opcjom LibTorch.

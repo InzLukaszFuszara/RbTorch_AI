@@ -199,9 +199,26 @@ VALUE properties(const cudaDeviceProp& p) {
 
 VALUE cuda_api(int argc, VALUE* argv, VALUE) {
     auto op = rb_frame_this_func();
+    if (op == rb_intern("synchronize")) {
+        rb_check_arity(argc, 0, 1);
+        return checked([&] {
+            torch::cuda::synchronize(argc ? integer(argv[0]) : -1);
+            return Qnil;
+        });
+    }
+    if (op == rb_intern("manual_seed") || op == rb_intern("manual_seed_all")) {
+        rb_check_arity(argc, 1, 1);
+        return checked([&] {
+            if (op == rb_intern("manual_seed")) torch::cuda::manual_seed(unsigned_number(argv[0]));
+            else torch::cuda::manual_seed_all(unsigned_number(argv[0]));
+            return Qnil;
+        });
+    }
     int count = op == rb_intern("can_device_access_peer") ? 2 : op == rb_intern("get_device_properties");
     rb_check_arity(argc, count, count);
     return checked([&]() -> VALUE {
+        if (op == rb_intern("is_available")) return flag(torch::cuda::is_available());
+        if (op == rb_intern("cudnn_is_available")) return flag(torch::cuda::cudnn_is_available());
         if (op == rb_intern("device_count")) return INT2NUM(torch::cuda::device_count());
 #ifdef RBTORCH_CUDA
         auto devices = torch::cuda::device_count();
@@ -318,7 +335,8 @@ void register_accelerators(VALUE mod, VALUE core, VALUE tensors) {
     rb_define_alias(xpu_stream, "to_sycl__queue_ptr", "queue");
     for (auto name : {"device_count", "is_available", "manual_seed", "manual_seed_all", "synchronize"})
         rb_define_singleton_method(xpu, name, RUBY_METHOD_FUNC(xpu_api), -1);
-    for (auto name : {"device_count", "can_device_access_peer", "get_current_cudablas_handle",
+    for (auto name : {"device_count", "is_available", "cudnn_is_available", "manual_seed",
+                      "manual_seed_all", "synchronize", "can_device_access_peer", "get_current_cudablas_handle",
                       "get_current_cudablas_lt_handle", "get_current_cudasolver_dn_handle",
                       "get_current_cudasparse_handle", "get_current_device_properties",
                       "get_device_properties", "warp_size"})

@@ -1,0 +1,38 @@
+change	cpp	type	header	line	ruby_candidates
++	c10::xpu::XPUStream::XPUStream	void (Stream)	c10/xpu/XPUStream.h	42	RbTorchAI::C10::Xpu::XPUStream.new
++	c10::xpu::XPUStream::XPUStream	void (Unchecked, Stream)	c10/xpu/XPUStream.h	47	RbTorchAI::C10::Xpu::XPUStream.new
++	c10::xpu::XPUStream::device	Device () const	c10/xpu/XPUStream.h	85	RbTorchAI::C10::Xpu::XPUStream#device
++	c10::xpu::XPUStream::device_index	DeviceIndex () const	c10/xpu/XPUStream.h	79	RbTorchAI::C10::Xpu::XPUStream#device_index
++	c10::xpu::XPUStream::device_type	DeviceType () const	c10/xpu/XPUStream.h	74	RbTorchAI::C10::Xpu::XPUStream#device_type
++	c10::xpu::XPUStream::id	StreamId () const	c10/xpu/XPUStream.h	91	RbTorchAI::C10::Xpu::XPUStream#id
++	c10::xpu::XPUStream::operator Stream	Stream () const	c10/xpu/XPUStream.h	69	RbTorchAI::C10::Xpu::XPUStream#to_stream
++	c10::xpu::XPUStream::operator sycl::queue &	sycl::queue &() const	c10/xpu/XPUStream.h	58	-
++	c10::xpu::XPUStream::operator sycl::queue *	sycl::queue *() const	c10/xpu/XPUStream.h	63	-
++	c10::xpu::XPUStream::operator!=	bool (const XPUStream &) const noexcept	c10/xpu/XPUStream.h	53	RbTorchAI::C10::Xpu::XPUStream#!=
++	c10::xpu::XPUStream::operator==	bool (const XPUStream &) const noexcept	c10/xpu/XPUStream.h	49	RbTorchAI::C10::Xpu::XPUStream#==
++	c10::xpu::XPUStream::pack3	struct c10::StreamData3 () const	c10/xpu/XPUStream.h	126	RbTorchAI::C10::Xpu::XPUStream#pack3
++	c10::xpu::XPUStream::priority	int () const	c10/xpu/XPUStream.h	114	RbTorchAI::C10::Xpu::XPUStream#priority
++	c10::xpu::XPUStream::priority_range	std::tuple<int, int> ()	c10/xpu/XPUStream.h	139	RbTorchAI::C10::Xpu::XPUStream.priority_range
++	c10::xpu::XPUStream::query	bool () const	c10/xpu/XPUStream.h	97	RbTorchAI::C10::Xpu::XPUStream#query
++	c10::xpu::XPUStream::queue	sycl::queue &() const	c10/xpu/XPUStream.h	117	RbTorchAI::C10::Xpu::XPUStream#queue
++	c10::xpu::XPUStream::synchronize	void () const	c10/xpu/XPUStream.h	103	RbTorchAI::C10::Xpu::XPUStream#synchronize
++	c10::xpu::XPUStream::unpack3	XPUStream (StreamId, DeviceIndex, DeviceType)	c10/xpu/XPUStream.h	131	RbTorchAI::C10::Xpu::XPUStream.unpack3
++	c10::xpu::XPUStream::unwrap	Stream () const	c10/xpu/XPUStream.h	120	RbTorchAI::C10::Xpu::XPUStream#unwrap
++	c10::xpu::check_device_index	void (DeviceIndex)	c10/xpu/XPUFunctions.h	35	-
++	c10::xpu::current_device	DeviceIndex ()	c10/xpu/XPUFunctions.h	17	-
++	c10::xpu::device_count	DeviceIndex ()	c10/xpu/XPUFunctions.h	12	-
++	c10::xpu::device_count_ensure_non_zero	DeviceIndex ()	c10/xpu/XPUFunctions.h	15	-
++	c10::xpu::exchange_device	DeviceIndex (DeviceIndex)	c10/xpu/XPUFunctions.h	21	-
++	c10::xpu::getCurrentXPUStream	XPUStream (DeviceIndex)	c10/xpu/XPUStream.h	187	RbTorchAI::C10::Xpu.get_current_xpustream
++	c10::xpu::getStreamFromExternal	XPUStream (sycl::queue *, DeviceIndex)	c10/xpu/XPUStream.h	181	-
++	c10::xpu::getStreamFromPool	XPUStream (const bool, DeviceIndex)	c10/xpu/XPUStream.h	155	RbTorchAI::C10::Xpu.get_stream_from_pool
++	c10::xpu::getStreamFromPool	XPUStream (const int, DeviceIndex)	c10/xpu/XPUStream.h	164	RbTorchAI::C10::Xpu.get_stream_from_pool
++	c10::xpu::get_device_context	sycl::context &()	c10/xpu/XPUFunctions.h	27	-
++	c10::xpu::get_device_idx_from_pointer	DeviceIndex (void *)	c10/xpu/XPUFunctions.h	33	-
++	c10::xpu::get_device_properties	void (DeviceProp *, DeviceIndex)	c10/xpu/XPUFunctions.h	29	-
++	c10::xpu::get_raw_device	sycl::device &(DeviceIndex)	c10/xpu/XPUFunctions.h	25	-
++	c10::xpu::maybe_exchange_device	DeviceIndex (DeviceIndex)	c10/xpu/XPUFunctions.h	23	-
++	c10::xpu::operator<<	std::ostream &(std::ostream &, const XPUStream &)	c10/xpu/XPUStream.h	195	-
++	c10::xpu::setCurrentXPUStream	void (XPUStream)	c10/xpu/XPUStream.h	193	RbTorchAI::C10::Xpu.set_current_xpustream
++	c10::xpu::set_device	void (DeviceIndex)	c10/xpu/XPUFunctions.h	19	-
++	c10::xpu::syncStreamsOnDevice	void (DeviceIndex)	c10/xpu/XPUStream.h	201	RbTorchAI::C10::Xpu.sync_streams_on_device

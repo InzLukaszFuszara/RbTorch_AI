@@ -1,0 +1,95 @@
+cpp	type	ruby
+torch::arange	at::Tensor (const at::Scalar &, at::TensorOptions)	RbTorchAI.arange
+torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	RbTorchAI.arange
+torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	RbTorchAI.arange
+torch::bartlett_window	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.bartlett_window
+torch::bartlett_window	at::Tensor (int64_t, bool, at::TensorOptions)	RbTorchAI.bartlett_window
+torch::blackman_window	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.blackman_window
+torch::blackman_window	at::Tensor (int64_t, bool, at::TensorOptions)	RbTorchAI.blackman_window
+torch::empty	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.empty
+torch::empty	at::Tensor (at::IntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.empty
+torch::empty_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.empty_like
+torch::empty_permuted	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	RbTorchAI.empty_permuted
+torch::empty_permuted_symint	at::Tensor (c10::SymIntArrayRef, at::IntArrayRef, at::TensorOptions)	RbTorchAI.empty_permuted_symint
+torch::empty_quantized	at::Tensor (at::IntArrayRef, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.empty_quantized
+torch::empty_strided	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	RbTorchAI.empty_strided
+torch::empty_strided_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef, at::TensorOptions)	RbTorchAI.empty_strided_symint
+torch::empty_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.empty_symint
+torch::eye	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.eye
+torch::eye	at::Tensor (int64_t, int64_t, at::TensorOptions)	RbTorchAI.eye
+torch::eye_symint	at::Tensor (c10::SymInt, at::TensorOptions)	RbTorchAI.eye_symint
+torch::eye_symint	at::Tensor (c10::SymInt, c10::SymInt, at::TensorOptions)	RbTorchAI.eye_symint
+torch::fft_fftfreq	at::Tensor (int64_t, double, at::TensorOptions)	RbTorchAI.fft_fftfreq
+torch::fft_rfftfreq	at::Tensor (int64_t, double, at::TensorOptions)	RbTorchAI.fft_rfftfreq
+torch::from_file	at::Tensor (c10::string_view, ::std::optional<bool>, ::std::optional<int64_t>, at::TensorOptions)	RbTorchAI.from_file
+torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.full
+torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, at::TensorOptions)	RbTorchAI.full
+torch::full_like	at::Tensor (const at::Tensor &, const at::Scalar &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.full_like
+torch::full_symint	at::Tensor (c10::SymIntArrayRef, const at::Scalar &, at::TensorOptions)	RbTorchAI.full_symint
+torch::hamming_window	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.hamming_window
+torch::hamming_window	at::Tensor (int64_t, bool, at::TensorOptions)	RbTorchAI.hamming_window
+torch::hamming_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	RbTorchAI.hamming_window
+torch::hamming_window	at::Tensor (int64_t, bool, double, double, at::TensorOptions)	RbTorchAI.hamming_window
+torch::hann_window	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.hann_window
+torch::hann_window	at::Tensor (int64_t, bool, at::TensorOptions)	RbTorchAI.hann_window
+torch::kaiser_window	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.kaiser_window
+torch::kaiser_window	at::Tensor (int64_t, bool, at::TensorOptions)	RbTorchAI.kaiser_window
+torch::kaiser_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	RbTorchAI.kaiser_window
+torch::linspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, at::TensorOptions)	RbTorchAI.linspace
+torch::linspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, at::TensorOptions)	RbTorchAI.linspace
+torch::linspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, at::TensorOptions)	RbTorchAI.linspace
+torch::linspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions)	RbTorchAI.linspace
+torch::logspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, double, at::TensorOptions)	RbTorchAI.logspace
+torch::logspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, double, at::TensorOptions)	RbTorchAI.logspace
+torch::logspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, double, at::TensorOptions)	RbTorchAI.logspace
+torch::logspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, double, at::TensorOptions)	RbTorchAI.logspace
+torch::normal	at::Tensor (double, double, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.normal
+torch::normal_symint	at::Tensor (double, double, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.normal_symint
+torch::ones	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.ones
+torch::ones	at::Tensor (at::IntArrayRef, at::TensorOptions)	RbTorchAI.ones
+torch::ones_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.ones_like
+torch::ones_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	RbTorchAI.ones_symint
+torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.rand
+torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.rand
+torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.rand
+torch::rand	at::Tensor (at::IntArrayRef, at::TensorOptions)	RbTorchAI.rand
+torch::rand_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.rand_like
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.rand_symint
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.rand_symint
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.rand_symint
+torch::rand_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	RbTorchAI.rand_symint
+torch::randint	at::Tensor (int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randint
+torch::randint	at::Tensor (int64_t, at::IntArrayRef, at::TensorOptions)	RbTorchAI.randint
+torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randint
+torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::TensorOptions)	RbTorchAI.randint
+torch::randint_like	at::Tensor (const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.randint_like
+torch::randint_like	at::Tensor (const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.randint_like
+torch::randint_like	at::Tensor (const at::Tensor &, int64_t, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.randint_like
+torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.randint_like_symint
+torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.randint_like_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randint_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	RbTorchAI.randint_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randint_symint
+torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	RbTorchAI.randint_symint
+torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.randn
+torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.randn
+torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randn
+torch::randn	at::Tensor (at::IntArrayRef, at::TensorOptions)	RbTorchAI.randn
+torch::randn_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.randn_like
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.randn_symint
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.randn_symint
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randn_symint
+torch::randn_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	RbTorchAI.randn_symint
+torch::randperm	at::Tensor (int64_t, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randperm
+torch::randperm	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.randperm
+torch::randperm_symint	at::Tensor (c10::SymInt, ::std::optional<at::Generator>, at::TensorOptions)	RbTorchAI.randperm_symint
+torch::randperm_symint	at::Tensor (c10::SymInt, at::TensorOptions)	RbTorchAI.randperm_symint
+torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	RbTorchAI.range
+torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	RbTorchAI.range
+torch::scalar_tensor	at::Tensor (const at::Scalar &, at::TensorOptions)	RbTorchAI.scalar_tensor
+torch::tril_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	RbTorchAI.tril_indices
+torch::triu_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	RbTorchAI.triu_indices
+torch::zeros	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	RbTorchAI.zeros
+torch::zeros	at::Tensor (at::IntArrayRef, at::TensorOptions)	RbTorchAI.zeros
+torch::zeros_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	RbTorchAI.zeros_like
+torch::zeros_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	RbTorchAI.zeros_symint

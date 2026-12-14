@@ -7,11 +7,16 @@
 #include <torch/nn/functional.h>
 #include <torch/nn/functional/activation.h>
 #include <ruby.h>
-#include "bridge.hpp"
+#include "api.hpp"
 
 namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
+void register_inputs(VALUE, VALUE);
+void register_jit(VALUE);
+void register_frontend(VALUE, VALUE, VALUE);
+extern VALUE storage_class;
+c10::Stream stream_value(VALUE);
 void register_stable(VALUE);
 void register_library(VALUE);
 void register_dictionary(VALUE);
@@ -105,9 +110,12 @@ extern "C" void Init_native() {
     register_training(mod);
     register_archive(mod);
     register_stable(mod);
+    register_frontend(mod, core, tensor_class);
     register_library(mod);
     register_dictionary(mod);
     register_accelerators(mod, core, tensor_class);
+    register_inputs(mod, scalar_class);
+    register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);

@@ -14,7 +14,7 @@ if enable_config('cuda', false)
   cuda = File.realpath(ENV.fetch('CUDA_HOME')).shellescape
   $INCFLAGS << " -isystem #{cuda}/include"
   $LDFLAGS << " -L#{cuda}/lib64"
-  $libs = "-ltorch_cuda -lc10_cuda -lcudart #{$libs}"
+  $libs = "-ltorch_cuda_linalg -ltorch_cuda -lc10_cuda -lcudart #{$libs}"
   $defs << '-DRBTORCH_CUDA'
 end
 if enable_config('xpu', false)
@@ -36,5 +36,5 @@ create_makefile('rbtorch_ai/native')
 File.open('Makefile', 'a') do |file|
   file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc $(srcdir)/*.hpp)'
   file.puts 'layers.o modules.o training.o archive.o accelerators.o: CXXFLAGS += -O0'
-  file.puts 'stable.o registration.o dictionary.o python.o custom.o: CXXFLAGS += -O0'
+  file.puts 'stable.o registration.o dictionary.o python.o custom.o frontend.o inputs.o jit.o: CXXFLAGS += -O0'
 end

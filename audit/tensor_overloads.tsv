@@ -1,0 +1,836 @@
+cpp	type	line	operator	overload	receiver	ruby
+at::Tensor::__and__	at::Tensor (const at::Scalar &) const	1136	aten::__and__	Scalar	0	-
+at::Tensor::__and__	at::Tensor (const at::Tensor &) const	1137	aten::__and__	Tensor	0	-
+at::Tensor::__dispatch__backward	void (at::TensorList, const ::std::optional<at::Tensor> &, ::std::optional<bool>, bool) const	521	aten::_backward		0	-
+at::Tensor::__dispatch__is_zerotensor	bool () const	771	aten::_is_zerotensor		0	-
+at::Tensor::__dispatch__version	int64_t () const	526	aten::_version		0	-
+at::Tensor::__dispatch_conj	at::Tensor () const	546	aten::conj		0	-
+at::Tensor::__dispatch_contiguous	at::Tensor (at::MemoryFormat) const	651	aten::contiguous		0	-
+at::Tensor::__dispatch_data	at::Tensor () const	523	aten::data		0	-
+at::Tensor::__dispatch_is_complex	bool () const	769	aten::is_complex		0	-
+at::Tensor::__dispatch_is_conj	bool () const	770	aten::is_conj		0	-
+at::Tensor::__dispatch_is_floating_point	bool () const	768	aten::is_floating_point		0	-
+at::Tensor::__dispatch_is_inference	bool () const	777	aten::is_inference		0	-
+at::Tensor::__dispatch_is_leaf	bool () const	524	aten::is_leaf		0	-
+at::Tensor::__dispatch_is_neg	bool () const	772	aten::is_neg		0	-
+at::Tensor::__dispatch_is_signed	bool () const	776	aten::is_signed		0	-
+at::Tensor::__dispatch_output_nr	int64_t () const	525	aten::output_nr		0	-
+at::Tensor::__dispatch_requires_grad_	at::Tensor &(bool) const	527	aten::requires_grad_		0	-
+at::Tensor::__dispatch_retain_grad	void () const	528	aten::retain_grad		0	-
+at::Tensor::__dispatch_retains_grad	bool () const	529	aten::retains_grad		0	-
+at::Tensor::__dispatch_set_data	void (const at::Tensor &) const	522	aten::set_data		0	-
+at::Tensor::__iand__	at::Tensor &(const at::Scalar &) const	1138	aten::__iand__	Scalar	0	-
+at::Tensor::__iand__	at::Tensor &(const at::Tensor &) const	1139	aten::__iand__	Tensor	0	-
+at::Tensor::__ilshift__	at::Tensor &(const at::Scalar &) const	1158	aten::__ilshift__	Scalar	0	-
+at::Tensor::__ilshift__	at::Tensor &(const at::Tensor &) const	1159	aten::__ilshift__	Tensor	0	-
+at::Tensor::__ior__	at::Tensor &(const at::Scalar &) const	1146	aten::__ior__	Scalar	0	-
+at::Tensor::__ior__	at::Tensor &(const at::Tensor &) const	1147	aten::__ior__	Tensor	0	-
+at::Tensor::__irshift__	at::Tensor &(const at::Scalar &) const	1166	aten::__irshift__	Scalar	0	-
+at::Tensor::__irshift__	at::Tensor &(const at::Tensor &) const	1167	aten::__irshift__	Tensor	0	-
+at::Tensor::__ixor__	at::Tensor &(const at::Scalar &) const	1154	aten::__ixor__	Scalar	0	-
+at::Tensor::__ixor__	at::Tensor &(const at::Tensor &) const	1155	aten::__ixor__	Tensor	0	-
+at::Tensor::__lshift__	at::Tensor (const at::Scalar &) const	1156	aten::__lshift__	Scalar	0	-
+at::Tensor::__lshift__	at::Tensor (const at::Tensor &) const	1157	aten::__lshift__	Tensor	0	-
+at::Tensor::__or__	at::Tensor (const at::Scalar &) const	1144	aten::__or__	Scalar	0	-
+at::Tensor::__or__	at::Tensor (const at::Tensor &) const	1145	aten::__or__	Tensor	0	-
+at::Tensor::__rshift__	at::Tensor (const at::Scalar &) const	1164	aten::__rshift__	Scalar	0	-
+at::Tensor::__rshift__	at::Tensor (const at::Tensor &) const	1165	aten::__rshift__	Tensor	0	-
+at::Tensor::__xor__	at::Tensor (const at::Scalar &) const	1152	aten::__xor__	Scalar	0	-
+at::Tensor::__xor__	at::Tensor (const at::Tensor &) const	1153	aten::__xor__	Tensor	0	-
+at::Tensor::_addmm_activation	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &, bool) const	1029	aten::_addmm_activation		0	-
+at::Tensor::_autocast_to_full_precision	at::Tensor (bool, bool) const	1076	aten::_autocast_to_full_precision		0	-
+at::Tensor::_autocast_to_reduced_precision	at::Tensor (bool, bool, at::ScalarType, at::ScalarType) const	1075	aten::_autocast_to_reduced_precision		0	-
+at::Tensor::_coalesced_	at::Tensor &(bool) const	1045	aten::_coalesced_		0	-
+at::Tensor::_conj	at::Tensor () const	545	aten::_conj		0	-
+at::Tensor::_conj_physical	at::Tensor () const	547	aten::_conj_physical		0	-
+at::Tensor::_dimI	int64_t () const	1037	aten::_dimI		0	-
+at::Tensor::_dimV	int64_t () const	1039	aten::_dimV		0	-
+at::Tensor::_fw_primal	at::Tensor (int64_t) const	530	aten::_fw_primal		0	-
+at::Tensor::_indices	at::Tensor () const	1043	aten::_indices		0	-
+at::Tensor::_is_all_true	at::Tensor () const	565	aten::_is_all_true		0	-
+at::Tensor::_is_any_true	at::Tensor () const	566	aten::_is_any_true		0	-
+at::Tensor::_lazy_clone	at::Tensor () const	614	aten::_lazy_clone		0	-
+at::Tensor::_neg_view	at::Tensor () const	552	aten::_neg_view		0	-
+at::Tensor::_nested_tensor_size	at::Tensor () const	987	aten::_nested_tensor_size		0	-
+at::Tensor::_nested_tensor_storage_offsets	at::Tensor () const	989	aten::_nested_tensor_storage_offsets		0	-
+at::Tensor::_nested_tensor_strides	at::Tensor () const	988	aten::_nested_tensor_strides		0	-
+at::Tensor::_nnz	int64_t () const	1040	aten::_nnz		0	-
+at::Tensor::_reshape_alias	at::Tensor (at::IntArrayRef, at::IntArrayRef) const	879	aten::_reshape_alias		0	-
+at::Tensor::_reshape_alias_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef) const	880	aten::_reshape_alias		0	-
+at::Tensor::_sparse_mask_projection	at::Tensor (const at::Tensor &, bool) const	1033	aten::_sparse_mask_projection		0	-
+at::Tensor::_to_dense	at::Tensor (::std::optional<at::ScalarType>, ::std::optional<bool>) const	1035	aten::_to_dense		0	-
+at::Tensor::_to_sparse	at::Tensor (::std::optional<at::Layout>, at::OptionalIntArrayRef, ::std::optional<int64_t>) const	1057	aten::_to_sparse		0	-
+at::Tensor::_to_sparse	at::Tensor (int64_t) const	1055	aten::_to_sparse	sparse_dim	0	-
+at::Tensor::_to_sparse_bsc	at::Tensor (at::IntArrayRef, ::std::optional<int64_t>) const	1065	aten::_to_sparse_bsc		0	-
+at::Tensor::_to_sparse_bsr	at::Tensor (at::IntArrayRef, ::std::optional<int64_t>) const	1063	aten::_to_sparse_bsr		0	-
+at::Tensor::_to_sparse_csc	at::Tensor (::std::optional<int64_t>) const	1061	aten::_to_sparse_csc		0	-
+at::Tensor::_to_sparse_csr	at::Tensor (::std::optional<int64_t>) const	1059	aten::_to_sparse_csr		0	-
+at::Tensor::_values	at::Tensor () const	1044	aten::_values		0	-
+at::Tensor::abs	at::Tensor () const	537	aten::abs		0	RbTorchAI::Tensor#abs
+at::Tensor::abs_	at::Tensor &() const	538	aten::abs_		0	RbTorchAI::Tensor#abs_
+at::Tensor::absolute	at::Tensor () const	539	aten::absolute		0	RbTorchAI::Tensor#absolute
+at::Tensor::absolute_	at::Tensor &() const	540	aten::absolute_		0	RbTorchAI::Tensor#absolute_
+at::Tensor::acos	at::Tensor () const	553	aten::acos		0	RbTorchAI::Tensor#acos
+at::Tensor::acos_	at::Tensor &() const	554	aten::acos_		0	RbTorchAI::Tensor#acos_
+at::Tensor::acosh	at::Tensor () const	576	aten::acosh		0	RbTorchAI::Tensor#acosh
+at::Tensor::acosh_	at::Tensor &() const	577	aten::acosh_		0	RbTorchAI::Tensor#acosh_
+at::Tensor::add	at::Tensor (const at::Scalar &, const at::Scalar &) const	559	aten::add	Scalar	0	RbTorchAI::Tensor#add
+at::Tensor::add	at::Tensor (const at::Tensor &, const at::Scalar &) const	557	aten::add	Tensor	0	RbTorchAI::Tensor#add
+at::Tensor::add_	at::Tensor &(const at::Scalar &, const at::Scalar &) const	560	aten::add_	Scalar	0	RbTorchAI::Tensor#add_
+at::Tensor::add_	at::Tensor &(const at::Tensor &, const at::Scalar &) const	558	aten::add_	Tensor	0	RbTorchAI::Tensor#add_
+at::Tensor::addbmm	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	1178	aten::addbmm		0	RbTorchAI::Tensor#addbmm
+at::Tensor::addbmm_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	1177	aten::addbmm_		0	RbTorchAI::Tensor#addbmm_
+at::Tensor::addcdiv	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &) const	1248	aten::addcdiv		0	RbTorchAI::Tensor#addcdiv
+at::Tensor::addcdiv_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &) const	1249	aten::addcdiv_		0	RbTorchAI::Tensor#addcdiv_
+at::Tensor::addcmul	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &) const	1246	aten::addcmul		0	RbTorchAI::Tensor#addcmul
+at::Tensor::addcmul_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &) const	1247	aten::addcmul_		0	RbTorchAI::Tensor#addcmul_
+at::Tensor::addmm	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	1027	aten::addmm		0	RbTorchAI::Tensor#addmm
+at::Tensor::addmm_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	1028	aten::addmm_		0	RbTorchAI::Tensor#addmm_
+at::Tensor::addmv	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	561	aten::addmv		0	RbTorchAI::Tensor#addmv
+at::Tensor::addmv_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	562	aten::addmv_		0	RbTorchAI::Tensor#addmv_
+at::Tensor::addr	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	563	aten::addr		0	RbTorchAI::Tensor#addr
+at::Tensor::addr_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	564	aten::addr_		0	RbTorchAI::Tensor#addr_
+at::Tensor::adjoint	at::Tensor () const	856	aten::adjoint		0	RbTorchAI::Tensor#adjoint
+at::Tensor::alias	at::Tensor () const	1341	aten::alias		0	RbTorchAI::Tensor#alias
+at::Tensor::align_as	at::Tensor (const at::Tensor &) const	535	aten::align_as		0	RbTorchAI::Tensor#align_as
+at::Tensor::align_to	at::Tensor (at::DimnameList) const	533	aten::align_to		0	RbTorchAI::Tensor#align_to
+at::Tensor::align_to	at::Tensor (at::DimnameList, int64_t) const	534	aten::align_to	ellipsis_idx	0	RbTorchAI::Tensor#align_to
+at::Tensor::all	at::Tensor () const	1326	aten::all		0	RbTorchAI::Tensor#all
+at::Tensor::all	at::Tensor (at::Dimname, bool) const	569	aten::all	dimname	0	RbTorchAI::Tensor#all
+at::Tensor::all	at::Tensor (at::OptionalIntArrayRef, bool) const	568	aten::all	dims	0	RbTorchAI::Tensor#all
+at::Tensor::all	at::Tensor (int64_t, bool) const	567	aten::all	dim	0	RbTorchAI::Tensor#all
+at::Tensor::allclose	bool (const at::Tensor &, double, double, bool) const	570	aten::allclose		0	RbTorchAI::Tensor#allclose
+at::Tensor::amax	at::Tensor (at::IntArrayRef, bool) const	813	aten::amax		0	RbTorchAI::Tensor#amax
+at::Tensor::amin	at::Tensor (at::IntArrayRef, bool) const	826	aten::amin		0	RbTorchAI::Tensor#amin
+at::Tensor::aminmax	::std::tuple<at::Tensor, at::Tensor> (::std::optional<int64_t>, bool) const	810	aten::aminmax		0	RbTorchAI::Tensor#aminmax
+at::Tensor::angle	at::Tensor () const	541	aten::angle		0	RbTorchAI::Tensor#angle
+at::Tensor::any	at::Tensor () const	1327	aten::any		0	RbTorchAI::Tensor#any
+at::Tensor::any	at::Tensor (at::Dimname, bool) const	573	aten::any	dimname	0	RbTorchAI::Tensor#any
+at::Tensor::any	at::Tensor (at::OptionalIntArrayRef, bool) const	572	aten::any	dims	0	RbTorchAI::Tensor#any
+at::Tensor::any	at::Tensor (int64_t, bool) const	571	aten::any	dim	0	RbTorchAI::Tensor#any
+at::Tensor::arccos	at::Tensor () const	555	aten::arccos		0	RbTorchAI::Tensor#arccos
+at::Tensor::arccos_	at::Tensor &() const	556	aten::arccos_		0	RbTorchAI::Tensor#arccos_
+at::Tensor::arccosh	at::Tensor () const	578	aten::arccosh		0	RbTorchAI::Tensor#arccosh
+at::Tensor::arccosh_	at::Tensor &() const	579	aten::arccosh_		0	RbTorchAI::Tensor#arccosh_
+at::Tensor::arcsin	at::Tensor () const	594	aten::arcsin		0	RbTorchAI::Tensor#arcsin
+at::Tensor::arcsin_	at::Tensor &() const	595	aten::arcsin_		0	RbTorchAI::Tensor#arcsin_
+at::Tensor::arcsinh	at::Tensor () const	582	aten::arcsinh		0	RbTorchAI::Tensor#arcsinh
+at::Tensor::arcsinh_	at::Tensor &() const	583	aten::arcsinh_		0	RbTorchAI::Tensor#arcsinh_
+at::Tensor::arctan	at::Tensor () const	598	aten::arctan		0	RbTorchAI::Tensor#arctan
+at::Tensor::arctan2	at::Tensor (const at::Tensor &) const	1281	aten::arctan2		0	RbTorchAI::Tensor#arctan2
+at::Tensor::arctan2_	at::Tensor &(const at::Tensor &) const	1282	aten::arctan2_		0	RbTorchAI::Tensor#arctan2_
+at::Tensor::arctan_	at::Tensor &() const	599	aten::arctan_		0	RbTorchAI::Tensor#arctan_
+at::Tensor::arctanh	at::Tensor () const	586	aten::arctanh		0	RbTorchAI::Tensor#arctanh
+at::Tensor::arctanh_	at::Tensor &() const	587	aten::arctanh_		0	RbTorchAI::Tensor#arctanh_
+at::Tensor::argmax	at::Tensor (::std::optional<int64_t>, bool) const	574	aten::argmax		0	RbTorchAI::Tensor#argmax
+at::Tensor::argmin	at::Tensor (::std::optional<int64_t>, bool) const	575	aten::argmin		0	RbTorchAI::Tensor#argmin
+at::Tensor::argsort	at::Tensor (at::Dimname, bool) const	1323	aten::argsort	dimname	0	RbTorchAI::Tensor#argsort
+at::Tensor::argsort	at::Tensor (bool, int64_t, bool) const	1322	aten::argsort	stable	0	RbTorchAI::Tensor#argsort
+at::Tensor::argsort	at::Tensor (int64_t, bool) const	1321	aten::argsort		0	RbTorchAI::Tensor#argsort
+at::Tensor::argwhere	at::Tensor () const	1243	aten::argwhere		0	RbTorchAI::Tensor#argwhere
+at::Tensor::as_strided	at::Tensor (at::IntArrayRef, at::IntArrayRef, ::std::optional<int64_t>) const	588	aten::as_strided		0	RbTorchAI::Tensor#as_strided
+at::Tensor::as_strided_	const at::Tensor &(at::IntArrayRef, at::IntArrayRef, ::std::optional<int64_t>) const	590	aten::as_strided_		0	RbTorchAI::Tensor#as_strided_
+at::Tensor::as_strided__symint	const at::Tensor &(c10::SymIntArrayRef, c10::SymIntArrayRef, ::std::optional<c10::SymInt>) const	591	aten::as_strided_		0	RbTorchAI::Tensor#as_strided__symint
+at::Tensor::as_strided_scatter	at::Tensor (const at::Tensor &, at::IntArrayRef, at::IntArrayRef, ::std::optional<int64_t>) const	918	aten::as_strided_scatter		0	RbTorchAI::Tensor#as_strided_scatter
+at::Tensor::as_strided_scatter_symint	at::Tensor (const at::Tensor &, c10::SymIntArrayRef, c10::SymIntArrayRef, ::std::optional<c10::SymInt>) const	919	aten::as_strided_scatter		0	RbTorchAI::Tensor#as_strided_scatter_symint
+at::Tensor::as_strided_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef, ::std::optional<c10::SymInt>) const	589	aten::as_strided		0	RbTorchAI::Tensor#as_strided_symint
+at::Tensor::asin	at::Tensor () const	592	aten::asin		0	RbTorchAI::Tensor#asin
+at::Tensor::asin_	at::Tensor &() const	593	aten::asin_		0	RbTorchAI::Tensor#asin_
+at::Tensor::asinh	at::Tensor () const	580	aten::asinh		0	RbTorchAI::Tensor#asinh
+at::Tensor::asinh_	at::Tensor &() const	581	aten::asinh_		0	RbTorchAI::Tensor#asinh_
+at::Tensor::atan	at::Tensor () const	596	aten::atan		0	RbTorchAI::Tensor#atan
+at::Tensor::atan2	at::Tensor (const at::Tensor &) const	1280	aten::atan2		0	RbTorchAI::Tensor#atan2
+at::Tensor::atan2_	at::Tensor &(const at::Tensor &) const	1279	aten::atan2_		0	RbTorchAI::Tensor#atan2_
+at::Tensor::atan_	at::Tensor &() const	597	aten::atan_		0	RbTorchAI::Tensor#atan_
+at::Tensor::atanh	at::Tensor () const	584	aten::atanh		0	RbTorchAI::Tensor#atanh
+at::Tensor::atanh_	at::Tensor &() const	585	aten::atanh_		0	RbTorchAI::Tensor#atanh_
+at::Tensor::baddbmm	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	600	aten::baddbmm		0	RbTorchAI::Tensor#baddbmm
+at::Tensor::baddbmm_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	601	aten::baddbmm_		0	RbTorchAI::Tensor#baddbmm_
+at::Tensor::bernoulli	at::Tensor (::std::optional<at::Generator>) const	602	aten::bernoulli		0	RbTorchAI::Tensor#bernoulli
+at::Tensor::bernoulli	at::Tensor (double, ::std::optional<at::Generator>) const	605	aten::bernoulli	p	0	RbTorchAI::Tensor#bernoulli
+at::Tensor::bernoulli_	at::Tensor &(const at::Tensor &, ::std::optional<at::Generator>) const	603	aten::bernoulli_	Tensor	0	RbTorchAI::Tensor#bernoulli_
+at::Tensor::bernoulli_	at::Tensor &(double, ::std::optional<at::Generator>) const	604	aten::bernoulli_	float	0	RbTorchAI::Tensor#bernoulli_
+at::Tensor::bincount	at::Tensor (const ::std::optional<at::Tensor> &, int64_t) const	606	aten::bincount		0	RbTorchAI::Tensor#bincount
+at::Tensor::bincount_symint	at::Tensor (const ::std::optional<at::Tensor> &, c10::SymInt) const	607	aten::bincount		0	RbTorchAI::Tensor#bincount_symint
+at::Tensor::bitwise_and	at::Tensor (const at::Scalar &) const	1132	aten::bitwise_and	Scalar	0	RbTorchAI::Tensor#bitwise_and
+at::Tensor::bitwise_and	at::Tensor (const at::Tensor &) const	1133	aten::bitwise_and	Tensor	0	RbTorchAI::Tensor#bitwise_and
+at::Tensor::bitwise_and_	at::Tensor &(const at::Scalar &) const	1134	aten::bitwise_and_	Scalar	0	RbTorchAI::Tensor#bitwise_and_
+at::Tensor::bitwise_and_	at::Tensor &(const at::Tensor &) const	1135	aten::bitwise_and_	Tensor	0	RbTorchAI::Tensor#bitwise_and_
+at::Tensor::bitwise_left_shift	at::Tensor (const at::Scalar &) const	1162	aten::bitwise_left_shift	Tensor_Scalar	0	RbTorchAI::Tensor#bitwise_left_shift
+at::Tensor::bitwise_left_shift	at::Tensor (const at::Tensor &) const	1160	aten::bitwise_left_shift	Tensor	0	RbTorchAI::Tensor#bitwise_left_shift
+at::Tensor::bitwise_left_shift_	at::Tensor &(const at::Scalar &) const	1163	aten::bitwise_left_shift_	Tensor_Scalar	0	RbTorchAI::Tensor#bitwise_left_shift_
+at::Tensor::bitwise_left_shift_	at::Tensor &(const at::Tensor &) const	1161	aten::bitwise_left_shift_	Tensor	0	RbTorchAI::Tensor#bitwise_left_shift_
+at::Tensor::bitwise_not	at::Tensor () const	608	aten::bitwise_not		0	RbTorchAI::Tensor#bitwise_not
+at::Tensor::bitwise_not_	at::Tensor &() const	609	aten::bitwise_not_		0	RbTorchAI::Tensor#bitwise_not_
+at::Tensor::bitwise_or	at::Tensor (const at::Scalar &) const	1140	aten::bitwise_or	Scalar	0	RbTorchAI::Tensor#bitwise_or
+at::Tensor::bitwise_or	at::Tensor (const at::Tensor &) const	1141	aten::bitwise_or	Tensor	0	RbTorchAI::Tensor#bitwise_or
+at::Tensor::bitwise_or_	at::Tensor &(const at::Scalar &) const	1142	aten::bitwise_or_	Scalar	0	RbTorchAI::Tensor#bitwise_or_
+at::Tensor::bitwise_or_	at::Tensor &(const at::Tensor &) const	1143	aten::bitwise_or_	Tensor	0	RbTorchAI::Tensor#bitwise_or_
+at::Tensor::bitwise_right_shift	at::Tensor (const at::Scalar &) const	1170	aten::bitwise_right_shift	Tensor_Scalar	0	RbTorchAI::Tensor#bitwise_right_shift
+at::Tensor::bitwise_right_shift	at::Tensor (const at::Tensor &) const	1168	aten::bitwise_right_shift	Tensor	0	RbTorchAI::Tensor#bitwise_right_shift
+at::Tensor::bitwise_right_shift_	at::Tensor &(const at::Scalar &) const	1171	aten::bitwise_right_shift_	Tensor_Scalar	0	RbTorchAI::Tensor#bitwise_right_shift_
+at::Tensor::bitwise_right_shift_	at::Tensor &(const at::Tensor &) const	1169	aten::bitwise_right_shift_	Tensor	0	RbTorchAI::Tensor#bitwise_right_shift_
+at::Tensor::bitwise_xor	at::Tensor (const at::Scalar &) const	1148	aten::bitwise_xor	Scalar	0	RbTorchAI::Tensor#bitwise_xor
+at::Tensor::bitwise_xor	at::Tensor (const at::Tensor &) const	1149	aten::bitwise_xor	Tensor	0	RbTorchAI::Tensor#bitwise_xor
+at::Tensor::bitwise_xor_	at::Tensor &(const at::Scalar &) const	1150	aten::bitwise_xor_	Scalar	0	RbTorchAI::Tensor#bitwise_xor_
+at::Tensor::bitwise_xor_	at::Tensor &(const at::Tensor &) const	1151	aten::bitwise_xor_	Tensor	0	RbTorchAI::Tensor#bitwise_xor_
+at::Tensor::bmm	at::Tensor (const at::Tensor &) const	623	aten::bmm		0	RbTorchAI::Tensor#bmm
+at::Tensor::broadcast_to	at::Tensor (at::IntArrayRef) const	624	aten::broadcast_to		0	RbTorchAI::Tensor#broadcast_to
+at::Tensor::broadcast_to_symint	at::Tensor (c10::SymIntArrayRef) const	625	aten::broadcast_to		0	RbTorchAI::Tensor#broadcast_to_symint
+at::Tensor::cauchy_	at::Tensor &(double, double, ::std::optional<at::Generator>) const	1183	aten::cauchy_		0	RbTorchAI::Tensor#cauchy_
+at::Tensor::ccol_indices	at::Tensor () const	1050	aten::ccol_indices		0	RbTorchAI::Tensor#ccol_indices
+at::Tensor::ceil	at::Tensor () const	626	aten::ceil		0	RbTorchAI::Tensor#ceil
+at::Tensor::ceil_	at::Tensor &() const	627	aten::ceil_		0	RbTorchAI::Tensor#ceil_
+at::Tensor::chalf	at::Tensor (::std::optional<at::MemoryFormat>) const	544	aten::chalf		0	RbTorchAI::Tensor#chalf
+at::Tensor::cholesky	at::Tensor (bool) const	1256	aten::cholesky		0	RbTorchAI::Tensor#cholesky
+at::Tensor::cholesky_inverse	at::Tensor (bool) const	1258	aten::cholesky_inverse		0	RbTorchAI::Tensor#cholesky_inverse
+at::Tensor::cholesky_solve	at::Tensor (const at::Tensor &, bool) const	1257	aten::cholesky_solve		0	RbTorchAI::Tensor#cholesky_solve
+at::Tensor::chunk	::std::vector<at::Tensor> (int64_t, int64_t) const	629	aten::chunk		0	RbTorchAI::Tensor#chunk
+at::Tensor::clamp	at::Tensor (const ::std::optional<at::Scalar> &, const ::std::optional<at::Scalar> &) const	635	aten::clamp		0	RbTorchAI::Tensor#clamp
+at::Tensor::clamp	at::Tensor (const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &) const	636	aten::clamp	Tensor	0	RbTorchAI::Tensor#clamp
+at::Tensor::clamp_	at::Tensor &(const ::std::optional<at::Scalar> &, const ::std::optional<at::Scalar> &) const	637	aten::clamp_		0	RbTorchAI::Tensor#clamp_
+at::Tensor::clamp_	at::Tensor &(const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &) const	638	aten::clamp_	Tensor	0	RbTorchAI::Tensor#clamp_
+at::Tensor::clamp_max	at::Tensor (const at::Scalar &) const	639	aten::clamp_max		0	RbTorchAI::Tensor#clamp_max
+at::Tensor::clamp_max	at::Tensor (const at::Tensor &) const	640	aten::clamp_max	Tensor	0	RbTorchAI::Tensor#clamp_max
+at::Tensor::clamp_max_	at::Tensor &(const at::Scalar &) const	641	aten::clamp_max_		0	RbTorchAI::Tensor#clamp_max_
+at::Tensor::clamp_max_	at::Tensor &(const at::Tensor &) const	642	aten::clamp_max_	Tensor	0	RbTorchAI::Tensor#clamp_max_
+at::Tensor::clamp_min	at::Tensor (const at::Scalar &) const	643	aten::clamp_min		0	RbTorchAI::Tensor#clamp_min
+at::Tensor::clamp_min	at::Tensor (const at::Tensor &) const	644	aten::clamp_min	Tensor	0	RbTorchAI::Tensor#clamp_min
+at::Tensor::clamp_min_	at::Tensor &(const at::Scalar &) const	645	aten::clamp_min_		0	RbTorchAI::Tensor#clamp_min_
+at::Tensor::clamp_min_	at::Tensor &(const at::Tensor &) const	646	aten::clamp_min_	Tensor	0	RbTorchAI::Tensor#clamp_min_
+at::Tensor::clip	at::Tensor (const ::std::optional<at::Scalar> &, const ::std::optional<at::Scalar> &) const	647	aten::clip		0	RbTorchAI::Tensor#clip
+at::Tensor::clip	at::Tensor (const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &) const	648	aten::clip	Tensor	0	RbTorchAI::Tensor#clip
+at::Tensor::clip_	at::Tensor &(const ::std::optional<at::Scalar> &, const ::std::optional<at::Scalar> &) const	649	aten::clip_		0	RbTorchAI::Tensor#clip_
+at::Tensor::clip_	at::Tensor &(const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &) const	650	aten::clip_	Tensor	0	RbTorchAI::Tensor#clip_
+at::Tensor::clone	at::Tensor (::std::optional<at::MemoryFormat>) const	1012	aten::clone		0	RbTorchAI::Tensor#clone
+at::Tensor::coalesce	at::Tensor () const	1041	aten::coalesce		0	RbTorchAI::Tensor#coalesce
+at::Tensor::col_indices	at::Tensor () const	1049	aten::col_indices		0	RbTorchAI::Tensor#col_indices
+at::Tensor::conj_physical	at::Tensor () const	548	aten::conj_physical		0	RbTorchAI::Tensor#conj_physical
+at::Tensor::conj_physical_	at::Tensor &() const	549	aten::conj_physical_		0	RbTorchAI::Tensor#conj_physical_
+at::Tensor::copy_	at::Tensor &(const at::Tensor &, bool) const	652	aten::copy_		0	RbTorchAI::Tensor#copy_
+at::Tensor::copysign	at::Tensor (const at::Scalar &) const	612	aten::copysign	Scalar	0	RbTorchAI::Tensor#copysign
+at::Tensor::copysign	at::Tensor (const at::Tensor &) const	610	aten::copysign	Tensor	0	RbTorchAI::Tensor#copysign
+at::Tensor::copysign_	at::Tensor &(const at::Scalar &) const	613	aten::copysign_	Scalar	0	RbTorchAI::Tensor#copysign_
+at::Tensor::copysign_	at::Tensor &(const at::Tensor &) const	611	aten::copysign_	Tensor	0	RbTorchAI::Tensor#copysign_
+at::Tensor::corrcoef	at::Tensor () const	660	aten::corrcoef		0	RbTorchAI::Tensor#corrcoef
+at::Tensor::cos	at::Tensor () const	653	aten::cos		0	RbTorchAI::Tensor#cos
+at::Tensor::cos_	at::Tensor &() const	654	aten::cos_		0	RbTorchAI::Tensor#cos_
+at::Tensor::cosh	at::Tensor () const	655	aten::cosh		0	RbTorchAI::Tensor#cosh
+at::Tensor::cosh_	at::Tensor &() const	656	aten::cosh_		0	RbTorchAI::Tensor#cosh_
+at::Tensor::count_nonzero	at::Tensor (::std::optional<int64_t>) const	658	aten::count_nonzero		0	RbTorchAI::Tensor#count_nonzero
+at::Tensor::count_nonzero	at::Tensor (at::IntArrayRef) const	657	aten::count_nonzero	dim_IntList	0	RbTorchAI::Tensor#count_nonzero
+at::Tensor::cov	at::Tensor (int64_t, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &) const	659	aten::cov		0	RbTorchAI::Tensor#cov
+at::Tensor::cross	at::Tensor (const at::Tensor &, ::std::optional<int64_t>) const	1188	aten::cross		0	RbTorchAI::Tensor#cross
+at::Tensor::crow_indices	at::Tensor () const	1048	aten::crow_indices		0	RbTorchAI::Tensor#crow_indices
+at::Tensor::cummax	::std::tuple<at::Tensor, at::Tensor> (at::Dimname) const	662	aten::cummax	dimname	0	RbTorchAI::Tensor#cummax
+at::Tensor::cummax	::std::tuple<at::Tensor, at::Tensor> (int64_t) const	661	aten::cummax		0	RbTorchAI::Tensor#cummax
+at::Tensor::cummin	::std::tuple<at::Tensor, at::Tensor> (at::Dimname) const	664	aten::cummin	dimname	0	RbTorchAI::Tensor#cummin
+at::Tensor::cummin	::std::tuple<at::Tensor, at::Tensor> (int64_t) const	663	aten::cummin		0	RbTorchAI::Tensor#cummin
+at::Tensor::cumprod	at::Tensor (at::Dimname, ::std::optional<at::ScalarType>) const	667	aten::cumprod	dimname	0	RbTorchAI::Tensor#cumprod
+at::Tensor::cumprod	at::Tensor (int64_t, ::std::optional<at::ScalarType>) const	665	aten::cumprod		0	RbTorchAI::Tensor#cumprod
+at::Tensor::cumprod_	at::Tensor &(at::Dimname, ::std::optional<at::ScalarType>) const	668	aten::cumprod_	dimname	0	RbTorchAI::Tensor#cumprod_
+at::Tensor::cumprod_	at::Tensor &(int64_t, ::std::optional<at::ScalarType>) const	666	aten::cumprod_		0	RbTorchAI::Tensor#cumprod_
+at::Tensor::cumsum	at::Tensor (at::Dimname, ::std::optional<at::ScalarType>) const	671	aten::cumsum	dimname	0	RbTorchAI::Tensor#cumsum
+at::Tensor::cumsum	at::Tensor (int64_t, ::std::optional<at::ScalarType>) const	669	aten::cumsum		0	RbTorchAI::Tensor#cumsum
+at::Tensor::cumsum_	at::Tensor &(at::Dimname, ::std::optional<at::ScalarType>) const	672	aten::cumsum_	dimname	0	RbTorchAI::Tensor#cumsum_
+at::Tensor::cumsum_	at::Tensor &(int64_t, ::std::optional<at::ScalarType>) const	670	aten::cumsum_		0	RbTorchAI::Tensor#cumsum_
+at::Tensor::deg2rad	at::Tensor () const	862	aten::deg2rad		0	RbTorchAI::Tensor#deg2rad
+at::Tensor::deg2rad_	at::Tensor &() const	863	aten::deg2rad_		0	RbTorchAI::Tensor#deg2rad_
+at::Tensor::dense_dim	int64_t () const	1038	aten::dense_dim		0	RbTorchAI::Tensor#dense_dim
+at::Tensor::dequantize	at::Tensor () const	1067	aten::dequantize	self	0	RbTorchAI::Tensor#dequantize
+at::Tensor::det	at::Tensor () const	1347	aten::det		0	RbTorchAI::Tensor#det
+at::Tensor::detach	at::Tensor () const	906	aten::detach		0	RbTorchAI::Tensor#detach
+at::Tensor::detach_	at::Tensor &() const	907	aten::detach_		0	RbTorchAI::Tensor#detach_
+at::Tensor::diag	at::Tensor (int64_t) const	1187	aten::diag		0	RbTorchAI::Tensor#diag
+at::Tensor::diag_embed	at::Tensor (int64_t, int64_t, int64_t) const	673	aten::diag_embed		0	RbTorchAI::Tensor#diag_embed
+at::Tensor::diagflat	at::Tensor (int64_t) const	674	aten::diagflat		0	RbTorchAI::Tensor#diagflat
+at::Tensor::diagonal	at::Tensor (at::Dimname, at::Dimname, at::Dimname, int64_t) const	676	aten::diagonal	Dimname	0	RbTorchAI::Tensor#diagonal
+at::Tensor::diagonal	at::Tensor (int64_t, int64_t, int64_t) const	675	aten::diagonal		0	RbTorchAI::Tensor#diagonal
+at::Tensor::diagonal_scatter	at::Tensor (const at::Tensor &, int64_t, int64_t, int64_t) const	917	aten::diagonal_scatter		0	RbTorchAI::Tensor#diagonal_scatter
+at::Tensor::diff	at::Tensor (int64_t, int64_t, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &) const	678	aten::diff		0	RbTorchAI::Tensor#diff
+at::Tensor::digamma	at::Tensor () const	1268	aten::digamma		0	RbTorchAI::Tensor#digamma
+at::Tensor::digamma_	at::Tensor &() const	1174	aten::digamma_		0	RbTorchAI::Tensor#digamma_
+at::Tensor::dist	at::Tensor (const at::Tensor &, const at::Scalar &) const	1278	aten::dist		0	RbTorchAI::Tensor#dist
+at::Tensor::div	at::Tensor (const at::Scalar &) const	683	aten::div	Scalar	0	RbTorchAI::Tensor#div
+at::Tensor::div	at::Tensor (const at::Scalar &, ::std::optional<c10::string_view>) const	685	aten::div	Scalar_mode	0	RbTorchAI::Tensor#div
+at::Tensor::div	at::Tensor (const at::Tensor &) const	679	aten::div	Tensor	0	RbTorchAI::Tensor#div
+at::Tensor::div	at::Tensor (const at::Tensor &, ::std::optional<c10::string_view>) const	681	aten::div	Tensor_mode	0	RbTorchAI::Tensor#div
+at::Tensor::div_	at::Tensor &(const at::Scalar &) const	684	aten::div_	Scalar	0	RbTorchAI::Tensor#div_
+at::Tensor::div_	at::Tensor &(const at::Scalar &, ::std::optional<c10::string_view>) const	686	aten::div_	Scalar_mode	0	RbTorchAI::Tensor#div_
+at::Tensor::div_	at::Tensor &(const at::Tensor &) const	680	aten::div_	Tensor	0	RbTorchAI::Tensor#div_
+at::Tensor::div_	at::Tensor &(const at::Tensor &, ::std::optional<c10::string_view>) const	682	aten::div_	Tensor_mode	0	RbTorchAI::Tensor#div_
+at::Tensor::divide	at::Tensor (const at::Scalar &) const	689	aten::divide	Scalar	0	RbTorchAI::Tensor#divide
+at::Tensor::divide	at::Tensor (const at::Scalar &, ::std::optional<c10::string_view>) const	693	aten::divide	Scalar_mode	0	RbTorchAI::Tensor#divide
+at::Tensor::divide	at::Tensor (const at::Tensor &) const	687	aten::divide	Tensor	0	RbTorchAI::Tensor#divide
+at::Tensor::divide	at::Tensor (const at::Tensor &, ::std::optional<c10::string_view>) const	691	aten::divide	Tensor_mode	0	RbTorchAI::Tensor#divide
+at::Tensor::divide_	at::Tensor &(const at::Scalar &) const	690	aten::divide_	Scalar	0	RbTorchAI::Tensor#divide_
+at::Tensor::divide_	at::Tensor &(const at::Scalar &, ::std::optional<c10::string_view>) const	694	aten::divide_	Scalar_mode	0	RbTorchAI::Tensor#divide_
+at::Tensor::divide_	at::Tensor &(const at::Tensor &) const	688	aten::divide_	Tensor	0	RbTorchAI::Tensor#divide_
+at::Tensor::divide_	at::Tensor &(const at::Tensor &, ::std::optional<c10::string_view>) const	692	aten::divide_	Tensor_mode	0	RbTorchAI::Tensor#divide_
+at::Tensor::dot	at::Tensor (const at::Tensor &) const	699	aten::dot		0	RbTorchAI::Tensor#dot
+at::Tensor::dsplit	::std::vector<at::Tensor> (at::IntArrayRef) const	938	aten::dsplit	array	0	RbTorchAI::Tensor#dsplit
+at::Tensor::dsplit	::std::vector<at::Tensor> (int64_t) const	937	aten::dsplit	int	0	RbTorchAI::Tensor#dsplit
+at::Tensor::eq	at::Tensor (const at::Scalar &) const	1200	aten::eq	Scalar	0	RbTorchAI::Tensor#eq
+at::Tensor::eq	at::Tensor (const at::Tensor &) const	1201	aten::eq	Tensor	0	RbTorchAI::Tensor#eq
+at::Tensor::eq_	at::Tensor &(const at::Scalar &) const	1130	aten::eq_	Scalar	0	RbTorchAI::Tensor#eq_
+at::Tensor::eq_	at::Tensor &(const at::Tensor &) const	1131	aten::eq_	Tensor	0	RbTorchAI::Tensor#eq_
+at::Tensor::equal	bool (const at::Tensor &) const	1331	aten::equal		0	RbTorchAI::Tensor#equal
+at::Tensor::erf	at::Tensor () const	723	aten::erf		0	RbTorchAI::Tensor#erf
+at::Tensor::erf_	at::Tensor &() const	724	aten::erf_		0	RbTorchAI::Tensor#erf_
+at::Tensor::erfc	at::Tensor () const	725	aten::erfc		0	RbTorchAI::Tensor#erfc
+at::Tensor::erfc_	at::Tensor &() const	726	aten::erfc_		0	RbTorchAI::Tensor#erfc_
+at::Tensor::erfinv	at::Tensor () const	1271	aten::erfinv		0	RbTorchAI::Tensor#erfinv
+at::Tensor::erfinv_	at::Tensor &() const	1272	aten::erfinv_		0	RbTorchAI::Tensor#erfinv_
+at::Tensor::exp	at::Tensor () const	727	aten::exp		0	RbTorchAI::Tensor#exp
+at::Tensor::exp2	at::Tensor () const	729	aten::exp2		0	RbTorchAI::Tensor#exp2
+at::Tensor::exp2_	at::Tensor &() const	730	aten::exp2_		0	RbTorchAI::Tensor#exp2_
+at::Tensor::exp_	at::Tensor &() const	728	aten::exp_		0	RbTorchAI::Tensor#exp_
+at::Tensor::expand	at::Tensor (at::IntArrayRef, bool) const	733	aten::expand		0	RbTorchAI::Tensor#expand
+at::Tensor::expand_as	at::Tensor (const at::Tensor &) const	735	aten::expand_as		0	RbTorchAI::Tensor#expand_as
+at::Tensor::expand_symint	at::Tensor (c10::SymIntArrayRef, bool) const	734	aten::expand		0	RbTorchAI::Tensor#expand_symint
+at::Tensor::expm1	at::Tensor () const	731	aten::expm1		0	RbTorchAI::Tensor#expm1
+at::Tensor::expm1_	at::Tensor &() const	732	aten::expm1_		0	RbTorchAI::Tensor#expm1_
+at::Tensor::exponential_	at::Tensor &(double, ::std::optional<at::Generator>) const	1185	aten::exponential_		0	RbTorchAI::Tensor#exponential_
+at::Tensor::fill_	at::Tensor &(const at::Scalar &) const	744	aten::fill_	Scalar	0	RbTorchAI::Tensor#fill_
+at::Tensor::fill_	at::Tensor &(const at::Tensor &) const	745	aten::fill_	Tensor	0	RbTorchAI::Tensor#fill_
+at::Tensor::fill_diagonal_	at::Tensor &(const at::Scalar &, bool) const	677	aten::fill_diagonal_		0	RbTorchAI::Tensor#fill_diagonal_
+at::Tensor::fix	at::Tensor () const	992	aten::fix		0	RbTorchAI::Tensor#fix
+at::Tensor::fix_	at::Tensor &() const	993	aten::fix_		0	RbTorchAI::Tensor#fix_
+at::Tensor::flatten	at::Tensor (at::Dimname, at::Dimname, at::Dimname) const	738	aten::flatten	using_names	0	RbTorchAI::Tensor#flatten
+at::Tensor::flatten	at::Tensor (at::DimnameList, at::Dimname) const	739	aten::flatten	DimnameList	0	RbTorchAI::Tensor#flatten
+at::Tensor::flatten	at::Tensor (int64_t, int64_t) const	736	aten::flatten	using_ints	0	RbTorchAI::Tensor#flatten
+at::Tensor::flatten	at::Tensor (int64_t, int64_t, at::Dimname) const	737	aten::flatten	named_out_dim	0	RbTorchAI::Tensor#flatten
+at::Tensor::flip	at::Tensor (at::IntArrayRef) const	981	aten::flip		0	RbTorchAI::Tensor#flip
+at::Tensor::fliplr	at::Tensor () const	982	aten::fliplr		0	RbTorchAI::Tensor#fliplr
+at::Tensor::flipud	at::Tensor () const	983	aten::flipud		0	RbTorchAI::Tensor#flipud
+at::Tensor::float_power	at::Tensor (const at::Scalar &) const	1337	aten::float_power	Tensor_Scalar	0	RbTorchAI::Tensor#float_power
+at::Tensor::float_power	at::Tensor (const at::Tensor &) const	1336	aten::float_power	Tensor_Tensor	0	RbTorchAI::Tensor#float_power
+at::Tensor::float_power_	at::Tensor &(const at::Scalar &) const	1338	aten::float_power_	Scalar	0	RbTorchAI::Tensor#float_power_
+at::Tensor::float_power_	at::Tensor &(const at::Tensor &) const	1339	aten::float_power_	Tensor	0	RbTorchAI::Tensor#float_power_
+at::Tensor::floor	at::Tensor () const	746	aten::floor		0	RbTorchAI::Tensor#floor
+at::Tensor::floor_	at::Tensor &() const	747	aten::floor_		0	RbTorchAI::Tensor#floor_
+at::Tensor::floor_divide	at::Tensor (const at::Scalar &) const	750	aten::floor_divide	Scalar	0	RbTorchAI::Tensor#floor_divide
+at::Tensor::floor_divide	at::Tensor (const at::Tensor &) const	748	aten::floor_divide		0	RbTorchAI::Tensor#floor_divide
+at::Tensor::floor_divide_	at::Tensor &(const at::Scalar &) const	751	aten::floor_divide_	Scalar	0	RbTorchAI::Tensor#floor_divide_
+at::Tensor::floor_divide_	at::Tensor &(const at::Tensor &) const	749	aten::floor_divide_	Tensor	0	RbTorchAI::Tensor#floor_divide_
+at::Tensor::fmax	at::Tensor (const at::Tensor &) const	1307	aten::fmax		0	RbTorchAI::Tensor#fmax
+at::Tensor::fmin	at::Tensor (const at::Tensor &) const	1305	aten::fmin		0	RbTorchAI::Tensor#fmin
+at::Tensor::fmod	at::Tensor (const at::Scalar &) const	1288	aten::fmod	Scalar	0	RbTorchAI::Tensor#fmod
+at::Tensor::fmod	at::Tensor (const at::Tensor &) const	1290	aten::fmod	Tensor	0	RbTorchAI::Tensor#fmod
+at::Tensor::fmod_	at::Tensor &(const at::Scalar &) const	1289	aten::fmod_	Scalar	0	RbTorchAI::Tensor#fmod_
+at::Tensor::fmod_	at::Tensor &(const at::Tensor &) const	1291	aten::fmod_	Tensor	0	RbTorchAI::Tensor#fmod_
+at::Tensor::frac	at::Tensor () const	752	aten::frac		0	RbTorchAI::Tensor#frac
+at::Tensor::frac_	at::Tensor &() const	753	aten::frac_		0	RbTorchAI::Tensor#frac_
+at::Tensor::frexp	::std::tuple<at::Tensor, at::Tensor> () const	1011	aten::frexp	Tensor	0	RbTorchAI::Tensor#frexp
+at::Tensor::gather	at::Tensor (at::Dimname, const at::Tensor &, bool) const	1245	aten::gather	dimname	0	RbTorchAI::Tensor#gather
+at::Tensor::gather	at::Tensor (int64_t, const at::Tensor &, bool) const	1244	aten::gather		0	RbTorchAI::Tensor#gather
+at::Tensor::gcd	at::Tensor (const at::Tensor &) const	754	aten::gcd		0	RbTorchAI::Tensor#gcd
+at::Tensor::gcd_	at::Tensor &(const at::Tensor &) const	755	aten::gcd_		0	RbTorchAI::Tensor#gcd_
+at::Tensor::ge	at::Tensor (const at::Scalar &) const	1202	aten::ge	Scalar	0	RbTorchAI::Tensor#ge
+at::Tensor::ge	at::Tensor (const at::Tensor &) const	1203	aten::ge	Tensor	0	RbTorchAI::Tensor#ge
+at::Tensor::ge_	at::Tensor &(const at::Scalar &) const	1204	aten::ge_	Scalar	0	RbTorchAI::Tensor#ge_
+at::Tensor::ge_	at::Tensor &(const at::Tensor &) const	1205	aten::ge_	Tensor	0	RbTorchAI::Tensor#ge_
+at::Tensor::geometric_	at::Tensor &(double, ::std::optional<at::Generator>) const	1186	aten::geometric_		0	RbTorchAI::Tensor#geometric_
+at::Tensor::geqrf	::std::tuple<at::Tensor, at::Tensor> () const	1260	aten::geqrf		0	RbTorchAI::Tensor#geqrf
+at::Tensor::ger	at::Tensor (const at::Tensor &) const	1353	aten::ger		0	RbTorchAI::Tensor#ger
+at::Tensor::greater	at::Tensor (const at::Scalar &) const	1222	aten::greater	Scalar	0	RbTorchAI::Tensor#greater
+at::Tensor::greater	at::Tensor (const at::Tensor &) const	1223	aten::greater	Tensor	0	RbTorchAI::Tensor#greater
+at::Tensor::greater_	at::Tensor &(const at::Scalar &) const	1224	aten::greater_	Scalar	0	RbTorchAI::Tensor#greater_
+at::Tensor::greater_	at::Tensor &(const at::Tensor &) const	1225	aten::greater_	Tensor	0	RbTorchAI::Tensor#greater_
+at::Tensor::greater_equal	at::Tensor (const at::Scalar &) const	1206	aten::greater_equal	Scalar	0	RbTorchAI::Tensor#greater_equal
+at::Tensor::greater_equal	at::Tensor (const at::Tensor &) const	1207	aten::greater_equal	Tensor	0	RbTorchAI::Tensor#greater_equal
+at::Tensor::greater_equal_	at::Tensor &(const at::Scalar &) const	1208	aten::greater_equal_	Scalar	0	RbTorchAI::Tensor#greater_equal_
+at::Tensor::greater_equal_	at::Tensor &(const at::Tensor &) const	1209	aten::greater_equal_	Tensor	0	RbTorchAI::Tensor#greater_equal_
+at::Tensor::gt	at::Tensor (const at::Scalar &) const	1218	aten::gt	Scalar	0	RbTorchAI::Tensor#gt
+at::Tensor::gt	at::Tensor (const at::Tensor &) const	1219	aten::gt	Tensor	0	RbTorchAI::Tensor#gt
+at::Tensor::gt_	at::Tensor &(const at::Scalar &) const	1220	aten::gt_	Scalar	0	RbTorchAI::Tensor#gt_
+at::Tensor::gt_	at::Tensor &(const at::Tensor &) const	1221	aten::gt_	Tensor	0	RbTorchAI::Tensor#gt_
+at::Tensor::hardshrink	at::Tensor (const at::Scalar &) const	889	aten::hardshrink		0	RbTorchAI::Tensor#hardshrink
+at::Tensor::hardshrink_backward	at::Tensor (const at::Tensor &, const at::Scalar &) const	890	aten::hardshrink_backward		1	RbTorchAI::Tensor#hardshrink_backward
+at::Tensor::heaviside	at::Tensor (const at::Tensor &) const	1025	aten::heaviside		0	RbTorchAI::Tensor#heaviside
+at::Tensor::heaviside_	at::Tensor &(const at::Tensor &) const	1026	aten::heaviside_		0	RbTorchAI::Tensor#heaviside_
+at::Tensor::histc	at::Tensor (int64_t, const at::Scalar &, const at::Scalar &) const	1285	aten::histc		0	RbTorchAI::Tensor#histc
+at::Tensor::histogram	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, const ::std::optional<at::Tensor> &, bool) const	1286	aten::histogram	bins_tensor	0	RbTorchAI::Tensor#histogram
+at::Tensor::histogram	::std::tuple<at::Tensor, at::Tensor> (int64_t, ::std::optional<at::ArrayRef<double>>, const ::std::optional<at::Tensor> &, bool) const	1287	aten::histogram	bin_ct	0	RbTorchAI::Tensor#histogram
+at::Tensor::hsplit	::std::vector<at::Tensor> (at::IntArrayRef) const	934	aten::hsplit	array	0	RbTorchAI::Tensor#hsplit
+at::Tensor::hsplit	::std::vector<at::Tensor> (int64_t) const	933	aten::hsplit	int	0	RbTorchAI::Tensor#hsplit
+at::Tensor::hypot	at::Tensor (const at::Tensor &) const	1292	aten::hypot		0	RbTorchAI::Tensor#hypot
+at::Tensor::hypot_	at::Tensor &(const at::Tensor &) const	1293	aten::hypot_		0	RbTorchAI::Tensor#hypot_
+at::Tensor::i0	at::Tensor () const	1273	aten::i0		0	RbTorchAI::Tensor#i0
+at::Tensor::i0_	at::Tensor &() const	1274	aten::i0_		0	RbTorchAI::Tensor#i0_
+at::Tensor::igamma	at::Tensor (const at::Tensor &) const	1294	aten::igamma		0	RbTorchAI::Tensor#igamma
+at::Tensor::igamma_	at::Tensor &(const at::Tensor &) const	1295	aten::igamma_		0	RbTorchAI::Tensor#igamma_
+at::Tensor::igammac	at::Tensor (const at::Tensor &) const	1296	aten::igammac		0	RbTorchAI::Tensor#igammac
+at::Tensor::igammac_	at::Tensor &(const at::Tensor &) const	1297	aten::igammac_		0	RbTorchAI::Tensor#igammac_
+at::Tensor::index	at::Tensor (const c10::List< ::std::optional<at::Tensor>> &) const	758	aten::index	Tensor	0	RbTorchAI::Tensor#index
+at::Tensor::index_add	at::Tensor (at::Dimname, const at::Tensor &, const at::Tensor &, const at::Scalar &) const	1104	aten::index_add	dimname	0	RbTorchAI::Tensor#index_add
+at::Tensor::index_add	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &, const at::Scalar &) const	1103	aten::index_add		0	RbTorchAI::Tensor#index_add
+at::Tensor::index_add_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &, const at::Scalar &) const	1102	aten::index_add_		0	RbTorchAI::Tensor#index_add_
+at::Tensor::index_copy	at::Tensor (at::Dimname, const at::Tensor &, const at::Tensor &) const	762	aten::index_copy	dimname	0	RbTorchAI::Tensor#index_copy
+at::Tensor::index_copy	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &) const	760	aten::index_copy		0	RbTorchAI::Tensor#index_copy
+at::Tensor::index_copy_	at::Tensor &(at::Dimname, const at::Tensor &, const at::Tensor &) const	761	aten::index_copy_	dimname	0	RbTorchAI::Tensor#index_copy_
+at::Tensor::index_copy_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &) const	759	aten::index_copy_		0	RbTorchAI::Tensor#index_copy_
+at::Tensor::index_fill	at::Tensor (at::Dimname, const at::Tensor &, const at::Scalar &) const	1113	aten::index_fill	Dimname_Scalar	0	RbTorchAI::Tensor#index_fill
+at::Tensor::index_fill	at::Tensor (at::Dimname, const at::Tensor &, const at::Tensor &) const	1114	aten::index_fill	Dimname_Tensor	0	RbTorchAI::Tensor#index_fill
+at::Tensor::index_fill	at::Tensor (int64_t, const at::Tensor &, const at::Scalar &) const	1108	aten::index_fill	int_Scalar	0	RbTorchAI::Tensor#index_fill
+at::Tensor::index_fill	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &) const	1110	aten::index_fill	int_Tensor	0	RbTorchAI::Tensor#index_fill
+at::Tensor::index_fill_	at::Tensor &(at::Dimname, const at::Tensor &, const at::Scalar &) const	1111	aten::index_fill_	Dimname_Scalar	0	RbTorchAI::Tensor#index_fill_
+at::Tensor::index_fill_	at::Tensor &(at::Dimname, const at::Tensor &, const at::Tensor &) const	1112	aten::index_fill_	Dimname_Tensor	0	RbTorchAI::Tensor#index_fill_
+at::Tensor::index_fill_	at::Tensor &(int64_t, const at::Tensor &, const at::Scalar &) const	1107	aten::index_fill_	int_Scalar	0	RbTorchAI::Tensor#index_fill_
+at::Tensor::index_fill_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &) const	1109	aten::index_fill_	int_Tensor	0	RbTorchAI::Tensor#index_fill_
+at::Tensor::index_put	at::Tensor (const c10::List< ::std::optional<at::Tensor>> &, const at::Tensor &, bool) const	764	aten::index_put		0	RbTorchAI::Tensor#index_put
+at::Tensor::index_put_	at::Tensor &(const c10::List< ::std::optional<at::Tensor>> &, const at::Tensor &, bool) const	763	aten::index_put_		0	RbTorchAI::Tensor#index_put_
+at::Tensor::index_reduce	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &, c10::string_view, bool) const	1106	aten::index_reduce		0	RbTorchAI::Tensor#index_reduce
+at::Tensor::index_reduce_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &, c10::string_view, bool) const	1105	aten::index_reduce_		0	RbTorchAI::Tensor#index_reduce_
+at::Tensor::index_select	at::Tensor (at::Dimname, const at::Tensor &) const	1237	aten::index_select	dimname	0	RbTorchAI::Tensor#index_select
+at::Tensor::index_select	at::Tensor (int64_t, const at::Tensor &) const	1236	aten::index_select		0	RbTorchAI::Tensor#index_select
+at::Tensor::indices	at::Tensor () const	1046	aten::indices		0	RbTorchAI::Tensor#indices
+at::Tensor::inner	at::Tensor (const at::Tensor &) const	1351	aten::inner		0	RbTorchAI::Tensor#inner
+at::Tensor::int_repr	at::Tensor () const	1073	aten::int_repr		0	RbTorchAI::Tensor#int_repr
+at::Tensor::inverse	at::Tensor () const	1350	aten::inverse		0	RbTorchAI::Tensor#inverse
+at::Tensor::is_coalesced	bool () const	1042	aten::is_coalesced		0	RbTorchAI::Tensor#is_coalesced
+at::Tensor::is_distributed	bool () const	767	aten::is_distributed		0	RbTorchAI::Tensor#is_distributed
+at::Tensor::is_nonzero	bool () const	774	aten::is_nonzero		0	RbTorchAI::Tensor#is_nonzero
+at::Tensor::is_pinned	bool (::std::optional<at::Device>) const	857	aten::is_pinned		0	RbTorchAI::Tensor#is_pinned
+at::Tensor::is_same_size	bool (const at::Tensor &) const	775	aten::is_same_size		0	RbTorchAI::Tensor#is_same_size
+at::Tensor::is_set_to	bool (const at::Tensor &) const	1090	aten::is_set_to		0	RbTorchAI::Tensor#is_set_to
+at::Tensor::isclose	at::Tensor (const at::Tensor &, double, double, bool) const	765	aten::isclose		0	RbTorchAI::Tensor#isclose
+at::Tensor::isfinite	at::Tensor () const	1342	aten::isfinite		0	RbTorchAI::Tensor#isfinite
+at::Tensor::isinf	at::Tensor () const	1343	aten::isinf		0	RbTorchAI::Tensor#isinf
+at::Tensor::isnan	at::Tensor () const	766	aten::isnan		0	RbTorchAI::Tensor#isnan
+at::Tensor::isneginf	at::Tensor () const	1346	aten::isneginf		0	RbTorchAI::Tensor#isneginf
+at::Tensor::isposinf	at::Tensor () const	1345	aten::isposinf		0	RbTorchAI::Tensor#isposinf
+at::Tensor::isreal	at::Tensor () const	773	aten::isreal		0	RbTorchAI::Tensor#isreal
+at::Tensor::istft	at::Tensor (int64_t, ::std::optional<int64_t>, ::std::optional<int64_t>, const ::std::optional<at::Tensor> &, bool, bool, ::std::optional<bool>, ::std::optional<int64_t>, bool) const	950	aten::istft		0	RbTorchAI::Tensor#istft
+at::Tensor::item	at::Scalar () const	1082	aten::item		0	-
+at::Tensor::kron	at::Tensor (const at::Tensor &) const	778	aten::kron		0	RbTorchAI::Tensor#kron
+at::Tensor::kthvalue	::std::tuple<at::Tensor, at::Tensor> (int64_t, at::Dimname, bool) const	781	aten::kthvalue	dimname	0	RbTorchAI::Tensor#kthvalue
+at::Tensor::kthvalue	::std::tuple<at::Tensor, at::Tensor> (int64_t, int64_t, bool) const	779	aten::kthvalue		0	RbTorchAI::Tensor#kthvalue
+at::Tensor::kthvalue_symint	::std::tuple<at::Tensor, at::Tensor> (c10::SymInt, at::Dimname, bool) const	782	aten::kthvalue	dimname	0	RbTorchAI::Tensor#kthvalue_symint
+at::Tensor::kthvalue_symint	::std::tuple<at::Tensor, at::Tensor> (c10::SymInt, int64_t, bool) const	780	aten::kthvalue		0	RbTorchAI::Tensor#kthvalue_symint
+at::Tensor::lcm	at::Tensor (const at::Tensor &) const	756	aten::lcm		0	RbTorchAI::Tensor#lcm
+at::Tensor::lcm_	at::Tensor &(const at::Tensor &) const	757	aten::lcm_		0	RbTorchAI::Tensor#lcm_
+at::Tensor::ldexp	at::Tensor (const at::Tensor &) const	785	aten::ldexp	Tensor	0	RbTorchAI::Tensor#ldexp
+at::Tensor::ldexp_	at::Tensor &(const at::Tensor &) const	786	aten::ldexp_		0	RbTorchAI::Tensor#ldexp_
+at::Tensor::le	at::Tensor (const at::Scalar &) const	1210	aten::le	Scalar	0	RbTorchAI::Tensor#le
+at::Tensor::le	at::Tensor (const at::Tensor &) const	1211	aten::le	Tensor	0	RbTorchAI::Tensor#le
+at::Tensor::le_	at::Tensor &(const at::Scalar &) const	1212	aten::le_	Scalar	0	RbTorchAI::Tensor#le_
+at::Tensor::le_	at::Tensor &(const at::Tensor &) const	1213	aten::le_	Tensor	0	RbTorchAI::Tensor#le_
+at::Tensor::lerp	at::Tensor (const at::Tensor &, const at::Scalar &) const	1283	aten::lerp	Scalar	0	RbTorchAI::Tensor#lerp
+at::Tensor::lerp	at::Tensor (const at::Tensor &, const at::Tensor &) const	1284	aten::lerp	Tensor	0	RbTorchAI::Tensor#lerp
+at::Tensor::lerp_	at::Tensor &(const at::Tensor &, const at::Scalar &) const	1175	aten::lerp_	Scalar	0	RbTorchAI::Tensor#lerp_
+at::Tensor::lerp_	at::Tensor &(const at::Tensor &, const at::Tensor &) const	1176	aten::lerp_	Tensor	0	RbTorchAI::Tensor#lerp_
+at::Tensor::less	at::Tensor (const at::Scalar &) const	1230	aten::less	Scalar	0	RbTorchAI::Tensor#less
+at::Tensor::less	at::Tensor (const at::Tensor &) const	1231	aten::less	Tensor	0	RbTorchAI::Tensor#less
+at::Tensor::less_	at::Tensor &(const at::Scalar &) const	1232	aten::less_	Scalar	0	RbTorchAI::Tensor#less_
+at::Tensor::less_	at::Tensor &(const at::Tensor &) const	1233	aten::less_	Tensor	0	RbTorchAI::Tensor#less_
+at::Tensor::less_equal	at::Tensor (const at::Scalar &) const	1214	aten::less_equal	Scalar	0	RbTorchAI::Tensor#less_equal
+at::Tensor::less_equal	at::Tensor (const at::Tensor &) const	1215	aten::less_equal	Tensor	0	RbTorchAI::Tensor#less_equal
+at::Tensor::less_equal_	at::Tensor &(const at::Scalar &) const	1216	aten::less_equal_	Scalar	0	RbTorchAI::Tensor#less_equal_
+at::Tensor::less_equal_	at::Tensor &(const at::Tensor &) const	1217	aten::less_equal_	Tensor	0	RbTorchAI::Tensor#less_equal_
+at::Tensor::lgamma	at::Tensor () const	1267	aten::lgamma		0	RbTorchAI::Tensor#lgamma
+at::Tensor::lgamma_	at::Tensor &() const	1266	aten::lgamma_		0	RbTorchAI::Tensor#lgamma_
+at::Tensor::log	at::Tensor () const	787	aten::log		0	RbTorchAI::Tensor#log
+at::Tensor::log10	at::Tensor () const	789	aten::log10		0	RbTorchAI::Tensor#log10
+at::Tensor::log10_	at::Tensor &() const	790	aten::log10_		0	RbTorchAI::Tensor#log10_
+at::Tensor::log1p	at::Tensor () const	791	aten::log1p		0	RbTorchAI::Tensor#log1p
+at::Tensor::log1p_	at::Tensor &() const	792	aten::log1p_		0	RbTorchAI::Tensor#log1p_
+at::Tensor::log2	at::Tensor () const	793	aten::log2		0	RbTorchAI::Tensor#log2
+at::Tensor::log2_	at::Tensor &() const	794	aten::log2_		0	RbTorchAI::Tensor#log2_
+at::Tensor::log_	at::Tensor &() const	788	aten::log_		0	RbTorchAI::Tensor#log_
+at::Tensor::log_normal_	at::Tensor &(double, double, ::std::optional<at::Generator>) const	1184	aten::log_normal_		0	RbTorchAI::Tensor#log_normal_
+at::Tensor::log_softmax	at::Tensor (at::Dimname, ::std::optional<at::ScalarType>) const	802	aten::log_softmax	Dimname	0	RbTorchAI::Tensor#log_softmax
+at::Tensor::log_softmax	at::Tensor (int64_t, ::std::optional<at::ScalarType>) const	801	aten::log_softmax	int	0	RbTorchAI::Tensor#log_softmax
+at::Tensor::logaddexp	at::Tensor (const at::Tensor &) const	795	aten::logaddexp		0	RbTorchAI::Tensor#logaddexp
+at::Tensor::logaddexp2	at::Tensor (const at::Tensor &) const	796	aten::logaddexp2		0	RbTorchAI::Tensor#logaddexp2
+at::Tensor::logcumsumexp	at::Tensor (at::Dimname) const	804	aten::logcumsumexp	dimname	0	RbTorchAI::Tensor#logcumsumexp
+at::Tensor::logcumsumexp	at::Tensor (int64_t) const	803	aten::logcumsumexp		0	RbTorchAI::Tensor#logcumsumexp
+at::Tensor::logdet	at::Tensor () const	1349	aten::logdet		0	RbTorchAI::Tensor#logdet
+at::Tensor::logical_and	at::Tensor (const at::Tensor &) const	619	aten::logical_and		0	RbTorchAI::Tensor#logical_and
+at::Tensor::logical_and_	at::Tensor &(const at::Tensor &) const	620	aten::logical_and_		0	RbTorchAI::Tensor#logical_and_
+at::Tensor::logical_not	at::Tensor () const	615	aten::logical_not		0	RbTorchAI::Tensor#logical_not
+at::Tensor::logical_not_	at::Tensor &() const	616	aten::logical_not_		0	RbTorchAI::Tensor#logical_not_
+at::Tensor::logical_or	at::Tensor (const at::Tensor &) const	621	aten::logical_or		0	RbTorchAI::Tensor#logical_or
+at::Tensor::logical_or_	at::Tensor &(const at::Tensor &) const	622	aten::logical_or_		0	RbTorchAI::Tensor#logical_or_
+at::Tensor::logical_xor	at::Tensor (const at::Tensor &) const	617	aten::logical_xor		0	RbTorchAI::Tensor#logical_xor
+at::Tensor::logical_xor_	at::Tensor &(const at::Tensor &) const	618	aten::logical_xor_		0	RbTorchAI::Tensor#logical_xor_
+at::Tensor::logit	at::Tensor (::std::optional<double>) const	898	aten::logit		0	RbTorchAI::Tensor#logit
+at::Tensor::logit_	at::Tensor &(::std::optional<double>) const	899	aten::logit_		0	RbTorchAI::Tensor#logit_
+at::Tensor::logsumexp	at::Tensor (at::DimnameList, bool) const	806	aten::logsumexp	names	0	RbTorchAI::Tensor#logsumexp
+at::Tensor::logsumexp	at::Tensor (at::IntArrayRef, bool) const	805	aten::logsumexp		0	RbTorchAI::Tensor#logsumexp
+at::Tensor::lt	at::Tensor (const at::Scalar &) const	1226	aten::lt	Scalar	0	RbTorchAI::Tensor#lt
+at::Tensor::lt	at::Tensor (const at::Tensor &) const	1227	aten::lt	Tensor	0	RbTorchAI::Tensor#lt
+at::Tensor::lt_	at::Tensor &(const at::Scalar &) const	1228	aten::lt_	Scalar	0	RbTorchAI::Tensor#lt_
+at::Tensor::lt_	at::Tensor &(const at::Tensor &) const	1229	aten::lt_	Tensor	0	RbTorchAI::Tensor#lt_
+at::Tensor::lu_solve	at::Tensor (const at::Tensor &, const at::Tensor &) const	1263	aten::lu_solve		0	RbTorchAI::Tensor#lu_solve
+at::Tensor::mH	at::Tensor () const	855	aten::mH		0	RbTorchAI::Tensor#mH
+at::Tensor::mT	at::Tensor () const	854	aten::mT		0	RbTorchAI::Tensor#mT
+at::Tensor::masked_fill	at::Tensor (const at::Tensor &, const at::Scalar &) const	1092	aten::masked_fill	Scalar	0	RbTorchAI::Tensor#masked_fill
+at::Tensor::masked_fill	at::Tensor (const at::Tensor &, const at::Tensor &) const	1094	aten::masked_fill	Tensor	0	RbTorchAI::Tensor#masked_fill
+at::Tensor::masked_fill_	at::Tensor &(const at::Tensor &, const at::Scalar &) const	1091	aten::masked_fill_	Scalar	0	RbTorchAI::Tensor#masked_fill_
+at::Tensor::masked_fill_	at::Tensor &(const at::Tensor &, const at::Tensor &) const	1093	aten::masked_fill_	Tensor	0	RbTorchAI::Tensor#masked_fill_
+at::Tensor::masked_scatter	at::Tensor (const at::Tensor &, const at::Tensor &) const	1096	aten::masked_scatter		0	RbTorchAI::Tensor#masked_scatter
+at::Tensor::masked_scatter_	at::Tensor &(const at::Tensor &, const at::Tensor &) const	1095	aten::masked_scatter_		0	RbTorchAI::Tensor#masked_scatter_
+at::Tensor::masked_select	at::Tensor (const at::Tensor &) const	1238	aten::masked_select		0	RbTorchAI::Tensor#masked_select
+at::Tensor::matmul	at::Tensor (const at::Tensor &) const	807	aten::matmul		0	RbTorchAI::Tensor#matmul
+at::Tensor::matrix_H	at::Tensor () const	853	aten::matrix_H		0	RbTorchAI::Tensor#matrix_H
+at::Tensor::matrix_exp	at::Tensor () const	809	aten::matrix_exp		0	RbTorchAI::Tensor#matrix_exp
+at::Tensor::matrix_power	at::Tensor (int64_t) const	808	aten::matrix_power		0	RbTorchAI::Tensor#matrix_power
+at::Tensor::max	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	812	aten::max	names_dim	0	RbTorchAI::Tensor#max
+at::Tensor::max	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	811	aten::max	dim	0	RbTorchAI::Tensor#max
+at::Tensor::max	at::Tensor () const	1306	aten::max		0	RbTorchAI::Tensor#max
+at::Tensor::max	at::Tensor (const at::Tensor &) const	1309	aten::max	other	0	RbTorchAI::Tensor#max
+at::Tensor::maximum	at::Tensor (const at::Tensor &) const	1308	aten::maximum		0	RbTorchAI::Tensor#maximum
+at::Tensor::mean	at::Tensor (::std::optional<at::ScalarType>) const	814	aten::mean		0	RbTorchAI::Tensor#mean
+at::Tensor::mean	at::Tensor (at::DimnameList, bool, ::std::optional<at::ScalarType>) const	816	aten::mean	names_dim	0	RbTorchAI::Tensor#mean
+at::Tensor::mean	at::Tensor (at::OptionalIntArrayRef, bool, ::std::optional<at::ScalarType>) const	815	aten::mean	dim	0	RbTorchAI::Tensor#mean
+at::Tensor::median	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	820	aten::median	names_dim	0	RbTorchAI::Tensor#median
+at::Tensor::median	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	819	aten::median	dim	0	RbTorchAI::Tensor#median
+at::Tensor::median	at::Tensor () const	818	aten::median		0	RbTorchAI::Tensor#median
+at::Tensor::min	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	825	aten::min	names_dim	0	RbTorchAI::Tensor#min
+at::Tensor::min	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	824	aten::min	dim	0	RbTorchAI::Tensor#min
+at::Tensor::min	at::Tensor () const	1304	aten::min		0	RbTorchAI::Tensor#min
+at::Tensor::min	at::Tensor (const at::Tensor &) const	1311	aten::min	other	0	RbTorchAI::Tensor#min
+at::Tensor::minimum	at::Tensor (const at::Tensor &) const	1310	aten::minimum		0	RbTorchAI::Tensor#minimum
+at::Tensor::mm	at::Tensor (const at::Tensor &) const	827	aten::mm		0	RbTorchAI::Tensor#mm
+at::Tensor::mode	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	829	aten::mode	dimname	0	RbTorchAI::Tensor#mode
+at::Tensor::mode	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	828	aten::mode		0	RbTorchAI::Tensor#mode
+at::Tensor::moveaxis	at::Tensor (at::IntArrayRef, at::IntArrayRef) const	850	aten::moveaxis	intlist	0	RbTorchAI::Tensor#moveaxis
+at::Tensor::moveaxis	at::Tensor (int64_t, int64_t) const	851	aten::moveaxis	int	0	RbTorchAI::Tensor#moveaxis
+at::Tensor::movedim	at::Tensor (at::IntArrayRef, at::IntArrayRef) const	848	aten::movedim	intlist	0	RbTorchAI::Tensor#movedim
+at::Tensor::movedim	at::Tensor (int64_t, int64_t) const	849	aten::movedim	int	0	RbTorchAI::Tensor#movedim
+at::Tensor::msort	at::Tensor () const	1320	aten::msort		0	RbTorchAI::Tensor#msort
+at::Tensor::mul	at::Tensor (const at::Scalar &) const	832	aten::mul	Scalar	0	RbTorchAI::Tensor#mul
+at::Tensor::mul	at::Tensor (const at::Tensor &) const	830	aten::mul	Tensor	0	RbTorchAI::Tensor#mul
+at::Tensor::mul_	at::Tensor &(const at::Scalar &) const	833	aten::mul_	Scalar	0	RbTorchAI::Tensor#mul_
+at::Tensor::mul_	at::Tensor &(const at::Tensor &) const	831	aten::mul_	Tensor	0	RbTorchAI::Tensor#mul_
+at::Tensor::multinomial	at::Tensor (int64_t, bool, ::std::optional<at::Generator>) const	1264	aten::multinomial		0	RbTorchAI::Tensor#multinomial
+at::Tensor::multinomial_symint	at::Tensor (c10::SymInt, bool, ::std::optional<at::Generator>) const	1265	aten::multinomial		0	RbTorchAI::Tensor#multinomial_symint
+at::Tensor::multiply	at::Tensor (const at::Scalar &) const	836	aten::multiply	Scalar	0	RbTorchAI::Tensor#multiply
+at::Tensor::multiply	at::Tensor (const at::Tensor &) const	834	aten::multiply	Tensor	0	RbTorchAI::Tensor#multiply
+at::Tensor::multiply_	at::Tensor &(const at::Scalar &) const	837	aten::multiply_	Scalar	0	RbTorchAI::Tensor#multiply_
+at::Tensor::multiply_	at::Tensor &(const at::Tensor &) const	835	aten::multiply_	Tensor	0	RbTorchAI::Tensor#multiply_
+at::Tensor::mv	at::Tensor (const at::Tensor &) const	838	aten::mv		0	RbTorchAI::Tensor#mv
+at::Tensor::mvlgamma	at::Tensor (int64_t) const	839	aten::mvlgamma		0	RbTorchAI::Tensor#mvlgamma
+at::Tensor::mvlgamma_	at::Tensor &(int64_t) const	840	aten::mvlgamma_		0	RbTorchAI::Tensor#mvlgamma_
+at::Tensor::nan_to_num	at::Tensor (::std::optional<double>, ::std::optional<double>, ::std::optional<double>) const	783	aten::nan_to_num		0	RbTorchAI::Tensor#nan_to_num
+at::Tensor::nan_to_num_	at::Tensor &(::std::optional<double>, ::std::optional<double>, ::std::optional<double>) const	784	aten::nan_to_num_		0	RbTorchAI::Tensor#nan_to_num_
+at::Tensor::nanmean	at::Tensor (at::OptionalIntArrayRef, bool, ::std::optional<at::ScalarType>) const	817	aten::nanmean		0	RbTorchAI::Tensor#nanmean
+at::Tensor::nanmedian	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	823	aten::nanmedian	names_dim	0	RbTorchAI::Tensor#nanmedian
+at::Tensor::nanmedian	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	822	aten::nanmedian	dim	0	RbTorchAI::Tensor#nanmedian
+at::Tensor::nanmedian	at::Tensor () const	821	aten::nanmedian		0	RbTorchAI::Tensor#nanmedian
+at::Tensor::nanquantile	at::Tensor (const at::Tensor &, ::std::optional<int64_t>, bool, c10::string_view) const	1314	aten::nanquantile		0	RbTorchAI::Tensor#nanquantile
+at::Tensor::nanquantile	at::Tensor (double, ::std::optional<int64_t>, bool, c10::string_view) const	1315	aten::nanquantile	scalar	0	RbTorchAI::Tensor#nanquantile
+at::Tensor::nansum	at::Tensor (at::OptionalIntArrayRef, bool, ::std::optional<at::ScalarType>) const	955	aten::nansum		0	RbTorchAI::Tensor#nansum
+at::Tensor::narrow	at::Tensor (int64_t, const at::Tensor &, int64_t) const	845	aten::narrow	Tensor	0	RbTorchAI::Tensor#narrow
+at::Tensor::narrow	at::Tensor (int64_t, int64_t, int64_t) const	843	aten::narrow		0	RbTorchAI::Tensor#narrow
+at::Tensor::narrow_copy	at::Tensor (int64_t, int64_t, int64_t) const	841	aten::narrow_copy		0	RbTorchAI::Tensor#narrow_copy
+at::Tensor::narrow_copy_symint	at::Tensor (int64_t, c10::SymInt, c10::SymInt) const	842	aten::narrow_copy		0	RbTorchAI::Tensor#narrow_copy_symint
+at::Tensor::narrow_symint	at::Tensor (int64_t, c10::SymInt, c10::SymInt) const	844	aten::narrow		0	RbTorchAI::Tensor#narrow_symint
+at::Tensor::narrow_symint	at::Tensor (int64_t, const at::Tensor &, c10::SymInt) const	846	aten::narrow	Tensor	0	RbTorchAI::Tensor#narrow_symint
+at::Tensor::ne	at::Tensor (const at::Scalar &) const	1192	aten::ne	Scalar	0	RbTorchAI::Tensor#ne
+at::Tensor::ne	at::Tensor (const at::Tensor &) const	1193	aten::ne	Tensor	0	RbTorchAI::Tensor#ne
+at::Tensor::ne_	at::Tensor &(const at::Scalar &) const	1194	aten::ne_	Scalar	0	RbTorchAI::Tensor#ne_
+at::Tensor::ne_	at::Tensor &(const at::Tensor &) const	1195	aten::ne_	Tensor	0	RbTorchAI::Tensor#ne_
+at::Tensor::neg	at::Tensor () const	867	aten::neg		0	RbTorchAI::Tensor#neg
+at::Tensor::neg_	at::Tensor &() const	868	aten::neg_		0	RbTorchAI::Tensor#neg_
+at::Tensor::negative	at::Tensor () const	869	aten::negative		0	RbTorchAI::Tensor#negative
+at::Tensor::negative_	at::Tensor &() const	870	aten::negative_		0	RbTorchAI::Tensor#negative_
+at::Tensor::new_empty	at::Tensor (at::IntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	702	aten::new_empty		0	RbTorchAI::Tensor#new_empty
+at::Tensor::new_empty	at::Tensor (at::IntArrayRef, at::TensorOptions) const	701	aten::new_empty		0	RbTorchAI::Tensor#new_empty
+at::Tensor::new_empty_strided	at::Tensor (at::IntArrayRef, at::IntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	706	aten::new_empty_strided		0	RbTorchAI::Tensor#new_empty_strided
+at::Tensor::new_empty_strided	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions) const	705	aten::new_empty_strided		0	RbTorchAI::Tensor#new_empty_strided
+at::Tensor::new_empty_strided_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	708	aten::new_empty_strided		0	RbTorchAI::Tensor#new_empty_strided_symint
+at::Tensor::new_empty_strided_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef, at::TensorOptions) const	707	aten::new_empty_strided		0	RbTorchAI::Tensor#new_empty_strided_symint
+at::Tensor::new_empty_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	704	aten::new_empty		0	RbTorchAI::Tensor#new_empty_symint
+at::Tensor::new_empty_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions) const	703	aten::new_empty		0	RbTorchAI::Tensor#new_empty_symint
+at::Tensor::new_full	at::Tensor (at::IntArrayRef, const at::Scalar &, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	710	aten::new_full		0	RbTorchAI::Tensor#new_full
+at::Tensor::new_full	at::Tensor (at::IntArrayRef, const at::Scalar &, at::TensorOptions) const	709	aten::new_full		0	RbTorchAI::Tensor#new_full
+at::Tensor::new_full_symint	at::Tensor (c10::SymIntArrayRef, const at::Scalar &, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	712	aten::new_full		0	RbTorchAI::Tensor#new_full_symint
+at::Tensor::new_full_symint	at::Tensor (c10::SymIntArrayRef, const at::Scalar &, at::TensorOptions) const	711	aten::new_full		0	RbTorchAI::Tensor#new_full_symint
+at::Tensor::new_ones	at::Tensor (at::IntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	718	aten::new_ones		0	RbTorchAI::Tensor#new_ones
+at::Tensor::new_ones	at::Tensor (at::IntArrayRef, at::TensorOptions) const	717	aten::new_ones		0	RbTorchAI::Tensor#new_ones
+at::Tensor::new_ones_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	720	aten::new_ones		0	RbTorchAI::Tensor#new_ones_symint
+at::Tensor::new_ones_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions) const	719	aten::new_ones		0	RbTorchAI::Tensor#new_ones_symint
+at::Tensor::new_zeros	at::Tensor (at::IntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	714	aten::new_zeros		0	RbTorchAI::Tensor#new_zeros
+at::Tensor::new_zeros	at::Tensor (at::IntArrayRef, at::TensorOptions) const	713	aten::new_zeros		0	RbTorchAI::Tensor#new_zeros
+at::Tensor::new_zeros_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>) const	716	aten::new_zeros		0	RbTorchAI::Tensor#new_zeros_symint
+at::Tensor::new_zeros_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions) const	715	aten::new_zeros		0	RbTorchAI::Tensor#new_zeros_symint
+at::Tensor::nextafter	at::Tensor (const at::Tensor &) const	1298	aten::nextafter		0	RbTorchAI::Tensor#nextafter
+at::Tensor::nextafter_	at::Tensor &(const at::Tensor &) const	1299	aten::nextafter_		0	RbTorchAI::Tensor#nextafter_
+at::Tensor::nonzero	at::Tensor () const	1239	aten::nonzero		0	RbTorchAI::Tensor#nonzero
+at::Tensor::nonzero_numpy	::std::vector<at::Tensor> () const	1242	aten::nonzero_numpy		0	RbTorchAI::Tensor#nonzero_numpy
+at::Tensor::nonzero_static	at::Tensor (int64_t, int64_t) const	1240	aten::nonzero_static		0	RbTorchAI::Tensor#nonzero_static
+at::Tensor::nonzero_static_symint	at::Tensor (c10::SymInt, int64_t) const	1241	aten::nonzero_static		0	RbTorchAI::Tensor#nonzero_static_symint
+at::Tensor::norm	at::Tensor (const ::std::optional<at::Scalar> &, at::DimnameList, bool) const	1010	aten::norm	names_ScalarOpt_dim	0	RbTorchAI::Tensor#norm
+at::Tensor::norm	at::Tensor (const ::std::optional<at::Scalar> &, at::DimnameList, bool, at::ScalarType) const	1009	aten::norm	names_ScalarOpt_dim_dtype	0	RbTorchAI::Tensor#norm
+at::Tensor::norm	at::Tensor (const ::std::optional<at::Scalar> &, at::IntArrayRef, bool) const	1008	aten::norm	ScalarOpt_dim	0	RbTorchAI::Tensor#norm
+at::Tensor::norm	at::Tensor (const ::std::optional<at::Scalar> &, at::IntArrayRef, bool, at::ScalarType) const	1007	aten::norm	ScalarOpt_dim_dtype	0	RbTorchAI::Tensor#norm
+at::Tensor::norm	at::Tensor (const ::std::optional<at::Scalar> &, at::ScalarType) const	1005	aten::norm	ScalarOpt_dtype	0	RbTorchAI::Tensor#norm
+at::Tensor::norm	at::Tensor (const at::Scalar &) const	1006	aten::norm	Scalar	0	RbTorchAI::Tensor#norm
+at::Tensor::normal_	at::Tensor &(double, double, ::std::optional<at::Generator>) const	1340	aten::normal_		0	RbTorchAI::Tensor#normal_
+at::Tensor::not_equal	at::Tensor (const at::Scalar &) const	1196	aten::not_equal	Scalar	0	RbTorchAI::Tensor#not_equal
+at::Tensor::not_equal	at::Tensor (const at::Tensor &) const	1197	aten::not_equal	Tensor	0	RbTorchAI::Tensor#not_equal
+at::Tensor::not_equal_	at::Tensor &(const at::Scalar &) const	1198	aten::not_equal_	Scalar	0	RbTorchAI::Tensor#not_equal_
+at::Tensor::not_equal_	at::Tensor &(const at::Tensor &) const	1199	aten::not_equal_	Tensor	0	RbTorchAI::Tensor#not_equal_
+at::Tensor::numpy_T	at::Tensor () const	852	aten::numpy_T		0	RbTorchAI::Tensor#numpy_T
+at::Tensor::orgqr	at::Tensor (const at::Tensor &) const	1261	aten::orgqr		0	RbTorchAI::Tensor#orgqr
+at::Tensor::ormqr	at::Tensor (const at::Tensor &, const at::Tensor &, bool, bool) const	1262	aten::ormqr		0	RbTorchAI::Tensor#ormqr
+at::Tensor::outer	at::Tensor (const at::Tensor &) const	1352	aten::outer		0	RbTorchAI::Tensor#outer
+at::Tensor::permute	at::Tensor (at::IntArrayRef) const	847	aten::permute		0	RbTorchAI::Tensor#permute
+at::Tensor::pin_memory	at::Tensor (::std::optional<at::Device>) const	858	aten::pin_memory		0	RbTorchAI::Tensor#pin_memory
+at::Tensor::pinverse	at::Tensor (double) const	859	aten::pinverse		0	RbTorchAI::Tensor#pinverse
+at::Tensor::polygamma	at::Tensor (int64_t) const	1269	aten::polygamma		1	RbTorchAI::Tensor#polygamma
+at::Tensor::polygamma_	at::Tensor &(int64_t) const	1270	aten::polygamma_		0	RbTorchAI::Tensor#polygamma_
+at::Tensor::positive	at::Tensor () const	1013	aten::positive		0	RbTorchAI::Tensor#positive
+at::Tensor::pow	at::Tensor (const at::Scalar &) const	1333	aten::pow	Tensor_Scalar	0	RbTorchAI::Tensor#pow
+at::Tensor::pow	at::Tensor (const at::Tensor &) const	1332	aten::pow	Tensor_Tensor	0	RbTorchAI::Tensor#pow
+at::Tensor::pow_	at::Tensor &(const at::Scalar &) const	1334	aten::pow_	Scalar	0	RbTorchAI::Tensor#pow_
+at::Tensor::pow_	at::Tensor &(const at::Tensor &) const	1335	aten::pow_	Tensor	0	RbTorchAI::Tensor#pow_
+at::Tensor::prelu	at::Tensor (const at::Tensor &) const	888	aten::prelu		0	RbTorchAI::Tensor#prelu
+at::Tensor::prod	at::Tensor (::std::optional<at::ScalarType>) const	967	aten::prod		0	RbTorchAI::Tensor#prod
+at::Tensor::prod	at::Tensor (at::Dimname, bool, ::std::optional<at::ScalarType>) const	969	aten::prod	dim_Dimname	0	RbTorchAI::Tensor#prod
+at::Tensor::prod	at::Tensor (int64_t, bool, ::std::optional<at::ScalarType>) const	968	aten::prod	dim_int	0	RbTorchAI::Tensor#prod
+at::Tensor::put	at::Tensor (const at::Tensor &, const at::Tensor &, bool) const	1101	aten::put		0	RbTorchAI::Tensor#put
+at::Tensor::put_	at::Tensor &(const at::Tensor &, const at::Tensor &, bool) const	1100	aten::put_		0	RbTorchAI::Tensor#put_
+at::Tensor::q_per_channel_axis	int64_t () const	1072	aten::q_per_channel_axis		0	RbTorchAI::Tensor#q_per_channel_axis
+at::Tensor::q_per_channel_scales	at::Tensor () const	1070	aten::q_per_channel_scales		0	RbTorchAI::Tensor#q_per_channel_scales
+at::Tensor::q_per_channel_zero_points	at::Tensor () const	1071	aten::q_per_channel_zero_points		0	RbTorchAI::Tensor#q_per_channel_zero_points
+at::Tensor::q_scale	double () const	1068	aten::q_scale		0	RbTorchAI::Tensor#q_scale
+at::Tensor::q_zero_point	int64_t () const	1069	aten::q_zero_point		0	RbTorchAI::Tensor#q_zero_point
+at::Tensor::qr	::std::tuple<at::Tensor, at::Tensor> (bool) const	1259	aten::qr		0	RbTorchAI::Tensor#qr
+at::Tensor::qscheme	at::QScheme () const	1074	aten::qscheme		0	RbTorchAI::Tensor#qscheme
+at::Tensor::quantile	at::Tensor (const at::Tensor &, ::std::optional<int64_t>, bool, c10::string_view) const	1312	aten::quantile		0	RbTorchAI::Tensor#quantile
+at::Tensor::quantile	at::Tensor (double, ::std::optional<int64_t>, bool, c10::string_view) const	1313	aten::quantile	scalar	0	RbTorchAI::Tensor#quantile
+at::Tensor::rad2deg	at::Tensor () const	860	aten::rad2deg		0	RbTorchAI::Tensor#rad2deg
+at::Tensor::rad2deg_	at::Tensor &() const	861	aten::rad2deg_		0	RbTorchAI::Tensor#rad2deg_
+at::Tensor::random_	at::Tensor &(::std::optional<at::Generator>) const	1181	aten::random_		0	RbTorchAI::Tensor#random_
+at::Tensor::random_	at::Tensor &(int64_t, ::std::optional<at::Generator>) const	1180	aten::random_	to	0	RbTorchAI::Tensor#random_
+at::Tensor::random_	at::Tensor &(int64_t, ::std::optional<int64_t>, ::std::optional<at::Generator>) const	1179	aten::random_	from	0	RbTorchAI::Tensor#random_
+at::Tensor::ravel	at::Tensor () const	864	aten::ravel		0	RbTorchAI::Tensor#ravel
+at::Tensor::reciprocal	at::Tensor () const	865	aten::reciprocal		0	RbTorchAI::Tensor#reciprocal
+at::Tensor::reciprocal_	at::Tensor &() const	866	aten::reciprocal_		0	RbTorchAI::Tensor#reciprocal_
+at::Tensor::record_stream	void (at::Stream) const	1344	aten::record_stream		0	RbTorchAI::Tensor#record_stream
+at::Tensor::refine_names	at::Tensor (at::DimnameList) const	536	aten::refine_names		0	RbTorchAI::Tensor#refine_names
+at::Tensor::relu	at::Tensor () const	886	aten::relu		0	RbTorchAI::Tensor#relu
+at::Tensor::relu_	at::Tensor &() const	887	aten::relu_		0	RbTorchAI::Tensor#relu_
+at::Tensor::remainder	at::Tensor (const at::Scalar &) const	1300	aten::remainder	Scalar	0	RbTorchAI::Tensor#remainder
+at::Tensor::remainder	at::Tensor (const at::Tensor &) const	1302	aten::remainder	Tensor	0	RbTorchAI::Tensor#remainder
+at::Tensor::remainder_	at::Tensor &(const at::Scalar &) const	1301	aten::remainder_	Scalar	0	RbTorchAI::Tensor#remainder_
+at::Tensor::remainder_	at::Tensor &(const at::Tensor &) const	1303	aten::remainder_	Tensor	0	RbTorchAI::Tensor#remainder_
+at::Tensor::rename	at::Tensor (::std::optional<at::DimnameList>) const	532	aten::rename		0	RbTorchAI::Tensor#rename
+at::Tensor::rename_	at::Tensor &(::std::optional<at::DimnameList>) const	531	aten::rename_		0	RbTorchAI::Tensor#rename_
+at::Tensor::renorm	at::Tensor (const at::Scalar &, int64_t, const at::Scalar &) const	1328	aten::renorm		0	RbTorchAI::Tensor#renorm
+at::Tensor::renorm_	at::Tensor &(const at::Scalar &, int64_t, const at::Scalar &) const	1329	aten::renorm_		0	RbTorchAI::Tensor#renorm_
+at::Tensor::repeat	at::Tensor (at::IntArrayRef) const	871	aten::repeat		0	RbTorchAI::Tensor#repeat
+at::Tensor::repeat_interleave	at::Tensor (const at::Tensor &, ::std::optional<int64_t>, ::std::optional<int64_t>) const	873	aten::repeat_interleave	self_Tensor	0	RbTorchAI::Tensor#repeat_interleave
+at::Tensor::repeat_interleave	at::Tensor (int64_t, ::std::optional<int64_t>, ::std::optional<int64_t>) const	875	aten::repeat_interleave	self_int	0	RbTorchAI::Tensor#repeat_interleave
+at::Tensor::repeat_interleave_symint	at::Tensor (c10::SymInt, ::std::optional<int64_t>, ::std::optional<c10::SymInt>) const	876	aten::repeat_interleave	self_int	0	RbTorchAI::Tensor#repeat_interleave_symint
+at::Tensor::repeat_interleave_symint	at::Tensor (const at::Tensor &, ::std::optional<int64_t>, ::std::optional<c10::SymInt>) const	874	aten::repeat_interleave	self_Tensor	0	RbTorchAI::Tensor#repeat_interleave_symint
+at::Tensor::repeat_symint	at::Tensor (c10::SymIntArrayRef) const	872	aten::repeat		0	RbTorchAI::Tensor#repeat_symint
+at::Tensor::reshape	at::Tensor (at::IntArrayRef) const	877	aten::reshape		0	RbTorchAI::Tensor#reshape
+at::Tensor::reshape_as	at::Tensor (const at::Tensor &) const	881	aten::reshape_as		0	RbTorchAI::Tensor#reshape_as
+at::Tensor::reshape_symint	at::Tensor (c10::SymIntArrayRef) const	878	aten::reshape		0	RbTorchAI::Tensor#reshape_symint
+at::Tensor::resize_	const at::Tensor &(at::IntArrayRef, ::std::optional<at::MemoryFormat>) const	721	aten::resize_		0	RbTorchAI::Tensor#resize_
+at::Tensor::resize__symint	const at::Tensor &(c10::SymIntArrayRef, ::std::optional<at::MemoryFormat>) const	722	aten::resize_		0	RbTorchAI::Tensor#resize__symint
+at::Tensor::resize_as_	const at::Tensor &(const at::Tensor &, ::std::optional<at::MemoryFormat>) const	1014	aten::resize_as_		0	RbTorchAI::Tensor#resize_as_
+at::Tensor::resize_as_sparse_	const at::Tensor &(const at::Tensor &) const	1015	aten::resize_as_sparse_		0	RbTorchAI::Tensor#resize_as_sparse_
+at::Tensor::resolve_conj	at::Tensor () const	550	aten::resolve_conj		0	RbTorchAI::Tensor#resolve_conj
+at::Tensor::resolve_neg	at::Tensor () const	551	aten::resolve_neg		0	RbTorchAI::Tensor#resolve_neg
+at::Tensor::roll	at::Tensor (at::IntArrayRef, at::IntArrayRef) const	984	aten::roll		0	RbTorchAI::Tensor#roll
+at::Tensor::roll_symint	at::Tensor (c10::SymIntArrayRef, at::IntArrayRef) const	985	aten::roll		0	RbTorchAI::Tensor#roll_symint
+at::Tensor::rot90	at::Tensor (int64_t, at::IntArrayRef) const	986	aten::rot90		0	RbTorchAI::Tensor#rot90
+at::Tensor::round	at::Tensor () const	882	aten::round		0	RbTorchAI::Tensor#round
+at::Tensor::round	at::Tensor (int64_t) const	884	aten::round	decimals	0	RbTorchAI::Tensor#round
+at::Tensor::round_	at::Tensor &() const	883	aten::round_		0	RbTorchAI::Tensor#round_
+at::Tensor::round_	at::Tensor &(int64_t) const	885	aten::round_	decimals	0	RbTorchAI::Tensor#round_
+at::Tensor::row_indices	at::Tensor () const	1051	aten::row_indices		0	RbTorchAI::Tensor#row_indices
+at::Tensor::rsqrt	at::Tensor () const	891	aten::rsqrt		0	RbTorchAI::Tensor#rsqrt
+at::Tensor::rsqrt_	at::Tensor &() const	892	aten::rsqrt_		0	RbTorchAI::Tensor#rsqrt_
+at::Tensor::scatter	at::Tensor (at::Dimname, const at::Tensor &, const at::Scalar &) const	1124	aten::scatter	dimname_value	0	RbTorchAI::Tensor#scatter
+at::Tensor::scatter	at::Tensor (at::Dimname, const at::Tensor &, const at::Tensor &) const	1123	aten::scatter	dimname_src	0	RbTorchAI::Tensor#scatter
+at::Tensor::scatter	at::Tensor (int64_t, const at::Tensor &, const at::Scalar &) const	1117	aten::scatter	value	0	RbTorchAI::Tensor#scatter
+at::Tensor::scatter	at::Tensor (int64_t, const at::Tensor &, const at::Scalar &, c10::string_view) const	1121	aten::scatter	value_reduce	0	RbTorchAI::Tensor#scatter
+at::Tensor::scatter	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &) const	1115	aten::scatter	src	0	RbTorchAI::Tensor#scatter
+at::Tensor::scatter	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &, c10::string_view) const	1119	aten::scatter	reduce	0	RbTorchAI::Tensor#scatter
+at::Tensor::scatter_	at::Tensor &(int64_t, const at::Tensor &, const at::Scalar &) const	1118	aten::scatter_	value	0	RbTorchAI::Tensor#scatter_
+at::Tensor::scatter_	at::Tensor &(int64_t, const at::Tensor &, const at::Scalar &, c10::string_view) const	1122	aten::scatter_	value_reduce	0	RbTorchAI::Tensor#scatter_
+at::Tensor::scatter_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &) const	1116	aten::scatter_	src	0	RbTorchAI::Tensor#scatter_
+at::Tensor::scatter_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &, c10::string_view) const	1120	aten::scatter_	reduce	0	RbTorchAI::Tensor#scatter_
+at::Tensor::scatter_add	at::Tensor (at::Dimname, const at::Tensor &, const at::Tensor &) const	1127	aten::scatter_add	dimname	0	RbTorchAI::Tensor#scatter_add
+at::Tensor::scatter_add	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &) const	1125	aten::scatter_add		0	RbTorchAI::Tensor#scatter_add
+at::Tensor::scatter_add_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &) const	1126	aten::scatter_add_		0	RbTorchAI::Tensor#scatter_add_
+at::Tensor::scatter_reduce	at::Tensor (int64_t, const at::Tensor &, const at::Tensor &, c10::string_view, bool) const	1128	aten::scatter_reduce	two	0	RbTorchAI::Tensor#scatter_reduce
+at::Tensor::scatter_reduce_	at::Tensor &(int64_t, const at::Tensor &, const at::Tensor &, c10::string_view, bool) const	1129	aten::scatter_reduce_	two	0	RbTorchAI::Tensor#scatter_reduce_
+at::Tensor::select	at::Tensor (at::Dimname, int64_t) const	893	aten::select	Dimname	0	RbTorchAI::Tensor#select
+at::Tensor::select	at::Tensor (int64_t, int64_t) const	894	aten::select	int	0	RbTorchAI::Tensor#select
+at::Tensor::select_scatter	at::Tensor (const at::Tensor &, int64_t, int64_t) const	915	aten::select_scatter		0	RbTorchAI::Tensor#select_scatter
+at::Tensor::select_scatter_symint	at::Tensor (const at::Tensor &, int64_t, c10::SymInt) const	916	aten::select_scatter		0	RbTorchAI::Tensor#select_scatter_symint
+at::Tensor::select_symint	at::Tensor (int64_t, c10::SymInt) const	895	aten::select	int	0	RbTorchAI::Tensor#select_symint
+at::Tensor::set_	at::Tensor &() const	1089	aten::set_		0	RbTorchAI::Tensor#set_
+at::Tensor::set_	at::Tensor &(at::Storage) const	1083	aten::set_	source_Storage	0	RbTorchAI::Tensor#set_
+at::Tensor::set_	at::Tensor &(at::Storage, int64_t, at::IntArrayRef, at::IntArrayRef) const	1084	aten::set_	source_Storage_storage_offset	0	RbTorchAI::Tensor#set_
+at::Tensor::set_	at::Tensor &(const at::Tensor &) const	1088	aten::set_	source_Tensor	0	RbTorchAI::Tensor#set_
+at::Tensor::set_	at::Tensor &(const at::Tensor &, int64_t, at::IntArrayRef, at::IntArrayRef) const	1086	aten::set_	source_Tensor_storage_offset	0	RbTorchAI::Tensor#set_
+at::Tensor::set__symint	at::Tensor &(at::Storage, c10::SymInt, c10::SymIntArrayRef, c10::SymIntArrayRef) const	1085	aten::set_	source_Storage_storage_offset	0	RbTorchAI::Tensor#set__symint
+at::Tensor::set__symint	at::Tensor &(const at::Tensor &, c10::SymInt, c10::SymIntArrayRef, c10::SymIntArrayRef) const	1087	aten::set_	source_Tensor_storage_offset	0	RbTorchAI::Tensor#set__symint
+at::Tensor::sgn	at::Tensor () const	542	aten::sgn		0	RbTorchAI::Tensor#sgn
+at::Tensor::sgn_	at::Tensor &() const	543	aten::sgn_		0	RbTorchAI::Tensor#sgn_
+at::Tensor::sigmoid	at::Tensor () const	896	aten::sigmoid		0	RbTorchAI::Tensor#sigmoid
+at::Tensor::sigmoid_	at::Tensor &() const	897	aten::sigmoid_		0	RbTorchAI::Tensor#sigmoid_
+at::Tensor::sign	at::Tensor () const	1275	aten::sign		0	RbTorchAI::Tensor#sign
+at::Tensor::sign_	at::Tensor &() const	1276	aten::sign_		0	RbTorchAI::Tensor#sign_
+at::Tensor::signbit	at::Tensor () const	1277	aten::signbit		0	RbTorchAI::Tensor#signbit
+at::Tensor::sin	at::Tensor () const	900	aten::sin		0	RbTorchAI::Tensor#sin
+at::Tensor::sin_	at::Tensor &() const	901	aten::sin_		0	RbTorchAI::Tensor#sin_
+at::Tensor::sinc	at::Tensor () const	902	aten::sinc		0	RbTorchAI::Tensor#sinc
+at::Tensor::sinc_	at::Tensor &() const	903	aten::sinc_		0	RbTorchAI::Tensor#sinc_
+at::Tensor::sinh	at::Tensor () const	904	aten::sinh		0	RbTorchAI::Tensor#sinh
+at::Tensor::sinh_	at::Tensor &() const	905	aten::sinh_		0	RbTorchAI::Tensor#sinh_
+at::Tensor::size	int64_t (at::Dimname) const	908	aten::size	Dimname	0	RbTorchAI::Tensor#size
+at::Tensor::slice	at::Tensor (int64_t, ::std::optional<int64_t>, ::std::optional<int64_t>, int64_t) const	909	aten::slice	Tensor	0	RbTorchAI::Tensor#slice
+at::Tensor::slice_inverse	at::Tensor (const at::Tensor &, int64_t, ::std::optional<int64_t>, ::std::optional<int64_t>, int64_t) const	911	aten::slice_inverse		0	RbTorchAI::Tensor#slice_inverse
+at::Tensor::slice_inverse_symint	at::Tensor (const at::Tensor &, int64_t, ::std::optional<c10::SymInt>, ::std::optional<c10::SymInt>, c10::SymInt) const	912	aten::slice_inverse		0	RbTorchAI::Tensor#slice_inverse_symint
+at::Tensor::slice_scatter	at::Tensor (const at::Tensor &, int64_t, ::std::optional<int64_t>, ::std::optional<int64_t>, int64_t) const	913	aten::slice_scatter		0	RbTorchAI::Tensor#slice_scatter
+at::Tensor::slice_scatter_symint	at::Tensor (const at::Tensor &, int64_t, ::std::optional<c10::SymInt>, ::std::optional<c10::SymInt>, c10::SymInt) const	914	aten::slice_scatter		0	RbTorchAI::Tensor#slice_scatter_symint
+at::Tensor::slice_symint	at::Tensor (int64_t, ::std::optional<c10::SymInt>, ::std::optional<c10::SymInt>, c10::SymInt) const	910	aten::slice	Tensor	0	RbTorchAI::Tensor#slice_symint
+at::Tensor::slogdet	::std::tuple<at::Tensor, at::Tensor> () const	1348	aten::slogdet		0	RbTorchAI::Tensor#slogdet
+at::Tensor::smm	at::Tensor (const at::Tensor &) const	920	aten::smm		0	RbTorchAI::Tensor#smm
+at::Tensor::softmax	at::Tensor (at::Dimname, ::std::optional<at::ScalarType>) const	922	aten::softmax	Dimname	0	RbTorchAI::Tensor#softmax
+at::Tensor::softmax	at::Tensor (int64_t, ::std::optional<at::ScalarType>) const	921	aten::softmax	int	0	RbTorchAI::Tensor#softmax
+at::Tensor::sort	::std::tuple<at::Tensor, at::Tensor> (::std::optional<bool>, at::Dimname, bool) const	1319	aten::sort	dimname_stable	0	RbTorchAI::Tensor#sort
+at::Tensor::sort	::std::tuple<at::Tensor, at::Tensor> (::std::optional<bool>, int64_t, bool) const	1317	aten::sort	stable	0	RbTorchAI::Tensor#sort
+at::Tensor::sort	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	1318	aten::sort	dimname	0	RbTorchAI::Tensor#sort
+at::Tensor::sort	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	1316	aten::sort		0	RbTorchAI::Tensor#sort
+at::Tensor::sparse_dim	int64_t () const	1036	aten::sparse_dim		0	RbTorchAI::Tensor#sparse_dim
+at::Tensor::sparse_mask	at::Tensor (const at::Tensor &) const	1032	aten::sparse_mask		0	RbTorchAI::Tensor#sparse_mask
+at::Tensor::sparse_resize_	const at::Tensor &(at::IntArrayRef, int64_t, int64_t) const	1030	aten::sparse_resize_		0	RbTorchAI::Tensor#sparse_resize_
+at::Tensor::sparse_resize_and_clear_	const at::Tensor &(at::IntArrayRef, int64_t, int64_t) const	1031	aten::sparse_resize_and_clear_		0	RbTorchAI::Tensor#sparse_resize_and_clear_
+at::Tensor::split	::std::vector<at::Tensor> (at::IntArrayRef, int64_t) const	927	aten::split	sizes	0	RbTorchAI::Tensor#split
+at::Tensor::split	::std::vector<at::Tensor> (int64_t, int64_t) const	925	aten::split	Tensor	0	RbTorchAI::Tensor#split
+at::Tensor::split_symint	::std::vector<at::Tensor> (c10::SymInt, int64_t) const	926	aten::split	Tensor	0	RbTorchAI::Tensor#split_symint
+at::Tensor::split_symint	::std::vector<at::Tensor> (c10::SymIntArrayRef, int64_t) const	928	aten::split	sizes	0	RbTorchAI::Tensor#split_symint
+at::Tensor::split_with_sizes	::std::vector<at::Tensor> (at::IntArrayRef, int64_t) const	931	aten::split_with_sizes		0	RbTorchAI::Tensor#split_with_sizes
+at::Tensor::split_with_sizes_symint	::std::vector<at::Tensor> (c10::SymIntArrayRef, int64_t) const	932	aten::split_with_sizes		0	RbTorchAI::Tensor#split_with_sizes_symint
+at::Tensor::sqrt	at::Tensor () const	958	aten::sqrt		0	RbTorchAI::Tensor#sqrt
+at::Tensor::sqrt_	at::Tensor &() const	959	aten::sqrt_		0	RbTorchAI::Tensor#sqrt_
+at::Tensor::square	at::Tensor () const	960	aten::square		0	RbTorchAI::Tensor#square
+at::Tensor::square_	at::Tensor &() const	961	aten::square_		0	RbTorchAI::Tensor#square_
+at::Tensor::squeeze	at::Tensor () const	939	aten::squeeze		0	RbTorchAI::Tensor#squeeze
+at::Tensor::squeeze	at::Tensor (at::Dimname) const	941	aten::squeeze	dimname	0	RbTorchAI::Tensor#squeeze
+at::Tensor::squeeze	at::Tensor (at::IntArrayRef) const	942	aten::squeeze	dims	0	RbTorchAI::Tensor#squeeze
+at::Tensor::squeeze	at::Tensor (int64_t) const	940	aten::squeeze	dim	0	RbTorchAI::Tensor#squeeze
+at::Tensor::squeeze_	at::Tensor &() const	943	aten::squeeze_		0	RbTorchAI::Tensor#squeeze_
+at::Tensor::squeeze_	at::Tensor &(at::Dimname) const	946	aten::squeeze_	dimname	0	RbTorchAI::Tensor#squeeze_
+at::Tensor::squeeze_	at::Tensor &(at::IntArrayRef) const	945	aten::squeeze_	dims	0	RbTorchAI::Tensor#squeeze_
+at::Tensor::squeeze_	at::Tensor &(int64_t) const	944	aten::squeeze_	dim	0	RbTorchAI::Tensor#squeeze_
+at::Tensor::sspaddmm	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	947	aten::sspaddmm		0	RbTorchAI::Tensor#sspaddmm
+at::Tensor::std	at::Tensor (at::DimnameList, bool, bool) const	965	aten::std	names_dim	0	RbTorchAI::Tensor#std
+at::Tensor::std	at::Tensor (at::DimnameList, const ::std::optional<at::Scalar> &, bool) const	966	aten::std	correction_names	0	RbTorchAI::Tensor#std
+at::Tensor::std	at::Tensor (at::OptionalIntArrayRef, bool, bool) const	963	aten::std	dim	0	RbTorchAI::Tensor#std
+at::Tensor::std	at::Tensor (at::OptionalIntArrayRef, const ::std::optional<at::Scalar> &, bool) const	964	aten::std	correction	0	RbTorchAI::Tensor#std
+at::Tensor::std	at::Tensor (bool) const	962	aten::std		0	RbTorchAI::Tensor#std
+at::Tensor::stft	at::Tensor (int64_t, ::std::optional<int64_t>, ::std::optional<int64_t>, const ::std::optional<at::Tensor> &, bool, ::std::optional<bool>, ::std::optional<bool>, ::std::optional<bool>) const	948	aten::stft		0	RbTorchAI::Tensor#stft
+at::Tensor::stft	at::Tensor (int64_t, ::std::optional<int64_t>, ::std::optional<int64_t>, const ::std::optional<at::Tensor> &, bool, c10::string_view, bool, ::std::optional<bool>, ::std::optional<bool>, ::std::optional<bool>) const	949	aten::stft	center	0	RbTorchAI::Tensor#stft
+at::Tensor::stride	int64_t (at::Dimname) const	951	aten::stride	Dimname	0	RbTorchAI::Tensor#stride
+at::Tensor::sub	at::Tensor (const at::Scalar &, const at::Scalar &) const	1019	aten::sub	Scalar	0	RbTorchAI::Tensor#sub
+at::Tensor::sub	at::Tensor (const at::Tensor &, const at::Scalar &) const	1017	aten::sub	Tensor	0	RbTorchAI::Tensor#sub
+at::Tensor::sub_	at::Tensor &(const at::Scalar &, const at::Scalar &) const	1020	aten::sub_	Scalar	0	RbTorchAI::Tensor#sub_
+at::Tensor::sub_	at::Tensor &(const at::Tensor &, const at::Scalar &) const	1018	aten::sub_	Tensor	0	RbTorchAI::Tensor#sub_
+at::Tensor::subtract	at::Tensor (const at::Scalar &, const at::Scalar &) const	1023	aten::subtract	Scalar	0	RbTorchAI::Tensor#subtract
+at::Tensor::subtract	at::Tensor (const at::Tensor &, const at::Scalar &) const	1021	aten::subtract	Tensor	0	RbTorchAI::Tensor#subtract
+at::Tensor::subtract_	at::Tensor &(const at::Scalar &, const at::Scalar &) const	1024	aten::subtract_	Scalar	0	RbTorchAI::Tensor#subtract_
+at::Tensor::subtract_	at::Tensor &(const at::Tensor &, const at::Scalar &) const	1022	aten::subtract_	Tensor	0	RbTorchAI::Tensor#subtract_
+at::Tensor::sum	at::Tensor (::std::optional<at::ScalarType>) const	952	aten::sum		0	RbTorchAI::Tensor#sum
+at::Tensor::sum	at::Tensor (at::DimnameList, bool, ::std::optional<at::ScalarType>) const	954	aten::sum	dim_DimnameList	0	RbTorchAI::Tensor#sum
+at::Tensor::sum	at::Tensor (at::OptionalIntArrayRef, bool, ::std::optional<at::ScalarType>) const	953	aten::sum	dim_IntList	0	RbTorchAI::Tensor#sum
+at::Tensor::sum_to_size	at::Tensor (at::IntArrayRef) const	956	aten::sum_to_size		0	RbTorchAI::Tensor#sum_to_size
+at::Tensor::sum_to_size_symint	at::Tensor (c10::SymIntArrayRef) const	957	aten::sum_to_size		0	RbTorchAI::Tensor#sum_to_size_symint
+at::Tensor::svd	::std::tuple<at::Tensor, at::Tensor, at::Tensor> (bool, bool) const	1251	aten::svd		0	RbTorchAI::Tensor#svd
+at::Tensor::swapaxes	at::Tensor (int64_t, int64_t) const	1252	aten::swapaxes		0	RbTorchAI::Tensor#swapaxes
+at::Tensor::swapaxes_	at::Tensor &(int64_t, int64_t) const	1253	aten::swapaxes_		0	RbTorchAI::Tensor#swapaxes_
+at::Tensor::swapdims	at::Tensor (int64_t, int64_t) const	1254	aten::swapdims		0	RbTorchAI::Tensor#swapdims
+at::Tensor::swapdims_	at::Tensor &(int64_t, int64_t) const	1255	aten::swapdims_		0	RbTorchAI::Tensor#swapdims_
+at::Tensor::t	at::Tensor () const	970	aten::t		0	RbTorchAI::Tensor#t
+at::Tensor::t_	at::Tensor &() const	971	aten::t_		0	RbTorchAI::Tensor#t_
+at::Tensor::take	at::Tensor (const at::Tensor &) const	1234	aten::take		0	RbTorchAI::Tensor#take
+at::Tensor::take_along_dim	at::Tensor (const at::Tensor &, ::std::optional<int64_t>) const	1235	aten::take_along_dim		0	RbTorchAI::Tensor#take_along_dim
+at::Tensor::tan	at::Tensor () const	972	aten::tan		0	RbTorchAI::Tensor#tan
+at::Tensor::tan_	at::Tensor &() const	973	aten::tan_		0	RbTorchAI::Tensor#tan_
+at::Tensor::tanh	at::Tensor () const	974	aten::tanh		0	RbTorchAI::Tensor#tanh
+at::Tensor::tanh_	at::Tensor &() const	975	aten::tanh_		0	RbTorchAI::Tensor#tanh_
+at::Tensor::tensor_split	::std::vector<at::Tensor> (at::IntArrayRef, int64_t) const	632	aten::tensor_split	indices	0	RbTorchAI::Tensor#tensor_split
+at::Tensor::tensor_split	::std::vector<at::Tensor> (const at::Tensor &, int64_t) const	634	aten::tensor_split	tensor_indices_or_sections	0	RbTorchAI::Tensor#tensor_split
+at::Tensor::tensor_split	::std::vector<at::Tensor> (int64_t, int64_t) const	630	aten::tensor_split	sections	0	RbTorchAI::Tensor#tensor_split
+at::Tensor::tensor_split_symint	::std::vector<at::Tensor> (c10::SymInt, int64_t) const	631	aten::tensor_split	sections	0	RbTorchAI::Tensor#tensor_split_symint
+at::Tensor::tensor_split_symint	::std::vector<at::Tensor> (c10::SymIntArrayRef, int64_t) const	633	aten::tensor_split	indices	0	RbTorchAI::Tensor#tensor_split_symint
+at::Tensor::tile	at::Tensor (at::IntArrayRef) const	976	aten::tile		0	RbTorchAI::Tensor#tile
+at::Tensor::tile_symint	at::Tensor (c10::SymIntArrayRef) const	977	aten::tile		0	RbTorchAI::Tensor#tile_symint
+at::Tensor::to	at::Tensor (::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>, bool, bool, ::std::optional<at::MemoryFormat>) const	1078	aten::to	dtype_layout	0	RbTorchAI::Tensor#to
+at::Tensor::to	at::Tensor (at::Device, at::ScalarType, bool, bool, ::std::optional<at::MemoryFormat>) const	1079	aten::to	device	0	RbTorchAI::Tensor#to
+at::Tensor::to	at::Tensor (at::ScalarType, bool, bool, ::std::optional<at::MemoryFormat>) const	1080	aten::to	dtype	0	RbTorchAI::Tensor#to
+at::Tensor::to	at::Tensor (at::TensorOptions, bool, bool, ::std::optional<at::MemoryFormat>) const	1077	aten::to	dtype_layout	0	RbTorchAI::Tensor#to
+at::Tensor::to	at::Tensor (const at::Tensor &, bool, bool, ::std::optional<at::MemoryFormat>) const	1081	aten::to	other	0	RbTorchAI::Tensor#to
+at::Tensor::to_dense	at::Tensor (::std::optional<at::ScalarType>, ::std::optional<bool>) const	1034	aten::to_dense		0	RbTorchAI::Tensor#to_dense
+at::Tensor::to_mkldnn	at::Tensor (::std::optional<at::ScalarType>) const	1066	aten::to_mkldnn		0	RbTorchAI::Tensor#to_mkldnn
+at::Tensor::to_padded_tensor	at::Tensor (double, at::OptionalIntArrayRef) const	1354	aten::to_padded_tensor		0	RbTorchAI::Tensor#to_padded_tensor
+at::Tensor::to_padded_tensor_symint	at::Tensor (double, at::OptionalSymIntArrayRef) const	1355	aten::to_padded_tensor		0	RbTorchAI::Tensor#to_padded_tensor_symint
+at::Tensor::to_sparse	at::Tensor (::std::optional<at::Layout>, at::OptionalIntArrayRef, ::std::optional<int64_t>) const	1056	aten::to_sparse		0	RbTorchAI::Tensor#to_sparse
+at::Tensor::to_sparse	at::Tensor (int64_t) const	1054	aten::to_sparse	sparse_dim	0	RbTorchAI::Tensor#to_sparse
+at::Tensor::to_sparse_bsc	at::Tensor (at::IntArrayRef, ::std::optional<int64_t>) const	1064	aten::to_sparse_bsc		0	RbTorchAI::Tensor#to_sparse_bsc
+at::Tensor::to_sparse_bsr	at::Tensor (at::IntArrayRef, ::std::optional<int64_t>) const	1062	aten::to_sparse_bsr		0	RbTorchAI::Tensor#to_sparse_bsr
+at::Tensor::to_sparse_csc	at::Tensor (::std::optional<int64_t>) const	1060	aten::to_sparse_csc		0	RbTorchAI::Tensor#to_sparse_csc
+at::Tensor::to_sparse_csr	at::Tensor (::std::optional<int64_t>) const	1058	aten::to_sparse_csr		0	RbTorchAI::Tensor#to_sparse_csr
+at::Tensor::topk	::std::tuple<at::Tensor, at::Tensor> (int64_t, int64_t, bool, bool) const	1324	aten::topk		0	RbTorchAI::Tensor#topk
+at::Tensor::topk_symint	::std::tuple<at::Tensor, at::Tensor> (c10::SymInt, int64_t, bool, bool) const	1325	aten::topk		0	RbTorchAI::Tensor#topk_symint
+at::Tensor::trace	at::Tensor () const	1191	aten::trace		0	RbTorchAI::Tensor#trace
+at::Tensor::transpose	at::Tensor (at::Dimname, at::Dimname) const	979	aten::transpose	Dimname	0	RbTorchAI::Tensor#transpose
+at::Tensor::transpose	at::Tensor (int64_t, int64_t) const	978	aten::transpose	int	0	RbTorchAI::Tensor#transpose
+at::Tensor::transpose_	at::Tensor &(int64_t, int64_t) const	980	aten::transpose_		0	RbTorchAI::Tensor#transpose_
+at::Tensor::triangular_solve	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, bool, bool, bool) const	1250	aten::triangular_solve		0	RbTorchAI::Tensor#triangular_solve
+at::Tensor::tril	at::Tensor (int64_t) const	1190	aten::tril		0	RbTorchAI::Tensor#tril
+at::Tensor::tril_	at::Tensor &(int64_t) const	1172	aten::tril_		0	RbTorchAI::Tensor#tril_
+at::Tensor::triu	at::Tensor (int64_t) const	1189	aten::triu		0	RbTorchAI::Tensor#triu
+at::Tensor::triu_	at::Tensor &(int64_t) const	1173	aten::triu_		0	RbTorchAI::Tensor#triu_
+at::Tensor::true_divide	at::Tensor (const at::Scalar &) const	697	aten::true_divide	Scalar	0	RbTorchAI::Tensor#true_divide
+at::Tensor::true_divide	at::Tensor (const at::Tensor &) const	695	aten::true_divide	Tensor	0	RbTorchAI::Tensor#true_divide
+at::Tensor::true_divide_	at::Tensor &(const at::Scalar &) const	698	aten::true_divide_	Scalar	0	RbTorchAI::Tensor#true_divide_
+at::Tensor::true_divide_	at::Tensor &(const at::Tensor &) const	696	aten::true_divide_	Tensor	0	RbTorchAI::Tensor#true_divide_
+at::Tensor::trunc	at::Tensor () const	990	aten::trunc		0	RbTorchAI::Tensor#trunc
+at::Tensor::trunc_	at::Tensor &() const	991	aten::trunc_		0	RbTorchAI::Tensor#trunc_
+at::Tensor::type_as	at::Tensor (const at::Tensor &) const	994	aten::type_as		0	RbTorchAI::Tensor#type_as
+at::Tensor::unbind	::std::vector<at::Tensor> (at::Dimname) const	1053	aten::unbind	Dimname	0	RbTorchAI::Tensor#unbind
+at::Tensor::unbind	::std::vector<at::Tensor> (int64_t) const	1052	aten::unbind	int	0	RbTorchAI::Tensor#unbind
+at::Tensor::unflatten	at::Tensor (at::Dimname, at::IntArrayRef, at::DimnameList) const	742	aten::unflatten	Dimname	0	RbTorchAI::Tensor#unflatten
+at::Tensor::unflatten	at::Tensor (int64_t, at::IntArrayRef) const	740	aten::unflatten	int	0	RbTorchAI::Tensor#unflatten
+at::Tensor::unflatten_symint	at::Tensor (at::Dimname, c10::SymIntArrayRef, at::DimnameList) const	743	aten::unflatten	Dimname	0	RbTorchAI::Tensor#unflatten_symint
+at::Tensor::unflatten_symint	at::Tensor (int64_t, c10::SymIntArrayRef) const	741	aten::unflatten	int	0	RbTorchAI::Tensor#unflatten_symint
+at::Tensor::unfold	at::Tensor (int64_t, int64_t, int64_t) const	1330	aten::unfold		0	RbTorchAI::Tensor#unfold
+at::Tensor::uniform_	at::Tensor &(double, double, ::std::optional<at::Generator>) const	1182	aten::uniform_		0	RbTorchAI::Tensor#uniform_
+at::Tensor::unsafe_chunk	::std::vector<at::Tensor> (int64_t, int64_t) const	628	aten::unsafe_chunk		0	RbTorchAI::Tensor#unsafe_chunk
+at::Tensor::unsafe_split	::std::vector<at::Tensor> (int64_t, int64_t) const	923	aten::unsafe_split	Tensor	0	RbTorchAI::Tensor#unsafe_split
+at::Tensor::unsafe_split_symint	::std::vector<at::Tensor> (c10::SymInt, int64_t) const	924	aten::unsafe_split	Tensor	0	RbTorchAI::Tensor#unsafe_split_symint
+at::Tensor::unsafe_split_with_sizes	::std::vector<at::Tensor> (at::IntArrayRef, int64_t) const	929	aten::unsafe_split_with_sizes		0	RbTorchAI::Tensor#unsafe_split_with_sizes
+at::Tensor::unsafe_split_with_sizes_symint	::std::vector<at::Tensor> (c10::SymIntArrayRef, int64_t) const	930	aten::unsafe_split_with_sizes		0	RbTorchAI::Tensor#unsafe_split_with_sizes_symint
+at::Tensor::unsqueeze	at::Tensor (int64_t) const	995	aten::unsqueeze		0	RbTorchAI::Tensor#unsqueeze
+at::Tensor::unsqueeze_	at::Tensor &(int64_t) const	996	aten::unsqueeze_		0	RbTorchAI::Tensor#unsqueeze_
+at::Tensor::values	at::Tensor () const	1047	aten::values		0	RbTorchAI::Tensor#values
+at::Tensor::var	at::Tensor (at::DimnameList, bool, bool) const	1000	aten::var	names_dim	0	RbTorchAI::Tensor#var
+at::Tensor::var	at::Tensor (at::DimnameList, const ::std::optional<at::Scalar> &, bool) const	1001	aten::var	correction_names	0	RbTorchAI::Tensor#var
+at::Tensor::var	at::Tensor (at::OptionalIntArrayRef, bool, bool) const	998	aten::var	dim	0	RbTorchAI::Tensor#var
+at::Tensor::var	at::Tensor (at::OptionalIntArrayRef, const ::std::optional<at::Scalar> &, bool) const	999	aten::var	correction	0	RbTorchAI::Tensor#var
+at::Tensor::var	at::Tensor (bool) const	997	aten::var		0	RbTorchAI::Tensor#var
+at::Tensor::vdot	at::Tensor (const at::Tensor &) const	700	aten::vdot		0	RbTorchAI::Tensor#vdot
+at::Tensor::view	at::Tensor (at::IntArrayRef) const	1097	aten::view		0	RbTorchAI::Tensor#view
+at::Tensor::view	at::Tensor (at::ScalarType) const	1099	aten::view	dtype	0	RbTorchAI::Tensor#view
+at::Tensor::view_as	at::Tensor (const at::Tensor &) const	1002	aten::view_as		0	RbTorchAI::Tensor#view_as
+at::Tensor::view_symint	at::Tensor (c10::SymIntArrayRef) const	1098	aten::view		0	RbTorchAI::Tensor#view_symint
+at::Tensor::vsplit	::std::vector<at::Tensor> (at::IntArrayRef) const	936	aten::vsplit	array	0	RbTorchAI::Tensor#vsplit
+at::Tensor::vsplit	::std::vector<at::Tensor> (int64_t) const	935	aten::vsplit	int	0	RbTorchAI::Tensor#vsplit
+at::Tensor::where	at::Tensor (const at::Tensor &, const at::Scalar &) const	1004	aten::where	ScalarOther	1	RbTorchAI::Tensor#where
+at::Tensor::where	at::Tensor (const at::Tensor &, const at::Tensor &) const	1003	aten::where	self	1	RbTorchAI::Tensor#where
+at::Tensor::xlogy	at::Tensor (const at::Scalar &) const	798	aten::xlogy	Scalar_Other	0	RbTorchAI::Tensor#xlogy
+at::Tensor::xlogy	at::Tensor (const at::Tensor &) const	797	aten::xlogy	Tensor	0	RbTorchAI::Tensor#xlogy
+at::Tensor::xlogy_	at::Tensor &(const at::Scalar &) const	800	aten::xlogy_	Scalar_Other	0	RbTorchAI::Tensor#xlogy_
+at::Tensor::xlogy_	at::Tensor &(const at::Tensor &) const	799	aten::xlogy_	Tensor	0	RbTorchAI::Tensor#xlogy_
+at::Tensor::zero_	at::Tensor &() const	1016	aten::zero_		0	RbTorchAI::Tensor#zero_
