@@ -304,3 +304,9 @@ Tabelę [tensor-impl.tsv](tensor-impl.tsv) i RDoc odtwarza
 `python3 -B tools/c10_impl.py`. Uruchom ją przed tools/c10_coverage.py.
 Jeden wpis z ATen dotyczy wejścia przez TensorBase::getIntrusivePtr.
 Do etapu 1.3 wliczamy z tej tabeli 81 sygnatur c10.
+
+Tabela [lifetime.tsv](lifetime.tsv) łączy identyfikatory przeciążeń z nazwami Ruby.
+Generuje ją tools/c10_lifetime.py przed tools/c10_coverage.py. WeakStorage dotyczy
+wyłącznie StorageImpl. Future#mark_completed przyjmuje wynik bez jawnej listy
+słabych referencji. Metody SymNodeImpl delegują do konkretnego węzła i mogą
+zgłosić wyjątek LibTorch. Tabela nie potwierdza wszystkich wariantów argumentów.

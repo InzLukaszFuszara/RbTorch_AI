@@ -12,6 +12,7 @@ Lint/EmptyClass:
   Exclude:
     - lib/rbtorch_ai/numbers.rb
     - lib/rbtorch_ai/value_types.rb
+    - lib/rbtorch_ai/lifetime.rb
     - lib/rbtorch_ai/tensor_impl.rb
     - lib/rbtorch_ai.rb
     - lib/rbtorch_ai/tensor.rb

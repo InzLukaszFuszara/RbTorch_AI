@@ -1,0 +1,212 @@
+#include "api.hpp"
+
+namespace rbtorch {
+extern VALUE storage_class;
+namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
+
+namespace lifetime {
+using Box = c10::IValue;
+using Value = Owned<Box>;
+using Type = Owned<c10::TypePtr>;
+using FuturePtr = c10::intrusive_ptr<c10::ivalue::Future>;
+using Future = Owned<FuturePtr>;
+using Weak = Owned<c10::weak_intrusive_ptr<c10::StorageImpl>>;
+using Store = Owned<c10::Storage>;
+VALUE box_class, future_class, weak_class;
+VALUE flag(bool v) { return v ? Qtrue : Qfalse; }
+
+VALUE storage_new(VALUE klass, VALUE device) {
+    return checked([&] { return Store::create(klass, c10::Storage::create_legacy(as_device(device))); });
+}
+
+VALUE storage_weak(VALUE self) {
+    return checked([&] { return Weak::create(weak_class, Store::get(self).getWeakStorageImpl()); });
+}
+
+VALUE storage_bool(VALUE self) {
+    return checked([&] { return flag(static_cast<bool>(Store::get(self))); });
+}
+
+VALUE weak_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& w = Weak::get(self);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("expired")) return flag(w.expired());
+        if (op == rb_intern("use_count")) return UINT2NUM(w.use_count());
+        if (op == rb_intern("weak_use_count")) return UINT2NUM(w.weak_use_count());
+        auto ptr = w.lock();
+        return ptr ? Store::create(storage_class, std::move(ptr)) : Qnil;
+    });
+}
+
+VALUE weak_reset(VALUE self) {
+    rb_check_frozen(self);
+    return checked([&] { Weak::get(self).reset(); return Qnil; });
+}
+
+VALUE weak_swap(VALUE self, VALUE other) {
+    rb_check_frozen(self);
+    rb_check_frozen(other);
+    return checked([&] { Weak::get(self).swap(Weak::get(other)); return Qnil; });
+}
+
+VALUE box_compare(VALUE self, VALUE other) {
+    return checked([&]() -> VALUE {
+        auto& a = Value::get(self);
+        auto& b = Value::get(other);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("equals")) return Value::create(box_class, a.equals(b));
+        if (op == rb_intern("overlaps")) return flag(a.overlaps(b));
+        return flag(a.is(b));
+    });
+}
+
+VALUE box_swap(VALUE self, VALUE other) {
+    rb_check_frozen(self);
+    rb_check_frozen(other);
+    return checked([&] {
+        if (self != other) Value::get(self).swap(Value::get(other));
+        return Qnil;
+    });
+}
+
+VALUE deep_copy(int argc, VALUE* argv, VALUE self) {
+    rb_check_arity(argc, 0, 1);
+    return checked([&] {
+        std::optional<at::Device> device;
+        if (argc && !NIL_P(argv[0])) device = as_device(argv[0]);
+        return Value::create(box_class, Value::get(self).deepcopy(device));
+    });
+}
+
+VALUE box_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& value = Value::get(self);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("use_count")) return SIZET2NUM(value.use_count());
+        if (op == rb_intern("is_intrusive_ptr")) return flag(value.isIntrusivePtr());
+        if (op == rb_intern("is_intrusive_ptr_legacy_behavior")) return flag(value.isIntrusivePtrLegacyBehavior());
+        if (op == rb_intern("hash")) return LL2NUM(value.hash().toInt());
+        if (op == rb_intern("to_i_value")) return self;
+        if (!value.isFuture()) throw Mismatch{};
+        return Future::create(future_class, value.toFuture());
+    });
+}
+
+VALUE box_hash(int argc, VALUE* argv, VALUE) {
+    if (!argc) return rb_call_super(0, nullptr);
+    rb_check_arity(argc, 1, 1);
+    VALUE obj = argv[0];
+    return checked([&] { return SIZET2NUM(Box::hash(Value::get(obj))); });
+}
+
+bool future_box(VALUE obj, Box& out) {
+    if (!rb_typeddata_is_kind_of(obj, &Future::type)) return false;
+    out = Future::get(obj);
+    return true;
+}
+
+VALUE wrap_future(const Box& box) {
+    return Future::create(future_class, box.toFuture());
+}
+
+VALUE future_new(VALUE klass, VALUE type) {
+    return checked([&] { return Future::create(klass, c10::make_intrusive<c10::ivalue::Future>(Type::get(type))); });
+}
+
+VALUE future_instance(VALUE self, VALUE type) {
+    return checked([&] { return Future::create(future_class, Future::get(self)->createInstance(Type::get(type))); });
+}
+
+VALUE future_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& f = Future::get(self);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("completed")) return flag(f->completed());
+        if (op == rb_intern("has_error")) return flag(f->hasError());
+        if (op == rb_intern("has_value")) return flag(f->hasValue());
+        if (op == rb_intern("element_type")) return value_types::wrap_type(f->elementType());
+        if (op == rb_intern("try_retrieve_error_message")) return ruby_string(f->tryRetrieveErrorMessage());
+        if (op == rb_intern("devices")) {
+            VALUE result = rb_ary_new();
+            for (const auto& device : f->devices()) rb_ary_push(result, wrap_device(device));
+            return result;
+        }
+        TORCH_CHECK(f->completed(), "Future is incomplete");
+        if (op == rb_intern("const_value")) {
+            TORCH_CHECK(f->hasValue(), "Future has no value");
+            return Value::create(box_class, f->constValue());
+        }
+        return Value::create(box_class, f->value());
+    });
+}
+
+VALUE future_complete(int argc, VALUE* argv, VALUE self) {
+    rb_check_arity(argc, 0, 1);
+    return checked([&] {
+        const auto& f = Future::get(self);
+        TORCH_CHECK(!f->completed(), "Future already completed");
+        Box value = argc ? Value::get(argv[0]) : Box{};
+        if (!value.type()->isSubtypeOf(*f->elementType())) throw Mismatch{};
+        TORCH_CHECK(!value.isFuture() || value.toFuture() != f, "Self-referential future");
+        f->markCompleted(std::move(value));
+        return Qnil;
+    });
+}
+
+VALUE future_error(VALUE self, VALUE message) {
+    return checked([&] {
+        auto error = std::make_exception_ptr(std::runtime_error(string_arg(message)));
+        auto& f = Future::get(self);
+        if (rb_frame_this_func() == rb_intern("set_error_if_needed")) f->setErrorIfNeeded(error);
+        else f->setError(error);
+        return Qnil;
+    });
+}
+
+VALUE future_wait(VALUE self) {
+    return checked([&] {
+        const auto& f = Future::get(self);
+        // Keep the Ruby VM interruptible while another Ruby thread may be the producer.
+        while (!f->completed()) {
+            auto pause = []() -> VALUE { rb_thread_wait_for(timeval{0, 1000}); return Qnil; };
+            protect(pause);
+        }
+        if (rb_frame_this_func() == rb_intern("wait")) f->wait();
+        else f->waitAndThrow();
+        return Qnil;
+    });
+}
+
+void register_all(VALUE core) {
+    box_class = rb_const_get(core, rb_intern("IValue"));
+    weak_class = rb_define_class_under(core, "WeakStorage", rb_cObject);
+    future_class = rb_define_class_under(core, "Future", rb_cObject);
+    for (auto ptr : {&box_class, &weak_class, &future_class}) rb_global_variable(ptr);
+    rb_undef_alloc_func(weak_class);
+    rb_undef_alloc_func(future_class);
+    rb_define_singleton_method(storage_class, "create_legacy", RUBY_METHOD_FUNC(storage_new), 1);
+    rb_define_method(storage_class, "get_weak_storage_impl", RUBY_METHOD_FUNC(storage_weak), 0);
+    rb_define_method(storage_class, "to_bool", RUBY_METHOD_FUNC(storage_bool), 0);
+    for (auto name : {"lock", "expired", "use_count", "weak_use_count"})
+        rb_define_method(weak_class, name, RUBY_METHOD_FUNC(weak_read), 0);
+    rb_define_method(weak_class, "reset", RUBY_METHOD_FUNC(weak_reset), 0);
+    rb_define_method(weak_class, "swap", RUBY_METHOD_FUNC(weak_swap), 1);
+    rb_define_method(box_class, "deepcopy", RUBY_METHOD_FUNC(deep_copy), -1);
+    rb_define_method(box_class, "swap", RUBY_METHOD_FUNC(box_swap), 1);
+    rb_define_singleton_method(box_class, "hash", RUBY_METHOD_FUNC(box_hash), -1);
+    for (auto name : {"equals", "is", "overlaps"}) rb_define_method(box_class, name, RUBY_METHOD_FUNC(box_compare), 1);
+    for (auto name : {"use_count", "is_intrusive_ptr", "is_intrusive_ptr_legacy_behavior", "hash", "to_i_value", "to_future"})
+        rb_define_method(box_class, name, RUBY_METHOD_FUNC(box_read), 0);
+    rb_define_singleton_method(future_class, "new", RUBY_METHOD_FUNC(future_new), 1);
+    rb_define_method(future_class, "create_instance", RUBY_METHOD_FUNC(future_instance), 1);
+    rb_define_method(future_class, "mark_completed", RUBY_METHOD_FUNC(future_complete), -1);
+    for (auto name : {"value", "const_value", "completed", "element_type", "devices", "has_error", "has_value",
+                      "try_retrieve_error_message"})
+        rb_define_method(future_class, name, RUBY_METHOD_FUNC(future_read), 0);
+    for (auto name : {"set_error", "set_error_if_needed"})
+        rb_define_method(future_class, name, RUBY_METHOD_FUNC(future_error), 1);
+    for (auto name : {"wait", "wait_and_throw"}) rb_define_method(future_class, name, RUBY_METHOD_FUNC(future_wait), 0);
+}
+}
+}

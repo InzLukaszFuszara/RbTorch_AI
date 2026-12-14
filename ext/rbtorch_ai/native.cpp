@@ -13,6 +13,7 @@ namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
 void register_c10(VALUE, VALUE);
+namespace lifetime { void register_all(VALUE); }
 namespace numbers { void register_all(VALUE); }
 namespace value_types { void register_all(VALUE); }
 namespace implementation { void register_all(VALUE, VALUE); }
@@ -121,6 +122,7 @@ extern "C" void Init_native() {
     register_accelerators(mod, core, tensor_class);
     register_c10(mod, core);
     numbers::register_all(core);
+    lifetime::register_all(core);
     value_types::register_all(core);
     containers::register_all(core);
     implementation::register_all(core, tensor_class);

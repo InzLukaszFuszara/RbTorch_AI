@@ -107,6 +107,12 @@ VALUE options_read(int argc, VALUE* argv, VALUE self) {
                 if (!NIL_P(arg)) fmt = argument(arg, c10::MemoryFormatType::get()).toMemoryFormat();
                 return make(op == rb_intern("memory_format") ? opts.memory_format(fmt) : opts.merge_memory_format(fmt));
             }
+            if (NIL_P(arg)) {
+                if (op == rb_intern("device")) return make(opts.device(std::optional<at::Device>{}));
+                if (op == rb_intern("layout")) return make(opts.layout(std::nullopt));
+                if (op == rb_intern("requires_grad")) return make(opts.requires_grad(std::nullopt));
+                if (op == rb_intern("pinned_memory")) return make(opts.pinned_memory(std::nullopt));
+            }
             if (op == rb_intern("device")) return make(opts.device(as_device(arg)));
             if (op == rb_intern("requires_grad")) return make(opts.requires_grad(boolean(arg)));
             if (op == rb_intern("pinned_memory")) return make(opts.pinned_memory(boolean(arg)));
@@ -141,7 +147,9 @@ VALUE options_read(int argc, VALUE* argv, VALUE self) {
         OPTION(device, wrap_device(opts.device()));
         OPTION(requires_grad, opts.requires_grad() ? Qtrue : Qfalse);
         OPTION(pinned_memory, opts.pinned_memory() ? Qtrue : Qfalse);
-        OPTION(layout, ID2SYM(rb_intern(opts.layout() == at::kStrided ? "strided" : "sparse")));
+        for (const auto& entry : layouts) {
+            if (opts.layout() == entry.second) { OPTION(layout, ID2SYM(rb_intern(entry.first))); }
+        }
 #undef OPTION
         if (op == rb_intern("has_dtype")) return opts.has_dtype() ? Qtrue : Qfalse;
         if (op == rb_intern("dtype_opt") && !opts.has_dtype()) return Qnil;

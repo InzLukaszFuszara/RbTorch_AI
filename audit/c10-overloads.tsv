@@ -677,25 +677,25 @@ c0e93757c07cc3ccd55b	c10::FunctionType::function	torch::jit::Function *() const	
 e373a6996ac78af53cd0	c10::Future::FutureError::FutureError	void (std::string &&)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 2b02f24b52c9ccfb05ba	c10::Future::FutureError::what	const char *() const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 4c81d596a04eee28f793	c10::Future::addCallback	void (T, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2236fec3b4244866cbec	c10::Future::completed	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-38bfa65f6b071f3dd528	c10::Future::constValue	const IValue &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a04463945bfef9bb9401	c10::Future::createInstance	c10::intrusive_ptr<Future> (at::TypePtr)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d045288daba38fef750a	c10::Future::devices	const std::vector<c10::Device> &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7f4e3ae3f3460abd4ec8	c10::Future::elementType	const TypePtr &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+2236fec3b4244866cbec	c10::Future::completed	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#completed	candidate
+38bfa65f6b071f3dd528	c10::Future::constValue	const IValue &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#const_value	candidate
+a04463945bfef9bb9401	c10::Future::createInstance	c10::intrusive_ptr<Future> (at::TypePtr)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#create_instance	candidate
+d045288daba38fef750a	c10::Future::devices	const std::vector<c10::Device> &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#devices	candidate
+7f4e3ae3f3460abd4ec8	c10::Future::elementType	const TypePtr &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#element_type	candidate
 a1714fc5bb9ee1fd7886	c10::Future::exception_ptr	std::exception_ptr () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-92a2eb594a9eda4ec958	c10::Future::hasError	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c46ae143f8f733203820	c10::Future::hasValue	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a107c1ab311dad034b87	c10::Future::markCompleted	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-86f3ecf0abc04df06844	c10::Future::markCompleted	void (IValue, std::optional<std::vector<WeakStorage>>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-88374bc9b53d94f4d29b	c10::Future::setError	void (std::exception_ptr)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a59c5de1bb0536bc5e2f	c10::Future::setErrorIfNeeded	void (std::exception_ptr)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+92a2eb594a9eda4ec958	c10::Future::hasError	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#has_error	candidate
+c46ae143f8f733203820	c10::Future::hasValue	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#has_value	candidate
+a107c1ab311dad034b87	c10::Future::markCompleted	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#mark_completed	candidate
+86f3ecf0abc04df06844	c10::Future::markCompleted	void (IValue, std::optional<std::vector<WeakStorage>>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#mark_completed	candidate
+88374bc9b53d94f4d29b	c10::Future::setError	void (std::exception_ptr)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#set_error	candidate
+a59c5de1bb0536bc5e2f	c10::Future::setErrorIfNeeded	void (std::exception_ptr)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#set_error_if_needed	candidate
 9100d17f0f402270cbc5	c10::Future::storages	const std::vector<WeakStorage> &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 d40d5da2e6ac7ea2f606	c10::Future::then	c10::intrusive_ptr<Future> (T, TypePtr)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 6401a12b856107c31338	c10::Future::thenAsync	c10::intrusive_ptr<Future> (T, TypePtr)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c42885dad4502eb178a1	c10::Future::tryRetrieveErrorMessage	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-026e40054b6d24254f4e	c10::Future::value	IValue ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-52683ed0403d0c7cb4e2	c10::Future::wait	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-03be106e0cd7f36986a8	c10::Future::waitAndThrow	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c42885dad4502eb178a1	c10::Future::tryRetrieveErrorMessage	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#try_retrieve_error_message	candidate
+026e40054b6d24254f4e	c10::Future::value	IValue ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#value	candidate
+52683ed0403d0c7cb4e2	c10::Future::wait	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#wait	candidate
+03be106e0cd7f36986a8	c10::Future::waitAndThrow	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Future#wait_and_throw	candidate
 caaa58451be3e31b4af9	c10::Future::~Future	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 eec872bd0e35d470fb52	c10::FutureType::create	FutureTypePtr (TypePtr)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::FutureType.create	candidate
 ac13755641771926195e	c10::FutureType::createWithContained	TypePtr (std::vector<TypePtr>) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -825,14 +825,14 @@ db3b5259e9431510f069	c10::IValue::IValue	void (std::string)	cpu,windows,cuda,xpu
 6559db714455e45147e5	c10::IValue::IValue	void (std::vector<T> &&)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue.new	candidate
 55ede3f433500b238bde	c10::IValue::IValue	void (std::vector<T> &&)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue.new	candidate
 4267347c93e4d7ff74ec	c10::IValue::deepcopy	IValue (HashIdentityIValueMap &, std::optional<at::Device>) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f1811226ef4e3a88a435	c10::IValue::deepcopy	IValue (std::optional<at::Device>) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f1811226ef4e3a88a435	c10::IValue::deepcopy	IValue (std::optional<at::Device>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#deepcopy	candidate
 ce969909fe996b3245b4	c10::IValue::dump	void () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-de97f55504546eefac3d	c10::IValue::equals	IValue (const IValue &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+de97f55504546eefac3d	c10::IValue::equals	IValue (const IValue &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#equals	candidate
 b3f3f6e57c6f5d38c234	c10::IValue::getSubValues	void (HashAliasedIValues &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f5507c26fafc427d98bc	c10::IValue::hash	IValue () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a8cb394ce46c8ea9ff65	c10::IValue::hash	size_t (const IValue &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f5507c26fafc427d98bc	c10::IValue::hash	IValue () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#hash	candidate
+a8cb394ce46c8ea9ff65	c10::IValue::hash	size_t (const IValue &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue.hash	candidate
 ada02a3b3531676e8e47	c10::IValue::internalToPointer	const void *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8c28b398094289b8b94c	c10::IValue::is	bool (const IValue &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+8c28b398094289b8b94c	c10::IValue::is	bool (const IValue &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is	candidate
 97c441bbb619a8bf906b	c10::IValue::isAliasOf	bool (const IValue &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_alias_of	candidate
 fe1aec510a2655bfca95	c10::IValue::isAwait	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_await	candidate
 aa9abfca5dd79a848ead	c10::IValue::isBlob	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_blob	candidate
@@ -851,8 +851,8 @@ c9b6321d594eaebf9d6c	c10::IValue::isFuture	bool () const	cpu,windows,cuda,xpu,py
 b0cdd3b348229294af88	c10::IValue::isGenericDict	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_generic_dict	candidate
 11384509b758519c9347	c10::IValue::isInt	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_int	candidate
 46a929db22806bc9a996	c10::IValue::isIntList	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_int_list	candidate
-4849868b74ee56691142	c10::IValue::isIntrusivePtr	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c8bb7629c57dc33b7dad	c10::IValue::isIntrusivePtrLegacyBehavior	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4849868b74ee56691142	c10::IValue::isIntrusivePtr	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_intrusive_ptr	candidate
+c8bb7629c57dc33b7dad	c10::IValue::isIntrusivePtrLegacyBehavior	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_intrusive_ptr_legacy_behavior	candidate
 93b05ad30e8a19cc8748	c10::IValue::isList	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_list	candidate
 366b1159bb7d0de62d47	c10::IValue::isModule	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_module	candidate
 de718cfa275235d79b59	c10::IValue::isNone	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#is_none	candidate
@@ -877,9 +877,9 @@ fe39372a9907433c4b2c	c10::IValue::isTensorList	bool () const	cpu,windows,cuda,xp
 76156b48cada2854e4e4	c10::IValue::make_capsule	IValue (intrusive_ptr<torch::CustomClassHolder>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 95f7f62e2eae47e135b1	c10::IValue::operator=	IValue &(IValue &&) & noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 9d0236247cff62dccd42	c10::IValue::operator=	IValue &(const IValue &) &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5e61a40cb780e3a345ee	c10::IValue::overlaps	bool (const IValue &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+5e61a40cb780e3a345ee	c10::IValue::overlaps	bool (const IValue &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#overlaps	candidate
 04eb15ba1eae1017462c	c10::IValue::repr	std::ostream &(std::ostream &, std::function<bool (std::ostream &, const IValue &)>) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-894ddd62d097ba38f29e	c10::IValue::swap	void (IValue &) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+894ddd62d097ba38f29e	c10::IValue::swap	void (IValue &) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#swap	candidate
 ed50915c2b18554c8af4	c10::IValue::tagKind	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#tag_kind	candidate
 e70ef8111f2fbcda5886	c10::IValue::to	T () &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 8ed3508131afaf2121cd	c10::IValue::to	typename c10::detail::ivalue_to_const_ref_overload_return<T>::type () const &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -908,13 +908,13 @@ fc7fd718146f6acadbbf	c10::IValue::toDimname	at::Dimname () const	cpu,windows,cud
 979b1bda2df1b4edb9f8	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 cce93befe18f0dc1cc85	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 bfc0dd86a7176d4e11f6	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c05fc29e2eff156944c3	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c05fc29e2eff156944c3	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_future	candidate
 0dfa055f48bf62158237	c10::IValue::toGenerator	at::Generator () &&	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_generator	candidate
 3629dd62cdaf30cc88ec	c10::IValue::toGenerator	at::Generator () const &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_generator	candidate
 b933a30175a8709584f7	c10::IValue::toGenericDict	c10::Dict<IValue, IValue> () &&	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_generic_dict	candidate
 906d81ae6d35b3f1f246	c10::IValue::toGenericDict	c10::Dict<IValue, IValue> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_generic_dict	candidate
-e9171e2fa94bebdc15f8	c10::IValue::toIValue	IValue &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4e035754f5d3cad6da46	c10::IValue::toIValue	const IValue &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+e9171e2fa94bebdc15f8	c10::IValue::toIValue	IValue &()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_i_value	candidate
+4e035754f5d3cad6da46	c10::IValue::toIValue	const IValue &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_i_value	candidate
 a6b05d31b9df01d7534d	c10::IValue::toInt	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_int	candidate
 703b14c3fc7b91e7ddc3	c10::IValue::toIntList	c10::List<int64_t> () &&	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_int_list	candidate
 7b33fdf445c070705f42	c10::IValue::toIntList	c10::List<int64_t> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#to_int_list	candidate
@@ -974,7 +974,7 @@ cd98772cc267708601fa	c10::IValue::toTensorList	c10::List<at::Tensor> () const &	
 f5b2f6115a3dcfd0e7be	c10::IValue::type	TypePtr () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#type	candidate
 c76ef31617fb4c25c067	c10::IValue::uninitialized	IValue ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b9abdd73e86e12785167	c10::IValue::unsafeToTensorImpl	at::TensorImpl *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-91351d01520e9f6f118b	c10::IValue::use_count	size_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+91351d01520e9f6f118b	c10::IValue::use_count	size_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::IValue#use_count	candidate
 165d6efe5ad0f90be3cf	c10::IValue::visit	void (const std::function<bool (const IValue &)> &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 d3d03d604d54ce468822	c10::IValue::~IValue	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 276c79ba094e2105ade3	c10::InefficientStdFunctionContext::InefficientStdFunctionContext	void (InefficientStdFunctionContext &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -1620,17 +1620,17 @@ bc0c1f78e54225b6e865	c10::SmallVectorTemplateCommon::rbegin	reverse_iterator ()	
 5ce3d5dd21525c1ac5a8	c10::Storage::UniqueStorageShareExternalPointer	void (at::DataPtr &&, size_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 540a20db8142723803a7	c10::Storage::UniqueStorageShareExternalPointer	void (void *, size_t, DeleterFnPtr)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 68ed4aabce0db762eb26	c10::Storage::allocator	at::Allocator *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-24e8eb270fc86b12c8bd	c10::Storage::create_legacy	Storage (at::Device)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+24e8eb270fc86b12c8bd	c10::Storage::create_legacy	Storage (at::Device)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage.create_legacy	candidate
 bf24d6c05f49f4c6f926	c10::Storage::data	const void *() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#data	candidate
 d20ef2a645d253286fc5	c10::Storage::data_ptr	const at::DataPtr &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 68c5cd496f679933ae49	c10::Storage::device	at::Device () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#device	candidate
 5f37ac6b2b636056c229	c10::Storage::device_type	DeviceType () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#device_type	candidate
-ec7ebb700828a34db28e	c10::Storage::getWeakStorageImpl	c10::weak_intrusive_ptr<StorageImpl> () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+ec7ebb700828a34db28e	c10::Storage::getWeakStorageImpl	c10::weak_intrusive_ptr<StorageImpl> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#get_weak_storage_impl	candidate
 0ace9ab91f925fca4900	c10::Storage::is_alias_of	bool (const Storage &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#is_alias_of	candidate
 c0dd4c6b6ab5ef3be1e8	c10::Storage::mutable_data	void *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 8b2e6136666f9e3b7966	c10::Storage::mutable_data_ptr	at::DataPtr &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 9f8b153b3ec5d39eb713	c10::Storage::nbytes	size_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#nbytes	candidate
-14ccdc1b097a0e15f625	c10::Storage::operator bool	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+14ccdc1b097a0e15f625	c10::Storage::operator bool	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#to_bool	candidate
 c064992a3ac4121c42cd	c10::Storage::reset_legacy	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 69f6550e16eb0301ea9f	c10::Storage::resizable	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::Storage#resizable	candidate
 56534af830086c569550	c10::Storage::set_data_ptr	at::DataPtr (at::DataPtr &&) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -1719,13 +1719,13 @@ fe53ac34ab26ca722848	c10::Stride::operator==	bool (const Stride &) const	cpu,win
 3b4caba708a0a62da411	c10::SymBool::SymBool	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool.new	candidate
 e48e119d2ee06d73c83b	c10::SymBool::SymBool	void (SymNode)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool.new	candidate
 f0aa21804c3d743352d1	c10::SymBool::SymBool	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool.new	candidate
-ed30061e3df56952c5e8	c10::SymBool::as_bool_unchecked	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+ed30061e3df56952c5e8	c10::SymBool::as_bool_unchecked	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#as_bool_unchecked	candidate
 6322bf7bda10a4b19f71	c10::SymBool::expect_bool	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#expect_bool	candidate
-4a88f5796985c223a294	c10::SymBool::expect_true	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4f8ea663436eb6b21d4d	c10::SymBool::guard_bool	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c2a7983978bebf1d40be	c10::SymBool::guard_or_false	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c16ed7387d374ece14c6	c10::SymBool::guard_or_true	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-54038e3219eba04a372a	c10::SymBool::guard_size_oblivious	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4a88f5796985c223a294	c10::SymBool::expect_true	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#expect_true	candidate
+4f8ea663436eb6b21d4d	c10::SymBool::guard_bool	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#guard_bool	candidate
+c2a7983978bebf1d40be	c10::SymBool::guard_or_false	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#guard_or_false	candidate
+c16ed7387d374ece14c6	c10::SymBool::guard_or_true	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#guard_or_true	candidate
+54038e3219eba04a372a	c10::SymBool::guard_size_oblivious	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#guard_size_oblivious	candidate
 31c06183e21681277bc1	c10::SymBool::has_hint	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#has_hint	candidate
 1ec80ff13767a1773fc8	c10::SymBool::is_heap_allocated	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#is_heap_allocated	candidate
 e5c36e6fd0dda16242c8	c10::SymBool::maybe_as_bool	std::optional<bool> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#maybe_as_bool	candidate
@@ -1734,13 +1734,13 @@ e5c36e6fd0dda16242c8	c10::SymBool::maybe_as_bool	std::optional<bool> () const	cp
 193addd12883c374a2f8	c10::SymBool::operator||	SymBool (const SymBool &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 7e35daa6d76cf539689c	c10::SymBool::operator~	SymBool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#~	candidate
 b5c647f96cdd39bc4120	c10::SymBool::release	SymNodeImpl *() &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2705ab2493f61c75b5da	c10::SymBool::statically_known_true	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+2705ab2493f61c75b5da	c10::SymBool::statically_known_true	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#statically_known_true	candidate
 4435df3da2411bdc36cd	c10::SymBool::sym_and	SymBool (const SymBool &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#sym_and	candidate
 ae45cb0ed981d5363c83	c10::SymBool::sym_not	SymBool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#sym_not	candidate
 5bbac93e642274f08a75	c10::SymBool::sym_or	SymBool (const SymBool &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#sym_or	candidate
 bd3df64595c23ab3e211	c10::SymBool::toSymNodeImpl	SymNode () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#to_sym_node_impl	candidate
 af32e365a461908b02d4	c10::SymBool::toSymNodeImplUnowned	SymNodeImpl *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6709dc761132718ad8df	c10::SymBool::wrap_node	SymNode (const SymNode &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+6709dc761132718ad8df	c10::SymBool::wrap_node	SymNode (const SymNode &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBool#wrap_node	candidate
 fe610580e62b38b85a3d	c10::SymBoolType::annotation_str_impl	std::string (const TypePrinter &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 4b0727a649c0b59ef770	c10::SymBoolType::equals	bool (const Type &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBoolType#equals	candidate
 14e7c868182b32649a54	c10::SymBoolType::get	SymBoolTypePtr ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymBoolType.get	candidate
@@ -1748,9 +1748,9 @@ fe610580e62b38b85a3d	c10::SymBoolType::annotation_str_impl	std::string (const Ty
 092756c08a7a31f5e4a5	c10::SymFloat::SymFloat	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat.new	candidate
 babd7c1f639d3d437973	c10::SymFloat::SymFloat	void (SymNode)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat.new	candidate
 bc1c2d57e328d6a47aea	c10::SymFloat::SymFloat	void (double)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat.new	candidate
-c92d3aaf265672ff8246	c10::SymFloat::as_float_unchecked	double () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c92d3aaf265672ff8246	c10::SymFloat::as_float_unchecked	double () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#as_float_unchecked	candidate
 4c53a1100d20bc9a0f81	c10::SymFloat::expect_float	double () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#expect_float	candidate
-cd426d2b2d21b0eb1db8	c10::SymFloat::guard_float	double (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+cd426d2b2d21b0eb1db8	c10::SymFloat::guard_float	double (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#guard_float	candidate
 b07c8231af330ceb143f	c10::SymFloat::has_hint	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#has_hint	candidate
 9a1e0a38efce1078806a	c10::SymFloat::is_symbolic	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#is_symbolic	candidate
 0aaaf55374bfb9c20b12	c10::SymFloat::max	SymFloat (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#max	candidate
@@ -1773,9 +1773,9 @@ e568783d9d9243539f5d	c10::SymFloat::sym_gt	SymBool (const SymFloat &) const	cpu,
 df94ffc6f3f311bec6f2	c10::SymFloat::sym_le	SymBool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#sym_le	candidate
 b66555dcf1d4fa297a36	c10::SymFloat::sym_lt	SymBool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#sym_lt	candidate
 3ea031700a0cbc6f2380	c10::SymFloat::sym_ne	SymBool (const SymFloat &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#sym_ne	candidate
-c1caeefcddf8ba2fd115	c10::SymFloat::toSymNodeImpl	SymNode () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c1caeefcddf8ba2fd115	c10::SymFloat::toSymNodeImpl	SymNode () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#to_sym_node_impl	candidate
 daad02d1abf1ca5b116e	c10::SymFloat::toSymNodeImplUnowned	SymNodeImpl *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9aa4d5566509464d08c1	c10::SymFloat::wrap_node	SymNode (const SymNode &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+9aa4d5566509464d08c1	c10::SymFloat::wrap_node	SymNode (const SymNode &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloat#wrap_node	candidate
 8a704a5fe7ec6121e5a3	c10::SymFloatType::annotation_str_impl	std::string (const TypePrinter &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 8bdb32c118db8b839af1	c10::SymFloatType::equals	bool (const Type &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloatType#equals	candidate
 3b8ad1ce2d175fd9649f	c10::SymFloatType::get	SymFloatTypePtr ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymFloatType.get	candidate
@@ -1786,12 +1786,12 @@ a35d04fbacca2f8ac251	c10::SymInt::SymInt	void ()	cpu,windows,cuda,xpu,python,dis
 fd1d2f40f284b4058294	c10::SymInt::SymInt	void (Unchecked, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt.new	candidate
 e2cb6de629edd3435325	c10::SymInt::SymInt	void (const SymInt &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt.new	candidate
 924bf3257654a6100d9c	c10::SymInt::SymInt	void (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt.new	candidate
-6a03af96affbe9439df9	c10::SymInt::as_int_unchecked	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3974be6ad78112717575	c10::SymInt::check_range	bool (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3516fce766806702ba7f	c10::SymInt::clone	SymInt () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+6a03af96affbe9439df9	c10::SymInt::as_int_unchecked	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#as_int_unchecked	candidate
+3974be6ad78112717575	c10::SymInt::check_range	bool (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt.check_range	candidate
+3516fce766806702ba7f	c10::SymInt::clone	SymInt () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#clone	candidate
 b6a7f7d1f6e66e6caaaf	c10::SymInt::expect_int	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#expect_int	candidate
-5000c54cc4b3c98c2764	c10::SymInt::expect_size	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-59ae685d5f2bca10145b	c10::SymInt::guard_int	int64_t (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+5000c54cc4b3c98c2764	c10::SymInt::expect_size	bool (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#expect_size	candidate
+59ae685d5f2bca10145b	c10::SymInt::guard_int	int64_t (const char *, int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#guard_int	candidate
 2c4c31d2e28875b1fef4	c10::SymInt::has_hint	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#has_hint	candidate
 8fd2f3e639ebb7497984	c10::SymInt::is_heap_allocated	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#is_heap_allocated	candidate
 3cd5d1fb952ccfee7822	c10::SymInt::is_same	bool (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#is_same	candidate
@@ -1799,8 +1799,8 @@ b395bb5734caae1a05cd	c10::SymInt::is_symbolic	bool () const	cpu,windows,cuda,xpu
 863f40eec85f2f5bc4be	c10::SymInt::max	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#max	candidate
 810f5be97511610a9ebe	c10::SymInt::maybe_as_int	std::optional<int64_t> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#maybe_as_int	candidate
 a0a5e00c790e5bf8e58c	c10::SymInt::min	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#min	candidate
-ad4711c38386d8d8a8af	c10::SymInt::min_representable_int	int64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9301af4191cff5afb671	c10::SymInt::operator SymFloat	SymFloat () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+ad4711c38386d8d8a8af	c10::SymInt::min_representable_int	int64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt.min_representable_int	candidate
+9301af4191cff5afb671	c10::SymInt::operator SymFloat	SymFloat () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#to_sym_float	candidate
 06e795013d8bcaf480cb	c10::SymInt::operator!=	bool (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#!=	candidate
 22779cf9d2d48bdab3f0	c10::SymInt::operator%	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#%	candidate
 e092b4d7efc888bef816	c10::SymInt::operator*	SymInt (const SymInt &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#*	candidate
@@ -1828,77 +1828,77 @@ b7b00aec503724632aaf	c10::SymInt::sym_lt	SymBool (const SymInt &) const	cpu,wind
 c2f3a5c868b2cc86d44f	c10::SymInt::toSymNode	SymNode () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#to_sym_node	candidate
 1577239a88fcb365f059	c10::SymInt::toSymNodeImplUnowned	SymNodeImpl *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5854ef4aa6db3f226d02	c10::SymInt::unsafe_set_data	void (size_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-0bbf3e162843246bfa97	c10::SymInt::wrap_node	SymNode (const SymNode &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+0bbf3e162843246bfa97	c10::SymInt::wrap_node	SymNode (const SymNode &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymInt#wrap_node	candidate
 f22990b78d04ac7be31a	c10::SymInt::~SymInt	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a9ed787923ff0d2298b9	c10::SymIntType::annotation_str_impl	std::string (const TypePrinter &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 3112e75a1a225b254ab4	c10::SymIntType::equals	bool (const Type &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymIntType#equals	candidate
 d6690989f33dabfbaa72	c10::SymIntType::get	SymIntTypePtr ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymIntType.get	candidate
 6132fd2a81d683ea35a1	c10::SymIntType::str	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymIntType#str	candidate
-993477e85d4530fb5833	c10::SymNodeImpl::_graph_repr	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-fd53956815f2f6cc0887	c10::SymNodeImpl::add	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-83b5562fc4468ca14b6a	c10::SymNodeImpl::bool_	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c9f12b32379a5eb7402d	c10::SymNodeImpl::ceil	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3957826bbcd1d954f0f3	c10::SymNodeImpl::clone	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+993477e85d4530fb5833	c10::SymNodeImpl::_graph_repr	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#_graph_repr	candidate
+fd53956815f2f6cc0887	c10::SymNodeImpl::add	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#add	candidate
+83b5562fc4468ca14b6a	c10::SymNodeImpl::bool_	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#bool_	candidate
+c9f12b32379a5eb7402d	c10::SymNodeImpl::ceil	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#ceil	candidate
+3957826bbcd1d954f0f3	c10::SymNodeImpl::clone	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#clone	candidate
 d9774f8524bd9aaefd29	c10::SymNodeImpl::constant_bool	std::optional<bool> ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#constant_bool	candidate
 b2637aacfc66d9dfb91a	c10::SymNodeImpl::constant_int	std::optional<int64_t> ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#constant_int	candidate
 a9157d66805c0d18e8b6	c10::SymNodeImpl::dyn_cast	c10::intrusive_ptr<T> () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f6841b008c7b43830cb4	c10::SymNodeImpl::eq	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-044d64525f2ac810fd96	c10::SymNodeImpl::expect_size	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b105257026a62033f7f7	c10::SymNodeImpl::expect_true	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-052549f5e76a55d00366	c10::SymNodeImpl::float_pow	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d7b1129825647f0d91d1	c10::SymNodeImpl::float_truediv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-47f1b8e80355f3923cff	c10::SymNodeImpl::floor	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-1f653ebb784cf78ba814	c10::SymNodeImpl::floordiv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-ef371971c164236d0f24	c10::SymNodeImpl::ge	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-638983df57ef439b9a7d	c10::SymNodeImpl::gt	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-24aec1f6c747bb7e2123	c10::SymNodeImpl::guard_bool	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4efff601cbdb42a57e3b	c10::SymNodeImpl::guard_float	double (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8e089f68a67505882474	c10::SymNodeImpl::guard_int	int64_t (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-184c7021cac3e7398261	c10::SymNodeImpl::guard_or_false	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8da88fd6226b7e088405	c10::SymNodeImpl::guard_or_true	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5361a545323e97b6bf88	c10::SymNodeImpl::guard_size_oblivious	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f6841b008c7b43830cb4	c10::SymNodeImpl::eq	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#eq	candidate
+044d64525f2ac810fd96	c10::SymNodeImpl::expect_size	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#expect_size	candidate
+b105257026a62033f7f7	c10::SymNodeImpl::expect_true	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#expect_true	candidate
+052549f5e76a55d00366	c10::SymNodeImpl::float_pow	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#float_pow	candidate
+d7b1129825647f0d91d1	c10::SymNodeImpl::float_truediv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#float_truediv	candidate
+47f1b8e80355f3923cff	c10::SymNodeImpl::floor	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#floor	candidate
+1f653ebb784cf78ba814	c10::SymNodeImpl::floordiv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#floordiv	candidate
+ef371971c164236d0f24	c10::SymNodeImpl::ge	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#ge	candidate
+638983df57ef439b9a7d	c10::SymNodeImpl::gt	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#gt	candidate
+24aec1f6c747bb7e2123	c10::SymNodeImpl::guard_bool	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#guard_bool	candidate
+4efff601cbdb42a57e3b	c10::SymNodeImpl::guard_float	double (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#guard_float	candidate
+8e089f68a67505882474	c10::SymNodeImpl::guard_int	int64_t (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#guard_int	candidate
+184c7021cac3e7398261	c10::SymNodeImpl::guard_or_false	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#guard_or_false	candidate
+8da88fd6226b7e088405	c10::SymNodeImpl::guard_or_true	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#guard_or_true	candidate
+5361a545323e97b6bf88	c10::SymNodeImpl::guard_size_oblivious	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#guard_size_oblivious	candidate
 5ecfa2905245b23d8284	c10::SymNodeImpl::has_hint	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#has_hint	candidate
-2df32f6b760b4065738f	c10::SymNodeImpl::int_	int64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-49a9353237cfecf5d455	c10::SymNodeImpl::int_floordiv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4ab6ebe58c957a092101	c10::SymNodeImpl::int_truediv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+2df32f6b760b4065738f	c10::SymNodeImpl::int_	int64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#int_	candidate
+49a9353237cfecf5d455	c10::SymNodeImpl::int_floordiv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#int_floordiv	candidate
+4ab6ebe58c957a092101	c10::SymNodeImpl::int_truediv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#int_truediv	candidate
 6d6b9e52baf59d408975	c10::SymNodeImpl::is_bool	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_bool	candidate
-e8fe016967ec59b05855	c10::SymNodeImpl::is_channels_last_contiguous_2d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-863131ccce7fa1f7002d	c10::SymNodeImpl::is_channels_last_contiguous_3d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-439dd00e318070382b82	c10::SymNodeImpl::is_channels_last_strides_2d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6e661340239b299f4792	c10::SymNodeImpl::is_channels_last_strides_3d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+e8fe016967ec59b05855	c10::SymNodeImpl::is_channels_last_contiguous_2d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_channels_last_contiguous_2d	candidate
+863131ccce7fa1f7002d	c10::SymNodeImpl::is_channels_last_contiguous_3d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_channels_last_contiguous_3d	candidate
+439dd00e318070382b82	c10::SymNodeImpl::is_channels_last_strides_2d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_channels_last_strides_2d	candidate
+6e661340239b299f4792	c10::SymNodeImpl::is_channels_last_strides_3d	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_channels_last_strides_3d	candidate
 52853d7a13a0ddd9077f	c10::SymNodeImpl::is_constant	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_constant	candidate
-1b0bbfb9a20524fa1468	c10::SymNodeImpl::is_contiguous	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+1b0bbfb9a20524fa1468	c10::SymNodeImpl::is_contiguous	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_contiguous	candidate
 942f7e43d1a75d296ce4	c10::SymNodeImpl::is_float	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_float	candidate
 6e6ab8c334b95ba535e7	c10::SymNodeImpl::is_int	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_int	candidate
 1d67b038c974937c666a	c10::SymNodeImpl::is_nested_int	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_nested_int	candidate
-d5b4eb9f5ed8a61246f7	c10::SymNodeImpl::is_non_overlapping_and_dense	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+d5b4eb9f5ed8a61246f7	c10::SymNodeImpl::is_non_overlapping_and_dense	SymNode (ArrayRef<SymNode>, ArrayRef<SymNode>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_non_overlapping_and_dense	candidate
 46cd7db215f0b9f989f3	c10::SymNodeImpl::is_symbolic	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#is_symbolic	candidate
-c41e1d9658ef2206a8a0	c10::SymNodeImpl::le	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-68fb1512404728f17b7d	c10::SymNodeImpl::lt	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-10c5495491451c3dc331	c10::SymNodeImpl::maybe_as_int	std::optional<int64_t> ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-cf0df036e25ab3ba527d	c10::SymNodeImpl::mod	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-bb812349e0649ba5ef5c	c10::SymNodeImpl::mul	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-cfeb31a582a6d1dafd37	c10::SymNodeImpl::ne	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-1cf5242207c4589b99d6	c10::SymNodeImpl::neg	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c41e1d9658ef2206a8a0	c10::SymNodeImpl::le	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#le	candidate
+68fb1512404728f17b7d	c10::SymNodeImpl::lt	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#lt	candidate
+10c5495491451c3dc331	c10::SymNodeImpl::maybe_as_int	std::optional<int64_t> ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#maybe_as_int	candidate
+cf0df036e25ab3ba527d	c10::SymNodeImpl::mod	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#mod	candidate
+bb812349e0649ba5ef5c	c10::SymNodeImpl::mul	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#mul	candidate
+cfeb31a582a6d1dafd37	c10::SymNodeImpl::ne	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#ne	candidate
+1cf5242207c4589b99d6	c10::SymNodeImpl::neg	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#neg	candidate
 887028c9fa5fe9a251d3	c10::SymNodeImpl::nested_int	std::optional<int64_t> ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#nested_int	candidate
 7adc9d588d89a909e068	c10::SymNodeImpl::nested_int_coeff	std::optional<int64_t> ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#nested_int_coeff	candidate
 7b6264cdc0ac5b5ea13f	c10::SymNodeImpl::operator<<	std::ostream &(std::ostream &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c1e6ad06064052c60125	c10::SymNodeImpl::pow	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-ebc764a748a8aca60152	c10::SymNodeImpl::pow_by_natural	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3ba1a9207571e5430f83	c10::SymNodeImpl::statically_known_true	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c1e6ad06064052c60125	c10::SymNodeImpl::pow	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#pow	candidate
+ebc764a748a8aca60152	c10::SymNodeImpl::pow_by_natural	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#pow_by_natural	candidate
+3ba1a9207571e5430f83	c10::SymNodeImpl::statically_known_true	bool (const char *, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#statically_known_true	candidate
 8fd10641daa7fc4d4cb8	c10::SymNodeImpl::str	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#str	candidate
-fff7b8cc464558014379	c10::SymNodeImpl::sub	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-dbf19027283aad3f7fa4	c10::SymNodeImpl::sym_and	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-421c3742bf86c4737c09	c10::SymNodeImpl::sym_float	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-693db1c6ffe1c6400485	c10::SymNodeImpl::sym_ite	SymNode (const SymNode &, const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-99bdf25e599a247d461e	c10::SymNodeImpl::sym_max	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c04677d732ef68cd791b	c10::SymNodeImpl::sym_min	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-12c90f0238d7177dcf1a	c10::SymNodeImpl::sym_not	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5119b62c2ea51ba25188	c10::SymNodeImpl::sym_or	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-366f8b94d3669ef834cd	c10::SymNodeImpl::truediv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-35acd884f49753ce6fe1	c10::SymNodeImpl::wrap_bool	SymNode (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-71c625b5137a452255eb	c10::SymNodeImpl::wrap_float	SymNode (double)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-cc62b02f52adf294d681	c10::SymNodeImpl::wrap_int	SymNode (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+fff7b8cc464558014379	c10::SymNodeImpl::sub	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sub	candidate
+dbf19027283aad3f7fa4	c10::SymNodeImpl::sym_and	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sym_and	candidate
+421c3742bf86c4737c09	c10::SymNodeImpl::sym_float	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sym_float	candidate
+693db1c6ffe1c6400485	c10::SymNodeImpl::sym_ite	SymNode (const SymNode &, const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sym_ite	candidate
+99bdf25e599a247d461e	c10::SymNodeImpl::sym_max	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sym_max	candidate
+c04677d732ef68cd791b	c10::SymNodeImpl::sym_min	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sym_min	candidate
+12c90f0238d7177dcf1a	c10::SymNodeImpl::sym_not	SymNode ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sym_not	candidate
+5119b62c2ea51ba25188	c10::SymNodeImpl::sym_or	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#sym_or	candidate
+366f8b94d3669ef834cd	c10::SymNodeImpl::truediv	SymNode (const SymNode &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#truediv	candidate
+35acd884f49753ce6fe1	c10::SymNodeImpl::wrap_bool	SymNode (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#wrap_bool	candidate
+71c625b5137a452255eb	c10::SymNodeImpl::wrap_float	SymNode (double)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#wrap_float	candidate
+cc62b02f52adf294d681	c10::SymNodeImpl::wrap_int	SymNode (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::SymNodeImpl#wrap_int	candidate
 4fcbdd2233f7e6419a18	c10::SymNodeImpl::~SymNodeImpl	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 fa0e9518312b2ab6feb5	c10::Symbol::Symbol	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 2950f98a8605bf237285	c10::Symbol::Symbol	void (unique_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -3617,8 +3617,8 @@ c6d5ee8e73c837ba8793	c10::value_or_else	T (std::optional<T> &&, F &&)	cpu,window
 0d346794cac6bee5cbf8	c10::warn	void (const Warning &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 ef4641e2d3b076a3eebb	c10::warnDeprecatedDataPtr	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 8c053459901fc82692a6	c10::weak_intrusive_ptr::_unsafe_get_target	TTarget *() const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8748a04fd419d16fc0a7	c10::weak_intrusive_ptr::expired	bool () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3bec086657e0bd2edd1d	c10::weak_intrusive_ptr::lock	intrusive_ptr<TTarget, NullType> () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+8748a04fd419d16fc0a7	c10::weak_intrusive_ptr::expired	bool () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::WeakStorage#expired	candidate
+3bec086657e0bd2edd1d	c10::weak_intrusive_ptr::lock	intrusive_ptr<TTarget, NullType> () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::WeakStorage#lock	candidate
 d116bf08864e76300207	c10::weak_intrusive_ptr::operator=	weak_intrusive_ptr<T, NullType> &(const intrusive_ptr<TTarget, NullType> &) & noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 70717ca5a930cede0338	c10::weak_intrusive_ptr::operator=	weak_intrusive_ptr<T, NullType> &(const weak_intrusive_ptr<From, NullType> &) & noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a3d102a36308c95ddaa0	c10::weak_intrusive_ptr::operator=	weak_intrusive_ptr<T, NullType> &(const weak_intrusive_ptr<T, NullType> &) & noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -3627,13 +3627,13 @@ a3d102a36308c95ddaa0	c10::weak_intrusive_ptr::operator=	weak_intrusive_ptr<T, Nu
 1c3eeb60dc0f3a43a5d8	c10::weak_intrusive_ptr::reclaim	weak_intrusive_ptr<T, NullType> (TTarget *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 cf9de8b81c6b6e02ac2e	c10::weak_intrusive_ptr::reclaim_copy	weak_intrusive_ptr<T, NullType> (TTarget *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 106036b40280d609993e	c10::weak_intrusive_ptr::release	TTarget *() noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b1a6868f85cc718a15f8	c10::weak_intrusive_ptr::reset	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-18b713ae13d9530c903f	c10::weak_intrusive_ptr::swap	void (weak_intrusive_ptr<T, NullType> &) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b20ad7132735a9e6a9d2	c10::weak_intrusive_ptr::use_count	uint32_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+b1a6868f85cc718a15f8	c10::weak_intrusive_ptr::reset	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::WeakStorage#reset	candidate
+18b713ae13d9530c903f	c10::weak_intrusive_ptr::swap	void (weak_intrusive_ptr<T, NullType> &) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::WeakStorage#swap	candidate
+b20ad7132735a9e6a9d2	c10::weak_intrusive_ptr::use_count	uint32_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::WeakStorage#use_count	candidate
 873f6a319aaf1312531b	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const intrusive_ptr<TTarget, NullType> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b38c840ff4cd9ebc6ff2	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<From, FromNullType> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 ec49ce11166b56c25c9f	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<T, NullType> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 0a065d88b80c7ee33da7	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<From, FromNullType> &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 e37eae3142e4df94568e	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<T, NullType> &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-e0f0684f3c08344ebfe6	c10::weak_intrusive_ptr::weak_use_count	uint32_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+e0f0684f3c08344ebfe6	c10::weak_intrusive_ptr::weak_use_count	uint32_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::C10::WeakStorage#weak_use_count	candidate
 647b9dc91c9f1265d4ec	c10::weak_intrusive_ptr::~weak_intrusive_ptr<T, NullType>	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped

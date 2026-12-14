@@ -508,3 +508,20 @@ przy życiu. Metody sizes i strides zwracają tablice liczb, a sym_sizes
 i sym_strides zachowują SymInt. Zbiór kluczy odczytasz przez key_set,
 np. `tensor.get_intrusive_ptr.key_set.has(:CPU)`. Operacje na DispatchKeySet
 tworzą nowe zbiory zgodnie z regułami c10 dla bitów urządzeń i funkcjonalności.
+
+### Wynik asynchroniczny i pamięć w 1.3
+
+```ruby
+core = RbTorchAI::C10
+result = core::Future.new(core::IntType.get)
+producer = Thread.new { result.mark_completed(core::IValue.new(17)) }
+result.wait_and_throw
+producer.value
+puts result.value.to_int # 17
+```
+
+Metoda `wait_and_throw` przekazuje błąd zapisany przez `set_error`.
+`Storage#get_weak_storage_impl` zwraca słabą referencję. Jej `lock`
+zwraca `nil` po wygaśnięciu. `IValue#deepcopy` przyjmuje opcjonalne urządzenie.
+W `TensorOptions` można usunąć ustawienia `layout`, `device`, `requires_grad`
+i `pinned_memory` przez przekazanie `nil`.

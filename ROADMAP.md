@@ -4686,7 +4686,7 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 [205 podstawowych mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
 Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
-[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 1003 kandydatów i 2635 sygnatur bez dopasowania.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 1111 kandydatów i 2527 sygnatur bez dopasowania.
 Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sygnatury typów i kolekcji](audit/value-types.tsv) oraz [82 sygnatury metadanych i kluczy](audit/tensor-impl.tsv), w tym jedną z ATen.
 
 - [x] Porównać 282 przeciążenia operatorów z wynikami C++ na CPU.
@@ -4697,6 +4697,8 @@ Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sy
 - [x] Dodać IValue dla skalarów, tensorów, urządzeń, strumieni, pamięci,
   generatorów i zagnieżdżonych Array, Hash oraz krotek.
 - [x] Dodać stałe węzły i nieregularne wymiary, opcjonalne tensory i format pamięci.
+- [x] Dodać [108 dopasowań](audit/lifetime.tsv) dla operacji symbolicznych, Future,
+  słabych referencji Storage i IValue, w tym deepcopy bez jawnej tablicy memoizacji.
 - [ ] Uzupełnić pozostałe implementacje SymNode, typy IValue, warianty
   TensorOptions i dowody zgodności na poziomie poszczególnych przeciążeń.
 

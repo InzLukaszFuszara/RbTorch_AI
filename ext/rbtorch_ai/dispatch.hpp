@@ -18,7 +18,16 @@ const std::pair<const char*, at::ScalarType> dtypes[] = {
     {"int64", at::kLong}, {"int32", at::kInt}, {"int16", at::kShort},
     {"int8", at::kChar}, {"uint8", at::kByte}, {"bool", at::kBool},
     {"bfloat16", at::kBFloat16}, {"complex64", at::kComplexFloat},
-    {"complex128", at::kComplexDouble}
+    {"complex128", at::kComplexDouble}, {"complex32", at::kComplexHalf},
+    {"uint16", at::kUInt16}, {"uint32", at::kUInt32}, {"uint64", at::kUInt64},
+    {"float8_e4m3fn", at::kFloat8_e4m3fn}, {"float8_e5m2", at::kFloat8_e5m2},
+    {"float8_e4m3fnuz", at::kFloat8_e4m3fnuz}, {"float8_e5m2fnuz", at::kFloat8_e5m2fnuz}
+};
+
+const std::pair<const char*, at::Layout> layouts[] = {
+    {"strided", at::kStrided}, {"sparse", at::kSparse}, {"sparse_csr", at::kSparseCsr},
+    {"sparse_csc", at::kSparseCsc}, {"sparse_bsr", at::kSparseBsr}, {"sparse_bsc", at::kSparseBsc},
+    {"mkldnn", at::kMkldnn}, {"jagged", at::kJagged}
 };
 
 std::string string_arg(VALUE value) {
@@ -28,6 +37,7 @@ std::string string_arg(VALUE value) {
 }
 
 Box nested_argument(VALUE, const c10::TypePtr&);
+namespace lifetime { VALUE wrap_future(const Box&); }
 VALUE unpack_sym_box(const Box&);
 VALUE unpack_stream_box(const Box&);
 Box unbox_symbolic(VALUE);
@@ -119,8 +129,7 @@ Box argument(VALUE value, const c10::TypePtr& type) {
             if (string_arg(value) == entry.first) return entry.second;
         break;
     case Kind::LayoutType:
-        if (string_arg(value) == "strided") return at::kStrided;
-        if (string_arg(value) == "sparse") return at::kSparse;
+        for (const auto& entry : layouts) if (string_arg(value) == entry.first) return entry.second;
         break;
     case Kind::MemoryFormatType: {
         auto format = string_arg(value);
@@ -136,6 +145,7 @@ Box argument(VALUE value, const c10::TypePtr& type) {
 }
 
 VALUE unpack(const Box& box) {
+    if (box.isFuture()) return lifetime::wrap_future(box);
     if (box.isSymInt() || box.isSymFloat() || box.isSymBool()) return unpack_sym_box(box);
     if (box.isNone()) return Qnil;
     if (box.isTensor()) {

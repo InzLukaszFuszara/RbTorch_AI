@@ -7,6 +7,7 @@ c10::Stream stream_value(VALUE);
 VALUE wrap_stream_as(c10::Stream, VALUE);
 extern VALUE device_class, scalar_class;
 bool reduced_number(VALUE, double&);
+namespace lifetime { bool future_box(VALUE, c10::IValue&); }
 namespace containers { bool native(VALUE, c10::IValue&); }
 
 namespace {
@@ -197,6 +198,7 @@ Box infer(VALUE obj) {
     if (holds<Value>(obj)) return Value::get(obj);
     Box container;
     if (containers::native(obj, container)) return container;
+    if (lifetime::future_box(obj, container)) return container;
     if (symbolic_value(obj)) return unbox_symbolic(obj);
     if (RB_TYPE_P(obj, T_ARRAY)) return sequence(obj, false);
     if (RB_TYPE_P(obj, T_HASH)) return dictionary(obj);
@@ -313,6 +315,8 @@ VALUE box_read(VALUE self) {
         return protect(convert);
     });
 }
+
+#include "sym_operations.inc"
 
 VALUE sym_new(VALUE klass, VALUE value) {
     return checked([&] {
@@ -508,6 +512,7 @@ void register_c10(VALUE, VALUE core) {
     sym_int = rb_define_class_under(core, "SymInt", rb_cObject);
     sym_float = rb_define_class_under(core, "SymFloat", rb_cObject);
     sym_bool = rb_define_class_under(core, "SymBool", rb_cObject);
+    register_sym_operations();
     for (auto ptr : {&ivalue, &stream, &sym_int, &sym_float, &sym_bool}) rb_global_variable(ptr);
     for (auto klass : {sym_int, sym_float, sym_bool}) {
         rb_undef_alloc_func(klass);
