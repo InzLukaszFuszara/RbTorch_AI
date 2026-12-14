@@ -1,0 +1,327 @@
+#include <ATen/core/dispatch/Dispatcher.h>
+#include "api.hpp"
+
+namespace rbtorch {
+namespace implementation { c10::DispatchKey key(VALUE); }
+namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
+namespace schemas {
+using namespace c10;
+using Name = OperatorName;
+using Schema = FunctionSchema;
+using Alias = AliasInfo;
+using Arg = Argument;
+using Sym = Symbol;
+// Re-resolve by name on every access. A library may unregister an operator.
+struct Lookup { Name name; };
+template<class T> VALUE klass;
+VALUE dispatcher, box;
+template<class T> T& get(VALUE obj) { return Owned<T>::get(obj); }
+template<class T> VALUE wrap(const T& item) { return Owned<T>::create(klass<T>, item); }
+VALUE flag(bool v) { return v ? Qtrue : Qfalse; }
+std::string text(VALUE v) {
+    auto s = string_arg(v);
+    TORCH_CHECK(s.find('\0') == std::string::npos, "Embedded NUL");
+    return s;
+}
+template<class Range> VALUE array(const Range& items) {
+    auto make = [] { return rb_ary_new(); };
+    VALUE result = protect(make);
+    for (const auto& item : items) {
+        VALUE obj = wrap(item);
+        auto push = [&] { return rb_ary_push(result, obj); };
+        protect(push);
+    }
+    return result;
+}
+std::vector<Arg> args(VALUE v) {
+    if (!RB_TYPE_P(v, T_ARRAY)) throw Mismatch{};
+    std::vector<Arg> out;
+    for (long i = 0; i < RARRAY_LEN(v); ++i) out.push_back(get<Arg>(rb_ary_entry(v, i)));
+    return out;
+}
+#define IS(name) (op == rb_intern(#name))
+VALUE symbol_factory(int argc, VALUE* argv, VALUE) {
+    ID op = rb_frame_this_func();
+    int count = IS(from_domain_and_unqual_string) ? 2 : 1;
+    rb_check_arity(argc, count, count);
+    return checked([&] {
+        auto s = text(argv[0]);
+        if (IS(from_qual_string)) return wrap(Sym::fromQualString(s));
+        if (IS(from_domain_and_unqual_string)) return wrap(Sym::fromDomainAndUnqualString(s, text(argv[1])));
+#define FACTORY(name) if (IS(name)) return wrap(Sym::name(s))
+        FACTORY(aten); FACTORY(prim); FACTORY(attr); FACTORY(scope); FACTORY(user);
+        FACTORY(onnx); FACTORY(cuda); FACTORY(caffe2); FACTORY(dimname);
+#undef FACTORY
+        throw Mismatch{};
+    });
+}
+VALUE symbol_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto s = get<Sym>(self);
+        ID op = rb_frame_this_func();
+        if (IS(ns)) return wrap(s.ns());
+        if (IS(to_i)) return UINT2NUM(static_cast<unsigned int>(s));
+        if (IS(domain_string)) return ruby_string(s.domainString());
+        if (IS(to_qual_string)) return ruby_string(s.toQualString());
+        if (IS(to_unqual_string)) return ruby_string(s.toUnqualString());
+        if (IS(to_display_string)) return ruby_string(s.toDisplayString());
+#define PRED(name) if (IS(name)) return flag(s.name())
+        PRED(is_aten); PRED(is_attr); PRED(is_cuda); PRED(is_prim); PRED(is_prims);
+        PRED(is_nvprims); PRED(is_onnx); PRED(is_user); PRED(is_caffe2); PRED(is_dimname);
+#undef PRED
+        throw Mismatch{};
+    });
+}
+VALUE alias_new(VALUE) { return checked([] { return wrap(Alias{}); }); }
+VALUE wildcard(VALUE) { return checked([] { return wrap(Alias::wildcardSet()); }); }
+VALUE alias_read(VALUE self) {
+    return checked([&] {
+        const auto& a = get<Alias>(self);
+        ID op = rb_frame_this_func();
+        if (IS(is_write)) return flag(a.isWrite());
+        if (IS(is_wildcard_before)) return flag(a.isWildcardBefore());
+        if (IS(is_wildcard_after)) return flag(a.isWildcardAfter());
+        if (IS(before_sets)) return array(a.beforeSets());
+        if (IS(after_sets)) return array(a.afterSets());
+        if (IS(contained_types)) return array(a.containedTypes());
+        TORCH_CHECK(a.beforeSets().size() == 1, "Expected one alias set");
+        return wrap(a.beforeSet());
+    });
+}
+VALUE alias_write(VALUE self, VALUE value) {
+    rb_check_frozen(self);
+    return checked([&] {
+        auto& a = get<Alias>(self);
+        ID op = rb_frame_this_func();
+        if (IS(set_is_write)) a.setIsWrite(boolean(value));
+        else if (IS(add_before_set)) a.addBeforeSet(get<Sym>(value));
+        else if (IS(add_after_set)) a.addAfterSet(get<Sym>(value));
+        else a.addContainedType(get<Alias>(value));
+        return Qnil;
+    });
+}
+VALUE arg_new(int argc, VALUE* argv, VALUE) {
+    rb_check_arity(argc, 1, 6);
+    return checked([&] {
+        if (argc == 1) return wrap(get<Arg>(argv[0]));
+        std::optional<int32_t> size;
+        std::optional<IValue> initial;
+        std::optional<Alias> alias;
+        if (argc >= 3 && !NIL_P(argv[2])) {
+            auto n = integer(argv[2]);
+            TORCH_CHECK(n >= 0 && n <= INT32_MAX, "Invalid argument size");
+            size = static_cast<int32_t>(n);
+        }
+        if (argc >= 4 && !NIL_P(argv[3])) initial = get<IValue>(argv[3]);
+        if (argc == 6 && !NIL_P(argv[5])) alias = get<Alias>(argv[5]);
+        return wrap(Arg(text(argv[0]), get<TypePtr>(argv[1]), size, initial,
+                        argc >= 5 && boolean(argv[4]), alias));
+    });
+}
+VALUE arg_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto& a = get<Arg>(self);
+        ID op = rb_frame_this_func();
+        if (IS(name)) return ruby_string(a.name());
+        if (IS(n)) return a.N() ? INT2NUM(*a.N()) : Qnil;
+        if (IS(type)) return value_types::wrap_type(a.type());
+        if (IS(real_type)) return value_types::wrap_type(a.real_type());
+        if (IS(kwarg_only)) return flag(a.kwarg_only());
+        if (IS(is_out)) return flag(a.is_out());
+        if (IS(is_inferred_type)) return flag(a.is_inferred_type());
+        if (IS(alias_info)) return a.alias_info() ? wrap(*a.alias_info()) : Qnil;
+        return a.default_value() ? Owned<IValue>::create(box, *a.default_value()) : Qnil;
+    });
+}
+VALUE arg_compare(VALUE self, VALUE other) {
+    return checked([&] {
+        auto& a = get<Arg>(self);
+        ID op = rb_frame_this_func();
+        if (IS(clone_with_type)) return wrap(a.cloneWithType(get<TypePtr>(other)));
+        if (IS(format_type_mismatch_msg)) return ruby_string(a.formatTypeMismatchMsg(text(other)));
+        if (IS(is_backward_compatible_with)) return flag(a.isBackwardCompatibleWith(get<Arg>(other), nullptr));
+        return flag(a.isForwardCompatibleWith(get<Arg>(other), nullptr));
+    });
+}
+VALUE name_new(VALUE, VALUE name, VALUE overload) {
+    return checked([&] { return wrap(Name(text(name), text(overload))); });
+}
+template<class T> VALUE ns_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        auto ns = get<T>(self).getNamespace();
+        return ns ? ruby_string(std::string(*ns)) : Qnil;
+    });
+}
+template<class T> VALUE ns_write(VALUE self, VALUE name) {
+    rb_check_frozen(self);
+    return checked([&] { return flag(get<T>(self).setNamespaceIfNotSet(text(name).c_str())); });
+}
+VALUE schema_new(int argc, VALUE* argv, VALUE) {
+    rb_check_arity(argc, 4, 6);
+    return checked([&] {
+        bool vararg = argc > 4 && boolean(argv[4]), varret = argc > 5 && boolean(argv[5]);
+        auto make = [&](auto name) {
+            return wrap(Schema(name, text(argv[1]), args(argv[2]), args(argv[3]), vararg, varret));
+        };
+        if (rb_typeddata_is_kind_of(argv[0], &Owned<Sym>::type)) return make(get<Sym>(argv[0]));
+        return make(text(argv[0]));
+    });
+}
+VALUE schema_read(VALUE self) {
+    return checked([&] {
+        auto& s = get<Schema>(self);
+        ID op = rb_frame_this_func();
+        if (IS(name)) return ruby_string(s.name());
+        if (IS(overload_name)) return ruby_string(s.overload_name());
+        if (IS(operator_name)) return wrap(s.operator_name());
+        if (IS(is_vararg)) return flag(s.is_vararg());
+        if (IS(is_varret)) return flag(s.is_varret());
+        if (IS(has_any_alias_info)) return flag(s.hasAnyAliasInfo());
+        if (IS(is_default_alias_analysis_kind)) return flag(s.isDefaultAliasAnalysisKind());
+        return array(IS(arguments) ? s.arguments() : s.returns());
+    });
+}
+VALUE schema_query(int argc, VALUE* argv, VALUE self) {
+    ID op = rb_frame_this_func();
+    int count = IS(clone_with_name) || IS(is_subtype_of) ? 2 : 1;
+    rb_check_arity(argc, IS(is_mutable) ? 0 : count, count);
+    return checked([&]() -> VALUE {
+        auto& s = get<Schema>(self);
+        if (!argc) return flag(s.is_mutable());
+        VALUE v = argv[0];
+        if (IS(is_mutable)) return flag(s.is_mutable(text(v)));
+        if (IS(argument_index_with_name)) {
+            auto index = s.argumentIndexWithName(text(v));
+            return index ? INT2NUM(*index) : Qnil;
+        }
+        if (IS(clone_with_name)) return wrap(s.cloneWithName(text(v), text(argv[1])));
+        if (IS(clone_with_arguments)) return wrap(s.cloneWithArguments(args(v)));
+        if (IS(clone_with_returns)) return wrap(s.cloneWithReturns(args(v)));
+        if (IS(clone_with_real_types)) return wrap(s.cloneWithRealTypes(boolean(v)));
+        auto& other = get<Schema>(v);
+        if (IS(is_backward_compatible_with)) return flag(s.isBackwardCompatibleWith(other));
+        if (IS(is_subtype_of)) return flag(s.isSubtypeOf(other, boolean(argv[1])));
+        std::ostringstream reason;
+        return flag(s.isForwardCompatibleWith(other, reason));
+    });
+}
+Dispatcher& instance() { return Dispatcher::singleton(); }
+VALUE singleton(VALUE) { return dispatcher; }
+VALUE names(VALUE) { return checked([] { return array(instance().getAllOpNames()); }); }
+VALUE lookup(VALUE, VALUE name) {
+    return checked([&]() -> VALUE {
+        auto& n = get<Name>(name);
+        ID op = rb_frame_this_func();
+        auto h = IS(find_op) ? instance().findOp(n) : instance().findSchema(n);
+        return h ? wrap(Lookup{h->operator_name()}) : Qnil;
+    });
+}
+VALUE lookup_strict(VALUE, VALUE name, VALUE overload) {
+    return checked([&] {
+        auto h = instance().findSchemaOrThrow(text(name).c_str(), text(overload).c_str());
+        return wrap(Lookup{h.operator_name()});
+    });
+}
+VALUE dispatch_query(VALUE, VALUE value) {
+    return checked([&] {
+        ID op = rb_frame_this_func();
+        if (IS(get_registrations_for_dispatch_key) && NIL_P(value))
+            return array(instance().getRegistrationsForDispatchKey(std::nullopt));
+        auto k = implementation::key(value);
+        if (IS(has_backend_fallback_for_dispatch_key)) return flag(instance().hasBackendFallbackForDispatchKey(k));
+        if (IS(get_all_op_names_for_dispatch_key)) return array(instance().getAllOpNamesForDispatchKey(k));
+        return array(instance().getRegistrationsForDispatchKey(k));
+    });
+}
+OperatorHandle resolve(VALUE self) {
+    auto h = instance().findOp(get<Lookup>(self).name);
+    TORCH_CHECK(h, "Operator is no longer registered");
+    return *h;
+}
+VALUE handle_read(VALUE self) {
+    return checked([&] {
+        auto h = resolve(self);
+        ID op = rb_frame_this_func();
+        if (IS(operator_name)) return wrap(h.operator_name());
+        if (IS(has_schema)) return flag(h.hasSchema());
+        if (IS(dump_state)) return ruby_string(h.dumpState());
+        if (IS(dump_computed_table)) return ruby_string(h.dumpComputedTable());
+        TORCH_CHECK(h.hasSchema(), "Missing operator schema");
+        if (IS(debug)) return ruby_string(h.debug());
+        return wrap(h.schema());
+    });
+}
+VALUE handle_query(VALUE self, VALUE arg) {
+    return checked([&] {
+        ID op = rb_frame_this_func();
+        auto h = resolve(self);
+        if (IS(has_kernel_for_any_dispatch_key)) return flag(h.hasKernelForAnyDispatchKey(get<DispatchKeySet>(arg)));
+        auto k = implementation::key(arg);
+        if (IS(has_kernel_for_dispatch_key)) return flag(h.hasKernelForDispatchKey(k));
+        if (IS(has_computed_kernel_for_dispatch_key)) return flag(h.hasComputedKernelForDispatchKey(k));
+        TORCH_CHECK(h.hasKernelForDispatchKey(k), "No kernel for dispatch key");
+        return flag(h.isKernelFallthroughKernel(k));
+    });
+}
+#undef IS
+template<class T> void define(VALUE core, const char* name) {
+    klass<T> = rb_define_class_under(core, name, rb_cObject);
+    rb_global_variable(&klass<T>);
+    rb_undef_alloc_func(klass<T>);
+}
+void register_all(VALUE core) {
+    box = rb_const_get(core, rb_intern("IValue"));
+    rb_global_variable(&box);
+    define<Sym>(core, "Symbol");
+    define<Alias>(core, "AliasInfo");
+    define<Arg>(core, "Argument");
+    define<Schema>(core, "FunctionSchema");
+    define<Name>(core, "OperatorName");
+    define<Lookup>(core, "OperatorHandle");
+    klass<Dispatcher> = rb_define_class_under(core, "Dispatcher", rb_cObject);
+    rb_global_variable(&klass<Dispatcher>);
+    dispatcher = rb_obj_freeze(rb_obj_alloc(klass<Dispatcher>));
+    rb_global_variable(&dispatcher);
+    rb_undef_alloc_func(klass<Dispatcher>);
+#define GROUP(T, fn, arity, ...) for (auto name : {__VA_ARGS__}) rb_define_method(klass<T>, name, RUBY_METHOD_FUNC(fn), arity)
+#define STATIC(T, fn, arity, ...) for (auto name : {__VA_ARGS__}) rb_define_singleton_method(klass<T>, name, RUBY_METHOD_FUNC(fn), arity)
+    STATIC(Sym, symbol_factory, -1, "from_qual_string", "from_domain_and_unqual_string", "aten", "prim", "attr",
+           "scope", "user", "onnx", "cuda", "caffe2", "dimname");
+    GROUP(Sym, symbol_read, 0, "ns", "to_i", "domain_string", "to_qual_string", "to_unqual_string",
+          "to_display_string", "is_aten", "is_attr", "is_cuda", "is_prim", "is_prims", "is_nvprims",
+          "is_onnx", "is_user", "is_caffe2", "is_dimname");
+    STATIC(Alias, alias_new, 0, "new");
+    STATIC(Alias, wildcard, 0, "wildcard_set");
+    GROUP(Alias, alias_read, 0, "is_write", "is_wildcard_before", "is_wildcard_after", "before_sets",
+          "after_sets", "contained_types", "before_set");
+    GROUP(Alias, alias_write, 1, "set_is_write", "add_before_set", "add_after_set", "add_contained_type");
+    STATIC(Arg, arg_new, -1, "new");
+    GROUP(Arg, arg_read, 0, "name", "n", "type", "real_type", "kwarg_only", "is_out", "is_inferred_type",
+          "alias_info", "default_value");
+    GROUP(Arg, arg_compare, 1, "clone_with_type", "format_type_mismatch_msg", "is_backward_compatible_with",
+          "is_forward_compatible_with");
+    STATIC(Name, name_new, 2, "new");
+    GROUP(Name, ns_read<Name>, 0, "get_namespace");
+    GROUP(Name, ns_write<Name>, 1, "set_namespace_if_not_set");
+    STATIC(Schema, schema_new, -1, "new");
+    GROUP(Schema, ns_read<Schema>, 0, "get_namespace");
+    GROUP(Schema, ns_write<Schema>, 1, "set_namespace_if_not_set");
+    GROUP(Schema, schema_read, 0, "name", "overload_name", "operator_name", "is_vararg", "is_varret",
+          "has_any_alias_info", "is_default_alias_analysis_kind", "arguments", "returns");
+    GROUP(Schema, schema_query, -1, "is_mutable", "argument_index_with_name", "clone_with_name", "clone_with_arguments",
+          "clone_with_returns", "clone_with_real_types", "is_backward_compatible_with", "is_forward_compatible_with",
+          "is_subtype_of");
+    STATIC(Dispatcher, singleton, 0, "singleton");
+    GROUP(Dispatcher, names, 0, "get_all_op_names");
+    GROUP(Dispatcher, lookup, 1, "find_op", "find_schema");
+    GROUP(Dispatcher, lookup_strict, 2, "find_schema_or_throw");
+    GROUP(Dispatcher, dispatch_query, 1, "get_registrations_for_dispatch_key", "has_backend_fallback_for_dispatch_key",
+          "get_all_op_names_for_dispatch_key");
+    GROUP(Lookup, handle_read, 0, "operator_name", "has_schema", "dump_state", "dump_computed_table", "debug", "schema");
+    GROUP(Lookup, handle_query, 1, "has_kernel_for_any_dispatch_key", "has_kernel_for_dispatch_key",
+          "has_computed_kernel_for_dispatch_key", "is_kernel_fallthrough_kernel");
+#undef GROUP
+#undef STATIC
+}
+}
+}

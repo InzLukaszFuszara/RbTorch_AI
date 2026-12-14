@@ -7,12 +7,18 @@ c10::Stream stream_value(VALUE);
 VALUE wrap_stream_as(c10::Stream, VALUE);
 extern VALUE device_class, scalar_class;
 bool reduced_number(VALUE, double&);
+namespace numbers { void check_range(ID, int64_t, int64_t); }
 namespace lifetime { bool future_box(VALUE, c10::IValue&); }
 namespace containers { bool native(VALUE, c10::IValue&); }
 
 namespace {
 using Box = c10::IValue;
 using Value = Owned<Box>;
+using Elements = Owned<c10::ivalue::TupleElements>;
+using Text = Owned<c10::intrusive_ptr<c10::ivalue::ConstantString>>;
+VALUE elements_class, text_class;
+
+
 using Int = Owned<c10::SymInt>;
 using Float = Owned<c10::SymFloat>;
 using Bool = Owned<c10::SymBool>;
@@ -196,6 +202,7 @@ Box infer(VALUE obj) {
     Depth depth;
     if (NIL_P(obj)) return {};
     if (holds<Value>(obj)) return Value::get(obj);
+    if (holds<Text>(obj)) return Text::get(obj);
     Box container;
     if (containers::native(obj, container)) return container;
     if (lifetime::future_box(obj, container)) return container;
@@ -215,13 +222,140 @@ Box infer(VALUE obj) {
     throw Mismatch{};
 }
 
+VALUE string_create(VALUE klass, VALUE value) {
+    return checked([&] {
+        return Text::create(klass, c10::ivalue::ConstantString::create(string_arg(value)));
+    });
+}
+
+VALUE string_read(VALUE self) {
+    return checked([&] {
+        auto& value = Text::get(self);
+        if (rb_frame_this_func() == rb_intern("string_view"))
+            return ruby_string(std::string(value->string_view()));
+        return ruby_string(value->string());
+    });
+}
+
+VALUE elements_new(int argc, VALUE* argv, VALUE klass) {
+    rb_check_arity(argc, 0, 3);
+    return checked([&] {
+        if (!argc) return Elements::create(klass);
+        if (argc == 1) {
+            if (holds<Elements>(argv[0])) return Elements::create(klass, Elements::get(argv[0]));
+            if (RB_TYPE_P(argv[0], T_ARRAY))
+                return Elements::create(klass, sequence(argv[0], true).toTupleRef().elements().vec());
+            return Elements::create(klass, infer(argv[0]));
+        }
+        if (argc == 2) return Elements::create(klass, infer(argv[0]), infer(argv[1]));
+        return Elements::create(klass, infer(argv[0]), infer(argv[1]), infer(argv[2]));
+    });
+}
+
+template<class Items> VALUE boxed_array(const Items& items) {
+    auto make = [] { return rb_ary_new(); };
+    VALUE result = protect(make);
+    for (const auto& item : items) {
+        VALUE value = Value::create(ivalue, item);
+        auto push = [&] { return rb_ary_push(result, value); };
+        protect(push);
+    }
+    return result;
+}
+
+VALUE elements_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& items = Elements::get(self);
+        auto op = rb_frame_this_func();
+        if (op == rb_intern("size")) return SIZET2NUM(items.size());
+        if (op == rb_intern("empty")) return truth(items.empty());
+        if (op == rb_intern("vec")) return boxed_array(items.vec());
+        if (op == rb_intern("hash")) return SIZET2NUM(c10::ivalue::TupleElements::hash(items));
+        TORCH_CHECK(!items.empty(), "Empty TupleElements");
+        return Value::create(ivalue, items.back());
+    });
+}
+
+VALUE elements_at(VALUE self, VALUE index) {
+    return checked([&] {
+        auto& items = Elements::get(self);
+        auto i = integer(index);
+        TORCH_CHECK(i >= 0 && static_cast<size_t>(i) < items.size(), "Invalid tuple position");
+        return Value::create(ivalue, items.at(i));
+    });
+}
+
+VALUE elements_set(VALUE self, VALUE array) {
+    rb_check_frozen(self);
+    return checked([&] {
+        Elements::get(self).setContents(sequence(array, true).toTupleRef().elements().vec());
+        return Qnil;
+    });
+}
+
+VALUE tuple_named(VALUE, VALUE items, VALUE type) {
+    return checked([&] {
+        auto schema = Owned<c10::TypePtr>::get(type)->cast<c10::TupleType>();
+        if (!schema) throw Mismatch{};
+        if (!holds<Elements>(items)) return Value::create(ivalue, sequence(items, true, schema));
+        const auto& values = Elements::get(items);
+        if (values.size() != schema->elements().size()) throw Mismatch{};
+        for (size_t i = 0; i < values.size(); ++i)
+            if (!values.at(i).type()->isSubtypeOf(*schema->elements()[i])) throw Mismatch{};
+        return Value::create(ivalue, c10::ivalue::Tuple::createNamed(values, schema));
+    });
+}
+
+VALUE box_extra(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& v = Value::get(self);
+        ID op = rb_frame_this_func();
+        if (op == rb_intern("repr")) {
+            std::ostringstream stream;
+            v.repr(stream, [](std::ostream&, const Box&) { return false; });
+            return ruby_string(stream.str());
+        }
+        if (op == rb_intern("get_sub_values")) {
+            Box::HashAliasedIValues result;
+            v.getSubValues(result);
+            return boxed_array(result);
+        }
+        if (!v.isTuple()) throw Mismatch{};
+        if (op == rb_intern("elements")) return Elements::create(elements_class, v.toTupleRef().elements());
+        return SIZET2NUM(v.toTupleRef().size());
+    });
+}
+
+VALUE uninitialized(VALUE klass) {
+    return checked([&] { return Value::create(klass, Box::uninitialized()); });
+}
+
+VALUE sym_update(VALUE self, VALUE other) {
+    rb_check_frozen(self);
+    return checked([&] {
+        auto& a = Int::get(self);
+        auto b = Int::get(other);
+        auto x = a.maybe_as_int(), y = b.maybe_as_int();
+        ID op = rb_frame_this_func();
+        bool add = op == rb_intern("add!"), mul = op == rb_intern("mul!");
+        if (x && y) numbers::check_range(rb_intern(add ? "+" : mul ? "*" : "/"), *x, *y);
+        if (add) a += b;
+        else if (mul) a *= b;
+        else a /= b;
+        return Qnil;
+    });
+}
+
 VALUE box_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 0, 1);
     return checked([&] { return Value::create(klass, argc ? infer(argv[0]) : Box{}); });
 }
 
 VALUE tuple_create(VALUE, VALUE items) {
-    return checked([&] { return Value::create(ivalue, sequence(items, true)); });
+    return checked([&] {
+        if (holds<Elements>(items)) return Value::create(ivalue, c10::ivalue::Tuple::create(Elements::get(items)));
+        return Value::create(ivalue, sequence(items, true));
+    });
 }
 
 VALUE box_compare(VALUE self, VALUE other) {
@@ -513,6 +647,27 @@ void register_c10(VALUE, VALUE core) {
     sym_float = rb_define_class_under(core, "SymFloat", rb_cObject);
     sym_bool = rb_define_class_under(core, "SymBool", rb_cObject);
     register_sym_operations();
+    for (auto name : {"add!", "mul!", "div!"})
+        rb_define_method(sym_int, name, RUBY_METHOD_FUNC(sym_update), 1);
+    elements_class = rb_define_class_under(core, "TupleElements", rb_cObject);
+    text_class = rb_define_class_under(core, "ConstantString", rb_cObject);
+    for (auto ptr : {&elements_class, &text_class}) {
+        rb_global_variable(ptr);
+        rb_undef_alloc_func(*ptr);
+    }
+    rb_define_singleton_method(text_class, "create", RUBY_METHOD_FUNC(string_create), 1);
+    for (auto name : {"string", "string_view", "to_s"})
+        rb_define_method(text_class, name, RUBY_METHOD_FUNC(string_read), 0);
+    rb_define_singleton_method(elements_class, "new", RUBY_METHOD_FUNC(elements_new), -1);
+    for (auto name : {"size", "empty", "vec", "back", "hash"})
+        rb_define_method(elements_class, name, RUBY_METHOD_FUNC(elements_read), 0);
+    for (auto name : {"at", "[]"})
+        rb_define_method(elements_class, name, RUBY_METHOD_FUNC(elements_at), 1);
+    rb_define_method(elements_class, "set_contents", RUBY_METHOD_FUNC(elements_set), 1);
+    rb_define_singleton_method(tuple, "create_named", RUBY_METHOD_FUNC(tuple_named), 2);
+    rb_define_singleton_method(ivalue, "uninitialized", RUBY_METHOD_FUNC(uninitialized), 0);
+    for (auto name : {"get_sub_values", "repr", "elements", "tuple_size"})
+        rb_define_method(ivalue, name, RUBY_METHOD_FUNC(box_extra), 0);
     for (auto ptr : {&ivalue, &stream, &sym_int, &sym_float, &sym_bool}) rb_global_variable(ptr);
     for (auto klass : {sym_int, sym_float, sym_bool}) {
         rb_undef_alloc_func(klass);

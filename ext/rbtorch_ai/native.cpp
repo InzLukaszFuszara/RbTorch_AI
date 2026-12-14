@@ -13,6 +13,7 @@ namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
 void register_c10(VALUE, VALUE);
+namespace schemas { void register_all(VALUE); }
 namespace lifetime { void register_all(VALUE); }
 namespace numbers { void register_all(VALUE); }
 namespace value_types { void register_all(VALUE); }
@@ -70,6 +71,35 @@ c10::Device& device_ref(VALUE obj);
 #include "guards.hpp"
 #include "functional.hpp"
 
+VALUE enum_value(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& v = Owned<c10::IValue>::get(self);
+        if (!v.isInt()) throw Mismatch{};
+        ID op = rb_frame_this_func();
+        auto n = v.toInt();
+        TORCH_CHECK(n >= 0 && n <= INT8_MAX, "Invalid enum value");
+        if (op == rb_intern("to_layout")) {
+            for (auto entry : layouts)
+                if (entry.second == v.toLayout()) return ID2SYM(rb_intern(entry.first));
+        } else if (op == rb_intern("to_scalar_type")) {
+            for (auto entry : dtypes)
+                if (entry.second == v.toScalarType()) return ID2SYM(rb_intern(entry.first));
+        } else if (op == rb_intern("to_q_scheme")) {
+            TORCH_CHECK(n < c10::COMPILE_TIME_NUM_QSCHEMES, "Invalid quantization scheme");
+            return ID2SYM(rb_intern(c10::toString(v.toQScheme()).c_str()));
+        } else {
+            switch (v.toMemoryFormat()) {
+                case at::MemoryFormat::Contiguous: return ID2SYM(rb_intern("contiguous"));
+                case at::MemoryFormat::Preserve: return ID2SYM(rb_intern("preserve"));
+                case at::MemoryFormat::ChannelsLast: return ID2SYM(rb_intern("channels_last"));
+                case at::MemoryFormat::ChannelsLast3d: return ID2SYM(rb_intern("channels_last_3d"));
+                default: break;
+            }
+        }
+        TORCH_CHECK(false, "Unsupported enum value");
+    });
+}
+
 VALUE sizes(VALUE self) {
     auto& input = tensor(self);
     return checked([&] {
@@ -123,6 +153,9 @@ extern "C" void Init_native() {
     register_c10(mod, core);
     numbers::register_all(core);
     lifetime::register_all(core);
+    schemas::register_all(core);
+    for (auto name : {"to_layout", "to_scalar_type", "to_memory_format", "to_q_scheme"})
+        rb_define_method(rb_const_get(core, rb_intern("IValue")), name, RUBY_METHOD_FUNC(enum_value), 0);
     value_types::register_all(core);
     containers::register_all(core);
     implementation::register_all(core, tensor_class);

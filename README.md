@@ -525,3 +525,31 @@ Metoda `wait_and_throw` przekazuje błąd zapisany przez `set_error`.
 zwraca `nil` po wygaśnięciu. `IValue#deepcopy` przyjmuje opcjonalne urządzenie.
 W `TensorOptions` można usunąć ustawienia `layout`, `device`, `requires_grad`
 i `pinned_memory` przez przekazanie `nil`.
+
+### Schemat operatora i krotki
+
+```ruby
+core = RbTorchAI::C10
+registry = core::Dispatcher.singleton
+handle = registry.find_schema_or_throw('aten::add', 'Tensor')
+schema = handle.schema
+schema.arguments.map(&:name) # ["self", "other", "alpha"]
+schema.arguments.last.default_value.to_int # 1
+
+items = core::TupleElements.new(7, true)
+type = core::TupleType.create([core::IntType.get, core::BoolType.get])
+tuple = core::Tuple.create_named(items, type)
+tuple.elements[0].to_int # 7
+```
+
+`find_schema` przyjmuje `OperatorName.new(nazwa, przeciążenie)` i zwraca
+`nil`, gdy nie ma wpisu. `OperatorHandle` wyszukuje operator ponownie przy
+odczycie, więc po ponownej rejestracji może wskazywać nową implementację.
+`schema`, `arguments` i `alias_info` zwracają kopie. Elementy krotki
+zachowują współdzielone uchwyty do tensorów i kontenerów.
+
+`List#insert`, `emplace` i `erase` przyjmują oraz zwracają indeksy.
+`erase(first, last)` pomija pozycję last. `extract` pozostawia element
+domyślny. Przy powiększaniu listy przez `resize` bez wypełnienia oraz
+przy `extract` obsługiwane są liczby całkowite, rzeczywiste i zespolone,
+wartości logiczne, napisy oraz typy dopuszczające None.

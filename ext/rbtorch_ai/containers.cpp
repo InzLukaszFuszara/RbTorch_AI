@@ -33,7 +33,11 @@ VALUE read_box(const Box& box) {
 // Intrusive references cannot collect cycles. Reject back edges before mutation.
 void reject_cycle(const Box& root, const Box& item, unsigned depth = 0) {
     TORCH_CHECK(depth < 64, "Excessive container nesting");
-    if (item.isList()) {
+    if (item.isFuture()) {
+        auto f = item.toFuture();
+        TORCH_CHECK(!root.isFuture() || root.toFuture() != f, "Cyclic future");
+        if (f->hasValue()) reject_cycle(root, f->constValue(), depth + 1);
+    } else if (item.isList()) {
         TORCH_CHECK(!root.isAliasOf(item), "Cyclic list");
         for (const auto& v : item.toListRef()) reject_cycle(root, v, depth + 1);
     } else if (item.isGenericDict()) {
@@ -90,15 +94,62 @@ VALUE list_is(VALUE self, VALUE other) {
     return checked([&] { return List::get(self).is(List::get(other)) ? Qtrue : Qfalse; });
 }
 
+// GenericList stores IValues. Reproduce T{} for concrete primitive lists.
+Box default_element(const c10::TypePtr& type) {
+    using Kind = c10::TypeKind;
+    switch (type->kind()) {
+        case Kind::IntType: return int64_t{0};
+        case Kind::FloatType: return 0.0;
+        case Kind::BoolType: return false;
+        case Kind::StringType: return std::string{};
+        case Kind::ComplexType: return c10::complex<double>{};
+        default:
+            if (c10::NoneType::get()->isSubtypeOf(*type)) return Box{};
+            throw Mismatch{};
+    }
+}
+
+VALUE list_position(int argc, VALUE* argv, VALUE self) {
+    rb_check_frozen(self);
+    ID op = rb_frame_this_func();
+    bool erase = op == rb_intern("erase"), extract = op == rb_intern("extract");
+    rb_check_arity(argc, erase || extract ? 1 : 2, extract ? 1 : 2);
+    return checked([&]() -> VALUE {
+        auto& list = List::get(self);
+        size_t i = count(argv[0]);
+        TORCH_CHECK(i <= list.size(), "Invalid list position");
+        if (erase) {
+            auto end = argc == 2 ? count(argv[1]) : i + 1;
+            TORCH_CHECK(i <= end && end <= list.size(), "Invalid erase range");
+            list.erase(list.begin() + i, list.begin() + end);
+        } else if (extract) {
+            TORCH_CHECK(i < list.size(), "Invalid extraction index");
+            Box replacement = default_element(list.elementType());
+            Box value = list.extract(i);
+            list.set(i, std::move(replacement));
+            return read_box(value);
+        } else {
+            auto v = convert(list, argv[1], list.elementType());
+            if (op == rb_intern("emplace")) list.emplace(list.begin() + i, std::move(v));
+            else list.insert(list.begin() + i, std::move(v));
+        }
+        return SIZET2NUM(i);
+    });
+}
+
 VALUE list_write(int argc, VALUE* argv, VALUE self) {
     rb_check_frozen(self);
     ID op = rb_frame_this_func();
     int required = op == rb_intern("clear") || op == rb_intern("pop_back") ? 0 :
                    op == rb_intern("set") || op == rb_intern("resize") ? 2 : 1;
-    rb_check_arity(argc, required, required);
+    rb_check_arity(argc, op == rb_intern("resize") ? 1 : required, required);
     return checked([&] {
         auto& list = List::get(self);
-        if (op == rb_intern("clear")) list.clear();
+        if (op == rb_intern("resize") && argc == 1) {
+            size_t n = count(argv[0]);
+            if (n <= list.size()) list.resize(n);
+            else list.resize(n, default_element(list.elementType()));
+        } else if (op == rb_intern("clear")) list.clear();
         else if (op == rb_intern("pop_back")) {
             TORCH_CHECK(!list.empty(), "Empty list");
             list.pop_back();
@@ -116,7 +167,8 @@ VALUE list_write(int argc, VALUE* argv, VALUE self) {
                 auto i = count(argv[0]);
                 TORCH_CHECK(i < list.size(), "List index out of bounds");
                 list.set(i, std::move(v));
-            } else list.push_back(std::move(v));
+            } else if (op == rb_intern("emplace_back")) list.emplace_back(std::move(v));
+            else list.push_back(std::move(v));
         }
         return Qnil;
     });
@@ -206,7 +258,9 @@ void register_all(VALUE core) {
     for (auto name : {"get", "[]"}) rb_define_method(list_class, name, RUBY_METHOD_FUNC(list_get), 1);
     for (auto name : {"size", "empty", "copy", "use_count", "element_type", "vec"})
         rb_define_method(list_class, name, RUBY_METHOD_FUNC(list_read), 0);
-    for (auto name : {"clear", "pop_back", "reserve", "append", "set", "resize", "push_back"})
+    for (auto name : {"insert", "emplace", "erase", "extract"})
+        rb_define_method(list_class, name, RUBY_METHOD_FUNC(list_position), -1);
+    for (auto name : {"emplace_back", "clear", "pop_back", "reserve", "append", "set", "resize", "push_back"})
         rb_define_method(list_class, name, RUBY_METHOD_FUNC(list_write), -1);
     rb_define_singleton_method(dict_class, "new", RUBY_METHOD_FUNC(dict_new), -1);
     for (auto name : {"size", "empty", "copy", "key_type", "value_type"})

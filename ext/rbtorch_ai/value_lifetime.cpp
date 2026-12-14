@@ -4,6 +4,7 @@ namespace rbtorch {
 extern VALUE storage_class;
 namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
 
+namespace containers { void reject_cycle(const c10::IValue&, const c10::IValue&, unsigned); }
 namespace lifetime {
 using Box = c10::IValue;
 using Value = Owned<Box>;
@@ -148,7 +149,7 @@ VALUE future_complete(int argc, VALUE* argv, VALUE self) {
         TORCH_CHECK(!f->completed(), "Future already completed");
         Box value = argc ? Value::get(argv[0]) : Box{};
         if (!value.type()->isSubtypeOf(*f->elementType())) throw Mismatch{};
-        TORCH_CHECK(!value.isFuture() || value.toFuture() != f, "Self-referential future");
+        containers::reject_cycle(Box(f), value, 0);
         f->markCompleted(std::move(value));
         return Qnil;
     });

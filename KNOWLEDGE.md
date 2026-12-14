@@ -41,3 +41,6 @@
 * Dla operacji symbolicznych i własności pamięci generuj RDoc i audit/lifetime.tsv przez python3 -B tools/c10_lifetime.py, następnie python3 tools/c10_coverage.py. Dopasowanie sygnatury oznacza kandydata. Sprawdzaj oddzielnie opcjonalne argumenty i implementacje węzłów.
 * Przy oczekiwaniu na Future pozwól na pracę producenta w innym wątku Ruby. Słaby uchwyt Storage może wygasnąć. Wynik lock sprawdzaj przed użyciem.
 * Dla konstruktorów przypisuj identyfikatory konkretnych przeciążeń w audit/constructors.tsv po sprawdzeniu istniejących tabel. Nie przypisuj interfejsowi Ruby wszystkich wariantów wskaźnikowych.
+* Rejestruj metody schematów grupami w registry.cpp. Po zmianach uruchom generatory tools/c10_registry.py i tools/c10_tuple.py dla odpowiednich tabel, następnie tools/c10_coverage.py. Weryfikuj zachowanie oddzielnie od mapowań.
+* OperatorHandle przechowuje nazwę i przeciążenie. Ponawiaj wyszukanie przed użyciem, bo wyrejestrowanie operatora unieważnia uchwyt C++. Zwracaj kopie deskryptorów i argumentów.
+* Kontroluj granice przed zamianą pozycji Ruby na iterator. Sprawdzaj cykle także przez ukończone Future. Dla kolekcji z jawnym typem nie wstawiaj None jako wypełnienia, jeśli typ go nie akceptuje.

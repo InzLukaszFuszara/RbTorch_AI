@@ -209,3 +209,13 @@ c10::Scalar::isFloatingPoint	RbTorchAI::Scalar#is_floating_point
 c10::Scalar::equal	RbTorchAI::Scalar#equal
 c10::ArrayRef::operator[]	RbTorchAI::C10::ArrayRef#[]
 c10::ArrayRef::allMatch	RbTorchAI::C10::ArrayRef#all_match
+c10::List::resize	RbTorchAI::C10::List#resize
+c10::List::insert	RbTorchAI::C10::List#insert
+c10::List::emplace	RbTorchAI::C10::List#emplace
+c10::List::emplace_back	RbTorchAI::C10::List#emplace_back
+c10::List::erase	RbTorchAI::C10::List#erase
+c10::List::extract	RbTorchAI::C10::List#extract
+c10::IValue::toLayout	RbTorchAI::C10::IValue#to_layout
+c10::IValue::toMemoryFormat	RbTorchAI::C10::IValue#to_memory_format
+c10::IValue::toQScheme	RbTorchAI::C10::IValue#to_q_scheme
+c10::IValue::toScalarType	RbTorchAI::C10::IValue#to_scalar_type

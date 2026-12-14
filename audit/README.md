@@ -245,7 +245,7 @@ spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
 
 ## Wersja 1.3.0
 
-[c10-1.3.tsv](c10-1.3.tsv) rejestruje 210 nazw, również z obszaru ATen.
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 220 nazw, również z obszaru ATen.
 Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
 test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
 tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
@@ -314,3 +314,28 @@ zgłosić wyjątek LibTorch. Tabela nie potwierdza wszystkich wariantów argumen
 [constructors.tsv](constructors.tsv) przypisuje identyfikatory konstruktorom
 Scalar, ArrayRef i OptionalArrayRef. Widoki Ruby przechowują kopię tablicy.
 Konstruktory List i Dict mają już wpisy w value-types.tsv.
+
+### Schematy, krotki i operatory przypisania
+
+[registry.tsv](registry.tsv) powstaje na podstawie grup rejestracji w registry.cpp.
+[tuple.tsv](tuple.tsv) obejmuje również konwersje IValue i przypisania SymInt.
+Adaptery wykorzystują indeksy Ruby w miejsce iteratorów listy. Metoda repr
+zwraca napis z domyślnym formatowaniem C++. Dopasowanie nie potwierdza
+obsługi własnego formatera, wszystkich typów szablonowych ani przenoszenia
+własności przez referencje rvalue.
+
+```bash
+python3 -B tools/c10_registry.py
+python3 -B tools/c10_tuple.py
+python3 tools/c10_coverage.py
+```
+
+Dla nowego przypadku porównania schematu z LibTorch CPU użyj tej samej
+wersji biblioteki i ABI co w rozszerzeniu. Wykonaj porównanie tylko raz.
+
+```bash
+tmp=$(mktemp -d)
+g++ -std=c++17 -I"$LIBTORCH/include" tools/registry_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o "$tmp/reference"
+REGISTRY_REFERENCE=$("$tmp/reference") ruby test/registry_reference_test.rb
+```

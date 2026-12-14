@@ -13,6 +13,9 @@ Lint/EmptyClass:
     - lib/rbtorch_ai/numbers.rb
     - lib/rbtorch_ai/value_types.rb
     - lib/rbtorch_ai/lifetime.rb
+    - lib/rbtorch_ai/registry.rb
+    - lib/rbtorch_ai/tuple.rb
+    - lib/rbtorch_ai/list_positions.rb
     - lib/rbtorch_ai/tensor_impl.rb
     - lib/rbtorch_ai.rb
     - lib/rbtorch_ai/tensor.rb
