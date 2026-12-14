@@ -176,3 +176,69 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 ```
 
 W test/inputs_test.rb wybierz przez --name wyłącznie nowe przypadki.
+
+## Wersja 1.2.0
+
+[Inwentarz](scope.tsv) i [podsumowanie](scope-summary.tsv) dotyczą siedmiu profili
+LibTorch 2.8.0. Z 18 950 rekordów przyjęto roboczo 18 749 publicznych,
+182 wewnętrzne i 19 powtórzeń. Suma zbiorów uwzględnia każdą sygnaturę raz.
+Dane poniżej opisują deklaracje widoczne w wybranych jednostkach translacji.
+Nie potwierdzają dostępności urządzeń, linkowania ani zgodności wyników.
+
+* `cpp`, `type`, `header` i `line` wskazują nazwę, typ Clang oraz źródło
+  względem include. Argumenty domyślne i parametry specjalizacji sprawdzaj w źródle.
+  `id` to skrót USR Clang (80 bitów SHA-256). Jednoznaczne wpisy o tej samej
+  nazwie, typie i lokalizacji łączymy między ABI. Kolizje różnych typów
+  rozróżnia skrót rekordu. Duplikat wskazuje w `primary` identyfikator główny.
+* Skan obejmuje at, c10, torch, c10d oraz globalne funkcje THP. Pomija
+  prywatne i chronione elementy, usunięte metody, anonimowe przestrzenie nazw,
+  detail, impl, native, redispatch, _ops i generowane nagłówki implementacji
+  ATen (filtry w tools/scan_profile.py). Pole `basis` uzasadnia wyłączenia
+  ścieżką detail/impl lub prefiksem at::Tensor::__dispatch_. Pozostałe dostępne
+  deklaracje włączamy ostrożnie, także gdy brakuje dokumentacji publicznej.
+* `stage` oznacza etap przeglądu w ROADMAP, `profiles` zawiera profile źródłowe.
+  `elf-name` oznacza zgodność nazwy z wybranymi symbolami T/W Linux CPU
+  (libtorch, libtorch_cpu, libc10), `sphinx-name` z indeksem dokumentacji.
+  [Różnice](sphinx-delta.tsv) obejmują 218 z 1134 nazw funkcji z
+  [objects.inv](https://docs.pytorch.org/cppdocs/objects.inv) gałęzi main
+  (SHA-256 661e9b45156558a90da2ec2f7dc0eb13e2869bcf8c3ee1158d8045b9c520b250).
+  Dotyczy to m.in. stable, pisowni szablonów i nazw bez kwalifikatorów.
+  Lista main nie ustala zakresu wydania 2.8.
+* `ruby_candidate` pochodzi z wcześniejszych mapowań. `schema` podaje operator
+  i przeciążenie dyspozytora. `evidence` łączy nazwę i wiersz nagłówka
+  po @ z manifestem testu CPU. Nie jest wynikiem nowego testu. Znak -
+  oznacza brak danych, również w `restriction`. Sprawdzaj ograniczenia w inputs.tsv.
+* Otwarte szablony liczymy jako rodziny (template-family). Dla ich instancji
+  przyjmujemy Tensor, Scalar, bool, typy całkowite, rzeczywiste i zespolone
+  obsługiwane przez rozszerzenie oraz opcje i kolekcje tych typów tylko
+  w granicach dopuszczonych przez daną funkcję. Własne klasy i callbacki
+  wymagają oddzielnej weryfikacji. Jawne specjalizacje rozróżnia USR.
+
+### Odtwarzanie
+
+W katalogu repozytorium ustaw LIBTORCH na dystrybucję CPU x86_64 ABI C++11,
+LIBCLANG na bibliotekę LLVM 19 z odpowiadającym pakietem Python clang,
+a w razie potrzeby CLANG_RESOURCE_DIR na wynik clang -print-resource-dir.
+Skaner używa C++17. Zmienne TORCH_PY, TORCH_CUDA i TORCH_XPU wskazują
+katalogi z include i lib, CUDA_INCLUDE i SYCL_INCLUDE katalogi nagłówków.
+Użyto koła CPU CPython 3.12, LibTorch cu126 i koła XPU z SYCL 2025.1.1.
+
+```bash
+mkdir -p profiles
+python3 tools/scan_profile.py cpu > profiles/cpu.tsv
+python3 tools/scan_profile.py runtime > profiles/runtime.tsv
+AUDIT_HEADERS="torch/csrc/distributed/c10d/HashStore.hpp torch/csrc/distributed/c10d/PrefixStore.hpp torch/csrc/distributed/c10d/comm.hpp torch/csrc/distributed/c10d/default_comm_hooks.hpp" \
+  python3 tools/scan_profile.py distributed > profiles/distributed.tsv
+LIBTORCH="$TORCH_PY" python3 tools/scan_profile.py python > profiles/python.tsv
+LIBTORCH="$TORCH_CUDA" AUDIT_HEADERS="torch/nn/parallel/data_parallel.h c10/cuda/CUDAGuard.h" \
+  python3 tools/scan_profile.py cuda -isystem "$CUDA_INCLUDE" > profiles/cuda.tsv
+LIBTORCH="$TORCH_XPU" python3 tools/scan_profile.py xpu -isystem "$SYCL_INCLUDE" -isystem "$SYCL_INCLUDE/sycl" > profiles/xpu.tsv
+```
+
+Skopiuj windows.tsv z [workflow Windows](../.github/workflows/api-inventory.yml)
+do profiles (Windows Server 2022 x64, MSVC 19.44, Clang 18.1.1, -DNOMINMAX).
+Następnie na Linuksie z GNU nm uruchom
+`python3 tools/api_scope.py profiles audit/sphinx-names.txt "$LIBTORCH/lib"`.
+Generowanie manifestów nie uruchamia testów. Profil distributed obejmuje
+wspólne interfejsy c10d. Osobne konfiguracje NCCL, Gloo, MPI i platformy
+spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.

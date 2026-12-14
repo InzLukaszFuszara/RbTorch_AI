@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name = 'rbtorch_ai'
-  spec.version = '1.1.0'
+  spec.version = '1.2.0'
   spec.authors = ['RbTorch_AI contributors']
   spec.licenses = %w[GPL-3.0-only CC-BY-SA-4.0]
   spec.summary = 'Ruby bindings for LibTorch'

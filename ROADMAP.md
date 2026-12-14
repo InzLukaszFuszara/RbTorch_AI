@@ -29,7 +29,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 0.9 | Pozostałe API, rejestracja i ABI stabilne | 184 |
 | 1.0 | Inwentarz sygnatur i pierwsze porównania z C++ | 1.0.0.pre.4 |
 | 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0 |
-| 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | Plan |
+| 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | 7 profili, trwa weryfikacja pozostałych konfiguracji |
 | 1.3 | c10, typy wartości, pamięć i konwersje | Plan |
 | 1.4 | ATen, Tensor, fabryki i operatory | Plan |
 | 1.5 | Autograd i sterowanie wykonaniem | Plan |
@@ -4662,13 +4662,15 @@ Ich zakresy mogą się przecinać. Nie dodajemy tych liczb wprost do mianownika.
 
 ### 1.2 — Ustalenie zakresu
 
-- [ ] Porównać nagłówki [LibTorch 2.8.0](https://github.com/pytorch/pytorch/tree/v2.8.0)
+[Raport 1.2.0](audit/README.md#wersja-120) obejmuje [18 749 publicznych sygnatur](audit/scope.tsv) po deduplikacji. [Podział na etapy i profile](audit/scope-summary.tsv) wskazuje 7058 kandydatów Ruby oraz 730 powiązań z przypadkami CPU. Pozostają osobne konfiguracje NCCL, Gloo, MPI oraz inne platformy.
+
+- [x] Porównać nagłówki [LibTorch 2.8.0](https://github.com/pytorch/pytorch/tree/v2.8.0)
   z dokumentacją C++, eksportowanymi symbolami i schematami dyspozytora.
   Sprawdzić również nagłówki pominięte przez dotychczasową jednostkę Clang.
 - [ ] Oddzielnie zinwentaryzować Linux CPU, Windows x64 CPU, CUDA, XPU,
   integrację CPython oraz pozostałe publiczne konfiguracje wydania, w tym
   rozproszone API i backendy zależne od platformy. Zapisać wersje i flagi kompilacji.
-- [ ] Każdej deklaracji przypisać status publiczna, wewnętrzna, duplikat
+- [x] Każdej deklaracji przypisać status publiczna, wewnętrzna, duplikat
   albo do wyjaśnienia. Uzasadnić wyłączenia źródłem. Dla duplikatu wskazać
   wpis główny. Zachować odrębne przeciążenia, kwalifikatory i publiczne
   specjalizacje szablonów. Uzgodnić obsługiwane typy dla szablonów otwartych.
