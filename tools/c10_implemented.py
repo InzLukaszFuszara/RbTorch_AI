@@ -1,0 +1,81 @@
+"""Apply reviewed signature IDs to the three source tables and generate native RDoc."""
+import csv
+from collections import defaultdict
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = ROOT / "audit"
+SOURCES = ("c10-matches.tsv", "c10-more.tsv", "c10-remaining.tsv")
+
+
+def apply():
+    with (AUDIT / "c10-implemented.tsv").open(encoding="utf-8") as stream:
+        entries = list(csv.DictReader(stream, delimiter="\t"))
+    pending = {item["id"]: item for item in entries}
+    if len(pending) != len(entries) or len(entries) != 500:
+        raise ValueError("Expected 500 distinct implementation IDs")
+    outputs = {}
+    for filename in SOURCES:
+        with (AUDIT / filename).open(encoding="utf-8") as stream:
+            records = list(csv.DictReader(stream, delimiter="\t"))
+        for row in records:
+            item = pending.pop(row["id"], None)
+            if item is None:
+                continue
+            if (item["cpp"], item["type"]) != (row["cpp"], row["type"]):
+                raise ValueError(f"Signature drift: {row['id']}")
+            if item["binding"] not in ("native", "adapter"):
+                raise ValueError(item["binding"])
+            for key in ("ruby", "binding", "scope"):
+                if key in row:
+                    row[key] = item[key]
+            row["status"] = "candidate"
+        outputs[filename] = records
+    if pending:
+        raise ValueError(f"Unmatched implementation IDs: {sorted(pending)}")
+    for filename, records in outputs.items():
+        with (AUDIT / filename).open("w", encoding="utf-8", newline="") as out:
+            writer = csv.DictWriter(out, records[0].keys(), delimiter="\t", lineterminator="\n")
+            writer.writeheader()
+            writer.writerows(records)
+    index = AUDIT / "c10-1.3.tsv"
+    with index.open(encoding="utf-8") as stream:
+        known = {(r["cpp"], r["ruby"]) for r in csv.DictReader(stream, delimiter="\t")}
+    names = {(r["cpp"], r["ruby"]) for r in entries}
+    with index.open("a", encoding="utf-8", newline="") as stream:
+        csv.writer(stream, delimiter="\t", lineterminator="\n").writerows(sorted(names - known))
+    return entries
+
+
+def document(entries):
+    groups = defaultdict(dict)
+    for row in entries:
+        if row["binding"] != "native":
+            continue
+        path = row["ruby"].removeprefix("RbTorchAI::C10").removeprefix("::")
+        separator = "#" if "#" in path else "."
+        owner, method = path.split(separator)
+        groups[owner][separator + method] = row["cpp"]
+    groups["CompilationUnit"][".new"] = "torch::jit::CompilationUnit"
+    groups["ComplexFloat"].update({"#real": "c10::complex<float>::real", "#imag": "c10::complex<float>::imag"})
+    groups["Float4E2M1FNX2"]["#val_"] = "c10::Float4_e2m1fn_x2::val_"
+    groups["WeakIntrusivePtr"]["#lock"] = "c10::weak_intrusive_ptr::lock"
+    lines = ["# frozen_string_literal: true", "", "# Generowane przez tools/c10_implemented.py.",
+             "module RbTorchAI", "  # Typy i funkcje natywne c10.", "  module C10"]
+    for owner, methods in sorted(groups.items()):
+        indent = "      " if owner else "    "
+        if owner:
+            kind = "module" if owner in ("ComplexLiterals", "StaticCastWithInterType") else "class"
+            lines.extend(["    # Interfejs c10 dla " + owner + ".", f"    {kind} {owner}"])
+        for entry, cpp in sorted(methods.items()):
+            prefix = "singleton-method" if entry.startswith(".") else "method"
+            lines.extend([indent + "##", f"{indent}# :{prefix}: {entry[1:]}", indent + "#",
+                          f"{indent}# Odpowiednik {cpp}.", ""])
+        if owner:
+            lines[-1:] = ["    end", ""]
+    lines[-1:] = ["  end", "end"]
+    (ROOT / "lib/rbtorch_ai/implemented.rb").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    document(apply())

@@ -1,3 +1,5 @@
+#include <ATen/core/enum_type.h>
+#include <ATen/core/class_type.h>
 #include "api.hpp"
 #include <map>
 
@@ -154,6 +156,9 @@ VALUE list_factory(VALUE) {
 
 void register_all(VALUE core) {
     base = rb_define_class_under(core, "Type", rb_cObject);
+    register_type<ClassType>(core, "ClassType");
+    register_type<InterfaceType>(core, "InterfaceType");
+    register_type<EnumType>(core, "EnumType");
     rb_global_variable(&base);
     rb_undef_alloc_func(base);
     rb_define_method(rb_const_get(core, rb_intern("IValue")), "type", RUBY_METHOD_FUNC(box_type), 0);

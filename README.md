@@ -448,6 +448,51 @@ core::AutoGradMode.new(false) { p core::GradMode.is_enabled } # false
 [Drugi zestaw sygnatur](audit/c10-more.tsv) opisuje zakres dopasowań.
 Wiersze oznaczone jako `proposed` to projekty nazw.
 
+### Własność, typy i konwersje w 1.3
+
+```ruby
+require 'rbtorch_ai'
+
+core = RbTorchAI::C10
+ptr = core.make_intrusive(42)
+weak = core::WeakIntrusivePtr.new(ptr)
+p ptr.deref.to_int # 42
+ptr.reset
+p weak.lock.defined # false
+
+point = core::ClassType.create('example.Point')
+point.add_attribute('x', core::IntType.get)
+value = core::ObjectValue.create(point)
+value.set_attr('x', 27)
+p value.get_slot(0).to_int # 27
+
+lhs = [7.5]
+core.add!(lhs, core::Half.new(2.0))
+p lhs.first # 9.5
+```
+
+- `IntrusivePtr` przechowuje komórkę z IValue. `release` przenosi referencję
+  do zarządzanego tokenu, a `reclaim` przejmuje ją z tokenu. Opcjonalne
+  `true` w konstruktorze kopiującym lub `assign` oznacza przeniesienie.
+  `MaybeOwned` utrzymuje pożyczony obiekt przy życiu przez referencję Ruby.
+- `ObjectValue` odwzorowuje c10::ivalue::Object. Liczba pól musi odpowiadać
+  ClassType. W LibTorch 2.8 ponowne sprawdzenie istniejącego atrybutu przez
+  `add_or_check_attribute` wymaga modułu.
+- `cast_and_store` zwraca napis binarny w kolejności bajtów hosta.
+  `fetch_and_cast` wymaga dokładnego rozmiaru. Typy kwantowane przyjmują
+  całkowitą reprezentację wartości. `ComplexHalf`, `ComplexFloat` i `Complex`
+  rozróżniają precyzję. Operatory z lewym argumentem float& zmieniają
+  pierwszy element jednoelementowej tablicy.
+- `DebugInfoGuard` przyjmuje stan lub parę rodzaju i informacji diagnostycznej.
+  Obsługiwane rodzaje to `:test_info` i `:test_info_2`. Blok `LeftRight#write`
+  aktualizuje obie kopie. Przy konflikcie równych priorytetów `Registry`
+  domyślnie zgłasza SystemExit. Wywołaj `set_terminate(false)`, aby
+  otrzymać RuntimeError.
+
+[500 wdrożonych sygnatur](audit/c10-implemented.tsv) opisuje zakres specjalizacji.
+Status `candidate` potwierdza dostępność metody. Zgodność wszystkich wariantów
+pozostaje do zweryfikowania.
+
 ### Statystyki i przepełnienia
 
 Liczniki CachingAllocator przechowują własne pomiary. Metody arytmetyczne

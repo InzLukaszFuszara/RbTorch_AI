@@ -18,8 +18,9 @@ VALUE reduced(T number) {
 
 template<class T>
 VALUE construct(int argc, VALUE* argv, VALUE) {
-    rb_check_arity(argc, 1, 2);
+    rb_check_arity(argc, 0, 2);
     return checked([&] {
+        if (!argc) return reduced(T{});
         if (argc == 1) return reduced(T(static_cast<float>(argument(argv[0], FloatType::get()).toDouble())));
         if (argv[1] != klass<T>) throw Mismatch{};
         const auto bits = integer(argv[0]);

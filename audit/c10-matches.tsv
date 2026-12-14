@@ -593,97 +593,97 @@ c992f143e17c243bab31	c10::TensorType::withSizes	TensorTypePtr (at::IntArrayRef) 
 09e9819b86242a6af71a	c10::TensorType::withSizesStrides	TensorTypePtr (at::IntArrayRef, at::IntArrayRef) const	RbTorchAI::C10::TensorType#with_sizes_strides	proposed	design only
 6c37c9e2e4a6e77a6820	c10::TensorType::withStrides	TensorTypePtr (VaryingShape<Stride>) const	RbTorchAI::C10::TensorType#with_strides	proposed	design only
 a61782ffc3adec34a50e	c10::Type::annotation_str	std::string (const TypePrinter &) const	RbTorchAI::C10::Type#annotation_str	proposed	design only
-674067940ff1cc976001	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	proposed	design only
-e9841a42dfcda1408428	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	proposed	design only
-e53c7749dda8275014bf	c10::Type::cast	typename detail::CastReturnType<T>::type ()	RbTorchAI::C10::Type#cast	proposed	design only
-ef5e79aea1b08ba6273d	c10::Type::cast	typename detail::CastReturnType<T>::type ()	RbTorchAI::C10::Type#cast	proposed	design only
-0b4fe1d658c87cd8d504	c10::Type::castRaw	T *()	RbTorchAI::C10::Type#cast_raw	proposed	design only
-686593611e64130e0c09	c10::Type::castRaw	const T *() const	RbTorchAI::C10::Type#cast_raw	proposed	design only
-a808182d2eb0c39bd4eb	c10::Type::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::Type#create_with_contained	proposed	design only
-31ae41ea38f754069087	c10::Type::expect	auto ()	RbTorchAI::C10::Type#expect	proposed	design only
-6d79a0f7d4765bff5699	c10::Type::expect	auto () const	RbTorchAI::C10::Type#expect	proposed	design only
-058ddac7540cf6a2b1d7	c10::Type::expectRef	T &()	RbTorchAI::C10::Type#expect_ref	proposed	design only
-85a05a70a606959a0ee1	c10::Type::expectRef	const T &() const	RbTorchAI::C10::Type#expect_ref	proposed	design only
-95de0ac1c2562a829cbf	c10::Type::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of	proposed	design only
-e482fa3b3613bf7974bb	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_v<Type, T>, bool> (SingletonTypePtr<T>, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of	proposed	design only
-9a83e10039bb17ad12f0	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_v<Type, T>, bool> (const SingletonOrSharedTypePtr<T> &, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of	proposed	design only
-583eb6090967c569e476	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_v<Type, T>, bool> (const std::shared_ptr<T> &, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of	proposed	design only
-808530129eaf333564c7	c10::ClassType::addAttribute	size_t (const std::string &, TypePtr, bool, bool)	RbTorchAI::C10::ClassType#add_attribute	proposed	design only
-421fe782f0187a8893a0	c10::ClassType::addConstant	size_t (const std::string &, const IValue &)	RbTorchAI::C10::ClassType#add_constant	proposed	design only
+674067940ff1cc976001	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
+e9841a42dfcda1408428	c10::Type::cast	typename detail::CastConstReturnType<T>::type () const	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
+e53c7749dda8275014bf	c10::Type::cast	typename detail::CastReturnType<T>::type ()	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
+ef5e79aea1b08ba6273d	c10::Type::cast	typename detail::CastReturnType<T>::type ()	RbTorchAI::C10::Type#cast	candidate	registered Ruby descriptor classes
+0b4fe1d658c87cd8d504	c10::Type::castRaw	T *()	RbTorchAI::C10::Type#cast_raw	candidate	registered Ruby descriptor classes
+686593611e64130e0c09	c10::Type::castRaw	const T *() const	RbTorchAI::C10::Type#cast_raw	candidate	registered Ruby descriptor classes
+a808182d2eb0c39bd4eb	c10::Type::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::Type#create_with_contained	candidate	Type#with_contained; matching arity
+31ae41ea38f754069087	c10::Type::expect	auto ()	RbTorchAI::C10::Type#expect	candidate	registered Ruby descriptor classes
+6d79a0f7d4765bff5699	c10::Type::expect	auto () const	RbTorchAI::C10::Type#expect	candidate	registered Ruby descriptor classes
+058ddac7540cf6a2b1d7	c10::Type::expectRef	T &()	RbTorchAI::C10::Type#expect_ref	candidate	registered Ruby descriptor classes
+85a05a70a606959a0ee1	c10::Type::expectRef	const T &() const	RbTorchAI::C10::Type#expect_ref	candidate	registered Ruby descriptor classes
+95de0ac1c2562a829cbf	c10::Type::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of_ext	candidate	descriptors.cpp
+e482fa3b3613bf7974bb	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_v<Type, T>, bool> (SingletonTypePtr<T>, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of_ext	candidate	descriptors.cpp
+9a83e10039bb17ad12f0	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_v<Type, T>, bool> (const SingletonOrSharedTypePtr<T> &, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of_ext	candidate	descriptors.cpp
+583eb6090967c569e476	c10::Type::isSubtypeOfExt	std::enable_if_t<std::is_base_of_v<Type, T>, bool> (const std::shared_ptr<T> &, std::ostream *) const	RbTorchAI::C10::Type#is_subtype_of_ext	candidate	descriptors.cpp
+808530129eaf333564c7	c10::ClassType::addAttribute	size_t (const std::string &, TypePtr, bool, bool)	RbTorchAI::C10::ClassType#add_attribute	candidate	descriptors.cpp
+421fe782f0187a8893a0	c10::ClassType::addConstant	size_t (const std::string &, const IValue &)	RbTorchAI::C10::ClassType#add_constant	candidate	descriptors.cpp
 c98fc75de83967effc11	c10::ClassType::addForwardHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_hook	proposed	design only
 ea64eca7c88148af0070	c10::ClassType::addForwardPreHook	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_forward_pre_hook	proposed	design only
 28b140cc27abf34ca21c	c10::ClassType::addMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_method	proposed	design only
-1278166db04b39f9e12f	c10::ClassType::addOrCheckAttribute	size_t (const std::string &, TypePtr, bool, bool)	RbTorchAI::C10::ClassType#add_or_check_attribute	proposed	design only
+1278166db04b39f9e12f	c10::ClassType::addOrCheckAttribute	size_t (const std::string &, TypePtr, bool, bool)	RbTorchAI::C10::ClassType#add_or_check_attribute	candidate	descriptors.cpp
 7de5271a0ed2e89d7cfb	c10::ClassType::addProperty	void (const std::string &, torch::jit::Function *, torch::jit::Function *)	RbTorchAI::C10::ClassType#add_property	proposed	design only
 0aae87f445d3c51b34d6	c10::ClassType::addStaticMethod	void (torch::jit::Function *)	RbTorchAI::C10::ClassType#add_static_method	proposed	design only
 6be87bc656f2f98e99c4	c10::ClassType::checkForwardHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_hook_schema	proposed	design only
 211309b95b3709153f19	c10::ClassType::checkForwardPreHookSchema	void (size_t, const FunctionSchema &) const	RbTorchAI::C10::ClassType#check_forward_pre_hook_schema	proposed	design only
-6582b3f36fec199e4988	c10::ClassType::checkNotExist	void (const std::string &, const std::string &) const	RbTorchAI::C10::ClassType#check_not_exist	proposed	design only
+6582b3f36fec199e4988	c10::ClassType::checkNotExist	void (const std::string &, const std::string &) const	RbTorchAI::C10::ClassType#check_not_exist	candidate	descriptors.cpp
 5d080324d425c3da704f	c10::ClassType::compilation_unit	std::shared_ptr<CompilationUnit> ()	RbTorchAI::C10::ClassType#compilation_unit	proposed	design only
 c6de655403f25636d3c7	c10::ClassType::compilation_unit	std::shared_ptr<const CompilationUnit> () const	RbTorchAI::C10::ClassType#compilation_unit	proposed	design only
-490c677bde640d73cd42	c10::ClassType::constantNames	at::ArrayRef<std::string> () const	RbTorchAI::C10::ClassType#constant_names	proposed	design only
-c859397803cd916d7e17	c10::ClassType::constantValues	at::ArrayRef<IValue> () const	RbTorchAI::C10::ClassType#constant_values	proposed	design only
-81998055ee290a1ee6ba	c10::ClassType::containedTypes	at::ArrayRef<TypePtr> () const	RbTorchAI::C10::ClassType#contained_types	proposed	design only
-bafad615edcdcaa0f598	c10::ClassType::create	ClassTypePtr (std::optional<QualifiedName>, std::weak_ptr<CompilationUnit>, bool, std::string, std::vector<std::string>)	RbTorchAI::C10::ClassType.create	proposed	design only
-423ad57227e37831a555	c10::ClassType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::ClassType#create_with_contained	proposed	design only
-8dd5c90eb536cf8d3d60	c10::ClassType::doc_string	const std::string &() const	RbTorchAI::C10::ClassType#doc_string	proposed	design only
-1a4df59a5fef77c3e35d	c10::ClassType::equals	bool (const Type &) const	RbTorchAI::C10::ClassType#equals	proposed	design only
-e322f150094eb3d07e03	c10::ClassType::findAttribute	TypePtr (const std::string &) const	RbTorchAI::C10::ClassType#find_attribute	proposed	design only
-f4d86160d0d28acc9746	c10::ClassType::findAttributeSlot	std::optional<size_t> (const std::string &) const	RbTorchAI::C10::ClassType#find_attribute_slot	proposed	design only
-87caf1cd7927199ae2b7	c10::ClassType::findConstant	std::optional<IValue> (const std::string &) const	RbTorchAI::C10::ClassType#find_constant	proposed	design only
-e1da4d94c9306fb56043	c10::ClassType::findConstantSlot	std::optional<size_t> (const std::string &) const	RbTorchAI::C10::ClassType#find_constant_slot	proposed	design only
+490c677bde640d73cd42	c10::ClassType::constantNames	at::ArrayRef<std::string> () const	RbTorchAI::C10::ClassType#constant_names	candidate	descriptors.cpp
+c859397803cd916d7e17	c10::ClassType::constantValues	at::ArrayRef<IValue> () const	RbTorchAI::C10::ClassType#constant_values	candidate	descriptors.cpp
+81998055ee290a1ee6ba	c10::ClassType::containedTypes	at::ArrayRef<TypePtr> () const	RbTorchAI::C10::ClassType#contained_types	candidate	inherited native Type method
+bafad615edcdcaa0f598	c10::ClassType::create	ClassTypePtr (std::optional<QualifiedName>, std::weak_ptr<CompilationUnit>, bool, std::string, std::vector<std::string>)	RbTorchAI::C10::ClassType.create	candidate	descriptors.cpp
+423ad57227e37831a555	c10::ClassType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::ClassType#create_with_contained	candidate	Type#with_contained; matching arity
+8dd5c90eb536cf8d3d60	c10::ClassType::doc_string	const std::string &() const	RbTorchAI::C10::ClassType#doc_string	candidate	descriptors.cpp
+1a4df59a5fef77c3e35d	c10::ClassType::equals	bool (const Type &) const	RbTorchAI::C10::ClassType#equals	candidate	inherited native Type method
+e322f150094eb3d07e03	c10::ClassType::findAttribute	TypePtr (const std::string &) const	RbTorchAI::C10::ClassType#find_attribute	candidate	descriptors.cpp
+f4d86160d0d28acc9746	c10::ClassType::findAttributeSlot	std::optional<size_t> (const std::string &) const	RbTorchAI::C10::ClassType#find_attribute_slot	candidate	descriptors.cpp
+87caf1cd7927199ae2b7	c10::ClassType::findConstant	std::optional<IValue> (const std::string &) const	RbTorchAI::C10::ClassType#find_constant	candidate	descriptors.cpp
+e1da4d94c9306fb56043	c10::ClassType::findConstantSlot	std::optional<size_t> (const std::string &) const	RbTorchAI::C10::ClassType#find_constant_slot	candidate	descriptors.cpp
 0630d75734e71ea693e9	c10::ClassType::findForwardHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_hook	proposed	design only
 6b8cf4f4b9635a8f5a33	c10::ClassType::findForwardPreHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_forward_pre_hook	proposed	design only
 b6827cea42e97fa0a587	c10::ClassType::findHook	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_hook	proposed	design only
 313ec54244c511f5eaa5	c10::ClassType::findMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_method	proposed	design only
 8caf628a263d2a157550	c10::ClassType::findStaticMethod	torch::jit::Function *(const std::string &) const	RbTorchAI::C10::ClassType#find_static_method	proposed	design only
-f8d1b2baf1d9c28bbcc9	c10::ClassType::getAttribute	const TypePtr &(const std::string &) const	RbTorchAI::C10::ClassType#get_attribute	proposed	design only
-e886795d92db379e0843	c10::ClassType::getAttribute	const TypePtr &(size_t) const	RbTorchAI::C10::ClassType#get_attribute	proposed	design only
-db2e579a9e7f206b644f	c10::ClassType::getAttributeName	const std::string (size_t) const	RbTorchAI::C10::ClassType#get_attribute_name	proposed	design only
-929e3e09870b58f90b73	c10::ClassType::getAttributeSlot	size_t (const std::string &) const	RbTorchAI::C10::ClassType#get_attribute_slot	proposed	design only
-54d9739a1aedd6cd02f8	c10::ClassType::getAttributes	const std::vector<ClassAttribute> &() const	RbTorchAI::C10::ClassType#get_attributes	proposed	design only
-b6224edb3081ff63d1a8	c10::ClassType::getConstant	IValue (const std::string &) const	RbTorchAI::C10::ClassType#get_constant	proposed	design only
-9cebbab18081bc5ef460	c10::ClassType::getConstant	IValue (size_t) const	RbTorchAI::C10::ClassType#get_constant	proposed	design only
-9cb32b70d7fd70d6d926	c10::ClassType::getConstantName	const std::string &(size_t) const	RbTorchAI::C10::ClassType#get_constant_name	proposed	design only
-517bf037ffeac2fa7618	c10::ClassType::getConstantSlot	size_t (const std::string &) const	RbTorchAI::C10::ClassType#get_constant_slot	proposed	design only
+f8d1b2baf1d9c28bbcc9	c10::ClassType::getAttribute	const TypePtr &(const std::string &) const	RbTorchAI::C10::ClassType#get_attribute	candidate	descriptors.cpp
+e886795d92db379e0843	c10::ClassType::getAttribute	const TypePtr &(size_t) const	RbTorchAI::C10::ClassType#get_attribute	candidate	descriptors.cpp
+db2e579a9e7f206b644f	c10::ClassType::getAttributeName	const std::string (size_t) const	RbTorchAI::C10::ClassType#get_attribute_name	candidate	descriptors.cpp
+929e3e09870b58f90b73	c10::ClassType::getAttributeSlot	size_t (const std::string &) const	RbTorchAI::C10::ClassType#get_attribute_slot	candidate	descriptors.cpp
+54d9739a1aedd6cd02f8	c10::ClassType::getAttributes	const std::vector<ClassAttribute> &() const	RbTorchAI::C10::ClassType#get_attributes	candidate	descriptors.cpp
+b6224edb3081ff63d1a8	c10::ClassType::getConstant	IValue (const std::string &) const	RbTorchAI::C10::ClassType#get_constant	candidate	descriptors.cpp
+9cebbab18081bc5ef460	c10::ClassType::getConstant	IValue (size_t) const	RbTorchAI::C10::ClassType#get_constant	candidate	descriptors.cpp
+9cb32b70d7fd70d6d926	c10::ClassType::getConstantName	const std::string &(size_t) const	RbTorchAI::C10::ClassType#get_constant_name	candidate	descriptors.cpp
+517bf037ffeac2fa7618	c10::ClassType::getConstantSlot	size_t (const std::string &) const	RbTorchAI::C10::ClassType#get_constant_slot	candidate	descriptors.cpp
 e35271a19cf62ac2fa95	c10::ClassType::getForwardHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_hooks	proposed	design only
 afa11470721a5ecf7802	c10::ClassType::getForwardPreHooks	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#get_forward_pre_hooks	proposed	design only
 84a1460504d30dfa33a3	c10::ClassType::getHook	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_hook	proposed	design only
 e1138d789bb9e4ae8193	c10::ClassType::getMethod	torch::jit::Function &(const std::string &) const	RbTorchAI::C10::ClassType#get_method	proposed	design only
 50593da99feee369d9dc	c10::ClassType::getProperty	std::optional<ClassType::Property> (const std::string &)	RbTorchAI::C10::ClassType#get_property	proposed	design only
-6dc8178f3ac195d5c18c	c10::ClassType::hasAttribute	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_attribute	proposed	design only
-b95932a11d89ef74b16f	c10::ClassType::hasConstant	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_constant	proposed	design only
-6d3c11f637fa3615f367	c10::ClassType::hasMethod	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_method	proposed	design only
-c4983a2474fa08890abd	c10::ClassType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::ClassType#is_subtype_of	proposed	design only
-7b78fc82389c824bbe71	c10::ClassType::isUnresolvedClassAttribute	bool (const std::string &) const	RbTorchAI::C10::ClassType#is_unresolved_class_attribute	proposed	design only
-3ea7dea90ed181e98723	c10::ClassType::is_buffer	bool (size_t) const	RbTorchAI::C10::ClassType#is_buffer	proposed	design only
-e37c2862644b56794343	c10::ClassType::is_module	bool () const	RbTorchAI::C10::ClassType#is_module	proposed	design only
-61a8d2b5607875fbf507	c10::ClassType::is_parameter	bool (size_t) const	RbTorchAI::C10::ClassType#is_parameter	proposed	design only
+6dc8178f3ac195d5c18c	c10::ClassType::hasAttribute	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_attribute	candidate	descriptors.cpp
+b95932a11d89ef74b16f	c10::ClassType::hasConstant	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_constant	candidate	descriptors.cpp
+6d3c11f637fa3615f367	c10::ClassType::hasMethod	bool (const std::string &) const	RbTorchAI::C10::ClassType#has_method	candidate	descriptors.cpp
+c4983a2474fa08890abd	c10::ClassType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::ClassType#is_subtype_of_ext	candidate	descriptors.cpp
+7b78fc82389c824bbe71	c10::ClassType::isUnresolvedClassAttribute	bool (const std::string &) const	RbTorchAI::C10::ClassType#is_unresolved_class_attribute	candidate	descriptors.cpp
+3ea7dea90ed181e98723	c10::ClassType::is_buffer	bool (size_t) const	RbTorchAI::C10::ClassType#is_buffer	candidate	descriptors.cpp
+e37c2862644b56794343	c10::ClassType::is_module	bool () const	RbTorchAI::C10::ClassType#is_module	candidate	inherited native Type method
+61a8d2b5607875fbf507	c10::ClassType::is_parameter	bool (size_t) const	RbTorchAI::C10::ClassType#is_parameter	candidate	descriptors.cpp
 1b83482df3bbf2283d0f	c10::ClassType::methods	const std::vector<torch::jit::Function *> &() const	RbTorchAI::C10::ClassType#methods	proposed	design only
-b0e6c2069a215f9bc618	c10::ClassType::numAttributes	size_t () const	RbTorchAI::C10::ClassType#num_attributes	proposed	design only
-96caa3b5a92134fa06eb	c10::ClassType::numConstants	size_t () const	RbTorchAI::C10::ClassType#num_constants	proposed	design only
+b0e6c2069a215f9bc618	c10::ClassType::numAttributes	size_t () const	RbTorchAI::C10::ClassType#num_attributes	candidate	descriptors.cpp
+96caa3b5a92134fa06eb	c10::ClassType::numConstants	size_t () const	RbTorchAI::C10::ClassType#num_constants	candidate	descriptors.cpp
 6a7e46dd0d94f31e795a	c10::ClassType::properties	const std::vector<Property> &() const	RbTorchAI::C10::ClassType#properties	proposed	design only
 928e78657c2cfb2c7703	c10::ClassType::refine	ClassTypePtr (at::ArrayRef<TypePtr>) const	RbTorchAI::C10::ClassType#refine	proposed	design only
-fc765765ba2ea29f6d6b	c10::ClassType::repr_str	std::string () const	RbTorchAI::C10::ClassType#repr_str	proposed	design only
-d034b6413408bd4e8229	c10::ClassType::str	std::string () const	RbTorchAI::C10::ClassType#str	proposed	design only
-151b71fff0ad321d2ff7	c10::InterfaceType::addMethod	void (FunctionSchema)	RbTorchAI::C10::InterfaceType#add_method	proposed	design only
-40da62851123157ec250	c10::InterfaceType::create	InterfaceTypePtr (QualifiedName, bool)	RbTorchAI::C10::InterfaceType.create	proposed	design only
-3bc5cbeab7215637828f	c10::InterfaceType::equals	bool (const Type &) const	RbTorchAI::C10::InterfaceType#equals	proposed	design only
-f703e4aa6bb28894c9c5	c10::InterfaceType::getMethod	const FunctionSchema *(const std::string &) const	RbTorchAI::C10::InterfaceType#get_method	proposed	design only
-e16a27f928e19bb20c83	c10::InterfaceType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::InterfaceType#is_subtype_of	proposed	design only
-8f97f1d56c58f72181ba	c10::InterfaceType::is_module	bool () const	RbTorchAI::C10::InterfaceType#is_module	proposed	design only
-078523d3b125dbc808f8	c10::InterfaceType::methods	const std::vector<FunctionSchema> &() const	RbTorchAI::C10::InterfaceType#methods	proposed	design only
-906e3ae7a1448f2d07b6	c10::InterfaceType::str	std::string () const	RbTorchAI::C10::InterfaceType#str	proposed	design only
-f746aaf8748a2003450f	c10::EnumType::compilation_unit	std::shared_ptr<const ::torch::jit::CompilationUnit> () const	RbTorchAI::C10::EnumType#compilation_unit	proposed	design only
-4ec8ae6b9569e3e43222	c10::EnumType::containedTypes	at::ArrayRef<TypePtr> () const	RbTorchAI::C10::EnumType#contained_types	proposed	design only
-1e24c7698c8d98cfd050	c10::EnumType::create	EnumTypePtr (const c10::QualifiedName &, TypePtr, std::vector<EnumNameValue>, std::weak_ptr< ::torch::jit::CompilationUnit>)	RbTorchAI::C10::EnumType.create	proposed	design only
-d15e788222e4b8093767	c10::EnumType::enumNamesValues	const at::ArrayRef<EnumNameValue> () const	RbTorchAI::C10::EnumType#enum_names_values	proposed	design only
-4a7c0a2b2cb31649bea7	c10::EnumType::equals	bool (const Type &) const	RbTorchAI::C10::EnumType#equals	proposed	design only
-6359859766d0a074d357	c10::EnumType::getValueType	const TypePtr &() const	RbTorchAI::C10::EnumType#get_value_type	proposed	design only
-be68cb1e5af6ba046ee3	c10::EnumType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::EnumType#is_subtype_of	proposed	design only
-e13851aab2e6b2214983	c10::EnumType::qualifiedClassName	const QualifiedName &() const	RbTorchAI::C10::EnumType#qualified_class_name	proposed	design only
-45c2779629c2347a158f	c10::EnumType::repr_str	std::string () const	RbTorchAI::C10::EnumType#repr_str	proposed	design only
-7ade031ad9212717c073	c10::EnumType::str	std::string () const	RbTorchAI::C10::EnumType#str	proposed	design only
+fc765765ba2ea29f6d6b	c10::ClassType::repr_str	std::string () const	RbTorchAI::C10::ClassType#repr_str	candidate	inherited native Type method
+d034b6413408bd4e8229	c10::ClassType::str	std::string () const	RbTorchAI::C10::ClassType#str	candidate	inherited native Type method
+151b71fff0ad321d2ff7	c10::InterfaceType::addMethod	void (FunctionSchema)	RbTorchAI::C10::InterfaceType#add_method	candidate	descriptors.cpp
+40da62851123157ec250	c10::InterfaceType::create	InterfaceTypePtr (QualifiedName, bool)	RbTorchAI::C10::InterfaceType.create	candidate	descriptors.cpp
+3bc5cbeab7215637828f	c10::InterfaceType::equals	bool (const Type &) const	RbTorchAI::C10::InterfaceType#equals	candidate	inherited native Type method
+f703e4aa6bb28894c9c5	c10::InterfaceType::getMethod	const FunctionSchema *(const std::string &) const	RbTorchAI::C10::InterfaceType#get_method	candidate	descriptors.cpp
+e16a27f928e19bb20c83	c10::InterfaceType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::InterfaceType#is_subtype_of_ext	candidate	descriptors.cpp
+8f97f1d56c58f72181ba	c10::InterfaceType::is_module	bool () const	RbTorchAI::C10::InterfaceType#is_module	candidate	inherited native Type method
+078523d3b125dbc808f8	c10::InterfaceType::methods	const std::vector<FunctionSchema> &() const	RbTorchAI::C10::InterfaceType#methods	candidate	descriptors.cpp
+906e3ae7a1448f2d07b6	c10::InterfaceType::str	std::string () const	RbTorchAI::C10::InterfaceType#str	candidate	inherited native Type method
+f746aaf8748a2003450f	c10::EnumType::compilation_unit	std::shared_ptr<const ::torch::jit::CompilationUnit> () const	RbTorchAI::C10::EnumType#compilation_unit	candidate	descriptors.cpp
+4ec8ae6b9569e3e43222	c10::EnumType::containedTypes	at::ArrayRef<TypePtr> () const	RbTorchAI::C10::EnumType#contained_types	candidate	inherited native Type method
+1e24c7698c8d98cfd050	c10::EnumType::create	EnumTypePtr (const c10::QualifiedName &, TypePtr, std::vector<EnumNameValue>, std::weak_ptr< ::torch::jit::CompilationUnit>)	RbTorchAI::C10::EnumType.create	candidate	descriptors.cpp
+d15e788222e4b8093767	c10::EnumType::enumNamesValues	const at::ArrayRef<EnumNameValue> () const	RbTorchAI::C10::EnumType#enum_names_values	candidate	descriptors.cpp
+4a7c0a2b2cb31649bea7	c10::EnumType::equals	bool (const Type &) const	RbTorchAI::C10::EnumType#equals	candidate	inherited native Type method
+6359859766d0a074d357	c10::EnumType::getValueType	const TypePtr &() const	RbTorchAI::C10::EnumType#get_value_type	candidate	descriptors.cpp
+be68cb1e5af6ba046ee3	c10::EnumType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::EnumType#is_subtype_of_ext	candidate	descriptors.cpp
+e13851aab2e6b2214983	c10::EnumType::qualifiedClassName	const QualifiedName &() const	RbTorchAI::C10::EnumType#qualified_class_name	candidate	descriptors.cpp
+45c2779629c2347a158f	c10::EnumType::repr_str	std::string () const	RbTorchAI::C10::EnumType#repr_str	candidate	inherited native Type method
+7ade031ad9212717c073	c10::EnumType::str	std::string () const	RbTorchAI::C10::EnumType#str	candidate	inherited native Type method
 316fc09e0985a2eed7a2	c10::FunctionType::create	FunctionTypePtr (torch::jit::Function *)	RbTorchAI::C10::FunctionType.create	proposed	design only
 07a86d12211f9b9155db	c10::FunctionType::equals	bool (const Type &) const	RbTorchAI::C10::FunctionType#equals	proposed	design only
 c0e93757c07cc3ccd55b	c10::FunctionType::function	torch::jit::Function *() const	RbTorchAI::C10::FunctionType#function	proposed	design only
@@ -691,13 +691,13 @@ c0e93757c07cc3ccd55b	c10::FunctionType::function	torch::jit::Function *() const	
 9a14ccab072d64f4c8dd	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named	proposed	design only
 7ba50898f80835f21ee4	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string> &, const std::vector<TypePtr> &, std::vector<IValue> &)	RbTorchAI::C10::TupleType.create_named	proposed	design only
 e097090205e75bdff289	c10::TupleType::createNamed	TupleTypePtr (const std::optional<c10::QualifiedName> &, const std::vector<std::string_view> &, const std::vector<TypePtr> &)	RbTorchAI::C10::TupleType.create_named	proposed	design only
-566a47853fdc8540da98	c10::TupleType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::TupleType#create_with_contained	proposed	design only
-6f0bda33fed6d2e5e710	c10::TupleType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::TupleType#is_subtype_of	proposed	design only
+566a47853fdc8540da98	c10::TupleType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::TupleType#create_with_contained	candidate	Type#with_contained; matching arity
+6f0bda33fed6d2e5e710	c10::TupleType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::TupleType#is_subtype_of_ext	candidate	descriptors.cpp
 c1f31b642df16018a81c	c10::TupleType::names	std::optional<std::vector<std::string_view>> () const	RbTorchAI::C10::TupleType#names	proposed	design only
 802e29f55a1fc8b89d0d	c10::TupleType::schema	const std::shared_ptr<FunctionSchema> &() const	RbTorchAI::C10::TupleType#schema	proposed	design only
-53b905282902a35eb473	c10::ListType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::ListType#create_with_contained	proposed	design only
+53b905282902a35eb473	c10::ListType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::ListType#create_with_contained	candidate	Type#with_contained; matching arity
 cf9b3e164f5688b64727	c10::ListType::get	TypePtr (const std::string &, TypePtr)	RbTorchAI::C10::ListType#get	proposed	design only
-d9657aeaa163ad41ce79	c10::ListType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::ListType#is_subtype_of	proposed	design only
+d9657aeaa163ad41ce79	c10::ListType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::ListType#is_subtype_of_ext	candidate	descriptors.cpp
 ab3c30fcaa243d1a1756	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	proposed	design only
 f3f224c1c20a91735464	c10::TypeFactoryBase::basePythonTypes	const std::unordered_map<std::string, c10::TypePtr> &()	RbTorchAI::C10::TypeFactoryBase.base_python_types	proposed	design only
 cb1d223c85a2bafbf988	c10::TypeFactoryBase::create	c10::DynamicTypePtr (TypePtr, Args &&...)	RbTorchAI::C10::TypeFactoryBase.create	proposed	design only
@@ -857,39 +857,39 @@ eaa2fea58ed85b00d13d	c10::DispatchKeySet::getDispatchTableIndexForDispatchKeySet
 4ca0c5d0aa116b5fac78	c10::DispatchKeySet::has_backend	bool (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#has_backend	proposed	design only
 7a1a0f00dc6866990a8f	c10::DispatchKeySet::keys_to_repr	uint64_t (std::initializer_list<DispatchKey>)	RbTorchAI::C10::DispatchKeySet#keys_to_repr	proposed	design only
 3080f6d02d1b84a1a733	c10::DispatchKeySet::remove_backend	DispatchKeySet (BackendComponent) const	RbTorchAI::C10::DispatchKeySet#remove_backend	proposed	design only
-a1535e1550f1eaea556d	c10::SymbolicShapeMeta::SymbolicShapeMeta	void ()	RbTorchAI::C10::SymbolicShapeMeta.new	proposed	design only
-f134ef0d5c2b4ed24fb6	c10::SymbolicShapeMeta::SymbolicShapeMeta	void (const SymbolicShapeMeta &)	RbTorchAI::C10::SymbolicShapeMeta.new	proposed	design only
-1ef9ec8e40159c97feab	c10::SymbolicShapeMeta::assume_channels_last	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last	proposed	design only
-e9010bde1c5deac7964b	c10::SymbolicShapeMeta::assume_channels_last_3d	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last_3d	proposed	design only
-7f0cc1d1d786a8fa33d8	c10::SymbolicShapeMeta::assume_channels_last_3d_contiguous	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last_3d_contiguous	proposed	design only
-6ed0eae0e078912d9b1a	c10::SymbolicShapeMeta::assume_channels_last_contiguous	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last_contiguous	proposed	design only
-e8c1fc2b68042732617a	c10::SymbolicShapeMeta::assume_contiguous	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_contiguous	proposed	design only
-83be8bdc691fda7e3a5b	c10::SymbolicShapeMeta::assume_non_overlapping_and_dense	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_non_overlapping_and_dense	proposed	design only
-432a21df5b534613babb	c10::SymbolicShapeMeta::dim	int64_t () const	RbTorchAI::C10::SymbolicShapeMeta#dim	proposed	design only
-bdfdf4dfb0717ecd6469	c10::SymbolicShapeMeta::has_is_channels_last	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last	proposed	design only
-0a9ed412e8bc5f761fed	c10::SymbolicShapeMeta::has_is_channels_last_3d	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last_3d	proposed	design only
-9f34a392a3a2c23c92f3	c10::SymbolicShapeMeta::has_is_channels_last_3d_contiguous	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last_3d_contiguous	proposed	design only
-34a1e3b21545255454d2	c10::SymbolicShapeMeta::has_is_channels_last_contiguous	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last_contiguous	proposed	design only
-3c9163f196d048f526fa	c10::SymbolicShapeMeta::has_is_contiguous	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_contiguous	proposed	design only
-4af329a8534337d7f5ad	c10::SymbolicShapeMeta::has_is_non_overlapping_and_dense	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_non_overlapping_and_dense	proposed	design only
-1d84ae5544058f891cef	c10::SymbolicShapeMeta::has_numel	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_numel	proposed	design only
-1137cfd6d5e4274f9699	c10::SymbolicShapeMeta::is_channels_last	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last	proposed	design only
-3693be65675720b3f22a	c10::SymbolicShapeMeta::is_channels_last_3d	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last_3d	proposed	design only
-7a9fd0df91cd0e4eb372	c10::SymbolicShapeMeta::is_channels_last_3d_contiguous	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last_3d_contiguous	proposed	design only
-392ad1fbf6c90cdf6013	c10::SymbolicShapeMeta::is_channels_last_contiguous	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last_contiguous	proposed	design only
-4c6779aaff49a2ae3438	c10::SymbolicShapeMeta::is_contiguous	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_contiguous	proposed	design only
-796f84485e157bba9339	c10::SymbolicShapeMeta::is_non_overlapping_and_dense	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_non_overlapping_and_dense	proposed	design only
-e25cda95dbbd3bc576bd	c10::SymbolicShapeMeta::numel	const SymInt &() const	RbTorchAI::C10::SymbolicShapeMeta#numel	proposed	design only
-1c25cd37d061b431c582	c10::SymbolicShapeMeta::refresh_contiguous	void ()	RbTorchAI::C10::SymbolicShapeMeta#refresh_contiguous	proposed	design only
-e36927b92c1c6159f7b5	c10::SymbolicShapeMeta::refresh_numel	void ()	RbTorchAI::C10::SymbolicShapeMeta#refresh_numel	proposed	design only
+a1535e1550f1eaea556d	c10::SymbolicShapeMeta::SymbolicShapeMeta	void ()	RbTorchAI::C10::SymbolicShapeMeta.new	candidate	handles.cpp
+f134ef0d5c2b4ed24fb6	c10::SymbolicShapeMeta::SymbolicShapeMeta	void (const SymbolicShapeMeta &)	RbTorchAI::C10::SymbolicShapeMeta.new	candidate	handles.cpp
+1ef9ec8e40159c97feab	c10::SymbolicShapeMeta::assume_channels_last	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last	candidate	handles.cpp
+e9010bde1c5deac7964b	c10::SymbolicShapeMeta::assume_channels_last_3d	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last_3d	candidate	handles.cpp
+7f0cc1d1d786a8fa33d8	c10::SymbolicShapeMeta::assume_channels_last_3d_contiguous	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last_3d_contiguous	candidate	handles.cpp
+6ed0eae0e078912d9b1a	c10::SymbolicShapeMeta::assume_channels_last_contiguous	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_channels_last_contiguous	candidate	handles.cpp
+e8c1fc2b68042732617a	c10::SymbolicShapeMeta::assume_contiguous	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_contiguous	candidate	handles.cpp
+83be8bdc691fda7e3a5b	c10::SymbolicShapeMeta::assume_non_overlapping_and_dense	void (SymBool)	RbTorchAI::C10::SymbolicShapeMeta#assume_non_overlapping_and_dense	candidate	handles.cpp
+432a21df5b534613babb	c10::SymbolicShapeMeta::dim	int64_t () const	RbTorchAI::C10::SymbolicShapeMeta#dim	candidate	handles.cpp
+bdfdf4dfb0717ecd6469	c10::SymbolicShapeMeta::has_is_channels_last	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last	candidate	handles.cpp
+0a9ed412e8bc5f761fed	c10::SymbolicShapeMeta::has_is_channels_last_3d	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last_3d	candidate	handles.cpp
+9f34a392a3a2c23c92f3	c10::SymbolicShapeMeta::has_is_channels_last_3d_contiguous	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last_3d_contiguous	candidate	handles.cpp
+34a1e3b21545255454d2	c10::SymbolicShapeMeta::has_is_channels_last_contiguous	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_channels_last_contiguous	candidate	handles.cpp
+3c9163f196d048f526fa	c10::SymbolicShapeMeta::has_is_contiguous	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_contiguous	candidate	handles.cpp
+4af329a8534337d7f5ad	c10::SymbolicShapeMeta::has_is_non_overlapping_and_dense	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_is_non_overlapping_and_dense	candidate	handles.cpp
+1d84ae5544058f891cef	c10::SymbolicShapeMeta::has_numel	bool () const	RbTorchAI::C10::SymbolicShapeMeta#has_numel	candidate	handles.cpp
+1137cfd6d5e4274f9699	c10::SymbolicShapeMeta::is_channels_last	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last	candidate	handles.cpp
+3693be65675720b3f22a	c10::SymbolicShapeMeta::is_channels_last_3d	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last_3d	candidate	handles.cpp
+7a9fd0df91cd0e4eb372	c10::SymbolicShapeMeta::is_channels_last_3d_contiguous	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last_3d_contiguous	candidate	handles.cpp
+392ad1fbf6c90cdf6013	c10::SymbolicShapeMeta::is_channels_last_contiguous	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_channels_last_contiguous	candidate	handles.cpp
+4c6779aaff49a2ae3438	c10::SymbolicShapeMeta::is_contiguous	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_contiguous	candidate	handles.cpp
+796f84485e157bba9339	c10::SymbolicShapeMeta::is_non_overlapping_and_dense	const SymBool &() const	RbTorchAI::C10::SymbolicShapeMeta#is_non_overlapping_and_dense	candidate	handles.cpp
+e25cda95dbbd3bc576bd	c10::SymbolicShapeMeta::numel	const SymInt &() const	RbTorchAI::C10::SymbolicShapeMeta#numel	candidate	handles.cpp
+1c25cd37d061b431c582	c10::SymbolicShapeMeta::refresh_contiguous	void ()	RbTorchAI::C10::SymbolicShapeMeta#refresh_contiguous	candidate	handles.cpp
+e36927b92c1c6159f7b5	c10::SymbolicShapeMeta::refresh_numel	void ()	RbTorchAI::C10::SymbolicShapeMeta#refresh_numel	candidate	handles.cpp
 4267347c93e4d7ff74ec	c10::IValue::deepcopy	IValue (HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::IValue#deepcopy	proposed	design only
 ce969909fe996b3245b4	c10::IValue::dump	void () const	RbTorchAI::C10::IValue#dump	proposed	design only
 ada02a3b3531676e8e47	c10::IValue::internalToPointer	const void *() const	RbTorchAI::C10::IValue#internal_to_pointer	proposed	design only
 76156b48cada2854e4e4	c10::IValue::make_capsule	IValue (intrusive_ptr<torch::CustomClassHolder>)	RbTorchAI::C10::IValue.make_capsule	proposed	design only
-95f7f62e2eae47e135b1	c10::IValue::operator=	IValue &(IValue &&) & noexcept	RbTorchAI::C10::IValue#assign	proposed	design only
-9d0236247cff62dccd42	c10::IValue::operator=	IValue &(const IValue &) &	RbTorchAI::C10::IValue#assign	proposed	design only
-e70ef8111f2fbcda5886	c10::IValue::to	T () &&	RbTorchAI::C10::IValue#to	proposed	design only
-8ed3508131afaf2121cd	c10::IValue::to	typename c10::detail::ivalue_to_const_ref_overload_return<T>::type () const &	RbTorchAI::C10::IValue#to	proposed	design only
+95f7f62e2eae47e135b1	c10::IValue::operator=	IValue &(IValue &&) & noexcept	RbTorchAI::C10::IValue#assign	candidate	descriptors.cpp
+9d0236247cff62dccd42	c10::IValue::operator=	IValue &(const IValue &) &	RbTorchAI::C10::IValue#assign	candidate	descriptors.cpp
+e70ef8111f2fbcda5886	c10::IValue::to	T () &&	RbTorchAI::C10::IValue#to	candidate	IValue::TARGETS
+8ed3508131afaf2121cd	c10::IValue::to	typename c10::detail::ivalue_to_const_ref_overload_return<T>::type () const &	RbTorchAI::C10::IValue#to	candidate	IValue::TARGETS
 f5cff6cbc32f24e63ab6	c10::IValue::toAwait	c10::intrusive_ptr<ivalue::Await> () &&	RbTorchAI::C10::IValue#to_await	proposed	design only
 1595aec0dbf8731a7e92	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () &&	RbTorchAI::C10::IValue#to_blob	proposed	design only
 7cc6999b7f38d2e80739	c10::IValue::toBlob	c10::intrusive_ptr<caffe2::Blob> () const &	RbTorchAI::C10::IValue#to_blob	proposed	design only
@@ -898,15 +898,15 @@ e93b0cfe3875b3f3de6e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClas
 7c65758e11f47f0afd42	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () &&	RbTorchAI::C10::IValue#to_custom_class	proposed	design only
 d4571e933d7c2a98bcfb	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () const &	RbTorchAI::C10::IValue#to_custom_class	proposed	design only
 fc7fd718146f6acadbbf	c10::IValue::toDimname	at::Dimname () const	RbTorchAI::C10::IValue#to_dimname	proposed	design only
-979b1bda2df1b4edb9f8	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () &&	RbTorchAI::C10::IValue#to_enum_holder	proposed	design only
-cce93befe18f0dc1cc85	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () const &	RbTorchAI::C10::IValue#to_enum_holder	proposed	design only
+979b1bda2df1b4edb9f8	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () &&	RbTorchAI::C10::IValue#to_enum_holder	candidate	IValue cell; owning token, move via true
+cce93befe18f0dc1cc85	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHolder> () const &	RbTorchAI::C10::IValue#to_enum_holder	candidate	IValue cell; owning token, move via true
 bfc0dd86a7176d4e11f6	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () &&	RbTorchAI::C10::IValue#to_future	proposed	design only
 794e90f232489f3e111a	c10::IValue::toModule	torch::jit::Module () const	RbTorchAI::C10::IValue#to_module	proposed	design only
-c87b98be0ef8eaf8b8d1	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () &&	RbTorchAI::C10::IValue#to_object	proposed	design only
-44f78b658e092780fb34	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () const &	RbTorchAI::C10::IValue#to_object	proposed	design only
-e5b468bf49d7ae2fd14a	c10::IValue::toObjectRef	ivalue::Object &() const	RbTorchAI::C10::IValue#to_object_ref	proposed	design only
-97b0020b41508eab4678	c10::IValue::toOptional	std::optional<T> ()	RbTorchAI::C10::IValue#to_optional	proposed	design only
-06067a75d189ef1aa4df	c10::IValue::toOptional	std::optional<T> () const	RbTorchAI::C10::IValue#to_optional	proposed	design only
+c87b98be0ef8eaf8b8d1	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () &&	RbTorchAI::C10::IValue#to_object	candidate	IValue cell; owning token, move via true
+44f78b658e092780fb34	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () const &	RbTorchAI::C10::IValue#to_object	candidate	IValue cell; owning token, move via true
+e5b468bf49d7ae2fd14a	c10::IValue::toObjectRef	ivalue::Object &() const	RbTorchAI::C10::IValue#to_object_ref	candidate	descriptors.cpp
+97b0020b41508eab4678	c10::IValue::toOptional	std::optional<T> ()	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
+06067a75d189ef1aa4df	c10::IValue::toOptional	std::optional<T> () const	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
 57f73cac186c5ccf7dca	c10::IValue::toPyObject	PyObject *() const	RbTorchAI::C10::IValue#to_py_object	proposed	design only
 c79158075231c7b04545	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () &&	RbTorchAI::C10::IValue#to_py_object_holder	proposed	design only
 1dba10663cf776cd1510	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () const &	RbTorchAI::C10::IValue#to_py_object_holder	proposed	design only
@@ -915,38 +915,38 @@ c79158075231c7b04545	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::Py
 8966b8f77c085107f00e	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () &&	RbTorchAI::C10::IValue#to_rref	proposed	design only
 dcf04663f2911849af88	c10::IValue::toRRef	c10::intrusive_ptr<c10::RRefInterface> () const &	RbTorchAI::C10::IValue#to_rref	proposed	design only
 165d6efe5ad0f90be3cf	c10::IValue::visit	void (const std::function<bool (const IValue &)> &) const	RbTorchAI::C10::IValue#visit	proposed	design only
-3daa880b6d7b8b6fa48f	c10::Object::Object	void (StrongTypePtr, size_t)	RbTorchAI::C10::Object.new	proposed	design only
-622fa8cc7fc6fe5987f7	c10::Object::Object	void (WeakOrStrongTypePtr, size_t)	RbTorchAI::C10::Object.new	proposed	design only
+3daa880b6d7b8b6fa48f	c10::Object::Object	void (StrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.new	candidate	ObjectValue; slot count must match ClassType
+622fa8cc7fc6fe5987f7	c10::Object::Object	void (WeakOrStrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.new	candidate	ObjectValue; slot count must match ClassType
 767b4332accdc2c9f441	c10::Object::compilation_unit	std::shared_ptr<torch::jit::CompilationUnit> ()	RbTorchAI::C10::Object#compilation_unit	proposed	design only
-24f18af33b36f178a626	c10::Object::copy	c10::intrusive_ptr<Object> () const	RbTorchAI::C10::Object#copy	proposed	design only
-24c154d32214d4e59852	c10::Object::copy_to_weak_compilation_ref	c10::intrusive_ptr<Object> () const	RbTorchAI::C10::Object#copy_to_weak_compilation_ref	proposed	design only
-10110fc9cb1c4b303283	c10::Object::create	c10::intrusive_ptr<Object> (ClassTypePtr, size_t)	RbTorchAI::C10::Object.create	proposed	design only
-24106ee3e766fec91b5c	c10::Object::create	c10::intrusive_ptr<Object> (StrongTypePtr, size_t)	RbTorchAI::C10::Object.create	proposed	design only
-6bfaca8bda2c6de564ae	c10::Object::create	c10::intrusive_ptr<Object> (WeakOrStrongTypePtr, size_t)	RbTorchAI::C10::Object.create	proposed	design only
+24f18af33b36f178a626	c10::Object::copy	c10::intrusive_ptr<Object> () const	RbTorchAI::C10::ObjectValue#copy	candidate	ObjectValue; slot count must match ClassType
+24c154d32214d4e59852	c10::Object::copy_to_weak_compilation_ref	c10::intrusive_ptr<Object> () const	RbTorchAI::C10::ObjectValue#copy_to_weak_compilation_ref	candidate	ObjectValue; slot count must match ClassType
+10110fc9cb1c4b303283	c10::Object::create	c10::intrusive_ptr<Object> (ClassTypePtr, size_t)	RbTorchAI::C10::ObjectValue.create	candidate	ObjectValue; slot count must match ClassType
+24106ee3e766fec91b5c	c10::Object::create	c10::intrusive_ptr<Object> (StrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.create	candidate	ObjectValue; slot count must match ClassType
+6bfaca8bda2c6de564ae	c10::Object::create	c10::intrusive_ptr<Object> (WeakOrStrongTypePtr, size_t)	RbTorchAI::C10::ObjectValue.create	candidate	ObjectValue; slot count must match ClassType
 46d1cb7f4cf045c7a83a	c10::Object::deepcopy	c10::intrusive_ptr<Object> (IValue::HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::Object#deepcopy	proposed	design only
 94ee402e5e073732abf9	c10::Object::deepcopy	c10::intrusive_ptr<Object> (std::optional<at::Device>) const	RbTorchAI::C10::Object#deepcopy	proposed	design only
-dcd0819fbc765113ea09	c10::Object::getAttr	IValue (const std::string &) const	RbTorchAI::C10::Object#get_attr	proposed	design only
-656a5b4f8095da62ad1f	c10::Object::getSlot	const IValue &(size_t) const	RbTorchAI::C10::Object#get_slot	proposed	design only
-faabb421746e8797522e	c10::Object::is_empty_strong_compilation_ref	bool () const	RbTorchAI::C10::Object#is_empty_strong_compilation_ref	proposed	design only
-ef7a970e8a11b52eed61	c10::Object::is_weak_compilation_ref	bool () const	RbTorchAI::C10::Object#is_weak_compilation_ref	proposed	design only
-bd06436bba691e7d0ac4	c10::Object::name	std::string () const	RbTorchAI::C10::Object#name	proposed	design only
-b822a7d6e10cadcaec7a	c10::Object::setAttr	void (const std::string &, IValue)	RbTorchAI::C10::Object#set_attr	proposed	design only
-583016ed15195384d632	c10::Object::setSlot	void (size_t, IValue)	RbTorchAI::C10::Object#set_slot	proposed	design only
-6c2d664453265954e234	c10::Object::slots	const std::vector<IValue> &() const	RbTorchAI::C10::Object#slots	proposed	design only
-861e91bee66c4122e666	c10::Object::type	std::shared_ptr<ClassType> () const	RbTorchAI::C10::Object#type	proposed	design only
+dcd0819fbc765113ea09	c10::Object::getAttr	IValue (const std::string &) const	RbTorchAI::C10::ObjectValue#get_attr	candidate	ObjectValue; slot count must match ClassType
+656a5b4f8095da62ad1f	c10::Object::getSlot	const IValue &(size_t) const	RbTorchAI::C10::ObjectValue#get_slot	candidate	ObjectValue; slot count must match ClassType
+faabb421746e8797522e	c10::Object::is_empty_strong_compilation_ref	bool () const	RbTorchAI::C10::ObjectValue#is_empty_strong_compilation_ref	candidate	ObjectValue; slot count must match ClassType
+ef7a970e8a11b52eed61	c10::Object::is_weak_compilation_ref	bool () const	RbTorchAI::C10::ObjectValue#is_weak_compilation_ref	candidate	ObjectValue; slot count must match ClassType
+bd06436bba691e7d0ac4	c10::Object::name	std::string () const	RbTorchAI::C10::ObjectValue#name	candidate	ObjectValue; slot count must match ClassType
+b822a7d6e10cadcaec7a	c10::Object::setAttr	void (const std::string &, IValue)	RbTorchAI::C10::ObjectValue#set_attr	candidate	ObjectValue; slot count must match ClassType
+583016ed15195384d632	c10::Object::setSlot	void (size_t, IValue)	RbTorchAI::C10::ObjectValue#set_slot	candidate	ObjectValue; slot count must match ClassType
+6c2d664453265954e234	c10::Object::slots	const std::vector<IValue> &() const	RbTorchAI::C10::ObjectValue#slots	candidate	ObjectValue; slot count must match ClassType
+861e91bee66c4122e666	c10::Object::type	std::shared_ptr<ClassType> () const	RbTorchAI::C10::ObjectValue#type	candidate	ObjectValue; slot count must match ClassType
 4c81d596a04eee28f793	c10::Future::addCallback	void (T, bool)	RbTorchAI::C10::Future#add_callback	proposed	design only
 a1714fc5bb9ee1fd7886	c10::Future::exception_ptr	std::exception_ptr () const	RbTorchAI::C10::Future#exception_ptr	proposed	design only
 9100d17f0f402270cbc5	c10::Future::storages	const std::vector<WeakStorage> &() const	RbTorchAI::C10::Future#storages	proposed	design only
 d40d5da2e6ac7ea2f606	c10::Future::then	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then	proposed	design only
 6401a12b856107c31338	c10::Future::thenAsync	c10::intrusive_ptr<Future> (T, TypePtr)	RbTorchAI::C10::Future#then_async	proposed	design only
 39d246140754a1838f1a	c10::Await::setFn	void (std::function<IValue ()>)	RbTorchAI::C10::Await#set_fn	proposed	design only
-56d4b8b525cab332e1d4	c10::EnumHolder::EnumHolder	void (std::shared_ptr<EnumType>, std::string, IValue)	RbTorchAI::C10::EnumHolder.new	proposed	design only
-fc595970b453410040eb	c10::EnumHolder::is	bool (const ivalue::EnumHolder &)	RbTorchAI::C10::EnumHolder#is	proposed	design only
-00641e00d15547b67f3d	c10::EnumHolder::name	const std::string &() const	RbTorchAI::C10::EnumHolder#name	proposed	design only
-52235b8879cf45f887a3	c10::EnumHolder::qualifiedClassName	const std::string &() const	RbTorchAI::C10::EnumHolder#qualified_class_name	proposed	design only
-28bc9bf5a7d4f0acf8e9	c10::EnumHolder::type	std::shared_ptr<EnumType> () const	RbTorchAI::C10::EnumHolder#type	proposed	design only
-de5e6eb5acdcbbaa565a	c10::EnumHolder::unqualifiedClassName	const std::string &() const	RbTorchAI::C10::EnumHolder#unqualified_class_name	proposed	design only
-77b7db1b04c1bb66254e	c10::EnumHolder::value	const IValue &() const	RbTorchAI::C10::EnumHolder#value	proposed	design only
+56d4b8b525cab332e1d4	c10::EnumHolder::EnumHolder	void (std::shared_ptr<EnumType>, std::string, IValue)	RbTorchAI::C10::EnumHolder.new	candidate	descriptors.cpp
+fc595970b453410040eb	c10::EnumHolder::is	bool (const ivalue::EnumHolder &)	RbTorchAI::C10::EnumHolder#is	candidate	descriptors.cpp
+00641e00d15547b67f3d	c10::EnumHolder::name	const std::string &() const	RbTorchAI::C10::EnumHolder#name	candidate	descriptors.cpp
+52235b8879cf45f887a3	c10::EnumHolder::qualifiedClassName	const std::string &() const	RbTorchAI::C10::EnumHolder#qualified_class_name	candidate	descriptors.cpp
+28bc9bf5a7d4f0acf8e9	c10::EnumHolder::type	std::shared_ptr<EnumType> () const	RbTorchAI::C10::EnumHolder#type	candidate	descriptors.cpp
+de5e6eb5acdcbbaa565a	c10::EnumHolder::unqualifiedClassName	const std::string &() const	RbTorchAI::C10::EnumHolder#unqualified_class_name	candidate	descriptors.cpp
+77b7db1b04c1bb66254e	c10::EnumHolder::value	const IValue &() const	RbTorchAI::C10::EnumHolder#value	candidate	descriptors.cpp
 5682df54ff3f8384c9e2	c10::FunctionSchema::aliasAnalysis	AliasAnalysisKind () const	RbTorchAI::C10::FunctionSchema#alias_analysis	proposed	design only
 383903665647a4b94e5b	c10::FunctionSchema::canAliasTypeSetsAlias	bool (const std::optional<AliasTypeSet> &, const std::optional<AliasTypeSet> &) const	RbTorchAI::C10::FunctionSchema#can_alias_type_sets_alias	proposed	design only
 fb3162afd3d2b556f1cd	c10::FunctionSchema::checkAndNormalizeInputs	void (std::vector<IValue> &, const std::unordered_map<std::string, IValue> &) const	RbTorchAI::C10::FunctionSchema#check_and_normalize_inputs	proposed	design only

@@ -14,6 +14,9 @@ namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
 void register_c10(VALUE, VALUE);
+namespace descriptors { void register_all(VALUE); }
+namespace conversions { void register_all(VALUE); }
+namespace handles { void register_all(VALUE); }
 namespace functions { void register_all(VALUE); }
 namespace utilities { void register_all(VALUE); }
 namespace schemas { void register_all(VALUE); }
@@ -164,6 +167,9 @@ extern "C" void Init_native() {
     implementation::register_all(core, tensor_class);
     utilities::register_all(core);
     functions::register_all(core);
+    handles::register_all(core);
+    descriptors::register_all(core);
+    conversions::register_all(core);
     register_inputs(mod, scalar_class);
     register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });

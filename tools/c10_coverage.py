@@ -31,7 +31,11 @@ def coverage(include_batch=True, include_more=True, include_remaining=True):
     exact.update({r["id"]: r["ruby"] for r in rows("constructors.tsv")})
     exact.update({r["id"]: r["ruby"] for r in rows("registry.tsv")})
     exact.update({r["id"]: r["ruby"] for r in rows("tuple.tsv")})
+    # New names are scoped by declaration ID in the source batches.
+    scoped = {(row["cpp"], row["ruby"]) for row in rows("c10-implemented.tsv")}
     for row in rows("c10-1.3.tsv"):
+        if (row["cpp"], row["ruby"]) in scoped:
+            continue
         candidates[row["cpp"]].add(row["ruby"])
     for row in rows("scope.tsv"):
         if row["stage"] != "1.3" or row["status"] != "public":
@@ -55,6 +59,8 @@ def coverage(include_batch=True, include_more=True, include_remaining=True):
 
 
 if __name__ == "__main__":
+    from c10_implemented import apply
+    apply()
     data = list(coverage())
     with (AUDIT / "c10-overloads.tsv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")

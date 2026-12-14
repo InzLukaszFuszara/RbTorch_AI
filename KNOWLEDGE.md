@@ -53,3 +53,7 @@
 * Ostatnie 368 ID z inwentarza c10 odtwarzaj przez tools/c10_remaining.py po tools/c10_more.py, przed tools/c10_coverage.py. Weryfikuj rozłączność i zachowuj status proposed, dopóki brak implementacji. Komplet nazw nie oznacza zgodności przeciążeń.
 * Destruktor strażnika odwzorowuj przez zakończenie bloku lub close wewnątrz zakresu. Nie zwalniaj pożyczonych wskaźników. Dla statystyk alokatora kontroluj zakres sum przed zmianą stanu.
 * Dla funkcji arytmetycznych zwracających flagę i zapisujących wynik przez wskaźnik używaj pary [flaga, wynik]. Przygotuj ACCOUNTING_REFERENCE z tools/accounting_reference.cpp przed jednorazowym testem nowego kodu.
+* Dla 500 wdrożeń z audit/c10-implemented.tsv zachowuj ID, typ, implementację i ograniczenia. Po zmianie generatorów źródłowych uruchom python3 -B tools/c10_implemented.py i python3 -B tools/c10_coverage.py. W audit/c10-1.3.tsv nie przenoś dopasowania konkretnego ID na wszystkie przeciążenia tej samej funkcji.
+* Dla uchwytów intrusive_ptr przekazuj token zarządzany przez gem. Po przeniesieniu sprawdzaj pusty uchwyt, a przed dereferencją słabego uchwytu pobierz silną referencję. Nie przyjmuj dowolnych adresów pamięci.
+* W LibTorch 2.8 ClassType::addOrCheckAttribute wywołuje is_parameter dla istniejącego pola. Wymaga to typu modułu także przy zwykłym atrybucie. Sprawdzaj warunek przed wejściem do LibTorch.
+* Wyniki numeryczne IMPLEMENTED_REFERENCE przygotuj przed testem konwersji. Dla natywnych strażników diagnostycznych używaj tylko rodzajów test_info i test_info_2. Przywracaj wcześniejszy stan w ensure.

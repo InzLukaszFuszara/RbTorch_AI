@@ -202,6 +202,8 @@ Box infer(VALUE obj) {
     Depth depth;
     if (NIL_P(obj)) return {};
     if (holds<Value>(obj)) return Value::get(obj);
+    if (holds<Owned<c10::intrusive_ptr<c10::ivalue::Object>>>(obj)) return Owned<c10::intrusive_ptr<c10::ivalue::Object>>::get(obj);
+    if (holds<Owned<c10::intrusive_ptr<c10::ivalue::EnumHolder>>>(obj)) return Box(Owned<c10::intrusive_ptr<c10::ivalue::EnumHolder>>::get(obj));
     if (holds<Text>(obj)) return Text::get(obj);
     Box container;
     if (containers::native(obj, container)) return container;

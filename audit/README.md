@@ -245,7 +245,7 @@ spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
 
 ## Wersja 1.3.0
 
-[c10-1.3.tsv](c10-1.3.tsv) rejestruje 220 nazw, również z obszaru ATen.
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 542 pary nazw, również z obszaru ATen.
 Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
 test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
 tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
@@ -349,8 +349,8 @@ szablonu. Pole scope opisuje wybrany wariant albo rodzinę operacji.
 
 | Status | Liczba | Znaczenie |
 |---|---:|---|
-| candidate | 580 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
-| proposed | 420 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
+| candidate | 712 | Nazwa istnieje w gemie. Trzeba jeszcze zweryfikować zgodność każdego przeciążenia. |
+| proposed | 288 | Projekt interfejsu dla danej sygnatury. Metoda o tej samej nazwie może obsługiwać inny wariant. |
 
 Po pierwszym zestawie w rejestrze głównym pozostało 1368 wpisów unmapped. Samo sprawdzenie
 rejestracji nie dowodzi zgodności ABI ani poprawności wyniku.
@@ -392,9 +392,9 @@ Aby odtworzyć tabelę, komentarze RDoc i rejestr, wykonaj kolejno
 
 | Rodzaj | Liczba ID | Znaczenie |
 | --- | ---: | --- |
-| native | 171 | Metoda zarejestrowana w rozszerzeniu |
-| adapter | 142 | Odwzorowanie przez interfejs Ruby |
-| proposed | 687 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
+| native | 275 | Metoda zarejestrowana w rozszerzeniu |
+| adapter | 303 | Odwzorowanie przez interfejs Ruby |
+| proposed | 422 | Projekt nazwy, implementacja wymaga weryfikacji lub uzupełnienia |
 
 Test more_matches_test.rb sprawdza rozłączność obu zestawów, zgodność z rejestrem
 i dostępność metod. Nie sprawdza semantyki każdego przeciążenia.
@@ -410,12 +410,12 @@ export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
 ### Ostatnie 368 sygnatur 1.3
 
 [c10-remaining.tsv](c10-remaining.tsv) obejmuje dopełnienie dwóch poprzednich
-zestawów i pierwotnych dopasowań. Zawiera 36 pozycji natywnych, 8 adapterów
-i 324 propozycje. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
+zestawów i pierwotnych dopasowań. Zawiera 84 pozycje natywne, 63 adaptery
+i 221 propozycji. Trzy wiersze z poprzedniego zestawu dotyczące CRC64
 zmieniły status na `candidate`. Wszystkie identyfikatory zachowano.
 
-Z 71 destruktorów siedem odpowiada zakończeniu zakresu strażnika, a jeden
-zwolnieniu widoku OptionalArrayRef. Pozostałe 63 propozycje `close`
+Z 71 destruktorów 26 ma odpowiedniki w Ruby. Obejmują one między innymi zakończenie bloku oraz
+zwolnienie widoku OptionalArrayRef. Pozostałe 45 propozycje `close`
 wymagają ustalenia własności. Nie wolno wywoływać destruktora na pożyczonym
 wskaźniku. Kolumna `scope` wskazuje też operacje wymagające obsługi wskaźników.
 Nazwy przy statusie `proposed` nie są obietnicą dostępności w gemie.
@@ -435,3 +435,39 @@ export ACCOUNTING_REFERENCE="$(/tmp/accounting_reference)"
 Test remaining_matches_test.rb kontroluje rozłączność zbiorów, zapis deklaracji
 w rejestrze i publiczną dostępność kandydatów. Wyniki C++ dotyczą liczników,
 przepełnienia iloczynu i CRC64 danych zawierających bajt zerowy.
+
+### Realizacja 500 propozycji z f685d25
+
+[c10-implemented.tsv](c10-implemented.tsv) zawiera dokładne deklaracje,
+nazwy Ruby i ograniczenia implementacji. Jest to podzbiór trzech zestawów.
+Z pierwszego pochodzi 132 ID, z drugiego 265, z ostatniego 103.
+Wspólnie wskazują 299 metod Ruby. Wśród 500 wpisów jest 266 powiązań
+natywnych i 234 adaptery. Liczby dotyczą sygnatur, również specjalizacji
+szablonów o identycznym zapisie. W rejestrze pozostaje 931 propozycji.
+
+Przy generowaniu od podstaw zachowaj kolejność poleceń.
+
+```sh
+python3 -B tools/c10_matches.py
+python3 -B tools/c10_more.py
+python3 -B tools/c10_remaining.py
+python3 -B tools/c10_implemented.py
+python3 -B tools/c10_coverage.py
+```
+
+Skrypt c10_implemented.py przypisuje implementacje wyłącznie po ID i pełnym
+typie, aktualizuje indeks nazw i tworzy komentarze RDoc. Wpisy w indeksie
+dopisane przez ten skrypt nie powodują dopasowania innych przeciążeń.
+Test implemented_test.rb sprawdza widoczność metod i zgodność rejestru dla
+każdego ID. Testy zachowania obejmują wybrane warianty.
+
+Przed jednorazowym testem konwersji na Linuksie przygotuj wzorzec z LibTorch.
+
+```sh
+c++ -std=c++17 -I"$LIBTORCH/include" tools/implemented_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/implemented_reference
+export IMPLEMENTED_REFERENCE="$(/tmp/implemented_reference)"
+```
+
+Program porównuje operatory float z sześcioma typami o obniżonej precyzji,
+konwersję do complex<Half> oraz początkowe metadane kształtu.

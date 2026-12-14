@@ -378,6 +378,7 @@ double real_arg(VALUE v) {
     return argument(v, c10::FloatType::get()).toDouble();
 }
 Number number(VALUE v) {
+    if (rb_typeddata_is_kind_of(v, &Owned<c10::complex<float>>::type)) return Number(Owned<c10::complex<float>>::get(v));
     if (rb_typeddata_is_kind_of(v, &Complex::type)) return Complex::get(v);
     if (RB_TYPE_P(v, T_COMPLEX)) return argument(v, c10::ComplexType::get()).toComplexDouble();
     return Number(real_arg(v), 0);
