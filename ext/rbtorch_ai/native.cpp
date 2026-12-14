@@ -12,6 +12,7 @@
 namespace rbtorch {
 VALUE tensor_class;
 void register_archive(VALUE);
+void register_c10(VALUE, VALUE);
 void register_inputs(VALUE, VALUE);
 void register_jit(VALUE);
 void register_frontend(VALUE, VALUE, VALUE);
@@ -114,7 +115,6 @@ extern "C" void Init_native() {
     register_library(mod);
     register_dictionary(mod);
     register_accelerators(mod, core, tensor_class);
-    extern void register_c10(VALUE, VALUE);
     register_c10(mod, core);
     register_inputs(mod, scalar_class);
     register_jit(mod);
