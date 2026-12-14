@@ -22,7 +22,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 0.8 | Serializacja i akceleratory | 95 |
 | 0.9 | Pozostałe API, rejestracja i ABI stabilne | 184 |
 | 1.0 | Audyt wszystkich sygnatur i zamknięcie braków | Cel 100% |
-| 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0.pre.1 |
+| 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0 |
 
 Każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Przed 1.0 wygeneruj spis deklaracji publicznych
@@ -4602,18 +4602,20 @@ Oba zgłosiły brak urządzeń, więc zakończono testy przed obliczeniami na GP
 Pozostaje weryfikacja pozostałych konfiguracji i działania na sprzęcie.
 [Procedura i kryteria zamknięcia](audit/README.md).
 
-## 1.1 — Natywna kompilacja na Windows x64 (1.1.0.pre.1)
+## 1.1 — Natywna kompilacja na Windows x64 (1.1.0)
 
 Wariant CPU wykorzystuje CRuby 3.4.11 x64-mswin64_140, MSVC v143 i LibTorch 2.8.0 Release.
 Zakres API pochodzi z 1.0.0.pre.4. Audyt 1.0 pozostaje otwarty.
 Konfigurację narzędzi sprawdzają 4 testy z 19 asercjami.
-Odbiór wymaga pozytywnego wyniku [CI na Windows](.github/workflows/windows.yml).
+[CI na Windows Server 2022](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/49186215433)
+potwierdziło kompilację i instalację 1.1.0.pre.1. Test spoza repozytorium
+wykonał 6 asercji bez błędów i pominięć. Wydanie 1.1.0 zachowuje ten kod natywny.
 
 ### Kryteria odbioru
 
-- Udokumentować zgodne pod względem ABI wersje Ruby, kompilatora C++ i LibTorch.
-- Dostosować `extconf.rb` do kompilacji i linkowania na Windows oraz zapewnić ładowanie bibliotek DLL.
-- Zweryfikować w CI na Windows x64 budowę paczki przez `gem build`, kompilację rozszerzenia
+- [x] Udokumentować zgodne pod względem ABI wersje Ruby, kompilatora C++ i LibTorch.
+- [x] Dostosować `extconf.rb` do kompilacji i linkowania na Windows oraz zapewnić ładowanie bibliotek DLL.
+- [x] Zweryfikować w CI na Windows x64 budowę paczki przez `gem build`, kompilację rozszerzenia
   podczas `gem install --local` i wykonanie testów na zainstalowanym gemie.
-- Uzupełnić [BUILDING_WINDOWS.md](BUILDING_WINDOWS.md) o sprawdzone polecenia PowerShell
+- [x] Uzupełnić [BUILDING_WINDOWS.md](BUILDING_WINDOWS.md) o sprawdzone polecenia PowerShell
   oraz diagnostykę błędów kompilacji i ładowania DLL.

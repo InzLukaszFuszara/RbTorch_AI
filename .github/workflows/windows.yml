@@ -22,6 +22,8 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+          fetch-depth: 0
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
       - name: Build, install and verify the installed gem
         shell: pwsh
         run: |
@@ -35,6 +37,18 @@ jobs:
           gem build rbtorch_ai.gemspec
           $package = Get-Item .\rbtorch_ai-*.gem
           gem install --local --no-document $package.FullName
+          # A version-only update needs a packaging check, without repeating native tests.
+          $before = '${{ github.event.before }}'
+          if (!$before) { $before = 'HEAD^' }
+          if ('${{ github.event.action }}' -eq 'synchronize') {
+            $changed = git diff --name-only $before HEAD -- ext lib tools/windows_dependencies.ps1
+          }
+          if ('${{ github.event.action }}' -eq 'synchronize' -and !$changed) {
+            $version = $package.BaseName.Substring('rbtorch_ai-'.Length)
+            Set-Location $env:RUNNER_TEMP
+            ruby -e 'gem "rbtorch_ai", ARGV.fetch(0); require "rbtorch_ai"; puts Gem.loaded_specs.fetch("rbtorch_ai").full_name' $version
+            exit $LASTEXITCODE
+          }
           $test = Resolve-Path test\windows_install_test.rb
           Set-Location $env:RUNNER_TEMP
           ruby $test.Path
