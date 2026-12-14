@@ -28,6 +28,7 @@ std::string string_arg(VALUE value) {
 }
 
 Box nested_argument(VALUE, const c10::TypePtr&);
+VALUE unpack_sym_box(const Box&);
 VALUE unpack_stream_box(const Box&);
 Box unbox_symbolic(VALUE);
 bool symbolic_value(VALUE);
@@ -123,6 +124,7 @@ Box argument(VALUE value, const c10::TypePtr& type) {
 }
 
 VALUE unpack(const Box& box) {
+    if (box.isSymInt() || box.isSymFloat() || box.isSymBool()) return unpack_sym_box(box);
     if (box.isNone()) return Qnil;
     if (box.isTensor()) {
         if (!box.toTensor().defined()) return Qnil;
@@ -233,7 +235,7 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     if (options) {
         VALUE opts = argv[--argc];
         kwargs = NIL_P(kwargs) ? rb_hash_new() : rb_hash_dup(kwargs);
-        for (auto name : {"dtype", "layout", "device", "requires_grad", "pinned_memory"}) {
+        for (auto name : {"dtype", "layout", "device", "requires_grad", "pinned_memory", "memory_format"}) {
             ID reader = rb_intern((std::string(name) + "_opt").c_str());
             VALUE v = rb_funcall(opts, reader, 0);
             if (NIL_P(v)) continue;

@@ -4684,14 +4684,16 @@ obszaru i konfiguracji oraz ich sumę po usunięciu duplikatów.
 
 ### 1.3 — Typy c10 i pamięć
 
-[103 mapowania C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
+[171 mapowań C++ → Ruby](audit/c10-1.3.tsv) obejmują nazwy metod.
 Nie stanowią dowodu zgodności wszystkich 3638 sygnatur przypisanych do 1.3.
+[Rejestr przeciążeń](audit/c10-overloads.tsv) zawiera 371 kandydatów według nazwy i 3267 sygnatur bez dopasowania.
 
 - [x] Udostępnić konwersje Scalar, stałe SymInt, SymFloat i SymBool, opcje
   fabryk, odczyt liczby referencji Storage i urządzenia Generator.
 - [x] Dodać IValue dla skalarów, tensorów, urządzeń, strumieni, pamięci,
   generatorów i zagnieżdżonych Array, Hash oraz krotek.
-- [ ] Uzupełnić symboliczne węzły SymNode, pozostałe typy IValue, warianty
+- [x] Dodać stałe węzły i nieregularne wymiary, opcjonalne tensory i format pamięci.
+- [ ] Uzupełnić pozostałe implementacje SymNode, typy IValue, warianty
   TensorOptions i dowody zgodności na poziomie poszczególnych przeciążeń.
 
 - [ ] Uzupełnić Scalar, SymInt, SymFloat, SymBool, Device, Stream, Storage,

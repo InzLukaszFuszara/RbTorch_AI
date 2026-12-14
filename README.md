@@ -454,3 +454,22 @@ wartości logiczne lub Tensor). Dla pustych list i niejednorodnych wartości
 typem elementu jest Any. Konwersja kopiuje kontenery, zachowuje współdzielenie
 pamięci tensorów i odrzuca cykle oraz zagnieżdżenia przekraczające 64 poziomy.
 Odczyt inną metodą niż odpowiadająca typowi zgłasza TypeError.
+
+### Wymiary nieregularne i format pamięci
+
+```ruby
+core = RbTorchAI::C10
+dim = core::SymInt.new(core::NestedIntSymNodeImpl.new(12, 3))
+box = core::IValue.new(dim)
+p box.to_sym_int.to_sym_node.nested_int_coeff # 3
+
+opts = RbTorchAI::TensorOptions.new.memory_format(:channels_last)
+p RbTorchAI.empty([2, 3, 4, 5], opts).strides # [60, 1, 15, 3]
+```
+
+ConstantSymNodeImpl przyjmuje Integer albo wartość logiczną.
+NestedIntSymNodeImpl opisuje identyfikator wymiaru i dodatni współczynnik.
+Użyj `maybe_as_int` do odczytu opcjonalnego. Węzły nieregularne nie mają
+stałej wartości. Listy tensorów z nil obsługuje `to_optional_tensor_list`.
+Format pamięci można usunąć przez `memory_format(nil)`. Fabryka musi
+obsługiwać argument memory_format w schemacie ATen.

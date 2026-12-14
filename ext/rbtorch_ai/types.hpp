@@ -106,6 +106,13 @@ VALUE options_read(int argc, VALUE* argv, VALUE self) {
         if (argc) {
             VALUE arg = argv[0];
             auto make = [&](at::TensorOptions v) { return Options::create(options_class, v); };
+            if (op == rb_intern("type_equal")) return opts.type_equal(Options::get(arg)) ? Qtrue : Qfalse;
+            if (op == rb_intern("device_index")) return make(opts.device_index(index_arg(arg)));
+            if (op == rb_intern("memory_format") || op == rb_intern("merge_memory_format")) {
+                std::optional<at::MemoryFormat> fmt;
+                if (!NIL_P(arg)) fmt = argument(arg, c10::MemoryFormatType::get()).toMemoryFormat();
+                return make(op == rb_intern("memory_format") ? opts.memory_format(fmt) : opts.merge_memory_format(fmt));
+            }
             if (op == rb_intern("device")) return make(opts.device(as_device(arg)));
             if (op == rb_intern("requires_grad")) return make(opts.requires_grad(boolean(arg)));
             if (op == rb_intern("pinned_memory")) return make(opts.pinned_memory(boolean(arg)));
@@ -114,7 +121,25 @@ VALUE options_read(int argc, VALUE* argv, VALUE self) {
             if (op != rb_intern("dtype")) throw Mismatch{};
             if (!NIL_P(arg)) return make(opts.dtype(argument(arg, c10::ScalarTypeType::get()).toScalarType()));
         }
-        if (op == rb_intern("merge_in")) throw Mismatch{};
+        if (op == rb_intern("merge_in") || op == rb_intern("type_equal") ||
+            op == rb_intern("memory_format") || op == rb_intern("merge_memory_format")) throw Mismatch{};
+        if (op == rb_intern("has_memory_format")) return opts.has_memory_format() ? Qtrue : Qfalse;
+        if (op == rb_intern("memory_format_opt")) {
+            if (!opts.has_memory_format()) return Qnil;
+            switch (*opts.memory_format_opt()) {
+                case at::MemoryFormat::Contiguous: return ID2SYM(rb_intern("contiguous"));
+                case at::MemoryFormat::Preserve: return ID2SYM(rb_intern("preserve"));
+                case at::MemoryFormat::ChannelsLast: return ID2SYM(rb_intern("channels_last"));
+                case at::MemoryFormat::ChannelsLast3d: return ID2SYM(rb_intern("channels_last_3d"));
+                default: throw Mismatch{};
+            }
+        }
+        if (op == rb_intern("device_index")) return INT2NUM(opts.device_index());
+        if (op == rb_intern("backend")) return ID2SYM(rb_intern(c10::toString(opts.backend())));
+        if (op == rb_intern("compute_dispatch_key")) return ID2SYM(rb_intern(c10::toString(opts.computeDispatchKey())));
+        if (op == rb_intern("is_sparse")) return opts.is_sparse() ? Qtrue : Qfalse;
+        if (op == rb_intern("is_sparse_csr")) return opts.is_sparse_csr() ? Qtrue : Qfalse;
+        if (op == rb_intern("is_sparse_compressed")) return opts.is_sparse_compressed() ? Qtrue : Qfalse;
 #define OPTION(name, result) \
         if (op == rb_intern("has_" #name)) return opts.has_##name() ? Qtrue : Qfalse; \
         if (op == rb_intern(#name "_opt") && !opts.has_##name()) return Qnil; \
@@ -193,7 +218,9 @@ void register_values(VALUE mod, VALUE core) {
     rb_undef_alloc_func(options_class);
     rb_define_singleton_method(options_class, "new", RUBY_METHOD_FUNC(options_new), -1);
     for (auto name : {"dtype", "device", "layout", "requires_grad", "pinned_memory", "merge_in",
-                      "has_dtype", "has_device", "has_layout", "has_requires_grad", "has_pinned_memory",
+                      "memory_format", "has_memory_format", "memory_format_opt", "merge_memory_format",
+                      "device_index", "type_equal", "backend", "compute_dispatch_key", "is_sparse",
+                      "is_sparse_csr", "is_sparse_compressed", "has_dtype", "has_device", "has_layout", "has_requires_grad", "has_pinned_memory",
                       "dtype_opt", "device_opt", "layout_opt", "requires_grad_opt", "pinned_memory_opt"})
         rb_define_method(options_class, name, RUBY_METHOD_FUNC(options_read), -1);
 }

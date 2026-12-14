@@ -1,4 +1,5 @@
 #include <algorithm>
+#include <ATen/core/NestedIntSymNodeImpl.h>
 #include "api.hpp"
 
 namespace rbtorch {
@@ -21,6 +22,77 @@ bool holds(VALUE obj) {
     return rb_typeddata_is_kind_of(obj, &T::type);
 }
 
+using Node = Owned<c10::SymNode>;
+VALUE node_class, constant_class, nested_class;
+
+VALUE wrap_node(c10::SymNode node) {
+    TORCH_CHECK(node, "Missing SymNode");
+    auto klass = node->is_nested_int() ? nested_class : node->is_constant() ? constant_class : node_class;
+    return Node::create(klass, std::move(node));
+}
+
+VALUE constant_new(VALUE, VALUE value) {
+    return checked([&] {
+        if (value == Qtrue || value == Qfalse)
+            return wrap_node(c10::make_intrusive<c10::ConstantSymNodeImpl<bool>>(boolean(value)));
+        return wrap_node(c10::make_intrusive<c10::ConstantSymNodeImpl<int64_t>>(integer(value)));
+    });
+}
+
+VALUE nested_new(VALUE, VALUE id, VALUE coeff) {
+    return checked([&] {
+        auto n = integer(coeff);
+        TORCH_CHECK(n > 0, "Expected a positive nested dimension coefficient");
+        return wrap_node(c10::make_intrusive<c10::NestedIntSymNodeImpl>(integer(id), n));
+    });
+}
+
+VALUE optional_int(std::optional<int64_t> v) {
+    if (!v) return Qnil;
+    auto convert = [&] { return LL2NUM(*v); };
+    return protect(convert);
+}
+
+VALUE node_read(VALUE self) {
+    return checked([&]() -> VALUE {
+        const auto& node = Node::get(self);
+        ID op = rb_frame_this_func();
+        if (op == rb_intern("str")) return ruby_string(node->str());
+        if (op == rb_intern("constant_int")) return optional_int(node->constant_int());
+        if (op == rb_intern("nested_int")) return optional_int(node->nested_int());
+        if (op == rb_intern("nested_int_coeff")) return optional_int(node->nested_int_coeff());
+        if (op == rb_intern("constant_bool")) {
+            auto v = node->constant_bool();
+            return v ? truth(*v) : Qnil;
+        }
+        if (op == rb_intern("is_bool")) return truth(node->is_bool());
+        if (op == rb_intern("is_int")) return truth(node->is_int());
+        if (op == rb_intern("is_float")) return truth(node->is_float());
+        if (op == rb_intern("is_nested_int")) return truth(node->is_nested_int());
+        if (op == rb_intern("is_constant")) return truth(node->is_constant());
+        if (op == rb_intern("is_symbolic")) return truth(node->is_symbolic());
+        return truth(node->has_hint());
+    });
+}
+
+VALUE wrap_integer(VALUE self, VALUE value) {
+    return checked([&] { return wrap_node(Node::get(self)->wrap_int(integer(value))); });
+}
+
+void register_nodes(VALUE core) {
+    node_class = rb_define_class_under(core, "SymNodeImpl", rb_cObject);
+    rb_undef_alloc_func(node_class);
+    constant_class = rb_define_class_under(core, "ConstantSymNodeImpl", node_class);
+    nested_class = rb_define_class_under(core, "NestedIntSymNodeImpl", node_class);
+    for (auto ptr : {&node_class, &constant_class, &nested_class}) rb_global_variable(ptr);
+    rb_define_singleton_method(constant_class, "new", RUBY_METHOD_FUNC(constant_new), 1);
+    rb_define_singleton_method(nested_class, "new", RUBY_METHOD_FUNC(nested_new), 2);
+    rb_define_method(nested_class, "wrap_int", RUBY_METHOD_FUNC(wrap_integer), 1);
+    for (auto name : {"str", "constant_int", "constant_bool", "nested_int", "nested_int_coeff",
+                      "is_bool", "is_int", "is_float", "is_nested_int", "is_constant", "is_symbolic", "has_hint"})
+        rb_define_method(node_class, name, RUBY_METHOD_FUNC(node_read), 0);
+}
+
 struct Depth {
     static thread_local unsigned level;
     Depth() {
@@ -38,6 +110,9 @@ c10::TypePtr common_type(const std::vector<Box>& items) {
     // Tensor IValue types may carry sizes and strides. Tensor[] uses the generic type.
     if (std::all_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor(); }))
         return c10::TensorType::get();
+    if (std::any_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor(); }) &&
+        std::all_of(items.begin(), items.end(), [](const Box& b) { return b.isTensor() || b.isNone(); }))
+        return c10::OptionalType::create(c10::TensorType::get());
     auto type = items.front().type();
     for (const auto& item : items)
         if (*item.type() != *type) return c10::AnyType::get();
@@ -103,6 +178,12 @@ Box unbox_symbolic(VALUE obj) {
     return Bool::get(obj);
 }
 
+VALUE unpack_sym_box(const Box& box) {
+    if (box.isSymInt()) return Int::create(sym_int, box.toSymInt());
+    if (box.isSymBool()) return Bool::create(sym_bool, box.toSymBool());
+    return Float::create(sym_float, box.toSymFloat());
+}
+
 VALUE unpack_stream_box(const Box& box) {
     return wrap_stream_as(box.toStream(), stream);
 }
@@ -151,7 +232,55 @@ VALUE box_read(VALUE self) {
         if (op == rb_intern("tag_kind")) return ruby_string(b.tagKind());
         if (op == rb_intern("is_none")) return truth(b.isNone());
         if (op == rb_intern("is_scalar")) return truth(b.isScalar());
+        if (op == rb_intern("is_await")) return truth(b.isAwait());
+        if (op == rb_intern("is_blob")) return truth(b.isBlob());
+        if (op == rb_intern("is_capsule")) return truth(b.isCapsule());
+        if (op == rb_intern("is_custom_class")) return truth(b.isCustomClass());
+        if (op == rb_intern("is_enum")) return truth(b.isEnum());
+        if (op == rb_intern("is_future")) return truth(b.isFuture());
+        if (op == rb_intern("is_module")) return truth(b.isModule());
+        if (op == rb_intern("is_object")) return truth(b.isObject());
+        if (op == rb_intern("is_ptr_type")) return truth(b.isPtrType());
+        if (op == rb_intern("is_py_object")) return truth(b.isPyObject());
+        if (op == rb_intern("is_quantizer")) return truth(b.isQuantizer());
+        if (op == rb_intern("is_r_ref")) return truth(b.isRRef());
+        if (op == rb_intern("is_sym_int")) return truth(b.isSymInt());
+        if (op == rb_intern("is_sym_float")) return truth(b.isSymFloat());
+        if (op == rb_intern("is_sym_bool")) return truth(b.isSymBool());
+        if (op == rb_intern("is_sym_int_list")) return truth(b.isSymIntList());
+        if (op == rb_intern("is_optional_tensor_list")) return truth(b.isOptionalTensorList());
+        if (op == rb_intern("to_none") && b.isNone()) return ruby_string(b.toNone());
+        if (op == rb_intern("to_optional_string_ref") && b.isNone()) return Qnil;
+        if (op == rb_intern("to_scalar") && b.isScalar()) {
+            auto make = [&] { return rb_funcall(scalar_class, rb_intern("new"), 1, unpack(b)); };
+            return protect(make);
+        }
+        if (op == rb_intern("to_sym_int") && (b.isInt() || b.isSymInt())) return Int::create(sym_int, b.toSymInt());
+        if (op == rb_intern("to_sym_bool") && (b.isBool() || b.isSymBool())) return Bool::create(sym_bool, b.toSymBool());
+        if (op == rb_intern("to_sym_float") && (b.isDouble() || b.isSymFloat())) return Float::create(sym_float, b.toSymFloat());
         bool valid = false;
+        if (op == rb_intern("to_optional_string_ref")) valid = b.isString();
+        if (op == rb_intern("to_string_ref")) valid = b.isString();
+        if (op == rb_intern("to_string_view")) valid = b.isString();
+        if (op == rb_intern("to_list_ref")) valid = b.isList();
+        if (op == rb_intern("to_tuple_ref")) valid = b.isTuple();
+        if (op == rb_intern("to_optional_tensor_list")) valid = b.isOptionalTensorList();
+        if ((op == rb_intern("to_sym_int_list") || op == rb_intern("to_sym_int_vector")) &&
+            (b.isIntList() || b.isSymIntList())) {
+            auto values = b.toSymIntVector();
+            auto convert = [&] {
+                VALUE result = rb_ary_new_capa(values.size());
+                for (const auto& v : values) rb_ary_push(result, Int::create(sym_int, v));
+                return result;
+            };
+            return protect(convert);
+        }
+        if (op == rb_intern("to_dim_vector")) valid = b.isIntList();
+        if (op == rb_intern("to_int_vector")) valid = b.isIntList();
+        if (op == rb_intern("to_double_vector")) valid = b.isDoubleList();
+        if (op == rb_intern("to_tensor_vector")) valid = b.isTensorList();
+        if (op == rb_intern("to_complex_double_vector")) valid = b.isComplexDoubleList();
+        if (op == rb_intern("to_optional_tensor_vector")) valid = b.isOptionalTensorList();
 #define BOX_KIND(name, test) \
         if (op == rb_intern("is_" #name)) return truth(b.test()); \
         if (op == rb_intern("to_" #name)) valid = b.test()
@@ -182,6 +311,13 @@ VALUE box_read(VALUE self) {
 
 VALUE sym_new(VALUE klass, VALUE value) {
     return checked([&] {
+        if (holds<Node>(value)) {
+            const auto& node = Node::get(value);
+            if (klass == sym_int && node->is_int()) return Int::create(klass, node);
+            if (klass == sym_bool && node->is_bool()) return Bool::create(klass, node);
+            if (klass == sym_float && node->is_float()) return Float::create(klass, node);
+            throw Mismatch{};
+        }
         if (klass == sym_int) return Int::create(klass, integer(value));
         if (klass == sym_float) return Float::create(klass, argument(value, c10::FloatType::get()).toDouble());
         if (klass == sym_bool) return Bool::create(klass, boolean(value));
@@ -194,12 +330,27 @@ VALUE sym_read(VALUE self) {
         ID op = rb_frame_this_func();
         if (holds<Bool>(self)) {
             auto& v = Bool::get(self);
+            if (op == rb_intern("is_heap_allocated")) return truth(v.is_heap_allocated());
+            if (op == rb_intern("maybe_as_bool")) {
+                auto b = v.maybe_as_bool();
+                return b ? truth(*b) : Qnil;
+            }
+            if (op == rb_intern("to_sym_node_impl")) {
+                TORCH_CHECK(v.is_heap_allocated(), "SymBool has no node");
+                return wrap_node(v.toSymNodeImpl());
+            }
             if (op == rb_intern("has_hint")) return truth(v.has_hint());
             if (op == rb_intern("sym_not")) return Bool::create(sym_bool, v.sym_not());
             return truth(v.expect_bool());
         }
         if (holds<Int>(self)) {
             auto& v = Int::get(self);
+            if (op == rb_intern("is_heap_allocated")) return truth(v.is_heap_allocated());
+            if (op == rb_intern("maybe_as_int")) return optional_int(v.maybe_as_int());
+            if (op == rb_intern("to_sym_node")) {
+                TORCH_CHECK(v.is_heap_allocated(), "SymInt has no node");
+                return wrap_node(v.toSymNode());
+            }
             if (op == rb_intern("has_hint")) return truth(v.has_hint());
             if (op == rb_intern("is_symbolic")) return truth(v.is_symbolic());
             return LL2NUM(v.expect_int());
@@ -267,6 +418,7 @@ Box nested_argument(VALUE obj, const c10::TypePtr& type) {
 }
 
 void register_c10(VALUE, VALUE core) {
+    register_nodes(core);
     stream = rb_const_get(core, rb_intern("Stream"));
     ivalue = rb_define_class_under(core, "IValue", rb_cObject);
     rb_undef_alloc_func(ivalue);
@@ -276,6 +428,16 @@ void register_c10(VALUE, VALUE core) {
     rb_define_singleton_method(tuple, "create", RUBY_METHOD_FUNC(tuple_create), 1);
     for (auto name : {"is_alias_of", "is_same_identity"})
         rb_define_method(ivalue, name, RUBY_METHOD_FUNC(box_compare), 1);
+    for (auto name : {"is_await", "is_blob", "is_capsule", "is_custom_class",
+                      "is_enum", "is_future", "is_module", "is_object",
+                      "is_ptr_type", "is_py_object", "is_quantizer", "is_r_ref",
+                      "is_sym_int", "is_sym_float", "is_sym_bool", "is_sym_int_list",
+                      "is_optional_tensor_list", "to_scalar", "to_none", "to_sym_int",
+                      "to_sym_bool", "to_sym_float", "to_optional_string_ref", "to_string_ref",
+                      "to_string_view", "to_list_ref", "to_tuple_ref", "to_optional_tensor_list",
+                      "to_sym_int_list", "to_dim_vector", "to_int_vector", "to_double_vector",
+                      "to_tensor_vector", "to_complex_double_vector", "to_optional_tensor_vector", "to_sym_int_vector"})
+        rb_define_method(ivalue, name, RUBY_METHOD_FUNC(box_read), 0);
     for (auto name : {"tag_kind", "is_none", "is_scalar"})
         rb_define_method(ivalue, name, RUBY_METHOD_FUNC(box_read), 0);
     for (auto kind : {"int", "double", "bool", "complex_double", "string", "list", "tuple",
@@ -292,6 +454,10 @@ void register_c10(VALUE, VALUE core) {
         rb_define_singleton_method(klass, "new", RUBY_METHOD_FUNC(sym_new), 1);
         rb_define_method(klass, "has_hint", RUBY_METHOD_FUNC(sym_read), 0);
     }
+    for (auto name : {"is_heap_allocated", "maybe_as_int", "to_sym_node"})
+        rb_define_method(sym_int, name, RUBY_METHOD_FUNC(sym_read), 0);
+    for (auto name : {"is_heap_allocated", "maybe_as_bool", "to_sym_node_impl"})
+        rb_define_method(sym_bool, name, RUBY_METHOD_FUNC(sym_read), 0);
     rb_define_method(sym_int, "expect_int", RUBY_METHOD_FUNC(sym_read), 0);
     rb_define_method(sym_float, "expect_float", RUBY_METHOD_FUNC(sym_read), 0);
     rb_define_method(sym_bool, "expect_bool", RUBY_METHOD_FUNC(sym_read), 0);

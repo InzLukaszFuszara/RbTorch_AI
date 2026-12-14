@@ -11,6 +11,61 @@ module RbTorchAI
     # Przyjmuje opcjonalny symbol dtype.
 
     ##
+    # :method: memory_format
+    #
+    # Odpowiednik c10::TensorOptions::memory_format.
+
+    ##
+    # :method: memory_format_opt
+    #
+    # Odpowiednik c10::TensorOptions::memory_format_opt.
+
+    ##
+    # :method: has_memory_format
+    #
+    # Odpowiednik c10::TensorOptions::has_memory_format.
+
+    ##
+    # :method: merge_memory_format
+    #
+    # Odpowiednik c10::TensorOptions::merge_memory_format.
+
+    ##
+    # :method: type_equal
+    #
+    # Odpowiednik c10::TensorOptions::type_equal.
+
+    ##
+    # :method: backend
+    #
+    # Odpowiednik c10::TensorOptions::backend.
+
+    ##
+    # :method: compute_dispatch_key
+    #
+    # Odpowiednik c10::TensorOptions::computeDispatchKey.
+
+    ##
+    # :method: device_index
+    #
+    # Odpowiednik c10::TensorOptions::device_index.
+
+    ##
+    # :method: is_sparse
+    #
+    # Odpowiednik c10::TensorOptions::is_sparse.
+
+    ##
+    # :method: is_sparse_csr
+    #
+    # Odpowiednik c10::TensorOptions::is_sparse_csr.
+
+    ##
+    # :method: is_sparse_compressed
+    #
+    # Odpowiednik c10::TensorOptions::is_sparse_compressed.
+
+    ##
     # :method: merge_in
     #
     # Zwraca nowe opcje z nadpisanymi polami.
@@ -146,12 +201,276 @@ module RbTorchAI
 
   # Wartości c10.
   module C10
+    # Węzeł symboliczny c10. Brak wartości opcjonalnej daje nil.
+    class SymNodeImpl
+      ##
+      # :method: str
+      #
+      # Odpowiednik c10::SymNodeImpl::str.
+
+      ##
+      # :method: constant_int
+      #
+      # Odpowiednik c10::SymNodeImpl::constant_int.
+
+      ##
+      # :method: constant_bool
+      #
+      # Odpowiednik c10::SymNodeImpl::constant_bool.
+
+      ##
+      # :method: nested_int
+      #
+      # Odpowiednik c10::SymNodeImpl::nested_int.
+
+      ##
+      # :method: nested_int_coeff
+      #
+      # Odpowiednik c10::SymNodeImpl::nested_int_coeff.
+
+      ##
+      # :method: is_bool
+      #
+      # Odpowiednik c10::SymNodeImpl::is_bool.
+
+      ##
+      # :method: is_int
+      #
+      # Odpowiednik c10::SymNodeImpl::is_int.
+
+      ##
+      # :method: is_float
+      #
+      # Odpowiednik c10::SymNodeImpl::is_float.
+
+      ##
+      # :method: is_nested_int
+      #
+      # Odpowiednik c10::SymNodeImpl::is_nested_int.
+
+      ##
+      # :method: is_constant
+      #
+      # Odpowiednik c10::SymNodeImpl::is_constant.
+
+      ##
+      # :method: is_symbolic
+      #
+      # Odpowiednik c10::SymNodeImpl::is_symbolic.
+
+      ##
+      # :method: has_hint
+      #
+      # Odpowiednik c10::SymNodeImpl::has_hint.
+    end
+
+    # Stały węzeł liczbowy albo logiczny.
+    class ConstantSymNodeImpl
+      ##
+      # :singleton-method: new
+      #
+      # Przyjmuje Integer lub wartość logiczną.
+    end
+
+    # Nieregularny wymiar tensora.
+    class NestedIntSymNodeImpl
+      ##
+      # :singleton-method: new
+      #
+      # Przyjmuje identyfikator i dodatni współczynnik wymiaru.
+
+      ##
+      # :method: wrap_int
+      #
+      # Odpowiednik c10::NestedIntSymNodeImpl::wrap_int.
+    end
+
     # Wartość JIT. Odczyt niezgodnego typu zgłasza TypeError.
     class IValue
       ##
       # :singleton-method: new
       #
       # Przyjmuje nil, skalar, String, tensor, zasób c10, Array, Hash albo IValue.
+
+      ##
+      # :method: is_await
+      #
+      # Odpowiednik c10::IValue::isAwait.
+
+      ##
+      # :method: is_blob
+      #
+      # Odpowiednik c10::IValue::isBlob.
+
+      ##
+      # :method: is_capsule
+      #
+      # Odpowiednik c10::IValue::isCapsule.
+
+      ##
+      # :method: is_custom_class
+      #
+      # Odpowiednik c10::IValue::isCustomClass.
+
+      ##
+      # :method: is_enum
+      #
+      # Odpowiednik c10::IValue::isEnum.
+
+      ##
+      # :method: is_future
+      #
+      # Odpowiednik c10::IValue::isFuture.
+
+      ##
+      # :method: is_module
+      #
+      # Odpowiednik c10::IValue::isModule.
+
+      ##
+      # :method: is_object
+      #
+      # Odpowiednik c10::IValue::isObject.
+
+      ##
+      # :method: is_ptr_type
+      #
+      # Odpowiednik c10::IValue::isPtrType.
+
+      ##
+      # :method: is_py_object
+      #
+      # Odpowiednik c10::IValue::isPyObject.
+
+      ##
+      # :method: is_quantizer
+      #
+      # Odpowiednik c10::IValue::isQuantizer.
+
+      ##
+      # :method: is_r_ref
+      #
+      # Odpowiednik c10::IValue::isRRef.
+
+      ##
+      # :method: is_sym_int
+      #
+      # Odpowiednik c10::IValue::isSymInt.
+
+      ##
+      # :method: is_sym_float
+      #
+      # Odpowiednik c10::IValue::isSymFloat.
+
+      ##
+      # :method: is_sym_bool
+      #
+      # Odpowiednik c10::IValue::isSymBool.
+
+      ##
+      # :method: is_sym_int_list
+      #
+      # Odpowiednik c10::IValue::isSymIntList.
+
+      ##
+      # :method: is_optional_tensor_list
+      #
+      # Odpowiednik c10::IValue::isOptionalTensorList.
+
+      ##
+      # :method: to_scalar
+      #
+      # Odpowiednik c10::IValue::toScalar.
+
+      ##
+      # :method: to_none
+      #
+      # Odpowiednik c10::IValue::toNone.
+
+      ##
+      # :method: to_sym_int
+      #
+      # Odpowiednik c10::IValue::toSymInt.
+
+      ##
+      # :method: to_sym_bool
+      #
+      # Odpowiednik c10::IValue::toSymBool.
+
+      ##
+      # :method: to_sym_float
+      #
+      # Odpowiednik c10::IValue::toSymFloat.
+
+      ##
+      # :method: to_optional_string_ref
+      #
+      # Odpowiednik c10::IValue::toOptionalStringRef.
+
+      ##
+      # :method: to_string_ref
+      #
+      # Odpowiednik c10::IValue::toStringRef.
+
+      ##
+      # :method: to_string_view
+      #
+      # Odpowiednik c10::IValue::toStringView.
+
+      ##
+      # :method: to_list_ref
+      #
+      # Odpowiednik c10::IValue::toListRef.
+
+      ##
+      # :method: to_tuple_ref
+      #
+      # Odpowiednik c10::IValue::toTupleRef.
+
+      ##
+      # :method: to_optional_tensor_list
+      #
+      # Odpowiednik c10::IValue::toOptionalTensorList.
+
+      ##
+      # :method: to_sym_int_list
+      #
+      # Odpowiednik c10::IValue::toSymIntList.
+
+      ##
+      # :method: to_dim_vector
+      #
+      # Odpowiednik c10::IValue::toDimVector.
+
+      ##
+      # :method: to_int_vector
+      #
+      # Odpowiednik c10::IValue::toIntVector.
+
+      ##
+      # :method: to_double_vector
+      #
+      # Odpowiednik c10::IValue::toDoubleVector.
+
+      ##
+      # :method: to_tensor_vector
+      #
+      # Odpowiednik c10::IValue::toTensorVector.
+
+      ##
+      # :method: to_complex_double_vector
+      #
+      # Odpowiednik c10::IValue::toComplexDoubleVector.
+
+      ##
+      # :method: to_optional_tensor_vector
+      #
+      # Odpowiednik c10::IValue::toOptionalTensorVector.
+
+      ##
+      # :method: to_sym_int_vector
+      #
+      # Odpowiednik c10::IValue::toSymIntVector.
 
       ##
       # :method: tag_kind
@@ -367,12 +686,27 @@ module RbTorchAI
       # Tworzy IValue z krotką z podanej tablicy.
     end
 
-    # Konkretna wartość SymInt.
+    # Wartość SymInt.
     class SymInt
       ##
       # :singleton-method: new
       #
-      # Tworzy wartość stałą z argumentu Ruby.
+      # Przyjmuje wartość Ruby lub węzeł zgodnego typu.
+
+      ##
+      # :method: to_sym_node
+      #
+      # Odpowiednik c10::SymInt::toSymNode.
+
+      ##
+      # :method: is_heap_allocated
+      #
+      # Odpowiednik c10::SymInt::is_heap_allocated.
+
+      ##
+      # :method: maybe_as_int
+      #
+      # Odpowiednik c10::SymInt::maybe_as_int.
 
       ##
       # :method: expect_int
@@ -420,12 +754,12 @@ module RbTorchAI
       # Odpowiednik c10::SymInt::sym_ge.
     end
 
-    # Konkretna wartość SymFloat.
+    # Wartość SymFloat.
     class SymFloat
       ##
       # :singleton-method: new
       #
-      # Tworzy wartość stałą z argumentu Ruby.
+      # Przyjmuje wartość Ruby lub węzeł zgodnego typu.
 
       ##
       # :method: expect_float
@@ -473,12 +807,27 @@ module RbTorchAI
       # Odpowiednik c10::SymFloat::sym_ge.
     end
 
-    # Konkretna wartość SymBool.
+    # Wartość SymBool.
     class SymBool
       ##
       # :singleton-method: new
       #
-      # Tworzy wartość stałą z argumentu Ruby.
+      # Przyjmuje wartość Ruby lub węzeł zgodnego typu.
+
+      ##
+      # :method: to_sym_node_impl
+      #
+      # Odpowiednik c10::SymBool::toSymNodeImpl.
+
+      ##
+      # :method: is_heap_allocated
+      #
+      # Odpowiednik c10::SymBool::is_heap_allocated.
+
+      ##
+      # :method: maybe_as_bool
+      #
+      # Odpowiednik c10::SymBool::maybe_as_bool.
 
       ##
       # :method: expect_bool

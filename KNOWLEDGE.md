@@ -29,3 +29,5 @@
 * Dla zmian inwentarza uruchamiaj tylko nowe przypadki. Przy samej zmianie wersji paczki sprawdzaj instalację i ładowanie poza drzewem źródeł. Skan nagłówków CUDA i XPU nie wymaga ponawiania testów sprzętu.
 * Od 1.3 aktualizuj audit/c10-1.3.tsv i RDoc razem z bindingami c10. Odróżniaj typy konkretne od węzłów SymNode. Dla IValue waliduj typ przed odczytem i ograniczaj głębokość konwersji. Zachowuj uchwyty tensorów i pamięci, testuj ich czas życia po GC.
 * Rozróżniaj brak opcji od false. Rozwijaj TensorOptions tylko w obsługiwanych fabrykach. Na Windows uruchamiaj test nowego zakresu poza katalogiem źródeł.
+* Po zmianach c10 uruchamiaj generator tools/c10_coverage.py. Dopasowanie nazwy nie dowodzi zgodności przeciążenia. Nowe nagłówki zapisuj osobno od zamrożonej podstawy 1.2.
+* Przed pobraniem węzła SymInt lub SymBool sprawdź is_heap_allocated. Przenoś własność przez c10::SymNode. Nie wymuszaj liczby całkowitej dla wymiaru nieregularnego. Zachowuj nil i false jako osobne wyniki.

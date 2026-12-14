@@ -245,7 +245,7 @@ spoza Linux x64 i Windows x64 pozostają poza zweryfikowanym zakresem.
 
 ## Wersja 1.3.0
 
-[c10-1.3.tsv](c10-1.3.tsv) rejestruje 103 nazwy, również z obszaru ATen.
+[c10-1.3.tsv](c10-1.3.tsv) rejestruje 171 nazw, również z obszaru ATen.
 Nazwy nie zmieniają historycznych liczników 1.2. Testy konwersji zawiera
 test/c10_values_test.rb. Osobny test porównuje wynik Ruby z wykonaniem
 tego samego modelu w C++. Używaj wyłącznie lokalnie utworzonego modelu.
@@ -259,3 +259,15 @@ g++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 export C10_MODEL="$tmp/nested.pt"
 C10_RESULT=$("$tmp/reference" "$C10_MODEL") ruby test/c10_jit_test.rb
 ```
+
+[Rejestr przeciążeń](c10-overloads.tsv) odtworzysz przez
+`python3 tools/c10_coverage.py`. Łączy identyfikatory i typy z 1.2
+z potencjalnymi odpowiednikami Ruby. Status candidate wymaga dalszej oceny
+argumentów i kwalifikatorów. Unmapped oznacza brak nazwy w tabelach.
+Trzy wpisy z dodatkowych nagłówków pozostają poza zamrożonym zbiorem 1.2.
+
+| API 2.8 | Nagłówek |
+|---|---|
+| ConstantSymNodeImpl(T) | c10/core/ConstantSymNodeImpl.h |
+| NestedIntSymNodeImpl(int64_t, int64_t) | ATen/core/NestedIntSymNodeImpl.h |
+| NestedIntSymNodeImpl::wrap_int(int64_t) | ATen/core/NestedIntSymNodeImpl.h |
