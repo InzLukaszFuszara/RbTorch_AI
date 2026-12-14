@@ -39,3 +39,4 @@
 * Używaj wartości TypeKind zamiast referencji do statycznych pól Kind. Nie wszystkie pola Kind są eksportowane przez biblioteki LibTorch.
 * Dla operacji symbolicznych i własności pamięci generuj RDoc i audit/lifetime.tsv przez python3 -B tools/c10_lifetime.py, następnie python3 tools/c10_coverage.py. Dopasowanie sygnatury oznacza kandydata. Sprawdzaj oddzielnie opcjonalne argumenty i implementacje węzłów.
 * Przy oczekiwaniu na Future pozwól na pracę producenta w innym wątku Ruby. Słaby uchwyt Storage może wygasnąć. Wynik lock sprawdzaj przed użyciem.
+* Dla konstruktorów przypisuj identyfikatory konkretnych przeciążeń w audit/constructors.tsv po sprawdzeniu istniejących tabel. Nie przypisuj interfejsowi Ruby wszystkich wariantów wskaźnikowych.

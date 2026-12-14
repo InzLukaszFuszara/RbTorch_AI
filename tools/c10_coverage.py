@@ -17,6 +17,7 @@ def coverage():
     exact.update({r["id"]: r["ruby"] for r in rows("value-types.tsv")})
     exact.update({r["id"]: r["ruby"] for r in rows("tensor-impl.tsv")})
     exact.update({r["id"]: r["ruby"] for r in rows("lifetime.tsv")})
+    exact.update({r["id"]: r["ruby"] for r in rows("constructors.tsv")})
     for row in rows("c10-1.3.tsv"):
         candidates[row["cpp"]].add(row["ruby"])
     for row in rows("scope.tsv"):

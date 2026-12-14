@@ -68,6 +68,21 @@ VALUE set_index(VALUE self, VALUE value) {
     });
 }
 
+VALUE scalar_equal(VALUE self, VALUE other) {
+    return checked([&] {
+        auto left = argument(rb_iv_get(self, "@value"), c10::NumberType::get()).toScalar();
+        auto right = argument(other, c10::NumberType::get());
+        TORCH_CHECK(!left.isSymbolic(), "Expected concrete Scalar");
+        bool same;
+        if (right.isBool()) same = left.equal(right.toBool());
+        else if (right.isInt()) same = left.equal(right.toInt());
+        else if (right.isDouble()) same = left.equal(right.toDouble());
+        else if (right.isComplexDouble()) same = left.equal(right.toComplexDouble());
+        else throw Mismatch{};
+        return same ? Qtrue : Qfalse;
+    });
+}
+
 VALUE scalar_test(int argc, VALUE* argv, VALUE self) {
     bool integral = rb_frame_this_func() == rb_intern("is_integral");
     rb_check_arity(argc, 0, integral ? 1 : 0);
@@ -213,6 +228,7 @@ void register_values(VALUE mod, VALUE core) {
         rb_global_variable(ptr);
     for (auto name : {"at", "front", "back"})
         rb_define_method(array_class, name, RUBY_METHOD_FUNC(array_read), -1);
+    rb_define_method(scalar_class, "equal", RUBY_METHOD_FUNC(scalar_equal), 1);
     rb_define_method(scalar_class, "is_integral", RUBY_METHOD_FUNC(scalar_test), -1);
     rb_define_method(scalar_class, "is_floating_point", RUBY_METHOD_FUNC(scalar_test), -1);
     rb_undef_alloc_func(options_class);

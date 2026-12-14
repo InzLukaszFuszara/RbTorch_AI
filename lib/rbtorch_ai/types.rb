@@ -10,6 +10,11 @@ module RbTorchAI
     end
 
     ##
+    # :method: equal
+    #
+    # Porównuje skalar z liczbą lub wartością logiczną według reguł c10::Scalar.
+
+    ##
     # :method: is_integral
     #
     # Argument include_bool domyślnie uwzględnia wartości logiczne.
@@ -71,6 +76,16 @@ module RbTorchAI
       # :method: back
       #
       # Ostatni element.
+
+      # Odczyt z kontrolą zakresu jak w metodzie at.
+      alias [] at
+
+      # Sprawdza predykat do pierwszego fałszywego wyniku.
+      def all_match(&) # rubocop:disable Naming/PredicateMethod
+        raise ArgumentError, 'Expected a predicate block' unless block_given?
+
+        @values.all?(&)
+      end
 
       # Tworzy widok fragmentu od start o zadanej długości.
       def slice(start, length = @values.size - start)

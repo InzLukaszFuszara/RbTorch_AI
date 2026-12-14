@@ -204,3 +204,8 @@ c10::SymFloat::operator-	RbTorchAI::C10::SymFloat#-
 c10::SymFloat::operator*	RbTorchAI::C10::SymFloat#*
 c10::SymFloat::operator/	RbTorchAI::C10::SymFloat#/
 c10::SymFloat::sqrt	RbTorchAI::C10::SymFloat#sqrt
+c10::Scalar::isIntegral	RbTorchAI::Scalar#is_integral
+c10::Scalar::isFloatingPoint	RbTorchAI::Scalar#is_floating_point
+c10::Scalar::equal	RbTorchAI::Scalar#equal
+c10::ArrayRef::operator[]	RbTorchAI::C10::ArrayRef#[]
+c10::ArrayRef::allMatch	RbTorchAI::C10::ArrayRef#all_match
