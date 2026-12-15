@@ -609,7 +609,7 @@ MaybeOwned i krotki MaybeOwned zwracają tensory lub tablice tensorów. Przecią
 oznaczone w nagłówku `= delete` są pomijane. Generator dzieli wynik między partie: ID z piątej partii
 zostają w niej, pozostałe trafiają do szóstej.
 
-[aten-open.tsv](aten-open.tsv) wylicza 685 ID bez kandydata z przyczyną w kolumnie remaining,
+[aten-open.tsv](aten-open.tsv) wyliczało po tej partii 685 ID bez kandydata z przyczyną w kolumnie remaining,
 np. operator, szablon bez listy specjalizacji, brak obiektu Ruby lub nieobsługiwany typ.
 
 ```sh
@@ -619,3 +619,30 @@ c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_classes_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_classes_reference
 ATEN_CLASSES_REFERENCE="$(/tmp/aten_classes_reference)" ruby -Ilib -Iext test/aten_classes_test.rb
 ```
+
+### Siódma partia 1.4
+
+[aten-implemented-7.tsv](aten-implemented-7.tsv) obejmuje 325 deklaracji: 321 natywnych i 4 adaptery
+do metod Generator i Tensor z wcześniejszych etapów. tools/aten_simple.py obsługuje 34 nowe klasy,
+m.in. strażniki (`close` wywołuje destruktor), `RecordFunction`, `Indexing::TensorIndex`,
+`Namedinference::TensorNames`, `Dimname` i `ATen::Range`. Range i StringView są w `RbTorchAI::ATen`,
+aby nie zasłaniać klas Ruby. Dimname przyjmuje String, Symbol albo obiekt `Dimname`; `*` oznacza wildcard.
+Wyliczenia bez funkcji ToString mają symbole małymi literami w kolejności C++.
+
+Konstruktory zapisują przekształcone argumenty w obiekcie i odwołują się do argumentów Ruby, bo C++
+przechowuje wskaźniki, np. StringView(const char*), TensorArg i TensorName. `new(other)` kopiuje,
+`move(other)` przenosi obiekt jak konstruktor przenoszący. Wskaźniki danych i TensorImpl pochodzą wyłącznie
+z tensorów Ruby. unsafeTensorFromTH z retain=false otrzymuje nową referencję.
+
+Siedem deklaracji nie ma eksportowanego symbolu w libtorch_cpu.so (np. default_names,
+compute_diagonal_outnames, TensorIteratorBase::apply_perm_and_mul z szóstej partii). Wrappery wywołują
+odpowiedniki w simple.cpp przepisane ze źródeł LibTorch 2.8.0. Po dodaniu deklaracji sprawdź:
+
+```sh
+nm -D --undefined-only ext/rbtorch_ai/native.so | c++filt | grep -E 'at::|c10::'
+c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_types_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_types_reference
+ATEN_TYPES_REFERENCE="$(/tmp/aten_types_reference)" ruby -Ilib -Iext test/aten_types_test.rb
+```
+
+Program referencyjny sprawdza funkcje bez symbolu pośrednio, np. przez internal_set_names_inplace.

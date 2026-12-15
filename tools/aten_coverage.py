@@ -10,7 +10,7 @@ from pathlib import Path
 AUDIT = Path(__file__).resolve().parents[1] / "audit"
 MANIFESTS = {"aten-implemented.tsv": 500, "aten-implemented-2.tsv": 500, "aten-implemented-3.tsv": 554,
              "aten-implemented-4.tsv": 302, "aten-implemented-5.tsv": 234,
-             "aten-implemented-6.tsv": 186}
+             "aten-implemented-6.tsv": 186, "aten-implemented-7.tsv": 325}
 
 
 def rows(filename):

@@ -4761,6 +4761,7 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
 | [Czwarta](audit/aten-implemented-4.tsv) | 302 | 272 funkcje meta jąder strukturalnych i 30 setterów precompute_out |
 | [Piąta](audit/aten-implemented-5.tsv) | 234 | Context, wątki, wersje, metody Tensor i funkcje wolne bez schematu |
 | [Szósta](audit/aten-implemented-6.tsv) | 186 | TensorIterator, TensorGeometry, DeprecatedTypeProperties, CPUGeneratorImpl i expand_* |
+| [Siódma](audit/aten-implemented-7.tsv) | 325 | Dimname, wyliczenia, strażniki, RecordFunction, indeksowanie, NamedTensorMeta i TensorArg |
 
 - [x] Udostępnić 1554 przeciążenia ze schematem dyspozytora. Funkcje at:: trafiają do `RbTorchAI`,
   metody do `RbTorchAI::Tensor`, a szablony at::symint do `RbTorchAI::Symint`.
@@ -4780,8 +4781,13 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
 - [x] Udostępnić obiekty TensorIterator, TensorIteratorConfig, TensorGeometry, DeprecatedTypeProperties,
   CPUGeneratorImpl i OperandInfo oraz funkcje expand_* zwracające MaybeOwned ([186 ID](audit/aten-implemented-6.tsv)).
 - [x] Porównać 48 wyników z [programem C++](tools/aten_classes_reference.cpp).
-- [ ] Udostępnić pozostałe 685 deklaracji z [listy otwartych](audit/aten-open.tsv), w tym operatory,
-  szablony, record_function, TensorIndex, Generator i fabryki torch::. Kolumna remaining podaje przyczynę.
+- [x] Udostępnić 34 kolejne klasy ATen i typy Generator, Stream, Storage, Dimname, Half, complex
+  oraz wyliczenia QEngine, MemOverlap i SDPBackend ([325 ID](audit/aten-implemented-7.tsv)).
+  Konstruktory przechowują przekształcone argumenty, więc wskaźniki i referencje C++ pozostają ważne.
+  Siedem funkcji bez eksportowanego symbolu w libtorch_cpu.so odtworzono według źródeł LibTorch 2.8.0.
+- [x] Porównać 49 wyników z [programem C++](tools/aten_types_reference.cpp).
+- [ ] Udostępnić pozostałe 360 deklaracji z [listy otwartych](audit/aten-open.tsv), w tym operatory,
+  szablony, wywołania zwrotne i fabryki torch::. Kolumna remaining podaje przyczynę.
 
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).

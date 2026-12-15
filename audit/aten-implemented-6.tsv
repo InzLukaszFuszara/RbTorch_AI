@@ -86,7 +86,7 @@ ed5e8651a4ce1ef7ad91	at::TensorIterator::nullary_op	TensorIterator (TensorBase &
 818f184d3bc943075d05	at::TensorIterator::unary_float_op	TensorIterator (TensorBase &, const TensorBase &)	RbTorchAI::TensorIterator.unary_float_op	native	typed C++ call
 cec53cc32cec41c1511c	at::TensorIterator::unary_op	TensorIterator (TensorBase &, const TensorBase &)	RbTorchAI::TensorIterator.unary_op	native	typed C++ call
 2669618ad81d530e52e0	at::TensorIteratorBase::_unsafe_set_arg_strides	void (const int64_t, IntArrayRef)	RbTorchAI::TensorIterator#_unsafe_set_arg_strides	native	typed C++ call
-bd1bd366d9e24d41ceee	at::TensorIteratorBase::apply_perm_and_mul	DimVector (IntArrayRef, int) const	RbTorchAI::TensorIterator#apply_perm_and_mul	native	typed C++ call
+bd1bd366d9e24d41ceee	at::TensorIteratorBase::apply_perm_and_mul	DimVector (IntArrayRef, int) const	RbTorchAI::TensorIterator#apply_perm_and_mul	native	symbol not exported; reimplemented after the LibTorch 2.8.0 source
 e4a07803a3f271a6a8f4	at::TensorIteratorBase::build	void (TensorIteratorConfig &)	RbTorchAI::TensorIterator#build	native	typed C++ call
 bdc3b26141e2288d22ee	at::TensorIteratorBase::build_binary_float_op	void (const TensorBase &, const TensorBase &, const TensorBase &)	RbTorchAI::TensorIterator#build_binary_float_op	native	typed C++ call
 16840959eb254cdadd85	at::TensorIteratorBase::build_binary_op	void (const TensorBase &, const TensorBase &, const TensorBase &)	RbTorchAI::TensorIterator#build_binary_op	native	typed C++ call
