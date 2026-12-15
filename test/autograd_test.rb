@@ -111,7 +111,7 @@ class AutogradContextTest < Minitest::Test
   end
 
   def test_roadmap_bindings
-    plan = File.read(File.expand_path('../ROADMAP.md', __dir__))
+    plan = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
     section = plan.split('## 0.4').fetch(1).split('## 0.5').first
     bindings = section.scan(/`(RbTorchAI::[\w:]+)([.#])([\w!=]+)` \| (?:CPU|CUDA) \|/)
     assert_equal 109, bindings.length

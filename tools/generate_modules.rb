@@ -105,7 +105,7 @@ class Layer
   end
 end
 
-section = File.read('ROADMAP.md').split('## 0.6').fetch(1).split('## 0.7').first
+section = File.read('ROADMAP.md', encoding: 'UTF-8').split('## 0.6').fetch(1).split('## 0.7').first
 layers = DATA.each_line.flat_map do |row|
   name, *fields = row.strip.split('|', -1)
   (name.include?('Nd') ? (1..3) : [nil]).map do |dim|

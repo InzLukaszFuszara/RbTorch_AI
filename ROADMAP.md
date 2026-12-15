@@ -4737,6 +4737,9 @@ Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sy
   Przypadki aliasów, GC i wyjątków obejmują value_types_test.rb,
   c10_optional_list_test.rb, c10_values_test.rb i final_c10_test.rb.
 - [x] Porównać 194 różne przypadki graniczne z [programem C++](tools/c10_boundary_reference.cpp).
+- [x] Wykonać pełny przebieg 78 plików testów z wzorcami C++ LibTorch 2.8.0 CPU.
+  Testy i generatory czytają ROADMAP.md oraz tabele audytu jako UTF-8, także w locale C.
+  Test metod Tensor wymaga nazw z 0.3 i rejestracji późniejszych metod w ROADMAP.md lub audit/*.tsv.
 - [ ] Potwierdzić zgodność każdego przeciążenia z LibTorch, w tym warianty
   SymNode, IValue i TensorOptions poza sprawdzonymi specjalizacjami.
 

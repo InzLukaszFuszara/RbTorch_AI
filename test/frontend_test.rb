@@ -7,7 +7,7 @@ class FrontendTest < Minitest::Test
   T = RbTorchAI
 
   def test_binding_names
-    rows = File.readlines(File.expand_path('../audit/bindings.tsv', __dir__), chomp: true).drop(1)
+    rows = File.readlines(File.expand_path('../audit/bindings.tsv', __dir__), chomp: true, encoding: 'UTF-8').drop(1)
     assert_equal 216, rows.size
     rows.each do |row|
       _, ruby = row.split("\t")

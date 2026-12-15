@@ -13,7 +13,7 @@ class StableTest < Minitest::Test
   end
 
   def test_mapping
-    plan = File.read(File.expand_path('../ROADMAP.md', __dir__))
+    plan = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
     section = plan.split('## 0.9').fetch(1).split('## 1.1').first
     api = section.scan(/`(RbTorchAI::[\w:]+)([.#])([^`]+)`/)
     assert_equal 184, api.size

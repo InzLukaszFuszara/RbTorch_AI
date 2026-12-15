@@ -9,7 +9,7 @@ class C10BoundaryTest < Minitest::Test
 
   def test_reference_values
     file = File.expand_path('../audit/c10-boundary.txt', __dir__)
-    records = File.readlines(file, chomp: true)
+    records = File.readlines(file, chomp: true, encoding: 'UTF-8')
     assert_equal 197, records.size
     records.uniq.each do |line|
       kind, input, *expected = line.split

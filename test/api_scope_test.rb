@@ -6,7 +6,8 @@ require 'csv'
 # Spójność inwentarza 1.2, bez uruchamiania LibTorch.
 class ApiScopeTest < Minitest::Test
   def self.rows(file)
-    CSV.read(File.expand_path("../audit/#{file}.tsv", __dir__), headers: true, col_sep: "\t").map(&:to_h)
+    path = File.expand_path("../audit/#{file}.tsv", __dir__)
+    CSV.read(path, headers: true, col_sep: "\t", encoding: 'UTF-8').map(&:to_h)
   end
 
   RECORDS = rows('scope').freeze
@@ -38,7 +39,7 @@ class ApiScopeTest < Minitest::Test
   end
 
   def test_documentation_delta
-    names = File.readlines(File.expand_path('../audit/sphinx-names.txt', __dir__), chomp: true)
+    names = File.readlines(File.expand_path('../audit/sphinx-names.txt', __dir__), chomp: true, encoding: 'UTF-8')
     assert_equal(names - RECORDS.map { |row| row['cpp'] }, self.class.rows('sphinx-delta').map do |row|
       row['cpp_main']
     end)
