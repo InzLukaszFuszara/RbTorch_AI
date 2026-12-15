@@ -25,7 +25,7 @@ class FinalC10Test < Minitest::Test
 
   def rows(name)
     file = File.expand_path("../audit/c10-#{name}.tsv", __dir__)
-    File.readlines(file, chomp: true).drop(1).map { |line| line.split("\t") }
+    File.readlines(file, chomp: true, encoding: 'UTF-8').drop(1).map { |line| line.split("\t") }
   end
 
   def check_entry(index, row)

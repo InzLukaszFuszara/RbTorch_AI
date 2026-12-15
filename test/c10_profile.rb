@@ -14,7 +14,7 @@ module C10Profile
   def python_methods
     @python_methods ||= %w[3 4].flat_map do |batch|
       file = File.expand_path("../audit/c10-implemented-#{batch}.tsv", __dir__)
-      File.readlines(file, chomp: true).drop(1).filter_map do |line|
+      File.readlines(file, chomp: true, encoding: 'UTF-8').drop(1).filter_map do |line|
         path, scope = line.split("\t").values_at(3, 5)
         path if scope.start_with?('--enable-python') && !scope.include?('Ruby retained handle')
       end

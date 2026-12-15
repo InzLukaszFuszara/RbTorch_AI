@@ -65,3 +65,4 @@
 * Zdarzenia rejestru kopiuj w C++ pod mutexem. Wywołuj bloki Ruby podczas poll po opuszczeniu sekcji krytycznej. Zamknięcie uchwytu Dispatcher nie może niszczyć globalnego singletonu.
 * Testy LogMessageFatal i globalnych ustawień uruchamiaj w osobnych procesach. Wyłącz zrzuty pamięci dla testu fatalnego. Nie powtarzaj wykonanych testów przy pakowaniu.
 * Rozróżniaj pokrycie nazw, dostępność w danym profilu oraz zgodność zachowania. Dla c10::Scalar zachowuj uint64 bez konwersji przez podpisany ładunek IValue.
+* Pliki repozytorium w testach i generatorach czytaj z jawnym encoding: 'UTF-8'. Nie zakładaj locale UTF-8. Nowe metody Tensor rejestruj w ROADMAP.md lub audit/*.tsv.

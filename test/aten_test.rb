@@ -13,7 +13,7 @@ class AtenTest < Minitest::Test
   end
 
   def roadmap_names
-    roadmap = File.read(File.expand_path('../ROADMAP.md', __dir__))
+    roadmap = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
     section = roadmap.split('## 0.2').fetch(1).split('## 0.3').first
     section.scan(/`RbTorchAI\.(\w+)`/).flatten
   end

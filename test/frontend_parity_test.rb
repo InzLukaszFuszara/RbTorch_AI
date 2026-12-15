@@ -11,7 +11,7 @@ class FrontendParityTest < Minitest::Test
   GROUPS = { 'fft' => T::Fft, 'special' => T::Special }.freeze
 
   if ROOT
-    CASES = JSON.parse(File.read(File.join(ROOT, 'cases.json')))
+    CASES = JSON.parse(File.read(File.join(ROOT, 'cases.json'), encoding: 'UTF-8'))
     EXPECTED = T.load([], File.join(ROOT, 'expected.pt'))
 
     def test_inventory

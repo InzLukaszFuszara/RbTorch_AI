@@ -23,7 +23,8 @@ class FunctionalBinding
   end
 
   def self.load(path)
-    text = File.read(path).gsub(/#ifndef DOXYGEN_SHOULD_SKIP_THIS.*?#endif/m, '').gsub(%r{//[^\n]*}, '')
+    text = File.read(path, encoding: 'UTF-8')
+    text = text.gsub(/#ifndef DOXYGEN_SHOULD_SKIP_THIS.*?#endif/m, '').gsub(%r{//[^\n]*}, '')
     text.gsub('{}', 'DEFAULT').scan(SIGNATURE).map do |name, signature, body|
       new(name, signature.split.join(' '), body)
     end
@@ -72,7 +73,7 @@ class FunctionalBinding
   end
 end
 
-section = File.read('ROADMAP.md').split('## 0.5').fetch(1).split('## 0.6').first
+section = File.read('ROADMAP.md', encoding: 'UTF-8').split('## 0.5').fetch(1).split('## 0.6').first
 names = section.scan(/`torch::nn::functional::(\w+)`/).flatten
 root = File.join(ENV.fetch('LIBTORCH'), 'include/torch/csrc/api/include/torch/nn/functional')
 bindings = Dir.glob("#{root}/*.h").flat_map { |path| FunctionalBinding.load(path) }

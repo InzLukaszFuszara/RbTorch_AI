@@ -8,7 +8,7 @@ class FunctionalTest < Minitest::Test
   T = RbTorchAI
 
   def test_roadmap
-    plan = File.read(File.expand_path('../ROADMAP.md', __dir__))
+    plan = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
     section = plan.split('## 0.5').fetch(1).split('## 0.6').first
     methods = section.scan(/`RbTorchAI::Nn::Functional\.(\w+)`/).flatten
     assert_equal 100, methods.size

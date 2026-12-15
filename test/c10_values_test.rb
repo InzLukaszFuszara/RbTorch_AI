@@ -11,7 +11,8 @@ class C10ValuesTest < Minitest::Test
   Box = C::IValue
 
   def test_mapping
-    File.readlines(File.expand_path('../audit/c10-1.3.tsv', __dir__), chomp: true).drop(1).each do |row|
+    file = File.expand_path('../audit/c10-1.3.tsv', __dir__)
+    File.readlines(file, chomp: true, encoding: 'UTF-8').drop(1).each do |row|
       path = row.split("\t").last
       next if C10Profile.optional?(path)
 

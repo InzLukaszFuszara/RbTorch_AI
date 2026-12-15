@@ -6,7 +6,8 @@ require 'rbtorch_ai'
 class TensorCoverageTest < Minitest::Test
   Torch = RbTorchAI
   Tensor = Torch::Tensor
-  ROADMAP = File.read(File.expand_path('../ROADMAP.md', __dir__)).split('## 0.3').fetch(1).split('## 0.4').first
+  PLAN = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
+  ROADMAP = PLAN.split('## 0.3').fetch(1).split('## 0.4').first
 
   def test_module_coverage
     names = ROADMAP.scan(/`RbTorchAI\.(\w+)`/).flatten
@@ -16,9 +17,19 @@ class TensorCoverageTest < Minitest::Test
 
   def test_method_coverage
     names = ROADMAP.scan(/`RbTorchAI::Tensor#(\w+)`/).flatten
+    methods = Tensor.instance_methods(false).map(&:to_s)
     assert_equal 561, names.uniq.size
-    assert_equal (names + %w[backward grad]).sort, Tensor.instance_methods(false).map(&:to_s).sort
+    assert_empty names + %w[backward grad] - methods
     assert_respond_to Tensor, :new
+  end
+
+  # Metody dodane po 0.3 są opisane w późniejszych sekcjach ROADMAP.md
+  # lub w tabelach audytu. coerce jest wyłącznie protokołem Ruby.
+  def test_registered_methods
+    tables = Dir[File.expand_path('../audit/*.tsv', __dir__)].map { |path| File.read(path, encoding: 'UTF-8') }
+    registered = tables.push(PLAN).join("\n")
+    unregistered = Tensor.instance_methods(false).map(&:to_s) - %w[backward grad coerce]
+    assert_empty(unregistered.reject { |name| registered.include?("RbTorchAI::Tensor##{name}") })
   end
 end
 

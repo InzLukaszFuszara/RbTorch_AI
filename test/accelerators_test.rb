@@ -12,7 +12,7 @@ class AcceleratorsTest < Minitest::Test
   end
 
   def test_mapping
-    plan = File.read(File.expand_path('../ROADMAP.md', __dir__))
+    plan = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
     section = plan.split('## 0.8').fetch(1).split('## 0.9').first
     entries = section.scan(/`(RbTorchAI[\w:]*)([.#])([^`]+)`/)
     assert_equal 95, entries.size

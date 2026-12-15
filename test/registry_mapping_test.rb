@@ -19,6 +19,6 @@ class RegistryMappingTest < Minitest::Test
 
   def bindings(table)
     path = File.expand_path("../audit/#{table}.tsv", __dir__)
-    File.readlines(path, chomp: true).drop(1).map { |row| row.split("\t").last }
+    File.readlines(path, chomp: true, encoding: 'UTF-8').drop(1).map { |row| row.split("\t").last }
   end
 end

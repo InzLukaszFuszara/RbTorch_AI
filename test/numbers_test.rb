@@ -9,7 +9,8 @@ class NumbersTest < Minitest::Test
   SPECIAL = { 'nan' => Float::NAN, 'inf' => Float::INFINITY, '-inf' => -Float::INFINITY }.freeze
 
   def self.rows(file)
-    File.readlines(File.expand_path("../audit/#{file}.tsv", __dir__), chomp: true).map { |line| line.split("\t") }
+    path = File.expand_path("../audit/#{file}.tsv", __dir__)
+    File.readlines(path, chomp: true, encoding: 'UTF-8').map { |line| line.split("\t") }
   end
 
   REFERENCE = rows('numbers-reference').to_h.freeze

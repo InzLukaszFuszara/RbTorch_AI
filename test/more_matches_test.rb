@@ -38,6 +38,6 @@ class MoreMatchesTest < Minitest::Test
 
   def read_rows(name)
     path = File.expand_path("../audit/#{name}.tsv", __dir__)
-    File.readlines(path, chomp: true).drop(1).map { |line| line.split("\t") }
+    File.readlines(path, chomp: true, encoding: 'UTF-8').drop(1).map { |line| line.split("\t") }
   end
 end

@@ -15,7 +15,7 @@ class ModuleTest < Minitest::Test
   end
 
   def test_roadmap
-    plan = File.read(File.expand_path('../ROADMAP.md', __dir__))
+    plan = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
     rows = plan.split('## 0.6').fetch(1).split('## 0.7').first
     api = rows.scan(/`(RbTorchAI::Nn::[\w:]+)([.#])([^`]+)`/)
     assert_equal 424, api.size

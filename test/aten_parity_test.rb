@@ -10,7 +10,7 @@ class AtenParityTest < Minitest::Test
   ROOT = ENV.fetch('RBTORCH_ATEN_REFERENCE', nil)
 
   if ROOT
-    CASES = JSON.parse(File.read(File.join(ROOT, 'cases.json')))
+    CASES = JSON.parse(File.read(File.join(ROOT, 'cases.json'), encoding: 'UTF-8'))
     EXPECTED = T.load([], File.join(ROOT, 'expected.pt'))
 
     def test_inventory
