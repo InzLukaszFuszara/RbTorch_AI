@@ -217,7 +217,7 @@ struct Overload {
     std::vector<ID> keys;
     std::vector<int> positions;
 };
-std::unordered_map<ID, std::vector<Overload>> registry, methods;
+std::unordered_map<ID, std::vector<Overload>> registry, methods, symbolic;
 
 Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* argv, VALUE kwargs, Writes& writes) {
     Stack stack;
@@ -248,7 +248,7 @@ Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* arg
     return stack;
 }
 
-template<bool instance>
+template<bool instance, bool symint = false>
 VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     VALUE self = instance ? receiver : Qnil;
     ID id = rb_frame_this_func();
@@ -278,7 +278,7 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
         }
     }
     return checked([&]() -> VALUE {
-        for (const auto& candidate : (instance ? methods : registry).at(id)) {
+        for (const auto& candidate : (symint ? symbolic : instance ? methods : registry).at(id)) {
             if ((options || grad != Qundef) && !candidate.factory) continue;
             Stack stack;
             Writes writes;
@@ -302,6 +302,40 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     });
 }
 
+// Owner 0 is RbTorchAI, 1 is Tensor and 2 is RbTorchAI::Symint (at::symint).
+void add_overload(VALUE mod, int owner, const char* ruby, const char* name, const char* overload,
+                  int receiver, bool factory) {
+    ID id = rb_intern(ruby);
+    bool instance = receiver >= 0;
+    auto& candidates = (owner == 2 ? symbolic : instance ? methods : registry)[id];
+    if (candidates.empty()) {
+        if (owner == 2)
+            rb_define_singleton_method(mod, ruby, RUBY_METHOD_FUNC((dispatch<false, true>)), -1);
+        else if (instance)
+            rb_define_method(tensor_class, ruby, RUBY_METHOD_FUNC(dispatch<true>), -1);
+        else
+            rb_define_singleton_method(mod, ruby, RUBY_METHOD_FUNC(dispatch<false>), -1);
+    }
+    auto op = c10::Dispatcher::singleton().findSchemaOrThrow(name, overload);
+    if (op.schema().name() == "aten::normal" && op.schema().overload_name() != "float_float")
+        factory = false;
+    Overload candidate{factory, op, {}, {}};
+    const auto& args = op.schema().arguments();
+    // ATen _out puts writable outputs first, _outf follows schema order.
+    bool first = !instance && c10::ends_with(std::string_view(ruby), "_out");
+    int output = 0;
+    int input = first ? std::count_if(args.begin(), args.end(),
+        [](const auto& arg) { return arg.is_out(); }) : 0;
+    for (size_t i = 0; i < args.size(); ++i) {
+        candidate.keys.push_back(rb_intern(args[i].name().c_str()));
+        int position = -1;
+        if (static_cast<int>(i) != receiver)
+            position = first && args[i].is_out() ? output++ : input++;
+        candidate.positions.push_back(position);
+    }
+    candidates.push_back(std::move(candidate));
+}
+
 void register_operators(VALUE mod) {
     static const struct {
         const char *ruby, *name, *overload;
@@ -314,34 +348,22 @@ void register_operators(VALUE mod) {
 #include "factories.inc"
     };
     for (auto spec : specs) {
-        ID id = rb_intern(spec.ruby);
-        bool instance = spec.receiver >= 0;
-        auto& candidates = (instance ? methods : registry)[id];
-        if (candidates.empty()) {
-            if (instance)
-                rb_define_method(tensor_class, spec.ruby, RUBY_METHOD_FUNC(dispatch<true>), -1);
-            else
-                rb_define_singleton_method(mod, spec.ruby, RUBY_METHOD_FUNC(dispatch<false>), -1);
-        }
-        auto op = c10::Dispatcher::singleton().findSchemaOrThrow(spec.name, spec.overload);
-        bool factory = !instance && std::find(std::begin(factories), std::end(factories),
-                                               spec.ruby) != std::end(factories);
-        if (op.schema().name() == "aten::normal" && op.schema().overload_name() != "float_float")
-            factory = false;
-        Overload candidate{factory, op, {}, {}};
-        const auto& args = op.schema().arguments();
-        // ATen _out puts writable outputs first, _outf follows schema order.
-        bool first = !instance && c10::ends_with(std::string_view(spec.ruby), "_out");
-        int output = 0;
-        int input = first ? std::count_if(args.begin(), args.end(),
-            [](const auto& arg) { return arg.is_out(); }) : 0;
-        for (size_t i = 0; i < args.size(); ++i) {
-            candidate.keys.push_back(rb_intern(args[i].name().c_str()));
-            int position = -1;
-            if (static_cast<int>(i) != spec.receiver)
-                position = first && args[i].is_out() ? output++ : input++;
-            candidate.positions.push_back(position);
-        }
-        candidates.push_back(std::move(candidate));
+        bool factory = spec.receiver < 0 && std::find(std::begin(factories), std::end(factories),
+                                                      spec.ruby) != std::end(factories);
+        add_overload(mod, spec.receiver >= 0 ? 1 : 0, spec.ruby, spec.name, spec.overload,
+                     spec.receiver, factory);
     }
+    // Declarations added in 1.4, generated by tools/aten_ops.py.
+    static const struct {
+        int owner;
+        const char *ruby, *name, *overload;
+        int receiver;
+        bool factory;
+    } aten[] = {
+#include "aten_ops.inc"
+    };
+    VALUE symint = rb_define_module_under(mod, "Symint");
+    for (auto spec : aten)
+        add_overload(spec.owner == 2 ? symint : mod, spec.owner, spec.ruby, spec.name, spec.overload,
+                     spec.receiver, spec.factory);
 }

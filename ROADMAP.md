@@ -4748,6 +4748,26 @@ typ i wartość. Testy obejmują wartości graniczne, brak wartości, aliasy ora
 
 ### 1.4 — ATen i Tensor
 
+[Rejestr 1.4](audit/aten-overloads.tsv) obejmuje 8819 publicznych sygnatur z zamrożonego zakresu 1.2.
+Tabela z punktu wyjścia liczyła 4494 wiersze ATen bez kandydata przed deduplikacją.
+Po scaleniu profili i przypisaniu etapów w 1.2 bez kandydata pozostało 2961 ID.
+Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania sprawdzają osobne testy.
+
+| Partia | ID | Zakres |
+| --- | ---: | --- |
+| [Pierwsza](audit/aten-implemented.tsv) | 500 | Operatory ATen przez dyspozytor |
+| [Druga](audit/aten-implemented-2.tsv) | 500 | Operatory ATen przez dyspozytor |
+| [Trzecia](audit/aten-implemented-3.tsv) | 554 | Operatory ATen, metody Tensor i szablony at::symint |
+
+- [x] Udostępnić 1554 przeciążenia ze schematem dyspozytora. Funkcje at:: trafiają do `RbTorchAI`,
+  metody do `RbTorchAI::Tensor`, a szablony at::symint do `RbTorchAI::Symint`.
+  Warianty _out przyjmują wyjścia na początku, _outf w kolejności schematu.
+- [x] Porównać 702 przypadki z [programem C++](tools/aten_ops_reference.py) o typach z inwentarza.
+  Zgadza się 406 wyników i 291 błędów LibTorch. Jedno wywołanie zwraca tensor bez kroków,
+  a 4 przypadki kończą proces w C++.
+- [ ] Udostępnić 1407 deklaracji bez schematu dyspozytora, w tym TensorIterator, Context,
+  record_function, funkcje meta i metody TensorBase.
+
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).
   Sprawdzić również ręcznie rejestrowane metody, domyślne argumenty i indeksowanie.

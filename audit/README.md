@@ -523,3 +523,36 @@ c++ -std=c++17 -I"$LIBTORCH/include" tools/c10_boundary_reference.cpp \
 
 Dla profilu CUDA ustaw RBTORCH_CUDA=1 w testach rejestru, aby brak funkcji
 free_cuda_memory_callbacks_registry był zgłaszany jako błąd.
+
+## Wersja 1.4.0
+
+[aten-overloads.tsv](aten-overloads.tsv) łączy 8819 publicznych ID etapu 1.4 z nazwami Ruby.
+Kolumna ruby_candidate z scope.tsv pozostaje bez zmian. Partie dodają jedną ścieżkę Ruby na ID.
+Status candidate nie oznacza potwierdzenia zachowania. Pozostałe ID mają status unmapped.
+
+Trzy partie [500](aten-implemented.tsv), [500](aten-implemented-2.tsv) i [554](aten-implemented-3.tsv)
+obejmują wszystkie deklaracje 1.4 ze schematem dyspozytora i bez kandydata. Generator wybiera
+operator i przeciążenie z pola schema. Wywołanie przechodzi przez stałą listę w aten_ops.inc.
+Ruby nie przekazuje nazwy operatora. Szablony at::symint dla int64_t i c10::SymInt korzystają
+z tej samej metody w `RbTorchAI::Symint`. Wariant z TensorOptions przyjmuje dtype, layout,
+device, pin_memory i requires_grad.
+
+```sh
+python3 -B tools/aten_ops.py
+python3 -B tools/aten_coverage.py
+```
+
+Porównanie z LibTorch wykonuje się raz dla nowego kodu. Program wywołuje deklarację przez wskaźnik
+o typie z manifestu. Każdy przypadek działa w osobnym procesie potomnym, więc przerwanie procesu
+przez LibTorch nie blokuje pozostałych. Zapisuje wynik, kroki i wartości argumentów po wywołaniu
+albo błąd. Dla losowania i niezainicjalizowanej pamięci porównuje tylko typ i kształt.
+
+```sh
+export RBTORCH_ATEN_OPS_REFERENCE="$(mktemp -d)"
+python3 -B tools/aten_ops_reference.py "$RBTORCH_ATEN_OPS_REFERENCE"
+ruby -Ilib -Iext test/aten_ops_parity_test.rb
+```
+
+W wersji 2.8.0 z 702 obsługiwanych przypadków 406 zwraca wynik, 291 zgłasza błąd, a 4 kończą proces.
+Przypadek _add_batch_dim zwraca tensor bez kroków, więc test sprawdza tylko powodzenie wywołania.
+Wywołania z TensorOptions, Generator, Storage, Dimname i napisami sprawdzają osobne testy.

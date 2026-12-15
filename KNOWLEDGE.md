@@ -66,3 +66,4 @@
 * Testy LogMessageFatal i globalnych ustawień uruchamiaj w osobnych procesach. Wyłącz zrzuty pamięci dla testu fatalnego. Nie powtarzaj wykonanych testów przy pakowaniu.
 * Rozróżniaj pokrycie nazw, dostępność w danym profilu oraz zgodność zachowania. Dla c10::Scalar zachowuj uint64 bez konwersji przez podpisany ładunek IValue.
 * Pliki repozytorium w testach i generatorach czytaj z jawnym encoding: 'UTF-8'. Nie zakładaj locale UTF-8. Nowe metody Tensor rejestruj w ROADMAP.md lub audit/*.tsv.
+* Od 1.4 generuj wiązania ATen ze schematem przez python3 -B tools/aten_ops.py, następnie python3 -B tools/aten_coverage.py. Zachowuj ID i pełny typ w audit/aten-implemented*.tsv. Szablony at::symint mapuj na RbTorchAI::Symint. Porównania z C++ wykonuj w procesach potomnych, bo część danych kończy proces LibTorch.
