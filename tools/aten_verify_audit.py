@@ -162,7 +162,10 @@ def write_audit(folder):
     for path in sorted(folder.glob("actual_*.jsonl")):
         actual.update(records(path))
     rows, counts, overloads = [], Counter(), Counter()
+    from aten_verify import handles
     for index, case in enumerate(data["cases"]):
+        if case["schema"] == "-" and handles(case["cpp"]):
+            continue
         states, chosen = [], set()
         for variant in case["variants"]:
             key = (index, variant["variant"])

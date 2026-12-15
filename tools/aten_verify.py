@@ -104,6 +104,12 @@ UNQUALIFIED = {"Tensor": "at::Tensor", "Scalar": "at::Scalar", "IntArrayRef": "a
                "Device": "at::Device", "Generator": "at::Generator", "DimnameList": "at::DimnameList"}
 
 
+def handles(cpp):
+    """Assignment and reference counts depend on the handles each harness keeps (own tests)."""
+    name = cpp.rsplit("::", 1)[1]
+    return TYPED.match(cpp) is not None and (name.startswith("operator") or name.endswith("use_count"))
+
+
 def normalize(ctype):
     """Spell a type of the inventory as in the ATen headers (at::, ::std::optional)."""
     ctype = re.sub(r"(?<![\w:])(" + "|".join(UNQUALIFIED) + r")\b", lambda m: UNQUALIFIED[m.group(1)], ctype)
@@ -170,6 +176,8 @@ def declaration(include, row, scope):
     line = " ".join(text[start:start + 8])
     name = row["cpp"].rsplit("::", 1)[1]
     head = re.search(r"\b" + re.escape(name) + r"\(", line)
+    if head is None:
+        return None, None
     depth, end = 1, head.end()
     while depth:
         depth += {"(": 1, ")": -1}.get(line[end], 0)
@@ -339,13 +347,18 @@ def cases(include):
         result, types, tail = signature(row["type"])
         result, types = normalize(result), [normalize(t) for t in types]
         if entry["schema"] == "-":
-            if not all(t in BUILDERS for t in types) or result not in RESULTS or entry["template"] == "1":
+            owner, short_name = row["cpp"].rsplit("::", 1)
+            constructor = owner.rsplit("::", 1)[-1] == short_name or handles(row["cpp"])
+            if not all(t in BUILDERS for t in types) or result not in RESULTS or entry["template"] == "1" \
+                    or constructor or "&&" in tail:
                 continue
             names, outs = [], {n for n in ("out", "result") if "Tensor &" in row["type"]}
         else:
             op, _, overload = entry["schema"].partition(".")
             names, outs = schema_args(texts[(op, overload)])
         params, template = declaration(include, row, entry)
+        if entry["schema"] == "-" and (params is None or len(params) != len(types)):
+            continue
         if len(params) != len(types):
             raise ValueError(f"Parameter names do not match {row['id']}")
         method = row["cpp"].startswith(("at::Tensor::", "at::TensorBase::"))
@@ -500,7 +513,7 @@ def generate(folder, include, parts=8):
 
 def compile_all(folder, libtorch, parts=8):
     compiler = os.environ.get("CXX", "c++")
-    flags = ["-std=c++17", "-O0", "-w", f"-I{libtorch}/include"]
+    flags = ["-std=c++17", "-O0", "-w", f"-I{libtorch}/include", f"-I{libtorch}/include/torch/csrc/api/include"]
     names = [f"reference_{n}" for n in range(parts)] + ["reference_main"]
 
     def build(name):

@@ -4,6 +4,7 @@
 #include <ATen/CPUGeneratorImpl.h>
 #include <ATen/Parallel.h>
 #include <c10/util/Exception.h>
+#include <torch/torch.h>
 #include <array>
 #include <cstdlib>
 #include <cmath>

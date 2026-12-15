@@ -4742,6 +4742,9 @@ Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sy
   Test metod Tensor wymaga nazw z 0.3 i rejestracji późniejszych metod w ROADMAP.md lub audit/*.tsv.
 - [ ] Potwierdzić zgodność każdego przeciążenia z LibTorch, w tym warianty
   SymNode, IValue i TensorOptions poza sprawdzonymi specjalizacjami.
+  [c10-verification.tsv](audit/c10-verification.tsv) przypisuje każdemu z 3638 ID dowód: 429 nazw porównanych z C++,
+  331 ścieżek wspólnych z porównanymi, 579 wywołanych w testach, 399 wspólnych z testowanymi.
+  1900 ID nie ma jeszcze dowodu zachowania.
 
 **Warunek odbioru** — dla każdego publicznego wariantu konwersja w obie strony zachowuje
 typ i wartość. Testy obejmują wartości graniczne, brak wartości, aliasy oraz GC.
@@ -4798,6 +4801,14 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
   Wywołania zwrotne z wątków LibTorch (RecordFunctionCallback, deleter, context) czekają na `RbTorchAI.poll_callbacks`.
 - [x] Porównać 28 wyników z [programem C++](tools/aten_rest_reference.cpp) oraz sprawdzić widoczność
   wszystkich 360 ścieżek Ruby i zachowanie wywołań zwrotnych, akcesorów i pętli TensorIterator.
+
+- [x] Porównać z programem C++ 7363 ID ze schematem lub typowaną deklaracją ([tabela](audit/aten-verification.tsv)).
+  Zgadza się 5153 wyników z wartościami, 146 z metadanymi i 2063 błędy wszystkich wariantów danych,
+  0 rozbieżności. Dyspozytor wybiera ten sam schemat co C++ w 6949 przypadkach.
+  Poprawki: wybór przeciążenia z najmniejszą liczbą domyślnych argumentów, puste TensorOptions jako None,
+  TensorOptions w metodach Tensor, Dimname jako nazwa lub Symbol, resize_out zwraca self.
+- [ ] Dostarczyć dane, które nie kończą się błędem, dla 2063 ID ze statusem error oraz dowody zachowania
+  dla 725 ID bez nich w [aten-verification-other.tsv](audit/aten-verification-other.tsv).
 
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).

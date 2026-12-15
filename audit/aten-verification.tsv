@@ -22,6 +22,7 @@ e30cb48fa7907645bf26	at::Tensor::__lshift__	at::Tensor (const at::Tensor &) cons
 86b0def469eef607600d	at::Tensor::_addmm_activation	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &, bool) const	aten::_addmm_activation	RbTorchAI::Tensor#_addmm_activation	values	match	error:7 values:1	-
 c79ac3e46e71f1a1011e	at::Tensor::_autocast_to_full_precision	at::Tensor (bool, bool) const	aten::_autocast_to_full_precision	RbTorchAI::Tensor#_autocast_to_full_precision	values	match	values:8	-
 f125efb9d1d2f25854ed	at::Tensor::_autocast_to_reduced_precision	at::Tensor (bool, bool, at::ScalarType, at::ScalarType) const	aten::_autocast_to_reduced_precision	RbTorchAI::Tensor#_autocast_to_reduced_precision	values	match	values:8	-
+911daa92435e48a63ccc	at::Tensor::_backward	void (TensorList, const std::optional<Tensor> &, std::optional<bool>, bool) const	-	RbTorchAI::Tensor#_backward	error	-	error:8	-
 0d25b189e4c0f1e6ce66	at::Tensor::_coalesced_	at::Tensor &(bool) const	aten::_coalesced_	RbTorchAI::Tensor#_coalesced_	error	match	error:8	-
 7802e8e1356a56adc0a0	at::Tensor::_conj	at::Tensor () const	aten::_conj	RbTorchAI::Tensor#_conj	values	match	error:7 values:1	-
 9a6041c30fc4aa283c91	at::Tensor::_conj_physical	at::Tensor () const	aten::_conj_physical	RbTorchAI::Tensor#_conj_physical	values	match	values:8	-
@@ -187,6 +188,7 @@ f78de1ca8aa46960b095	at::Tensor::clip_	at::Tensor &(const ::std::optional<at::Sc
 e534070b6aec5db4889d	at::Tensor::clone	at::Tensor (::std::optional<at::MemoryFormat>) const	aten::clone	RbTorchAI::Tensor#clone	values	match	values:8	-
 f045efc6b6d73e5640a1	at::Tensor::coalesce	at::Tensor () const	aten::coalesce	RbTorchAI::Tensor#coalesce	error	match	error:8	-
 0831ca395fe9900588d3	at::Tensor::col_indices	at::Tensor () const	aten::col_indices	RbTorchAI::Tensor#col_indices	error	match	error:8	-
+ff67dde0e18f8e118841	at::Tensor::conj	Tensor () const	-	RbTorchAI::Tensor#conj	values	-	values:8	-
 ac6849c2af1dab1c5040	at::Tensor::conj_physical	at::Tensor () const	aten::conj_physical	RbTorchAI::Tensor#conj_physical	values	match	values:8	-
 da79f76bcfa2d3f09816	at::Tensor::conj_physical_	at::Tensor &() const	aten::conj_physical_	RbTorchAI::Tensor#conj_physical_	values	match	values:8	-
 2b4169600d070a0634ff	at::Tensor::copy_	at::Tensor &(const at::Tensor &, bool) const	aten::copy_	RbTorchAI::Tensor#copy_	values	match	values:8	-
@@ -202,8 +204,10 @@ ffd456a6dc4612e9f58d	at::Tensor::cosh_	at::Tensor &() const	aten::cosh_	RbTorchA
 a05e185b8087d7dc9b3c	at::Tensor::count_nonzero	at::Tensor (::std::optional<int64_t>) const	aten::count_nonzero	RbTorchAI::Tensor#count_nonzero	values	match	values:8	-
 fd1d94e6828b48ed244d	at::Tensor::count_nonzero	at::Tensor (at::IntArrayRef) const	aten::count_nonzero.dim_IntList	RbTorchAI::Tensor#count_nonzero	values	match	values:8	-
 114ba38988a8a7abea16	at::Tensor::cov	at::Tensor (int64_t, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &) const	aten::cov	RbTorchAI::Tensor#cov	values	match	error:3 values:5	-
+584175272c5f2a4b5d5f	at::Tensor::cpu	Tensor () const	-	RbTorchAI::Tensor#cpu	values	-	values:8	-
 2e856d7659ee94c3ccc9	at::Tensor::cross	at::Tensor (const at::Tensor &, ::std::optional<int64_t>) const	aten::cross	RbTorchAI::Tensor#cross	values	match	error:4 values:4	-
 831b0dc7e4ef207f5895	at::Tensor::crow_indices	at::Tensor () const	aten::crow_indices	RbTorchAI::Tensor#crow_indices	error	match	error:8	-
+725eca52a9a2567cc8fa	at::Tensor::cuda	Tensor () const	-	RbTorchAI::Tensor#cuda	error	-	error:8	-
 54af5754ce331a7193a5	at::Tensor::cummax	::std::tuple<at::Tensor, at::Tensor> (at::Dimname) const	aten::cummax.dimname	RbTorchAI::Tensor#cummax	values	match	error:8 values:1	-
 01930fc671dcbed6f2d8	at::Tensor::cummax	::std::tuple<at::Tensor, at::Tensor> (int64_t) const	aten::cummax	RbTorchAI::Tensor#cummax	values	match	error:1 values:7	-
 57d9d80451ff2cad9e2e	at::Tensor::cummin	::std::tuple<at::Tensor, at::Tensor> (at::Dimname) const	aten::cummin.dimname	RbTorchAI::Tensor#cummin	values	match	error:8 values:1	-
@@ -216,6 +220,7 @@ a5100eb0919e4b2e3093	at::Tensor::cumprod_	at::Tensor &(int64_t, ::std::optional<
 efd059d50032cbd3dab0	at::Tensor::cumsum	at::Tensor (int64_t, ::std::optional<at::ScalarType>) const	aten::cumsum	RbTorchAI::Tensor#cumsum	values	match	values:8	-
 b1337e348fec7d544e6a	at::Tensor::cumsum_	at::Tensor &(at::Dimname, ::std::optional<at::ScalarType>) const	aten::cumsum_.dimname	RbTorchAI::Tensor#cumsum_	values	match	error:8 values:1	-
 84d805413c0a90487e97	at::Tensor::cumsum_	at::Tensor &(int64_t, ::std::optional<at::ScalarType>) const	aten::cumsum_	RbTorchAI::Tensor#cumsum_	values	match	values:8	-
+9f6f47a6f3316512ea67	at::Tensor::data	Tensor () const	-	RbTorchAI::Tensor#data	values	-	values:8	-
 de6e3a96547804887765	at::Tensor::deg2rad	at::Tensor () const	aten::deg2rad	RbTorchAI::Tensor#deg2rad	values	match	error:1 values:7	-
 f4328a8f072d4a1d81c6	at::Tensor::deg2rad_	at::Tensor &() const	aten::deg2rad_	RbTorchAI::Tensor#deg2rad_	values	match	error:2 values:6	-
 f419c79397c6cb554693	at::Tensor::dense_dim	int64_t () const	aten::dense_dim	RbTorchAI::Tensor#dense_dim	values	match	values:8	-
@@ -315,6 +320,7 @@ b5bbe72c629a73d263e8	at::Tensor::ge_	at::Tensor &(const at::Tensor &) const	aten
 09b389ec5a2aa0623cc9	at::Tensor::geometric_	at::Tensor &(double, ::std::optional<at::Generator>) const	aten::geometric_	RbTorchAI::Tensor#geometric_	values	match	error:1 values:7	-
 d1b07a45ad522d170fa4	at::Tensor::geqrf	::std::tuple<at::Tensor, at::Tensor> () const	aten::geqrf	RbTorchAI::Tensor#geqrf	values	match	error:3 values:5	-
 94d25c494def1fde53e0	at::Tensor::ger	at::Tensor (const at::Tensor &) const	aten::ger	RbTorchAI::Tensor#ger	values	match	error:7 values:1	-
+23694facf35a1919c7ae	at::Tensor::grad	const Tensor &() const	-	RbTorchAI::Tensor#grad	values	-	values:8	-
 28c5c8253ef8eba28707	at::Tensor::greater	at::Tensor (const at::Scalar &) const	aten::greater.Scalar	RbTorchAI::Tensor#greater	values	match	error:1 values:7	-
 1853b0f7dae6c92ead9b	at::Tensor::greater	at::Tensor (const at::Tensor &) const	aten::greater.Tensor	RbTorchAI::Tensor#greater	values	match	error:1 values:7	-
 243151d3110dc80aa3a5	at::Tensor::greater_	at::Tensor &(const at::Scalar &) const	aten::greater_.Scalar	RbTorchAI::Tensor#greater_	values	match	error:1 values:7	-
@@ -331,6 +337,7 @@ cb53df2b550d6cd21418	at::Tensor::gt_	at::Tensor &(const at::Scalar &) const	aten
 c8fa81dd3337fc010d03	at::Tensor::hardshrink_backward	at::Tensor (const at::Tensor &, const at::Scalar &) const	aten::hardshrink_backward	RbTorchAI::Tensor#hardshrink_backward	values	match	error:2 values:6	-
 5d334d806328a07d5842	at::Tensor::heaviside	at::Tensor (const at::Tensor &) const	aten::heaviside	RbTorchAI::Tensor#heaviside	values	match	error:1 values:7	-
 abdfae98ef6cdfafeddc	at::Tensor::heaviside_	at::Tensor &(const at::Tensor &) const	aten::heaviside_	RbTorchAI::Tensor#heaviside_	values	match	error:1 values:7	-
+a38950df672ab0bf98f6	at::Tensor::hip	Tensor () const	-	RbTorchAI::Tensor#hip	error	-	error:8	-
 80e84b1276c9ea4b22bb	at::Tensor::histc	at::Tensor (int64_t, const at::Scalar &, const at::Scalar &) const	aten::histc	RbTorchAI::Tensor#histc	values	match	error:4 values:4	-
 009fee722a0019d68120	at::Tensor::histogram	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, const ::std::optional<at::Tensor> &, bool) const	aten::histogram.bins_tensor	RbTorchAI::Tensor#histogram	values	match	error:7 values:1	-
 642003236ffed342a3fd	at::Tensor::histogram	::std::tuple<at::Tensor, at::Tensor> (int64_t, ::std::optional<at::ArrayRef<double>>, const ::std::optional<at::Tensor> &, bool) const	aten::histogram.bin_ct	RbTorchAI::Tensor#histogram	values	match	error:6 values:2	-
@@ -376,6 +383,7 @@ a35b6a0f301ff61faca2	at::Tensor::is_distributed	bool () const	aten::is_distribut
 9a112218e8ffbccb4373	at::Tensor::is_pinned	bool (::std::optional<at::Device>) const	aten::is_pinned	RbTorchAI::Tensor#is_pinned	values	match	values:8	-
 28e8829b7a4b3c7cc3e1	at::Tensor::is_same_size	bool (const at::Tensor &) const	aten::is_same_size	RbTorchAI::Tensor#is_same_size	values	match	values:8	-
 8afb1fe3cd0c2924e995	at::Tensor::is_set_to	bool (const at::Tensor &) const	aten::is_set_to	RbTorchAI::Tensor#is_set_to	values	match	values:8	-
+cc1178159937384986a6	at::Tensor::is_variable	bool () const noexcept	-	RbTorchAI::Tensor#is_variable	values	-	values:8	-
 bb1372a28308a6663e7e	at::Tensor::isclose	at::Tensor (const at::Tensor &, double, double, bool) const	aten::isclose	RbTorchAI::Tensor#isclose	values	match	values:8	-
 a687fa89728cc6135b37	at::Tensor::isfinite	at::Tensor () const	aten::isfinite	RbTorchAI::Tensor#isfinite	values	match	values:8	-
 baea5af11c8218ea3f60	at::Tensor::isinf	at::Tensor () const	aten::isinf	RbTorchAI::Tensor#isinf	values	match	values:8	-
@@ -469,6 +477,8 @@ d0f32059ea9cc906ff74	at::Tensor::mean	at::Tensor (at::OptionalIntArrayRef, bool,
 143b4247871ed5f33416	at::Tensor::median	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	aten::median.names_dim	RbTorchAI::Tensor#median	values	match	error:8 values:1	-
 feab392e99e6bb4fc866	at::Tensor::median	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	aten::median.dim	RbTorchAI::Tensor#median	values	match	error:1 values:7	-
 98bc6d769f5e3a613ccd	at::Tensor::median	at::Tensor () const	aten::median	RbTorchAI::Tensor#median	values	match	error:1 values:7	-
+f8af44a2d5fa9d0b2733	at::Tensor::meta	Tensor () const	-	RbTorchAI::Tensor#meta	values	-	values:8	-
+65091c08352bd7dae0ff	at::Tensor::metal	Tensor () const	-	RbTorchAI::Tensor#metal	error	-	error:8	-
 2f24f5523c7bf2c37aa3	at::Tensor::min	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	aten::min.names_dim	RbTorchAI::Tensor#min	values	match	error:8 values:1	-
 06e213084c79c266b70c	at::Tensor::min	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	aten::min.dim	RbTorchAI::Tensor#min	values	match	error:1 values:7	-
 3d46e3352da1bbdbabb4	at::Tensor::min	at::Tensor () const	aten::min	RbTorchAI::Tensor#min	values	match	error:1 values:7	-
@@ -492,6 +502,7 @@ fe16a61848be52943101	at::Tensor::multinomial	at::Tensor (int64_t, bool, ::std::o
 a7e9ec0f1140007317ef	at::Tensor::multiply	at::Tensor (const at::Tensor &) const	aten::multiply.Tensor	RbTorchAI::Tensor#multiply	values	match	values:8	-
 2aefa80787ed4eeec60a	at::Tensor::multiply_	at::Tensor &(const at::Scalar &) const	aten::multiply_.Scalar	RbTorchAI::Tensor#multiply_	values	match	values:8	-
 b07e2c1dd8501d23ea71	at::Tensor::multiply_	at::Tensor &(const at::Tensor &) const	aten::multiply_.Tensor	RbTorchAI::Tensor#multiply_	values	match	values:8	-
+8d7533dd1f1f74cd17ed	at::Tensor::mutable_grad	Tensor &() const	-	RbTorchAI::Tensor#mutable_grad	values	-	values:8	-
 bb226999c9df6d15aef4	at::Tensor::mv	at::Tensor (const at::Tensor &) const	aten::mv	RbTorchAI::Tensor#mv	error	match	error:8	-
 42df4d14009f2f4f21d6	at::Tensor::mvlgamma	at::Tensor (int64_t) const	aten::mvlgamma	RbTorchAI::Tensor#mvlgamma	values	match	error:3 values:5	-
 f39f05c35a94d7a802c9	at::Tensor::mvlgamma_	at::Tensor &(int64_t) const	aten::mvlgamma_	RbTorchAI::Tensor#mvlgamma_	values	match	crash:1 error:3 values:4	-
@@ -610,6 +621,7 @@ df1d06b1125c67e18dfd	at::Tensor::repeat_interleave	at::Tensor (const at::Tensor 
 1d89b79c0a70ed8c6881	at::Tensor::repeat_interleave_symint	at::Tensor (c10::SymInt, ::std::optional<int64_t>, ::std::optional<c10::SymInt>) const	aten::repeat_interleave.self_int	RbTorchAI::Tensor#repeat_interleave_symint	values	match	error:2 values:6	-
 6a51e58b60e04965c427	at::Tensor::repeat_interleave_symint	at::Tensor (const at::Tensor &, ::std::optional<int64_t>, ::std::optional<c10::SymInt>) const	aten::repeat_interleave.self_Tensor	RbTorchAI::Tensor#repeat_interleave_symint	values	match	error:6 values:2	-
 20aa63aca0ee1b35f1a8	at::Tensor::repeat_symint	at::Tensor (c10::SymIntArrayRef) const	aten::repeat	RbTorchAI::Tensor#repeat_symint	values	match	error:6 values:2	-
+1d702295c7128f64895c	at::Tensor::requires_grad_	const Tensor &(bool) const	-	RbTorchAI::Tensor#requires_grad_	values	-	values:8	-
 7c12ff0f9ce7c1707531	at::Tensor::reshape	at::Tensor (at::IntArrayRef) const	aten::reshape	RbTorchAI::Tensor#reshape	values	match	values:8	-
 4045cbecbd64d1192674	at::Tensor::reshape_as	at::Tensor (const at::Tensor &) const	aten::reshape_as	RbTorchAI::Tensor#reshape_as	values	match	values:8	-
 5cb92c9083ffa2106654	at::Tensor::reshape_symint	at::Tensor (c10::SymIntArrayRef) const	aten::reshape	RbTorchAI::Tensor#reshape_symint	values	match	values:8	-
@@ -656,6 +668,7 @@ ea16133bb3af96ca1339	at::Tensor::set_	at::Tensor &(const at::Tensor &) const	ate
 fb8f65d658b66f6ea736	at::Tensor::set_	at::Tensor &(const at::Tensor &, int64_t, at::IntArrayRef, at::IntArrayRef) const	aten::set_.source_Tensor_storage_offset	RbTorchAI::Tensor#set_	values	match	error:7 values:1	-
 17a0046c9c511ff92bfb	at::Tensor::set__symint	at::Tensor &(at::Storage, c10::SymInt, c10::SymIntArrayRef, c10::SymIntArrayRef) const	aten::set_.source_Storage_storage_offset	RbTorchAI::Tensor#set__symint	values	match	error:7 values:1	-
 d2b7be9c4c77727d64c4	at::Tensor::set__symint	at::Tensor &(const at::Tensor &, c10::SymInt, c10::SymIntArrayRef, c10::SymIntArrayRef) const	aten::set_.source_Tensor_storage_offset	RbTorchAI::Tensor#set__symint	values	match	error:7 values:1	-
+58505782662086436163	at::Tensor::set_requires_grad	const Tensor &(bool) const	-	RbTorchAI::Tensor#set_requires_grad	values	-	values:8	-
 a8374253aab45cf36702	at::Tensor::sgn	at::Tensor () const	aten::sgn	RbTorchAI::Tensor#sgn	values	match	values:8	-
 81823b4b4d9b4dd26c0a	at::Tensor::sgn_	at::Tensor &() const	aten::sgn_	RbTorchAI::Tensor#sgn_	values	match	values:8	-
 2eed6bc7b8119474030c	at::Tensor::sigmoid	at::Tensor () const	aten::sigmoid	RbTorchAI::Tensor#sigmoid	values	match	values:8	-
@@ -741,6 +754,7 @@ c072fbbecbe0248c64c7	at::Tensor::take_along_dim	at::Tensor (const at::Tensor &, 
 5f826993a2a351d84f48	at::Tensor::tan_	at::Tensor &() const	aten::tan_	RbTorchAI::Tensor#tan_	values	match	error:1 values:7	-
 c21056b4e7288556a127	at::Tensor::tanh	at::Tensor () const	aten::tanh	RbTorchAI::Tensor#tanh	values	match	values:8	-
 473b30f74a0ed39f8188	at::Tensor::tanh_	at::Tensor &() const	aten::tanh_	RbTorchAI::Tensor#tanh_	values	match	error:1 values:7	-
+10cbd12927e0de7c3ced	at::Tensor::tensor_data	at::Tensor () const	-	RbTorchAI::Tensor#tensor_data	values	-	values:8	-
 1a6ef873d5928c16cce5	at::Tensor::tensor_split	::std::vector<at::Tensor> (at::IntArrayRef, int64_t) const	aten::tensor_split.indices	RbTorchAI::Tensor#tensor_split	values	match	error:1 values:7	-
 86fda482347a7797fcb2	at::Tensor::tensor_split	::std::vector<at::Tensor> (const at::Tensor &, int64_t) const	aten::tensor_split.tensor_indices_or_sections	RbTorchAI::Tensor#tensor_split	error	match	error:8	-
 1798c635c41e5e6110e2	at::Tensor::tensor_split	::std::vector<at::Tensor> (int64_t, int64_t) const	aten::tensor_split.sections	RbTorchAI::Tensor#tensor_split	values	match	error:1 values:7	-
@@ -753,6 +767,7 @@ feff761b48ce00286a9e	at::Tensor::to	at::Tensor (at::Device, at::ScalarType, bool
 d224ce17de2132d5947f	at::Tensor::to	at::Tensor (at::ScalarType, bool, bool, ::std::optional<at::MemoryFormat>) const	aten::to.dtype	RbTorchAI::Tensor#to	values	match	values:8	-
 136e93c70162c958bb6e	at::Tensor::to	at::Tensor (at::TensorOptions, bool, bool, ::std::optional<at::MemoryFormat>) const	aten::to.dtype_layout	RbTorchAI::Tensor#to	values	match	values:8	-
 f5a4a00d6c706f72e0e4	at::Tensor::to	at::Tensor (const at::Tensor &, bool, bool, ::std::optional<at::MemoryFormat>) const	aten::to.other	RbTorchAI::Tensor#to	values	match	values:8	-
+f8516dc3f97b113f0bd9	at::Tensor::toType	Tensor (ScalarType) const	-	RbTorchAI::Tensor#to_type	values	-	values:8	-
 ab758210d845782d1518	at::Tensor::to_dense	at::Tensor (::std::optional<at::ScalarType>, ::std::optional<bool>) const	aten::to_dense	RbTorchAI::Tensor#to_dense	values	match	values:8	-
 cecfd5e92209ec7f29b7	at::Tensor::to_mkldnn	at::Tensor (::std::optional<at::ScalarType>) const	aten::to_mkldnn	RbTorchAI::Tensor#to_mkldnn	error	match	error:8	-
 a577a9577d86c138e7e2	at::Tensor::to_padded_tensor	at::Tensor (double, at::OptionalIntArrayRef) const	aten::to_padded_tensor	RbTorchAI::Tensor#to_padded_tensor	error	match	error:8	-
@@ -802,13 +817,16 @@ c223dac2e991490d1e96	at::Tensor::var	at::Tensor (at::DimnameList, const ::std::o
 11234d6fb968d048eb86	at::Tensor::var	at::Tensor (at::OptionalIntArrayRef, bool, bool) const	aten::var.dim	RbTorchAI::Tensor#var	values	match	error:1 values:7	-
 191fe87474de64251df5	at::Tensor::var	at::Tensor (at::OptionalIntArrayRef, const ::std::optional<at::Scalar> &, bool) const	aten::var.correction	RbTorchAI::Tensor#var	values	match	error:1 values:7	-
 565e6f13c911cedf9dfc	at::Tensor::var	at::Tensor (bool) const	aten::var	RbTorchAI::Tensor#var	values	match	error:1 values:7	-
+fc29839f46941c8e3517	at::Tensor::variable_data	at::Tensor () const	-	RbTorchAI::Tensor#variable_data	values	-	values:8	-
 164f659f4e8cdcfa7be7	at::Tensor::vdot	at::Tensor (const at::Tensor &) const	aten::vdot	RbTorchAI::Tensor#vdot	values	match	error:7 values:1	-
+b57ca85bef21f2cf92c4	at::Tensor::ve	Tensor () const	-	RbTorchAI::Tensor#ve	error	-	error:8	-
 b78fc763241807f61bbb	at::Tensor::view	at::Tensor (at::IntArrayRef) const	aten::view	RbTorchAI::Tensor#view	values	match	values:8	-
 5e237ee3cc134edd8361	at::Tensor::view	at::Tensor (at::ScalarType) const	aten::view.dtype	RbTorchAI::Tensor#view	values	match	values:8	-
 2ec28bff2310718f5cd3	at::Tensor::view_as	at::Tensor (const at::Tensor &) const	aten::view_as	RbTorchAI::Tensor#view_as	values	match	values:8	-
 2b1e4242cb851a948fec	at::Tensor::view_symint	at::Tensor (c10::SymIntArrayRef) const	aten::view	RbTorchAI::Tensor#view_symint	values	match	values:8	-
 bb8127028cb33623aa3a	at::Tensor::vsplit	::std::vector<at::Tensor> (at::IntArrayRef) const	aten::vsplit.array	RbTorchAI::Tensor#vsplit	values	match	error:2 values:6	-
 7d0e3c519a0a872df537	at::Tensor::vsplit	::std::vector<at::Tensor> (int64_t) const	aten::vsplit.int	RbTorchAI::Tensor#vsplit	values	match	error:2 values:6	-
+f8222115a832e49296d7	at::Tensor::vulkan	Tensor () const	-	RbTorchAI::Tensor#vulkan	error	-	error:8	-
 fd6627791192a9e991e1	at::Tensor::where	at::Tensor (const at::Tensor &, const at::Scalar &) const	aten::where.ScalarOther	RbTorchAI::Tensor#where	error	match	error:8	-
 54f5b0a5f85b960d8cc1	at::Tensor::where	at::Tensor (const at::Tensor &, const at::Tensor &) const	aten::where.self	RbTorchAI::Tensor#where	error	match	error:8	-
 b083a90a175d2d4091da	at::Tensor::xlogy	at::Tensor (const at::Scalar &) const	aten::xlogy.Scalar_Other	RbTorchAI::Tensor#xlogy	values	match	error:1 values:7	-
@@ -816,6 +834,78 @@ d79e3caf0e661270d645	at::Tensor::xlogy	at::Tensor (const at::Tensor &) const	ate
 58da9ebaac6451ccd7ad	at::Tensor::xlogy_	at::Tensor &(const at::Scalar &) const	aten::xlogy_.Scalar_Other	RbTorchAI::Tensor#xlogy_	values	match	error:2 values:6	-
 424ae9698c749ab43bfa	at::Tensor::xlogy_	at::Tensor &(const at::Tensor &) const	aten::xlogy_.Tensor	RbTorchAI::Tensor#xlogy_	values	match	error:2 values:6	-
 560171e2318050b4f4e9	at::Tensor::zero_	at::Tensor &() const	aten::zero_	RbTorchAI::Tensor#zero_	values	match	values:8	-
+4a55f8d3952f820ad438	at::TensorBase::_base	const TensorBase &() const	-	RbTorchAI::Tensor#_base	values	-	error:1 values:7	-
+4d465af44ac6d224ddb7	at::TensorBase::_is_zerotensor	bool () const	-	RbTorchAI::Tensor#_is_zerotensor	values	-	values:8	-
+a26bf4adb536c78792a5	at::TensorBase::_set_conj	void (bool) const	-	RbTorchAI::Tensor#_set_conj	values	-	error:1 values:7	-
+686883976ad1b202c451	at::TensorBase::_set_neg	void (bool) const	-	RbTorchAI::Tensor#_set_neg	values	-	values:8	-
+a518caa49c8d9e80859a	at::TensorBase::_set_zero	void (bool) const	-	RbTorchAI::Tensor#_set_zero	values	-	error:1 values:7	-
+ca62c0209fcea0b025b2	at::TensorBase::_version	int64_t () const	-	RbTorchAI::Tensor#_version	values	-	values:8	-
+6f9f1b7b3d8ee91e1691	at::TensorBase::data	TensorBase () const	-	RbTorchAI::Tensor#data	values	-	values:8	-
+d7d2d5e998f2c03a427e	at::TensorBase::defined	bool () const	-	RbTorchAI::Tensor#defined	values	-	values:8	-
+12ad3251e05c7b0a2745	at::TensorBase::dim	int64_t () const	-	RbTorchAI::Tensor#dim	values	-	values:8	-
+55cf5723cbdef05e4b2f	at::TensorBase::element_size	int64_t () const	-	RbTorchAI::Tensor#element_size	values	-	values:8	-
+87ccd8968ba7d33f5447	at::TensorBase::has_names	bool () const	-	RbTorchAI::Tensor#has_names	values	-	values:8	-
+44d90943461f72e958bf	at::TensorBase::has_storage	bool () const	-	RbTorchAI::Tensor#has_storage	values	-	values:8	-
+bb00bec1242b103f49c6	at::TensorBase::is_complex	bool () const	-	RbTorchAI::Tensor#is_complex	values	-	values:8	-
+ec8948024a24f30ec021	at::TensorBase::is_conj	bool () const	-	RbTorchAI::Tensor#is_conj	values	-	values:8	-
+ebf244e2b6cb11c10c81	at::TensorBase::is_cpu	bool () const	-	RbTorchAI::Tensor#is_cpu	values	-	values:8	-
+580cf20bd201abdca6d3	at::TensorBase::is_cuda	bool () const	-	RbTorchAI::Tensor#is_cuda	values	-	values:8	-
+8a236f53f9c15624e88d	at::TensorBase::is_floating_point	bool () const	-	RbTorchAI::Tensor#is_floating_point	values	-	values:8	-
+6764c657e9a60965e853	at::TensorBase::is_hip	bool () const	-	RbTorchAI::Tensor#is_hip	values	-	values:8	-
+d807643839a90f6b916f	at::TensorBase::is_hpu	bool () const	-	RbTorchAI::Tensor#is_hpu	values	-	values:8	-
+772ed2c9a03107834c16	at::TensorBase::is_inference	bool () const	-	RbTorchAI::Tensor#is_inference	values	-	values:8	-
+8a8eb13d6be64d0b90f8	at::TensorBase::is_ipu	bool () const	-	RbTorchAI::Tensor#is_ipu	values	-	values:8	-
+457bb0ce9e05242dc0f0	at::TensorBase::is_lazy	bool () const	-	RbTorchAI::Tensor#is_lazy	values	-	values:8	-
+682fe78abe4dd703df81	at::TensorBase::is_leaf	bool () const	-	RbTorchAI::Tensor#is_leaf	values	-	values:8	-
+2bb8862cb375e8e6cc70	at::TensorBase::is_maia	bool () const	-	RbTorchAI::Tensor#is_maia	values	-	values:8	-
+7428f6ebf5e36bf67e31	at::TensorBase::is_meta	bool () const	-	RbTorchAI::Tensor#is_meta	values	-	values:8	-
+f56cea799e8c53ae371e	at::TensorBase::is_metal	bool () const	-	RbTorchAI::Tensor#is_metal	values	-	values:8	-
+36852fcea3bc0d9a9457	at::TensorBase::is_mkldnn	bool () const	-	RbTorchAI::Tensor#is_mkldnn	values	-	values:8	-
+9649a499179b5a761479	at::TensorBase::is_mps	bool () const	-	RbTorchAI::Tensor#is_mps	values	-	values:8	-
+cc5c8ca86a1e911f655c	at::TensorBase::is_mtia	bool () const	-	RbTorchAI::Tensor#is_mtia	values	-	values:8	-
+2a997ca9817526a7c82a	at::TensorBase::is_neg	bool () const	-	RbTorchAI::Tensor#is_neg	values	-	values:8	-
+346cb5fa454e4cebb5cf	at::TensorBase::is_nested	bool () const	-	RbTorchAI::Tensor#is_nested	values	-	values:8	-
+b9888710ba300aaa7c45	at::TensorBase::is_non_overlapping_and_dense	bool () const	-	RbTorchAI::Tensor#is_non_overlapping_and_dense	values	-	values:8	-
+192bfb4044b76f09ca10	at::TensorBase::is_privateuseone	bool () const	-	RbTorchAI::Tensor#is_privateuseone	values	-	values:8	-
+f845b96399321d0407cb	at::TensorBase::is_quantized	bool () const	-	RbTorchAI::Tensor#is_quantized	values	-	values:8	-
+22eba4674148229b2f33	at::TensorBase::is_signed	bool () const	-	RbTorchAI::Tensor#is_signed	values	-	values:8	-
+033afe83e804b33b6ce3	at::TensorBase::is_sparse	bool () const	-	RbTorchAI::Tensor#is_sparse	values	-	values:8	-
+7a4b05c84c966e679871	at::TensorBase::is_sparse_csr	bool () const	-	RbTorchAI::Tensor#is_sparse_csr	values	-	values:8	-
+f39557d3dfa69251ba70	at::TensorBase::is_ve	bool () const	-	RbTorchAI::Tensor#is_ve	values	-	values:8	-
+2f4f7492552cba11d490	at::TensorBase::is_view	bool () const	-	RbTorchAI::Tensor#is_view	values	-	values:8	-
+729d0677c59dd7d2b630	at::TensorBase::is_vulkan	bool () const	-	RbTorchAI::Tensor#is_vulkan	values	-	values:8	-
+1148b794171f552e20ac	at::TensorBase::is_xla	bool () const	-	RbTorchAI::Tensor#is_xla	values	-	values:8	-
+eb881c79b3bf2e2da440	at::TensorBase::is_xpu	bool () const	-	RbTorchAI::Tensor#is_xpu	values	-	values:8	-
+f3eb707378ea081d786b	at::TensorBase::itemsize	size_t () const	-	RbTorchAI::Tensor#itemsize	values	-	values:8	-
+80e5ba4a1f1d099aeebb	at::TensorBase::nbytes	size_t () const	-	RbTorchAI::Tensor#nbytes	values	-	values:8	-
+0c6c3029e329bb36e223	at::TensorBase::ndimension	int64_t () const	-	RbTorchAI::Tensor#ndimension	values	-	values:8	-
+b17baacb011eae8bdece	at::TensorBase::numel	int64_t () const	-	RbTorchAI::Tensor#numel	values	-	values:8	-
+d7dad448cf95457f7b8b	at::TensorBase::output_nr	int64_t () const	-	RbTorchAI::Tensor#output_nr	values	-	values:8	-
+fce038f989f66b68c1eb	at::TensorBase::print	void () const	-	RbTorchAI::Tensor#print	values	-	values:8	-
+451fc801123ba23fee6a	at::TensorBase::requires_grad	bool () const	-	RbTorchAI::Tensor#requires_grad	values	-	values:8	-
+2a6470fd3dc8e74ba80a	at::TensorBase::requires_grad_	const TensorBase &(bool) const	-	RbTorchAI::Tensor#requires_grad_	values	-	values:8	-
+d76be8f56f492043f5c7	at::TensorBase::reset	void ()	-	RbTorchAI::Tensor#reset	shape	-	shape:8	-
+10addf2558720f914502	at::TensorBase::retain_grad	void () const	-	RbTorchAI::Tensor#retain_grad	error	-	error:8	-
+51bb18515c9f08dfeabf	at::TensorBase::retains_grad	bool () const	-	RbTorchAI::Tensor#retains_grad	values	-	values:8	-
+65ca68734105f80981cd	at::TensorBase::scalar_type	ScalarType () const	-	RbTorchAI::Tensor#scalar_type	values	-	values:8	-
+0da05f1ea5a7d8a5dbe0	at::TensorBase::set_requires_grad	const TensorBase &(bool) const	-	RbTorchAI::Tensor#set_requires_grad	values	-	values:8	-
+cbfe9518cbfb91252dfa	at::TensorBase::share_memory_	void ()	-	RbTorchAI::Tensor#share_memory_	values	-	values:8	-
+3eaeda8309cab68449f0	at::TensorBase::size	int64_t (int64_t) const	-	RbTorchAI::Tensor#size	values	-	error:1 values:7	-
+255b6217b15d2ab7fe80	at::TensorBase::sizes	IntArrayRef () const	-	RbTorchAI::Tensor#sizes	values	-	values:8	-
+6261f599e68d579c95f7	at::TensorBase::storage_offset	int64_t () const	-	RbTorchAI::Tensor#storage_offset	values	-	values:8	-
+007a0f4ae731e5d80993	at::TensorBase::stride	int64_t (int64_t) const	-	RbTorchAI::Tensor#stride	values	-	error:1 values:7	-
+4d3c9437086d601f0393	at::TensorBase::strides	IntArrayRef () const	-	RbTorchAI::Tensor#strides	values	-	values:8	-
+466a9cbb126968cb404f	at::TensorBase::sym_nbytes	c10::SymInt () const	-	RbTorchAI::Tensor#sym_nbytes	values	-	values:8	-
+a59031fdd36e4c1dfeec	at::TensorBase::sym_numel	c10::SymInt () const	-	RbTorchAI::Tensor#sym_numel	values	-	values:8	-
+867ed894359a02253070	at::TensorBase::sym_size	c10::SymInt (int64_t) const	-	RbTorchAI::Tensor#sym_size	values	-	error:1 values:7	-
+2c5fd2ae1bac9f8df9f7	at::TensorBase::sym_sizes	c10::SymIntArrayRef () const	-	RbTorchAI::Tensor#sym_sizes	values	-	values:8	-
+5fbcb2306b3456a085d2	at::TensorBase::sym_storage_offset	c10::SymInt () const	-	RbTorchAI::Tensor#sym_storage_offset	values	-	values:8	-
+99be6a64c2c84ce5ebab	at::TensorBase::sym_stride	c10::SymInt (int64_t) const	-	RbTorchAI::Tensor#sym_stride	values	-	error:1 values:7	-
+7f567a85ae4b62230933	at::TensorBase::sym_strides	c10::SymIntArrayRef () const	-	RbTorchAI::Tensor#sym_strides	values	-	values:8	-
+b48f6812ca0ac2a04a18	at::TensorBase::tensor_data	at::TensorBase () const	-	RbTorchAI::Tensor#tensor_data	values	-	values:8	-
+d2e97facf78b84b32b5b	at::TensorBase::to	TensorBase (at::TensorOptions, bool, bool, std::optional<at::MemoryFormat>) const	-	RbTorchAI::Tensor#to	values	-	values:8	-
+9eb96a47451f85ca1994	at::TensorBase::variable_data	at::TensorBase () const	-	RbTorchAI::Tensor#variable_data	values	-	values:8	-
+0d997e8df29751cf3604	at::TensorBase::zero_	const TensorBase &() const	-	RbTorchAI::Tensor#zero_	values	-	values:8	-
 28677662a3b6c1339076	at::__and__	at::Tensor (const at::Tensor &, const at::Scalar &)	aten::__and__.Scalar	RbTorchAI.__and__	values	match	error:7 values:1	-
 a136b3395913bb9cbaa6	at::__and__	at::Tensor (const at::Tensor &, const at::Tensor &)	aten::__and__.Tensor	RbTorchAI.__and__	values	match	error:7 values:1	-
 e5d10b1f083a1a65f36c	at::__dispatch__is_zerotensor	bool (const at::Tensor &)	aten::_is_zerotensor	RbTorchAI.__dispatch__is_zerotensor	values	match	values:8	-
@@ -6950,3 +7040,325 @@ dec2f1cc4f3a6391a62d	at::zeros_out	at::Tensor &(at::Tensor &, at::IntArrayRef, :
 562a298627803f5b29a8	at::zeros_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	aten::zeros	RbTorchAI.zeros_symint	values	match	values:8	-
 0c1b12925b9f06b02c29	at::zeros_symint_out	at::Tensor &(at::Tensor &, c10::SymIntArrayRef)	aten::zeros.out	RbTorchAI.zeros_symint_out	values	match	values:8	-
 2d02140f52af34d29d68	at::zeros_symint_outf	at::Tensor &(c10::SymIntArrayRef, at::Tensor &)	aten::zeros.out	RbTorchAI.zeros_symint_outf	values	match	values:8	-
+429fc052d84f0e67dea9	torch::_cudnn_init_dropout_state	at::Tensor (double, bool, int64_t, at::TensorOptions)	-	RbTorchAI._cudnn_init_dropout_state	error	-	error:8	-
+c8100ef2021258551649	torch::_efficientzerotensor	at::Tensor (at::IntArrayRef, at::TensorOptions)	-	RbTorchAI._efficientzerotensor	values	-	values:8	-
+468041dfe483087fd397	torch::_efficientzerotensor_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI._efficientzerotensor_symint	values	-	values:8	-
+5b712a4b04de1d16592b	torch::_empty_affine_quantized	at::Tensor (at::IntArrayRef, at::TensorOptions, double, int64_t, ::std::optional<at::MemoryFormat>)	-	RbTorchAI._empty_affine_quantized	error	-	error:8	-
+1f21516e032fce87f2d7	torch::_empty_affine_quantized_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions, double, int64_t, ::std::optional<at::MemoryFormat>)	-	RbTorchAI._empty_affine_quantized_symint	error	-	error:8	-
+8de438b830897ebf791d	torch::_empty_per_channel_affine_quantized	at::Tensor (at::IntArrayRef, const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI._empty_per_channel_affine_quantized	error	-	error:8	-
+55df69c8212d960036ae	torch::_empty_per_channel_affine_quantized_symint	at::Tensor (c10::SymIntArrayRef, const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI._empty_per_channel_affine_quantized_symint	error	-	error:8	-
+55f2fd7a1c90c6d38892	torch::_make_dep_token	at::Tensor (at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI._make_dep_token	shape	-	shape:8	-
+ac70e7d1c097fc040e04	torch::_sparse_bsc_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI._sparse_bsc_tensor_unsafe	values	-	error:6 values:2	-
+3df1254e5874d5a9e096	torch::_sparse_bsr_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI._sparse_bsr_tensor_unsafe	values	-	error:6 values:2	-
+b6484efef6bc29bf8098	torch::_sparse_compressed_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI._sparse_compressed_tensor_unsafe	error	-	error:8	-
+4161683ba0c87ebd46c7	torch::_sparse_compressed_tensor_unsafe_symint	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI._sparse_compressed_tensor_unsafe_symint	error	-	error:8	-
+0cf144cb5b308bf61ab6	torch::_sparse_compressed_tensor_with_dims	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::IntArrayRef, at::ScalarType, at::TensorOptions)	-	RbTorchAI._sparse_compressed_tensor_with_dims	error	-	error:8	-
+8e4bf01721b2929da3d0	torch::_sparse_coo_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions, ::std::optional<bool>)	-	RbTorchAI._sparse_coo_tensor_unsafe	error	-	error:8	-
+ebde35dc8409bb32baa5	torch::_sparse_coo_tensor_unsafe_symint	at::Tensor (const at::Tensor &, const at::Tensor &, c10::SymIntArrayRef, at::TensorOptions, ::std::optional<bool>)	-	RbTorchAI._sparse_coo_tensor_unsafe_symint	error	-	error:8	-
+3adf3ddec3b8c6c62b38	torch::_sparse_coo_tensor_with_dims	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI._sparse_coo_tensor_with_dims	error	-	error:8	-
+db4118e3ac7affabcce7	torch::_sparse_coo_tensor_with_dims_and_tensors	at::Tensor (int64_t, int64_t, at::IntArrayRef, const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<bool>)	-	RbTorchAI._sparse_coo_tensor_with_dims_and_tensors	error	-	error:8	-
+33135410c1fc8ecc5c75	torch::_sparse_coo_tensor_with_dims_and_tensors_symint	at::Tensor (int64_t, int64_t, c10::SymIntArrayRef, const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<bool>)	-	RbTorchAI._sparse_coo_tensor_with_dims_and_tensors_symint	error	-	error:8	-
+00e12f3766a5a7a2886e	torch::_sparse_csc_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI._sparse_csc_tensor_unsafe	values	-	error:6 values:2	-
+a62f429c8d514b736b15	torch::_sparse_csr_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI._sparse_csr_tensor_unsafe	values	-	error:6 values:2	-
+246947c46e78e54237f2	torch::_to_copy	at::Tensor (const at::Tensor &, at::TensorOptions, bool, ::std::optional<at::MemoryFormat>)	-	RbTorchAI._to_copy	values	-	values:8	-
+f2619123d4d0f62faf35	torch::arange	at::Tensor (const at::Scalar &, at::TensorOptions)	-	RbTorchAI.arange	values	-	values:8	-
+401fcf0c14904eef7c87	torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	-	RbTorchAI.arange	values	-	values:8	-
+3cf829aef09826c0c549	torch::arange	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	-	RbTorchAI.arange	values	-	values:8	-
+544b390113af97452950	torch::bartlett_window	at::Tensor (int64_t, at::TensorOptions)	-	RbTorchAI.bartlett_window	values	-	values:8	-
+6cb30948085b6bea1bc5	torch::bartlett_window	at::Tensor (int64_t, bool, at::TensorOptions)	-	RbTorchAI.bartlett_window	values	-	values:8	-
+05b87ac9dd2e34a09178	torch::blackman_window	at::Tensor (int64_t, at::TensorOptions)	-	RbTorchAI.blackman_window	values	-	values:8	-
+9c44468c699f89e04aba	torch::blackman_window	at::Tensor (int64_t, bool, at::TensorOptions)	-	RbTorchAI.blackman_window	values	-	values:8	-
+7614988eb424df0c73cd	torch::empty	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.empty	shape	-	error:1 shape:8	-
+0ec0796d65cb7245308e	torch::empty	at::Tensor (at::IntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.empty	shape	-	shape:8	-
+001f6c877a2bcc135407	torch::empty_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.empty_like	shape	-	shape:8	-
+14eadd9797e8ec4b18b3	torch::empty_permuted	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.empty_permuted	shape	-	error:7 shape:1	-
+617bb81e26464e91dc16	torch::empty_permuted_symint	at::Tensor (c10::SymIntArrayRef, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.empty_permuted_symint	shape	-	error:7 shape:1	-
+08bd508d9f881c1937f3	torch::empty_quantized	at::Tensor (at::IntArrayRef, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.empty_quantized	error	-	error:8	-
+9f0e10769de59be0dee2	torch::empty_strided	at::Tensor (at::IntArrayRef, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.empty_strided	shape	-	error:7 shape:1	-
+cfc57dca63205085c8f3	torch::empty_strided_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.empty_strided_symint	shape	-	error:7 shape:1	-
+20a9e7b861f83b4223dd	torch::empty_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.empty_symint	shape	-	shape:8	-
+febaf4139469f696fa9f	torch::eye	at::Tensor (int64_t, at::TensorOptions)	-	RbTorchAI.eye	values	-	values:8	-
+946e2d5a74f590fc3962	torch::eye	at::Tensor (int64_t, int64_t, at::TensorOptions)	-	RbTorchAI.eye	values	-	values:8	-
+cc3146f8272bc7d28b3c	torch::eye_symint	at::Tensor (c10::SymInt, at::TensorOptions)	-	RbTorchAI.eye_symint	values	-	values:8	-
+ba69e7e0841a8587a880	torch::eye_symint	at::Tensor (c10::SymInt, c10::SymInt, at::TensorOptions)	-	RbTorchAI.eye_symint	values	-	values:8	-
+155fc5834c90954b81c8	torch::fft::fft2	Tensor (const Tensor &, OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.fft2	values	-	error:2 values:6	-
+e2801a31cd187dc8e389	torch::fft::fftfreq	Tensor (int64_t, const TensorOptions &)	-	RbTorchAI::Fft.fftfreq	values	-	values:8	-
+a600cd177c5795d6f3b7	torch::fft::fftfreq	Tensor (int64_t, double, const TensorOptions &)	-	RbTorchAI::Fft.fftfreq	values	-	values:8	-
+a740f6dd1a671c5575f6	torch::fft::fftn	Tensor (const Tensor &, at::OptionalIntArrayRef, at::OptionalIntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.fftn	values	-	error:1 values:7	-
+4d8ae73f89396011b5c8	torch::fft::fftshift	Tensor (const Tensor &, at::OptionalIntArrayRef)	-	RbTorchAI::Fft.fftshift	values	-	error:1 values:7	-
+1148ae51bc2cb1e450f9	torch::fft::hfft	Tensor (const Tensor &, std::optional<SymInt>, int64_t, std::optional<std::string_view>)	-	RbTorchAI::Fft.hfft	values	-	error:1 values:7	-
+82220f2d787791df3af6	torch::fft::hfft2	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.hfft2	values	-	error:2 values:6	-
+558036fdf107c82634bb	torch::fft::hfftn	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.hfftn	values	-	error:2 values:6	-
+0bed4edd1e67a8652e2e	torch::fft::ifft	Tensor (const Tensor &, std::optional<SymInt>, int64_t, std::optional<std::string_view>)	-	RbTorchAI::Fft.ifft	values	-	error:1 values:7	-
+fd59c0e952b8dc94ae63	torch::fft::ifft2	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.ifft2	values	-	error:2 values:6	-
+9cc055edea74807419ed	torch::fft::ifftn	Tensor (const Tensor &, at::OptionalIntArrayRef, at::OptionalIntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.ifftn	values	-	error:1 values:7	-
+2a77faa56bf40aa8c181	torch::fft::ifftshift	Tensor (const Tensor &, at::OptionalIntArrayRef)	-	RbTorchAI::Fft.ifftshift	values	-	error:1 values:7	-
+ea5b4eaade05cdbe60a2	torch::fft::ihfft	Tensor (const Tensor &, std::optional<SymInt>, int64_t, std::optional<std::string_view>)	-	RbTorchAI::Fft.ihfft	values	-	error:2 values:6	-
+ed240b176fd91a12bf06	torch::fft::ihfft2	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.ihfft2	values	-	error:3 values:5	-
+9c8f6e367341308b8891	torch::fft::ihfftn	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.ihfftn	values	-	error:3 values:5	-
+332a5908569f803e006e	torch::fft::irfft	Tensor (const Tensor &, std::optional<SymInt>, int64_t, std::optional<std::string_view>)	-	RbTorchAI::Fft.irfft	values	-	error:1 values:7	-
+e891a514861950e0d420	torch::fft::irfft2	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.irfft2	values	-	error:2 values:6	-
+5b06e95878f088373a76	torch::fft::irfftn	Tensor (const Tensor &, at::OptionalIntArrayRef, at::OptionalIntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.irfftn	values	-	error:2 values:6	-
+277bfdb651f8b99d93f9	torch::fft::rfft	Tensor (const Tensor &, std::optional<SymInt>, int64_t, std::optional<std::string_view>)	-	RbTorchAI::Fft.rfft	values	-	error:2 values:6	-
+3a7870f0eb3c7c980226	torch::fft::rfft2	Tensor (const Tensor &, at::OptionalIntArrayRef, IntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.rfft2	values	-	error:3 values:5	-
+eedbb8244c63afe87951	torch::fft::rfftfreq	Tensor (int64_t, const TensorOptions &)	-	RbTorchAI::Fft.rfftfreq	values	-	values:8	-
+6a001085d696d3b9ffe1	torch::fft::rfftfreq	Tensor (int64_t, double, const TensorOptions &)	-	RbTorchAI::Fft.rfftfreq	values	-	values:8	-
+22e9a55877e4d6349ac0	torch::fft::rfftn	Tensor (const Tensor &, at::OptionalIntArrayRef, at::OptionalIntArrayRef, std::optional<std::string_view>)	-	RbTorchAI::Fft.rfftn	values	-	error:3 values:5	-
+38c268e40034a1ea40b7	torch::fft_fftfreq	at::Tensor (int64_t, double, at::TensorOptions)	-	RbTorchAI.fft_fftfreq	values	-	values:8	-
+469a274a9fbdc8cafb3e	torch::fft_rfftfreq	at::Tensor (int64_t, double, at::TensorOptions)	-	RbTorchAI.fft_rfftfreq	values	-	values:8	-
+8606a1e55d133010f778	torch::from_file	at::Tensor (c10::string_view, ::std::optional<bool>, ::std::optional<int64_t>, at::TensorOptions)	-	RbTorchAI.from_file	values	-	error:1 values:7	-
+f40cc085830443703c7c	torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.full	values	-	error:1 values:8	-
+e19295605a7f27bb5e88	torch::full	at::Tensor (at::IntArrayRef, const at::Scalar &, at::TensorOptions)	-	RbTorchAI.full	values	-	values:8	-
+059908a161126ba4d489	torch::full_like	at::Tensor (const at::Tensor &, const at::Scalar &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.full_like	values	-	values:8	-
+a1886163d938a99f67dc	torch::full_symint	at::Tensor (c10::SymIntArrayRef, const at::Scalar &, at::TensorOptions)	-	RbTorchAI.full_symint	values	-	values:8	-
+13c6d8d0c0a23833ae1d	torch::hamming_window	at::Tensor (int64_t, at::TensorOptions)	-	RbTorchAI.hamming_window	values	-	values:8	-
+ac9b640f2f66576eb470	torch::hamming_window	at::Tensor (int64_t, bool, at::TensorOptions)	-	RbTorchAI.hamming_window	values	-	values:8	-
+7afd207ad5d75e3273e1	torch::hamming_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	-	RbTorchAI.hamming_window	values	-	values:8	-
+31dc201a03bf48d7acdf	torch::hamming_window	at::Tensor (int64_t, bool, double, double, at::TensorOptions)	-	RbTorchAI.hamming_window	values	-	values:8	-
+ab8f48858bce0757bd47	torch::hann_window	at::Tensor (int64_t, at::TensorOptions)	-	RbTorchAI.hann_window	values	-	values:8	-
+54a28fc3ea3306d011cf	torch::hann_window	at::Tensor (int64_t, bool, at::TensorOptions)	-	RbTorchAI.hann_window	values	-	values:8	-
+dadbb01f6c664a6b3765	torch::kaiser_window	at::Tensor (int64_t, at::TensorOptions)	-	RbTorchAI.kaiser_window	values	-	values:8	-
+76bdd88b7385d85d167e	torch::kaiser_window	at::Tensor (int64_t, bool, at::TensorOptions)	-	RbTorchAI.kaiser_window	values	-	values:8	-
+1e2258b60885e8922ebd	torch::kaiser_window	at::Tensor (int64_t, bool, double, at::TensorOptions)	-	RbTorchAI.kaiser_window	values	-	values:8	-
+ef1dcd489cf968fbbc2d	torch::linspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, at::TensorOptions)	-	RbTorchAI.linspace	values	-	values:8	-
+2a28790af2c18e63fbc2	torch::linspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, at::TensorOptions)	-	RbTorchAI.linspace	values	-	error:7 values:1	-
+b7141180145dc6bb665f	torch::linspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, at::TensorOptions)	-	RbTorchAI.linspace	values	-	error:7 values:1	-
+94e10236b6c525012bb5	torch::linspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions)	-	RbTorchAI.linspace	values	-	error:7 values:1	-
+0d3da5c08ccf990a19ac	torch::logspace	at::Tensor (const at::Scalar &, const at::Scalar &, int64_t, double, at::TensorOptions)	-	RbTorchAI.logspace	values	-	values:8	-
+13d66cee23f70ee601ad	torch::logspace	at::Tensor (const at::Scalar &, const at::Tensor &, int64_t, double, at::TensorOptions)	-	RbTorchAI.logspace	values	-	error:7 values:1	-
+81948bbfe61bd3502dd3	torch::logspace	at::Tensor (const at::Tensor &, const at::Scalar &, int64_t, double, at::TensorOptions)	-	RbTorchAI.logspace	values	-	error:7 values:1	-
+3dc99fef61cc6659cf60	torch::logspace	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t, double, at::TensorOptions)	-	RbTorchAI.logspace	values	-	error:7 values:1	-
+757dee7c21f56ffa9dc2	torch::normal	at::Tensor (double, double, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.normal	values	-	values:8	-
+f88447b8ef32a1ffd1ad	torch::normal_symint	at::Tensor (double, double, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.normal_symint	values	-	values:8	-
+9f999d0c79b87468dc0b	torch::ones	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.ones	values	-	error:1 values:8	-
+334002d7a51cb81886a4	torch::ones	at::Tensor (at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.ones	values	-	values:8	-
+143a60e1e8cd0994c2bb	torch::ones_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.ones_like	values	-	values:8	-
+ce13b35dddf63b1d5937	torch::ones_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.ones_symint	values	-	values:8	-
+7420444e78ec10bf6ba0	torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.rand	values	-	error:1 values:8	-
+465b33815ee7ddae350a	torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.rand	values	-	error:1 values:8	-
+88793d0525265b979fb6	torch::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.rand	values	-	values:8	-
+b4111cdd2dedd1c9a727	torch::rand	at::Tensor (at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.rand	values	-	values:8	-
+b67ca834c1236c468d52	torch::rand_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.rand_like	values	-	error:1 values:7	-
+16f6f80715f68badb91b	torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.rand_symint	values	-	error:1 values:8	-
+dd186e620a0b1fd85bff	torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.rand_symint	values	-	error:1 values:8	-
+b345bdab40d4961bb40f	torch::rand_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.rand_symint	values	-	values:8	-
+a6b100e305757d64d253	torch::rand_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.rand_symint	values	-	values:8	-
+8a70d3db58f7912172ea	torch::randint	at::Tensor (int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randint	values	-	values:8	-
+fa0f877ffa23b0acc065	torch::randint	at::Tensor (int64_t, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.randint	values	-	values:8	-
+36d5828f82297224b1d7	torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randint	values	-	values:8	-
+1a7b72947f30b73d6dd1	torch::randint	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.randint	values	-	values:8	-
+a05426658d70aa20907c	torch::randint_like	at::Tensor (const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.randint_like	error	-	error:8	-
+ea0b5f84d50a8982ed81	torch::randint_like	at::Tensor (const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.randint_like	values	-	error:1 values:7	-
+49c60689b930f84ef365	torch::randint_like	at::Tensor (const at::Tensor &, int64_t, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.randint_like	values	-	error:1 values:7	-
+afc42f421e0e94bed34c	torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.randint_like_symint	values	-	error:1 values:7	-
+10c3963723408d40cffc	torch::randint_like_symint	at::Tensor (const at::Tensor &, c10::SymInt, c10::SymInt, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.randint_like_symint	values	-	error:1 values:7	-
+e6668433a95836f58f1e	torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randint_symint	values	-	values:8	-
+a681eabd1ad2b33dbd17	torch::randint_symint	at::Tensor (c10::SymInt, c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.randint_symint	values	-	values:8	-
+fa4815ceded89dea7279	torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randint_symint	values	-	values:8	-
+80ba961802976183a306	torch::randint_symint	at::Tensor (c10::SymInt, c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.randint_symint	values	-	values:8	-
+0f978b1704c50d876eb5	torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.randn	values	-	error:1 values:8	-
+cd6c91a1476594ccf7b8	torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.randn	values	-	error:1 values:8	-
+c89a2f6aebe47d024211	torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randn	values	-	values:8	-
+7779d66c9ca0c0c5cd93	torch::randn	at::Tensor (at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.randn	values	-	values:8	-
+2bf4346af765bade6fea	torch::randn_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.randn_like	values	-	error:1 values:7	-
+fd3aa65d64283d38e54f	torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.randn_symint	values	-	error:1 values:8	-
+3c8ac180f941a5758c31	torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.randn_symint	values	-	error:1 values:8	-
+c2b68fbbc6763a3d5de3	torch::randn_symint	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randn_symint	values	-	values:8	-
+b1df14bfeb6d21ea3102	torch::randn_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.randn_symint	values	-	values:8	-
+a12f615405407b5a0fe4	torch::randperm	at::Tensor (int64_t, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randperm	values	-	values:8	-
+7aea6c2d88720da9b7c5	torch::randperm	at::Tensor (int64_t, at::TensorOptions)	-	RbTorchAI.randperm	values	-	values:8	-
+9bf80fe6a9f54279a470	torch::randperm_symint	at::Tensor (c10::SymInt, ::std::optional<at::Generator>, at::TensorOptions)	-	RbTorchAI.randperm_symint	values	-	values:8	-
+556e0d398d283de54900	torch::randperm_symint	at::Tensor (c10::SymInt, at::TensorOptions)	-	RbTorchAI.randperm_symint	values	-	values:8	-
+10a07add2aed5c29c1b8	torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, at::TensorOptions)	-	RbTorchAI.range	values	-	values:8	-
+2b4adf5a7e17a8416564	torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	-	RbTorchAI.range	values	-	values:8	-
+5acb69b605b257563f92	torch::scalar_tensor	at::Tensor (const at::Scalar &, at::TensorOptions)	-	RbTorchAI.scalar_tensor	values	-	values:8	-
+4c9e072002314a1c58df	torch::sparse_bsc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.sparse_bsc_tensor	values	-	error:6 values:2	-
+85f09df5b11f7aa1aad8	torch::sparse_bsc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	-	RbTorchAI.sparse_bsc_tensor	error	-	error:8	-
+4d3e84e1ebde87536c16	torch::sparse_bsr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.sparse_bsr_tensor	values	-	error:6 values:2	-
+dedd9de530ed63f890e9	torch::sparse_bsr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	-	RbTorchAI.sparse_bsr_tensor	error	-	error:8	-
+86750bf155692e250d2f	torch::sparse_compressed_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.sparse_compressed_tensor	error	-	error:8	-
+14333661147ef1930d91	torch::sparse_compressed_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	-	RbTorchAI.sparse_compressed_tensor	error	-	error:8	-
+d2dc3d9d5a26441a3b44	torch::sparse_compressed_tensor_symint	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.sparse_compressed_tensor_symint	error	-	error:8	-
+61c312e1912c8c2879f9	torch::sparse_coo_tensor	at::Tensor (at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.sparse_coo_tensor	shape	-	shape:8	-
+799a0be6c1c7011fa135	torch::sparse_coo_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions, ::std::optional<bool>)	-	RbTorchAI.sparse_coo_tensor	error	-	error:8	-
+6f77028c0de0bb2bf219	torch::sparse_coo_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<bool>)	-	RbTorchAI.sparse_coo_tensor	values	-	error:7 values:1	-
+bcb8057c1de6eb4c1ec7	torch::sparse_csc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.sparse_csc_tensor	values	-	error:6 values:2	-
+70311767d6989130250a	torch::sparse_csc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	-	RbTorchAI.sparse_csc_tensor	values	-	error:6 values:2	-
+7512a676e7621ef79ffd	torch::sparse_csr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.sparse_csr_tensor	values	-	error:6 values:2	-
+04a8c1a3dd971ea33690	torch::sparse_csr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	-	RbTorchAI.sparse_csr_tensor	values	-	error:6 values:2	-
+574f4480c9f55d17f089	torch::special::airy_ai	Tensor (const Tensor &)	-	RbTorchAI::Special.airy_ai	values	-	error:1 values:7	-
+18e6c0b0d07c0654c9c2	torch::special::airy_ai_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.airy_ai_out	values	-	error:2 values:6	-
+e6c3c479f71d2ca3cfea	torch::special::bessel_j0	Tensor (const Tensor &)	-	RbTorchAI::Special.bessel_j0	values	-	error:1 values:7	-
+689382619da922962521	torch::special::bessel_j0_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.bessel_j0_out	values	-	error:2 values:6	-
+215a65e9b98f9aca6959	torch::special::bessel_j1	Tensor (const Tensor &)	-	RbTorchAI::Special.bessel_j1	values	-	error:1 values:7	-
+ec51f8672b4838ca2e15	torch::special::bessel_j1_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.bessel_j1_out	values	-	error:2 values:6	-
+d9c8b1a6816262eb12de	torch::special::bessel_y0	Tensor (const Tensor &)	-	RbTorchAI::Special.bessel_y0	values	-	error:1 values:7	-
+371f08b129e59cece8a6	torch::special::bessel_y0_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.bessel_y0_out	values	-	error:2 values:6	-
+e46def45c842ed8d94d6	torch::special::bessel_y1	Tensor (const Tensor &)	-	RbTorchAI::Special.bessel_y1	values	-	error:1 values:7	-
+b7b0eddc71fd02c71ef4	torch::special::bessel_y1_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.bessel_y1_out	values	-	error:2 values:6	-
+c0a44760bd510cbecd15	torch::special::chebyshev_polynomial_t	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_t	values	-	error:1 values:7	-
+f796022fb3867d0fb542	torch::special::chebyshev_polynomial_t	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_t	values	-	error:1 values:7	-
+ab7708c59b78d4d51d7c	torch::special::chebyshev_polynomial_t	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_t	values	-	error:1 values:7	-
+46b21e0ce029702f6ab7	torch::special::chebyshev_polynomial_t_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_t_out	values	-	error:2 values:6	-
+b5506d7ba8e78bb98322	torch::special::chebyshev_polynomial_t_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_t_out	values	-	error:2 values:6	-
+a70114761f004338f0b9	torch::special::chebyshev_polynomial_t_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_t_out	values	-	error:2 values:6	-
+969de69a78c3418ff8da	torch::special::chebyshev_polynomial_u	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_u	values	-	error:1 values:7	-
+c948b7fb5c9f3baa4565	torch::special::chebyshev_polynomial_u	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_u	values	-	error:1 values:7	-
+0e69a0f9ec062116167d	torch::special::chebyshev_polynomial_u	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_u	values	-	error:1 values:7	-
+fb97fc9c843f9cb78ee7	torch::special::chebyshev_polynomial_u_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_u_out	values	-	error:2 values:6	-
+0e0a2635713bb515d97b	torch::special::chebyshev_polynomial_u_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_u_out	values	-	error:2 values:6	-
+1a6df9a91c67c8f77bfc	torch::special::chebyshev_polynomial_u_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_u_out	values	-	error:2 values:6	-
+55a969b4ca4f40673c95	torch::special::chebyshev_polynomial_v	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_v	values	-	error:1 values:7	-
+132f26a85658aec1928f	torch::special::chebyshev_polynomial_v	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_v	values	-	error:1 values:7	-
+4ece051b30e72060cfa7	torch::special::chebyshev_polynomial_v	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_v	values	-	error:1 values:7	-
+8a8b34ea713f4c1b9961	torch::special::chebyshev_polynomial_v_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_v_out	values	-	error:2 values:6	-
+1a8f4d96fccbbca1bfa4	torch::special::chebyshev_polynomial_v_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_v_out	values	-	error:2 values:6	-
+babce714a50363980bff	torch::special::chebyshev_polynomial_v_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_v_out	values	-	error:2 values:6	-
+dc5144c9dd9fa5e6f8f2	torch::special::chebyshev_polynomial_w	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_w	values	-	error:1 values:7	-
+5c5a2f3c96ead3ab9cdc	torch::special::chebyshev_polynomial_w	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_w	values	-	error:1 values:7	-
+68f61a543cfd306c637d	torch::special::chebyshev_polynomial_w	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_w	values	-	error:1 values:7	-
+366320c1807a15212584	torch::special::chebyshev_polynomial_w_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_w_out	values	-	error:2 values:6	-
+97b7aad1d502a16f10df	torch::special::chebyshev_polynomial_w_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.chebyshev_polynomial_w_out	values	-	error:2 values:6	-
+66f9e203e115269e733e	torch::special::chebyshev_polynomial_w_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.chebyshev_polynomial_w_out	values	-	error:2 values:6	-
+c12db0e673228471587e	torch::special::digamma	Tensor (const Tensor &)	-	RbTorchAI::Special.digamma	values	-	error:1 values:7	-
+71e35f06a4585273cd6e	torch::special::digamma_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.digamma_out	values	-	error:2 values:6	-
+c21976b5488c5bae5cd1	torch::special::entr	Tensor (const Tensor &)	-	RbTorchAI::Special.entr	values	-	error:1 values:7	-
+6c7d93b7959e13dcb57c	torch::special::entr_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.entr_out	values	-	error:2 values:6	-
+4a928f6bc1d55e3b4b26	torch::special::erf	Tensor (const Tensor &)	-	RbTorchAI::Special.erf	values	-	error:1 values:7	-
+5ac728997cc0756db156	torch::special::erf_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.erf_out	values	-	error:2 values:6	-
+503dcd3901cd54199c43	torch::special::erfc	Tensor (const Tensor &)	-	RbTorchAI::Special.erfc	values	-	error:1 values:7	-
+0f6619b1b0130bf69290	torch::special::erfc_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.erfc_out	values	-	error:2 values:6	-
+4598f3ec9bf12b1ce22d	torch::special::erfcx	Tensor (const Tensor &)	-	RbTorchAI::Special.erfcx	values	-	error:1 values:7	-
+5950a66d49846f26ee87	torch::special::erfcx_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.erfcx_out	values	-	error:2 values:6	-
+5fb206f725602e4a046b	torch::special::erfinv	Tensor (const Tensor &)	-	RbTorchAI::Special.erfinv	values	-	error:1 values:7	-
+1bca8e6699797dfbb3d3	torch::special::erfinv_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.erfinv_out	values	-	error:2 values:6	-
+1f6a8082e1dc5240ba8c	torch::special::exp2	Tensor (const Tensor &)	-	RbTorchAI::Special.exp2	values	-	values:8	-
+8587d79c4f1181ef144e	torch::special::exp2_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.exp2_out	values	-	error:1 values:7	-
+d34b9ccd8ee5204c34d3	torch::special::expit	Tensor (const Tensor &)	-	RbTorchAI::Special.expit	values	-	values:8	-
+7baa0a4be224d33a758b	torch::special::expit_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.expit_out	values	-	error:1 values:7	-
+5454132fef8889dd214f	torch::special::expm1	Tensor (const Tensor &)	-	RbTorchAI::Special.expm1	values	-	values:8	-
+0dd0ad1c4f1090baec78	torch::special::expm1_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.expm1_out	values	-	error:1 values:7	-
+de13f6175cb760a4e730	torch::special::gammainc	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.gammainc	values	-	error:2 values:6	-
+f75a11965e39a50a0283	torch::special::gammainc_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.gammainc_out	values	-	error:2 values:6	-
+8df6637aca44f6e719e0	torch::special::gammaincc	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.gammaincc	values	-	error:2 values:6	-
+6e2a11924652f58e6027	torch::special::gammaincc_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.gammaincc_out	values	-	error:2 values:6	-
+ef2fb29f2208e5049feb	torch::special::gammaln	Tensor (const Tensor &)	-	RbTorchAI::Special.gammaln	values	-	error:1 values:7	-
+d453d1ec0d87828d8fe6	torch::special::gammaln_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.gammaln_out	values	-	error:2 values:6	-
+edc94cfb7dee778ea99a	torch::special::hermite_polynomial_h	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_h	values	-	error:1 values:7	-
+a9a7ccf566ef1a98b9fa	torch::special::hermite_polynomial_h	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.hermite_polynomial_h	values	-	error:1 values:7	-
+99fbdd9d6454250e754e	torch::special::hermite_polynomial_h	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_h	values	-	error:1 values:7	-
+247cf00b37e198abe2ec	torch::special::hermite_polynomial_h_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_h_out	values	-	error:2 values:6	-
+16c2f511673000ddeec1	torch::special::hermite_polynomial_h_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.hermite_polynomial_h_out	values	-	error:2 values:6	-
+a33d404a274ccffbd574	torch::special::hermite_polynomial_h_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_h_out	values	-	error:2 values:6	-
+a999cf867fc6cff05c07	torch::special::hermite_polynomial_he	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_he	values	-	error:1 values:7	-
+ade38f23fd578241ce79	torch::special::hermite_polynomial_he	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.hermite_polynomial_he	values	-	error:1 values:7	-
+12a1e5dcca46279e318b	torch::special::hermite_polynomial_he	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_he	values	-	error:1 values:7	-
+130628844ea4a2967a52	torch::special::hermite_polynomial_he_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_he_out	values	-	error:2 values:6	-
+aaed9273b110565fa10d	torch::special::hermite_polynomial_he_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.hermite_polynomial_he_out	values	-	error:2 values:6	-
+99ad3077cb6ecf622754	torch::special::hermite_polynomial_he_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.hermite_polynomial_he_out	values	-	error:2 values:6	-
+c910e3a07b8cbc73f243	torch::special::i0	Tensor (const Tensor &)	-	RbTorchAI::Special.i0	values	-	error:1 values:7	-
+661441342b3f11703d1f	torch::special::i0_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.i0_out	values	-	error:2 values:6	-
+2d1efddc403f528ccde9	torch::special::i0e	Tensor (const Tensor &)	-	RbTorchAI::Special.i0e	values	-	error:1 values:7	-
+086aa3aafa8688850b61	torch::special::i0e_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.i0e_out	values	-	error:2 values:6	-
+53712b033840b0b1c189	torch::special::i1	Tensor (const Tensor &)	-	RbTorchAI::Special.i1	values	-	error:1 values:7	-
+9f2228050d03a866f6a6	torch::special::i1_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.i1_out	values	-	error:2 values:6	-
+b0a5170802aaaeca0c7b	torch::special::i1e	Tensor (const Tensor &)	-	RbTorchAI::Special.i1e	values	-	error:1 values:7	-
+66ee856be37d04adbd1f	torch::special::i1e_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.i1e_out	values	-	error:2 values:6	-
+6631a08ee66d9d9cb1ff	torch::special::laguerre_polynomial_l	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.laguerre_polynomial_l	values	-	error:1 values:7	-
+344e61b00bac96b008be	torch::special::laguerre_polynomial_l	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.laguerre_polynomial_l	values	-	error:1 values:7	-
+a0fba8178ad385b31f49	torch::special::laguerre_polynomial_l	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.laguerre_polynomial_l	values	-	error:1 values:7	-
+5e155a164ded26c51d9f	torch::special::laguerre_polynomial_l_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.laguerre_polynomial_l_out	values	-	error:2 values:6	-
+855a2be796c33f369b85	torch::special::laguerre_polynomial_l_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.laguerre_polynomial_l_out	values	-	error:2 values:6	-
+7cbc0ff57bb1144e5033	torch::special::laguerre_polynomial_l_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.laguerre_polynomial_l_out	values	-	error:2 values:6	-
+a640d040c74a55d4e287	torch::special::legendre_polynomial_p	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.legendre_polynomial_p	values	-	error:1 values:7	-
+d10128798d3388682275	torch::special::legendre_polynomial_p	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.legendre_polynomial_p	values	-	error:1 values:7	-
+481352a51f4cea1b28c7	torch::special::legendre_polynomial_p	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.legendre_polynomial_p	values	-	error:1 values:7	-
+ebbf7805ada3404f7f4c	torch::special::legendre_polynomial_p_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.legendre_polynomial_p_out	values	-	error:2 values:6	-
+75363016a53e46aae62f	torch::special::legendre_polynomial_p_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.legendre_polynomial_p_out	values	-	error:2 values:6	-
+ce14c4d5ed518beb8692	torch::special::legendre_polynomial_p_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.legendre_polynomial_p_out	values	-	error:2 values:6	-
+8e619f05c9d7f19efbdb	torch::special::log1p	Tensor (const Tensor &)	-	RbTorchAI::Special.log1p	values	-	values:8	-
+64e2c55a60e082a74e20	torch::special::log1p_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.log1p_out	values	-	error:1 values:7	-
+746f6543d67354440ccd	torch::special::log_ndtr	Tensor (const Tensor &)	-	RbTorchAI::Special.log_ndtr	values	-	error:1 values:7	-
+459157b0c599fe197fbf	torch::special::log_ndtr_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.log_ndtr_out	values	-	error:2 values:6	-
+788cb7ee22c424466b98	torch::special::log_softmax	Tensor (const Tensor &, int64_t, std::optional<ScalarType>)	-	RbTorchAI::Special.log_softmax	values	-	error:2 values:6	-
+2f086a3406772a54d27d	torch::special::logit	Tensor (const Tensor &)	-	RbTorchAI::Special.logit	values	-	error:1 values:7	-
+3e61d35aaa902d48bd02	torch::special::logit_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.logit_out	values	-	error:2 values:6	-
+caee488ce01320b46b06	torch::special::logsumexp	Tensor (const Tensor &, IntArrayRef, bool)	-	RbTorchAI::Special.logsumexp	values	-	values:8	-
+7721d542dba9d88b8d28	torch::special::logsumexp_out	Tensor &(Tensor &, const Tensor &, IntArrayRef, bool)	-	RbTorchAI::Special.logsumexp_out	values	-	error:1 values:7	-
+9b16e5b6d00d7dee6842	torch::special::modified_bessel_i0	Tensor (const Tensor &)	-	RbTorchAI::Special.modified_bessel_i0	values	-	error:1 values:7	-
+57e927c79cbb379c9769	torch::special::modified_bessel_i0_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.modified_bessel_i0_out	values	-	error:2 values:6	-
+2c0ea34d15fd55596241	torch::special::modified_bessel_i1	Tensor (const Tensor &)	-	RbTorchAI::Special.modified_bessel_i1	values	-	error:1 values:7	-
+6f45af9f7d41fb471c02	torch::special::modified_bessel_i1_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.modified_bessel_i1_out	values	-	error:2 values:6	-
+afae26496ff22e3214f1	torch::special::modified_bessel_k0	Tensor (const Tensor &)	-	RbTorchAI::Special.modified_bessel_k0	values	-	error:1 values:7	-
+bc0aa5ae1994383e62f3	torch::special::modified_bessel_k0_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.modified_bessel_k0_out	values	-	error:2 values:6	-
+a5ac03c2e2d421311604	torch::special::modified_bessel_k1	Tensor (const Tensor &)	-	RbTorchAI::Special.modified_bessel_k1	values	-	error:1 values:7	-
+d92885a3645fdddd59aa	torch::special::modified_bessel_k1_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.modified_bessel_k1_out	values	-	error:2 values:6	-
+a2b475a75ea3574b4262	torch::special::multigammaln	Tensor (const Tensor &, int64_t)	-	RbTorchAI::Special.multigammaln	values	-	error:3 values:5	-
+454b3c17a299a0670c5b	torch::special::multigammaln_out	Tensor &(Tensor &, const Tensor &, int64_t)	-	RbTorchAI::Special.multigammaln_out	values	-	error:4 values:4	-
+fb5f732d5a9f8a059eb5	torch::special::ndtr	Tensor (const Tensor &)	-	RbTorchAI::Special.ndtr	values	-	error:1 values:7	-
+5e5ca7aa832298b452c9	torch::special::ndtr_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.ndtr_out	values	-	error:2 values:6	-
+f7e3b926a5510fe06263	torch::special::ndtri	Tensor (const Tensor &)	-	RbTorchAI::Special.ndtri	values	-	error:1 values:7	-
+adae84f62de3c27c329e	torch::special::ndtri_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.ndtri_out	values	-	error:2 values:6	-
+e867f309dbb2300f07bf	torch::special::polygamma	Tensor (int64_t, const Tensor &)	-	RbTorchAI::Special.polygamma	values	-	error:1 values:7	-
+f22b76867357b03a2868	torch::special::polygamma_out	Tensor &(Tensor &, int64_t, const Tensor &)	-	RbTorchAI::Special.polygamma_out	values	-	error:2 values:6	-
+808585f4a8290d15f10c	torch::special::psi	Tensor (const Tensor &)	-	RbTorchAI::Special.psi	values	-	error:1 values:7	-
+4a0fd21a340c6c88a3ce	torch::special::psi_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.psi_out	values	-	error:2 values:6	-
+1eec52274bc37495c04e	torch::special::round	Tensor (const Tensor &)	-	RbTorchAI::Special.round	values	-	error:2 values:6	-
+0d5d1cf6fd6e2ab455c6	torch::special::round_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.round_out	values	-	error:2 values:6	-
+ab8f9e13a5392608239c	torch::special::scaled_modified_bessel_k0	Tensor (const Tensor &)	-	RbTorchAI::Special.scaled_modified_bessel_k0	values	-	error:1 values:7	-
+3d90ffe6dbb329fdc5cc	torch::special::scaled_modified_bessel_k0_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.scaled_modified_bessel_k0_out	values	-	error:2 values:6	-
+0eb9e0de7fda7319e358	torch::special::scaled_modified_bessel_k1	Tensor (const Tensor &)	-	RbTorchAI::Special.scaled_modified_bessel_k1	values	-	error:1 values:7	-
+66ded6bdfd2a6d7b060d	torch::special::scaled_modified_bessel_k1_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.scaled_modified_bessel_k1_out	values	-	error:2 values:6	-
+9bbd281fe23f6885c304	torch::special::shifted_chebyshev_polynomial_t	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_t	values	-	error:1 values:7	-
+b9712e21d3bd618127b3	torch::special::shifted_chebyshev_polynomial_t	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_t	values	-	error:1 values:7	-
+4ef7e3542628dd9afa28	torch::special::shifted_chebyshev_polynomial_t	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_t	values	-	error:1 values:7	-
+0388c80604513a8be1b6	torch::special::shifted_chebyshev_polynomial_t_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_t_out	values	-	error:2 values:6	-
+ed1459d4aa7108fa8966	torch::special::shifted_chebyshev_polynomial_t_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_t_out	values	-	error:2 values:6	-
+e4b62f76ee1d4d41b670	torch::special::shifted_chebyshev_polynomial_t_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_t_out	values	-	error:2 values:6	-
+4b9de78af40891e8d62e	torch::special::shifted_chebyshev_polynomial_u	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_u	values	-	error:1 values:7	-
+d1b318734ef87e3d8293	torch::special::shifted_chebyshev_polynomial_u	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_u	values	-	error:1 values:7	-
+0d3b5ccd3a23a47b3f91	torch::special::shifted_chebyshev_polynomial_u	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_u	values	-	error:1 values:7	-
+c8176d44b09bbffb9f56	torch::special::shifted_chebyshev_polynomial_u_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_u_out	values	-	error:2 values:6	-
+9f3def2485e60c5712de	torch::special::shifted_chebyshev_polynomial_u_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_u_out	values	-	error:2 values:6	-
+1c158b6274c5f76783c7	torch::special::shifted_chebyshev_polynomial_u_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_u_out	values	-	error:2 values:6	-
+f68d83793e286c9adb2c	torch::special::shifted_chebyshev_polynomial_v	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_v	values	-	error:1 values:7	-
+4002026ced06e0ddbfad	torch::special::shifted_chebyshev_polynomial_v	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_v	values	-	error:1 values:7	-
+52c05df673c6dc604228	torch::special::shifted_chebyshev_polynomial_v	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_v	values	-	error:1 values:7	-
+042f4642231edc9ae9a8	torch::special::shifted_chebyshev_polynomial_v_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_v_out	values	-	error:2 values:6	-
+efa98abf2a78eef18e17	torch::special::shifted_chebyshev_polynomial_v_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_v_out	values	-	error:2 values:6	-
+40f0c197a219ae63bae1	torch::special::shifted_chebyshev_polynomial_v_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_v_out	values	-	error:2 values:6	-
+0134ec119cccf466ea27	torch::special::shifted_chebyshev_polynomial_w	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_w	values	-	error:1 values:7	-
+c1006f41c4ba532672cd	torch::special::shifted_chebyshev_polynomial_w	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_w	values	-	error:1 values:7	-
+6c884cd10ca212b1dc4f	torch::special::shifted_chebyshev_polynomial_w	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_w	values	-	error:1 values:7	-
+153766dfe34030d052e2	torch::special::shifted_chebyshev_polynomial_w_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_w_out	values	-	error:2 values:6	-
+8e4309aed89db7c21264	torch::special::shifted_chebyshev_polynomial_w_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_w_out	values	-	error:2 values:6	-
+651e5439fa9ccf0a40bc	torch::special::shifted_chebyshev_polynomial_w_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.shifted_chebyshev_polynomial_w_out	values	-	error:2 values:6	-
+5c89ae2a129a53d5b8a1	torch::special::sinc	Tensor (const Tensor &)	-	RbTorchAI::Special.sinc	values	-	values:8	-
+6deb3be4e00d7547f977	torch::special::sinc_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.sinc_out	values	-	error:1 values:7	-
+e699f0c7bfd8cbc4cf8d	torch::special::softmax	Tensor (const Tensor &, int64_t, std::optional<ScalarType>)	-	RbTorchAI::Special.softmax	values	-	error:2 values:6	-
+5c210cdf51d7036e68a3	torch::special::spherical_bessel_j0	Tensor (const Tensor &)	-	RbTorchAI::Special.spherical_bessel_j0	values	-	error:1 values:7	-
+a6d2b78b310512848b5f	torch::special::spherical_bessel_j0_out	Tensor &(Tensor &, const Tensor &)	-	RbTorchAI::Special.spherical_bessel_j0_out	values	-	error:2 values:6	-
+a2983e21c930f510b65d	torch::special::xlog1py	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.xlog1py	values	-	error:1 values:7	-
+ae18381179abf1529661	torch::special::xlog1py	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.xlog1py	values	-	error:1 values:7	-
+e4596b07385b3cd90e18	torch::special::xlog1py	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.xlog1py	values	-	error:1 values:7	-
+cfc281e1ee61be20d6e6	torch::special::xlog1py_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.xlog1py_out	values	-	error:2 values:6	-
+4631d36ca1df31fb72c5	torch::special::xlog1py_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.xlog1py_out	values	-	error:2 values:6	-
+f37910bc7947918a8d3f	torch::special::xlog1py_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.xlog1py_out	values	-	error:2 values:6	-
+5dbccf7bf6d23fe35e54	torch::special::xlogy	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.xlogy	values	-	error:1 values:7	-
+4569bcb6f67f8a66313f	torch::special::xlogy	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.xlogy	values	-	error:1 values:7	-
+2929b2ad67a42cf8b05c	torch::special::xlogy	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.xlogy	values	-	error:1 values:7	-
+3245838890af9075140b	torch::special::xlogy_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.xlogy_out	values	-	error:2 values:6	-
+b29771e9494ebfb1ad91	torch::special::xlogy_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.xlogy_out	values	-	error:2 values:6	-
+1d1893f6dd1d20296adf	torch::special::xlogy_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.xlogy_out	values	-	error:2 values:6	-
+ed5c4cdc243e061fb72c	torch::special::zeta	Tensor (const Scalar &, const Tensor &)	-	RbTorchAI::Special.zeta	values	-	error:1 values:7	-
+11d7220af1ec18b11972	torch::special::zeta	Tensor (const Tensor &, const Scalar &)	-	RbTorchAI::Special.zeta	values	-	error:1 values:7	-
+dff8475ae1b8d393f0dc	torch::special::zeta	Tensor (const Tensor &, const Tensor &)	-	RbTorchAI::Special.zeta	values	-	error:1 values:7	-
+d9a32becc56f23d8137f	torch::special::zeta_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	-	RbTorchAI::Special.zeta_out	values	-	error:2 values:6	-
+14a852a332a593c491d8	torch::special::zeta_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	-	RbTorchAI::Special.zeta_out	values	-	error:2 values:6	-
+5766b373694047e1aff1	torch::special::zeta_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	-	RbTorchAI::Special.zeta_out	values	-	error:2 values:6	-
+c52c67da2f1d34a558ec	torch::tril_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	-	RbTorchAI.tril_indices	values	-	error:2 values:6	-
+3311172032647ee23573	torch::triu_indices	at::Tensor (int64_t, int64_t, int64_t, at::TensorOptions)	-	RbTorchAI.triu_indices	values	-	error:2 values:6	-
+1235b78b4877b935f364	torch::zeros	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	RbTorchAI.zeros	values	-	error:1 values:8	-
+ce9d498e894aee7fa34c	torch::zeros	at::Tensor (at::IntArrayRef, at::TensorOptions)	-	RbTorchAI.zeros	values	-	values:8	-
+e07ea4b578e7d8be3fbf	torch::zeros_like	at::Tensor (const at::Tensor &, at::TensorOptions, ::std::optional<at::MemoryFormat>)	-	RbTorchAI.zeros_like	values	-	values:8	-
+83e2adbe9d85f9855772	torch::zeros_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	-	RbTorchAI.zeros_symint	values	-	values:8	-

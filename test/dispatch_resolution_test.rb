@@ -19,11 +19,16 @@ class DispatchResolutionTest < Minitest::Test
     assert_equal :float32, T.empty([2], T::TensorOptions.new).scalar_type
   end
 
-  # t.new_ones({2}, at::TensorOptions()) -> Double, .dtype(kLong) -> Long; t.to(...) likewise
-  def test_tensor_methods_expand_options
+  # t.new_ones({2}, at::TensorOptions()) -> Double, .dtype(kLong) -> Long
+  def test_new_ones_expands_options
     x = matrix
     assert_equal :float64, x.new_ones([2], T::TensorOptions.new).scalar_type
     assert_equal :int64, x.new_ones([2], T::TensorOptions.new.dtype(:int64)).scalar_type
+  end
+
+  # t.to(at::TensorOptions()) -> Double, .dtype(kFloat) -> Float
+  def test_to_expands_options
+    x = matrix
     assert_equal :float64, x.to(T::TensorOptions.new).scalar_type
     assert_equal :float32, x.to(T::TensorOptions.new.dtype(:float32)).scalar_type
   end
