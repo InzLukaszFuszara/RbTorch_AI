@@ -1729,10 +1729,10 @@ c16ed7387d374ece14c6	c10::SymBool::guard_or_true	bool (const char *, int64_t) co
 31c06183e21681277bc1	c10::SymBool::has_hint	bool () const	RbTorchAI::C10::SymBool#has_hint	tested	1
 1ec80ff13767a1773fc8	c10::SymBool::is_heap_allocated	bool () const	RbTorchAI::C10::SymBool#is_heap_allocated	untested	1
 e5c36e6fd0dda16242c8	c10::SymBool::maybe_as_bool	std::optional<bool> () const	RbTorchAI::C10::SymBool#maybe_as_bool	tested	1
-3ac0851694baf6272f96	c10::SymBool::operator&	SymBool (const SymBool &) const	RbTorchAI::C10::SymBool#&	untested	1
-1d10798cae023a70c16f	c10::SymBool::operator|	SymBool (const SymBool &) const	RbTorchAI::C10::SymBool#|	untested	1
+3ac0851694baf6272f96	c10::SymBool::operator&	SymBool (const SymBool &) const	RbTorchAI::C10::SymBool#&	reference	1
+1d10798cae023a70c16f	c10::SymBool::operator|	SymBool (const SymBool &) const	RbTorchAI::C10::SymBool#|	reference	1
 193addd12883c374a2f8	c10::SymBool::operator||	SymBool (const SymBool &) const	RbTorchAI::C10::SymBool#sym_or	tested-shared	2
-7e35daa6d76cf539689c	c10::SymBool::operator~	SymBool () const	RbTorchAI::C10::SymBool#~	untested	1
+7e35daa6d76cf539689c	c10::SymBool::operator~	SymBool () const	RbTorchAI::C10::SymBool#~	reference	1
 b5c647f96cdd39bc4120	c10::SymBool::release	SymNodeImpl *() &&	RbTorchAI::C10::SymBool#release	tested	1
 2705ab2493f61c75b5da	c10::SymBool::statically_known_true	bool (const char *, int64_t) const	RbTorchAI::C10::SymBool#statically_known_true	untested	1
 4435df3da2411bdc36cd	c10::SymBool::sym_and	SymBool (const SymBool &) const	RbTorchAI::C10::SymBool#sym_and	tested	1
@@ -1755,16 +1755,16 @@ b07c8231af330ceb143f	c10::SymFloat::has_hint	bool () const	RbTorchAI::C10::SymFl
 9a1e0a38efce1078806a	c10::SymFloat::is_symbolic	bool () const	RbTorchAI::C10::SymFloat#is_symbolic	tested	1
 0aaaf55374bfb9c20b12	c10::SymFloat::max	SymFloat (const SymFloat &) const	RbTorchAI::C10::SymFloat#max	reference-name	1
 1139c0196ed463be6f9b	c10::SymFloat::min	SymFloat (const SymFloat &) const	RbTorchAI::C10::SymFloat#min	reference-name	1
-5757f220b428dc08c976	c10::SymFloat::operator!=	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#!=	untested	1
+5757f220b428dc08c976	c10::SymFloat::operator!=	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#!=	reference	1
 94078e5dda17dc1a19ad	c10::SymFloat::operator*	SymFloat (const SymFloat &) const	RbTorchAI::C10::SymFloat#*	untested	1
 7e4268cc69982eef1e43	c10::SymFloat::operator+	SymFloat (const SymFloat &) const	RbTorchAI::C10::SymFloat#+	untested	1
 7395f5f4a2ee9d32ef13	c10::SymFloat::operator-	SymFloat (const SymFloat &) const	RbTorchAI::C10::SymFloat#-	untested	1
 70c5ff42a76f98583cd7	c10::SymFloat::operator/	SymFloat (const SymFloat &) const	RbTorchAI::C10::SymFloat#/	untested	1
-20c07b60c8909545cd49	c10::SymFloat::operator<	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#<	untested	1
-791e35ea1d1c19bcc570	c10::SymFloat::operator<=	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#<=	untested	1
-14a44882d673fcf8e2e7	c10::SymFloat::operator==	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#==	untested	1
-8a0c8c83480a698683e5	c10::SymFloat::operator>	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#>	untested	1
-bf98489009644560f72c	c10::SymFloat::operator>=	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#>=	untested	1
+20c07b60c8909545cd49	c10::SymFloat::operator<	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#<	reference	1
+791e35ea1d1c19bcc570	c10::SymFloat::operator<=	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#<=	reference	1
+14a44882d673fcf8e2e7	c10::SymFloat::operator==	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#==	reference	1
+8a0c8c83480a698683e5	c10::SymFloat::operator>	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#>	reference	1
+bf98489009644560f72c	c10::SymFloat::operator>=	bool (const SymFloat &) const	RbTorchAI::C10::SymFloat#>=	reference	1
 97d83ffb37e35d447dd8	c10::SymFloat::release	SymNodeImpl *() &&	RbTorchAI::C10::SymFloat#release	tested	1
 64215fb5eef45d61915a	c10::SymFloat::sqrt	SymFloat () const	RbTorchAI::C10::SymFloat#sqrt	tested	1
 9f92f4726b8c30331d1a	c10::SymFloat::sym_eq	SymBool (const SymFloat &) const	RbTorchAI::C10::SymFloat#sym_eq	tested	1
@@ -1801,22 +1801,22 @@ b395bb5734caae1a05cd	c10::SymInt::is_symbolic	bool () const	RbTorchAI::C10::SymI
 a0a5e00c790e5bf8e58c	c10::SymInt::min	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#min	reference-name	1
 ad4711c38386d8d8a8af	c10::SymInt::min_representable_int	int64_t ()	RbTorchAI::C10::SymInt.min_representable_int	untested	1
 9301af4191cff5afb671	c10::SymInt::operator SymFloat	SymFloat () const	RbTorchAI::C10::SymInt#to_sym_float	tested	1
-06e795013d8bcaf480cb	c10::SymInt::operator!=	bool (const SymInt &) const	RbTorchAI::C10::SymInt#!=	untested	13
-22779cf9d2d48bdab3f0	c10::SymInt::operator%	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#%	untested	9
-e092b4d7efc888bef816	c10::SymInt::operator*	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#*	untested	13
+06e795013d8bcaf480cb	c10::SymInt::operator!=	bool (const SymInt &) const	RbTorchAI::C10::SymInt#!=	reference	13
+22779cf9d2d48bdab3f0	c10::SymInt::operator%	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#%	reference	9
+e092b4d7efc888bef816	c10::SymInt::operator*	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#*	reference	13
 4dcc69513d653a08b47a	c10::SymInt::operator*=	void (const SymInt &)	RbTorchAI::C10::SymInt#mul!	reference-name	1
-aa46ee13d4fbf1dbe659	c10::SymInt::operator+	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#+	untested	13
+aa46ee13d4fbf1dbe659	c10::SymInt::operator+	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#+	reference	13
 6cfae1255a745d2a6790	c10::SymInt::operator+=	void (const SymInt &)	RbTorchAI::C10::SymInt#add!	reference-name	1
-68556f78be997ed4b9d7	c10::SymInt::operator-	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#-	untested	13
-880669aac197902df0d1	c10::SymInt::operator/	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#/	untested	13
+68556f78be997ed4b9d7	c10::SymInt::operator-	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#-	reference	13
+880669aac197902df0d1	c10::SymInt::operator/	SymInt (const SymInt &) const	RbTorchAI::C10::SymInt#/	reference	13
 c134247f3970e97c2b97	c10::SymInt::operator/=	void (const SymInt &)	RbTorchAI::C10::SymInt#div!	reference-name	1
-ed72b3d9c997537e835a	c10::SymInt::operator<	bool (const SymInt &) const	RbTorchAI::C10::SymInt#<	untested	13
-0f8f22bf0d6dae0d167f	c10::SymInt::operator<=	bool (const SymInt &) const	RbTorchAI::C10::SymInt#<=	untested	13
+ed72b3d9c997537e835a	c10::SymInt::operator<	bool (const SymInt &) const	RbTorchAI::C10::SymInt#<	reference	13
+0f8f22bf0d6dae0d167f	c10::SymInt::operator<=	bool (const SymInt &) const	RbTorchAI::C10::SymInt#<=	reference	13
 304a71661dd7bbe84501	c10::SymInt::operator=	SymInt &(SymInt &&) noexcept	RbTorchAI::C10::SymInt#assign	reference-shared	2
 ad6ac77a92ba5cd0c8ff	c10::SymInt::operator=	SymInt &(const SymInt &)	RbTorchAI::C10::SymInt#assign	reference-shared	2
-cdc3393553e6210997fc	c10::SymInt::operator==	bool (const SymInt &) const	RbTorchAI::C10::SymInt#==	untested	13
-827196a32214a5ea5e25	c10::SymInt::operator>	bool (const SymInt &) const	RbTorchAI::C10::SymInt#>	untested	13
-acdeef6a90bea1b6ae58	c10::SymInt::operator>=	bool (const SymInt &) const	RbTorchAI::C10::SymInt#>=	untested	13
+cdc3393553e6210997fc	c10::SymInt::operator==	bool (const SymInt &) const	RbTorchAI::C10::SymInt#==	reference	13
+827196a32214a5ea5e25	c10::SymInt::operator>	bool (const SymInt &) const	RbTorchAI::C10::SymInt#>	reference	13
+acdeef6a90bea1b6ae58	c10::SymInt::operator>=	bool (const SymInt &) const	RbTorchAI::C10::SymInt#>=	reference	13
 51362ffcc56780b04fbf	c10::SymInt::release	SymNodeImpl *() &&	RbTorchAI::C10::SymInt#release	tested	1
 56fcbf7b917aa9b21cd0	c10::SymInt::release_	void ()	RbTorchAI::C10::SymInt#release_	untested	1
 bee1e4ad0edb7d07b1b5	c10::SymInt::sym_eq	SymBool (const SymInt &) const	RbTorchAI::C10::SymInt#sym_eq	tested	1
@@ -2945,10 +2945,10 @@ f20351179acedd394bf8	c10::operator!=	bool (const Dict<Key_, Value_> &, const Dic
 a8082a221bcba89a0b92	c10::operator!=	bool (const SingletonOrSharedTypePtr<T> &, const SingletonTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	untested	6
 692c47c259c264fa6263	c10::operator!=	bool (const SingletonOrSharedTypePtr<T> &, const std::shared_ptr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	untested	6
 49803acc0ca43ac6dfee	c10::operator!=	bool (const SingletonTypePtr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	untested	6
-ff952a232e9bb9875ab2	c10::operator!=	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#!=	untested	13
+ff952a232e9bb9875ab2	c10::operator!=	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#!=	reference	13
 01bf29755a5e107a2c83	c10::operator!=	bool (const SymInt &, float)	RbTorchAI::C10::SymInt#!=	untested	13
-cc78b702539eac8722fd	c10::operator!=	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#!=	untested	13
-e0819dad9033b29057fd	c10::operator!=	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#!=	untested	13
+cc78b702539eac8722fd	c10::operator!=	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#!=	reference	13
+e0819dad9033b29057fd	c10::operator!=	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#!=	reference	13
 1749a5e877a486fe2c4a	c10::operator!=	bool (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#!=	untested	13
 4857889fceff4b91676f	c10::operator!=	bool (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#!=	untested	13
 765298eec09ceb5c4990	c10::operator!=	bool (const T &, const complex<T> &)	RbTorchAI::C10::Complex#!=	untested	3
@@ -2968,55 +2968,55 @@ b659f7e84dde35ea07a3	c10::operator!=	bool (int64_t, const SymInt &)	RbTorchAI::C
 8be65d1016a826cc467c	c10::operator!=	bool (std::nullptr_t, const intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::IntrusivePtr#!=	untested	3
 46c86b0ad661c92630f0	c10::operator!=	bool (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#!=	untested	13
 2b5b3dacaca3d17c45f3	c10::operator!=	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#!=	untested	13
-401a14a8a3a0a4e5f946	c10::operator%	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#%	untested	9
-80f6d8dd36a965c9114c	c10::operator%	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#%	untested	9
+401a14a8a3a0a4e5f946	c10::operator%	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#%	reference	9
+80f6d8dd36a965c9114c	c10::operator%	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#%	reference	9
 cd670a97f297aa95ab28	c10::operator%	SymInt (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#%	untested	9
 7c48f7a33f61c4a4e607	c10::operator%	SymInt (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#%	untested	9
-8de100e6caf85af59e51	c10::operator%	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#%	untested	9
-c0dc90a5844738eaf926	c10::operator%	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#%	untested	9
+8de100e6caf85af59e51	c10::operator%	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#%	reference	9
+c0dc90a5844738eaf926	c10::operator%	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#%	reference	9
 43f469e0d096a006d68b	c10::operator%	SymInt (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#%	untested	9
 b01d4fa15a0079b69d9a	c10::operator%	SymInt (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#%	untested	9
-7021e9c7fd785512e9c8	c10::operator&	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#&	untested	1
-b7971525562387e867a7	c10::operator*	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#*	untested	9
-e339341cd5c576c7551f	c10::operator*	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#*	untested	9
-01cd7612d76c6e34ec6f	c10::operator*	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#*	untested	9
-b609ed488b65b55dcbe0	c10::operator*	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#*	untested	9
-e8fe1bf4384806750f67	c10::operator*	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#*	untested	9
-7f3c272b38ca6ab1ae2d	c10::operator*	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
-1704a89051cba14835ea	c10::operator*	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
-5e1d5d3c32cc9e7194b6	c10::operator*	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
-68f40d44f67254766f68	c10::operator*	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
-252fa80f8ca9abe90416	c10::operator*	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
-39d1062900480adabc9f	c10::operator*	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
-b16eebaabd79dfc98106	c10::operator*	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
-8e137251b82cd8547774	c10::operator*	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
-56968ee1567f77993ceb	c10::operator*	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
-efe9bf29fcd9adb57da6	c10::operator*	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
-8d31f883af00537985ee	c10::operator*	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#*	untested	9
-5550e5940eb026743d00	c10::operator*	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#*	untested	9
-6bd637b1f32ddabfaa47	c10::operator*	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#*	untested	9
-79705ddda0220a4bb30e	c10::operator*	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#*	untested	9
-b7398225960730b1a0d1	c10::operator*	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#*	untested	9
-a786fdff4001186f91eb	c10::operator*	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
-047fd71d35fc3ad8cf7a	c10::operator*	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
-e1073d74c01f42b871de	c10::operator*	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
-31316c12a918141caa9a	c10::operator*	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
-158bbd4e7ca9bab49248	c10::operator*	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
-6eb558b61d6ad0aa7ed9	c10::operator*	Half (Half, int)	RbTorchAI::C10::Half#*	untested	9
-23f06b35cc8d271ee6ee	c10::operator*	Half (Half, int64_t)	RbTorchAI::C10::Half#*	untested	9
-486d8ecab3af8b23edb2	c10::operator*	Half (const Half &, const Half &)	RbTorchAI::C10::Half#*	untested	9
-bdaf64b351d5b3413da3	c10::operator*	Half (int, Half)	RbTorchAI::C10::Half#*	untested	9
-841d0bf00240cdaf4e5d	c10::operator*	Half (int64_t, Half)	RbTorchAI::C10::Half#*	untested	9
-db7e82347e3c5e0959ca	c10::operator*	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#*	untested	13
+7021e9c7fd785512e9c8	c10::operator&	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#&	reference	1
+b7971525562387e867a7	c10::operator*	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#*	reference	9
+e339341cd5c576c7551f	c10::operator*	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#*	reference	9
+01cd7612d76c6e34ec6f	c10::operator*	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#*	reference	9
+b609ed488b65b55dcbe0	c10::operator*	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#*	reference	9
+e8fe1bf4384806750f67	c10::operator*	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#*	reference	9
+7f3c272b38ca6ab1ae2d	c10::operator*	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#*	reference	9
+1704a89051cba14835ea	c10::operator*	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#*	reference	9
+5e1d5d3c32cc9e7194b6	c10::operator*	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#*	reference	9
+68f40d44f67254766f68	c10::operator*	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#*	reference	9
+252fa80f8ca9abe90416	c10::operator*	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#*	reference	9
+39d1062900480adabc9f	c10::operator*	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#*	reference	9
+b16eebaabd79dfc98106	c10::operator*	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#*	reference	9
+8e137251b82cd8547774	c10::operator*	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#*	reference	9
+56968ee1567f77993ceb	c10::operator*	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#*	reference	9
+efe9bf29fcd9adb57da6	c10::operator*	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#*	reference	9
+8d31f883af00537985ee	c10::operator*	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#*	reference	9
+5550e5940eb026743d00	c10::operator*	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#*	reference	9
+6bd637b1f32ddabfaa47	c10::operator*	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#*	reference	9
+79705ddda0220a4bb30e	c10::operator*	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#*	reference	9
+b7398225960730b1a0d1	c10::operator*	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#*	reference	9
+a786fdff4001186f91eb	c10::operator*	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#*	reference	9
+047fd71d35fc3ad8cf7a	c10::operator*	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#*	reference	9
+e1073d74c01f42b871de	c10::operator*	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#*	reference	9
+31316c12a918141caa9a	c10::operator*	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#*	reference	9
+158bbd4e7ca9bab49248	c10::operator*	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#*	reference	9
+6eb558b61d6ad0aa7ed9	c10::operator*	Half (Half, int)	RbTorchAI::C10::Half#*	reference	9
+23f06b35cc8d271ee6ee	c10::operator*	Half (Half, int64_t)	RbTorchAI::C10::Half#*	reference	9
+486d8ecab3af8b23edb2	c10::operator*	Half (const Half &, const Half &)	RbTorchAI::C10::Half#*	reference	9
+bdaf64b351d5b3413da3	c10::operator*	Half (int, Half)	RbTorchAI::C10::Half#*	reference	9
+841d0bf00240cdaf4e5d	c10::operator*	Half (int64_t, Half)	RbTorchAI::C10::Half#*	reference	9
+db7e82347e3c5e0959ca	c10::operator*	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#*	reference	13
 49d0ccf0b3340b4b37ce	c10::operator*	SymFloat (const SymInt &, float)	RbTorchAI::C10::SymInt#*	untested	13
-36a1f98541ed0acf2ab7	c10::operator*	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#*	untested	13
+36a1f98541ed0acf2ab7	c10::operator*	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#*	reference	13
 da58113193367310e86b	c10::operator*	SymFloat (float, const SymInt &)	RbTorchAI::C10::SymInt#*	untested	13
-4cc3706eb6f97837888c	c10::operator*	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#*	untested	13
-9cdeb4aed2f04cd90bb1	c10::operator*	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#*	untested	13
+4cc3706eb6f97837888c	c10::operator*	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#*	reference	13
+9cdeb4aed2f04cd90bb1	c10::operator*	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#*	reference	13
 365b3e30c144533eb467	c10::operator*	SymInt (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#*	untested	13
 1483b95424dcccbc1767	c10::operator*	SymInt (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#*	untested	13
-eb126c430050274cb363	c10::operator*	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#*	untested	13
-b0264c2482ac3c55c279	c10::operator*	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#*	untested	13
+eb126c430050274cb363	c10::operator*	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#*	reference	13
+b0264c2482ac3c55c279	c10::operator*	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#*	reference	13
 b831f8a8a10bf094c6ca	c10::operator*	SymInt (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#*	untested	13
 df7ab6fc90004f681951	c10::operator*	SymInt (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#*	untested	13
 0c59f187a4c7198de255	c10::operator*	c10::complex<fT> (const c10::complex<fT> &, const iT &)	RbTorchAI::C10::Complex#*	untested	5
@@ -3024,18 +3024,18 @@ ee70bd4d8129c98a3be1	c10::operator*	c10::complex<fT> (const iT &, const c10::com
 4e5b1a2beb6496d51a58	c10::operator*	complex<T> (const T &, const complex<T> &)	RbTorchAI::C10::Complex#*	untested	5
 a0204866c1034cb2bede	c10::operator*	complex<T> (const complex<T> &, const T &)	RbTorchAI::C10::Complex#*	untested	5
 abae3e6f3ed8f4128505	c10::operator*	complex<T> (const complex<T> &, const complex<T> &)	RbTorchAI::C10::Complex#*	untested	5
-c1ca67b813ab33715203	c10::operator*	double (BFloat16, double)	RbTorchAI::C10::BFloat16#*	untested	9
-0088dd3c6cf24b31f435	c10::operator*	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
-bc5ff6935dfe8acc63a6	c10::operator*	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
-b7eaa255fd0704a71a92	c10::operator*	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#*	untested	9
-817e4f3eeb762d8d031f	c10::operator*	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
-5176c44518d30c3edc80	c10::operator*	double (Half, double)	RbTorchAI::C10::Half#*	untested	9
-cf167362c8220dcdb274	c10::operator*	double (double, BFloat16)	RbTorchAI::C10::BFloat16#*	untested	9
-ed88a2dcb54dffc93626	c10::operator*	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
-cc7eb5a8e0e084603b57	c10::operator*	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
-6dfb38ce5de5c938b088	c10::operator*	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#*	untested	9
-e8eb400aa9f7033627df	c10::operator*	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
-011b275dda4f04bcc417	c10::operator*	double (double, Half)	RbTorchAI::C10::Half#*	untested	9
+c1ca67b813ab33715203	c10::operator*	double (BFloat16, double)	RbTorchAI::C10::BFloat16#*	reference	9
+0088dd3c6cf24b31f435	c10::operator*	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#*	reference	9
+bc5ff6935dfe8acc63a6	c10::operator*	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#*	reference	9
+b7eaa255fd0704a71a92	c10::operator*	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#*	reference	9
+817e4f3eeb762d8d031f	c10::operator*	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#*	reference	9
+5176c44518d30c3edc80	c10::operator*	double (Half, double)	RbTorchAI::C10::Half#*	reference	9
+cf167362c8220dcdb274	c10::operator*	double (double, BFloat16)	RbTorchAI::C10::BFloat16#*	reference	9
+ed88a2dcb54dffc93626	c10::operator*	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#*	reference	9
+cc7eb5a8e0e084603b57	c10::operator*	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#*	reference	9
+6dfb38ce5de5c938b088	c10::operator*	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#*	reference	9
+e8eb400aa9f7033627df	c10::operator*	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#*	reference	9
+011b275dda4f04bcc417	c10::operator*	double (double, Half)	RbTorchAI::C10::Half#*	reference	9
 680962c6d0946d88a6dc	c10::operator*	float (BFloat16, float)	RbTorchAI::C10::BFloat16#*	untested	9
 5824334989a3aa2239a3	c10::operator*	float (Float8_e4m3fn, float)	RbTorchAI::C10::Float8E4M3FN#*	untested	9
 8697cec05962c9e7c9a5	c10::operator*	float (Float8_e4m3fnuz, float)	RbTorchAI::C10::Float8E4M3FNUZ#*	untested	9
@@ -3048,58 +3048,58 @@ fa3cf4d57f5824fdef0c	c10::operator*	float (Float8_e5m2fnuz, float)	RbTorchAI::C1
 343e12862c1e7dbbb098	c10::operator*	float (float, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#*	untested	9
 c1005b30f4b688d527ab	c10::operator*	float (float, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#*	untested	9
 8a151b38f74befee5355	c10::operator*	float (float, Half)	RbTorchAI::C10::Half#*	untested	9
-22e86b6eb813e636cc68	c10::operator*=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#mul!	reference-name	1
-2622d499f5008106d6d8	c10::operator*=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#mul!	reference-name	1
-4e3b5597c003404f6d82	c10::operator*=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#mul!	reference-name	1
-c990d4b2153bfe1473e6	c10::operator*=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#mul!	reference-name	1
-81ff79f25cf1b405a011	c10::operator*=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#mul!	reference-name	1
-f0a5a081a1c9257cdbe2	c10::operator*=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#mul!	reference-name	1
+22e86b6eb813e636cc68	c10::operator*=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#mul!	reference	1
+2622d499f5008106d6d8	c10::operator*=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#mul!	reference	1
+4e3b5597c003404f6d82	c10::operator*=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#mul!	reference	1
+c990d4b2153bfe1473e6	c10::operator*=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#mul!	reference	1
+81ff79f25cf1b405a011	c10::operator*=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#mul!	reference	1
+f0a5a081a1c9257cdbe2	c10::operator*=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#mul!	reference	1
 5ac932fe706f118551e0	c10::operator*=	float &(float &, const BFloat16 &)	RbTorchAI::C10.mul!	untested	6
 725949649888623861cb	c10::operator*=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.mul!	untested	6
 b1306777629701443c65	c10::operator*=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.mul!	untested	6
 603484810968064cdec7	c10::operator*=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.mul!	untested	6
 2a480a6f41a51046ed10	c10::operator*=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.mul!	untested	6
 2dce0650ac97a6d74c34	c10::operator*=	float &(float &, const Half &)	RbTorchAI::C10.mul!	untested	6
-338dd74fe6b2dc9c8301	c10::operator+	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#+	untested	9
-8c3c6c7c0f758bf00321	c10::operator+	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#+	untested	9
-b705c8dbb101a746fc01	c10::operator+	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#+	untested	9
-99df283bd4692344a0ef	c10::operator+	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#+	untested	9
-59c1c661ce3600da3621	c10::operator+	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#+	untested	9
-418b31129a673ea8c79b	c10::operator+	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
-430b6757f4fda4b2c65e	c10::operator+	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
-9509d81d286a330a1913	c10::operator+	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
-4414bb784a552252bc56	c10::operator+	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
-8bc8fd7e00d867b25326	c10::operator+	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
-5b2d4a2739e412ea9af0	c10::operator+	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
-b13b3ef96148fb28a5f6	c10::operator+	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
-26caae8ba842bc294220	c10::operator+	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
-27cdf1cdde58a5efdc39	c10::operator+	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
-d7bdcb44f449780b3b7a	c10::operator+	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
-3fca3ed1d98237f5c979	c10::operator+	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#+	untested	9
-ce6b0606f12bcbd46844	c10::operator+	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#+	untested	9
-d77a9c6449fd66c31efd	c10::operator+	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#+	untested	9
-54ffd48937fd14c75c0c	c10::operator+	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#+	untested	9
-f168f8020ea273de7e8c	c10::operator+	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#+	untested	9
-cb1f62c437a1da3fd04f	c10::operator+	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
-6ec1647227544d7fd47b	c10::operator+	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
-7c3c6d6bddf4f56b92bb	c10::operator+	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
-248444fd1bd8b3062b85	c10::operator+	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
-c1fb980a6121b524226a	c10::operator+	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
-b34a4b690fcc9d66e7d5	c10::operator+	Half (Half, int)	RbTorchAI::C10::Half#+	untested	9
-c1bba25c56ac3d36afdf	c10::operator+	Half (Half, int64_t)	RbTorchAI::C10::Half#+	untested	9
-886d325284700262ed18	c10::operator+	Half (const Half &, const Half &)	RbTorchAI::C10::Half#+	untested	9
-a3e486028b05578de820	c10::operator+	Half (int, Half)	RbTorchAI::C10::Half#+	untested	9
-f4ecb84ce400b3a96ff7	c10::operator+	Half (int64_t, Half)	RbTorchAI::C10::Half#+	untested	9
-e03ff506b3dcd3d92454	c10::operator+	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#+	untested	13
+338dd74fe6b2dc9c8301	c10::operator+	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#+	reference	9
+8c3c6c7c0f758bf00321	c10::operator+	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#+	reference	9
+b705c8dbb101a746fc01	c10::operator+	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#+	reference	9
+99df283bd4692344a0ef	c10::operator+	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#+	reference	9
+59c1c661ce3600da3621	c10::operator+	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#+	reference	9
+418b31129a673ea8c79b	c10::operator+	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#+	reference	9
+430b6757f4fda4b2c65e	c10::operator+	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#+	reference	9
+9509d81d286a330a1913	c10::operator+	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#+	reference	9
+4414bb784a552252bc56	c10::operator+	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#+	reference	9
+8bc8fd7e00d867b25326	c10::operator+	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#+	reference	9
+5b2d4a2739e412ea9af0	c10::operator+	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#+	reference	9
+b13b3ef96148fb28a5f6	c10::operator+	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#+	reference	9
+26caae8ba842bc294220	c10::operator+	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#+	reference	9
+27cdf1cdde58a5efdc39	c10::operator+	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#+	reference	9
+d7bdcb44f449780b3b7a	c10::operator+	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#+	reference	9
+3fca3ed1d98237f5c979	c10::operator+	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#+	reference	9
+ce6b0606f12bcbd46844	c10::operator+	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#+	reference	9
+d77a9c6449fd66c31efd	c10::operator+	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#+	reference	9
+54ffd48937fd14c75c0c	c10::operator+	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#+	reference	9
+f168f8020ea273de7e8c	c10::operator+	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#+	reference	9
+cb1f62c437a1da3fd04f	c10::operator+	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#+	reference	9
+6ec1647227544d7fd47b	c10::operator+	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#+	reference	9
+7c3c6d6bddf4f56b92bb	c10::operator+	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#+	reference	9
+248444fd1bd8b3062b85	c10::operator+	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#+	reference	9
+c1fb980a6121b524226a	c10::operator+	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#+	reference	9
+b34a4b690fcc9d66e7d5	c10::operator+	Half (Half, int)	RbTorchAI::C10::Half#+	reference	9
+c1bba25c56ac3d36afdf	c10::operator+	Half (Half, int64_t)	RbTorchAI::C10::Half#+	reference	9
+886d325284700262ed18	c10::operator+	Half (const Half &, const Half &)	RbTorchAI::C10::Half#+	reference	9
+a3e486028b05578de820	c10::operator+	Half (int, Half)	RbTorchAI::C10::Half#+	reference	9
+f4ecb84ce400b3a96ff7	c10::operator+	Half (int64_t, Half)	RbTorchAI::C10::Half#+	reference	9
+e03ff506b3dcd3d92454	c10::operator+	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#+	reference	13
 50984161f7c3630aead1	c10::operator+	SymFloat (const SymInt &, float)	RbTorchAI::C10::SymInt#+	untested	13
-a642ed44bad8a25e263a	c10::operator+	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#+	untested	13
+a642ed44bad8a25e263a	c10::operator+	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#+	reference	13
 00aba417ea9a9ca3fbdd	c10::operator+	SymFloat (float, const SymInt &)	RbTorchAI::C10::SymInt#+	untested	13
-c35250b729028e756e46	c10::operator+	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#+	untested	13
-21a3cb40e0ea3dccd6f5	c10::operator+	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#+	untested	13
+c35250b729028e756e46	c10::operator+	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#+	reference	13
+21a3cb40e0ea3dccd6f5	c10::operator+	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#+	reference	13
 c8f85cd68ee430af2fdd	c10::operator+	SymInt (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#+	untested	13
 48186bde3e58cba5fb85	c10::operator+	SymInt (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#+	untested	13
-faf968474c94c038855a	c10::operator+	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#+	untested	13
-fb82714217513f79e463	c10::operator+	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#+	untested	13
+faf968474c94c038855a	c10::operator+	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#+	reference	13
+fb82714217513f79e463	c10::operator+	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#+	reference	13
 b559c227a64ac590b66f	c10::operator+	SymInt (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#+	untested	13
 a9cce9df28cf3427ec09	c10::operator+	SymInt (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#+	untested	13
 a74fe067c8b99c9506ec	c10::operator+	c10::complex<fT> (const c10::complex<fT> &, const iT &)	RbTorchAI::C10::Complex#+	untested	5
@@ -3108,18 +3108,18 @@ a74fe067c8b99c9506ec	c10::operator+	c10::complex<fT> (const c10::complex<fT> &, 
 d415703cdf48022ca016	c10::operator+	complex<T> (const complex<T> &)	RbTorchAI::C10::Complex#+@	untested	1
 dd789dd4a771647c980d	c10::operator+	complex<T> (const complex<T> &, const T &)	RbTorchAI::C10::Complex#+	untested	5
 0b6368e19675272ce178	c10::operator+	complex<T> (const complex<T> &, const complex<T> &)	RbTorchAI::C10::Complex#+	untested	5
-5a89299687c73e211b7e	c10::operator+	double (BFloat16, double)	RbTorchAI::C10::BFloat16#+	untested	9
-27a0cae39ba942498a20	c10::operator+	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
-532d9a764b2d4f9d3530	c10::operator+	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
-c9ebe15b945090daa359	c10::operator+	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#+	untested	9
-63e22355f1d657ec878e	c10::operator+	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
-095234d38f782fde088d	c10::operator+	double (Half, double)	RbTorchAI::C10::Half#+	untested	9
-6ffe5a2c39d5590f8112	c10::operator+	double (double, BFloat16)	RbTorchAI::C10::BFloat16#+	untested	9
-0b26db775676cf7cdd5e	c10::operator+	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
-955a98c9f7c77fb73dda	c10::operator+	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
-83a226b28a38350923ff	c10::operator+	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#+	untested	9
-f2f26d4f4b9f37c01a18	c10::operator+	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
-7a26326b9653069647ae	c10::operator+	double (double, Half)	RbTorchAI::C10::Half#+	untested	9
+5a89299687c73e211b7e	c10::operator+	double (BFloat16, double)	RbTorchAI::C10::BFloat16#+	reference	9
+27a0cae39ba942498a20	c10::operator+	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#+	reference	9
+532d9a764b2d4f9d3530	c10::operator+	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#+	reference	9
+c9ebe15b945090daa359	c10::operator+	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#+	reference	9
+63e22355f1d657ec878e	c10::operator+	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#+	reference	9
+095234d38f782fde088d	c10::operator+	double (Half, double)	RbTorchAI::C10::Half#+	reference	9
+6ffe5a2c39d5590f8112	c10::operator+	double (double, BFloat16)	RbTorchAI::C10::BFloat16#+	reference	9
+0b26db775676cf7cdd5e	c10::operator+	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#+	reference	9
+955a98c9f7c77fb73dda	c10::operator+	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#+	reference	9
+83a226b28a38350923ff	c10::operator+	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#+	reference	9
+f2f26d4f4b9f37c01a18	c10::operator+	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#+	reference	9
+7a26326b9653069647ae	c10::operator+	double (double, Half)	RbTorchAI::C10::Half#+	reference	9
 64cba0f7114473880c38	c10::operator+	float (BFloat16, float)	RbTorchAI::C10::BFloat16#+	untested	9
 d0633757a2b624797ac3	c10::operator+	float (Float8_e4m3fn, float)	RbTorchAI::C10::Float8E4M3FN#+	untested	9
 685dacd796fb95339b3f	c10::operator+	float (Float8_e4m3fnuz, float)	RbTorchAI::C10::Float8E4M3FNUZ#+	untested	9
@@ -3132,65 +3132,65 @@ bc7b6960943257a813e3	c10::operator+	float (Half, float)	RbTorchAI::C10::Half#+	u
 6d7aa73e5a62eb211265	c10::operator+	float (float, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#+	untested	9
 09c5f6563e4d29612bfd	c10::operator+	float (float, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#+	untested	9
 65d7cdd0e47d824bbed9	c10::operator+	float (float, Half)	RbTorchAI::C10::Half#+	untested	9
-af490d516897ce32f619	c10::operator+=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#add!	reference-name	1
-74c015f7d6268a8d9483	c10::operator+=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#add!	reference-name	1
-9298fecf623861571b80	c10::operator+=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#add!	reference-name	1
-897de2f3d44a4943b6b6	c10::operator+=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#add!	reference-name	1
-03ea314ffaef66f3569c	c10::operator+=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#add!	reference-name	1
-42bd421c4d261ca0364f	c10::operator+=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#add!	reference-name	1
+af490d516897ce32f619	c10::operator+=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#add!	reference	1
+74c015f7d6268a8d9483	c10::operator+=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#add!	reference	1
+9298fecf623861571b80	c10::operator+=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#add!	reference	1
+897de2f3d44a4943b6b6	c10::operator+=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#add!	reference	1
+03ea314ffaef66f3569c	c10::operator+=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#add!	reference	1
+42bd421c4d261ca0364f	c10::operator+=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#add!	reference	1
 754bde07a8d24ad3fc05	c10::operator+=	float &(float &, const BFloat16 &)	RbTorchAI::C10.add!	untested	6
 15d05dcf4d49951cacb0	c10::operator+=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.add!	untested	6
 9834f48618650ac58a2d	c10::operator+=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.add!	untested	6
 53bcddcfd208ce1552d4	c10::operator+=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.add!	untested	6
 ff3401bac21cd617bfae	c10::operator+=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.add!	untested	6
 b510d725c5f0579334c8	c10::operator+=	float &(float &, const Half &)	RbTorchAI::C10.add!	untested	6
-adedeabc9a242b7a4725	c10::operator-	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#-	untested	9
-0c0e485e8b97f21d885d	c10::operator-	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#-	untested	9
-83c99fd279775b58febf	c10::operator-	BFloat16 (const BFloat16 &)	RbTorchAI::C10::BFloat16#-@	untested	1
-fbece04c6bc215a4fcb3	c10::operator-	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#-	untested	9
-fd05cd18715e50e5769e	c10::operator-	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#-	untested	9
-65d559ef4d98fa1e50bb	c10::operator-	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#-	untested	9
-95a7820c000058ef7238	c10::operator-	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
-2b1fc039ac8427f1d775	c10::operator-	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
-825e71885c206deddc5b	c10::operator-	Float8_e4m3fn (const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#-@	untested	1
-d25049a00ce2f2a74dcc	c10::operator-	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
-4342f2b9fbc1668661b6	c10::operator-	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
-447015e0267fa5541a48	c10::operator-	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
-9b4d90ae5ce6b1a5c5a7	c10::operator-	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
-faee56e38e3d5153d7aa	c10::operator-	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
-63668ecd3d0df2a22131	c10::operator-	Float8_e4m3fnuz (const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#-@	untested	1
-5bed4d9844f27f33c444	c10::operator-	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
-12b284c11c7a2ffbc025	c10::operator-	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
-70f65aab0cac68f146af	c10::operator-	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
-5d9c6f0a44845228ea17	c10::operator-	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#-	untested	9
-f765d0d4b9058477b887	c10::operator-	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#-	untested	9
-a49a06988becc6ae578b	c10::operator-	Float8_e5m2 (const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#-@	untested	1
-c05df92e7633ea5c36ac	c10::operator-	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#-	untested	9
-98ad26a0506c637ab2c5	c10::operator-	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#-	untested	9
-f6ffa6e0019d3e72fcac	c10::operator-	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#-	untested	9
-c9281fcfd75cee2d9a8c	c10::operator-	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
-b62f006111db4145c874	c10::operator-	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
-a997c7f11e0209951a7a	c10::operator-	Float8_e5m2fnuz (const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#-@	untested	1
-0efdeca63ee600969325	c10::operator-	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
-3640e83937ce34e2335a	c10::operator-	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
-343edcb84db7db541a6b	c10::operator-	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
-d4712aeec916070615d5	c10::operator-	Half (Half, int)	RbTorchAI::C10::Half#-	untested	9
-623a32f8eb9b1577fc5b	c10::operator-	Half (Half, int64_t)	RbTorchAI::C10::Half#-	untested	9
-e9990d905b3487dfdd8b	c10::operator-	Half (const Half &)	RbTorchAI::C10::Half#-@	untested	1
-03b901c0f6472aa1fb64	c10::operator-	Half (const Half &, const Half &)	RbTorchAI::C10::Half#-	untested	9
-22f057cb5ffa038e4660	c10::operator-	Half (int, Half)	RbTorchAI::C10::Half#-	untested	9
-f79afaec23f185ffbc9a	c10::operator-	Half (int64_t, Half)	RbTorchAI::C10::Half#-	untested	9
-7c7d2200f0b6602959b5	c10::operator-	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#-	untested	13
+adedeabc9a242b7a4725	c10::operator-	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#-	reference	9
+0c0e485e8b97f21d885d	c10::operator-	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#-	reference	9
+83c99fd279775b58febf	c10::operator-	BFloat16 (const BFloat16 &)	RbTorchAI::C10::BFloat16#-@	reference	1
+fbece04c6bc215a4fcb3	c10::operator-	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#-	reference	9
+fd05cd18715e50e5769e	c10::operator-	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#-	reference	9
+65d559ef4d98fa1e50bb	c10::operator-	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#-	reference	9
+95a7820c000058ef7238	c10::operator-	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#-	reference	9
+2b1fc039ac8427f1d775	c10::operator-	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#-	reference	9
+825e71885c206deddc5b	c10::operator-	Float8_e4m3fn (const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#-@	reference	1
+d25049a00ce2f2a74dcc	c10::operator-	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#-	reference	9
+4342f2b9fbc1668661b6	c10::operator-	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#-	reference	9
+447015e0267fa5541a48	c10::operator-	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#-	reference	9
+9b4d90ae5ce6b1a5c5a7	c10::operator-	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#-	reference	9
+faee56e38e3d5153d7aa	c10::operator-	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#-	reference	9
+63668ecd3d0df2a22131	c10::operator-	Float8_e4m3fnuz (const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#-@	reference	1
+5bed4d9844f27f33c444	c10::operator-	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#-	reference	9
+12b284c11c7a2ffbc025	c10::operator-	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#-	reference	9
+70f65aab0cac68f146af	c10::operator-	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#-	reference	9
+5d9c6f0a44845228ea17	c10::operator-	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#-	reference	9
+f765d0d4b9058477b887	c10::operator-	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#-	reference	9
+a49a06988becc6ae578b	c10::operator-	Float8_e5m2 (const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#-@	reference	1
+c05df92e7633ea5c36ac	c10::operator-	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#-	reference	9
+98ad26a0506c637ab2c5	c10::operator-	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#-	reference	9
+f6ffa6e0019d3e72fcac	c10::operator-	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#-	reference	9
+c9281fcfd75cee2d9a8c	c10::operator-	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#-	reference	9
+b62f006111db4145c874	c10::operator-	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#-	reference	9
+a997c7f11e0209951a7a	c10::operator-	Float8_e5m2fnuz (const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#-@	reference	1
+0efdeca63ee600969325	c10::operator-	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#-	reference	9
+3640e83937ce34e2335a	c10::operator-	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#-	reference	9
+343edcb84db7db541a6b	c10::operator-	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#-	reference	9
+d4712aeec916070615d5	c10::operator-	Half (Half, int)	RbTorchAI::C10::Half#-	reference	9
+623a32f8eb9b1577fc5b	c10::operator-	Half (Half, int64_t)	RbTorchAI::C10::Half#-	reference	9
+e9990d905b3487dfdd8b	c10::operator-	Half (const Half &)	RbTorchAI::C10::Half#-@	reference	1
+03b901c0f6472aa1fb64	c10::operator-	Half (const Half &, const Half &)	RbTorchAI::C10::Half#-	reference	9
+22f057cb5ffa038e4660	c10::operator-	Half (int, Half)	RbTorchAI::C10::Half#-	reference	9
+f79afaec23f185ffbc9a	c10::operator-	Half (int64_t, Half)	RbTorchAI::C10::Half#-	reference	9
+7c7d2200f0b6602959b5	c10::operator-	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#-	reference	13
 67810696bd70d21b6c54	c10::operator-	SymFloat (const SymInt &, float)	RbTorchAI::C10::SymInt#-	untested	13
-86944fc448f5ee8ead40	c10::operator-	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#-	untested	13
+86944fc448f5ee8ead40	c10::operator-	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#-	reference	13
 fb444a5bb0fafb988a12	c10::operator-	SymFloat (float, const SymInt &)	RbTorchAI::C10::SymInt#-	untested	13
-8e8759b8ac5bc5bd96b3	c10::operator-	SymInt (const SymInt &)	RbTorchAI::C10::SymInt#-@	untested	1
-370a681b2435f88c43d6	c10::operator-	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#-	untested	13
-dbae1755769bb4590764	c10::operator-	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#-	untested	13
+8e8759b8ac5bc5bd96b3	c10::operator-	SymInt (const SymInt &)	RbTorchAI::C10::SymInt#-@	reference	1
+370a681b2435f88c43d6	c10::operator-	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#-	reference	13
+dbae1755769bb4590764	c10::operator-	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#-	reference	13
 5ee3efd6532b9c4c8d57	c10::operator-	SymInt (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#-	untested	13
 c2d50fdd7a100851a081	c10::operator-	SymInt (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#-	untested	13
-44f8714cadc9bd66328c	c10::operator-	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#-	untested	13
-5413a7a67b9980ae6382	c10::operator-	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#-	untested	13
+44f8714cadc9bd66328c	c10::operator-	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#-	reference	13
+5413a7a67b9980ae6382	c10::operator-	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#-	reference	13
 611333d54b5a9023bea6	c10::operator-	SymInt (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#-	untested	13
 5180cc6b9616c0b6879f	c10::operator-	SymInt (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#-	untested	13
 e5a2e205b66cdc5c3525	c10::operator-	c10::complex<fT> (const c10::complex<fT> &, const iT &)	RbTorchAI::C10::Complex#-	untested	5
@@ -3199,18 +3199,18 @@ c7c298c00447c5f4bce3	c10::operator-	complex<T> (const T &, const complex<T> &)	R
 67422cbeebc03edec013	c10::operator-	complex<T> (const complex<T> &)	RbTorchAI::C10::Complex#-@	untested	1
 611c27db95e6e1bee04b	c10::operator-	complex<T> (const complex<T> &, const T &)	RbTorchAI::C10::Complex#-	untested	5
 6b9fb7ab3d5a91186b64	c10::operator-	complex<T> (const complex<T> &, const complex<T> &)	RbTorchAI::C10::Complex#-	untested	5
-a655bcd18f15997b969d	c10::operator-	double (BFloat16, double)	RbTorchAI::C10::BFloat16#-	untested	9
-4bbe3532131ffeece849	c10::operator-	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
-15e2e81a3ae5f7ff4462	c10::operator-	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
-aa523872bcc660f46245	c10::operator-	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#-	untested	9
-8c8c6d937819b43431b9	c10::operator-	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
-1a7107a2a15f953da357	c10::operator-	double (Half, double)	RbTorchAI::C10::Half#-	untested	9
-9aacd8375d7a5acf4642	c10::operator-	double (double, BFloat16)	RbTorchAI::C10::BFloat16#-	untested	9
-8a4edc5b87d49857c81c	c10::operator-	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
-3fd60a39e50426a0ba5d	c10::operator-	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
-a6e8ee701334ca540ece	c10::operator-	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#-	untested	9
-db66c128aa1cca592c40	c10::operator-	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
-b383f0b33ed5427728ea	c10::operator-	double (double, Half)	RbTorchAI::C10::Half#-	untested	9
+a655bcd18f15997b969d	c10::operator-	double (BFloat16, double)	RbTorchAI::C10::BFloat16#-	reference	9
+4bbe3532131ffeece849	c10::operator-	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#-	reference	9
+15e2e81a3ae5f7ff4462	c10::operator-	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#-	reference	9
+aa523872bcc660f46245	c10::operator-	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#-	reference	9
+8c8c6d937819b43431b9	c10::operator-	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#-	reference	9
+1a7107a2a15f953da357	c10::operator-	double (Half, double)	RbTorchAI::C10::Half#-	reference	9
+9aacd8375d7a5acf4642	c10::operator-	double (double, BFloat16)	RbTorchAI::C10::BFloat16#-	reference	9
+8a4edc5b87d49857c81c	c10::operator-	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#-	reference	9
+3fd60a39e50426a0ba5d	c10::operator-	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#-	reference	9
+a6e8ee701334ca540ece	c10::operator-	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#-	reference	9
+db66c128aa1cca592c40	c10::operator-	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#-	reference	9
+b383f0b33ed5427728ea	c10::operator-	double (double, Half)	RbTorchAI::C10::Half#-	reference	9
 b240d947e1a3873d234c	c10::operator-	float (BFloat16, float)	RbTorchAI::C10::BFloat16#-	untested	9
 4bbcc8e924663c2f4a60	c10::operator-	float (Float8_e4m3fn, float)	RbTorchAI::C10::Float8E4M3FN#-	untested	9
 94a06dc02b9a032ba489	c10::operator-	float (Float8_e4m3fnuz, float)	RbTorchAI::C10::Float8E4M3FNUZ#-	untested	9
@@ -3223,58 +3223,58 @@ b25634edab1db216e8c2	c10::operator-	float (float, Float8_e4m3fnuz)	RbTorchAI::C1
 e86dfc89a54ca73e90b5	c10::operator-	float (float, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#-	untested	9
 892617a4fa23876d8666	c10::operator-	float (float, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#-	untested	9
 e57d2c765bc9c95b6683	c10::operator-	float (float, Half)	RbTorchAI::C10::Half#-	untested	9
-5535d51a7dff73fea875	c10::operator-=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#sub!	reference-name	1
-4d55b3bb068d74743fcc	c10::operator-=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#sub!	reference-name	1
-bc4ad3d0b180be5ddaf6	c10::operator-=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#sub!	reference-name	1
-c08ef8b74f07a2182c18	c10::operator-=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#sub!	reference-name	1
-42aff2d0162c151d9951	c10::operator-=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#sub!	reference-name	1
-154ddf01c6351675015e	c10::operator-=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#sub!	reference-name	1
+5535d51a7dff73fea875	c10::operator-=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#sub!	reference	1
+4d55b3bb068d74743fcc	c10::operator-=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#sub!	reference	1
+bc4ad3d0b180be5ddaf6	c10::operator-=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#sub!	reference	1
+c08ef8b74f07a2182c18	c10::operator-=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#sub!	reference	1
+42aff2d0162c151d9951	c10::operator-=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#sub!	reference	1
+154ddf01c6351675015e	c10::operator-=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#sub!	reference	1
 a0b40a596e770554d64c	c10::operator-=	float &(float &, const BFloat16 &)	RbTorchAI::C10.sub!	untested	6
 d0466a38567c189f1344	c10::operator-=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.sub!	untested	6
 9f0d6d4721730de62c20	c10::operator-=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.sub!	untested	6
 3661eda34b6faa19bfbd	c10::operator-=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.sub!	untested	6
 a9ab48eccf08f4870e71	c10::operator-=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.sub!	untested	6
 de660f034cc880d38ae8	c10::operator-=	float &(float &, const Half &)	RbTorchAI::C10.sub!	untested	6
-89ed62b78e566d8ade64	c10::operator/	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#/	untested	9
-031e64aeb29950c075a2	c10::operator/	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#/	untested	9
-fac7445b5a6b9d6545ed	c10::operator/	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#/	untested	9
-e15e92a429ec015d9aac	c10::operator/	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#/	untested	9
-b59a3980b047776a4b67	c10::operator/	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#/	untested	9
-0e5ce2b2b123d80624b1	c10::operator/	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
-684c47e569d9e67900af	c10::operator/	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
-8471013013422eabeeee	c10::operator/	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
-c6fe179e1a2a9e2ba747	c10::operator/	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
-be967d01d72c58b947e6	c10::operator/	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
-0ca225198423afb65cfa	c10::operator/	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
-0131c6be4a56513ca8ac	c10::operator/	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
-8d272dc14df6b88a425a	c10::operator/	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
-71f044d29b60b740c6a0	c10::operator/	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
-6e85b57466ab3970da09	c10::operator/	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
-eb51d786ad30298f1f7f	c10::operator/	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#/	untested	9
-54329499ad95ced993e0	c10::operator/	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#/	untested	9
-17bb05d4903975e91da6	c10::operator/	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#/	untested	9
-e1d923b74baa2ab05e9a	c10::operator/	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#/	untested	9
-446ee61830d7b38e7f49	c10::operator/	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#/	untested	9
-ae23972baa9f6c3a7bb6	c10::operator/	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
-853f9bd7297f9dee624e	c10::operator/	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
-ede13a514471019647c3	c10::operator/	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
-ea8ee46e2a381360216a	c10::operator/	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
-1510718255522c943c47	c10::operator/	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
-c0e2faa74fa2739dbdb0	c10::operator/	Half (Half, int)	RbTorchAI::C10::Half#/	untested	9
-9efe753248e7ef4433e0	c10::operator/	Half (Half, int64_t)	RbTorchAI::C10::Half#/	untested	9
-a8ed24971b00de8171b8	c10::operator/	Half (const Half &, const Half &)	RbTorchAI::C10::Half#/	untested	9
-7c55c76ee2332b17f8e1	c10::operator/	Half (int, Half)	RbTorchAI::C10::Half#/	untested	9
-cd2a7be409059371e041	c10::operator/	Half (int64_t, Half)	RbTorchAI::C10::Half#/	untested	9
-fe62d6176a3f87ab3aae	c10::operator/	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#/	untested	13
+89ed62b78e566d8ade64	c10::operator/	BFloat16 (BFloat16, int)	RbTorchAI::C10::BFloat16#/	reference	9
+031e64aeb29950c075a2	c10::operator/	BFloat16 (BFloat16, int64_t)	RbTorchAI::C10::BFloat16#/	reference	9
+fac7445b5a6b9d6545ed	c10::operator/	BFloat16 (const BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#/	reference	9
+e15e92a429ec015d9aac	c10::operator/	BFloat16 (int, BFloat16)	RbTorchAI::C10::BFloat16#/	reference	9
+b59a3980b047776a4b67	c10::operator/	BFloat16 (int64_t, BFloat16)	RbTorchAI::C10::BFloat16#/	reference	9
+0e5ce2b2b123d80624b1	c10::operator/	Float8_e4m3fn (Float8_e4m3fn, int)	RbTorchAI::C10::Float8E4M3FN#/	reference	9
+684c47e569d9e67900af	c10::operator/	Float8_e4m3fn (Float8_e4m3fn, int64_t)	RbTorchAI::C10::Float8E4M3FN#/	reference	9
+8471013013422eabeeee	c10::operator/	Float8_e4m3fn (const Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#/	reference	9
+c6fe179e1a2a9e2ba747	c10::operator/	Float8_e4m3fn (int, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#/	reference	9
+be967d01d72c58b947e6	c10::operator/	Float8_e4m3fn (int64_t, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#/	reference	9
+0ca225198423afb65cfa	c10::operator/	Float8_e4m3fnuz (Float8_e4m3fnuz, int)	RbTorchAI::C10::Float8E4M3FNUZ#/	reference	9
+0131c6be4a56513ca8ac	c10::operator/	Float8_e4m3fnuz (Float8_e4m3fnuz, int64_t)	RbTorchAI::C10::Float8E4M3FNUZ#/	reference	9
+8d272dc14df6b88a425a	c10::operator/	Float8_e4m3fnuz (const Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#/	reference	9
+71f044d29b60b740c6a0	c10::operator/	Float8_e4m3fnuz (int, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#/	reference	9
+6e85b57466ab3970da09	c10::operator/	Float8_e4m3fnuz (int64_t, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#/	reference	9
+eb51d786ad30298f1f7f	c10::operator/	Float8_e5m2 (Float8_e5m2, int)	RbTorchAI::C10::Float8E5M2#/	reference	9
+54329499ad95ced993e0	c10::operator/	Float8_e5m2 (Float8_e5m2, int64_t)	RbTorchAI::C10::Float8E5M2#/	reference	9
+17bb05d4903975e91da6	c10::operator/	Float8_e5m2 (const Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#/	reference	9
+e1d923b74baa2ab05e9a	c10::operator/	Float8_e5m2 (int, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#/	reference	9
+446ee61830d7b38e7f49	c10::operator/	Float8_e5m2 (int64_t, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#/	reference	9
+ae23972baa9f6c3a7bb6	c10::operator/	Float8_e5m2fnuz (Float8_e5m2fnuz, int)	RbTorchAI::C10::Float8E5M2FNUZ#/	reference	9
+853f9bd7297f9dee624e	c10::operator/	Float8_e5m2fnuz (Float8_e5m2fnuz, int64_t)	RbTorchAI::C10::Float8E5M2FNUZ#/	reference	9
+ede13a514471019647c3	c10::operator/	Float8_e5m2fnuz (const Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#/	reference	9
+ea8ee46e2a381360216a	c10::operator/	Float8_e5m2fnuz (int, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#/	reference	9
+1510718255522c943c47	c10::operator/	Float8_e5m2fnuz (int64_t, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#/	reference	9
+c0e2faa74fa2739dbdb0	c10::operator/	Half (Half, int)	RbTorchAI::C10::Half#/	reference	9
+9efe753248e7ef4433e0	c10::operator/	Half (Half, int64_t)	RbTorchAI::C10::Half#/	reference	9
+a8ed24971b00de8171b8	c10::operator/	Half (const Half &, const Half &)	RbTorchAI::C10::Half#/	reference	9
+7c55c76ee2332b17f8e1	c10::operator/	Half (int, Half)	RbTorchAI::C10::Half#/	reference	9
+cd2a7be409059371e041	c10::operator/	Half (int64_t, Half)	RbTorchAI::C10::Half#/	reference	9
+fe62d6176a3f87ab3aae	c10::operator/	SymFloat (const SymInt &, double)	RbTorchAI::C10::SymInt#/	reference	13
 a3c90ba2f5cb3d353d8f	c10::operator/	SymFloat (const SymInt &, float)	RbTorchAI::C10::SymInt#/	untested	13
-8699749053dd49b68aad	c10::operator/	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#/	untested	13
+8699749053dd49b68aad	c10::operator/	SymFloat (double, const SymInt &)	RbTorchAI::C10::SymInt#/	reference	13
 ec2341641f18a85c17f9	c10::operator/	SymFloat (float, const SymInt &)	RbTorchAI::C10::SymInt#/	untested	13
-6ee4aa27e21b40125dc5	c10::operator/	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#/	untested	13
-dabbc58dbcb15d414f2b	c10::operator/	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#/	untested	13
+6ee4aa27e21b40125dc5	c10::operator/	SymInt (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#/	reference	13
+dabbc58dbcb15d414f2b	c10::operator/	SymInt (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#/	reference	13
 10ce9076c577a4740622	c10::operator/	SymInt (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#/	untested	13
 05a9b02b599af277a31d	c10::operator/	SymInt (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#/	untested	13
-ecab1ac95939e41aab45	c10::operator/	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#/	untested	13
-bf5a7d1b06ccfa11250f	c10::operator/	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#/	untested	13
+ecab1ac95939e41aab45	c10::operator/	SymInt (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#/	reference	13
+bf5a7d1b06ccfa11250f	c10::operator/	SymInt (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#/	reference	13
 7124e62d39668f641121	c10::operator/	SymInt (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#/	untested	13
 137fc0c0466db3983dce	c10::operator/	SymInt (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#/	untested	13
 d63176c388bce69e067e	c10::operator/	c10::complex<fT> (const c10::complex<fT> &, const iT &)	RbTorchAI::C10::Complex#/	untested	5
@@ -3282,18 +3282,18 @@ af6a844b8f41a82a1b19	c10::operator/	c10::complex<fT> (const iT &, const c10::com
 cc314a9dec4834305c2b	c10::operator/	complex<T> (const T &, const complex<T> &)	RbTorchAI::C10::Complex#/	untested	5
 a318f0972ac7c117cddd	c10::operator/	complex<T> (const complex<T> &, const T &)	RbTorchAI::C10::Complex#/	untested	5
 a950f5550d0a4e6f82bc	c10::operator/	complex<T> (const complex<T> &, const complex<T> &)	RbTorchAI::C10::Complex#/	untested	5
-2e8f20e1c7a558dbb575	c10::operator/	double (BFloat16, double)	RbTorchAI::C10::BFloat16#/	untested	9
-d6d7babebaa7a86b4ed8	c10::operator/	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
-cfd2211fff29e7e0265f	c10::operator/	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
-17e44b8a5aba03c3fd01	c10::operator/	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#/	untested	9
-a5189f3ecfc862b1dffd	c10::operator/	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
-60152478b36756d943fd	c10::operator/	double (Half, double)	RbTorchAI::C10::Half#/	untested	9
-49b50514cfa4cd6a416d	c10::operator/	double (double, BFloat16)	RbTorchAI::C10::BFloat16#/	untested	9
-b0e871ff390488297c55	c10::operator/	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
-3fc89317b82421ff9190	c10::operator/	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
-29cd54576ea7ea63835d	c10::operator/	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#/	untested	9
-6d4f117783f01fab41cd	c10::operator/	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
-6b3a10ed73edd2b46f29	c10::operator/	double (double, Half)	RbTorchAI::C10::Half#/	untested	9
+2e8f20e1c7a558dbb575	c10::operator/	double (BFloat16, double)	RbTorchAI::C10::BFloat16#/	reference	9
+d6d7babebaa7a86b4ed8	c10::operator/	double (Float8_e4m3fn, double)	RbTorchAI::C10::Float8E4M3FN#/	reference	9
+cfd2211fff29e7e0265f	c10::operator/	double (Float8_e4m3fnuz, double)	RbTorchAI::C10::Float8E4M3FNUZ#/	reference	9
+17e44b8a5aba03c3fd01	c10::operator/	double (Float8_e5m2, double)	RbTorchAI::C10::Float8E5M2#/	reference	9
+a5189f3ecfc862b1dffd	c10::operator/	double (Float8_e5m2fnuz, double)	RbTorchAI::C10::Float8E5M2FNUZ#/	reference	9
+60152478b36756d943fd	c10::operator/	double (Half, double)	RbTorchAI::C10::Half#/	reference	9
+49b50514cfa4cd6a416d	c10::operator/	double (double, BFloat16)	RbTorchAI::C10::BFloat16#/	reference	9
+b0e871ff390488297c55	c10::operator/	double (double, Float8_e4m3fn)	RbTorchAI::C10::Float8E4M3FN#/	reference	9
+3fc89317b82421ff9190	c10::operator/	double (double, Float8_e4m3fnuz)	RbTorchAI::C10::Float8E4M3FNUZ#/	reference	9
+29cd54576ea7ea63835d	c10::operator/	double (double, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#/	reference	9
+6d4f117783f01fab41cd	c10::operator/	double (double, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#/	reference	9
+6b3a10ed73edd2b46f29	c10::operator/	double (double, Half)	RbTorchAI::C10::Half#/	reference	9
 8d0b2351ac660b833d66	c10::operator/	float (BFloat16, float)	RbTorchAI::C10::BFloat16#/	untested	9
 cd714d5d645c5f9fbc45	c10::operator/	float (Float8_e4m3fn, float)	RbTorchAI::C10::Float8E4M3FN#/	untested	9
 6383ecbe7d97f5f55c9d	c10::operator/	float (Float8_e4m3fnuz, float)	RbTorchAI::C10::Float8E4M3FNUZ#/	untested	9
@@ -3306,31 +3306,31 @@ ec047cd0fcde369fb95a	c10::operator/	float (float, Float8_e4m3fnuz)	RbTorchAI::C1
 cf05494fc9bd0de03ee0	c10::operator/	float (float, Float8_e5m2)	RbTorchAI::C10::Float8E5M2#/	untested	9
 41b0d886d6d82712ebdd	c10::operator/	float (float, Float8_e5m2fnuz)	RbTorchAI::C10::Float8E5M2FNUZ#/	untested	9
 c29b2725048d9d2128de	c10::operator/	float (float, Half)	RbTorchAI::C10::Half#/	untested	9
-181aff68312c7ebe5870	c10::operator/=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#div!	reference-name	1
-c25c84f00d3910acc742	c10::operator/=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#div!	reference-name	1
-6d55e3a5dccf6450a055	c10::operator/=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#div!	reference-name	1
-5ea9d7a19749830ab4a0	c10::operator/=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#div!	reference-name	1
-defe16fef800ae8abb36	c10::operator/=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#div!	reference-name	1
-6a53935956ef7798a05a	c10::operator/=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#div!	reference-name	1
+181aff68312c7ebe5870	c10::operator/=	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#div!	reference	1
+c25c84f00d3910acc742	c10::operator/=	Float8_e4m3fn &(Float8_e4m3fn &, const Float8_e4m3fn &)	RbTorchAI::C10::Float8E4M3FN#div!	reference	1
+6d55e3a5dccf6450a055	c10::operator/=	Float8_e4m3fnuz &(Float8_e4m3fnuz &, const Float8_e4m3fnuz &)	RbTorchAI::C10::Float8E4M3FNUZ#div!	reference	1
+5ea9d7a19749830ab4a0	c10::operator/=	Float8_e5m2 &(Float8_e5m2 &, const Float8_e5m2 &)	RbTorchAI::C10::Float8E5M2#div!	reference	1
+defe16fef800ae8abb36	c10::operator/=	Float8_e5m2fnuz &(Float8_e5m2fnuz &, const Float8_e5m2fnuz &)	RbTorchAI::C10::Float8E5M2FNUZ#div!	reference	1
+6a53935956ef7798a05a	c10::operator/=	Half &(Half &, const Half &)	RbTorchAI::C10::Half#div!	reference	1
 6eddbabd07b31b6e2a61	c10::operator/=	float &(float &, const BFloat16 &)	RbTorchAI::C10.div!	untested	6
 9c0ddc4dc92a8e54dfd6	c10::operator/=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.div!	untested	6
 b47facdec2139c55da39	c10::operator/=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.div!	untested	6
 102a95b89b5f1beb3f4b	c10::operator/=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.div!	untested	6
 d5f6b88da601b2e5acc0	c10::operator/=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.div!	untested	6
 c1623bead568b5e35ead	c10::operator/=	float &(float &, const Half &)	RbTorchAI::C10.div!	untested	6
-ed93ea8d1e3d9d2ecb4d	c10::operator<	bool (BFloat16 &, BFloat16 &)	RbTorchAI::C10::BFloat16#<	untested	1
-be5308cad47732493b63	c10::operator<	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#<	untested	13
+ed93ea8d1e3d9d2ecb4d	c10::operator<	bool (BFloat16 &, BFloat16 &)	RbTorchAI::C10::BFloat16#<	reference	1
+be5308cad47732493b63	c10::operator<	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#<	reference	13
 65fa9334c52c0564f76e	c10::operator<	bool (const SymInt &, float)	RbTorchAI::C10::SymInt#<	untested	13
-938526653cc0aea47bff	c10::operator<	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#<	untested	13
-f88d78bfe16fc82a4e37	c10::operator<	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#<	untested	13
+938526653cc0aea47bff	c10::operator<	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#<	reference	13
+f88d78bfe16fc82a4e37	c10::operator<	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#<	reference	13
 2a09ccff2a6b7a1e4919	c10::operator<	bool (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#<	untested	13
 7830e66a4c2b8c232c6c	c10::operator<	bool (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#<	untested	13
 01328a79735c6af426ce	c10::operator<	bool (const intrusive_ptr<TTarget1, NullType1> &, const intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::IntrusivePtr#<	untested	1
 2ea30c2a8fa3ab93a8cb	c10::operator<	bool (const weak_intrusive_ptr<TTarget1, NullType1> &, const weak_intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr#<	untested	1
-a07ed8aa5ae6dc9fb4d5	c10::operator<	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#<	untested	13
+a07ed8aa5ae6dc9fb4d5	c10::operator<	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#<	reference	13
 370e47c7aba4951b7ec5	c10::operator<	bool (float, const SymInt &)	RbTorchAI::C10::SymInt#<	untested	13
-d32c38e97fb91dd556c4	c10::operator<	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#<	untested	13
-6cc5baaf869bfcfbf0cc	c10::operator<	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#<	untested	13
+d32c38e97fb91dd556c4	c10::operator<	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#<	reference	13
+6cc5baaf869bfcfbf0cc	c10::operator<	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#<	reference	13
 94a32b6b033d5ecfe530	c10::operator<	bool (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#<	untested	13
 29694fc74b4f3bc80018	c10::operator<	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#<	untested	13
 30ba05bb083abe8a4209	c10::operator<<	std::basic_ostream<CharT, Traits> &(std::basic_ostream<CharT, Traits> &, const complex<T> &)	RbTorchAI::C10::Complex#to_s	reference-name	1
@@ -3369,16 +3369,16 @@ eca4fe1d8836c234082d	c10::operator<<	std::ostream &(std::ostream &, const SymInt
 e64c4d00d7a76ac3e23c	c10::operator<<	std::ostream &(std::ostream &, const TensorOptions &)	RbTorchAI::C10.stream_string	untested	13
 a9984e85e51539e04605	c10::operator<<	std::ostream &(std::ostream &, const Type &)	RbTorchAI::C10::Type#to_s	reference-name	1
 e954f193f4d520dca745	c10::operator<<	std::ostream &(std::ostream &, const VaryingShape<T> &)	RbTorchAI::C10::VaryingShape#to_s	reference-name	1
-5d9bfd46499a7ce1faff	c10::operator<=	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#<=	untested	13
+5d9bfd46499a7ce1faff	c10::operator<=	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#<=	reference	13
 7657a98df4c1971e9f32	c10::operator<=	bool (const SymInt &, float)	RbTorchAI::C10::SymInt#<=	untested	13
-e3039af76fcbe5a40f26	c10::operator<=	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#<=	untested	13
-8612ceab0f8a1f1eeaf3	c10::operator<=	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#<=	untested	13
+e3039af76fcbe5a40f26	c10::operator<=	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#<=	reference	13
+8612ceab0f8a1f1eeaf3	c10::operator<=	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#<=	reference	13
 41387c56a3b4230b70c7	c10::operator<=	bool (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#<=	untested	13
 11ede8a0d81dda7552c9	c10::operator<=	bool (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#<=	untested	13
-f57e9cc19e40885599c8	c10::operator<=	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#<=	untested	13
+f57e9cc19e40885599c8	c10::operator<=	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#<=	reference	13
 4fb819d2c1dc0e7f64da	c10::operator<=	bool (float, const SymInt &)	RbTorchAI::C10::SymInt#<=	untested	13
-bd9d2e7d813e69c853fc	c10::operator<=	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	untested	13
-cc0c588850f505ca867e	c10::operator<=	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	untested	13
+bd9d2e7d813e69c853fc	c10::operator<=	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	reference	13
+cc0c588850f505ca867e	c10::operator<=	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	reference	13
 d2c225fa3b7a567bb045	c10::operator<=	bool (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	untested	13
 53354f1bf79942de5f3a	c10::operator<=	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	untested	13
 c9562831a9495be0170f	c10::operator==	bool (ScalarType, caffe2::TypeMeta)	RbTorchAI::C10.dtype_equal	untested	2
@@ -3399,10 +3399,10 @@ ab106a0d92f322e68802	c10::operator==	bool (const OptionalIntArrayRef &, const In
 34e2224b8a4920d213a7	c10::operator==	bool (const SingletonOrSharedTypePtr<T> &, const SingletonTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	untested	6
 2b1f13c95537d92fcda3	c10::operator==	bool (const SingletonOrSharedTypePtr<T> &, const std::shared_ptr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	untested	6
 bfed1006d9b5a5b8a764	c10::operator==	bool (const SingletonTypePtr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	untested	6
-ca0348e22242827d0e81	c10::operator==	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#==	untested	13
+ca0348e22242827d0e81	c10::operator==	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#==	reference	13
 eb2943b3afc6f28221d1	c10::operator==	bool (const SymInt &, float)	RbTorchAI::C10::SymInt#==	untested	13
-b6a7a2620b05e3ddf293	c10::operator==	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#==	untested	13
-0b35f87e0641f4b6ec58	c10::operator==	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#==	untested	13
+b6a7a2620b05e3ddf293	c10::operator==	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#==	reference	13
+0b35f87e0641f4b6ec58	c10::operator==	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#==	reference	13
 ef426ed65644e7cda47d	c10::operator==	bool (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#==	untested	13
 44234f889bd77b1d9c4b	c10::operator==	bool (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#==	untested	13
 b6fdcf573da9b9b44ebb	c10::operator==	bool (const T &, const complex<T> &)	RbTorchAI::C10::Complex#==	untested	3
@@ -3423,34 +3423,34 @@ bcea724c5201323530c0	c10::operator==	bool (int32_t, const SymInt &)	RbTorchAI::C
 3761c7018f015b2b91ef	c10::operator==	bool (std::nullptr_t, const intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::IntrusivePtr#==	untested	3
 62a093588b8a8d2221f4	c10::operator==	bool (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#==	untested	13
 58454fb762c04f8c0abe	c10::operator==	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#==	untested	13
-692362337fca17f61924	c10::operator>	bool (BFloat16 &, BFloat16 &)	RbTorchAI::C10::BFloat16#>	untested	1
-9db565318df0476185a2	c10::operator>	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#>	untested	13
+692362337fca17f61924	c10::operator>	bool (BFloat16 &, BFloat16 &)	RbTorchAI::C10::BFloat16#>	reference	1
+9db565318df0476185a2	c10::operator>	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#>	reference	13
 3d19a05d000f670c375d	c10::operator>	bool (const SymInt &, float)	RbTorchAI::C10::SymInt#>	untested	13
-08681d3e2c80b587f8ed	c10::operator>	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#>	untested	13
-fa11ebb3c0f90b221377	c10::operator>	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#>	untested	13
+08681d3e2c80b587f8ed	c10::operator>	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#>	reference	13
+fa11ebb3c0f90b221377	c10::operator>	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#>	reference	13
 a569a8e19a661bb9c2be	c10::operator>	bool (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#>	untested	13
 9ffc930cdb7c95c445e3	c10::operator>	bool (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#>	untested	13
-b08e53677a7e1bd12863	c10::operator>	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#>	untested	13
+b08e53677a7e1bd12863	c10::operator>	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#>	reference	13
 00a6c033c1c2e1f2ac92	c10::operator>	bool (float, const SymInt &)	RbTorchAI::C10::SymInt#>	untested	13
-76b07b26984bcaebd1ae	c10::operator>	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#>	untested	13
-e8ea1eb3eaf3030df232	c10::operator>	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#>	untested	13
+76b07b26984bcaebd1ae	c10::operator>	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#>	reference	13
+e8ea1eb3eaf3030df232	c10::operator>	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#>	reference	13
 187670c857d8c3f13195	c10::operator>	bool (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#>	untested	13
 90f723fffde07f7b9e08	c10::operator>	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#>	untested	13
-8c78c306289e43b00146	c10::operator>=	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#>=	untested	13
+8c78c306289e43b00146	c10::operator>=	bool (const SymInt &, double)	RbTorchAI::C10::SymInt#>=	reference	13
 0e6b7db2717857687468	c10::operator>=	bool (const SymInt &, float)	RbTorchAI::C10::SymInt#>=	untested	13
-64d74ac12505ac6a3d14	c10::operator>=	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#>=	untested	13
-ad8cd6fe8646494222da	c10::operator>=	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#>=	untested	13
+64d74ac12505ac6a3d14	c10::operator>=	bool (const SymInt &, int32_t)	RbTorchAI::C10::SymInt#>=	reference	13
+ad8cd6fe8646494222da	c10::operator>=	bool (const SymInt &, int64_t)	RbTorchAI::C10::SymInt#>=	reference	13
 4e5d48f5587e08df9e2e	c10::operator>=	bool (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#>=	untested	13
 6d3ea88fad60911a01da	c10::operator>=	bool (const SymInt &, uint64_t)	RbTorchAI::C10::SymInt#>=	untested	13
-d1d48696c953e5a58d18	c10::operator>=	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#>=	untested	13
+d1d48696c953e5a58d18	c10::operator>=	bool (double, const SymInt &)	RbTorchAI::C10::SymInt#>=	reference	13
 9e33546c1d084fecba01	c10::operator>=	bool (float, const SymInt &)	RbTorchAI::C10::SymInt#>=	untested	13
-d5417e102385a038fa12	c10::operator>=	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#>=	untested	13
-4a13a726cd33d6b444d4	c10::operator>=	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#>=	untested	13
+d5417e102385a038fa12	c10::operator>=	bool (int32_t, const SymInt &)	RbTorchAI::C10::SymInt#>=	reference	13
+4a13a726cd33d6b444d4	c10::operator>=	bool (int64_t, const SymInt &)	RbTorchAI::C10::SymInt#>=	reference	13
 8dfd22133404abf7b0d0	c10::operator>=	bool (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#>=	untested	13
 4e7708f588ebdbccad29	c10::operator>=	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#>=	untested	13
 3d0dfd38edde3a752182	c10::operator>>	std::basic_istream<CharT, Traits> &(std::basic_istream<CharT, Traits> &, complex<T> &)	RbTorchAI::C10.read_complex	untested	1
-f84b2e93470a5d044a1d	c10::operator^	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#^	untested	1
-d1b9444a209c4756525e	c10::operator|	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#|	untested	1
+f84b2e93470a5d044a1d	c10::operator^	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#^	reference	1
+d1b9444a209c4756525e	c10::operator|	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#|	reference	1
 d77b9c20ff005942aad8	c10::optTypeMetaToScalarType	std::optional<at::ScalarType> (std::optional<caffe2::TypeMeta>)	RbTorchAI::C10.opt_type_meta_to_scalar_type	untested	1
 a730c9f011128426b89e	c10::overflows	std::enable_if_t<is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	untested	4
 9df5e2b57f8751b62d37	c10::overflows	std::enable_if_t<std::is_floating_point_v<From>, bool> (From, bool)	RbTorchAI::C10.overflows	untested	4

@@ -28,10 +28,13 @@ module AtenVerify
 
   # Input tensors with the same data as the builders in tools/aten_verify.hpp.
   module Recipes
+    SPECIAL = { 'nan' => Float::NAN, 'inf' => Float::INFINITY, '-inf' => -Float::INFINITY }.freeze
+
     module_function
 
     def recipe(spec)
       return empty(spec) if spec['t'] == 'e'
+      return explicit(spec) if spec['t'] == 'v'
 
       shape, mod, k, names = spec.values_at('shape', 'mod', 'k', 'names')
       t = build(spec['t'], shape, mod, k)
@@ -39,7 +42,24 @@ module AtenVerify
     end
 
     def empty(spec)
-      T.empty([0], dtype: { 'i64' => :int64, 'c128' => :complex128 }.fetch(spec['dtype'], :float64))
+      T.empty([0], dtype: dtype(spec['dtype']))
+    end
+
+    def dtype(name)
+      { 'i64' => :int64, 'c128' => :complex128, 'f64' => :float64 }.fetch(name) { name.to_sym }
+    end
+
+    # Explicit values captured by tools/aten_samples.py (complex values as interleaved pairs).
+    def explicit(spec)
+      base = T.tensor(numbers(spec['values']), dtype: :float64)
+      kind = dtype(spec['dtype'])
+      return base.reshape(spec['shape']).to(kind) unless kind.to_s.start_with?('complex')
+
+      T.view_as_complex(base.reshape(spec['shape'] + [2])).to(kind)
+    end
+
+    def numbers(values)
+      values.map { |v| SPECIAL.fetch(v, v).to_f }
     end
 
     def build(kind, shape, mod, index)
@@ -138,6 +158,8 @@ module AtenVerify
 
   # Builds JSON records in the format written by the C++ reference.
   module Records
+    TENSOR_LISTS = ['at::TensorList', 'const at::ITensorListRef &'].freeze
+
     module_function
 
     def first_line(text)
@@ -232,9 +254,10 @@ module AtenVerify
       [nil]
     end
 
-    def argument_record(arg, with_values)
+    # The C++ reference records tensors and tensor lists (also empty), not lists of optional tensors.
+    def argument_record(arg, with_values, type)
       return tensor(arg, with_values, nil) if arg.is_a?(T::Tensor)
-      return arg.map { |a| tensor(a, with_values, nil) } if arg.is_a?(Array) && !arg.empty? && arg.all?(T::Tensor)
+      return arg.map { |a| tensor(a, with_values, nil) } if arg.is_a?(Array) && TENSOR_LISTS.include?(type)
 
       nil
     end
@@ -273,6 +296,7 @@ module AtenVerify
       @positional, @keywords, ordered = Arguments.call_arguments(@item, @variant)
       @owner, @name = Arguments.target(@item, receiver)
       @args = (receiver ? [receiver] : []) + ordered
+      @types = (receiver ? ['self'] : []) + @item['types']
       @seen = @args.map { |a| Records.tensorish(a) }
     end
 
@@ -282,11 +306,15 @@ module AtenVerify
       @owner.public_send(@name, *@positional, **@keywords)
     end
 
+    def arguments(with_values)
+      @args.zip(@types).map { |arg, type| Records.argument_record(arg, with_values, type) }
+    end
+
     # The C++ reference records a failure to read the result as an error of the case.
     def record(result, overload)
       with_values = @item['values']
       { 'result' => Records.emit(result, with_values, @seen), 'ident' => Records.identity(result, @args),
-        'overload' => overload, 'arguments' => @args.map { |a| Records.argument_record(a, with_values) } }
+        'overload' => overload, 'arguments' => arguments(with_values) }
     rescue StandardError => e
       Records.error(e, overload)
     end

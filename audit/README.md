@@ -694,11 +694,20 @@ czy dyspozytor wybrał ten sam schemat co C++.
 
 | Status | ID | Znaczenie |
 | --- | ---: | --- |
-| values | 5153 | Zgodne wartości co najmniej jednego wariantu danych |
-| error | 2063 | Wszystkie warianty odrzucone z tym samym błędem w C++ i Ruby (słabszy dowód) |
-| shape | 146 | Zgodne metadane, wartości nieczytelne lub niezainicjowane |
+| values | 6043 | Zgodne wartości co najmniej jednego wariantu danych |
+| error | 454 | Wszystkie warianty odrzucone z tym samym błędem w C++ i Ruby (słabszy dowód) |
+| unavailable | 716 | Jak error, ale LibTorch CPU odrzuca każde dane: jądro tylko dla CUDA/MPS/MIOpen/XLA albo brak obsługi nazwanych wymiarów |
+| shape | 149 | Zgodne metadane, wartości nieczytelne lub niezainicjowane |
 | unsupported | 1 | at::Stream bez urządzenia w profilu CPU |
 | mismatch | 0 | Rozbieżność |
+
+Oprócz 9 syntetycznych wariantów każde ID dostaje do 2 wariantów z prawidłowymi danymi z
+[aten-samples.json](aten-samples.json). tools/aten_samples.py uruchamia próbki OpInfo i ModuleInfo z PyTorch 2.8.0
+(forward i backward) oraz około 150 ręcznych wywołań w TorchDispatchMode i zapisuje argumenty każdego
+przeciążenia ATen, do którego dotarł dyspozytor (tensory do 256 elementów jako jawne wartości). Wariant out
+dostaje dane przeciążenia funkcyjnego i puste wyjścia o typie jego wyniku. Próbki podniosły status values
+z 5153 do 6043 ID, a error z 2063 do 454 (716 ID przeszło do unavailable). Kolumna note podaje
+pierwszy komunikat błędu.
 
 Kolumna overload: 6949 zgodnych schematów, 413 deklaracji bez schematu (`-`), 1 wywołanie bezpośrednie.
 Przebieg wykrył i naprawił w dispatch.hpp: wybór przeciążenia (najmniej domyślnych argumentów,
@@ -712,15 +721,16 @@ oraz [c10-verification.tsv](c10-verification.tsv), 3638 ID 1.3) z tools/verifica
 
 | Dowód | 1.4 | 1.3 | Znaczenie |
 | --- | ---: | ---: | --- |
-| reference | 229 | 0 | Wynik ID porównany z programem C++ |
-| reference-name | 256 | 429 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
+| reference | 229 | 282 | Wynik ID porównany z programem C++ (funkcje meta, operatory liczb c10 z numbers-reference.tsv) |
+| reference-name | 256 | 405 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
 | reference-shared | 188 | 331 | Ścieżka Ruby wspólna z ID porównanym z C++ |
 | tested | 43 | 579 | Ścieżka wywołana w teście Minitest |
 | tested-shared | 15 | 399 | Ścieżka wspólna z wywołaną w teście |
-| untested | 725 | 1900 | Brak dowodu zachowania |
+| untested | 725 | 1642 | Brak dowodu zachowania |
 
 ```sh
 cd ext/rbtorch_ai && LIBTORCH=... ruby extconf.rb --enable-audit && make -j4 && cd ../..
+python -B tools/aten_samples.py audit/aten-samples.json   # Python z torch==2.8.0 (opcjonalnie)
 python3 -B tools/aten_verify.py /tmp/av          # program C++ i expected.jsonl
 for i in 0 1 2 3; do ruby -Ilib -Iext tools/aten_verify.rb /tmp/av $i 4 & done; wait
 python3 -B tools/aten_verify.py --audit /tmp/av  # audit/aten-verification.tsv

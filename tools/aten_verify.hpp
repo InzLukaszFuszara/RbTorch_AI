@@ -17,6 +17,7 @@
 #include <string>
 #include <sys/wait.h>
 #include <tuple>
+#include <map>
 #include <type_traits>
 #include <unistd.h>
 #include <vector>
@@ -56,14 +57,37 @@ static std::vector<int64_t> csv(const std::string& text) {
 }
 
 static at::ScalarType dtype_named(const std::string& name) {
-    if (name == "float64" || name == "f64") return at::kDouble;
-    if (name == "int64" || name == "i64") return at::kLong;
-    if (name == "complex128" || name == "c128") return at::kComplexDouble;
-    throw std::runtime_error("dtype " + name);
+    static const std::map<std::string, at::ScalarType> table = {
+        {"float64", at::kDouble}, {"f64", at::kDouble}, {"int64", at::kLong}, {"i64", at::kLong},
+        {"complex128", at::kComplexDouble}, {"c128", at::kComplexDouble}, {"float32", at::kFloat},
+        {"int32", at::kInt}, {"int16", at::kShort}, {"int8", at::kChar}, {"uint8", at::kByte},
+        {"bool", at::kBool}, {"complex64", at::kComplexFloat}, {"float16", at::kHalf},
+        {"bfloat16", at::kBFloat16}};
+    auto found = table.find(name);
+    if (found == table.end()) throw std::runtime_error("dtype " + name);
+    return found->second;
+}
+
+// Explicit values captured by tools/aten_samples.py (complex values as interleaved pairs).
+static at::Tensor values_recipe(Input& in) {
+    auto dtype = dtype_named(in.next());
+    auto shape_text = in.next();
+    auto shape = shape_text == "_" ? std::vector<int64_t>{} : csv(shape_text);
+    int64_t n = std::stoll(in.next());
+    std::vector<double> values(n);
+    for (auto& v : values) v = std::stod(in.next());
+    auto base = at::tensor(values, at::kDouble);
+    if (at::isComplexType(dtype)) {
+        auto pairs = shape;
+        pairs.push_back(2);
+        return at::view_as_complex(base.reshape(pairs)).to(dtype);
+    }
+    return base.reshape(shape).to(dtype);
 }
 
 static at::Tensor recipe(Input& in, const std::string& kind) {
     if (kind == "e") return at::empty({0}, dtype_named(in.next()));
+    if (kind == "v") return values_recipe(in);
     auto shape_text = in.next();
     auto shape = shape_text == "_" ? std::vector<int64_t>{} : csv(shape_text);
     int64_t mod = std::stoll(in.next());
@@ -126,7 +150,14 @@ static std::string string_arg(Input& in) { plus(in); return in.next(); }
 static at::ScalarType dtype_arg(Input& in) { plus(in); return dtype_named(in.next()); }
 static at::Layout layout_arg(Input& in) { plus(in); in.next(); return at::kStrided; }
 static at::Device device_arg(Input& in) { plus(in); return at::Device(in.next()); }
-static at::MemoryFormat memory_format_arg(Input& in) { plus(in); in.next(); return at::MemoryFormat::Contiguous; }
+static at::MemoryFormat memory_format_arg(Input& in) {
+    plus(in);
+    auto name = in.next();
+    if (name == "preserve") return at::MemoryFormat::Preserve;
+    if (name == "channels_last") return at::MemoryFormat::ChannelsLast;
+    if (name == "channels_last_3d") return at::MemoryFormat::ChannelsLast3d;
+    return at::MemoryFormat::Contiguous;
+}
 static at::Generator generator_arg(Input& in) {
     return at::make_generator<at::CPUGeneratorImpl>(static_cast<uint64_t>(int_arg(in)));
 }
