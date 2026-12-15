@@ -31,7 +31,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0 |
 | 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | 7 profili, trwa weryfikacja pozostałych konfiguracji |
 | 1.3 | c10, typy wartości, pamięć i konwersje | 1.3.0 — 3638/3638 dopasowań, trwa weryfikacja semantyki |
-| 1.4 | ATen, Tensor, fabryki i operatory | Plan |
+| 1.4 | ATen, Tensor, fabryki i operatory | 1.4.0 — 8819/8819 kandydatów, trwa weryfikacja semantyki |
 | 1.5 | Autograd i sterowanie wykonaniem | Plan |
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | Plan |
 | 1.7 | Optymalizatory, harmonogramy i dane | Plan |
@@ -4747,6 +4747,57 @@ Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sy
 typ i wartość. Testy obejmują wartości graniczne, brak wartości, aliasy oraz GC.
 
 ### 1.4 — ATen i Tensor
+
+[Rejestr 1.4](audit/aten-overloads.tsv) obejmuje 8819 publicznych sygnatur z zamrożonego zakresu 1.2.
+Tabela z punktu wyjścia liczyła 4494 wiersze ATen bez kandydata przed deduplikacją.
+Po scaleniu profili i przypisaniu etapów w 1.2 bez kandydata pozostało 2961 ID.
+Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania sprawdzają osobne testy.
+
+| Partia | ID | Zakres |
+| --- | ---: | --- |
+| [Pierwsza](audit/aten-implemented.tsv) | 500 | Operatory ATen przez dyspozytor |
+| [Druga](audit/aten-implemented-2.tsv) | 500 | Operatory ATen przez dyspozytor |
+| [Trzecia](audit/aten-implemented-3.tsv) | 554 | Operatory ATen, metody Tensor i szablony at::symint |
+| [Czwarta](audit/aten-implemented-4.tsv) | 302 | 272 funkcje meta jąder strukturalnych i 30 setterów precompute_out |
+| [Piąta](audit/aten-implemented-5.tsv) | 234 | Context, wątki, wersje, metody Tensor i funkcje wolne bez schematu |
+| [Szósta](audit/aten-implemented-6.tsv) | 186 | TensorIterator, TensorGeometry, DeprecatedTypeProperties, CPUGeneratorImpl i expand_* |
+| [Siódma](audit/aten-implemented-7.tsv) | 325 | Dimname, wyliczenia, strażniki, RecordFunction, indeksowanie, NamedTensorMeta i TensorArg |
+| [Ósma](audit/aten-implemented-8.tsv) | 13 | Generator, OperandInfo, Quantizer, NamedTensorMeta i funkcje z nowymi typami |
+| [Dziewiąta](audit/aten-implemented-9.tsv) | 347 | Operatory, destruktory, szablony, akcesory, TensorMaker, fabryki torch:: i wywołania zwrotne |
+
+- [x] Udostępnić 1554 przeciążenia ze schematem dyspozytora. Funkcje at:: trafiają do `RbTorchAI`,
+  metody do `RbTorchAI::Tensor`, a szablony at::symint do `RbTorchAI::Symint`.
+  Warianty _out przyjmują wyjścia na początku, _outf w kolejności schematu.
+- [x] Porównać 702 przypadki z [programem C++](tools/aten_ops_reference.py) o typach z inwentarza.
+  Zgadza się 406 wyników i 291 błędów LibTorch. Jedno wywołanie zwraca tensor bez kroków,
+  a 4 przypadki kończą proces w C++.
+- [x] Udostępnić funkcje at::meta::structured_*::meta jako `RbTorchAI::Meta::<Klasa>#meta`.
+  Wyjścia zapisane przez set_output_* trafiają do `#outputs`. Pola precompute_out zwraca
+  `PrecomputeOut`, którego settery tworzą kopię i odrzucają ponowne ustawienie pola.
+- [x] Porównać 229 wywołań meta z bezpośrednim wywołaniem C++ ([program](tools/aten_meta_reference.py)).
+  Zgadza się typ, kształt i kroki 189 zestawów wyjść oraz 40 błędów.
+- [x] Udostępnić 93 metody `RbTorchAI::Context` z `RbTorchAI.global_context` lub `Context.new`,
+  funkcje wątków i wersji, 32 metody Tensor oraz funkcje wolne ATen ([234 ID](audit/aten-implemented-5.tsv)).
+  at::tensor zwraca tensor 1-D, więc trafia do `RbTorchAI::ATen.tensor`, a `RbTorchAI.tensor` pozostaje torch::tensor.
+- [x] Porównać 47 wyników z [programem C++](tools/aten_simple_reference.cpp), w tym konfigurację, wersje bibliotek i stan Context.
+- [x] Udostępnić obiekty TensorIterator, TensorIteratorConfig, TensorGeometry, DeprecatedTypeProperties,
+  CPUGeneratorImpl i OperandInfo oraz funkcje expand_* zwracające MaybeOwned ([186 ID](audit/aten-implemented-6.tsv)).
+- [x] Porównać 48 wyników z [programem C++](tools/aten_classes_reference.cpp).
+- [x] Udostępnić 34 kolejne klasy ATen i typy Generator, Stream, Storage, Dimname, Half, complex
+  oraz wyliczenia QEngine, MemOverlap i SDPBackend ([325 ID](audit/aten-implemented-7.tsv)).
+  Konstruktory przechowują przekształcone argumenty, więc wskaźniki i referencje C++ pozostają ważne.
+  Siedem funkcji bez eksportowanego symbolu w libtorch_cpu.so odtworzono według źródeł LibTorch 2.8.0.
+- [x] Porównać 49 wyników z [programem C++](tools/aten_types_reference.cpp).
+- [x] Udostępnić pozostałe 360 deklaracji ([13 ID](audit/aten-implemented-8.tsv) i [347 ID](audit/aten-implemented-9.tsv),
+  297 natywnych i 50 adapterów). [Rejestr](audit/aten-overloads.tsv) ma 8819/8819 kandydatów,
+  a [lista otwartych](audit/aten-open.tsv) jest pusta. Operatory mają nazwy z etapu c10
+  (`assign`, `deref`, `get`, `to_bool`, `increment`, `add!`…`bit_xor!`, `assign_values`), destruktory `close`.
+  Szablony przyjmują typ jako argument (dtype, `CPUGeneratorImpl`), at::tensor ma `ATen.tensor_of(typ, wartości)`.
+  Przeciążenia z `Tensor &&` usunięte w C++ (`= delete`) wskazują wariant `const Tensor &`.
+  Fabryki torch:: przyjmują `requires_grad` i TensorOptions, `TensorMaker` ma wszystkie settery.
+  Wywołania zwrotne z wątków LibTorch (RecordFunctionCallback, deleter, context) czekają na `RbTorchAI.poll_callbacks`.
+- [x] Porównać 28 wyników z [programem C++](tools/aten_rest_reference.cpp) oraz sprawdzić widoczność
+  wszystkich 360 ścieżek Ruby i zachowanie wywołań zwrotnych, akcesorów i pętli TensorIterator.
 
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).

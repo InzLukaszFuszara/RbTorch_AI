@@ -24,11 +24,18 @@ Lint/EmptyClass:
     - lib/rbtorch_ai.rb
     - lib/rbtorch_ai/tensor.rb
     - lib/rbtorch_ai/layers.rb
+    - lib/rbtorch_ai/aten_ops.rb
+    - lib/rbtorch_ai/simple.rb
+    - lib/rbtorch_ai/aten_rest.rb
 
 # Zachowaj oryginalne sygnatury ATen w generowanym RDoc.
 Layout/LineLength:
   Exclude:
     - lib/rbtorch_ai/aten.rb
+    - lib/rbtorch_ai/aten_ops.rb
+    - lib/rbtorch_ai/meta.rb
+    - lib/rbtorch_ai/simple.rb
+    - lib/rbtorch_ai/aten_rest.rb
     - lib/rbtorch_ai/functional.rb
     - lib/rbtorch_ai/tensor.rb
     - lib/rbtorch_ai/layers.rb
@@ -37,6 +44,7 @@ Layout/LineLength:
 Metrics/ModuleLength:
   Exclude:
     - lib/rbtorch_ai/implemented.rb
+    - lib/rbtorch_ai/meta.rb
     - lib/rbtorch_ai/frontend.rb
     - lib/rbtorch_ai/layers.rb
 

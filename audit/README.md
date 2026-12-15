@@ -523,3 +523,160 @@ c++ -std=c++17 -I"$LIBTORCH/include" tools/c10_boundary_reference.cpp \
 
 Dla profilu CUDA ustaw RBTORCH_CUDA=1 w testach rejestru, aby brak funkcji
 free_cuda_memory_callbacks_registry był zgłaszany jako błąd.
+
+## Wersja 1.4.0
+
+[aten-overloads.tsv](aten-overloads.tsv) łączy 8819 publicznych ID etapu 1.4 z nazwami Ruby.
+Kolumna ruby_candidate z scope.tsv pozostaje bez zmian. Partie dodają jedną ścieżkę Ruby na ID.
+Status candidate nie oznacza potwierdzenia zachowania. Pozostałe ID mają status unmapped.
+
+Trzy partie [500](aten-implemented.tsv), [500](aten-implemented-2.tsv) i [554](aten-implemented-3.tsv)
+obejmują wszystkie deklaracje 1.4 ze schematem dyspozytora i bez kandydata. Generator wybiera
+operator i przeciążenie z pola schema. Wywołanie przechodzi przez stałą listę w aten_ops.inc.
+Ruby nie przekazuje nazwy operatora. Szablony at::symint dla int64_t i c10::SymInt korzystają
+z tej samej metody w `RbTorchAI::Symint`. Wariant z TensorOptions przyjmuje dtype, layout,
+device, pin_memory i requires_grad.
+
+```sh
+python3 -B tools/aten_ops.py
+python3 -B tools/aten_coverage.py
+```
+
+Porównanie z LibTorch wykonuje się raz dla nowego kodu. Program wywołuje deklarację przez wskaźnik
+o typie z manifestu. Każdy przypadek działa w osobnym procesie potomnym, więc przerwanie procesu
+przez LibTorch nie blokuje pozostałych. Zapisuje wynik, kroki i wartości argumentów po wywołaniu
+albo błąd. Dla losowania i niezainicjalizowanej pamięci porównuje tylko typ i kształt.
+
+```sh
+export RBTORCH_ATEN_OPS_REFERENCE="$(mktemp -d)"
+python3 -B tools/aten_ops_reference.py "$RBTORCH_ATEN_OPS_REFERENCE"
+ruby -Ilib -Iext test/aten_ops_parity_test.rb
+```
+
+W wersji 2.8.0 z 702 obsługiwanych przypadków 406 zwraca wynik, 291 zgłasza błąd, a 4 kończą proces.
+Przypadek _add_batch_dim zwraca tensor bez kroków, więc test sprawdza tylko powodzenie wywołania.
+Wywołania z TensorOptions, Generator, Storage, Dimname i napisami sprawdzają osobne testy.
+
+### Czwarta partia 1.4
+
+[aten-implemented-4.tsv](aten-implemented-4.tsv) obejmuje 272 funkcje meta jąder strukturalnych
+i 30 setterów precompute_out. Klasa `RbTorchAI::Meta::StructuredAddTensor` odpowiada
+at::meta::structured_add_Tensor. Metoda meta przyjmuje argumenty schematu funkcyjnego
+o tej samej nazwie i przeciążeniu, w tym argumenty nazwane i domyślne. Wynik void daje nil.
+Wyjścia przydzielone przez set_output_* odczytuje `#outputs`, tak jak w funkcyjnych
+rejestracjach LibTorch. Meta nie sprawdza obsługi typu przez jądro, np. bitwise_xor dla float64.
+
+```sh
+python3 -B tools/aten_meta.py
+python3 -B tools/aten_coverage.py
+export RBTORCH_ATEN_META_REFERENCE="$(mktemp -d)"
+(cd tools && python3 -B aten_meta_reference.py "$RBTORCH_ATEN_META_REFERENCE")
+ruby -Ilib -Iext test/aten_meta_test.rb
+```
+
+Program referencyjny wywołuje meta bezpośrednio przez własną klasę pochodną. W 229 przypadkach
+zgadza się typ, kształt i kroki wyjść lub błąd. Pozostałe 43 klasy wymagają argumentów,
+których generator nie tworzy, np. list tensorów opcjonalnych lub napisów. Sprawdzają je testy jednostkowe.
+
+### Piąta partia 1.4
+
+[aten-implemented-5.tsv](aten-implemented-5.tsv) obejmuje 234 deklaracje bez schematu dyspozytora.
+233 wpisy są natywne, Tensor::grad korzysta z istniejącej metody. Generator wybiera funkcje, których
+parametry i wynik mają konwersję w simple.cpp. Nazwy Ruby są w snake_case, a skróty takie jak CuDNN
+i OpenMP zapisuje jako jedno słowo (`allow_tf32_cudnn`, `has_openmp`). Końcowe argumenty domyślne C++
+można pominąć. Metody statyczne są metodami klasy, np. `RbTorchAI::Context.has_lapack`.
+`RbTorchAI.global_context` zwraca pożyczony singleton, a `Context.new` tworzy osobny obiekt.
+Wartości BlasBackend i LinalgBackend mają postać zwracaną przez funkcje ToString.
+
+```sh
+python3 -B tools/aten_simple.py
+python3 -B tools/aten_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_simple_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_simple_reference
+ATEN_SIMPLE_REFERENCE="$(/tmp/aten_simple_reference)" ruby -Ilib -Iext test/aten_simple_test.rb
+```
+
+Wyniki zależą od konfiguracji kompilacji LibTorch, więc wzorzec trzeba przygotować z tą samą biblioteką.
+Context::versionCuDNN bez biblioteki CUDA zgłasza błąd zarówno w C++, jak i w Ruby.
+
+### Szósta partia 1.4
+
+[aten-implemented-6.tsv](aten-implemented-6.tsv) obejmuje 186 deklaracji. Klasy C++ mają obiekty Ruby
+`RbTorchAI::TensorIterator`, `TensorIteratorConfig`, `TensorGeometry`, `DeprecatedTypeProperties`,
+`CPUGeneratorImpl` i `OperandInfo`. Konstruktory są metodą `new`. Obiekt zwrócony przez referencję
+trzyma właściciela, więc np. operand żyje razem z iteratorem. Metody konfiguracji zwracają ten sam obiekt.
+MaybeOwned i krotki MaybeOwned zwracają tensory lub tablice tensorów. Przeciążenia z `Tensor &&`
+oznaczone w nagłówku `= delete` są pomijane. Generator dzieli wynik między partie: ID z piątej partii
+zostają w niej, pozostałe trafiają do szóstej.
+
+[aten-open.tsv](aten-open.tsv) wyliczało po tej partii 685 ID bez kandydata z przyczyną w kolumnie remaining,
+np. operator, szablon bez listy specjalizacji, brak obiektu Ruby lub nieobsługiwany typ.
+
+```sh
+python3 -B tools/aten_simple.py
+python3 -B tools/aten_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_classes_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_classes_reference
+ATEN_CLASSES_REFERENCE="$(/tmp/aten_classes_reference)" ruby -Ilib -Iext test/aten_classes_test.rb
+```
+
+### Siódma partia 1.4
+
+[aten-implemented-7.tsv](aten-implemented-7.tsv) obejmuje 325 deklaracji: 321 natywnych i 4 adaptery
+do metod Generator i Tensor z wcześniejszych etapów. tools/aten_simple.py obsługuje 34 nowe klasy,
+m.in. strażniki (`close` wywołuje destruktor), `RecordFunction`, `Indexing::TensorIndex`,
+`Namedinference::TensorNames`, `Dimname` i `ATen::Range`. Range i StringView są w `RbTorchAI::ATen`,
+aby nie zasłaniać klas Ruby. Dimname przyjmuje String, Symbol albo obiekt `Dimname`; `*` oznacza wildcard.
+Wyliczenia bez funkcji ToString mają symbole małymi literami w kolejności C++.
+
+Konstruktory zapisują przekształcone argumenty w obiekcie i odwołują się do argumentów Ruby, bo C++
+przechowuje wskaźniki, np. StringView(const char*), TensorArg i TensorName. `new(other)` kopiuje,
+`move(other)` przenosi obiekt jak konstruktor przenoszący. Wskaźniki danych i TensorImpl pochodzą wyłącznie
+z tensorów Ruby. unsafeTensorFromTH z retain=false otrzymuje nową referencję.
+
+Siedem deklaracji nie ma eksportowanego symbolu w libtorch_cpu.so (np. default_names,
+compute_diagonal_outnames, TensorIteratorBase::apply_perm_and_mul z szóstej partii). Wrappery wywołują
+odpowiedniki w simple.cpp przepisane ze źródeł LibTorch 2.8.0. Po dodaniu deklaracji sprawdź:
+
+```sh
+nm -D --undefined-only ext/rbtorch_ai/native.so | c++filt | grep -E 'at::|c10::'
+c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_types_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_types_reference
+ATEN_TYPES_REFERENCE="$(/tmp/aten_types_reference)" ruby -Ilib -Iext test/aten_types_test.rb
+```
+
+Program referencyjny sprawdza funkcje bez symbolu pośrednio, np. przez internal_set_names_inplace.
+
+### Ósma i dziewiąta partia 1.4
+
+[aten-implemented-8.tsv](aten-implemented-8.tsv) zawiera 13 deklaracji, które tools/aten_simple.py obsługuje
+po dodaniu typów MaybeOwned<TensorBase>, intrusive_ptr<GeneratorImpl>, MaterializedITensorListRef i bitset.
+[aten-implemented-9.tsv](aten-implemented-9.tsv) z tools/aten_rest.py przypisuje pozostałe 347 ID:
+297 wiązań natywnych z ext/rbtorch_ai/rest.hpp, blob.hpp i dispatch.hpp oraz 50 adapterów
+z lib/rbtorch_ai/aten_adapters.rb. Po tej partii [aten-open.tsv](aten-open.tsv) jest puste:
+8819/8819 ID ma kandydata. RDoc ścieżek jest w lib/rbtorch_ai/aten_rest.rb.
+
+- Operatory i destruktory mają nazwy z etapu c10. Przypisanie do tymczasowego tensora (`Tensor &&` po prawej
+  stronie operatora) to `assign_values`, przypisanie uchwytu to `assign`.
+- Szablony dostają typ jako argument: dtype dla akcesorów i `typed_data_ptr`, `CPUGeneratorImpl` dla
+  generatorów, typ elementu C++ dla `ATen.tensor_of`. LibTorch nie obsługuje at::tensor dla bool i Half
+  na CPU; Ruby zgłasza ten sam błąd. Akcesory sprawdzają zakres indeksów, czego C++ nie robi.
+- Przeciążenia expand_* z `Tensor &&` są w nagłówku usunięte (`= delete`), więc adapter wskazuje wariant
+  `const Tensor &`. TensorBase jest reprezentowany przez `RbTorchAI::Tensor`.
+- `TensorMaker` kopiuje wartości Ruby do pamięci natywnej i sprawdza, czy rozmiary, kroki i storage_offset
+  mieszczą się w buforze. deleter i context są wzajemnie wykluczające się jak w C++.
+- Fabryki torch:: z variable_factories.h używają tych samych operatorów co at::, a `requires_grad`
+  przechodzi przez autograd::make_variable. Dodano dtype kwantowane (`:quint8`, `:qint8`, `:qint32`…).
+- RecordFunctionCallback ma 16 gniazd ze wskaźnikami funkcji; zdarzenia jako Hash, deleter z adresem
+  i context z obiektem Ruby trafiają do kolejki, którą opróżnia `RbTorchAI.poll_callbacks` w wątku Ruby.
+- launch, intraop_launch i launch_no_thread_state zwracają Thread Ruby uruchamiany przez zadanie LibTorch.
+  at::internal::launch_no_thread_state i operator<< dla Range nie mają eksportowanego symbolu:
+  wiązanie używa at::launch na tej samej puli i formatu z Range.cpp.
+
+```sh
+python3 -B tools/aten_rest.py
+python3 -B tools/aten_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/aten_rest_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_rest_reference
+ATEN_REST_REFERENCE="$(/tmp/aten_rest_reference)" ruby -Ilib -Iext test/aten_rest_test.rb
+```

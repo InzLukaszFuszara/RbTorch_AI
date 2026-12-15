@@ -10,3 +10,4 @@
 /ext/*/*.exp
 /ext/*/*.lib
 /ext/*/*.def
+/tools/__pycache__/
