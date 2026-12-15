@@ -1,0 +1,686 @@
+id	cpp	type	remaining
+95db9bf0f30b1ea6c3c6	at::AutoDispatchBelowADInplaceOrView::AutoDispatchBelowADInplaceOrView	void ()	no Ruby object for at::AutoDispatchBelowADInplaceOrView
+c34650cb90992664c5cb	at::AutoDispatchBelowAutograd::AutoDispatchBelowAutograd	void ()	no Ruby object for at::AutoDispatchBelowAutograd
+c8f2368c27c14040cc62	at::AutoDispatchSkipFunctionalize::AutoDispatchSkipFunctionalize	void ()	no Ruby object for at::AutoDispatchSkipFunctionalize
+9df6ca6ecaed9b416d31	at::AutoNonVariableTypeMode::AutoNonVariableTypeMode	void (bool)	no Ruby object for at::AutoNonVariableTypeMode
+2335ae8d20880707b849	at::CPUGeneratorImpl::engine	at::mt19937 ()	unsupported type: at::mt19937
+2a00f74d776470c925a8	at::CPUGeneratorImpl::get_state	c10::intrusive_ptr<c10::TensorImpl> () const	unsupported type: c10::intrusive_ptr<c10::TensorImpl>
+729921f776ac023fc3ee	at::CPUGeneratorImpl::set_engine	void (at::mt19937)	unsupported type: at::mt19937
+0f370d13281f8e084fdf	at::CPUGeneratorImpl::set_state	void (const c10::TensorImpl &)	unsupported type: const c10::TensorImpl &
+6c7dc4cbf9adb2f7791e	at::CPUGeneratorImpl::~CPUGeneratorImpl	void () noexcept	operator or destructor
+deb0ffd9e74b12d60ce1	at::Context::Context	void ()	needs a dedicated adapter
+41b6ad636aa6a18234a2	at::Context::_SMCarveout_EXPERIMENTAL	std::optional<int32_t> () const	unsupported type: std::optional<int32_t>
+a40d51cc907787461dff	at::Context::_setSMCarveout_EXPERIMENTAL	void (std::optional<int32_t>)	unsupported type: std::optional<int32_t>
+5eb6a8d4378738f6c48c	at::Context::alertNotDeterministic	void (const std::string_view &)	unsupported type: const std::string_view &
+db125acdb04b9db8ae37	at::Context::defaultGenerator	const Generator &(Device)	unsupported type: const Generator &
+71898fda4c4edfe5bd2c	at::Context::float32MatmulPrecision	Float32MatmulPrecision () const	unsupported type: Float32MatmulPrecision
+efeb8b34f5ca00b4e22d	at::Context::getAcceleratorHooksInterface	const AcceleratorHooksInterface &(std::optional<c10::DeviceType>)	unsupported type: const AcceleratorHooksInterface &
+5a9a598a0b185eeefcde	at::Context::getDeviceFromPtr	Device (void *, c10::DeviceType)	unsupported type: void *
+5e34c6c5176141456c47	at::Context::getNVRTC	const at::cuda::NVRTC &()	unsupported type: const at::cuda::NVRTC &
+bdd2816e8ae925ed9b0d	at::Context::getPinnedMemoryAllocator	Allocator *(std::optional<c10::DeviceType>)	unsupported type: Allocator *
+626b95b639d1f88c80c2	at::Context::isPinnedPtr	bool (const void *, std::optional<c10::DeviceType>)	unsupported type: const void *
+bb9a9b6a822e9bd092dc	at::Context::qEngine	at::QEngine () const	unsupported type: at::QEngine
+e77215d0f818ef32afff	at::Context::sDPPriorityOrder	std::array<at::SDPBackend, at::num_sdp_backends> ()	unsupported type: std::array<at::SDPBackend, at::num_sdp_backends>
+028e0076ebdc1d035ec9	at::Context::setFloat32MatmulPrecision	void (Float32MatmulPrecision)	unsupported type: Float32MatmulPrecision
+ea57221d8e2f87667d1c	at::Context::setQEngine	void (at::QEngine)	unsupported type: at::QEngine
+5ead39eec9503a765fb8	at::Context::setSDPPriorityOrder	void (const std::vector<int64_t> &)	unsupported type: const std::vector<int64_t> &
+9c49ae7c186593506d76	at::Context::supportedQEngines	const std::vector<at::QEngine> &()	unsupported type: const std::vector<at::QEngine> &
+6ab9e6237032373e0652	at::DeprecatedTypeProperties::operator TensorOptions	TensorOptions () const	operator or destructor
+3bac1daecf2fcc8f8fe7	at::DeprecatedTypeProperties::operator!=	bool (const DeprecatedTypeProperties &) const	operator or destructor
+b090ce5c3bee11e013c1	at::DeprecatedTypeProperties::operator==	bool (const DeprecatedTypeProperties &) const	operator or destructor
+fcddf7476bda0b7210cd	at::DeprecatedTypeProperties::unsafeStorageFromTH	Storage (void *, bool) const	unsupported type: Storage
+767a924b752e19a93826	at::DeprecatedTypeProperties::unsafeTensorFromTH	Tensor (void *, bool) const	unsupported type: void *
+e47f921653bce7d50d96	at::DeprecatedTypePropertiesDeleter::operator()	void (DeprecatedTypeProperties *)	operator or destructor
+32d4c32ce56adc62ef7e	at::DeprecatedTypePropertiesRegistry::DeprecatedTypePropertiesRegistry	void ()	no Ruby object for at::DeprecatedTypePropertiesRegistry
+b95d58305013ef24141d	at::DeprecatedTypePropertiesRegistry::getDeprecatedTypeProperties	DeprecatedTypeProperties &(Backend, ScalarType) const	no Ruby object for at::DeprecatedTypePropertiesRegistry
+3b4786ad6f963eda1997	at::Dimname::fromSymbol	Dimname (Symbol)	no Ruby object for at::Dimname
+be4adf5bdbf023aa7579	at::Dimname::isBasic	bool () const	no Ruby object for at::Dimname
+67c2829b1de16e28e183	at::Dimname::isValidName	bool (const std::string &)	no Ruby object for at::Dimname
+54c1cd62e23e6a44f038	at::Dimname::isWildcard	bool () const	no Ruby object for at::Dimname
+cf0d6382afd6c7391fa9	at::Dimname::matches	bool (Dimname) const	no Ruby object for at::Dimname
+2c889852f826b75818fe	at::Dimname::symbol	Symbol () const	no Ruby object for at::Dimname
+68f1a26198b89c04cbab	at::Dimname::type	NameType () const	no Ruby object for at::Dimname
+ee1b4ddc6114dad9df47	at::Dimname::unify	std::optional<Dimname> (Dimname) const	no Ruby object for at::Dimname
+0bd0adb2be3eb48670ed	at::Dimname::wildcard	Dimname ()	no Ruby object for at::Dimname
+f9bc6de3547f0a34855a	at::DisableRecordFunctionGuard::DisableRecordFunctionGuard	void ()	no Ruby object for at::DisableRecordFunctionGuard
+68131043c122c8e87eeb	at::DisableRecordFunctionGuard::~DisableRecordFunctionGuard	void () noexcept	operator or destructor
+5c4825519a5ce144c392	at::Generator::Generator	void ()	no Ruby object for at::Generator
+9a921c63a674ac88f7e9	at::Generator::Generator	void () noexcept	no Ruby object for at::Generator
+a409f9fdb70035ce88a1	at::Generator::Generator	void (c10::intrusive_ptr<c10::GeneratorImpl>)	no Ruby object for at::Generator
+8a5400936937691b90fc	at::Generator::get	T *() const	template without a fixed list of specializations
+c5d4b4daee1206ae3ccb	at::Generator::getIntrusivePtr	const c10::intrusive_ptr<c10::GeneratorImpl> &() const	no Ruby object for at::Generator
+75bb4c2b9ff2df578655	at::Generator::graphsafe_get_state	Generator () const	no Ruby object for at::Generator
+9bde6b103838d6128b3b	at::Generator::graphsafe_set_state	void (const Generator &)	no Ruby object for at::Generator
+b3581987e668ec2d5b00	at::Generator::key_set	DispatchKeySet () const	no Ruby object for at::Generator
+7254221a5a41474bf0d6	at::Generator::mutex	std::mutex &()	no Ruby object for at::Generator
+7c640a0fc7ebdc822741	at::Generator::operator!=	bool (const Generator &) const	operator or destructor
+9ea7f2313c78303a2d4d	at::Generator::pyobj	PyObject *() const noexcept	no Ruby object for at::Generator
+350ee23270e4db4236b4	at::Generator::set_pyobj	void (PyObject *) const noexcept	no Ruby object for at::Generator
+79186d9f5c07d96b09f5	at::Generator::unsafeGetGeneratorImpl	c10::GeneratorImpl *() const	no Ruby object for at::Generator
+282692a1516a3bd772f9	at::Generator::unsafeReleaseGeneratorImpl	c10::GeneratorImpl *()	no Ruby object for at::Generator
+bd405dde17705594dbed	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<T, N, PtrTraits, index_t>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+158fdb24bb78e4a28376	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<T, N, PtrTraits, index_t>	void (PtrType, const source_index_t *, const source_index_t *)	template without a fixed list of specializations
+8f6a49c4f2352d0197d1	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, , type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+4d27378b7cccba278873	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, , type-parameter-0-2>	void (PtrType, const source_index_t *, const source_index_t *)	template without a fixed list of specializations
+899d4dcb3a26c87bbb69	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+d58fb4271dcd428ef996	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const source_index_t *, const source_index_t *)	template without a fixed list of specializations
+6edb9cde01cdec1d4f3e	at::GenericPackedTensorAccessor::operator[]	T &(index_t)	template without a fixed list of specializations
+30b7bdfc63e547c386a7	at::GenericPackedTensorAccessor::operator[]	TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t)	template without a fixed list of specializations
+06a0effd08e68f755bfd	at::GenericPackedTensorAccessor::operator[]	const T &(index_t) const	template without a fixed list of specializations
+aded1a19663b730ea513	at::GenericPackedTensorAccessor::operator[]	const TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t) const	template without a fixed list of specializations
+8bebba4fe92b45716f85	at::GenericPackedTensorAccessor::transpose	GenericPackedTensorAccessor<T, 1, PtrTraits, index_t> (index_t, index_t) const	template without a fixed list of specializations
+217fa9b8e3441bdd1d47	at::GenericPackedTensorAccessor::transpose	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> (index_t, index_t) const	template without a fixed list of specializations
+d9ffb047bf855daf3706	at::GenericPackedTensorAccessorBase::GenericPackedTensorAccessorBase<T, N, PtrTraits, index_t>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+154530be3fe3e0b42d01	at::GenericPackedTensorAccessorBase::GenericPackedTensorAccessorBase<T, N, PtrTraits, index_t>	void (PtrType, const source_index_t *, const source_index_t *)	template without a fixed list of specializations
+3336e7c50f3a8bdf29fd	at::GenericPackedTensorAccessorBase::data	PtrType ()	template without a fixed list of specializations
+d69d3b3519482c763498	at::GenericPackedTensorAccessorBase::data	const PtrType () const	template without a fixed list of specializations
+d245299b75b1ef37f364	at::GenericPackedTensorAccessorBase::size	index_t (index_t) const	template without a fixed list of specializations
+62c4e2d0c18a77654e89	at::GenericPackedTensorAccessorBase::stride	index_t (index_t) const	template without a fixed list of specializations
+d0a64d45a54e145feeb1	at::GetGeneratorForPrivateuse1	at::Generator (c10::DeviceIndex)	unsupported type: at::Generator
+3bc41546afcb7134949a	at::GetGeneratorPrivate	std::optional<GeneratorFuncType> &()	unsupported type: std::optional<GeneratorFuncType> &
+1db6d315efec5a0a03a8	at::InferExpandGeometryResult::InferExpandGeometryResult<Container>	void (IntArrayRef, size_t)	template without a fixed list of specializations
+c430c90358cc9ed4a92a	at::InferExpandGeometryResult::InferExpandGeometryResult<Container>	void (size_t)	template without a fixed list of specializations
+87cda4ae662e21a72529	at::IterArgs::apply	F &()	template without a fixed list of specializations
+ce32b8e529b8478aafac	at::IterArgs::apply	F &(T &&, Args &&...)	template without a fixed list of specializations
+fc67047ebf1bcb013ca7	at::IterArgs::operator()	void (at::ArrayRef<T>)	template without a fixed list of specializations
+a36d4baefbf29685bb5e	at::IterArgs::operator()	void (c10::IListRef<T>)	template without a fixed list of specializations
+be783301bad46a10eeab	at::IterArgs::operator()	void (const std::vector<T> &)	template without a fixed list of specializations
+9061481089bc5d1cd9d3	at::IterArgs::operator()	void (const torch::List<T> &)	template without a fixed list of specializations
+335d72601bf536700640	at::IterArgs::short_circuit	bool () const	template without a fixed list of specializations
+85947e6c1c38b02820a8	at::NamedTensorMeta::NamedTensorMeta	void (HAS_NON_WILDCARD, DimnameList)	no Ruby object for at::NamedTensorMeta
+51b0848defb88a90a49c	at::NamedTensorMeta::NamedTensorMeta	void (HAS_NON_WILDCARD, std::vector<Dimname> &&)	no Ruby object for at::NamedTensorMeta
+1ccc6444288581050c70	at::NamedTensorMeta::check_invariants	void () const	no Ruby object for at::NamedTensorMeta
+522e1b44fadfc59fe1f0	at::NamedTensorMeta::clone	std::unique_ptr<c10::NamedTensorMetaInterface> () const	no Ruby object for at::NamedTensorMeta
+cf90b9f055c6b9bd0086	at::NamedTensorMeta::names	DimnameList () const	no Ruby object for at::NamedTensorMeta
+8062d49b3c09cbaa8cce	at::NamedTensorMeta::set_names	void (HAS_NON_WILDCARD, DimnameList)	no Ruby object for at::NamedTensorMeta
+000e8fcf7b23670278c8	at::NamedTensorMeta::set_names	void (HAS_NON_WILDCARD, std::vector<Dimname> &&)	no Ruby object for at::NamedTensorMeta
+5ef87cd2de8515b29fee	at::NamedTensorMeta::slow_dim	int64_t () const	no Ruby object for at::NamedTensorMeta
+cb2bc07a982ce7dfcb29	at::NoNamesGuard::NoNamesGuard	void ()	no Ruby object for at::NoNamesGuard
+af1f7d11ec2102124e55	at::NoNamesGuard::reset	void ()	no Ruby object for at::NoNamesGuard
+873b71bb41dbc13ed3b7	at::NoNamesGuard::~NoNamesGuard	void ()	operator or destructor
+44302e4b30027dece9bf	at::NoTF32Guard::NoTF32Guard	void ()	no Ruby object for at::NoTF32Guard
+627fc7d1b2172dfd9708	at::NoTF32Guard::should_disable_tf32	bool ()	no Ruby object for at::NoTF32Guard
+3b19066b82fdca811a73	at::NoTF32Guard::~NoTF32Guard	void ()	operator or destructor
+b5f5b466d5d63fc5aaa4	at::ObserverContext::~ObserverContext	void ()	operator or destructor
+e6dc23410d864b7917d8	at::OperandInfo::OperandInfo	void (OperandInfo &&) noexcept	unsupported type: OperandInfo &&
+59d3ac2d523d1c56f16f	at::OperandInfo::OperandInfo	void (c10::MaybeOwned<TensorBase> &&)	unsupported type: c10::MaybeOwned<TensorBase> &&
+8f715a3975d3f4becce8	at::OperandInfo::OperandInfo	void (const OperandInfo &) noexcept(false)	unsupported type: const OperandInfo &) noexcept(false
+070cb7fd33f2c4c2a8d5	at::OperandInfo::exchange_tensor	void (c10::MaybeOwned<TensorBase> &&)	unsupported type: c10::MaybeOwned<TensorBase> &&
+db589143c50d27fc9d87	at::OperandInfo::operator=	OperandInfo &(OperandInfo &&) noexcept	operator or destructor
+40cb4bfd24883b5384bb	at::OperandInfo::operator=	OperandInfo &(const OperandInfo &)	operator or destructor
+e6d8721c686b2dece8f2	at::OperandInfo::tensor	void (c10::MaybeOwned<TensorBase> &&)	unsupported type: c10::MaybeOwned<TensorBase> &&
+fc4ac13a9cec16d04c2f	at::OperandInfo::~OperandInfo	void () noexcept	operator or destructor
+444d317e43cee6e74acc	at::OptionalTensorRef::OptionalTensorRef	void ()	no Ruby object for at::OptionalTensorRef
+41607de4e02183b988f5	at::OptionalTensorRef::OptionalTensorRef	void (OptionalTensorRef &&)	no Ruby object for at::OptionalTensorRef
+71cbe0a22a4ca0880b21	at::OptionalTensorRef::OptionalTensorRef	void (const OptionalTensorRef &)	no Ruby object for at::OptionalTensorRef
+13cfdf7c1f77d2a040fd	at::OptionalTensorRef::OptionalTensorRef	void (const TensorBase &)	no Ruby object for at::OptionalTensorRef
+93c0e5e7f58784aa5294	at::OptionalTensorRef::getTensorRef	const Tensor &() const &	no Ruby object for at::OptionalTensorRef
+91f83c8df3f71349436f	at::OptionalTensorRef::has_value	bool () const	no Ruby object for at::OptionalTensorRef
+c8a86ca19e44f8c27350	at::OptionalTensorRef::operator bool	bool () const	operator or destructor
+e133db51ae651c814558	at::OptionalTensorRef::operator*	const Tensor &() const &	operator or destructor
+3415b55b73997feb2867	at::OptionalTensorRef::operator->	const Tensor *() const &	operator or destructor
+f9e2a730cb00db41cf8a	at::OptionalTensorRef::operator=	OptionalTensorRef &(OptionalTensorRef)	operator or destructor
+39a72ac0242b3ffe961a	at::OptionalTensorRef::~OptionalTensorRef	void ()	operator or destructor
+c2836f641f96827045cb	at::Quantizer::Quantizer	void (ScalarType)	no Ruby object for at::Quantizer
+8227ee6431789fa25576	at::Quantizer::dequantize	Tensor (const Tensor &)	no Ruby object for at::Quantizer
+093017dd17a77af3491d	at::Quantizer::dequantize_out	Tensor &(Tensor &, const Tensor &)	no Ruby object for at::Quantizer
+f3245b8d2341c86bf912	at::Quantizer::equalTo	bool (QuantizerPtr) const	no Ruby object for at::Quantizer
+53e6f17b96d44363b9ac	at::Quantizer::intrusive_from_this	QuantizerPtr ()	no Ruby object for at::Quantizer
+103878a0601e3064dcb4	at::Quantizer::qscheme	QScheme () const	no Ruby object for at::Quantizer
+64dca3e16549f3e95c90	at::Quantizer::quantize	Tensor (const Tensor &)	no Ruby object for at::Quantizer
+d48855000b5a1189e2f5	at::Quantizer::scalar_type	ScalarType () const	no Ruby object for at::Quantizer
+5a83e6ae830efa3f430f	at::Quantizer::~Quantizer	void () noexcept	operator or destructor
+7e20973420124cf4fff7	at::ROCmBackwardPassGuard::ROCmBackwardPassGuard	void ()	no Ruby object for at::ROCmBackwardPassGuard
+c3aaf0be5137558eff99	at::ROCmBackwardPassGuard::is_backward_pass	bool ()	no Ruby object for at::ROCmBackwardPassGuard
+2b4144dc714ca514bd07	at::ROCmBackwardPassGuard::~ROCmBackwardPassGuard	void ()	operator or destructor
+525f867acf38ec98e672	at::Range::Range	void (int64_t, int64_t)	no Ruby object for at::Range
+a90ce376e7b0a775d1c1	at::Range::operator/	Range (int64_t)	operator or destructor
+3f7b7ad7a6a630dbcd3a	at::Range::size	int64_t () const	no Ruby object for at::Range
+72631d5c49ba951c7519	at::RecordFunction::RecordFunction	void (RecordScope)	no Ruby object for at::RecordFunction
+57238b7474d8b55a06cc	at::RecordFunction::RecordFunction	void (StepCallbacks &&)	no Ruby object for at::RecordFunction
+04a537863fb41192d362	at::RecordFunction::_setAsync	void ()	no Ruby object for at::RecordFunction
+f91b5e281b4e5e6dad57	at::RecordFunction::_setStaticRuntimeOutVariant	void ()	no Ruby object for at::RecordFunction
+acb783d0f7c49fec277f	at::RecordFunction::before	void (F, c10::ArrayRef<const c10::IValue>, const std::unordered_map<std::string, IValue> *, int64_t)	template without a fixed list of specializations
+de1092cd3230afb27456	at::RecordFunction::before	void (F, c10::ArrayRef<const c10::IValue>, int64_t)	template without a fixed list of specializations
+7a93e2b00a0f4beda66d	at::RecordFunction::before	void (F, const std::unordered_map<std::string, IValue> *, int64_t)	template without a fixed list of specializations
+085e9c2726d22903caed	at::RecordFunction::before	void (F, const std::vector<IValue> *, const std::unordered_map<std::string, IValue> *, int64_t)	template without a fixed list of specializations
+d2cf6c2c7074867bbe3b	at::RecordFunction::before	void (F, const std::vector<IValue> *, int64_t)	template without a fixed list of specializations
+7e87c55dde8e9b6ee328	at::RecordFunction::before	void (const char *, int64_t)	no Ruby object for at::RecordFunction
+d93bdef6bfb33f03ec76	at::RecordFunction::before	void (schema_ref_t, int64_t)	no Ruby object for at::RecordFunction
+7561c3aafb3be14d7d1c	at::RecordFunction::before	void (std::string, int64_t)	no Ruby object for at::RecordFunction
+a062ebcb676e319e2f35	at::RecordFunction::currentThreadId	uint64_t ()	no Ruby object for at::RecordFunction
+84b947d71e7c653818be	at::RecordFunction::debugHandle	int64_t () const	no Ruby object for at::RecordFunction
+7d1dd310f57f4e7c86a5	at::RecordFunction::end	void ()	no Ruby object for at::RecordFunction
+0cfde3bf6bf49fba604f	at::RecordFunction::forwardThreadId	uint64_t () const	no Ruby object for at::RecordFunction
+9c4af94e7a1dca94b139	at::RecordFunction::getDefaultNodeId	int64_t ()	no Ruby object for at::RecordFunction
+eeca70a12f8e91457f07	at::RecordFunction::handle	RecordFunctionHandle () const	no Ruby object for at::RecordFunction
+8aaf45ce0f485b36d112	at::RecordFunction::inputs	c10::ArrayRef<const IValue> () const	no Ruby object for at::RecordFunction
+600ecbac95d425ec815f	at::RecordFunction::invalidateInputs	void ()	no Ruby object for at::RecordFunction
+398ab62b9a72482ec7f4	at::RecordFunction::isActive	bool () const	no Ruby object for at::RecordFunction
+b40a6c782f172a92ed9d	at::RecordFunction::isAsync	bool () const	no Ruby object for at::RecordFunction
+49a3ebfcd85200112fd5	at::RecordFunction::isNcclMeta	bool () const	no Ruby object for at::RecordFunction
+7a004f69cc13822f5829	at::RecordFunction::isStaticRuntimeOutVariant	bool () const	no Ruby object for at::RecordFunction
+08d20fcf088e87c0b58e	at::RecordFunction::kwinputs	std::unordered_map<std::string, IValue> () const	no Ruby object for at::RecordFunction
+f27b7df1ec0fd16c492c	at::RecordFunction::name	const char *() const	no Ruby object for at::RecordFunction
+81bd1ea52855dcdf5af4	at::RecordFunction::needsInputs	bool () const	no Ruby object for at::RecordFunction
+7a441f06b376ab4ae3d9	at::RecordFunction::needsOutputs	bool () const	no Ruby object for at::RecordFunction
+f31587b665d152529b04	at::RecordFunction::num_inputs	size_t () const	no Ruby object for at::RecordFunction
+8d4ff0a45d398e50c1ef	at::RecordFunction::num_outputs	size_t () const	no Ruby object for at::RecordFunction
+66ea760a0db60e7ed758	at::RecordFunction::operator_name	std::optional<OperatorName> () const	operator or destructor
+5b2edfcb8038441f9b02	at::RecordFunction::operator_schema	std::optional<FunctionSchema> () const	operator or destructor
+3556e1e13d7aae490253	at::RecordFunction::outputs	const std::vector<c10::IValue> &() const	no Ruby object for at::RecordFunction
+7fcad08523a78927cb46	at::RecordFunction::overload_name	const char *() const	no Ruby object for at::RecordFunction
+0557effe0630a1152761	at::RecordFunction::scope	RecordScope () const	no Ruby object for at::RecordFunction
+42bb8e11c52fa26c7070	at::RecordFunction::seqNr	int64_t () const	no Ruby object for at::RecordFunction
+0e9f8c1f1f17ea5a1490	at::RecordFunction::setDebugHandle	void (int64_t)	no Ruby object for at::RecordFunction
+26650f6b259bd0c58f52	at::RecordFunction::setDefaultNodeId	void (int64_t)	no Ruby object for at::RecordFunction
+76bd9ab5e5997be54f08	at::RecordFunction::setForwardThreadId	void (uint64_t)	no Ruby object for at::RecordFunction
+dbe673169c62d6ac1eb3	at::RecordFunction::setHandle	void (RecordFunctionHandle)	no Ruby object for at::RecordFunction
+81ac9630039e617411c5	at::RecordFunction::setOutputs	void (c10::ArrayRef<c10::IValue>)	no Ruby object for at::RecordFunction
+accf99cf2e23f15685be	at::RecordFunction::setOutputs	void (std::vector<c10::IValue> &&)	no Ruby object for at::RecordFunction
+9e86b60ddebaafca58c1	at::RecordFunction::threadId	uint64_t () const	no Ruby object for at::RecordFunction
+3fab97115f19da920214	at::RecordFunction::~RecordFunction	void ()	operator or destructor
+1e3c68c13e762d2a190d	at::RecordFunctionCallback::RecordFunctionCallback	void (StartCallback, EndCallback)	no Ruby object for at::RecordFunctionCallback
+8d45032a21a93a3a7cdf	at::RecordFunctionCallback::checkScope	bool (RecordScope) const	no Ruby object for at::RecordFunctionCallback
+57c7cc1d40c7bdd77cc4	at::RecordFunctionCallback::end	EndCallback () const	no Ruby object for at::RecordFunctionCallback
+9a67d76195be38b2b9b8	at::RecordFunctionCallback::needsIds	RecordFunctionCallback &(bool)	no Ruby object for at::RecordFunctionCallback
+2074c46e3e96e67521bc	at::RecordFunctionCallback::needsIds	bool () const	no Ruby object for at::RecordFunctionCallback
+12ed93e9e208416e40ab	at::RecordFunctionCallback::needsInputs	RecordFunctionCallback &(bool)	no Ruby object for at::RecordFunctionCallback
+2ab1e2d2ae4fa4be3043	at::RecordFunctionCallback::needsInputs	bool () const	no Ruby object for at::RecordFunctionCallback
+b52e71e42b52d3303a73	at::RecordFunctionCallback::needsOutputs	RecordFunctionCallback &(bool)	no Ruby object for at::RecordFunctionCallback
+2639321a428b03efdb4d	at::RecordFunctionCallback::needsOutputs	bool () const	no Ruby object for at::RecordFunctionCallback
+a0679e96dc33db2e9936	at::RecordFunctionCallback::samplingProb	RecordFunctionCallback &(double)	no Ruby object for at::RecordFunctionCallback
+c91701f1a47f5b44563e	at::RecordFunctionCallback::samplingProb	double () const	no Ruby object for at::RecordFunctionCallback
+e09d99b77a65a60538bf	at::RecordFunctionCallback::scopes	RecordFunctionCallback &(const std::unordered_set<RecordScope, std::hash<RecordScope>> &)	no Ruby object for at::RecordFunctionCallback
+6b400b46753db22af687	at::RecordFunctionCallback::start	StartCallback () const	no Ruby object for at::RecordFunctionCallback
+ce90e0619e7e037f22ce	at::RecordFunctionCallbacksEntry::RecordFunctionCallbacksEntry	void (RecordFunctionCallback, CallbackHandle)	no Ruby object for at::RecordFunctionCallbacksEntry
+b9c611992b412d5232f0	at::RecordFunctionGuard::RecordFunctionGuard	void (bool)	no Ruby object for at::RecordFunctionGuard
+9d5804ecde7eef2b9d03	at::RecordFunctionGuard::~RecordFunctionGuard	void () noexcept	operator or destructor
+5954b984f7f36494d416	at::SavedTensorDefaultHooks::get_disabled_error_message	const std::optional<std::string> &()	unsupported type: const std::optional<std::string> &
+e17f327d63c98f92c123	at::SavedTensorDefaultHooks::get_hooks	std::optional<std::pair<c10::SafePyObject, c10::SafePyObject>> (bool)	unsupported type: std::optional<std::pair<c10::SafePyObject, c10::SafePyObject>>
+66c09264c560de5f298b	at::SavedTensorDefaultHooks::get_tls_state	const impl::SavedTensorDefaultHooksTLS &()	unsupported type: const impl::SavedTensorDefaultHooksTLS &
+55893fc5ac73d3d630ee	at::SavedTensorDefaultHooks::pop_hooks	std::pair<c10::SafePyObject, c10::SafePyObject> ()	unsupported type: std::pair<c10::SafePyObject, c10::SafePyObject>
+8295dde1b5c155b26315	at::SavedTensorDefaultHooks::push_hooks	void (c10::SafePyObject, c10::SafePyObject)	unsupported type: c10::SafePyObject
+5da624f9e07517eb74e6	at::SavedTensorDefaultHooks::set_tls_state	void (const impl::SavedTensorDefaultHooksTLS &)	unsupported type: const impl::SavedTensorDefaultHooksTLS &
+83b44fd9f16c08dc340a	at::SplitUntil32Bit::SplitUntil32Bit	void (const TensorIteratorBase &)	no Ruby object for at::SplitUntil32Bit
+6b40ef79d425974820d5	at::SplitUntil32Bit::begin	iterator () const	no Ruby object for at::SplitUntil32Bit
+1b6ded4ec3795f243110	at::SplitUntil32Bit::end	iterator () const	no Ruby object for at::SplitUntil32Bit
+724ef36a64c3c38efdb6	at::SplitUntil32Bit::iterator::iterator	void ()	no Ruby object for at::SplitUntil32Bit::iterator
+041706c042b567adbe4b	at::SplitUntil32Bit::iterator::iterator	void (const TensorIteratorBase &)	no Ruby object for at::SplitUntil32Bit::iterator
+f829ff04065aa8babd42	at::SplitUntil32Bit::iterator::iterator	void (iterator &&)	no Ruby object for at::SplitUntil32Bit::iterator
+bc15b462828a975a6c60	at::SplitUntil32Bit::iterator::operator!=	bool (const iterator &) const	operator or destructor
+85b8586e0ef341bc834b	at::SplitUntil32Bit::iterator::operator*	TensorIterator &() const	operator or destructor
+d07a309797cf38fa2cfd	at::SplitUntil32Bit::iterator::operator++	iterator &()	operator or destructor
+de445e2b3692bddef1e2	at::SplitUntil32Bit::iterator::operator=	iterator &(iterator &&)	operator or destructor
+b3bdea6a742ca1a5b7a5	at::SplitUntil32Bit::iterator::operator==	bool (const iterator &) const	operator or destructor
+4f19391387fc96355a0d	at::SplitUntil32Bit::iterator::~iterator	void ()	operator or destructor
+bdda1c525b54394b19f6	at::StepCallbacks::StepCallbacks	void ()	no Ruby object for at::StepCallbacks
+f0e5e4786c1ca951f9f9	at::StepCallbacks::StepCallbacks	void (uint64_t, RecordScope)	no Ruby object for at::StepCallbacks
+f26f7f2adc0b8fb30ad0	at::StepCallbacks::empty	bool () const	no Ruby object for at::StepCallbacks
+ea48b9dcd4447898f462	at::StringView::StringView	void ()	no Ruby object for at::StringView
+96e30b5fdde6f5f82fd5	at::StringView::StringView	void (const char *)	no Ruby object for at::StringView
+b33c9673938271e4dfca	at::StringView::StringView	void (std::string)	no Ruby object for at::StringView
+4a3e5707598c0aeaa977	at::StringView::str	const char *() const	no Ruby object for at::StringView
+911daa92435e48a63ccc	at::Tensor::_backward	void (TensorList, const std::optional<Tensor> &, std::optional<bool>, bool) const	unsupported type: std::optional<bool>
+6c25f41b1262721a6da3	at::Tensor::data	T *() const	template without a fixed list of specializations
+a79134252fc5a0951069	at::Tensor::m	decltype(auto) (F, Args &&...) const	template without a fixed list of specializations
+ad926220ce9f65b7aab2	at::Tensor::operator&=	Tensor &(const Tensor &)	operator or destructor
+dc4d2cb5156df6dc73e9	at::Tensor::operator*=	Tensor &(const Scalar &)	operator or destructor
+0575e07b34aee6a9e92c	at::Tensor::operator*=	Tensor &(const Tensor &)	operator or destructor
+cc62009ed6029d100ba0	at::Tensor::operator+=	Tensor &(const Scalar &)	operator or destructor
+d2818139cdeae8736134	at::Tensor::operator+=	Tensor &(const Tensor &)	operator or destructor
+6f5d04198c0a33671ac8	at::Tensor::operator-=	Tensor &(const Scalar &)	operator or destructor
+3ad04750e8d25808d75c	at::Tensor::operator-=	Tensor &(const Tensor &)	operator or destructor
+cfd298f4113e71c7c504	at::Tensor::operator/=	Tensor &(const Scalar &)	operator or destructor
+13120425e559f88e5452	at::Tensor::operator/=	Tensor &(const Tensor &)	operator or destructor
+682e3f2e14753977a375	at::Tensor::operator=	Tensor &(Tensor &&) & noexcept	operator or destructor
+e0a4ae3003954b7e553c	at::Tensor::operator=	Tensor &(Tensor &&) &&	operator or destructor
+b1b79231d36a14c76ba7	at::Tensor::operator=	Tensor &(TensorBase &&) & noexcept	operator or destructor
+a9c75ca5c171556584c2	at::Tensor::operator=	Tensor &(const Scalar &) &&	operator or destructor
+afe553c3abb92de84e4c	at::Tensor::operator=	Tensor &(const Tensor &) & noexcept	operator or destructor
+e871f4a971b15ce33c58	at::Tensor::operator=	Tensor &(const Tensor &) &&	operator or destructor
+fdfe713b942c43a32b67	at::Tensor::operator=	Tensor &(const TensorBase &) & noexcept	operator or destructor
+c157ddbb5d5ce2ae37b3	at::Tensor::operator^=	Tensor &(const Tensor &)	operator or destructor
+a6f795dfe060addcb6d1	at::Tensor::operator|=	Tensor &(const Tensor &)	operator or destructor
+75ed8301f8d639929298	at::Tensor::packed_accessor	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> () &&	template without a fixed list of specializations
+8830d20755a0803f9ab6	at::Tensor::packed_accessor	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> () const &	template without a fixed list of specializations
+44c019782e8566c1c99d	at::Tensor::wrap_tensor_impl	Tensor (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	unsupported type: c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>
+1a02e6486279332a5e55	at::TensorAccessor::TensorAccessor<T, N, PtrTraits, index_t>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+fca03715322674a81301	at::TensorAccessor::TensorAccessor<type-parameter-0-0, 1, , type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+d0afeb2bd1c78ae63611	at::TensorAccessor::TensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+bafa8c3b20bf64956da2	at::TensorAccessor::operator[]	T &(index_t)	template without a fixed list of specializations
+f3c6a2592ed5a6429f55	at::TensorAccessor::operator[]	TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t)	template without a fixed list of specializations
+ad65c05ba2e296b6f77b	at::TensorAccessor::operator[]	const T &(index_t) const	template without a fixed list of specializations
+49408c0062e0f00ffc03	at::TensorAccessor::operator[]	const TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t) const	template without a fixed list of specializations
+8a6d978d5babbd2ecc5e	at::TensorAccessorBase::TensorAccessorBase<T, N, PtrTraits, index_t>	void (PtrType, const index_t *, const index_t *)	template without a fixed list of specializations
+cc716093626db57a5e80	at::TensorAccessorBase::data	PtrType ()	template without a fixed list of specializations
+1260627c52c43354da95	at::TensorAccessorBase::data	const PtrType () const	template without a fixed list of specializations
+1418c4ac7acf070df120	at::TensorAccessorBase::size	index_t (index_t) const	template without a fixed list of specializations
+c51c67ec4491bf13a82f	at::TensorAccessorBase::sizes	IntArrayRef () const	template without a fixed list of specializations
+d68632018765baed5459	at::TensorAccessorBase::stride	index_t (index_t) const	template without a fixed list of specializations
+2e29ec9f215ff4d5db60	at::TensorAccessorBase::strides	IntArrayRef () const	template without a fixed list of specializations
+ec576dc9fbdfdc036e2f	at::TensorArg::TensorArg	void (const Tensor &, const char *, int)	no Ruby object for at::TensorArg
+88da475ea4c09e0f687a	at::TensorArg::operator*	const Tensor &() const	operator or destructor
+defcf44444ea8fd89e62	at::TensorArg::operator->	const Tensor *() const	operator or destructor
+81362da968bc6acfd815	at::TensorBase::TensorBase	void () noexcept	needs a dedicated adapter
+a21d3435d9ac750dab9e	at::TensorBase::TensorBase	void (TensorBase &&) noexcept	unsupported type: TensorBase &&
+11442b2f5393eb4d2480	at::TensorBase::TensorBase	void (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	unsupported type: c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>
+433a9cf51133a7adb47c	at::TensorBase::TensorBase	void (const TensorBase &) noexcept(false)	unsupported type: const TensorBase &) noexcept(false
+2554732c1ab05effd999	at::TensorBase::accessor	TensorAccessor<T, N> () &&	template without a fixed list of specializations
+a786b296393ea645e8e7	at::TensorBase::accessor	TensorAccessor<T, N> () const &	template without a fixed list of specializations
+2ce46911ed4d0fa6f169	at::TensorBase::expect_contiguous	c10::MaybeOwned<TensorBase> (MemoryFormat) const &	unsupported type: c10::MaybeOwned<TensorBase>
+4d3a235369081c1547d3	at::TensorBase::generic_packed_accessor	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> () const &	template without a fixed list of specializations
+455cf65134d8eef04df0	at::TensorBase::generic_packed_accessor	GenericPackedTensorAccessor<T, N> () &&	template without a fixed list of specializations
+e5801bb1ec42d954f769	at::TensorBase::getIntrusivePtr	const c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl> &() const	unsupported type: const c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl> &
+1d0694edbd19b5d45b7d	at::TensorBase::get_named_tensor_meta	NamedTensorMeta *()	unsupported type: NamedTensorMeta *
+817532da2e757afd4a66	at::TensorBase::get_named_tensor_meta	const NamedTensorMeta *() const	unsupported type: const NamedTensorMeta *
+f72424b987d231e087eb	at::TensorBase::grad_fn	const std::shared_ptr<torch::autograd::Node> &() const	unsupported type: const std::shared_ptr<torch::autograd::Node> &
+530e2530f3de19a74656	at::TensorBase::key_set	DispatchKeySet () const	unsupported type: DispatchKeySet
+95b8344eb72f2871b000	at::TensorBase::name	const std::string &() const	unsupported type: const std::string &
+3f3c39f96882c859fd3f	at::TensorBase::names	DimnameList () const	unsupported type: DimnameList
+2b2e944cb7bc8c027fcd	at::TensorBase::operator=	TensorBase &(TensorBase &&) & noexcept	operator or destructor
+86d33f4541015ad65056	at::TensorBase::operator=	TensorBase &(const TensorBase &) &	operator or destructor
+6cdbccb52b5e92195027	at::TensorBase::opt_names	std::optional<DimnameList> () const	unsupported type: std::optional<DimnameList>
+cec63eaee4c4f06e3388	at::TensorBase::packed_accessor32	PackedTensorAccessor32<T, N, PtrTraits> () &&	template without a fixed list of specializations
+5fb456de2d57cbb28001	at::TensorBase::packed_accessor32	PackedTensorAccessor32<T, N, PtrTraits> () const &	template without a fixed list of specializations
+412388fa458325ebdb9e	at::TensorBase::packed_accessor64	PackedTensorAccessor64<T, N, PtrTraits> () &&	template without a fixed list of specializations
+b5701c51832bee987ab9	at::TensorBase::packed_accessor64	PackedTensorAccessor64<T, N, PtrTraits> () const &	template without a fixed list of specializations
+430fdf510df3dae0c29d	at::TensorBase::quantizer	QuantizerPtr () const	unsupported type: QuantizerPtr
+583e08f2b1fb0055b171	at::TensorBase::suggest_memory_format	at::MemoryFormat (bool) const	unsupported type: at::MemoryFormat
+492387a608d4da866abc	at::TensorBase::unsafeGetTensorImpl	TensorImpl *() const	unsupported type: TensorImpl *
+233b40feb5d6bf5c5665	at::TensorBase::unsafeReleaseIntrusivePtr	c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl> ()	unsupported type: c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>
+58a4dc2d76e467045e52	at::TensorBase::unsafeReleaseTensorImpl	TensorImpl *()	unsupported type: TensorImpl *
+02ca68d5282d2db6c7db	at::TensorBase::unsafe_borrow_t::unsafe_borrow_t	void ()	no Ruby object for at::TensorBase::unsafe_borrow_t
+7f96350d390defa10f10	at::TensorBase::wrap_tensor_impl	TensorBase (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	unsupported type: c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>
+1d1d75dd58f17d47b80a	at::TensorBase::~TensorBase	void () noexcept	operator or destructor
+93ed45532aae16d868ea	at::TensorGeometryArg::TensorGeometryArg	void (TensorArg)	no Ruby object for at::TensorGeometryArg
+28257d8222717a5e2d83	at::TensorGeometryArg::TensorGeometryArg	void (TensorGeometry, const char *, int)	no Ruby object for at::TensorGeometryArg
+36c3c374da2bb715ee52	at::TensorGeometryArg::operator*	const TensorGeometry &() const	operator or destructor
+c8fca1c0e4c821f552e0	at::TensorGeometryArg::operator->	const TensorGeometry *() const	operator or destructor
+500fdb8d0cddf9634fd3	at::TensorIterator::set_output_raw_strided	void (int64_t, IntArrayRef, IntArrayRef, TensorOptions, DimnameList)	unsupported type: DimnameList
+157d11a84459fe03eb3f	at::TensorIteratorBase::_unsafe_set_arg_data	void (const int64_t, void *)	unsupported type: void *
+4771194749f10512438f	at::TensorIteratorBase::data_ptr	void *(int64_t) const	unsupported type: void *
+65126e2158189a8a9568	at::TensorIteratorBase::for_each	void (loop1d_t, int64_t)	template without a fixed list of specializations
+77bd6df96238d303fcb4	at::TensorIteratorBase::for_each	void (loop2d_t, int64_t)	unsupported type: loop2d_t
+6762c38b6844cc32ed59	at::TensorIteratorBase::foreach_reduced_elt	void (loop_subiter_t, bool)	unsupported type: loop_subiter_t
+db9f27837c4bfd72c5d2	at::TensorIteratorBase::get_base_ptrs	PtrVector () const	unsupported type: PtrVector
+c34d8f9e51cab4e730f3	at::TensorIteratorBase::get_dim_names	NameVector &()	unsupported type: NameVector &
+f0c8a75550257ca1afdf	at::TensorIteratorBase::get_dim_names	const NameVector &() const	unsupported type: const NameVector &
+3d339c2aaa0fdd4eddb2	at::TensorIteratorBase::original_scalar_value	T (int64_t)	template without a fixed list of specializations
+f1e7595f88496e8deaf7	at::TensorIteratorBase::parallel_reduce	void (loop2d_t)	unsupported type: loop2d_t
+d84e9c5d3a1ba9e38963	at::TensorIteratorBase::scalar_value	T (int64_t)	template without a fixed list of specializations
+3edb7c35c375fdb246e1	at::TensorIteratorBase::serial_for_each	void (loop1d_t, Range)	template without a fixed list of specializations
+aff48e893d6f9ed8b381	at::TensorIteratorBase::serial_for_each	void (loop2d_t, Range) const	unsupported type: loop2d_t
+2c1541a09b0c9067625b	at::TensorIteratorBase::set_output_raw_strided	void (int64_t, IntArrayRef, IntArrayRef, TensorOptions, DimnameList)	unsupported type: DimnameList
+44867ac5a59d92d5dc5a	at::TensorIteratorBase::split	std::unique_ptr<TensorIterator> (int)	unsupported type: std::unique_ptr<TensorIterator>
+f219482a1f8f46cf93e7	at::TensorIteratorBase::unsafe_replace_operand	void (int64_t, void *)	unsupported type: void *
+f77c59a4ab37050a7a86	at::TensorIteratorBase::with_32bit_indexing	SplitUntil32Bit () const	unsupported type: SplitUntil32Bit
+d358acce9de6d07b3476	at::TensorIteratorConfig::TensorIteratorConfig	void (TensorIteratorConfig &&)	unsupported type: TensorIteratorConfig &&
+8af244e7ef6fa3ab48fb	at::TensorIteratorConfig::operator=	TensorIteratorConfig &(TensorIteratorConfig &&)	operator or destructor
+1f2f978a490db90add77	at::TensorIteratorConfig::~TensorIteratorConfig	void ()	operator or destructor
+bd9d0e9deca31a09022d	at::TensorMaker::allocator	TensorMaker &(c10::Allocator *) noexcept	no Ruby object for at::TensorMaker
+3276a6636747cc56ae58	at::TensorMaker::context	TensorMaker &(void *, ContextDeleter) noexcept	no Ruby object for at::TensorMaker
+e886f000e9e31e5e2611	at::TensorMaker::deleter	TensorMaker &(std::function<void (void *)>) noexcept	no Ruby object for at::TensorMaker
+0134eb08b5f4769522b0	at::TensorMaker::make_tensor	Tensor ()	no Ruby object for at::TensorMaker
+305310cffdc58602d75e	at::TensorMaker::options	TensorMaker &(TensorOptions) noexcept	no Ruby object for at::TensorMaker
+92b8192125d6740bcbb5	at::TensorMaker::resizeable_storage	TensorMaker &() noexcept	no Ruby object for at::TensorMaker
+ae032d6d356d1c1efca5	at::TensorMaker::storage_offset	TensorMaker &(std::optional<int64_t>) noexcept	no Ruby object for at::TensorMaker
+a03485e0d640f534349d	at::TensorMaker::strides	TensorMaker &(OptionalIntArrayRef) noexcept	no Ruby object for at::TensorMaker
+79ddcf685a3dc002dbd4	at::TensorMaker::target_device	TensorMaker &(std::optional<Device>) noexcept	no Ruby object for at::TensorMaker
+c8193503b68d3b197367	at::TensorRef::TensorRef	void (TensorRef &&)	no Ruby object for at::TensorRef
+a46ddd326fd2a79e0e0c	at::TensorRef::TensorRef	void (const TensorBase &)	no Ruby object for at::TensorRef
+b1700d055c2a624393c4	at::TensorRef::TensorRef	void (const TensorRef &)	no Ruby object for at::TensorRef
+2ebc09c9652510b86dcf	at::TensorRef::operator*	const Tensor &() const &	operator or destructor
+0dae358e2baadb27fa59	at::TensorRef::operator=	TensorRef &(TensorRef &&)	operator or destructor
+e94e3206a4ff21fa610a	at::TensorRef::operator=	TensorRef &(const TensorRef &)	operator or destructor
+f52cd1aa599ff9a8951e	at::TensorRef::~TensorRef	void ()	operator or destructor
+aa87e71adf48dcf7af0a	at::ThreadLocalState::ThreadLocalState	void ()	no Ruby object for at::ThreadLocalState
+c2d27c9c7e697a05e6ab	at::ThreadLocalState::setThreadLocalState	void (const ThreadLocalState &)	no Ruby object for at::ThreadLocalState
+25db6fdb4cfcf49de6ae	at::ThreadLocalState::set_grad_mode	void (bool)	no Ruby object for at::ThreadLocalState
+ccef91826543e315ed1d	at::ThreadLocalState::set_multithreading_enabled	void (bool)	no Ruby object for at::ThreadLocalState
+87cab556f1a532f66613	at::ThreadLocalStateGuard::ThreadLocalStateGuard	void (const ThreadLocalState &)	no Ruby object for at::ThreadLocalStateGuard
+513807b4e19830fe900a	at::ThreadLocalStateGuard::~ThreadLocalStateGuard	void () noexcept	operator or destructor
+575f383c7ef579503fa1	at::_GeneratorRegister::_GeneratorRegister	void (const GeneratorFuncType &)	no Ruby object for at::_GeneratorRegister
+bfbf7214579756193791	at::_sum_to	Tensor (Tensor, const c10::ArrayRef<T>, bool)	template without a fixed list of specializations
+6c763eacfe7c64b18c90	at::accelerator::getAccelerator	std::optional<c10::DeviceType> (bool)	unsupported type: std::optional<c10::DeviceType>
+79f1a4fc4cddb3c3fc3a	at::accelerator::getCurrentStream	c10::Stream (c10::DeviceIndex)	unsupported type: c10::Stream
+1974d57b3531fcf0e125	at::accelerator::isAcceleratorExcluded	bool (c10::DeviceType, c10::DeviceType, T...)	template without a fixed list of specializations
+a7ee367a4632af52aa9d	at::accelerator::setCurrentStream	void (c10::Stream)	unsupported type: c10::Stream
+f14de49369eb2dfc5e29	at::addGlobalCallback	CallbackHandle (RecordFunctionCallback)	unsupported type: CallbackHandle
+378dfe5aa3193e820d20	at::addThreadLocalCallback	CallbackHandle (RecordFunctionCallback)	unsupported type: CallbackHandle
+285aaa708a4f3bdfe268	at::assert_no_internal_overlap	void (c10::TensorImpl *)	unsupported type: c10::TensorImpl *
+734025302d2fa0b19929	at::assert_no_overlap	void (c10::TensorImpl *, c10::TensorImpl *)	unsupported type: c10::TensorImpl *
+693ef1afd6f0c2e9ed5a	at::assert_no_partial_overlap	void (c10::TensorImpl *, c10::TensorImpl *)	unsupported type: c10::TensorImpl *
+78049beb578c3bbd16fe	at::borrow_from_optional_tensor	c10::MaybeOwned<TensorBase> (const std::optional<TensorBase> &)	unsupported type: c10::MaybeOwned<TensorBase>
+aef4f9307a9890410c1d	at::checkAllContiguous	void (CheckedFrom, at::ArrayRef<TensorArg>)	unsupported type: at::ArrayRef<TensorArg>
+54311d579646f39869fd	at::checkAllDefined	void (CheckedFrom, at::ArrayRef<TensorArg>)	unsupported type: at::ArrayRef<TensorArg>
+285015e2ed13fded2ca5	at::checkAllSameGPU	void (CheckedFrom, ArrayRef<TensorArg>)	unsupported type: ArrayRef<TensorArg>
+f17c7a6605e438ddca5f	at::checkAllSameNumel	void (CheckedFrom, ArrayRef<TensorArg>)	unsupported type: ArrayRef<TensorArg>
+1d66b81548717d04378f	at::checkAllSameSize	void (CheckedFrom, ArrayRef<TensorArg>)	unsupported type: ArrayRef<TensorArg>
+cbc20001afd79ab6a01d	at::checkAllSameType	void (CheckedFrom, ArrayRef<TensorArg>)	unsupported type: ArrayRef<TensorArg>
+75e3f8d87a971c7357a1	at::checkBackend	void (CheckedFrom, at::ArrayRef<Tensor>, at::Backend)	unsupported type: at::Backend
+b55d356ff52807857bd6	at::checkContiguous	void (CheckedFrom, const TensorGeometryArg &)	unsupported type: const TensorGeometryArg &
+0db7d50efac93ec923bb	at::checkDefined	void (CheckedFrom, const TensorArg &)	unsupported type: const TensorArg &
+921837ac8e314f48145e	at::checkDeviceType	void (CheckedFrom, at::ArrayRef<Tensor>, at::DeviceType)	unsupported type: at::DeviceType
+0c603420ed50857c7d4d	at::checkDim	void (CheckedFrom, const TensorGeometryArg &, int64_t)	unsupported type: const TensorGeometryArg &
+9ea4619441896b2f2340	at::checkDimRange	void (CheckedFrom, const TensorGeometryArg &, int64_t, int64_t)	unsupported type: const TensorGeometryArg &
+60d3f5bf2685b6ac117b	at::checkLayout	void (CheckedFrom, at::ArrayRef<Tensor>, at::Layout)	unsupported type: at::Layout
+5d6f20b895befba16e86	at::checkLayout	void (CheckedFrom, const Tensor &, Layout)	unsupported type: Layout
+76e3774efabc4f023738	at::checkNumel	void (CheckedFrom, const TensorGeometryArg &, int64_t)	unsupported type: const TensorGeometryArg &
+e872f0a4d7cb9555f510	at::checkSameDim	void (CheckedFrom, const TensorGeometryArg &, const TensorGeometryArg &)	unsupported type: const TensorGeometryArg &
+9846784add130ff7f9f8	at::checkSameGPU	void (CheckedFrom, const TensorArg &, const TensorArg &)	unsupported type: const TensorArg &
+d06f7135688745522c1a	at::checkSameNumel	void (CheckedFrom, const TensorArg &, const TensorArg &)	unsupported type: const TensorArg &
+dce3600ae1ca77def69a	at::checkSameSize	void (CheckedFrom, const TensorArg &, const TensorArg &)	unsupported type: const TensorArg &
+1d0c283af0df9958ca46	at::checkSameType	void (CheckedFrom, const TensorArg &, const TensorArg &)	unsupported type: const TensorArg &
+397fc743b91d63884878	at::checkScalarType	void (CheckedFrom, const TensorArg &, ScalarType)	unsupported type: const TensorArg &
+1d3988cd8d29777a4b3c	at::checkScalarTypes	void (CheckedFrom, const TensorArg &, at::ArrayRef<ScalarType>)	unsupported type: const TensorArg &
+f84d9252de14169a168f	at::checkSize	void (CheckedFrom, const TensorGeometryArg &, IntArrayRef)	unsupported type: const TensorGeometryArg &
+77b5358f7437880284f8	at::checkSize	void (CheckedFrom, const TensorGeometryArg &, int64_t, int64_t)	unsupported type: const TensorGeometryArg &
+bbfe43b00238ef9f584d	at::checkSize_symint	void (CheckedFrom, const TensorGeometryArg &, c10::SymIntArrayRef)	unsupported type: const TensorGeometryArg &
+e383f76f4dc46a8211e3	at::checkSize_symint	void (CheckedFrom, const TensorGeometryArg &, int64_t, const c10::SymInt &)	unsupported type: const TensorGeometryArg &
+d6a4f46b3fa4444d74ef	at::check_defined	void (std::initializer_list<std::reference_wrapper<const Tensor>>, const char *)	unsupported type: std::initializer_list<std::reference_wrapper<const Tensor>>
+7c68a29d04a03537181d	at::check_generator	T *(std::optional<Generator>)	template without a fixed list of specializations
+bfeaf5d504a51177590d	at::check_intlist	std::array<int64_t, N> (ArrayRef<int64_t>, const char *, int)	template without a fixed list of specializations
+862660f3e65ac4910f4b	at::check_names_valid_for	void (const TensorBase &, DimnameList)	unsupported type: DimnameList
+7242bc2391833f74b52c	at::check_names_valid_for	void (size_t, DimnameList)	unsupported type: DimnameList
+300df8e2d2e407936de8	at::checked_dense_tensor_list_unwrap	std::vector<TensorImpl *> (ArrayRef<Tensor>, const char *, int, c10::DeviceType, ScalarType)	unsupported type: std::vector<TensorImpl *>
+5e624bd85beb7c6e795e	at::default_names	DimnameList (size_t)	unsupported type: DimnameList
+f129e471eb29bd2ead3c	at::device_of	std::optional<Device> (ITensorListRef)	unsupported type: ITensorListRef
+1e43ecbcc24aedf6c30e	at::dim_list_to_bitset	std::bitset<dim_bitset_size> (OptionalIntArrayRef, size_t)	unsupported type: std::bitset<dim_bitset_size>
+f2ce699d6c008ee7c4e6	at::dimname_to_position	int64_t (const Tensor &, Dimname)	unsupported type: Dimname
+fbf2d98cc6d353f58a0b	at::dimnames_to_positions	std::vector<int64_t> (const Tensor &, DimnameList)	unsupported type: DimnameList
+16ad1733a56f9651d85a	at::disableCallback	void (CallbackHandle)	unsupported type: CallbackHandle
+00651c1575757684b2cb	at::expand_inplace	c10::MaybeOwned<Tensor> (const Tensor &, Tensor &&)	needs a dedicated adapter
+76b54a4a3061cb52acbc	at::expand_inplace	c10::MaybeOwned<Tensor> (const Tensor &, Tensor &&, const char *)	needs a dedicated adapter
+589e86a40dcbd1053be1	at::expand_inplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, Tensor &&)	needs a dedicated adapter
+4f15f7711cfd93f9d783	at::expand_inplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, Tensor &&, const char *)	needs a dedicated adapter
+03c1110a2b313a0cf0bd	at::expand_inplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, const Tensor &)	needs a dedicated adapter
+eb79e59c09cc412227a5	at::expand_inplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, const Tensor &, const char *)	needs a dedicated adapter
+da68d9b2364bdd173bbf	at::expand_inplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, Tensor &&)	needs a dedicated adapter
+86698e0a45ff439062da	at::expand_inplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, Tensor &&, const char *)	needs a dedicated adapter
+0db9400ab83fdfbb8226	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, Tensor &&, Tensor &&)	needs a dedicated adapter
+bcfac24b37bd0b914dc3	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, Tensor &&, Tensor &&, const char *)	needs a dedicated adapter
+bfffebae473e24133b36	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, Tensor &&, const Tensor &)	needs a dedicated adapter
+1cdc3199e467fb80b3be	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, Tensor &&, const Tensor &, const char *)	needs a dedicated adapter
+9a97e3a8e0e4358f8d20	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, const Tensor &, Tensor &&)	needs a dedicated adapter
+7378a6b2b7b3b61a1417	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, const Tensor &, Tensor &&, const char *)	needs a dedicated adapter
+7e11968066691b3c729d	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, const Tensor &, const Tensor &)	needs a dedicated adapter
+2ad863f20c8f652ea62a	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, const Tensor &, const Tensor &, const char *)	needs a dedicated adapter
+a51025105004f22f6088	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, Tensor &&)	needs a dedicated adapter
+14c4505f426b817e0213	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, Tensor &&, const char *)	needs a dedicated adapter
+2ca8c815a1375ecc8d67	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, const Tensor &)	needs a dedicated adapter
+4e261d940c9519b36606	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, const Tensor &, const char *)	needs a dedicated adapter
+4827e5017e625b0d733d	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, Tensor &&)	needs a dedicated adapter
+ff3c10baa0fcf61afd2f	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, Tensor &&, const char *)	needs a dedicated adapter
+b62daec7f362067638c3	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, Tensor &&)	needs a dedicated adapter
+0a1b3ee83906ee2c6b99	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, Tensor &&, const char *)	needs a dedicated adapter
+bffada1a7c46cda71095	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, const Tensor &)	needs a dedicated adapter
+bfaeb081c21ab74a8cdb	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (Tensor &&, const Tensor &, const char *)	needs a dedicated adapter
+f0cdb99f5b3aa9848cd9	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&)	needs a dedicated adapter
+8b0ed22484c70ebdde2a	at::expand_outplace	std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, Tensor &&, const char *)	needs a dedicated adapter
+b7a1328284357b5f5d4f	at::expand_outplace	std::vector<Tensor> (TensorList)	unsupported type: std::vector<Tensor>
+5672706ecca966a7edb4	at::expand_size	c10::MaybeOwned<Tensor> (Tensor &&, IntArrayRef)	needs a dedicated adapter
+2593b91586adf5c38090	at::expand_size	c10::MaybeOwned<Tensor> (Tensor &&, IntArrayRef, const char *)	needs a dedicated adapter
+321dd02820b3306ddf57	at::functorch::FuncTorchTLSBase::checkSupportsCppAutogradFunction	void () const	no Ruby object for at::functorch::FuncTorchTLSBase
+f49963e4d1ca52657088	at::functorch::FuncTorchTLSBase::checkSupportsInplaceRequiresGrad	void () const	no Ruby object for at::functorch::FuncTorchTLSBase
+de38cc67604d4fca520c	at::functorch::FuncTorchTLSBase::checkSupportsRetainGrad	void () const	no Ruby object for at::functorch::FuncTorchTLSBase
+02d9ee09a28afd4ef851	at::functorch::FuncTorchTLSBase::checkSupportsSingleLevelAutogradFunction	int64_t () const	no Ruby object for at::functorch::FuncTorchTLSBase
+7a7731d4944063b8a80a	at::functorch::FuncTorchTLSBase::deepcopy	std::unique_ptr<FuncTorchTLSBase> () const	no Ruby object for at::functorch::FuncTorchTLSBase
+7ec7e73bbafe8e0f46a8	at::functorch::FuncTorchTLSBase::~FuncTorchTLSBase	void ()	operator or destructor
+1bd63d23cc46bb02208b	at::functorch::functorchTLSAccessor	std::unique_ptr<FuncTorchTLSBase> &()	no Ruby object for at::functorch
+7b89215eeec0f34ac07c	at::functorch::getCopyOfFuncTorchTLS	std::unique_ptr<FuncTorchTLSBase> ()	no Ruby object for at::functorch
+c28980d9998a19e4f93a	at::functorch::setFuncTorchTLS	void (const std::shared_ptr<const FuncTorchTLSBase> &)	no Ruby object for at::functorch
+049421cc20c56e71820d	at::getCPUAllocator	Allocator *()	unsupported type: Allocator *
+4944ceb99943d2ea3226	at::getStepCallbacks	StepCallbacks (RecordScope)	unsupported type: StepCallbacks
+3fd077455cdd1109ded8	at::getStepCallbacksUnlessEmpty	std::optional<StepCallbacks> (RecordScope)	unsupported type: std::optional<StepCallbacks>
+b5afe092885e774af429	at::get_device	DeviceIndex (const TensorBase &)	unsupported type: DeviceIndex
+4ae3c362c72b9909d285	at::get_generator_or_default	T *(const std::optional<Generator> &, const Generator &)	template without a fixed list of specializations
+87e08e5e75ccafeddfa4	at::get_overlap_status	MemOverlapStatus (const TensorBase &, const TensorBase &)	unsupported type: MemOverlapStatus
+cea801bbc958fa2c6aa4	at::get_overlap_status	MemOverlapStatus (const c10::TensorImpl *, const c10::TensorImpl *)	unsupported type: MemOverlapStatus
+6bea3302a94c2eff2014	at::get_record_function_tls_	const RecordFunctionTLS &()	unsupported type: const RecordFunctionTLS &
+4531bb2ce10c5501d51c	at::globalDeprecatedTypePropertiesRegistry	DeprecatedTypePropertiesRegistry &()	unsupported type: DeprecatedTypePropertiesRegistry &
+ad076407de372b8e363a	at::has_internal_overlap	MemOverlap (c10::TensorImpl *)	unsupported type: MemOverlap
+18996a4689d6a094f9c2	at::has_internal_overlap	MemOverlap (const TensorBase &)	unsupported type: MemOverlap
+84287572ca3be9e6c042	at::has_names	bool (const ITensorListRef &)	unsupported type: const ITensorListRef &
+5aa087065252c7d7e489	at::indexing::EllipsisIndexType::EllipsisIndexType	void ()	no Ruby object for at::indexing::EllipsisIndexType
+3e116a212a94a30103e8	at::indexing::Slice::Slice	void (std::optional<c10::SymInt>, std::optional<c10::SymInt>, std::optional<c10::SymInt>)	no Ruby object for at::indexing::Slice
+1e373a54717858ffbc62	at::indexing::Slice::start	c10::SymInt () const	no Ruby object for at::indexing::Slice
+2fd4cfd81175361f7198	at::indexing::Slice::step	c10::SymInt () const	no Ruby object for at::indexing::Slice
+05d2935540d5c30e21d7	at::indexing::Slice::stop	c10::SymInt () const	no Ruby object for at::indexing::Slice
+a46149640a5e4f5fb645	at::indexing::TensorIndex::TensorIndex	void (Slice)	no Ruby object for at::indexing::TensorIndex
+eb5065f37563c844969c	at::indexing::TensorIndex::TensorIndex	void (SymInt)	no Ruby object for at::indexing::TensorIndex
+0c9273dae754eee62a2a	at::indexing::TensorIndex::TensorIndex	void (T)	template without a fixed list of specializations
+46dad1243c5892eaf0d4	at::indexing::TensorIndex::TensorIndex	void (Tensor)	no Ruby object for at::indexing::TensorIndex
+ae948c73a46a70077a9c	at::indexing::TensorIndex::TensorIndex	void (at::indexing::EllipsisIndexType)	no Ruby object for at::indexing::TensorIndex
+ee03d06ecab56e379ed2	at::indexing::TensorIndex::TensorIndex	void (const char *)	no Ruby object for at::indexing::TensorIndex
+666239e56fc5cc45e9a7	at::indexing::TensorIndex::TensorIndex	void (int)	no Ruby object for at::indexing::TensorIndex
+8df4cab8d260e217894c	at::indexing::TensorIndex::TensorIndex	void (int64_t)	no Ruby object for at::indexing::TensorIndex
+5c977405705efbec860e	at::indexing::TensorIndex::TensorIndex	void (std::nullopt_t)	no Ruby object for at::indexing::TensorIndex
+3806283ddc83f07d9116	at::indexing::TensorIndex::boolean	bool () const	no Ruby object for at::indexing::TensorIndex
+57545a3ab2f8f18394c1	at::indexing::TensorIndex::integer	SymInt () const	no Ruby object for at::indexing::TensorIndex
+02df179dafd8db31fb22	at::indexing::TensorIndex::is_boolean	bool () const	no Ruby object for at::indexing::TensorIndex
+873fb29e2489b88e7fac	at::indexing::TensorIndex::is_ellipsis	bool () const	no Ruby object for at::indexing::TensorIndex
+cb186ff323467ac0df2c	at::indexing::TensorIndex::is_integer	bool () const	no Ruby object for at::indexing::TensorIndex
+69ebd6a8de4ac862baeb	at::indexing::TensorIndex::is_none	bool () const	no Ruby object for at::indexing::TensorIndex
+ec173b65833de86b5285	at::indexing::TensorIndex::is_slice	bool () const	no Ruby object for at::indexing::TensorIndex
+f6b78277e23c76eff0f2	at::indexing::TensorIndex::is_tensor	bool () const	no Ruby object for at::indexing::TensorIndex
+b783f5dceb187d48dac1	at::indexing::TensorIndex::slice	const Slice &() const	no Ruby object for at::indexing::TensorIndex
+be9c1fdc01ccd92a621f	at::indexing::TensorIndex::tensor	const Tensor &() const	no Ruby object for at::indexing::TensorIndex
+00628b97166217a687b6	at::indexing::dispatch_index	Tensor (const Tensor &, std::vector<Tensor> &&)	unsupported type: std::vector<Tensor> &&
+656d5631d082b6dda228	at::indexing::dispatch_index_put_	Tensor (Tensor &, std::vector<Tensor> &&, const Tensor &)	unsupported type: std::vector<Tensor> &&
+7d0690a47e80be043aaa	at::indexing::get_item	Tensor (const Tensor &, const ArrayRef<TensorIndex> &, bool)	unsupported type: const ArrayRef<TensorIndex> &
+c4b0dbc0302611a57c12	at::indexing::handleDimInMultiDimIndexing	Tensor (const Tensor &, const Tensor &, const TensorIndex &, int64_t *, int64_t *, int64_t, std::vector<Tensor> &, bool, const at::Device &, const std::optional<SymIntArrayRef> &)	unsupported type: const TensorIndex &
+52f7c73df519f5ba1fdb	at::indexing::operator<<	std::ostream &(std::ostream &, const Slice &)	operator or destructor
+3ea4dbad1accd6c2fd8a	at::indexing::operator<<	std::ostream &(std::ostream &, const TensorIndex &)	operator or destructor
+fa728d7af19670ac89b3	at::indexing::operator<<	std::ostream &(std::ostream &, const std::vector<TensorIndex> &)	operator or destructor
+5874ad4a8b3af108b65e	at::indexing::scalarToTensor	Tensor (const Scalar &, const TensorOptions &, const at::Device &)	unsupported type: const at::Device &
+0c49c861c9434a0a88f6	at::indexing::set_item	void (const Tensor &, const ArrayRef<TensorIndex> &, const Tensor &, bool)	unsupported type: const ArrayRef<TensorIndex> &
+01419648bc21d120bf1e	at::indexing::slicePrefix1sSize	SymIntArrayRef (const SymIntArrayRef &)	unsupported type: SymIntArrayRef
+03cafe0ee6fbcca9a397	at::inferExpandGeometry	std::tuple<std::vector<int64_t>, std::vector<int64_t>> (IntArrayRef, IntArrayRef, IntArrayRef)	unsupported type: std::tuple<std::vector<int64_t>, std::vector<int64_t>>
+a4824a924acb63902293	at::inferExpandGeometry_dimvector	InferExpandGeometryResult<DimVector> (IntArrayRef, IntArrayRef, IntArrayRef)	unsupported type: InferExpandGeometryResult<DimVector>
+ba8fbbb29fe76dc7c95d	at::infer_size_symdimvector	SymDimVector (SymIntArrayRef, SymIntArrayRef)	unsupported type: SymDimVector
+541f410780dd451413d8	at::infer_size_symint	std::vector<SymInt> (SymIntArrayRef, SymIntArrayRef)	unsupported type: std::vector<SymInt>
+6c6943ad48935d813448	at::internal::OpaqueOptionalTensorRef::OpaqueOptionalTensorRef	void ()	no Ruby object for at::internal::OpaqueOptionalTensorRef
+6981f961034e02a83687	at::internal::OpaqueOptionalTensorRef::OpaqueOptionalTensorRef	void (OpaqueOptionalTensorRef &&) noexcept	no Ruby object for at::internal::OpaqueOptionalTensorRef
+b81a7aaeb5ff6b118df6	at::internal::OpaqueOptionalTensorRef::OpaqueOptionalTensorRef	void (const OpaqueOptionalTensorRef &) noexcept	no Ruby object for at::internal::OpaqueOptionalTensorRef
+97ecb37ba9730f745a8e	at::internal::OpaqueOptionalTensorRef::get	OptionalTensorRef *()	no Ruby object for at::internal::OpaqueOptionalTensorRef
+b8beccbb0d83119fdf90	at::internal::OpaqueOptionalTensorRef::get	const OptionalTensorRef *() const	no Ruby object for at::internal::OpaqueOptionalTensorRef
+3318ddfa0aeb31fcae0a	at::internal::OpaqueOptionalTensorRef::getTensor	const Tensor &() const	no Ruby object for at::internal::OpaqueOptionalTensorRef
+488286d6dc6fc4d1ff91	at::internal::OpaqueOptionalTensorRef::operator*	OptionalTensorRef &()	operator or destructor
+eb7698794ce293136552	at::internal::OpaqueOptionalTensorRef::operator*	const OptionalTensorRef &() const	operator or destructor
+f79d0e00893ba18b8461	at::internal::OpaqueOptionalTensorRef::operator->	OptionalTensorRef *()	operator or destructor
+1808bfe62c64ae24eac2	at::internal::OpaqueOptionalTensorRef::operator->	const OptionalTensorRef *() const	operator or destructor
+8905a431c1c2d5ca7878	at::internal::OpaqueOptionalTensorRef::operator=	OpaqueOptionalTensorRef &(OpaqueOptionalTensorRef &&) noexcept	operator or destructor
+3eee554b4d9450468c42	at::internal::OpaqueOptionalTensorRef::operator=	OpaqueOptionalTensorRef &(const OpaqueOptionalTensorRef &)	operator or destructor
+f73122b54a8b97b334c2	at::internal::OpaqueOptionalTensorRef::~OpaqueOptionalTensorRef	void () noexcept	operator or destructor
+805cae6d5772aab901d2	at::internal::ThreadIdGuard::ThreadIdGuard	void (int)	no Ruby object for at::internal::ThreadIdGuard
+4f24486c6d6cc52e8c67	at::internal::ThreadIdGuard::~ThreadIdGuard	void ()	operator or destructor
+6b7f668e9637081d970f	at::internal::launch_no_thread_state	void (std::function<void ()>)	unsupported type: std::function<void ()>
+f919220f42606bb0bb04	at::internal_set_names_inplace	const TensorBase &(const TensorBase &, std::optional<DimnameList>)	unsupported type: std::optional<DimnameList>
+12032ef4cde9d59cb995	at::internal_set_names_inplace	const TensorBase &(const TensorBase &, std::vector<Dimname> &&, bool)	unsupported type: std::vector<Dimname> &&
+7abcbbdac86fc1a8ef49	at::intraop_launch	void (const std::function<void ()> &)	unsupported type: const std::function<void ()> &
+4b3edd80d829719381c9	at::is_custom_op	bool (const c10::OperatorName &)	unsupported type: const c10::OperatorName &
+ac4453121d8df622e236	at::launch	void (std::function<void ()>)	unsupported type: std::function<void ()>
+da864bb7d8d549d84f5a	at::legacyExtractDispatchKey	DispatchKey (const TensorBase &)	unsupported type: DispatchKey
+6fb572f574b177d0aad3	at::legacy_cat_wrap_dim	int64_t (int64_t, const MaterializedITensorListRef &)	unsupported type: const MaterializedITensorListRef &
+44f2bd41d3c18f2d9912	at::legacy_cat_wrap_dim	int64_t (int64_t, const std::vector<std::vector<int64_t>> &)	unsupported type: const std::vector<std::vector<int64_t>> &
+565b32e7742d4ba10658	at::legacy_cat_wrap_dim_symint	int64_t (int64_t, const std::vector<std::vector<c10::SymInt>> &)	unsupported type: const std::vector<std::vector<c10::SymInt>> &
+bb39860fed739e6b4dc0	at::make_generator	Generator (Args &&...)	template without a fixed list of specializations
+e945f37eca6d4baae86a	at::maybe_data_ptr	void *(const Tensor &)	unsupported type: void *
+175cb109ec4c58f5929c	at::maybe_data_ptr	void *(const TensorArg &)	unsupported type: void *
+b6881e68cf655d88b3c2	at::maybe_wrap_dim	int64_t (int64_t, TensorImpl *)	unsupported type: TensorImpl *
+674f9896027e9c7efe1e	at::maybe_wrap_dim	int64_t (int64_t, const std::vector<std::vector<int64_t>> &)	unsupported type: const std::vector<std::vector<int64_t>> &
+7adc497d1d34be5ee8e2	at::maybe_wrap_dims	void (Container &, int64_t, bool)	template without a fixed list of specializations
+a80311288c8b4e5b513c	at::maybe_wrap_dims_n	void (int64_t *, int64_t, int64_t, bool)	unsupported type: int64_t *
+4a90f905fa427c313f20	at::mt19937_engine::data	mt19937_data_pod () const	no Ruby object for at::mt19937_engine
+d3da52848a1305be5711	at::mt19937_engine::is_valid	bool ()	no Ruby object for at::mt19937_engine
+93b4325f19a4d1378600	at::mt19937_engine::mt19937_engine	void (uint64_t)	no Ruby object for at::mt19937_engine
+432957d9c0dc37d0d012	at::mt19937_engine::operator()	uint32_t ()	operator or destructor
+fefeea9fecccc79f6a03	at::mt19937_engine::seed	uint64_t () const	no Ruby object for at::mt19937_engine
+1a193cb144ab9060a228	at::mt19937_engine::set_data	void (const mt19937_data_pod &)	no Ruby object for at::mt19937_engine
+46045f0c4c3a64a39e18	at::namedinference::TensorName::TensorName	void (ArrayRef<Dimname>, int)	no Ruby object for at::namedinference::TensorName
+6da9e1849b128b6e281c	at::namedinference::TensorName::toDimname	Dimname () const	no Ruby object for at::namedinference::TensorName
+9ea74b891c3ca8a6f998	at::namedinference::TensorName::unify	const TensorName &(const TensorName &, const char *) const	no Ruby object for at::namedinference::TensorName
+ff24ec85e4bdcd199edf	at::namedinference::TensorNames::TensorNames	void (ArrayRef<Dimname>)	no Ruby object for at::namedinference::TensorNames
+b1f48294ca61255de7e6	at::namedinference::TensorNames::TensorNames	void (ArrayRef<Dimname>, int64_t, int64_t)	no Ruby object for at::namedinference::TensorNames
+b9180f94b2e4804bf9ef	at::namedinference::TensorNames::append	void (TensorName)	no Ruby object for at::namedinference::TensorNames
+c49093755830b8f98630	at::namedinference::TensorNames::checkUnique	void (const char *) const	no Ruby object for at::namedinference::TensorNames
+151f6b8c547a5f6dcd83	at::namedinference::TensorNames::toDimnameVec	std::vector<Dimname> () const	no Ruby object for at::namedinference::TensorNames
+583e59399de06096d242	at::namedinference::TensorNames::unifyFromRightInplace	TensorNames &(const TensorNames &, const char *)	no Ruby object for at::namedinference::TensorNames
+e5581a4f43cbfeabc8c4	at::namedinference::are_names_equal	bool (TensorImpl *, TensorImpl *)	unsupported type: TensorImpl *
+9f3a5e10e556a119592a	at::namedinference::broadcast_to_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const char *)	unsupported type: std::vector<Dimname>
+0f84ec5c7b6d8534fa83	at::namedinference::check_names_for_dot	void (TensorImpl *, TensorImpl *)	unsupported type: TensorImpl *
+c7e6961e88deab2757cf	at::namedinference::compute_baddbmm_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &, const Tensor &)	unsupported type: std::vector<Dimname>
+ca792efb093ca8dfc8b6	at::namedinference::compute_bmm_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	unsupported type: std::vector<Dimname>
+bc0b9886a3bd27a3b0e5	at::namedinference::compute_broadcast_outnames	std::vector<Dimname> (const Tensor &, const Tensor &)	unsupported type: std::vector<Dimname>
+790a8b56cb00f021b936	at::namedinference::compute_cat_outnames	std::vector<Dimname> (const MaterializedITensorListRef &)	unsupported type: std::vector<Dimname>
+5776e448a17c2aa55a5c	at::namedinference::compute_cdist_outnames	std::vector<Dimname> (const Tensor &, const Tensor &)	unsupported type: std::vector<Dimname>
+e7e96595e368f1ecf78f	at::namedinference::compute_diagonal_outnames	std::vector<Dimname> (const Tensor &, int64_t, int64_t)	unsupported type: std::vector<Dimname>
+1e270c12d47f093b87dd	at::namedinference::compute_matmul_outnames	std::vector<Dimname> (const Tensor &, const Tensor &)	unsupported type: std::vector<Dimname>
+d2912e5c5c55ee0ad206	at::namedinference::compute_squeeze_outnames	std::vector<Dimname> (const Tensor &)	unsupported type: std::vector<Dimname>
+915cb7a78ce4562cba95	at::namedinference::compute_squeeze_outnames	std::vector<Dimname> (const Tensor &, std::bitset<dim_bitset_size>)	unsupported type: std::vector<Dimname>
+b14a68fa562a4fbf6689	at::namedinference::propagate_names	TensorImpl *(TensorImpl *, DimnameList, bool)	unsupported type: TensorImpl *
+999bec9c7225e1a00b68	at::namedinference::propagate_names	const Tensor &(const Tensor &, DimnameList, bool)	unsupported type: DimnameList
+a1133f7fea18210cad87	at::namedinference::propagate_names	void (TensorImpl *, TensorImpl *)	unsupported type: TensorImpl *
+66aacc1ca2dce77d4a32	at::namedinference::propagate_names	void (const TensorBase &, DimnameList, bool)	unsupported type: DimnameList
+7413d04d098283bb8843	at::namedinference::propagate_names_for_addmm	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	unsupported type: std::vector<Dimname>
+a4f675c7891fc37691ad	at::namedinference::propagate_names_for_addmv	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	unsupported type: std::vector<Dimname>
+42a6a0d4a25acbdf2507	at::namedinference::propagate_names_if_nonempty	TensorImpl *(TensorImpl *, DimnameList, bool)	unsupported type: TensorImpl *
+4c7f235440aace1d1d63	at::namedinference::propagate_names_if_nonempty	const Tensor &(const Tensor &, DimnameList, bool)	unsupported type: DimnameList
+9cfa1d3a9aa26307e534	at::namedinference::propagate_names_if_nonempty	void (const TensorBase &, DimnameList, bool)	unsupported type: DimnameList
+949c446355507b912bd7	at::namedinference::propagate_names_if_present_and_nonempty	const Tensor &(const Tensor &, std::optional<DimnameList>, bool)	unsupported type: std::optional<DimnameList>
+72311edc7ccc2ce4578b	at::new_shm_fd_storage	c10::intrusive_ptr<c10::StorageImpl> (size_t)	unsupported type: c10::intrusive_ptr<c10::StorageImpl>
+c2db33a8ff6b1dfd9867	at::operator!=	bool (const Dimname &, const Dimname &)	operator or destructor
+ca17760d6aed16a2edda	at::operator<<	std::ostream &(std::ostream &, at::BlasBackend)	operator or destructor
+e0c4affa7b62c5c013ca	at::operator<<	std::ostream &(std::ostream &, at::LinalgBackend)	operator or destructor
+8bedc81dee8434e56c16	at::operator<<	std::ostream &(std::ostream &, at::ROCmFABackend)	operator or destructor
+1cc1949d6c28afa8d514	at::operator<<	std::ostream &(std::ostream &, const DeprecatedTypeProperties &)	operator or destructor
+322000af2c0efb76d716	at::operator<<	std::ostream &(std::ostream &, const Dimname &)	operator or destructor
+86ccf21a866d0dd7fe62	at::operator<<	std::ostream &(std::ostream &, const Range &)	operator or destructor
+3719080c61faa8753db7	at::operator<<	std::ostream &(std::ostream &, const Tensor &)	operator or destructor
+9cd87598bfda502148a6	at::operator<<	std::ostream &(std::ostream &, const TensorGeometryArg &)	operator or destructor
+2da349abe64efbdfb44b	at::operator==	bool (const Dimname &, const Dimname &)	operator or destructor
+4fd197825f315334baa2	at::parallel_for	void (const int64_t, const int64_t, const int64_t, const F &)	template without a fixed list of specializations
+8ea74e56bcfa169bac2a	at::parallel_reduce	scalar_t (const int64_t, const int64_t, const int64_t, const scalar_t, const F &, const SF &)	template without a fixed list of specializations
+77a4f07e00c18d54f185	at::print	std::ostream &(std::ostream &, const Tensor &, int64_t)	unsupported type: std::ostream &
+36f4b3689dc7f45add31	at::reenableCallback	void (CallbackHandle)	unsupported type: CallbackHandle
+bcea17d3d7315c403f83	at::removeCallback	void (CallbackHandle)	unsupported type: CallbackHandle
+7616e79255e43dad78d3	at::set_record_function_tls_	void (const RecordFunctionTLS &)	unsupported type: const RecordFunctionTLS &
+fe72bab13f03b6319ea0	at::should_include_kernel_dtype	bool (const char *, at::ScalarType)	unsupported type: at::ScalarType
+355991dd78c368b18137	at::storage_copy	void (c10::Storage &, const c10::Storage &, bool)	unsupported type: c10::Storage &
+cb14f3ee35bbcad5b99b	at::sum_to	Tensor (Tensor, const IntArrayRef, bool)	unsupported type: const IntArrayRef
+16c31fee66802f3e529c	at::sum_to	Tensor (Tensor, const c10::SymIntArrayRef, bool)	unsupported type: const c10::SymIntArrayRef
+27599e111029acbb18b2	at::symint::numel	c10::SymInt (const TensorBase &)	template without a fixed list of specializations
+e6c45d0eb86224845d9d	at::symint::numel	int64_t (const TensorBase &)	template without a fixed list of specializations
+49e93642c81ba8406a24	at::symint::size	c10::SymInt (const TensorBase &, int64_t)	template without a fixed list of specializations
+5c30a8f2b6c7d4c3d913	at::symint::size	int64_t (const TensorBase &, int64_t)	template without a fixed list of specializations
+6e0b6e7bc0a373ef2ba8	at::symint::sizes	IntArrayRef (const TensorBase &)	template without a fixed list of specializations
+ec177d04b3444ebaa064	at::symint::sizes	c10::SymIntArrayRef (const TensorBase &)	template without a fixed list of specializations
+69f7aee0240c403ce8db	at::symint::strides	IntArrayRef (const TensorBase &)	template without a fixed list of specializations
+e444b97ec8e1cdd08264	at::symint::strides	c10::SymIntArrayRef (const TensorBase &)	template without a fixed list of specializations
+a1307e536d3b8b054977	at::tensor	Tensor (ArrayRef<c10::complex<double>>)	unsupported type: ArrayRef<c10::complex<double>>
+05a190aa6ef53eefc6e5	at::tensor	Tensor (ArrayRef<c10::complex<double>>, const TensorOptions &)	unsupported type: ArrayRef<c10::complex<double>>
+0d48a9fed5dcced7d561	at::tensor	Tensor (ArrayRef<c10::complex<float>>)	unsupported type: ArrayRef<c10::complex<float>>
+e95612ffd685e80826bf	at::tensor	Tensor (ArrayRef<c10::complex<float>>, const TensorOptions &)	unsupported type: ArrayRef<c10::complex<float>>
+0bfc77299f0b85924f82	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>)	unsupported type: ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>
+4040f5906f675d15064e	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>, const TensorOptions &)	unsupported type: ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>
+1e2020caa0aded53653a	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>)	unsupported type: ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>
+d7674a86df0c02d21086	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>, const TensorOptions &)	unsupported type: ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>
+60adf4266788d27016df	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>)	unsupported type: ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>
+e25fb23119089eea5139	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>, const TensorOptions &)	unsupported type: ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>
+7ed962d8d1d259355528	at::tensor	Tensor (ArrayRef<double>)	unsupported type: ArrayRef<double>
+c60f43638f1b0deaf7f7	at::tensor	Tensor (ArrayRef<double>, const TensorOptions &)	unsupported type: ArrayRef<double>
+ebffd6c86f0dde0e6018	at::tensor	Tensor (ArrayRef<float>)	unsupported type: ArrayRef<float>
+39b640356c066d23e72f	at::tensor	Tensor (ArrayRef<float>, const TensorOptions &)	unsupported type: ArrayRef<float>
+fab87dd8f44db51cf059	at::tensor	Tensor (ArrayRef<int16_t>)	unsupported type: ArrayRef<int16_t>
+caa46782802fcb855404	at::tensor	Tensor (ArrayRef<int16_t>, const TensorOptions &)	unsupported type: ArrayRef<int16_t>
+09f99ffd368c98b48b49	at::tensor	Tensor (ArrayRef<int8_t>)	unsupported type: ArrayRef<int8_t>
+f2ac032b9844e1fc822b	at::tensor	Tensor (ArrayRef<int8_t>, const TensorOptions &)	unsupported type: ArrayRef<int8_t>
+e0f762626f012106ca90	at::tensor	Tensor (ArrayRef<int>)	unsupported type: ArrayRef<int>
+26d0ef34f02b617d40b2	at::tensor	Tensor (ArrayRef<int>, const TensorOptions &)	unsupported type: ArrayRef<int>
+a79e2779c7ae5dede9eb	at::tensor	Tensor (ArrayRef<uint8_t>)	unsupported type: ArrayRef<uint8_t>
+c4e1737ab800e9e45d71	at::tensor	Tensor (ArrayRef<uint8_t>, const TensorOptions &)	unsupported type: ArrayRef<uint8_t>
+10fdaacd826025691c2f	at::tensor	Tensor (c10::complex<double>)	unsupported type: c10::complex<double>
+dc0af2b1dee84bf5b7e8	at::tensor	Tensor (c10::complex<double>, const TensorOptions &)	unsupported type: c10::complex<double>
+b230350565f2f415e64d	at::tensor	Tensor (c10::complex<float>)	unsupported type: c10::complex<float>
+7dbc6367c82ee68ee9e9	at::tensor	Tensor (c10::complex<float>, const TensorOptions &)	unsupported type: c10::complex<float>
+c707342bd6f5b5e1a0db	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t))	unsupported type: decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)
+6d69cfd36a2b7e60c5e4	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t), const TensorOptions &)	unsupported type: decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)
+cfe9410afa153ce98068	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t))	unsupported type: decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)
+17deefec6f6f86484aaa	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t), const TensorOptions &)	unsupported type: decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)
+d203badcae6572ead0ec	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t))	unsupported type: decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)
+dbcd7c023ac3c53517c1	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t), const TensorOptions &)	unsupported type: decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)
+ce0bce3421e8853fea9a	at::tensor	Tensor (float)	unsupported type: float
+79705b4d5ca592c83a8e	at::tensor	Tensor (float, const TensorOptions &)	unsupported type: float
+aa4d61198092f977c412	at::tensor	Tensor (int8_t)	unsupported type: int8_t
+c44469d2e8cddd70332b	at::tensor	Tensor (int8_t, const TensorOptions &)	unsupported type: int8_t
+6c95c95470ae83345cde	at::tensor	Tensor (std::initializer_list<c10::complex<double>>)	unsupported type: std::initializer_list<c10::complex<double>>
+65cc78e9cc1a70fd5094	at::tensor	Tensor (std::initializer_list<c10::complex<double>>, const TensorOptions &)	unsupported type: std::initializer_list<c10::complex<double>>
+9c965e16f5b18d885188	at::tensor	Tensor (std::initializer_list<c10::complex<float>>)	unsupported type: std::initializer_list<c10::complex<float>>
+4807ecd7810f2b5c1edb	at::tensor	Tensor (std::initializer_list<c10::complex<float>>, const TensorOptions &)	unsupported type: std::initializer_list<c10::complex<float>>
+9d904299668a318b6265	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>)	unsupported type: std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>
+a90ae92dad2926584801	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>, const TensorOptions &)	unsupported type: std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>
+6eb7401f16c4f842b866	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>)	unsupported type: std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>
+374acc275c05d6dbbeb8	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>, const TensorOptions &)	unsupported type: std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>
+f98b90333bf74a061d27	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>)	unsupported type: std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>
+d4c4460c96c14ac1efbd	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>, const TensorOptions &)	unsupported type: std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>
+61698bd0636c2bbbb582	at::tensor	Tensor (std::initializer_list<double>)	unsupported type: std::initializer_list<double>
+a17a82057edc20e7107a	at::tensor	Tensor (std::initializer_list<double>, const TensorOptions &)	unsupported type: std::initializer_list<double>
+ec391775d0f75435fcb6	at::tensor	Tensor (std::initializer_list<float>)	unsupported type: std::initializer_list<float>
+591ed95d805dd4b2fae1	at::tensor	Tensor (std::initializer_list<float>, const TensorOptions &)	unsupported type: std::initializer_list<float>
+0c1fe644d9b47b20be0a	at::tensor	Tensor (std::initializer_list<int16_t>)	unsupported type: std::initializer_list<int16_t>
+7970d4ed4c9703951946	at::tensor	Tensor (std::initializer_list<int16_t>, const TensorOptions &)	unsupported type: std::initializer_list<int16_t>
+a21c235c68cf54192719	at::tensor	Tensor (std::initializer_list<int64_t>)	unsupported type: std::initializer_list<int64_t>
+845416d69cfee0acd516	at::tensor	Tensor (std::initializer_list<int64_t>, const TensorOptions &)	unsupported type: std::initializer_list<int64_t>
+ff08675dc00a81616192	at::tensor	Tensor (std::initializer_list<int8_t>)	unsupported type: std::initializer_list<int8_t>
+bf281215cf3c775e6981	at::tensor	Tensor (std::initializer_list<int8_t>, const TensorOptions &)	unsupported type: std::initializer_list<int8_t>
+f141f121e6499f71c20b	at::tensor	Tensor (std::initializer_list<int>)	unsupported type: std::initializer_list<int>
+d9d69c120898c9db7e78	at::tensor	Tensor (std::initializer_list<int>, const TensorOptions &)	unsupported type: std::initializer_list<int>
+e6dae90b5cdb9b755ed6	at::tensor	Tensor (std::initializer_list<uint8_t>)	unsupported type: std::initializer_list<uint8_t>
+6825eeefebcb6ad1978b	at::tensor	Tensor (std::initializer_list<uint8_t>, const TensorOptions &)	unsupported type: std::initializer_list<uint8_t>
+5c8d9cfa5a691f659216	at::tensor	Tensor (uint8_t)	unsupported type: uint8_t
+94d2444211567637fdeb	at::tensor	Tensor (uint8_t, const TensorOptions &)	unsupported type: uint8_t
+813a6a653ebfe6890456	at::unify_from_right	std::vector<Dimname> (DimnameList, DimnameList, const char *)	unsupported type: std::vector<Dimname>
+e49626d21cf2d25d0194	at::unsafeStorageFromTH	Storage (void *, bool)	unsupported type: Storage
+c0517f9fdbc09e99881b	at::unsafeTensorFromTH	Tensor (void *, bool)	unsupported type: void *
+04d0abc8a4d3552bd4ee	at::wrapPropagateTLSState	auto (T)	template without a fixed list of specializations
+f61eeded7515fb612f9a	at::wrap_all_dims	void (std::vector<int64_t> &, int64_t)	unsupported type: std::vector<int64_t> &
+429fc052d84f0e67dea9	torch::_cudnn_init_dropout_state	at::Tensor (double, bool, int64_t, at::TensorOptions)	needs a dedicated adapter
+c8100ef2021258551649	torch::_efficientzerotensor	at::Tensor (at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+468041dfe483087fd397	torch::_efficientzerotensor_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions)	needs a dedicated adapter
+5b712a4b04de1d16592b	torch::_empty_affine_quantized	at::Tensor (at::IntArrayRef, at::TensorOptions, double, int64_t, ::std::optional<at::MemoryFormat>)	needs a dedicated adapter
+1f21516e032fce87f2d7	torch::_empty_affine_quantized_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions, double, int64_t, ::std::optional<at::MemoryFormat>)	needs a dedicated adapter
+8de438b830897ebf791d	torch::_empty_per_channel_affine_quantized	at::Tensor (at::IntArrayRef, const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	needs a dedicated adapter
+55df69c8212d960036ae	torch::_empty_per_channel_affine_quantized_symint	at::Tensor (c10::SymIntArrayRef, const at::Tensor &, const at::Tensor &, int64_t, at::TensorOptions, ::std::optional<at::MemoryFormat>)	needs a dedicated adapter
+55f2fd7a1c90c6d38892	torch::_make_dep_token	at::Tensor (at::TensorOptions, ::std::optional<at::MemoryFormat>)	needs a dedicated adapter
+ac70e7d1c097fc040e04	torch::_sparse_bsc_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+3df1254e5874d5a9e096	torch::_sparse_bsr_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+b6484efef6bc29bf8098	torch::_sparse_compressed_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+4161683ba0c87ebd46c7	torch::_sparse_compressed_tensor_unsafe_symint	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, c10::SymIntArrayRef, at::TensorOptions)	needs a dedicated adapter
+0cf144cb5b308bf61ab6	torch::_sparse_compressed_tensor_with_dims	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::IntArrayRef, at::ScalarType, at::TensorOptions)	unsupported type: at::ScalarType
+8e4bf01721b2929da3d0	torch::_sparse_coo_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions, ::std::optional<bool>)	needs a dedicated adapter
+ebde35dc8409bb32baa5	torch::_sparse_coo_tensor_unsafe_symint	at::Tensor (const at::Tensor &, const at::Tensor &, c10::SymIntArrayRef, at::TensorOptions, ::std::optional<bool>)	needs a dedicated adapter
+3adf3ddec3b8c6c62b38	torch::_sparse_coo_tensor_with_dims	at::Tensor (int64_t, int64_t, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+db4118e3ac7affabcce7	torch::_sparse_coo_tensor_with_dims_and_tensors	at::Tensor (int64_t, int64_t, at::IntArrayRef, const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<bool>)	needs a dedicated adapter
+33135410c1fc8ecc5c75	torch::_sparse_coo_tensor_with_dims_and_tensors_symint	at::Tensor (int64_t, int64_t, c10::SymIntArrayRef, const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<bool>)	needs a dedicated adapter
+00e12f3766a5a7a2886e	torch::_sparse_csc_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+a62f429c8d514b736b15	torch::_sparse_csr_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+246947c46e78e54237f2	torch::_to_copy	at::Tensor (const at::Tensor &, at::TensorOptions, bool, ::std::optional<at::MemoryFormat>)	needs a dedicated adapter
+3f180f5f44e84b583ab0	torch::from_blob	at::Tensor (void *, at::IntArrayRef, at::IntArrayRef, const Deleter &, const at::TensorOptions &)	unsupported type: void *
+83c0d3ce2b7c131a547f	torch::from_blob	at::Tensor (void *, at::IntArrayRef, at::IntArrayRef, const at::TensorOptions &)	unsupported type: void *
+21c83b3b5431da8137b3	torch::from_blob	at::Tensor (void *, at::IntArrayRef, const Deleter &, const at::TensorOptions &)	unsupported type: void *
+9fd99e4d2938c53b8f0f	torch::from_blob	at::Tensor (void *, at::IntArrayRef, const at::TensorOptions &)	unsupported type: void *
+4c9e072002314a1c58df	torch::sparse_bsc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+85f09df5b11f7aa1aad8	torch::sparse_bsc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	needs a dedicated adapter
+4d3e84e1ebde87536c16	torch::sparse_bsr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+dedd9de530ed63f890e9	torch::sparse_bsr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	needs a dedicated adapter
+86750bf155692e250d2f	torch::sparse_compressed_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+14333661147ef1930d91	torch::sparse_compressed_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	needs a dedicated adapter
+d2dc3d9d5a26441a3b44	torch::sparse_compressed_tensor_symint	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, c10::SymIntArrayRef, at::TensorOptions)	needs a dedicated adapter
+61c312e1912c8c2879f9	torch::sparse_coo_tensor	at::Tensor (at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+799a0be6c1c7011fa135	torch::sparse_coo_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions, ::std::optional<bool>)	needs a dedicated adapter
+6f77028c0de0bb2bf219	torch::sparse_coo_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, at::TensorOptions, ::std::optional<bool>)	needs a dedicated adapter
+bcb8057c1de6eb4c1ec7	torch::sparse_csc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+70311767d6989130250a	torch::sparse_csc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	needs a dedicated adapter
+7512a676e7621ef79ffd	torch::sparse_csr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	needs a dedicated adapter
+04a8c1a3dd971ea33690	torch::sparse_csr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	needs a dedicated adapter

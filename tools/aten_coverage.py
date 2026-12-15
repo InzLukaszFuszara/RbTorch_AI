@@ -9,7 +9,8 @@ from pathlib import Path
 
 AUDIT = Path(__file__).resolve().parents[1] / "audit"
 MANIFESTS = {"aten-implemented.tsv": 500, "aten-implemented-2.tsv": 500, "aten-implemented-3.tsv": 554,
-             "aten-implemented-4.tsv": 302, "aten-implemented-5.tsv": 234}
+             "aten-implemented-4.tsv": 302, "aten-implemented-5.tsv": 234,
+             "aten-implemented-6.tsv": 186}
 
 
 def rows(filename):
@@ -47,12 +48,35 @@ def coverage():
         raise ValueError(f"Unknown signature IDs: {sorted(batch)}")
 
 
+def reason(row, scope):
+    """Short note on why an ID has no Ruby interface yet (audit/aten-open.tsv)."""
+    from aten_ops_reference import signature
+    from aten_simple import OBJECTS, OWNERS, PARAMS, RESULTS
+    owner, name = row["cpp"].rsplit("::", 1)
+    if scope[row["id"]]["template"] == "1":
+        return "template without a fixed list of specializations"
+    if name.startswith("~") or name.startswith("operator"):
+        return "operator or destructor"
+    if owner not in OWNERS and owner not in OBJECTS and not owner.startswith("torch"):
+        return f"no Ruby object for {owner}"
+    result, params, _ = signature(row["type"])
+    missing = [t for t in [result] if t not in RESULTS] + [t for t in params if t not in PARAMS]
+    return "unsupported type: " + missing[0] if missing else "needs a dedicated adapter"
+
+
 if __name__ == "__main__":
     data = list(coverage())
     with (AUDIT / "aten-overloads.tsv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(["id", "cpp", "type", "profiles", "ruby_candidates", "status"])
         writer.writerows(data)
+    scope = {r["id"]: r for r in rows("scope.tsv")}
+    with (AUDIT / "aten-open.tsv").open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(["id", "cpp", "type", "remaining"])
+        for uid, cpp, sig, _, _, status in data:
+            if status == "unmapped":
+                writer.writerow([uid, cpp, sig, reason({"id": uid, "cpp": cpp, "type": sig}, scope)])
     counts = {}
     for row in data:
         counts[row[-1]] = counts.get(row[-1], 0) + 1

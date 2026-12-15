@@ -4760,6 +4760,7 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
 | [Trzecia](audit/aten-implemented-3.tsv) | 554 | Operatory ATen, metody Tensor i szablony at::symint |
 | [Czwarta](audit/aten-implemented-4.tsv) | 302 | 272 funkcje meta jąder strukturalnych i 30 setterów precompute_out |
 | [Piąta](audit/aten-implemented-5.tsv) | 234 | Context, wątki, wersje, metody Tensor i funkcje wolne bez schematu |
+| [Szósta](audit/aten-implemented-6.tsv) | 186 | TensorIterator, TensorGeometry, DeprecatedTypeProperties, CPUGeneratorImpl i expand_* |
 
 - [x] Udostępnić 1554 przeciążenia ze schematem dyspozytora. Funkcje at:: trafiają do `RbTorchAI`,
   metody do `RbTorchAI::Tensor`, a szablony at::symint do `RbTorchAI::Symint`.
@@ -4776,8 +4777,11 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
   funkcje wątków i wersji, 32 metody Tensor oraz funkcje wolne ATen ([234 ID](audit/aten-implemented-5.tsv)).
   at::tensor zwraca tensor 1-D, więc trafia do `RbTorchAI::ATen.tensor`, a `RbTorchAI.tensor` pozostaje torch::tensor.
 - [x] Porównać 47 wyników z [programem C++](tools/aten_simple_reference.cpp), w tym konfigurację, wersje bibliotek i stan Context.
-- [ ] Udostępnić pozostałe 871 deklaracji bez schematu dyspozytora, w tym TensorIterator,
-  record_function, TensorGeometry, DeprecatedTypeProperties i fabryki torch::.
+- [x] Udostępnić obiekty TensorIterator, TensorIteratorConfig, TensorGeometry, DeprecatedTypeProperties,
+  CPUGeneratorImpl i OperandInfo oraz funkcje expand_* zwracające MaybeOwned ([186 ID](audit/aten-implemented-6.tsv)).
+- [x] Porównać 48 wyników z [programem C++](tools/aten_classes_reference.cpp).
+- [ ] Udostępnić pozostałe 685 deklaracji z [listy otwartych](audit/aten-open.tsv), w tym operatory,
+  szablony, record_function, TensorIndex, Generator i fabryki torch::. Kolumna remaining podaje przyczynę.
 
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).

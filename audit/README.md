@@ -598,3 +598,24 @@ ATEN_SIMPLE_REFERENCE="$(/tmp/aten_simple_reference)" ruby -Ilib -Iext test/aten
 
 Wyniki zależą od konfiguracji kompilacji LibTorch, więc wzorzec trzeba przygotować z tą samą biblioteką.
 Context::versionCuDNN bez biblioteki CUDA zgłasza błąd zarówno w C++, jak i w Ruby.
+
+### Szósta partia 1.4
+
+[aten-implemented-6.tsv](aten-implemented-6.tsv) obejmuje 186 deklaracji. Klasy C++ mają obiekty Ruby
+`RbTorchAI::TensorIterator`, `TensorIteratorConfig`, `TensorGeometry`, `DeprecatedTypeProperties`,
+`CPUGeneratorImpl` i `OperandInfo`. Konstruktory są metodą `new`. Obiekt zwrócony przez referencję
+trzyma właściciela, więc np. operand żyje razem z iteratorem. Metody konfiguracji zwracają ten sam obiekt.
+MaybeOwned i krotki MaybeOwned zwracają tensory lub tablice tensorów. Przeciążenia z `Tensor &&`
+oznaczone w nagłówku `= delete` są pomijane. Generator dzieli wynik między partie: ID z piątej partii
+zostają w niej, pozostałe trafiają do szóstej.
+
+[aten-open.tsv](aten-open.tsv) wylicza 685 ID bez kandydata z przyczyną w kolumnie remaining,
+np. operator, szablon bez listy specjalizacji, brak obiektu Ruby lub nieobsługiwany typ.
+
+```sh
+python3 -B tools/aten_simple.py
+python3 -B tools/aten_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_classes_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_classes_reference
+ATEN_CLASSES_REFERENCE="$(/tmp/aten_classes_reference)" ruby -Ilib -Iext test/aten_classes_test.rb
+```

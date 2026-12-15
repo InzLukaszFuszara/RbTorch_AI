@@ -33,6 +33,7 @@ Layout/LineLength:
     - lib/rbtorch_ai/aten.rb
     - lib/rbtorch_ai/aten_ops.rb
     - lib/rbtorch_ai/meta.rb
+    - lib/rbtorch_ai/simple.rb
     - lib/rbtorch_ai/functional.rb
     - lib/rbtorch_ai/tensor.rb
     - lib/rbtorch_ai/layers.rb

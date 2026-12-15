@@ -7,6 +7,10 @@
 #include <ATen/Context.h>
 #include <ATen/LinalgBackend.h>
 #include <ATen/ROCmFABackend.h>
+#include <ATen/CPUGeneratorImpl.h>
+#include <ATen/TensorGeometry.h>
+#include <ATen/TensorIterator.h>
+#include <ATen/core/DeprecatedTypeProperties.h>
 #include <unordered_map>
 #include <ruby.h>
 #include "api.hpp"
@@ -71,6 +75,12 @@ struct In<at::Tensor> {
         value = &tensor(v);
     }
     at::Tensor& get() const { return *value; }
+};
+// Rvalue parameters receive a new handle; the Ruby tensor keeps its own.
+struct Moved {
+    at::Tensor value;
+    explicit Moved(VALUE v) : value(In<at::Tensor>(v).get()) {}
+    at::Tensor get() const { return value; }
 };
 template <>
 struct In<std::optional<at::Tensor>> {
@@ -140,6 +150,63 @@ struct In<std::optional<T>, std::enable_if_t<!std::is_same_v<T, at::Tensor>>> {
     std::optional<T> get() const { return value; }
 };
 
+template <>
+struct In<float> {
+    float value;
+    explicit In(VALUE v) : value(static_cast<float>(In<double>(v).get())) {}
+    float get() const { return value; }
+};
+template <>
+struct In<c10::SymInt> {
+    c10::SymInt value;
+    explicit In(VALUE v) : value(In<int64_t>(v).get()) {}
+    const c10::SymInt& get() const { return value; }
+};
+template <class T>
+struct Vector : List<T> {
+    using List<T>::List;
+    std::vector<T> get() const { return this->value; }
+};
+
+// Objects of ATen classes: owned through shared_ptr or borrowed from an owner.
+template <class T>
+struct Ref {
+    T* pointer;
+    std::shared_ptr<T> owned;
+};
+template <class T>
+VALUE object_class = Qnil;
+
+template <class T>
+T& object(VALUE value) {
+    auto& ref = Owned<Ref<T>>::get(value);
+    return *ref.pointer;
+}
+template <class T>
+struct Obj {
+    T* value;
+    explicit Obj(VALUE v) : value(&object<T>(v)) {}
+    T& get() const { return *value; }
+};
+template <class T>
+VALUE wrap_shared(std::shared_ptr<T> value) {
+    T* pointer = value.get();
+    return Owned<Ref<T>>::create(object_class<T>, Ref<T>{pointer, std::move(value)});
+}
+template <class T>
+VALUE wrap_owned(T value) {
+    return wrap_shared(std::make_shared<T>(std::move(value)));
+}
+// A borrowed result keeps its owner alive through @owner.
+template <class T>
+VALUE wrap_borrowed(T& value, VALUE self) {
+    if (rb_typeddata_is_kind_of(self, &Owned<Ref<T>>::type) && &object<T>(self) == &value) return self;
+    VALUE result = Owned<Ref<T>>::create(object_class<T>, Ref<T>{&value, nullptr});
+    auto keep = [&] { return rb_iv_set(result, "@owner", self); };
+    protect(keep);
+    return result;
+}
+
 // Enumerations are passed by the name returned by their ToString function.
 template <class E, int N, std::string (*name)(E)>
 struct Named {
@@ -181,6 +248,7 @@ struct Out {
     }
     VALUE operator()(bool value) const { return value ? Qtrue : Qfalse; }
     VALUE operator()(double value) const { return DBL2NUM(value); }
+    VALUE operator()(float value) const { return DBL2NUM(value); }
     VALUE operator()(const std::string& value) const { return ruby_string(value); }
     VALUE operator()(const char* value) const { return ruby_string(value); }
     VALUE operator()(at::ScalarType value) const { return functions::dtype_name(value); }
@@ -217,6 +285,14 @@ struct Out {
     }
     template <class T>
     VALUE operator()(const std::vector<T>& value) const { return (*this)(c10::ArrayRef<T>(value)); }
+    template <class T>
+    VALUE operator()(const c10::MaybeOwned<T>& value) const { return (*this)(*value); }
+    template <class... A>
+    VALUE operator()(const std::tuple<A...>& value) const {
+        VALUE result = rb_ary_new();
+        std::apply([&](const auto&... item) { (rb_ary_push(result, (*this)(item)), ...); }, value);
+        return result;
+    }
     template <class T, unsigned N>
     VALUE operator()(const c10::SmallVector<T, N>& value) const { return (*this)(c10::ArrayRef<T>(value)); }
 };
@@ -243,7 +319,7 @@ VALUE context_new(VALUE klass) {
 }
 
 using Wrapper = VALUE (*)(VALUE, int, VALUE*);
-std::unordered_map<ID, std::vector<Wrapper>> table[16];
+std::unordered_map<ID, std::vector<Wrapper>> table[32];
 
 template <int Owner>
 VALUE entry(int argc, VALUE* argv, VALUE self) {
@@ -264,8 +340,9 @@ void define(int owner, VALUE target, const char* name, bool instance, VALUE (*fu
     ID id = rb_intern(name);
     auto& overloads = table[owner][id];
     if (overloads.empty()) {
-        // Private Kernel methods such as print do not conflict with the public API.
-        bool bound = instance ? rb_method_boundp(target, id, 1) : rb_obj_respond_to(target, id, FALSE);
+        // Only gem methods conflict; methods inherited from Object, Kernel or Class may be replaced.
+        bool bound = instance ? rb_method_boundp(target, id, 1) && !rb_method_boundp(rb_cObject, id, 1)
+                              : rb_obj_respond_to(target, id, FALSE) && !rb_obj_respond_to(rb_cObject, id, FALSE);
         if (bound) rb_raise(rb_eNameError, "Method %s is already defined", name);
         if (instance) rb_define_method(target, name, RUBY_METHOD_FUNC(function), -1);
         else rb_define_singleton_method(target, name, RUBY_METHOD_FUNC(function), -1);

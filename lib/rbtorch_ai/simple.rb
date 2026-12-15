@@ -38,6 +38,16 @@ module RbTorchAI
   #   at::BlasBackendToString: std::string (at::BlasBackend)
 
   ##
+  # :singleton-method: borrow_from_optional_tensor
+  #
+  #   at::borrow_from_optional_tensor: c10::MaybeOwned<Tensor> (const std::optional<Tensor> &)
+
+  ##
+  # :singleton-method: check_dim
+  #
+  #   at::checkDim: void (CheckedFrom, const Tensor &, const char *, int, int64_t)
+
+  ##
   # :singleton-method: check_dim_size
   #
   #   at::check_dim_size: void (const Tensor &, int64_t, int64_t, int64_t)
@@ -63,6 +73,16 @@ module RbTorchAI
   #   at::conj: Tensor (const Tensor &)
 
   ##
+  # :singleton-method: cpu
+  #
+  #   at::CPU: DeprecatedTypeProperties &(ScalarType)
+
+  ##
+  # :singleton-method: cuda
+  #
+  #   at::CUDA: DeprecatedTypeProperties &(ScalarType)
+
+  ##
   # :singleton-method: device_of
   #
   #   at::device_of: std::optional<Device> (const Tensor &)
@@ -79,6 +99,28 @@ module RbTorchAI
   #   at::enableRecordFunction: void (bool)
 
   ##
+  # :singleton-method: expand_inplace
+  #
+  #   at::expand_inplace: c10::MaybeOwned<Tensor> (const Tensor &, const Tensor &)
+  #   at::expand_inplace: c10::MaybeOwned<Tensor> (const Tensor &, const Tensor &, const char *)
+  #   at::expand_inplace: std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, const Tensor &)
+  #   at::expand_inplace: std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, const Tensor &, const char *)
+
+  ##
+  # :singleton-method: expand_outplace
+  #
+  #   at::expand_outplace: std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, const Tensor &)
+  #   at::expand_outplace: std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, const Tensor &, const char *)
+  #   at::expand_outplace: std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &)
+  #   at::expand_outplace: std::tuple<c10::MaybeOwned<Tensor>, c10::MaybeOwned<Tensor>> (const Tensor &, const Tensor &, const char *)
+
+  ##
+  # :singleton-method: expand_size
+  #
+  #   at::expand_size: c10::MaybeOwned<Tensor> (const Tensor &, IntArrayRef)
+  #   at::expand_size: c10::MaybeOwned<Tensor> (const Tensor &, IntArrayRef, const char *)
+
+  ##
   # :singleton-method: geometry_is_contiguous
   #
   #   at::geometry_is_contiguous: bool (IntArrayRef, IntArrayRef)
@@ -92,6 +134,11 @@ module RbTorchAI
   # :singleton-method: get_cxx_flags
   #
   #   at::get_cxx_flags: std::string ()
+
+  ##
+  # :singleton-method: get_deprecated_type_properties
+  #
+  #   at::getDeprecatedTypeProperties: DeprecatedTypeProperties &(Backend, ScalarType)
 
   ##
   # :singleton-method: get_mkl_version
@@ -234,6 +281,11 @@ module RbTorchAI
   #   at::hasXPU: bool ()
 
   ##
+  # :singleton-method: hip
+  #
+  #   at::HIP: DeprecatedTypeProperties &(ScalarType)
+
+  ##
   # :singleton-method: in_parallel_region
   #
   #   at::in_parallel_region: bool ()
@@ -323,6 +375,11 @@ module RbTorchAI
   # :singleton-method: maybe_wrap_dim
   #
   #   at::maybe_wrap_dim: int64_t (int64_t, TensorList)
+
+  ##
+  # :singleton-method: mps
+  #
+  #   at::MPS: DeprecatedTypeProperties &(ScalarType)
 
   ##
   # :singleton-method: numel
@@ -422,6 +479,82 @@ module RbTorchAI
     # :singleton-method: synchronize_device
     #
     #   at::accelerator::synchronizeDevice: void (c10::DeviceIndex)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
+  class CPUGeneratorImpl
+    ##
+    # :singleton-method: device_type
+    #
+    #   at::CPUGeneratorImpl::device_type: c10::DeviceType ()
+
+    ##
+    # :singleton-method: new
+    #
+    #   at::CPUGeneratorImpl::CPUGeneratorImpl: void (uint64_t)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class CPUGeneratorImpl
+    ##
+    # :method: clone
+    #
+    #   at::CPUGeneratorImpl::clone: std::shared_ptr<CPUGeneratorImpl> () const
+
+    ##
+    # :method: current_seed
+    #
+    #   at::CPUGeneratorImpl::current_seed: uint64_t () const
+
+    ##
+    # :method: get_offset
+    #
+    #   at::CPUGeneratorImpl::get_offset: uint64_t () const
+
+    ##
+    # :method: next_double_normal_sample
+    #
+    #   at::CPUGeneratorImpl::next_double_normal_sample: std::optional<double> ()
+
+    ##
+    # :method: next_float_normal_sample
+    #
+    #   at::CPUGeneratorImpl::next_float_normal_sample: std::optional<float> ()
+
+    ##
+    # :method: random
+    #
+    #   at::CPUGeneratorImpl::random: uint32_t ()
+
+    ##
+    # :method: random64
+    #
+    #   at::CPUGeneratorImpl::random64: uint64_t ()
+
+    ##
+    # :method: seed
+    #
+    #   at::CPUGeneratorImpl::seed: uint64_t ()
+
+    ##
+    # :method: set_current_seed
+    #
+    #   at::CPUGeneratorImpl::set_current_seed: void (uint64_t)
+
+    ##
+    # :method: set_next_double_normal_sample
+    #
+    #   at::CPUGeneratorImpl::set_next_double_normal_sample: void (std::optional<double>)
+
+    ##
+    # :method: set_next_float_normal_sample
+    #
+    #   at::CPUGeneratorImpl::set_next_float_normal_sample: void (std::optional<float>)
+
+    ##
+    # :method: set_offset
+    #
+    #   at::CPUGeneratorImpl::set_offset: void (uint64_t)
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
@@ -896,6 +1029,108 @@ module RbTorchAI
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
+  class DeprecatedTypeProperties
+    ##
+    # :singleton-method: new
+    #
+    #   at::DeprecatedTypeProperties::DeprecatedTypeProperties: void (Backend, ScalarType)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class DeprecatedTypeProperties
+    ##
+    # :method: backend
+    #
+    #   at::DeprecatedTypeProperties::backend: Backend () const
+
+    ##
+    # :method: copy
+    #
+    #   at::DeprecatedTypeProperties::copy: Tensor (const Tensor &, bool, std::optional<Device>) const
+
+    ##
+    # :method: cpu
+    #
+    #   at::DeprecatedTypeProperties::cpu: DeprecatedTypeProperties &() const
+
+    ##
+    # :method: cuda
+    #
+    #   at::DeprecatedTypeProperties::cuda: DeprecatedTypeProperties &() const
+
+    ##
+    # :method: device_type
+    #
+    #   at::DeprecatedTypeProperties::device_type: c10::DeviceType () const
+
+    ##
+    # :method: hip
+    #
+    #   at::DeprecatedTypeProperties::hip: DeprecatedTypeProperties &() const
+
+    ##
+    # :method: id
+    #
+    #   at::DeprecatedTypeProperties::id: int64_t () const
+
+    ##
+    # :method: is_cuda
+    #
+    #   at::DeprecatedTypeProperties::is_cuda: bool () const
+
+    ##
+    # :method: is_sparse
+    #
+    #   at::DeprecatedTypeProperties::is_sparse: bool () const
+
+    ##
+    # :method: is_sparse_csr
+    #
+    #   at::DeprecatedTypeProperties::is_sparse_csr: bool () const
+
+    ##
+    # :method: layout
+    #
+    #   at::DeprecatedTypeProperties::layout: Layout () const
+
+    ##
+    # :method: options
+    #
+    #   at::DeprecatedTypeProperties::options: TensorOptions (int16_t) const
+    #   at::DeprecatedTypeProperties::options: TensorOptions (std::optional<Device>) const
+
+    ##
+    # :method: private_user1
+    #
+    #   at::DeprecatedTypeProperties::privateUser1: DeprecatedTypeProperties &() const
+
+    ##
+    # :method: scalar_type
+    #
+    #   at::DeprecatedTypeProperties::scalarType: ScalarType () const
+
+    ##
+    # :method: to_backend
+    #
+    #   at::DeprecatedTypeProperties::toBackend: DeprecatedTypeProperties &(Backend) const
+
+    ##
+    # :method: to_scalar_type
+    #
+    #   at::DeprecatedTypeProperties::toScalarType: DeprecatedTypeProperties &(ScalarType) const
+
+    ##
+    # :method: to_string
+    #
+    #   at::DeprecatedTypeProperties::toString: std::string () const
+
+    ##
+    # :method: type_meta
+    #
+    #   at::DeprecatedTypeProperties::typeMeta: caffe2::TypeMeta () const
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
   module Indexing
     ##
     # :singleton-method: copy_to
@@ -951,6 +1186,62 @@ module RbTorchAI
     # :singleton-method: set_enabled
     #
     #   at::NamesMode::set_enabled: void (bool)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
+  class OperandInfo
+    ##
+    # :singleton-method: new
+    #
+    #   at::OperandInfo::OperandInfo: void ()
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class OperandInfo
+    ##
+    # :method: is_device_defined
+    #
+    #   at::OperandInfo::is_device_defined: bool () const
+
+    ##
+    # :method: is_type_defined
+    #
+    #   at::OperandInfo::is_type_defined: bool () const
+
+    ##
+    # :method: options
+    #
+    #   at::OperandInfo::options: TensorOptions () const
+
+    ##
+    # :method: original_tensor
+    #
+    #   at::OperandInfo::original_tensor: const Tensor &() const
+
+    ##
+    # :method: original_tensor_base
+    #
+    #   at::OperandInfo::original_tensor_base: const TensorBase &() const
+
+    ##
+    # :method: restore_original_tensor
+    #
+    #   at::OperandInfo::restore_original_tensor: void ()
+
+    ##
+    # :method: tensor
+    #
+    #   at::OperandInfo::tensor: const Tensor &() const
+
+    ##
+    # :method: tensor_base
+    #
+    #   at::OperandInfo::tensor_base: const TensorBase &() const
+
+    ##
+    # :method: validate
+    #
+    #   at::OperandInfo::validate: void ()
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
@@ -1055,6 +1346,11 @@ module RbTorchAI
     #   at::TensorBase::dtype: caffe2::TypeMeta () const
 
     ##
+    # :method: expect_contiguous
+    #
+    #   at::Tensor::expect_contiguous: c10::MaybeOwned<Tensor> (MemoryFormat) const &
+
+    ##
     # :method: hip
     #
     #   at::Tensor::hip: Tensor () const
@@ -1120,6 +1416,11 @@ module RbTorchAI
     #   at::Tensor::toType: Tensor (ScalarType) const
 
     ##
+    # :method: type
+    #
+    #   at::Tensor::type: DeprecatedTypeProperties &() const
+
+    ##
     # :method: use_count
     #
     #   at::TensorBase::use_count: size_t () const noexcept
@@ -1138,5 +1439,610 @@ module RbTorchAI
     # :method: weak_use_count
     #
     #   at::TensorBase::weak_use_count: size_t () const noexcept
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
+  class TensorGeometry
+    ##
+    # :singleton-method: new
+    #
+    #   at::TensorGeometry::TensorGeometry: void ()
+    #   at::TensorGeometry::TensorGeometry: void (c10::SymIntArrayRef)
+    #   at::TensorGeometry::TensorGeometry: void (const TensorBase &)
+    #   at::TensorGeometry::TensorGeometry: void (std::vector<at::SymInt>, std::vector<at::SymInt>, at::SymInt)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class TensorGeometry
+    ##
+    # :method: dim
+    #
+    #   at::TensorGeometry::dim: int64_t () const
+
+    ##
+    # :method: is_contiguous
+    #
+    #   at::TensorGeometry::is_contiguous: bool () const
+
+    ##
+    # :method: mutable_sizes
+    #
+    #   at::TensorGeometry::mutable_sizes: std::vector<c10::SymInt> &()
+
+    ##
+    # :method: mutable_storage_offset
+    #
+    #   at::TensorGeometry::mutable_storage_offset: c10::SymInt &()
+
+    ##
+    # :method: mutable_strides
+    #
+    #   at::TensorGeometry::mutable_strides: std::vector<c10::SymInt> &()
+
+    ##
+    # :method: numel
+    #
+    #   at::TensorGeometry::numel: int64_t () const
+
+    ##
+    # :method: recompute
+    #
+    #   at::TensorGeometry::recompute: void ()
+
+    ##
+    # :method: size
+    #
+    #   at::TensorGeometry::size: int64_t (int64_t) const
+
+    ##
+    # :method: sizes
+    #
+    #   at::TensorGeometry::sizes: c10::IntArrayRef () const
+
+    ##
+    # :method: storage_offset
+    #
+    #   at::TensorGeometry::storage_offset: int64_t () const
+
+    ##
+    # :method: stride
+    #
+    #   at::TensorGeometry::stride: int64_t (int64_t) const
+
+    ##
+    # :method: strides
+    #
+    #   at::TensorGeometry::strides: c10::IntArrayRef () const
+
+    ##
+    # :method: sym_numel
+    #
+    #   at::TensorGeometry::sym_numel: c10::SymInt () const
+
+    ##
+    # :method: sym_size
+    #
+    #   at::TensorGeometry::sym_size: c10::SymInt (int64_t) const
+
+    ##
+    # :method: sym_sizes
+    #
+    #   at::TensorGeometry::sym_sizes: c10::SymIntArrayRef () const
+
+    ##
+    # :method: sym_storage_offset
+    #
+    #   at::TensorGeometry::sym_storage_offset: c10::SymInt () const
+
+    ##
+    # :method: sym_stride
+    #
+    #   at::TensorGeometry::sym_stride: c10::SymInt (int64_t) const
+
+    ##
+    # :method: sym_strides
+    #
+    #   at::TensorGeometry::sym_strides: c10::SymIntArrayRef () const
+
+    ##
+    # :method: transpose
+    #
+    #   at::TensorGeometry::transpose: TensorGeometry (int64_t, int64_t)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
+  class TensorIterator
+    ##
+    # :singleton-method: binary_float_op
+    #
+    #   at::TensorIterator::binary_float_op: TensorIterator (TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :singleton-method: binary_op
+    #
+    #   at::TensorIterator::binary_op: TensorIterator (TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :singleton-method: borrowing_binary_op
+    #
+    #   at::TensorIterator::borrowing_binary_op: TensorIterator (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :singleton-method: borrowing_nullary_op
+    #
+    #   at::TensorIterator::borrowing_nullary_op: TensorIterator (const TensorBase &)
+
+    ##
+    # :singleton-method: comparison_op
+    #
+    #   at::TensorIterator::comparison_op: TensorIterator (TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :singleton-method: new
+    #
+    #   at::TensorIterator::TensorIterator: void ()
+    #   at::TensorIterator::TensorIterator: void (const TensorIteratorBase &)
+
+    ##
+    # :singleton-method: nullary_op
+    #
+    #   at::TensorIterator::nullary_op: TensorIterator (TensorBase &)
+
+    ##
+    # :singleton-method: reduce_op
+    #
+    #   at::TensorIterator::reduce_op: TensorIterator (TensorBase &, TensorBase &, const TensorBase &)
+    #   at::TensorIterator::reduce_op: TensorIterator (TensorBase &, const TensorBase &)
+
+    ##
+    # :singleton-method: unary_float_op
+    #
+    #   at::TensorIterator::unary_float_op: TensorIterator (TensorBase &, const TensorBase &)
+
+    ##
+    # :singleton-method: unary_op
+    #
+    #   at::TensorIterator::unary_op: TensorIterator (TensorBase &, const TensorBase &)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class TensorIterator
+    ##
+    # :method: _unsafe_set_arg_strides
+    #
+    #   at::TensorIteratorBase::_unsafe_set_arg_strides: void (const int64_t, IntArrayRef)
+
+    ##
+    # :method: apply_perm_and_mul
+    #
+    #   at::TensorIteratorBase::apply_perm_and_mul: DimVector (IntArrayRef, int) const
+
+    ##
+    # :method: build
+    #
+    #   at::TensorIteratorBase::build: void (TensorIteratorConfig &)
+
+    ##
+    # :method: build_binary_float_op
+    #
+    #   at::TensorIteratorBase::build_binary_float_op: void (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_binary_op
+    #
+    #   at::TensorIteratorBase::build_binary_op: void (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_borrowing_binary_float_op
+    #
+    #   at::TensorIteratorBase::build_borrowing_binary_float_op: void (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_borrowing_binary_op
+    #
+    #   at::TensorIteratorBase::build_borrowing_binary_op: void (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_borrowing_comparison_op
+    #
+    #   at::TensorIteratorBase::build_borrowing_comparison_op: void (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_borrowing_except_last_argument_comparison_op
+    #
+    #   at::TensorIteratorBase::build_borrowing_except_last_argument_comparison_op: void (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_borrowing_unary_float_op
+    #
+    #   at::TensorIteratorBase::build_borrowing_unary_float_op: void (const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_borrowing_unary_force_boolean_op
+    #
+    #   at::TensorIteratorBase::build_borrowing_unary_force_boolean_op: void (const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_borrowing_unary_op
+    #
+    #   at::TensorIteratorBase::build_borrowing_unary_op: void (const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_comparison_op
+    #
+    #   at::TensorIteratorBase::build_comparison_op: void (const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_output_borrowing_argument_owning_unary_op
+    #
+    #   at::TensorIteratorBase::build_output_borrowing_argument_owning_unary_op: void (const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_ternary_op
+    #
+    #   at::TensorIteratorBase::build_ternary_op: void (const TensorBase &, const TensorBase &, const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_unary_float_op
+    #
+    #   at::TensorIteratorBase::build_unary_float_op: void (const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: build_unary_op
+    #
+    #   at::TensorIteratorBase::build_unary_op: void (const TensorBase &, const TensorBase &)
+
+    ##
+    # :method: can_use_32bit_indexing
+    #
+    #   at::TensorIteratorBase::can_use_32bit_indexing: bool () const
+
+    ##
+    # :method: cast_outputs
+    #
+    #   at::TensorIteratorBase::cast_outputs: void ()
+
+    ##
+    # :method: common_dtype
+    #
+    #   at::TensorIteratorBase::common_dtype: ScalarType () const
+
+    ##
+    # :method: compatible_stride
+    #
+    #   at::TensorIteratorBase::compatible_stride: StrideVector (int64_t) const
+
+    ##
+    # :method: device
+    #
+    #   at::TensorIteratorBase::device: Device (int64_t) const
+
+    ##
+    # :method: device_type
+    #
+    #   at::TensorIteratorBase::device_type: c10::DeviceType (int64_t) const
+
+    ##
+    # :method: dtype
+    #
+    #   at::TensorIteratorBase::dtype: ScalarType (int64_t) const
+
+    ##
+    # :method: element_size
+    #
+    #   at::TensorIteratorBase::element_size: int64_t (int64_t) const
+
+    ##
+    # :method: get_dim_strides
+    #
+    #   at::TensorIteratorBase::get_dim_strides: StrideVector (int) const
+
+    ##
+    # :method: get_dim_to_split
+    #
+    #   at::TensorIteratorBase::get_dim_to_split: int () const
+
+    ##
+    # :method: get_inner_strides
+    #
+    #   at::TensorIteratorBase::get_inner_strides: StrideVector () const
+
+    ##
+    # :method: get_strides
+    #
+    #   at::TensorIteratorBase::get_strides: StrideVector () const
+
+    ##
+    # :method: has_contiguous_first_dim
+    #
+    #   at::TensorIteratorBase::has_contiguous_first_dim: bool () const
+
+    ##
+    # :method: input
+    #
+    #   at::TensorIteratorBase::input: const Tensor &(int64_t) const
+
+    ##
+    # :method: input_base
+    #
+    #   at::TensorIteratorBase::input_base: const TensorBase &(int64_t) const
+
+    ##
+    # :method: input_dtype
+    #
+    #   at::TensorIteratorBase::input_dtype: ScalarType (int64_t) const
+
+    ##
+    # :method: invert_perm
+    #
+    #   at::TensorIteratorBase::invert_perm: DimVector (IntArrayRef) const
+
+    ##
+    # :method: is_contiguous
+    #
+    #   at::TensorIteratorBase::is_contiguous: bool () const
+
+    ##
+    # :method: is_cpu_scalar
+    #
+    #   at::TensorIteratorBase::is_cpu_scalar: bool (int64_t) const
+
+    ##
+    # :method: is_dim_reduced
+    #
+    #   at::TensorIteratorBase::is_dim_reduced: bool (int) const
+
+    ##
+    # :method: is_final_output
+    #
+    #   at::TensorIteratorBase::is_final_output: bool () const
+
+    ##
+    # :method: is_scalar
+    #
+    #   at::TensorIteratorBase::is_scalar: bool (int64_t) const
+
+    ##
+    # :method: is_trivial_1d
+    #
+    #   at::TensorIteratorBase::is_trivial_1d: bool () const
+
+    ##
+    # :method: maybe_get_output
+    #
+    #   at::TensorIterator::maybe_get_output: const Tensor &(int64_t)
+
+    ##
+    # :method: narrow
+    #
+    #   at::TensorIteratorBase::narrow: void (int, int64_t, int64_t)
+
+    ##
+    # :method: ndim
+    #
+    #   at::TensorIteratorBase::ndim: int () const
+
+    ##
+    # :method: ninputs
+    #
+    #   at::TensorIteratorBase::ninputs: int () const
+
+    ##
+    # :method: noutputs
+    #
+    #   at::TensorIteratorBase::noutputs: int () const
+
+    ##
+    # :method: ntensors
+    #
+    #   at::TensorIteratorBase::ntensors: int () const
+
+    ##
+    # :method: num_output_elements
+    #
+    #   at::TensorIteratorBase::num_output_elements: int64_t () const
+
+    ##
+    # :method: num_reduce_dims
+    #
+    #   at::TensorIteratorBase::num_reduce_dims: int () const
+
+    ##
+    # :method: numel
+    #
+    #   at::TensorIteratorBase::numel: int64_t () const
+
+    ##
+    # :method: operand
+    #
+    #   at::TensorIteratorBase::operand: OperandInfo &(int)
+    #   at::TensorIteratorBase::operand: const OperandInfo &(int) const
+
+    ##
+    # :method: output
+    #
+    #   at::TensorIteratorBase::output: const Tensor &(int64_t) const
+
+    ##
+    # :method: output_base
+    #
+    #   at::TensorIteratorBase::output_base: const TensorBase &(int64_t) const
+
+    ##
+    # :method: remove_operand
+    #
+    #   at::TensorIteratorBase::remove_operand: void (int64_t)
+
+    ##
+    # :method: select_all_keeping_dim
+    #
+    #   at::TensorIteratorBase::select_all_keeping_dim: void (int, IntArrayRef)
+
+    ##
+    # :method: shape
+    #
+    #   at::TensorIteratorBase::shape: IntArrayRef () const
+
+    ##
+    # :method: should_accumulate
+    #
+    #   at::TensorIteratorBase::should_accumulate: bool () const
+
+    ##
+    # :method: strides
+    #
+    #   at::TensorIteratorBase::strides: IntArrayRef (int64_t) const
+
+    ##
+    # :method: tensor
+    #
+    #   at::TensorIteratorBase::tensor: const Tensor &(int64_t) const
+
+    ##
+    # :method: tensor_base
+    #
+    #   at::TensorIteratorBase::tensor_base: const TensorBase &(int64_t) const
+
+    ##
+    # :method: view_offsets
+    #
+    #   at::TensorIteratorBase::view_offsets: IntArrayRef () const
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
+  class TensorIteratorConfig
+    ##
+    # :singleton-method: new
+    #
+    #   at::TensorIteratorConfig::TensorIteratorConfig: void ()
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class TensorIteratorConfig
+    ##
+    # :method: add_borrowed_const_input
+    #
+    #   at::TensorIteratorConfig::add_borrowed_const_input: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_borrowed_input
+    #
+    #   at::TensorIteratorConfig::add_borrowed_input: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_borrowed_output
+    #
+    #   at::TensorIteratorConfig::add_borrowed_output: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_const_input
+    #
+    #   at::TensorIteratorConfig::add_const_input: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_input
+    #
+    #   at::TensorIteratorConfig::add_input: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_output
+    #
+    #   at::TensorIteratorConfig::add_output: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_owned_const_input
+    #
+    #   at::TensorIteratorConfig::add_owned_const_input: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_owned_input
+    #
+    #   at::TensorIteratorConfig::add_owned_input: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: add_owned_output
+    #
+    #   at::TensorIteratorConfig::add_owned_output: TensorIteratorConfig &(const TensorBase &)
+
+    ##
+    # :method: allow_cpu_scalars
+    #
+    #   at::TensorIteratorConfig::allow_cpu_scalars: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: build
+    #
+    #   at::TensorIteratorConfig::build: TensorIterator ()
+
+    ##
+    # :method: cast_common_dtype_to_outputs
+    #
+    #   at::TensorIteratorConfig::cast_common_dtype_to_outputs: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: check_all_same_device
+    #
+    #   at::TensorIteratorConfig::check_all_same_device: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: check_all_same_dtype
+    #
+    #   at::TensorIteratorConfig::check_all_same_dtype: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: declare_static_device
+    #
+    #   at::TensorIteratorConfig::declare_static_device: TensorIteratorConfig &(Device)
+
+    ##
+    # :method: declare_static_dtype
+    #
+    #   at::TensorIteratorConfig::declare_static_dtype: TensorIteratorConfig &(ScalarType)
+
+    ##
+    # :method: declare_static_dtype_and_device
+    #
+    #   at::TensorIteratorConfig::declare_static_dtype_and_device: TensorIteratorConfig &(ScalarType, Device)
+
+    ##
+    # :method: declare_static_shape
+    #
+    #   at::TensorIteratorConfig::declare_static_shape: TensorIteratorConfig &(IntArrayRef)
+    #   at::TensorIteratorConfig::declare_static_shape: TensorIteratorConfig &(IntArrayRef, IntArrayRef)
+
+    ##
+    # :method: enforce_linear_iteration
+    #
+    #   at::TensorIteratorConfig::enforce_linear_iteration: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: enforce_safe_casting_to_output
+    #
+    #   at::TensorIteratorConfig::enforce_safe_casting_to_output: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: is_reduction
+    #
+    #   at::TensorIteratorConfig::is_reduction: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: promote_inputs_to_common_dtype
+    #
+    #   at::TensorIteratorConfig::promote_inputs_to_common_dtype: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: promote_integer_inputs_to_float
+    #
+    #   at::TensorIteratorConfig::promote_integer_inputs_to_float: TensorIteratorConfig &(const bool)
+
+    ##
+    # :method: resize_outputs
+    #
+    #   at::TensorIteratorConfig::resize_outputs: TensorIteratorConfig &(bool)
+
+    ##
+    # :method: set_check_mem_overlap
+    #
+    #   at::TensorIteratorConfig::set_check_mem_overlap: TensorIteratorConfig &(bool)
   end
 end
