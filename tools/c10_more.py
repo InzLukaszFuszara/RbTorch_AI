@@ -31,6 +31,12 @@ NOTES = {
     "maybe_wrap_dim": "Przyjmuje wymiar, rangę i opcjonalną flagę wrap_scalar.",
     "sum_integers": "Sumuje wartości int64 z kontrolą przepełnienia.",
     "multiply_integers": "Mnoży wartości int64 z kontrolą przepełnienia.",
+    "is_integral_type": "Typ podaje się nazwą LibTorch, np. :float32; nil oznacza ScalarType::Undefined.",
+    "element_size": "Typ podaje się nazwą LibTorch, np. :float32; nil oznacza ScalarType::Undefined.",
+    "is_included_in_alias": "Przyjmuje także klucze aliasów i Undefined, jak LibTorch.",
+    "runtime_dispatch_key_set_has": "Przyjmuje także klucze aliasów i Undefined, jak LibTorch.",
+    "device_type_name": "Przyjmuje nazwę DeviceType małymi literami, np. :metal, albo opis urządzenia.",
+    "is_valid_device_type": "Przyjmuje nazwę DeviceType małymi literami, np. :metal, albo opis urządzenia.",
 }
 
 

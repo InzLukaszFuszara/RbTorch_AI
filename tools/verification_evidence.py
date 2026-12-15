@@ -6,7 +6,8 @@ after tools/aten_verify.py --audit. The remaining IDs use hand-written bindings.
 classifies each of them by the evidence present in the repository:
 
   reference        - the ID itself is a case of a C++ reference program (meta functions,
-                     operators of c10 number types in audit/numbers-reference.tsv)
+                     operators of c10 number types in audit/numbers-reference.tsv,
+                     c10 enum functions in audit/c10-verify-reference.tsv)
   reference-name   - the Ruby method is called in a test compared with a C++ program,
                      and no other ID of the stage maps to the same Ruby method
   reference-shared - as above, but the Ruby method serves several IDs (overloads),
@@ -48,7 +49,8 @@ def pattern(ruby):
     """Regular expression of a call of the Ruby path in test code."""
     if "#" in ruby:
         name = ruby.split("#", 1)[1]
-        return re.compile(r"\." + re.escape(name) + r"(?![\w?!=])")
+        # C.name and T.name are module functions (test aliases of RbTorchAI::C10 and RbTorchAI).
+        return re.compile(r"(?<!\bC)(?<!\bT)\." + re.escape(name) + r"(?![\w?!=])")
     owner, _, name = ruby.rpartition(".")
     short = owner.split("::")[-1]
     if name == "new":
@@ -109,4 +111,6 @@ if __name__ == "__main__":
     aten = [r for r in rows("aten-overloads.tsv") if r["id"] not in harness]
     write("aten-verification-other.tsv", list(classify(aten, meta, reference, tests)))
     exact, shared = number_ids()
+    exact |= {line.split("\t", 1)[0] for line in
+              (AUDIT / "c10-verify-reference.tsv").read_text(encoding="utf-8").splitlines()}
     write("c10-verification.tsv", list(classify(list(rows("c10-overloads.tsv")), exact, reference, tests, shared)))

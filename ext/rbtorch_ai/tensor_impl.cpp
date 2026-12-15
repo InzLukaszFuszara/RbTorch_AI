@@ -11,8 +11,11 @@ VALUE keys_class, impl_class, sym_class;
 
 VALUE flag(bool value) { return value ? Qtrue : Qfalse; }
 
+// Any key LibTorch can name, Undefined and alias keys included.
+Key any_key(VALUE name) { return c10::parseDispatchKey(string_arg(name)); }
+
 Key key(VALUE name) {
-    auto k = c10::parseDispatchKey(string_arg(name));
+    auto k = any_key(name);
     TORCH_CHECK(k != Key::Undefined && !c10::isAliasDispatchKey(k), "Expected a concrete dispatch key");
     return k;
 }

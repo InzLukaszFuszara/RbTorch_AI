@@ -28,7 +28,9 @@ VALUE sym(const std::string& text) {
     auto make = [&] { return ID2SYM(rb_intern(text.c_str())); };
     return protect(make);
 }
+// nil stands for ScalarType::Undefined (results of promoteTypes and toQIntType for bits types).
 ScalarType dtype_arg(VALUE arg) {
+    if (NIL_P(arg)) return ScalarType::Undefined;
     if (SYMBOL_P(arg) || RB_TYPE_P(arg, T_STRING)) {
         auto name = string_arg(arg);
         auto& types = getStringToDtypeMap();
@@ -37,7 +39,7 @@ ScalarType dtype_arg(VALUE arg) {
     }
     return argument(arg, ScalarTypeType::get()).toScalarType();
 }
-VALUE dtype_name(ScalarType t) { return sym(getDtypeNames(t).first); }
+VALUE dtype_name(ScalarType t) { return t == ScalarType::Undefined ? Qnil : sym(getDtypeNames(t).first); }
 Layout layout_arg(VALUE arg) { return argument(arg, LayoutType::get()).toLayout(); }
 VALUE layout_name(Layout layout) {
     switch (layout) {
@@ -295,6 +297,15 @@ VALUE unify(int argc, VALUE* argv, VALUE) {
         return merged ? value_types::wrap_type(*merged) : Qnil;
     });
 }
+// A DeviceType by its lower-case name (also types without a device string, such as metal) or a device.
+DeviceType device_type_arg(VALUE v) {
+    if (SYMBOL_P(v) || RB_TYPE_P(v, T_STRING)) {
+        auto name = string_arg(v);
+        for (int i = 0; i < COMPILE_TIME_MAX_DEVICE_TYPES; ++i)
+            if (name == DeviceTypeName(static_cast<DeviceType>(i), true)) return static_cast<DeviceType>(i);
+    }
+    return as_device(v).type();
+}
 VALUE simple(int argc, VALUE* argv, VALUE) {
     ID op = rb_frame_this_func();
     bool optional = IS(get_time) || IS(device_type_name) || IS(scalar_to_tensor);
@@ -306,9 +317,9 @@ VALUE simple(int argc, VALUE* argv, VALUE) {
             auto n = argument(v, NumberType::get()).toScalar();
             return wrap_tensor(c10::scalar_to_tensor(n, argc == 2 ? as_device(argv[1]) : Device(kCPU)));
         }
-        if (IS(device_type_name)) return ruby_string(DeviceTypeName(as_device(v).type(), argc == 2 && boolean(argv[1])));
+        if (IS(device_type_name)) return ruby_string(DeviceTypeName(device_type_arg(v), argc == 2 && boolean(argv[1])));
         if (IS(is_valid_device_type)) {
-            if (!RB_INTEGER_TYPE_P(v)) return flag(isValidDeviceType(as_device(v).type()));
+            if (!RB_INTEGER_TYPE_P(v)) return flag(isValidDeviceType(device_type_arg(v)));
             auto n = integer(v);
             return flag(n >= 0 && n < COMPILE_TIME_MAX_DEVICE_TYPES && isValidDeviceType(static_cast<DeviceType>(n)));
         }
@@ -333,7 +344,6 @@ VALUE key_query(VALUE, VALUE value) {
         if (IS(is_per_backend_functionality_key)) return flag(isPerBackendFunctionalityKey(k));
         if (IS(get_runtime_dispatch_key_set)) return Keys::create(keys_class, getRuntimeDispatchKeySet(k));
         if (IS(get_backend_key_set_from_autograd)) return Keys::create(keys_class, getBackendKeySetFromAutograd(k));
-        TORCH_CHECK(!isAliasDispatchKey(k) && k != DispatchKey::Undefined, "Expected runtime key");
         if (IS(get_dispatch_table_index_for_dispatch_key)) return INT2NUM(getDispatchTableIndexForDispatchKey(k));
         if (IS(to_functionality_key)) return sym(toString(toFunctionalityKey(k)));
         if (IS(to_backend_component)) return sym(toString(toBackendComponent(k)));
@@ -345,14 +355,10 @@ VALUE key_query(VALUE, VALUE value) {
 }
 VALUE key_pair(VALUE, VALUE a, VALUE b) {
     return checked([&] {
+        // Same preconditions as LibTorch: getRuntimeDispatchKeySet rejects Undefined with c10::Error.
         auto x = parseDispatchKey(string_arg(a)), y = parseDispatchKey(string_arg(b));
-        TORCH_CHECK(x != DispatchKey::Undefined && y != DispatchKey::Undefined, "Undefined key");
         ID op = rb_frame_this_func();
-        if (IS(is_included_in_alias)) {
-            TORCH_CHECK(!isAliasDispatchKey(x) && isAliasDispatchKey(y), "Expected runtime key and alias");
-            return flag(isIncludedInAlias(x, y));
-        }
-        TORCH_CHECK(!isAliasDispatchKey(y), "Expected runtime key");
+        if (IS(is_included_in_alias)) return flag(isIncludedInAlias(x, y));
         return flag(runtimeDispatchKeySetHas(x, y));
     });
 }
