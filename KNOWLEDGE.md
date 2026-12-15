@@ -68,3 +68,4 @@
 * Pliki repozytorium w testach i generatorach czytaj z jawnym encoding: 'UTF-8'. Nie zakładaj locale UTF-8. Nowe metody Tensor rejestruj w ROADMAP.md lub audit/*.tsv.
 * Od 1.4 generuj wiązania ATen ze schematem przez python3 -B tools/aten_ops.py, następnie python3 -B tools/aten_coverage.py. Zachowuj ID i pełny typ w audit/aten-implemented*.tsv. Szablony at::symint mapuj na RbTorchAI::Symint. Porównania z C++ wykonuj w procesach potomnych, bo część danych kończy proces LibTorch.
 * Funkcje meta jąder strukturalnych generuj przez python3 -B tools/aten_meta.py. Porównuj je z bezpośrednim wywołaniem meta w C++, a nie z pełnym operatorem, bo jądro sprawdza dodatkowo typy i może zmienić rozmiar wyjścia.
+* Deklaracje bez schematu z prostymi typami generuj przez python3 -B tools/aten_simple.py. Rejestracja zgłasza błąd przy kolizji z publiczną metodą Ruby. Funkcję at:: o innej semantyce niż torch:: o tej samej nazwie umieszczaj w RbTorchAI::ATen.

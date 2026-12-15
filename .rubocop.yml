@@ -25,6 +25,7 @@ Lint/EmptyClass:
     - lib/rbtorch_ai/tensor.rb
     - lib/rbtorch_ai/layers.rb
     - lib/rbtorch_ai/aten_ops.rb
+    - lib/rbtorch_ai/simple.rb
 
 # Zachowaj oryginalne sygnatury ATen w generowanym RDoc.
 Layout/LineLength:

@@ -1,0 +1,235 @@
+id	cpp	type	ruby	binding	scope
+a00960342356c9385b9c	at::BlasBackendToString	std::string (at::BlasBackend)	RbTorchAI.blas_backend_to_string	native	typed C++ call
+644295a4ba773eef4400	at::Context::alertCuBLASConfigNotDeterministic	void () const	RbTorchAI::Context#alert_cublas_config_not_deterministic	native	typed C++ call
+46e873cfc90b62b334fc	at::Context::allowBF16ReductionCuBLAS	bool () const	RbTorchAI::Context#allow_bf16_reduction_cublas	native	typed C++ call
+1884a982f8d08a783012	at::Context::allowFP16AccumulationCuBLAS	bool () const	RbTorchAI::Context#allow_fp16_accumulation_cublas	native	typed C++ call
+2de3fecabbd9e85597ff	at::Context::allowFP16BF16ReductionMathSDP	bool () const	RbTorchAI::Context#allow_fp16_bf16_reduction_math_sdp	native	typed C++ call
+f69d86d06d7aa3c123df	at::Context::allowFP16ReductionCPU	bool () const	RbTorchAI::Context#allow_fp16_reduction_cpu	native	typed C++ call
+f5a52cd3a82bb0aea1d2	at::Context::allowFP16ReductionCuBLAS	bool () const	RbTorchAI::Context#allow_fp16_reduction_cublas	native	typed C++ call
+d77d24a164b8412a73d2	at::Context::allowTF32CuBLAS	bool () const	RbTorchAI::Context#allow_tf32_cublas	native	typed C++ call
+018f960827b4bb237806	at::Context::allowTF32CuDNN	bool () const	RbTorchAI::Context#allow_tf32_cudnn	native	typed C++ call
+9ad6fbac47df8da963cc	at::Context::allowTF32OneDNN	bool () const	RbTorchAI::Context#allow_tf32_onednn	native	typed C++ call
+55a01bf360aee06d7522	at::Context::areVmapFallbackWarningsEnabled	bool () const	RbTorchAI::Context#are_vmap_fallback_warnings_enabled	native	typed C++ call
+cb1e604409342f51d6f3	at::Context::benchmarkCuDNN	bool () const	RbTorchAI::Context#benchmark_cudnn	native	typed C++ call
+2bea91ea19e98215546c	at::Context::benchmarkLimitCuDNN	int () const	RbTorchAI::Context#benchmark_limit_cudnn	native	typed C++ call
+878206af815d915297da	at::Context::blasPreferredBackend	at::BlasBackend ()	RbTorchAI::Context#blas_preferred_backend	native	typed C++ call
+714700be4430b9590085	at::Context::checkSparseTensorInvariants	bool () const	RbTorchAI::Context#check_sparse_tensor_invariants	native	typed C++ call
+8d1e3d72316fa60d5a91	at::Context::deterministicAlgorithms	bool () const	RbTorchAI::Context#deterministic_algorithms	native	typed C++ call
+7c34d78d59f112939689	at::Context::deterministicAlgorithmsWarnOnly	bool () const	RbTorchAI::Context#deterministic_algorithms_warn_only	native	typed C++ call
+fc44e18def538c0dfa63	at::Context::deterministicCuDNN	bool () const	RbTorchAI::Context#deterministic_cudnn	native	typed C++ call
+eabea92f71b5ba31d5be	at::Context::deterministicFillUninitializedMemory	bool () const	RbTorchAI::Context#deterministic_fill_uninitialized_memory	native	typed C++ call
+4d5de4a85d8abe5cba97	at::Context::deterministicMkldnn	bool () const	RbTorchAI::Context#deterministic_mkldnn	native	typed C++ call
+7102d0b7105615bee7fb	at::Context::getROCmFAPreferredBackend	at::ROCmFABackend () const	RbTorchAI::Context#get_rocm_fa_preferred_backend	native	typed C++ call
+67a3e0bc405ee52bae2b	at::Context::hasCUDA	bool ()	RbTorchAI::Context.has_cuda	native	typed C++ call
+d04c6556677059dc4614	at::Context::hasCUDART	bool ()	RbTorchAI::Context.has_cudart	native	typed C++ call
+de44db8c8eccb9d227b3	at::Context::hasCuBLASLt	bool ()	RbTorchAI::Context.has_cublas_lt	native	typed C++ call
+509b59afd79c3f1d1405	at::Context::hasCuDNN	bool ()	RbTorchAI::Context.has_cudnn	native	typed C++ call
+d2dfa1e0c9a3422f1570	at::Context::hasCuSOLVER	bool ()	RbTorchAI::Context.has_cusolver	native	typed C++ call
+3a26e7743c59dc1673c4	at::Context::hasHIP	bool ()	RbTorchAI::Context.has_hip	native	typed C++ call
+d3c3e3a5ad871006fbfd	at::Context::hasHPU	bool ()	RbTorchAI::Context.has_hpu	native	typed C++ call
+7742fc96f62cecaefdf4	at::Context::hasIPU	bool ()	RbTorchAI::Context.has_ipu	native	typed C++ call
+3e0f6edee1bb7cd0d73d	at::Context::hasKleidiAI	bool ()	RbTorchAI::Context.has_kleidiai	native	typed C++ call
+a6dcde5b76963701858c	at::Context::hasLAPACK	bool ()	RbTorchAI::Context.has_lapack	native	typed C++ call
+88aa7fc1ebbef7e4a5a1	at::Context::hasLazy	bool ()	RbTorchAI::Context.has_lazy	native	typed C++ call
+640a4c6986b645586029	at::Context::hasMAGMA	bool ()	RbTorchAI::Context.has_magma	native	typed C++ call
+30c9e8d3eeeb9741a19d	at::Context::hasMAIA	bool ()	RbTorchAI::Context.has_maia	native	typed C++ call
+6a9d3c0c046b9e1d0a7c	at::Context::hasMKL	bool ()	RbTorchAI::Context.has_mkl	native	typed C++ call
+cf8e640ca99a0a94f56a	at::Context::hasMKLDNN	bool ()	RbTorchAI::Context.has_mkldnn	native	typed C++ call
+a7971d60dc30533e8976	at::Context::hasMPS	bool ()	RbTorchAI::Context.has_mps	native	typed C++ call
+bd9a5410aea6c471c4ef	at::Context::hasMTIA	bool ()	RbTorchAI::Context.has_mtia	native	typed C++ call
+5296d2ea64a952983113	at::Context::hasOpenMP	bool ()	RbTorchAI::Context.has_openmp	native	typed C++ call
+403f041dce629f192468	at::Context::hasROCM	bool ()	RbTorchAI::Context.has_rocm	native	typed C++ call
+a29dc386f900032ed66c	at::Context::hasXLA	bool ()	RbTorchAI::Context.has_xla	native	typed C++ call
+7ca1acc8b53e6d538c09	at::Context::hasXPU	bool ()	RbTorchAI::Context.has_xpu	native	typed C++ call
+d2f62bfa5c8749fc1061	at::Context::isDefaultMobileCPUAllocatorSet	bool ()	RbTorchAI::Context#is_default_mobile_cpu_allocator_set	native	typed C++ call
+f8f54008cdb7ecc2178f	at::Context::isXNNPACKAvailable	bool ()	RbTorchAI::Context.is_xnnpack_available	native	typed C++ call
+6ac28889681ed245a6db	at::Context::lazyInitCUDA	void ()	RbTorchAI::Context#lazy_init_cuda	native	typed C++ call
+ffe4b4610fcde07ad9ff	at::Context::lazyInitDevice	void (c10::DeviceType)	RbTorchAI::Context#lazy_init_device	native	typed C++ call
+b9936d80592fe6ca5318	at::Context::lazyInitHIP	void ()	RbTorchAI::Context#lazy_init_hip	native	typed C++ call
+b07c2ebedb4d7e382958	at::Context::lazyInitMTIA	void ()	RbTorchAI::Context#lazy_init_mtia	native	typed C++ call
+7aa6bab33028543cfeed	at::Context::lazyInitPrivateUse1	void ()	RbTorchAI::Context#lazy_init_private_use1	native	typed C++ call
+c304a6e46b792e0c5475	at::Context::lazyInitXPU	void ()	RbTorchAI::Context#lazy_init_xpu	native	typed C++ call
+5c1afac2cf7335d365d1	at::Context::linalgPreferredBackend	at::LinalgBackend () const	RbTorchAI::Context#linalg_preferred_backend	native	typed C++ call
+8aa38af0b10a3950fcab	at::Context::releaseWeightsWhenPrepacking	bool () const	RbTorchAI::Context#release_weights_when_prepacking	native	typed C++ call
+7f284626e8b68167fdb7	at::Context::setAllowBF16ReductionCuBLAS	void (bool)	RbTorchAI::Context#set_allow_bf16_reduction_cublas	native	typed C++ call
+243091bd3f94287445ae	at::Context::setAllowFP16AccumulationCuBLAS	void (bool)	RbTorchAI::Context#set_allow_fp16_accumulation_cublas	native	typed C++ call
+92f640f42ead8aa078af	at::Context::setAllowFP16BF16ReductionMathSDP	void (bool)	RbTorchAI::Context#set_allow_fp16_bf16_reduction_math_sdp	native	typed C++ call
+75019d9b7140404f4d7e	at::Context::setAllowFP16ReductionCPU	void (bool)	RbTorchAI::Context#set_allow_fp16_reduction_cpu	native	typed C++ call
+3c4665be6a1fa051f236	at::Context::setAllowFP16ReductionCuBLAS	void (bool)	RbTorchAI::Context#set_allow_fp16_reduction_cublas	native	typed C++ call
+74fd2d9a8a3e3885c91b	at::Context::setAllowTF32CuBLAS	void (bool)	RbTorchAI::Context#set_allow_tf32_cublas	native	typed C++ call
+12f3afb6398f7b29d3be	at::Context::setAllowTF32CuDNN	void (bool)	RbTorchAI::Context#set_allow_tf32_cudnn	native	typed C++ call
+d74f38ba5626de0d2709	at::Context::setAllowTF32OneDNN	void (bool)	RbTorchAI::Context#set_allow_tf32_onednn	native	typed C++ call
+2565b2d05d6638fe1999	at::Context::setBenchmarkCuDNN	void (bool)	RbTorchAI::Context#set_benchmark_cudnn	native	typed C++ call
+79564a36900174882e12	at::Context::setBenchmarkLimitCuDNN	void (int)	RbTorchAI::Context#set_benchmark_limit_cudnn	native	typed C++ call
+19c09e487b73d106d542	at::Context::setBlasPreferredBackend	void (at::BlasBackend)	RbTorchAI::Context#set_blas_preferred_backend	native	typed C++ call
+259eb3da9b99f58da321	at::Context::setCheckSparseTensorInvariants	void (bool)	RbTorchAI::Context#set_check_sparse_tensor_invariants	native	typed C++ call
+9688796fc719f07dbace	at::Context::setDefaultMobileCPUAllocator	void ()	RbTorchAI::Context#set_default_mobile_cpu_allocator	native	typed C++ call
+0b88920a9f871c50e96f	at::Context::setDeterministicAlgorithms	void (bool, bool)	RbTorchAI::Context#set_deterministic_algorithms	native	typed C++ call
+9ca4181fe16f9ef04aee	at::Context::setDeterministicCuDNN	void (bool)	RbTorchAI::Context#set_deterministic_cudnn	native	typed C++ call
+ff398d5df62aee113f41	at::Context::setDeterministicFillUninitializedMemory	void (bool)	RbTorchAI::Context#set_deterministic_fill_uninitialized_memory	native	typed C++ call
+8bef820904de8793e5d9	at::Context::setDeterministicMkldnn	void (bool)	RbTorchAI::Context#set_deterministic_mkldnn	native	typed C++ call
+10c1ee3a9e44291fc05d	at::Context::setDisplayVmapFallbackWarnings	void (bool)	RbTorchAI::Context#set_display_vmap_fallback_warnings	native	typed C++ call
+5a49bd886c4ff4043756	at::Context::setFloat32MatmulPrecision	void (const std::string &)	RbTorchAI::Context#set_float32_matmul_precision	native	typed C++ call
+1bc0dcff9d94b7bfe003	at::Context::setFlushDenormal	bool (bool)	RbTorchAI::Context.set_flush_denormal	native	typed C++ call
+bbffa8050fbfc87eabc1	at::Context::setLinalgPreferredBackend	void (at::LinalgBackend)	RbTorchAI::Context#set_linalg_preferred_backend	native	typed C++ call
+170b71c9f2a58f35de26	at::Context::setROCmFAPreferredBackend	void (at::ROCmFABackend)	RbTorchAI::Context#set_rocm_fa_preferred_backend	native	typed C++ call
+80abf6349c7aa824c7dc	at::Context::setReleaseWeightsWhenPrepacking	void (bool)	RbTorchAI::Context#set_release_weights_when_prepacking	native	typed C++ call
+f80a14b7a91ea362d771	at::Context::setSDPUseCuDNN	void (bool)	RbTorchAI::Context#set_sdp_use_cudnn	native	typed C++ call
+4e5e0179565d4f4e5770	at::Context::setSDPUseFlash	void (bool)	RbTorchAI::Context#set_sdp_use_flash	native	typed C++ call
+252da065637c621a4351	at::Context::setSDPUseMath	void (bool)	RbTorchAI::Context#set_sdp_use_math	native	typed C++ call
+aa23dfad92d466a81f18	at::Context::setSDPUseMemEfficient	void (bool)	RbTorchAI::Context#set_sdp_use_mem_efficient	native	typed C++ call
+28fea650c7079d3960ef	at::Context::setSDPUseOverrideable	void (bool)	RbTorchAI::Context#set_sdp_use_overrideable	native	typed C++ call
+17bd7eca01eafd56d485	at::Context::setUserEnabledCuDNN	void (bool)	RbTorchAI::Context#set_user_enabled_cudnn	native	typed C++ call
+c39a56409bffaa83730d	at::Context::setUserEnabledMkldnn	void (bool)	RbTorchAI::Context#set_user_enabled_mkldnn	native	typed C++ call
+6b4d8557e9de2e1212ac	at::Context::setUserEnabledNNPACK	void (bool)	RbTorchAI::Context#set_user_enabled_nnpack	native	typed C++ call
+6024eb2a19cabddc6b59	at::Context::unsetDefaultMobileCPUAllocator	void ()	RbTorchAI::Context#unset_default_mobile_cpu_allocator	native	typed C++ call
+3da78a07d7744295cec0	at::Context::userEnabledCuDNN	bool () const	RbTorchAI::Context#user_enabled_cudnn	native	typed C++ call
+d6030fb81d4097b797ae	at::Context::userEnabledCuDNNSDP	bool () const	RbTorchAI::Context#user_enabled_cudnn_sdp	native	typed C++ call
+85fc9beaf7e95826e8da	at::Context::userEnabledFlashSDP	bool () const	RbTorchAI::Context#user_enabled_flash_sdp	native	typed C++ call
+e85655d068f9a90ab69d	at::Context::userEnabledMathSDP	bool () const	RbTorchAI::Context#user_enabled_math_sdp	native	typed C++ call
+4c2dbf2fe526087d4ab9	at::Context::userEnabledMemEfficientSDP	bool () const	RbTorchAI::Context#user_enabled_mem_efficient_sdp	native	typed C++ call
+f56e052fa02ed4af38de	at::Context::userEnabledMkldnn	bool () const	RbTorchAI::Context#user_enabled_mkldnn	native	typed C++ call
+8641e086b6b82761db41	at::Context::userEnabledNNPACK	bool () const	RbTorchAI::Context#user_enabled_nnpack	native	typed C++ call
+a79cbf1ac94b0dbd5c8e	at::Context::userEnabledOverrideableSDP	bool () const	RbTorchAI::Context#user_enabled_overrideable_sdp	native	typed C++ call
+87f1b0998ce6fdc0c6c4	at::Context::versionCUDART	long ()	RbTorchAI::Context.version_cudart	native	typed C++ call
+622e5268190958067f9c	at::Context::versionCuDNN	long ()	RbTorchAI::Context.version_cudnn	native	typed C++ call
+41ff9b632dc2ca76a23f	at::LinalgBackendToString	std::string (at::LinalgBackend)	RbTorchAI.linalg_backend_to_string	native	typed C++ call
+990a884e273d7b177ca6	at::NamesMode::is_enabled	bool ()	RbTorchAI::NamesMode.is_enabled	native	typed C++ call
+c84024142d600c04267d	at::NamesMode::set_enabled	void (bool)	RbTorchAI::NamesMode.set_enabled	native	typed C++ call
+40839d54bfff225435d2	at::ROCmFABackendToString	std::string (at::ROCmFABackend)	RbTorchAI.rocm_fa_backend_to_string	native	typed C++ call
+95d46e9b9dbace9eab38	at::SavedTensorDefaultHooks::disable	void (const std::string &, const bool)	RbTorchAI::SavedTensorDefaultHooks.disable	native	1 optional trailing C++ defaults
+12e5f104ffa592fb7757	at::SavedTensorDefaultHooks::enable	void ()	RbTorchAI::SavedTensorDefaultHooks.enable	native	typed C++ call
+86418de44acaf60f96df	at::SavedTensorDefaultHooks::is_enabled	bool ()	RbTorchAI::SavedTensorDefaultHooks.is_enabled	native	typed C++ call
+37482584a4641e02e686	at::SavedTensorDefaultHooks::lazy_initialize	void ()	RbTorchAI::SavedTensorDefaultHooks.lazy_initialize	native	typed C++ call
+a568174cbfa90e173213	at::SavedTensorDefaultHooks::set_tracing	bool (bool)	RbTorchAI::SavedTensorDefaultHooks.set_tracing	native	typed C++ call
+5dd832deebe4384f6290	at::Tensor::_fw_grad	const Tensor &(uint64_t) const	RbTorchAI::Tensor#_fw_grad	native	typed C++ call
+cc55bb03ebfb1262ba23	at::Tensor::_set_fw_grad	void (const TensorBase &, uint64_t, bool) const	RbTorchAI::Tensor#_set_fw_grad	native	typed C++ call
+725eca52a9a2567cc8fa	at::Tensor::cuda	Tensor () const	RbTorchAI::Tensor#cuda	native	typed C++ call
+9f6f47a6f3316512ea67	at::Tensor::data	Tensor () const	RbTorchAI::Tensor#data	native	typed C++ call
+23694facf35a1919c7ae	at::Tensor::grad	const Tensor &() const	RbTorchAI::Tensor#grad	adapter	existing Ruby method; see test/aten_simple_test.rb
+a38950df672ab0bf98f6	at::Tensor::hip	Tensor () const	RbTorchAI::Tensor#hip	native	typed C++ call
+cc1178159937384986a6	at::Tensor::is_variable	bool () const noexcept	RbTorchAI::Tensor#is_variable	native	typed C++ call
+f8af44a2d5fa9d0b2733	at::Tensor::meta	Tensor () const	RbTorchAI::Tensor#meta	native	typed C++ call
+65091c08352bd7dae0ff	at::Tensor::metal	Tensor () const	RbTorchAI::Tensor#metal	native	typed C++ call
+8d7533dd1f1f74cd17ed	at::Tensor::mutable_grad	Tensor &() const	RbTorchAI::Tensor#mutable_grad	native	typed C++ call
+fa666d8f76a3abfa654f	at::Tensor::toBackend	Tensor (Backend) const	RbTorchAI::Tensor#to_backend	native	typed C++ call
+f8516dc3f97b113f0bd9	at::Tensor::toType	Tensor (ScalarType) const	RbTorchAI::Tensor#to_type	native	typed C++ call
+b57ca85bef21f2cf92c4	at::Tensor::ve	Tensor () const	RbTorchAI::Tensor#ve	native	typed C++ call
+f8222115a832e49296d7	at::Tensor::vulkan	Tensor () const	RbTorchAI::Tensor#vulkan	native	typed C++ call
+4a55f8d3952f820ad438	at::TensorBase::_base	const TensorBase &() const	RbTorchAI::Tensor#_base	native	typed C++ call
+e8483504834d5dc41cbd	at::TensorBase::_fw_grad	const Tensor &(uint64_t) const	RbTorchAI::Tensor#_fw_grad	native	typed C++ call
+4d465af44ac6d224ddb7	at::TensorBase::_is_zerotensor	bool () const	RbTorchAI::Tensor#_is_zerotensor	native	typed C++ call
+a26bf4adb536c78792a5	at::TensorBase::_set_conj	void (bool) const	RbTorchAI::Tensor#_set_conj	native	typed C++ call
+47e7331d5069f6768a6a	at::TensorBase::_set_fw_grad	void (const TensorBase &, uint64_t, bool) const	RbTorchAI::Tensor#_set_fw_grad	native	typed C++ call
+686883976ad1b202c451	at::TensorBase::_set_neg	void (bool) const	RbTorchAI::Tensor#_set_neg	native	typed C++ call
+a518caa49c8d9e80859a	at::TensorBase::_set_zero	void (bool) const	RbTorchAI::Tensor#_set_zero	native	typed C++ call
+ca62c0209fcea0b025b2	at::TensorBase::_version	int64_t () const	RbTorchAI::Tensor#_version	native	typed C++ call
+6f9f1b7b3d8ee91e1691	at::TensorBase::data	TensorBase () const	RbTorchAI::Tensor#data	native	typed C++ call
+90efed2b762eaabe195d	at::TensorBase::dtype	caffe2::TypeMeta () const	RbTorchAI::Tensor#dtype	native	typed C++ call
+c9f991003d92c6bb351f	at::TensorBase::options	TensorOptions () const	RbTorchAI::Tensor#options	native	typed C++ call
+fce038f989f66b68c1eb	at::TensorBase::print	void () const	RbTorchAI::Tensor#print	native	typed C++ call
+d76be8f56f492043f5c7	at::TensorBase::reset	void ()	RbTorchAI::Tensor#reset	native	typed C++ call
+dfa313a87fae6c945a2a	at::TensorBase::set_data	void (const TensorBase &) const	RbTorchAI::Tensor#set_data	native	typed C++ call
+cbfe9518cbfb91252dfa	at::TensorBase::share_memory_	void ()	RbTorchAI::Tensor#share_memory_	native	typed C++ call
+9bb535fde00cc3aeccf2	at::TensorBase::toString	std::string () const	RbTorchAI::Tensor#to_string	native	typed C++ call
+f511b21510b636cd1d6d	at::TensorBase::use_count	size_t () const noexcept	RbTorchAI::Tensor#use_count	native	typed C++ call
+0a115636d39f47d5726b	at::TensorBase::weak_use_count	size_t () const noexcept	RbTorchAI::Tensor#weak_use_count	native	typed C++ call
+c4dd1f84c0e6f2089888	at::_crash_if_asan	int (int)	RbTorchAI._crash_if_asan	native	typed C++ call
+c6ec965b0bcc0c5521b1	at::_is_zerotensor	bool (const Tensor &)	RbTorchAI._is_zerotensor	native	typed C++ call
+c9f5c0c0486749e680b4	at::accelerator::deviceCount	c10::DeviceIndex ()	RbTorchAI::Accelerator.device_count	native	typed C++ call
+38a018fda8300332b94c	at::accelerator::exchangeDevice	c10::DeviceIndex (c10::DeviceIndex)	RbTorchAI::Accelerator.exchange_device	native	typed C++ call
+9a3b2e304ddbf856998d	at::accelerator::getDeviceIndex	c10::DeviceIndex ()	RbTorchAI::Accelerator.get_device_index	native	typed C++ call
+458175e863d9f6704401	at::accelerator::isAccelerator	bool (c10::DeviceType)	RbTorchAI::Accelerator.is_accelerator	native	typed C++ call
+707c5ced36ead7de3bd9	at::accelerator::maybeExchangeDevice	c10::DeviceIndex (c10::DeviceIndex)	RbTorchAI::Accelerator.maybe_exchange_device	native	typed C++ call
+de7e97103429a02717c3	at::accelerator::setDeviceIndex	void (c10::DeviceIndex)	RbTorchAI::Accelerator.set_device_index	native	typed C++ call
+01b8a933d844da165674	at::accelerator::synchronizeDevice	void (c10::DeviceIndex)	RbTorchAI::Accelerator.synchronize_device	native	typed C++ call
+4684126d5027fa9b7ed3	at::are_expandable	bool (IntArrayRef, IntArrayRef)	RbTorchAI.are_expandable	native	typed C++ call
+3ccf507fc2709fdc16bf	at::assert_no_internal_overlap	void (const TensorBase &)	RbTorchAI.assert_no_internal_overlap	native	typed C++ call
+679f61dfb3339ed0bd9e	at::assert_no_overlap	void (const TensorBase &, const TensorBase &)	RbTorchAI.assert_no_overlap	native	typed C++ call
+6567604338270c77f639	at::assert_no_partial_overlap	void (const TensorBase &, const TensorBase &)	RbTorchAI.assert_no_partial_overlap	native	typed C++ call
+101bace9fe90a1d1f668	at::check_dim_size	void (const Tensor &, int64_t, int64_t, int64_t)	RbTorchAI.check_dim_size	native	typed C++ call
+d88fe9b5e6001fbfdf7e	at::clearCallbacks	void ()	RbTorchAI.clear_callbacks	native	typed C++ call
+4d1015f29b6b802256d0	at::clearGlobalCallbacks	void ()	RbTorchAI.clear_global_callbacks	native	typed C++ call
+cd337604547b485dd4b3	at::clearThreadLocalCallbacks	void ()	RbTorchAI.clear_thread_local_callbacks	native	typed C++ call
+7f376626afbb76bd9870	at::conj	Tensor (const Tensor &)	RbTorchAI.conj	native	typed C++ call
+65e852a40ea5649cd33e	at::device_of	std::optional<Device> (const Tensor &)	RbTorchAI.device_of	native	typed C++ call
+4832f823fadcf4fb783b	at::device_of	std::optional<Device> (const std::optional<Tensor> &)	RbTorchAI.device_of	native	typed C++ call
+1b1443e9e8cbf2085089	at::divup	int64_t (int64_t, int64_t)	RbTorchAI.divup	native	typed C++ call
+d1a8215888cd56f1edd3	at::enableRecordFunction	void (bool)	RbTorchAI.enable_record_function	native	1 optional trailing C++ defaults
+628479d32bfa4f8eb03c	at::geometry_is_contiguous	bool (IntArrayRef, IntArrayRef)	RbTorchAI.geometry_is_contiguous	native	typed C++ call
+ecaabbd70f7a5c40e113	at::getNumGPUs	size_t ()	RbTorchAI.get_num_gpus	native	typed C++ call
+c2bdd2ad3b81ae781312	at::get_cpu_capability	std::string ()	RbTorchAI.get_cpu_capability	native	typed C++ call
+62fa29a596c3cdba04b5	at::get_cxx_flags	std::string ()	RbTorchAI.get_cxx_flags	native	typed C++ call
+5a489f4d8bfbe323bb67	at::get_mkl_version	std::string ()	RbTorchAI.get_mkl_version	native	typed C++ call
+7026371294f8c379817d	at::get_mkldnn_version	std::string ()	RbTorchAI.get_mkldnn_version	native	typed C++ call
+19e55ee843f417333545	at::get_num_interop_threads	size_t ()	RbTorchAI.get_num_interop_threads	native	typed C++ call
+919ee677b93c942b195c	at::get_num_threads	int ()	RbTorchAI.get_num_threads	native	typed C++ call
+9bd671c0b83f8251dcaa	at::get_openmp_version	std::string ()	RbTorchAI.get_openmp_version	native	typed C++ call
+2934a4e6c67fc5126795	at::get_parallel_info	std::string ()	RbTorchAI.get_parallel_info	native	typed C++ call
+cb675ee995ac229c011b	at::get_tensor_base	const TensorBase &(const Tensor &)	RbTorchAI.get_tensor_base	native	typed C++ call
+785f57195162264a79c0	at::get_thread_num	int ()	RbTorchAI.get_thread_num	native	typed C++ call
+30178b3f463cf53d7029	at::globalContext	Context &()	RbTorchAI.global_context	native	typed C++ call
+11edaff7fec09e753ad6	at::hasCUDA	bool ()	RbTorchAI.has_cuda	native	typed C++ call
+3a947894660ce7dcdb9f	at::hasCallbacks	bool ()	RbTorchAI.has_callbacks	native	typed C++ call
+643677036bf65d1f7ebf	at::hasGlobalCallbacks	bool ()	RbTorchAI.has_global_callbacks	native	typed C++ call
+6af84c03494013f490da	at::hasHIP	bool ()	RbTorchAI.has_hip	native	typed C++ call
+52cc20067b39b38a303c	at::hasHPU	bool ()	RbTorchAI.has_hpu	native	typed C++ call
+c7384fdad6ee6ba87f04	at::hasIPU	bool ()	RbTorchAI.has_ipu	native	typed C++ call
+b1ec0c6a59d78f1293e1	at::hasKleidiAI	bool ()	RbTorchAI.has_kleidiai	native	typed C++ call
+18b1d8c6b10072f11091	at::hasLAPACK	bool ()	RbTorchAI.has_lapack	native	typed C++ call
+ff6de65a5aa37ad0310c	at::hasMAGMA	bool ()	RbTorchAI.has_magma	native	typed C++ call
+a99f29dd02d3a449cbbc	at::hasMAIA	bool ()	RbTorchAI.has_maia	native	typed C++ call
+9c53a64eaa0e5d78f85b	at::hasMKL	bool ()	RbTorchAI.has_mkl	native	typed C++ call
+94fcc5bd0ff6830b3621	at::hasMKLDNN	bool ()	RbTorchAI.has_mkldnn	native	typed C++ call
+834042f34179f4b2d819	at::hasMPS	bool ()	RbTorchAI.has_mps	native	typed C++ call
+18765dd4d7f3edd8b2ec	at::hasMTIA	bool ()	RbTorchAI.has_mtia	native	typed C++ call
+2ee9eee527a8e02c9233	at::hasOpenMP	bool ()	RbTorchAI.has_openmp	native	typed C++ call
+86158e58abeb47c13477	at::hasThreadLocalCallbacks	bool ()	RbTorchAI.has_thread_local_callbacks	native	typed C++ call
+242092f738903d338ba5	at::hasXLA	bool ()	RbTorchAI.has_xla	native	typed C++ call
+c814bbdfa9ccd6e923f3	at::hasXPU	bool ()	RbTorchAI.has_xpu	native	typed C++ call
+3ddc9da928cf2284c189	at::in_parallel_region	bool ()	RbTorchAI.in_parallel_region	native	typed C++ call
+e629fdc7fbda3bb3008f	at::indexing::copy_to	void (const Tensor &, const Tensor &)	RbTorchAI::Indexing.copy_to	native	typed C++ call
+c98fbdbbca7a896e2637	at::infer_dense_strides	std::vector<int64_t> (IntArrayRef, IntArrayRef)	RbTorchAI.infer_dense_strides	native	typed C++ call
+e282b12f5bcf51e640e3	at::infer_size	std::vector<int64_t> (IntArrayRef, IntArrayRef)	RbTorchAI.infer_size	native	typed C++ call
+8709ffe60f0d3f788c30	at::infer_size_dimvector	DimVector (IntArrayRef, IntArrayRef)	RbTorchAI.infer_size_dimvector	native	typed C++ call
+9905c949d8335cb09d58	at::init	void ()	RbTorchAI.init	native	typed C++ call
+b46289aca863b4e83345	at::init_num_threads	void ()	RbTorchAI.init_num_threads	native	typed C++ call
+8b5aba0cecc8e29f7a9e	at::internal::lazy_init_num_threads	void ()	RbTorchAI::Internal.lazy_init_num_threads	native	typed C++ call
+20a54f7ea730676f25f4	at::internal::set_thread_num	void (int)	RbTorchAI::Internal.set_thread_num	native	typed C++ call
+4b30ba2af849f1558917	at::intraop_default_num_threads	int ()	RbTorchAI.intraop_default_num_threads	native	typed C++ call
+192c85213ab642342fc6	at::isRecordFunctionEnabled	bool ()	RbTorchAI.is_record_function_enabled	native	typed C++ call
+9bf91be26959b6e59e68	at::is_complex	bool (const Tensor &)	RbTorchAI.is_complex	native	typed C++ call
+037a63cb7010241d4574	at::is_conj	bool (const Tensor &)	RbTorchAI.is_conj	native	typed C++ call
+2b2528d302d03b9e0eeb	at::is_expandable_to	bool (IntArrayRef, IntArrayRef)	RbTorchAI.is_expandable_to	native	typed C++ call
+632f48bef17fff6b1de1	at::is_expandable_to	bool (SymIntArrayRef, c10::SymIntArrayRef)	RbTorchAI.is_expandable_to	native	typed C++ call
+79d548e00f582a2a6178	at::is_floating_point	bool (const Tensor &)	RbTorchAI.is_floating_point	native	typed C++ call
+fb0f66768e9e9e3f8329	at::is_inference	bool (const Tensor &)	RbTorchAI.is_inference	native	typed C++ call
+7469ef486f619a8904fe	at::is_neg	bool (const Tensor &)	RbTorchAI.is_neg	native	typed C++ call
+4035b16c717c65ab3dd4	at::is_signed	bool (const Tensor &)	RbTorchAI.is_signed	native	typed C++ call
+95db159fcd6237337279	at::manual_seed	void (uint64_t)	RbTorchAI.manual_seed	native	typed C++ call
+677a97513a73cb3bb83f	at::maybe_wrap_dim	int64_t (int64_t, TensorList)	RbTorchAI.maybe_wrap_dim	native	typed C++ call
+649abe28b2eab43672ec	at::namedinference::propagate_names	void (const Tensor &, const Tensor &)	RbTorchAI::Namedinference.propagate_names	native	typed C++ call
+901bcbcf9b3770034138	at::namedinference::propagate_names	void (const TensorBase &, const TensorBase &)	RbTorchAI::Namedinference.propagate_names	native	typed C++ call
+95639528d0274bab306e	at::namedinference::propagate_names_except	void (const Tensor &, const Tensor &, IntArrayRef)	RbTorchAI::Namedinference.propagate_names_except	native	typed C++ call
+bbe5efb6fccbc4579047	at::namedinference::propagate_names_for_expand	void (const Tensor &, const Tensor &)	RbTorchAI::Namedinference.propagate_names_for_expand	native	typed C++ call
+65fc42129b692cf533e6	at::namedinference::propagate_names_for_reduction	void (const Tensor &, const Tensor &, IntArrayRef, bool)	RbTorchAI::Namedinference.propagate_names_for_reduction	native	typed C++ call
+1439723c12858ae6f396	at::numel	int64_t (const Tensor &)	RbTorchAI.numel	native	typed C++ call
+e9fe9bc6b814d8526435	at::print	void (const Tensor &, int64_t)	RbTorchAI.print	native	1 optional trailing C++ defaults
+639be7ee0a8c5efd200a	at::reportNYIDimnameOverload	void (const char *)	RbTorchAI.report_nyi_dimname_overload	native	typed C++ call
+4406341853661c971133	at::sequence_number::get_and_increment	uint64_t ()	RbTorchAI::SequenceNumber.get_and_increment	native	typed C++ call
+b311f0cf62771f92ab6b	at::sequence_number::peek	uint64_t ()	RbTorchAI::SequenceNumber.peek	native	typed C++ call
+7c562078973ed51d113f	at::set_num_interop_threads	void (int)	RbTorchAI.set_num_interop_threads	native	typed C++ call
+9500ef5b332e2a152520	at::set_num_threads	void (int)	RbTorchAI.set_num_threads	native	typed C++ call
+ae18f034b6b2236127ee	at::set_record_function_seed_for_testing	void (uint32_t)	RbTorchAI.set_record_function_seed_for_testing	native	typed C++ call
+84e9cdf087125ef1400d	at::share_memory_	void (TensorBase &)	RbTorchAI.share_memory_	native	typed C++ call
+0902f950c6dd45aa5827	at::show_config	std::string ()	RbTorchAI.show_config	native	typed C++ call
+b41d25d04066ca432ec5	at::tensor	Tensor (ArrayRef<int64_t>)	RbTorchAI::ATen.tensor	native	typed C++ call
+a49bea837381f6453a0a	at::tensor	Tensor (ArrayRef<int64_t>, const TensorOptions &)	RbTorchAI::ATen.tensor	native	typed C++ call
+4b7cca6a101d18f39a65	at::tensor	Tensor (double)	RbTorchAI::ATen.tensor	native	typed C++ call
+c3bc67d9df583815688c	at::tensor	Tensor (double, const TensorOptions &)	RbTorchAI::ATen.tensor	native	typed C++ call
+7e67cca8dcfe84be79ec	at::tensor	Tensor (int)	RbTorchAI::ATen.tensor	native	typed C++ call
+319033b0e43732b1f108	at::tensor	Tensor (int, const TensorOptions &)	RbTorchAI::ATen.tensor	native	typed C++ call
+3a29943ab6f4e70c8f03	at::tensor	Tensor (int16_t)	RbTorchAI::ATen.tensor	native	typed C++ call
+1ecf1ac647412c911c5d	at::tensor	Tensor (int16_t, const TensorOptions &)	RbTorchAI::ATen.tensor	native	typed C++ call
+4a609aad7aa6e88c910d	at::tensor	Tensor (int64_t)	RbTorchAI::ATen.tensor	native	typed C++ call
+aac0e5d5f18c13d7586c	at::tensor	Tensor (int64_t, const TensorOptions &)	RbTorchAI::ATen.tensor	native	typed C++ call

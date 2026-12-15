@@ -577,3 +577,24 @@ ruby -Ilib -Iext test/aten_meta_test.rb
 Program referencyjny wywołuje meta bezpośrednio przez własną klasę pochodną. W 229 przypadkach
 zgadza się typ, kształt i kroki wyjść lub błąd. Pozostałe 43 klasy wymagają argumentów,
 których generator nie tworzy, np. list tensorów opcjonalnych lub napisów. Sprawdzają je testy jednostkowe.
+
+### Piąta partia 1.4
+
+[aten-implemented-5.tsv](aten-implemented-5.tsv) obejmuje 234 deklaracje bez schematu dyspozytora.
+233 wpisy są natywne, Tensor::grad korzysta z istniejącej metody. Generator wybiera funkcje, których
+parametry i wynik mają konwersję w simple.cpp. Nazwy Ruby są w snake_case, a skróty takie jak CuDNN
+i OpenMP zapisuje jako jedno słowo (`allow_tf32_cudnn`, `has_openmp`). Końcowe argumenty domyślne C++
+można pominąć. Metody statyczne są metodami klasy, np. `RbTorchAI::Context.has_lapack`.
+`RbTorchAI.global_context` zwraca pożyczony singleton, a `Context.new` tworzy osobny obiekt.
+Wartości BlasBackend i LinalgBackend mają postać zwracaną przez funkcje ToString.
+
+```sh
+python3 -B tools/aten_simple.py
+python3 -B tools/aten_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_simple_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_simple_reference
+ATEN_SIMPLE_REFERENCE="$(/tmp/aten_simple_reference)" ruby -Ilib -Iext test/aten_simple_test.rb
+```
+
+Wyniki zależą od konfiguracji kompilacji LibTorch, więc wzorzec trzeba przygotować z tą samą biblioteką.
+Context::versionCuDNN bez biblioteki CUDA zgłasza błąd zarówno w C++, jak i w Ruby.

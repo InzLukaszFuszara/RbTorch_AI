@@ -4759,6 +4759,7 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
 | [Druga](audit/aten-implemented-2.tsv) | 500 | Operatory ATen przez dyspozytor |
 | [Trzecia](audit/aten-implemented-3.tsv) | 554 | Operatory ATen, metody Tensor i szablony at::symint |
 | [Czwarta](audit/aten-implemented-4.tsv) | 302 | 272 funkcje meta jąder strukturalnych i 30 setterów precompute_out |
+| [Piąta](audit/aten-implemented-5.tsv) | 234 | Context, wątki, wersje, metody Tensor i funkcje wolne bez schematu |
 
 - [x] Udostępnić 1554 przeciążenia ze schematem dyspozytora. Funkcje at:: trafiają do `RbTorchAI`,
   metody do `RbTorchAI::Tensor`, a szablony at::symint do `RbTorchAI::Symint`.
@@ -4771,8 +4772,12 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
   `PrecomputeOut`, którego settery tworzą kopię i odrzucają ponowne ustawienie pola.
 - [x] Porównać 229 wywołań meta z bezpośrednim wywołaniem C++ ([program](tools/aten_meta_reference.py)).
   Zgadza się typ, kształt i kroki 189 zestawów wyjść oraz 40 błędów.
-- [ ] Udostępnić pozostałe 1105 deklaracji bez schematu dyspozytora, w tym TensorIterator,
-  Context, record_function i metody TensorBase.
+- [x] Udostępnić 93 metody `RbTorchAI::Context` z `RbTorchAI.global_context` lub `Context.new`,
+  funkcje wątków i wersji, 32 metody Tensor oraz funkcje wolne ATen ([234 ID](audit/aten-implemented-5.tsv)).
+  at::tensor zwraca tensor 1-D, więc trafia do `RbTorchAI::ATen.tensor`, a `RbTorchAI.tensor` pozostaje torch::tensor.
+- [x] Porównać 47 wyników z [programem C++](tools/aten_simple_reference.cpp), w tym konfigurację, wersje bibliotek i stan Context.
+- [ ] Udostępnić pozostałe 871 deklaracji bez schematu dyspozytora, w tym TensorIterator,
+  record_function, TensorGeometry, DeprecatedTypeProperties i fabryki torch::.
 
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).

@@ -3,7 +3,7 @@ id	cpp	type	profiles	ruby_candidates	status
 c34650cb90992664c5cb	at::AutoDispatchBelowAutograd::AutoDispatchBelowAutograd	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 c8f2368c27c14040cc62	at::AutoDispatchSkipFunctionalize::AutoDispatchSkipFunctionalize	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 9df6ca6ecaed9b416d31	at::AutoNonVariableTypeMode::AutoNonVariableTypeMode	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a00960342356c9385b9c	at::BlasBackendToString	std::string (at::BlasBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+a00960342356c9385b9c	at::BlasBackendToString	std::string (at::BlasBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.blas_backend_to_string	candidate
 314dce5a70315c308afd	at::CPU	DeprecatedTypeProperties &(ScalarType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 e7d2681d27e86b9a28bc	at::CPUGeneratorImpl::CPUGeneratorImpl	void (uint64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 27e2949d0c083680f549	at::CPUGeneratorImpl::clone	std::shared_ptr<CPUGeneratorImpl> () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -28,113 +28,113 @@ e476b092c1d54807f2a7	at::CPUGeneratorImpl::set_next_double_normal_sample	void (s
 deb0ffd9e74b12d60ce1	at::Context::Context	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 41b6ad636aa6a18234a2	at::Context::_SMCarveout_EXPERIMENTAL	std::optional<int32_t> () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a40d51cc907787461dff	at::Context::_setSMCarveout_EXPERIMENTAL	void (std::optional<int32_t>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-644295a4ba773eef4400	at::Context::alertCuBLASConfigNotDeterministic	void () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+644295a4ba773eef4400	at::Context::alertCuBLASConfigNotDeterministic	void () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#alert_cublas_config_not_deterministic	candidate
 5eb6a8d4378738f6c48c	at::Context::alertNotDeterministic	void (const std::string_view &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-46e873cfc90b62b334fc	at::Context::allowBF16ReductionCuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-1884a982f8d08a783012	at::Context::allowFP16AccumulationCuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2de3fecabbd9e85597ff	at::Context::allowFP16BF16ReductionMathSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f69d86d06d7aa3c123df	at::Context::allowFP16ReductionCPU	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f5a52cd3a82bb0aea1d2	at::Context::allowFP16ReductionCuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d77d24a164b8412a73d2	at::Context::allowTF32CuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-018f960827b4bb237806	at::Context::allowTF32CuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9ad6fbac47df8da963cc	at::Context::allowTF32OneDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-55a01bf360aee06d7522	at::Context::areVmapFallbackWarningsEnabled	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-cb1e604409342f51d6f3	at::Context::benchmarkCuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2bea91ea19e98215546c	at::Context::benchmarkLimitCuDNN	int () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-878206af815d915297da	at::Context::blasPreferredBackend	at::BlasBackend ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-714700be4430b9590085	at::Context::checkSparseTensorInvariants	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+46e873cfc90b62b334fc	at::Context::allowBF16ReductionCuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_bf16_reduction_cublas	candidate
+1884a982f8d08a783012	at::Context::allowFP16AccumulationCuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_fp16_accumulation_cublas	candidate
+2de3fecabbd9e85597ff	at::Context::allowFP16BF16ReductionMathSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_fp16_bf16_reduction_math_sdp	candidate
+f69d86d06d7aa3c123df	at::Context::allowFP16ReductionCPU	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_fp16_reduction_cpu	candidate
+f5a52cd3a82bb0aea1d2	at::Context::allowFP16ReductionCuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_fp16_reduction_cublas	candidate
+d77d24a164b8412a73d2	at::Context::allowTF32CuBLAS	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_tf32_cublas	candidate
+018f960827b4bb237806	at::Context::allowTF32CuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_tf32_cudnn	candidate
+9ad6fbac47df8da963cc	at::Context::allowTF32OneDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#allow_tf32_onednn	candidate
+55a01bf360aee06d7522	at::Context::areVmapFallbackWarningsEnabled	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#are_vmap_fallback_warnings_enabled	candidate
+cb1e604409342f51d6f3	at::Context::benchmarkCuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#benchmark_cudnn	candidate
+2bea91ea19e98215546c	at::Context::benchmarkLimitCuDNN	int () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#benchmark_limit_cudnn	candidate
+878206af815d915297da	at::Context::blasPreferredBackend	at::BlasBackend ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#blas_preferred_backend	candidate
+714700be4430b9590085	at::Context::checkSparseTensorInvariants	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#check_sparse_tensor_invariants	candidate
 db125acdb04b9db8ae37	at::Context::defaultGenerator	const Generator &(Device)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8d1e3d72316fa60d5a91	at::Context::deterministicAlgorithms	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7c34d78d59f112939689	at::Context::deterministicAlgorithmsWarnOnly	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-fc44e18def538c0dfa63	at::Context::deterministicCuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-eabea92f71b5ba31d5be	at::Context::deterministicFillUninitializedMemory	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4d5de4a85d8abe5cba97	at::Context::deterministicMkldnn	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+8d1e3d72316fa60d5a91	at::Context::deterministicAlgorithms	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#deterministic_algorithms	candidate
+7c34d78d59f112939689	at::Context::deterministicAlgorithmsWarnOnly	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#deterministic_algorithms_warn_only	candidate
+fc44e18def538c0dfa63	at::Context::deterministicCuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#deterministic_cudnn	candidate
+eabea92f71b5ba31d5be	at::Context::deterministicFillUninitializedMemory	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#deterministic_fill_uninitialized_memory	candidate
+4d5de4a85d8abe5cba97	at::Context::deterministicMkldnn	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#deterministic_mkldnn	candidate
 71898fda4c4edfe5bd2c	at::Context::float32MatmulPrecision	Float32MatmulPrecision () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 efeb8b34f5ca00b4e22d	at::Context::getAcceleratorHooksInterface	const AcceleratorHooksInterface &(std::optional<c10::DeviceType>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5a9a598a0b185eeefcde	at::Context::getDeviceFromPtr	Device (void *, c10::DeviceType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5e34c6c5176141456c47	at::Context::getNVRTC	const at::cuda::NVRTC &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 bdd2816e8ae925ed9b0d	at::Context::getPinnedMemoryAllocator	Allocator *(std::optional<c10::DeviceType>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7102d0b7105615bee7fb	at::Context::getROCmFAPreferredBackend	at::ROCmFABackend () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-67a3e0bc405ee52bae2b	at::Context::hasCUDA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d04c6556677059dc4614	at::Context::hasCUDART	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-de44db8c8eccb9d227b3	at::Context::hasCuBLASLt	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-509b59afd79c3f1d1405	at::Context::hasCuDNN	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d2dfa1e0c9a3422f1570	at::Context::hasCuSOLVER	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3a26e7743c59dc1673c4	at::Context::hasHIP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d3c3e3a5ad871006fbfd	at::Context::hasHPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7742fc96f62cecaefdf4	at::Context::hasIPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3e0f6edee1bb7cd0d73d	at::Context::hasKleidiAI	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a6dcde5b76963701858c	at::Context::hasLAPACK	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-88aa7fc1ebbef7e4a5a1	at::Context::hasLazy	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-640a4c6986b645586029	at::Context::hasMAGMA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-30c9e8d3eeeb9741a19d	at::Context::hasMAIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6a9d3c0c046b9e1d0a7c	at::Context::hasMKL	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-cf8e640ca99a0a94f56a	at::Context::hasMKLDNN	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a7971d60dc30533e8976	at::Context::hasMPS	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-bd9a5410aea6c471c4ef	at::Context::hasMTIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5296d2ea64a952983113	at::Context::hasOpenMP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-403f041dce629f192468	at::Context::hasROCM	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a29dc386f900032ed66c	at::Context::hasXLA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7ca1acc8b53e6d538c09	at::Context::hasXPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d2f62bfa5c8749fc1061	at::Context::isDefaultMobileCPUAllocatorSet	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+7102d0b7105615bee7fb	at::Context::getROCmFAPreferredBackend	at::ROCmFABackend () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#get_rocm_fa_preferred_backend	candidate
+67a3e0bc405ee52bae2b	at::Context::hasCUDA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_cuda	candidate
+d04c6556677059dc4614	at::Context::hasCUDART	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_cudart	candidate
+de44db8c8eccb9d227b3	at::Context::hasCuBLASLt	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_cublas_lt	candidate
+509b59afd79c3f1d1405	at::Context::hasCuDNN	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_cudnn	candidate
+d2dfa1e0c9a3422f1570	at::Context::hasCuSOLVER	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_cusolver	candidate
+3a26e7743c59dc1673c4	at::Context::hasHIP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_hip	candidate
+d3c3e3a5ad871006fbfd	at::Context::hasHPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_hpu	candidate
+7742fc96f62cecaefdf4	at::Context::hasIPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_ipu	candidate
+3e0f6edee1bb7cd0d73d	at::Context::hasKleidiAI	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_kleidiai	candidate
+a6dcde5b76963701858c	at::Context::hasLAPACK	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_lapack	candidate
+88aa7fc1ebbef7e4a5a1	at::Context::hasLazy	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_lazy	candidate
+640a4c6986b645586029	at::Context::hasMAGMA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_magma	candidate
+30c9e8d3eeeb9741a19d	at::Context::hasMAIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_maia	candidate
+6a9d3c0c046b9e1d0a7c	at::Context::hasMKL	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_mkl	candidate
+cf8e640ca99a0a94f56a	at::Context::hasMKLDNN	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_mkldnn	candidate
+a7971d60dc30533e8976	at::Context::hasMPS	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_mps	candidate
+bd9a5410aea6c471c4ef	at::Context::hasMTIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_mtia	candidate
+5296d2ea64a952983113	at::Context::hasOpenMP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_openmp	candidate
+403f041dce629f192468	at::Context::hasROCM	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_rocm	candidate
+a29dc386f900032ed66c	at::Context::hasXLA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_xla	candidate
+7ca1acc8b53e6d538c09	at::Context::hasXPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.has_xpu	candidate
+d2f62bfa5c8749fc1061	at::Context::isDefaultMobileCPUAllocatorSet	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#is_default_mobile_cpu_allocator_set	candidate
 626b95b639d1f88c80c2	at::Context::isPinnedPtr	bool (const void *, std::optional<c10::DeviceType>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f8f54008cdb7ecc2178f	at::Context::isXNNPACKAvailable	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6ac28889681ed245a6db	at::Context::lazyInitCUDA	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-ffe4b4610fcde07ad9ff	at::Context::lazyInitDevice	void (c10::DeviceType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b9936d80592fe6ca5318	at::Context::lazyInitHIP	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b07c2ebedb4d7e382958	at::Context::lazyInitMTIA	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7aa6bab33028543cfeed	at::Context::lazyInitPrivateUse1	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c304a6e46b792e0c5475	at::Context::lazyInitXPU	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5c1afac2cf7335d365d1	at::Context::linalgPreferredBackend	at::LinalgBackend () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f8f54008cdb7ecc2178f	at::Context::isXNNPACKAvailable	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.is_xnnpack_available	candidate
+6ac28889681ed245a6db	at::Context::lazyInitCUDA	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#lazy_init_cuda	candidate
+ffe4b4610fcde07ad9ff	at::Context::lazyInitDevice	void (c10::DeviceType)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#lazy_init_device	candidate
+b9936d80592fe6ca5318	at::Context::lazyInitHIP	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#lazy_init_hip	candidate
+b07c2ebedb4d7e382958	at::Context::lazyInitMTIA	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#lazy_init_mtia	candidate
+7aa6bab33028543cfeed	at::Context::lazyInitPrivateUse1	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#lazy_init_private_use1	candidate
+c304a6e46b792e0c5475	at::Context::lazyInitXPU	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#lazy_init_xpu	candidate
+5c1afac2cf7335d365d1	at::Context::linalgPreferredBackend	at::LinalgBackend () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#linalg_preferred_backend	candidate
 bb9a9b6a822e9bd092dc	at::Context::qEngine	at::QEngine () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8aa38af0b10a3950fcab	at::Context::releaseWeightsWhenPrepacking	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+8aa38af0b10a3950fcab	at::Context::releaseWeightsWhenPrepacking	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#release_weights_when_prepacking	candidate
 e77215d0f818ef32afff	at::Context::sDPPriorityOrder	std::array<at::SDPBackend, at::num_sdp_backends> ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7f284626e8b68167fdb7	at::Context::setAllowBF16ReductionCuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-243091bd3f94287445ae	at::Context::setAllowFP16AccumulationCuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-92f640f42ead8aa078af	at::Context::setAllowFP16BF16ReductionMathSDP	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-75019d9b7140404f4d7e	at::Context::setAllowFP16ReductionCPU	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3c4665be6a1fa051f236	at::Context::setAllowFP16ReductionCuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-74fd2d9a8a3e3885c91b	at::Context::setAllowTF32CuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-12f3afb6398f7b29d3be	at::Context::setAllowTF32CuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d74f38ba5626de0d2709	at::Context::setAllowTF32OneDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2565b2d05d6638fe1999	at::Context::setBenchmarkCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-79564a36900174882e12	at::Context::setBenchmarkLimitCuDNN	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-19c09e487b73d106d542	at::Context::setBlasPreferredBackend	void (at::BlasBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-259eb3da9b99f58da321	at::Context::setCheckSparseTensorInvariants	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9688796fc719f07dbace	at::Context::setDefaultMobileCPUAllocator	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-0b88920a9f871c50e96f	at::Context::setDeterministicAlgorithms	void (bool, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9ca4181fe16f9ef04aee	at::Context::setDeterministicCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-ff398d5df62aee113f41	at::Context::setDeterministicFillUninitializedMemory	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8bef820904de8793e5d9	at::Context::setDeterministicMkldnn	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-10c1ee3a9e44291fc05d	at::Context::setDisplayVmapFallbackWarnings	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+7f284626e8b68167fdb7	at::Context::setAllowBF16ReductionCuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_bf16_reduction_cublas	candidate
+243091bd3f94287445ae	at::Context::setAllowFP16AccumulationCuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_fp16_accumulation_cublas	candidate
+92f640f42ead8aa078af	at::Context::setAllowFP16BF16ReductionMathSDP	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_fp16_bf16_reduction_math_sdp	candidate
+75019d9b7140404f4d7e	at::Context::setAllowFP16ReductionCPU	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_fp16_reduction_cpu	candidate
+3c4665be6a1fa051f236	at::Context::setAllowFP16ReductionCuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_fp16_reduction_cublas	candidate
+74fd2d9a8a3e3885c91b	at::Context::setAllowTF32CuBLAS	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_tf32_cublas	candidate
+12f3afb6398f7b29d3be	at::Context::setAllowTF32CuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_tf32_cudnn	candidate
+d74f38ba5626de0d2709	at::Context::setAllowTF32OneDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_allow_tf32_onednn	candidate
+2565b2d05d6638fe1999	at::Context::setBenchmarkCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_benchmark_cudnn	candidate
+79564a36900174882e12	at::Context::setBenchmarkLimitCuDNN	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_benchmark_limit_cudnn	candidate
+19c09e487b73d106d542	at::Context::setBlasPreferredBackend	void (at::BlasBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_blas_preferred_backend	candidate
+259eb3da9b99f58da321	at::Context::setCheckSparseTensorInvariants	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_check_sparse_tensor_invariants	candidate
+9688796fc719f07dbace	at::Context::setDefaultMobileCPUAllocator	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_default_mobile_cpu_allocator	candidate
+0b88920a9f871c50e96f	at::Context::setDeterministicAlgorithms	void (bool, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_deterministic_algorithms	candidate
+9ca4181fe16f9ef04aee	at::Context::setDeterministicCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_deterministic_cudnn	candidate
+ff398d5df62aee113f41	at::Context::setDeterministicFillUninitializedMemory	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_deterministic_fill_uninitialized_memory	candidate
+8bef820904de8793e5d9	at::Context::setDeterministicMkldnn	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_deterministic_mkldnn	candidate
+10c1ee3a9e44291fc05d	at::Context::setDisplayVmapFallbackWarnings	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_display_vmap_fallback_warnings	candidate
 028e0076ebdc1d035ec9	at::Context::setFloat32MatmulPrecision	void (Float32MatmulPrecision)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5a49bd886c4ff4043756	at::Context::setFloat32MatmulPrecision	void (const std::string &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-1bc0dcff9d94b7bfe003	at::Context::setFlushDenormal	bool (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-bbffa8050fbfc87eabc1	at::Context::setLinalgPreferredBackend	void (at::LinalgBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+5a49bd886c4ff4043756	at::Context::setFloat32MatmulPrecision	void (const std::string &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_float32_matmul_precision	candidate
+1bc0dcff9d94b7bfe003	at::Context::setFlushDenormal	bool (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.set_flush_denormal	candidate
+bbffa8050fbfc87eabc1	at::Context::setLinalgPreferredBackend	void (at::LinalgBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_linalg_preferred_backend	candidate
 ea57221d8e2f87667d1c	at::Context::setQEngine	void (at::QEngine)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-170b71c9f2a58f35de26	at::Context::setROCmFAPreferredBackend	void (at::ROCmFABackend)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-80abf6349c7aa824c7dc	at::Context::setReleaseWeightsWhenPrepacking	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+170b71c9f2a58f35de26	at::Context::setROCmFAPreferredBackend	void (at::ROCmFABackend)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_rocm_fa_preferred_backend	candidate
+80abf6349c7aa824c7dc	at::Context::setReleaseWeightsWhenPrepacking	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_release_weights_when_prepacking	candidate
 5ead39eec9503a765fb8	at::Context::setSDPPriorityOrder	void (const std::vector<int64_t> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f80a14b7a91ea362d771	at::Context::setSDPUseCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4e5e0179565d4f4e5770	at::Context::setSDPUseFlash	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-252da065637c621a4351	at::Context::setSDPUseMath	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-aa23dfad92d466a81f18	at::Context::setSDPUseMemEfficient	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-28fea650c7079d3960ef	at::Context::setSDPUseOverrideable	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-17bd7eca01eafd56d485	at::Context::setUserEnabledCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c39a56409bffaa83730d	at::Context::setUserEnabledMkldnn	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6b4d8557e9de2e1212ac	at::Context::setUserEnabledNNPACK	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f80a14b7a91ea362d771	at::Context::setSDPUseCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_sdp_use_cudnn	candidate
+4e5e0179565d4f4e5770	at::Context::setSDPUseFlash	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_sdp_use_flash	candidate
+252da065637c621a4351	at::Context::setSDPUseMath	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_sdp_use_math	candidate
+aa23dfad92d466a81f18	at::Context::setSDPUseMemEfficient	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_sdp_use_mem_efficient	candidate
+28fea650c7079d3960ef	at::Context::setSDPUseOverrideable	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_sdp_use_overrideable	candidate
+17bd7eca01eafd56d485	at::Context::setUserEnabledCuDNN	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_user_enabled_cudnn	candidate
+c39a56409bffaa83730d	at::Context::setUserEnabledMkldnn	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_user_enabled_mkldnn	candidate
+6b4d8557e9de2e1212ac	at::Context::setUserEnabledNNPACK	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#set_user_enabled_nnpack	candidate
 9c49ae7c186593506d76	at::Context::supportedQEngines	const std::vector<at::QEngine> &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6024eb2a19cabddc6b59	at::Context::unsetDefaultMobileCPUAllocator	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3da78a07d7744295cec0	at::Context::userEnabledCuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-d6030fb81d4097b797ae	at::Context::userEnabledCuDNNSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-85fc9beaf7e95826e8da	at::Context::userEnabledFlashSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-e85655d068f9a90ab69d	at::Context::userEnabledMathSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4c2dbf2fe526087d4ab9	at::Context::userEnabledMemEfficientSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f56e052fa02ed4af38de	at::Context::userEnabledMkldnn	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8641e086b6b82761db41	at::Context::userEnabledNNPACK	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a79cbf1ac94b0dbd5c8e	at::Context::userEnabledOverrideableSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-87f1b0998ce6fdc0c6c4	at::Context::versionCUDART	long ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-622e5268190958067f9c	at::Context::versionCuDNN	long ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+6024eb2a19cabddc6b59	at::Context::unsetDefaultMobileCPUAllocator	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#unset_default_mobile_cpu_allocator	candidate
+3da78a07d7744295cec0	at::Context::userEnabledCuDNN	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_cudnn	candidate
+d6030fb81d4097b797ae	at::Context::userEnabledCuDNNSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_cudnn_sdp	candidate
+85fc9beaf7e95826e8da	at::Context::userEnabledFlashSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_flash_sdp	candidate
+e85655d068f9a90ab69d	at::Context::userEnabledMathSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_math_sdp	candidate
+4c2dbf2fe526087d4ab9	at::Context::userEnabledMemEfficientSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_mem_efficient_sdp	candidate
+f56e052fa02ed4af38de	at::Context::userEnabledMkldnn	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_mkldnn	candidate
+8641e086b6b82761db41	at::Context::userEnabledNNPACK	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_nnpack	candidate
+a79cbf1ac94b0dbd5c8e	at::Context::userEnabledOverrideableSDP	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context#user_enabled_overrideable_sdp	candidate
+87f1b0998ce6fdc0c6c4	at::Context::versionCUDART	long ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.version_cudart	candidate
+622e5268190958067f9c	at::Context::versionCuDNN	long ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Context.version_cudnn	candidate
 27a879901e8e95572e46	at::DeprecatedTypeProperties::DeprecatedTypeProperties	void (Backend, ScalarType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b5d708148fb422d12146	at::DeprecatedTypeProperties::backend	Backend () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5e58bbea51966fa36445	at::DeprecatedTypeProperties::copy	Tensor (const Tensor &, bool, std::optional<Device>) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -229,7 +229,7 @@ a36d4baefbf29685bb5e	at::IterArgs::operator()	void (c10::IListRef<T>)	cpu,window
 be783301bad46a10eeab	at::IterArgs::operator()	void (const std::vector<T> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 9061481089bc5d1cd9d3	at::IterArgs::operator()	void (const torch::List<T> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 335d72601bf536700640	at::IterArgs::short_circuit	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-41ff9b632dc2ca76a23f	at::LinalgBackendToString	std::string (at::LinalgBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+41ff9b632dc2ca76a23f	at::LinalgBackendToString	std::string (at::LinalgBackend)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.linalg_backend_to_string	candidate
 f0a441be2f1700b62509	at::MPS	DeprecatedTypeProperties &(ScalarType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 85947e6c1c38b02820a8	at::NamedTensorMeta::NamedTensorMeta	void (HAS_NON_WILDCARD, DimnameList)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 51b0848defb88a90a49c	at::NamedTensorMeta::NamedTensorMeta	void (HAS_NON_WILDCARD, std::vector<Dimname> &&)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -239,8 +239,8 @@ cf90b9f055c6b9bd0086	at::NamedTensorMeta::names	DimnameList () const	cpu,windows
 8062d49b3c09cbaa8cce	at::NamedTensorMeta::set_names	void (HAS_NON_WILDCARD, DimnameList)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 000e8fcf7b23670278c8	at::NamedTensorMeta::set_names	void (HAS_NON_WILDCARD, std::vector<Dimname> &&)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5ef87cd2de8515b29fee	at::NamedTensorMeta::slow_dim	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-990a884e273d7b177ca6	at::NamesMode::is_enabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c84024142d600c04267d	at::NamesMode::set_enabled	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+990a884e273d7b177ca6	at::NamesMode::is_enabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::NamesMode.is_enabled	candidate
+c84024142d600c04267d	at::NamesMode::set_enabled	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::NamesMode.set_enabled	candidate
 cb2bc07a982ce7dfcb29	at::NoNamesGuard::NoNamesGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 af1f7d11ec2102124e55	at::NoNamesGuard::reset	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 873b71bb41dbc13ed3b7	at::NoNamesGuard::~NoNamesGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -289,7 +289,7 @@ d48855000b5a1189e2f5	at::Quantizer::scalar_type	ScalarType () const	cpu,windows,
 7e20973420124cf4fff7	at::ROCmBackwardPassGuard::ROCmBackwardPassGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 c3aaf0be5137558eff99	at::ROCmBackwardPassGuard::is_backward_pass	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 2b4144dc714ca514bd07	at::ROCmBackwardPassGuard::~ROCmBackwardPassGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-40839d54bfff225435d2	at::ROCmFABackendToString	std::string (at::ROCmFABackend)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+40839d54bfff225435d2	at::ROCmFABackendToString	std::string (at::ROCmFABackend)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.rocm_fa_backend_to_string	candidate
 525f867acf38ec98e672	at::Range::Range	void (int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a90ce376e7b0a775d1c1	at::Range::operator/	Range (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 3f7b7ad7a6a630dbcd3a	at::Range::size	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -353,17 +353,17 @@ e09d99b77a65a60538bf	at::RecordFunctionCallback::scopes	RecordFunctionCallback &
 ce90e0619e7e037f22ce	at::RecordFunctionCallbacksEntry::RecordFunctionCallbacksEntry	void (RecordFunctionCallback, CallbackHandle)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b9c611992b412d5232f0	at::RecordFunctionGuard::RecordFunctionGuard	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 9d5804ecde7eef2b9d03	at::RecordFunctionGuard::~RecordFunctionGuard	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-95d46e9b9dbace9eab38	at::SavedTensorDefaultHooks::disable	void (const std::string &, const bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-12e5f104ffa592fb7757	at::SavedTensorDefaultHooks::enable	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+95d46e9b9dbace9eab38	at::SavedTensorDefaultHooks::disable	void (const std::string &, const bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::SavedTensorDefaultHooks.disable	candidate
+12e5f104ffa592fb7757	at::SavedTensorDefaultHooks::enable	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::SavedTensorDefaultHooks.enable	candidate
 5954b984f7f36494d416	at::SavedTensorDefaultHooks::get_disabled_error_message	const std::optional<std::string> &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 e17f327d63c98f92c123	at::SavedTensorDefaultHooks::get_hooks	std::optional<std::pair<c10::SafePyObject, c10::SafePyObject>> (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 66c09264c560de5f298b	at::SavedTensorDefaultHooks::get_tls_state	const impl::SavedTensorDefaultHooksTLS &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-86418de44acaf60f96df	at::SavedTensorDefaultHooks::is_enabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-37482584a4641e02e686	at::SavedTensorDefaultHooks::lazy_initialize	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+86418de44acaf60f96df	at::SavedTensorDefaultHooks::is_enabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::SavedTensorDefaultHooks.is_enabled	candidate
+37482584a4641e02e686	at::SavedTensorDefaultHooks::lazy_initialize	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::SavedTensorDefaultHooks.lazy_initialize	candidate
 55893fc5ac73d3d630ee	at::SavedTensorDefaultHooks::pop_hooks	std::pair<c10::SafePyObject, c10::SafePyObject> ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 8295dde1b5c155b26315	at::SavedTensorDefaultHooks::push_hooks	void (c10::SafePyObject, c10::SafePyObject)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5da624f9e07517eb74e6	at::SavedTensorDefaultHooks::set_tls_state	void (const impl::SavedTensorDefaultHooksTLS &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a568174cbfa90e173213	at::SavedTensorDefaultHooks::set_tracing	bool (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+a568174cbfa90e173213	at::SavedTensorDefaultHooks::set_tracing	bool (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::SavedTensorDefaultHooks.set_tracing	candidate
 83b44fd9f16c08dc340a	at::SplitUntil32Bit::SplitUntil32Bit	void (const TensorIteratorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 6b40ef79d425974820d5	at::SplitUntil32Bit::begin	iterator () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 1b6ded4ec3795f243110	at::SplitUntil32Bit::end	iterator () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -418,7 +418,7 @@ f125efb9d1d2f25854ed	at::Tensor::_autocast_to_reduced_precision	at::Tensor (bool
 9a6041c30fc4aa283c91	at::Tensor::_conj_physical	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_conj_physical	candidate
 3bfcd1678a8fa47e25a3	at::Tensor::_dimI	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_dimI	candidate
 0da312d919f6cc152c43	at::Tensor::_dimV	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_dimV	candidate
-5dd832deebe4384f6290	at::Tensor::_fw_grad	const Tensor &(uint64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+5dd832deebe4384f6290	at::Tensor::_fw_grad	const Tensor &(uint64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_fw_grad	candidate
 49e41f51b18162461765	at::Tensor::_fw_primal	at::Tensor (int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_fw_primal	candidate
 b35896f49be5cb1a79db	at::Tensor::_indices	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_indices	candidate
 84b1f3769ef44015f062	at::Tensor::_is_all_true	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_is_all_true	candidate
@@ -431,7 +431,7 @@ ccbac87b24744784cd4c	at::Tensor::_nested_tensor_size	at::Tensor () const	cpu,win
 d9763e4e98be17173a26	at::Tensor::_nnz	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_nnz	candidate
 775307b111ab148541c0	at::Tensor::_reshape_alias	at::Tensor (at::IntArrayRef, at::IntArrayRef) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_reshape_alias	candidate
 c453833ff93fbe78dbb6	at::Tensor::_reshape_alias_symint	at::Tensor (c10::SymIntArrayRef, c10::SymIntArrayRef) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_reshape_alias_symint	candidate
-cc55bb03ebfb1262ba23	at::Tensor::_set_fw_grad	void (const TensorBase &, uint64_t, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+cc55bb03ebfb1262ba23	at::Tensor::_set_fw_grad	void (const TensorBase &, uint64_t, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_set_fw_grad	candidate
 660e4aea2d858d9fc7b7	at::Tensor::_sparse_mask_projection	at::Tensor (const at::Tensor &, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_sparse_mask_projection	candidate
 9602db739e04002f057e	at::Tensor::_to_dense	at::Tensor (::std::optional<at::ScalarType>, ::std::optional<bool>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_to_dense	candidate
 f631d5111fe84cedb60b	at::Tensor::_to_sparse	at::Tensor (::std::optional<at::Layout>, at::OptionalIntArrayRef, ::std::optional<int64_t>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_to_sparse	candidate
@@ -600,7 +600,7 @@ fd1d94e6828b48ed244d	at::Tensor::count_nonzero	at::Tensor (at::IntArrayRef) cons
 584175272c5f2a4b5d5f	at::Tensor::cpu	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cpu	candidate
 2e856d7659ee94c3ccc9	at::Tensor::cross	at::Tensor (const at::Tensor &, ::std::optional<int64_t>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cross	candidate
 831b0dc7e4ef207f5895	at::Tensor::crow_indices	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#crow_indices	candidate
-725eca52a9a2567cc8fa	at::Tensor::cuda	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+725eca52a9a2567cc8fa	at::Tensor::cuda	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cuda	candidate
 54af5754ce331a7193a5	at::Tensor::cummax	::std::tuple<at::Tensor, at::Tensor> (at::Dimname) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cummax	candidate
 01930fc671dcbed6f2d8	at::Tensor::cummax	::std::tuple<at::Tensor, at::Tensor> (int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cummax	candidate
 57d9d80451ff2cad9e2e	at::Tensor::cummin	::std::tuple<at::Tensor, at::Tensor> (at::Dimname) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cummin	candidate
@@ -614,7 +614,7 @@ efd059d50032cbd3dab0	at::Tensor::cumsum	at::Tensor (int64_t, ::std::optional<at:
 b1337e348fec7d544e6a	at::Tensor::cumsum_	at::Tensor &(at::Dimname, ::std::optional<at::ScalarType>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cumsum_	candidate
 84d805413c0a90487e97	at::Tensor::cumsum_	at::Tensor &(int64_t, ::std::optional<at::ScalarType>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#cumsum_	candidate
 6c25f41b1262721a6da3	at::Tensor::data	T *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9f6f47a6f3316512ea67	at::Tensor::data	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+9f6f47a6f3316512ea67	at::Tensor::data	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#data	candidate
 de6e3a96547804887765	at::Tensor::deg2rad	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#deg2rad	candidate
 f4328a8f072d4a1d81c6	at::Tensor::deg2rad_	at::Tensor &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#deg2rad_	candidate
 f419c79397c6cb554693	at::Tensor::dense_dim	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#dense_dim	candidate
@@ -715,7 +715,7 @@ b5bbe72c629a73d263e8	at::Tensor::ge_	at::Tensor &(const at::Tensor &) const	cpu,
 09b389ec5a2aa0623cc9	at::Tensor::geometric_	at::Tensor &(double, ::std::optional<at::Generator>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#geometric_	candidate
 d1b07a45ad522d170fa4	at::Tensor::geqrf	::std::tuple<at::Tensor, at::Tensor> () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#geqrf	candidate
 94d25c494def1fde53e0	at::Tensor::ger	at::Tensor (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#ger	candidate
-23694facf35a1919c7ae	at::Tensor::grad	const Tensor &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+23694facf35a1919c7ae	at::Tensor::grad	const Tensor &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#grad	candidate
 28c5c8253ef8eba28707	at::Tensor::greater	at::Tensor (const at::Scalar &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#greater	candidate
 1853b0f7dae6c92ead9b	at::Tensor::greater	at::Tensor (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#greater	candidate
 243151d3110dc80aa3a5	at::Tensor::greater_	at::Tensor &(const at::Scalar &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#greater_	candidate
@@ -732,7 +732,7 @@ cb53df2b550d6cd21418	at::Tensor::gt_	at::Tensor &(const at::Scalar &) const	cpu,
 c8fa81dd3337fc010d03	at::Tensor::hardshrink_backward	at::Tensor (const at::Tensor &, const at::Scalar &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#hardshrink_backward	candidate
 5d334d806328a07d5842	at::Tensor::heaviside	at::Tensor (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#heaviside	candidate
 abdfae98ef6cdfafeddc	at::Tensor::heaviside_	at::Tensor &(const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#heaviside_	candidate
-a38950df672ab0bf98f6	at::Tensor::hip	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+a38950df672ab0bf98f6	at::Tensor::hip	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#hip	candidate
 80e84b1276c9ea4b22bb	at::Tensor::histc	at::Tensor (int64_t, const at::Scalar &, const at::Scalar &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#histc	candidate
 009fee722a0019d68120	at::Tensor::histogram	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, const ::std::optional<at::Tensor> &, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#histogram	candidate
 642003236ffed342a3fd	at::Tensor::histogram	::std::tuple<at::Tensor, at::Tensor> (int64_t, ::std::optional<at::ArrayRef<double>>, const ::std::optional<at::Tensor> &, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#histogram	candidate
@@ -784,7 +784,7 @@ a35b6a0f301ff61faca2	at::Tensor::is_distributed	bool () const	cpu,windows,cuda,x
 9a112218e8ffbccb4373	at::Tensor::is_pinned	bool (::std::optional<at::Device>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#is_pinned	candidate
 28e8829b7a4b3c7cc3e1	at::Tensor::is_same_size	bool (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#is_same_size	candidate
 8afb1fe3cd0c2924e995	at::Tensor::is_set_to	bool (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#is_set_to	candidate
-cc1178159937384986a6	at::Tensor::is_variable	bool () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+cc1178159937384986a6	at::Tensor::is_variable	bool () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#is_variable	candidate
 bb1372a28308a6663e7e	at::Tensor::isclose	at::Tensor (const at::Tensor &, double, double, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#isclose	candidate
 a687fa89728cc6135b37	at::Tensor::isfinite	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#isfinite	candidate
 baea5af11c8218ea3f60	at::Tensor::isinf	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#isinf	candidate
@@ -880,8 +880,8 @@ d0f32059ea9cc906ff74	at::Tensor::mean	at::Tensor (at::OptionalIntArrayRef, bool,
 143b4247871ed5f33416	at::Tensor::median	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#median	candidate
 feab392e99e6bb4fc866	at::Tensor::median	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#median	candidate
 98bc6d769f5e3a613ccd	at::Tensor::median	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#median	candidate
-f8af44a2d5fa9d0b2733	at::Tensor::meta	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-65091c08352bd7dae0ff	at::Tensor::metal	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f8af44a2d5fa9d0b2733	at::Tensor::meta	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#meta	candidate
+65091c08352bd7dae0ff	at::Tensor::metal	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#metal	candidate
 2f24f5523c7bf2c37aa3	at::Tensor::min	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#min	candidate
 06e213084c79c266b70c	at::Tensor::min	::std::tuple<at::Tensor, at::Tensor> (int64_t, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#min	candidate
 3d46e3352da1bbdbabb4	at::Tensor::min	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#min	candidate
@@ -905,7 +905,7 @@ fe16a61848be52943101	at::Tensor::multinomial	at::Tensor (int64_t, bool, ::std::o
 a7e9ec0f1140007317ef	at::Tensor::multiply	at::Tensor (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#multiply	candidate
 2aefa80787ed4eeec60a	at::Tensor::multiply_	at::Tensor &(const at::Scalar &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#multiply_	candidate
 b07e2c1dd8501d23ea71	at::Tensor::multiply_	at::Tensor &(const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#multiply_	candidate
-8d7533dd1f1f74cd17ed	at::Tensor::mutable_grad	Tensor &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+8d7533dd1f1f74cd17ed	at::Tensor::mutable_grad	Tensor &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#mutable_grad	candidate
 bb226999c9df6d15aef4	at::Tensor::mv	at::Tensor (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#mv	candidate
 42df4d14009f2f4f21d6	at::Tensor::mvlgamma	at::Tensor (int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#mvlgamma	candidate
 f39f05c35a94d7a802c9	at::Tensor::mvlgamma_	at::Tensor &(int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#mvlgamma_	candidate
@@ -1198,8 +1198,8 @@ feff761b48ce00286a9e	at::Tensor::to	at::Tensor (at::Device, at::ScalarType, bool
 d224ce17de2132d5947f	at::Tensor::to	at::Tensor (at::ScalarType, bool, bool, ::std::optional<at::MemoryFormat>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to	candidate
 136e93c70162c958bb6e	at::Tensor::to	at::Tensor (at::TensorOptions, bool, bool, ::std::optional<at::MemoryFormat>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to	candidate
 f5a4a00d6c706f72e0e4	at::Tensor::to	at::Tensor (const at::Tensor &, bool, bool, ::std::optional<at::MemoryFormat>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to	candidate
-fa666d8f76a3abfa654f	at::Tensor::toBackend	Tensor (Backend) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f8516dc3f97b113f0bd9	at::Tensor::toType	Tensor (ScalarType) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+fa666d8f76a3abfa654f	at::Tensor::toBackend	Tensor (Backend) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to_backend	candidate
+f8516dc3f97b113f0bd9	at::Tensor::toType	Tensor (ScalarType) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to_type	candidate
 ab758210d845782d1518	at::Tensor::to_dense	at::Tensor (::std::optional<at::ScalarType>, ::std::optional<bool>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to_dense	candidate
 cecfd5e92209ec7f29b7	at::Tensor::to_mkldnn	at::Tensor (::std::optional<at::ScalarType>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to_mkldnn	candidate
 a577a9577d86c138e7e2	at::Tensor::to_padded_tensor	at::Tensor (double, at::OptionalIntArrayRef) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to_padded_tensor	candidate
@@ -1253,14 +1253,14 @@ c223dac2e991490d1e96	at::Tensor::var	at::Tensor (at::DimnameList, const ::std::o
 565e6f13c911cedf9dfc	at::Tensor::var	at::Tensor (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#var	candidate
 fc29839f46941c8e3517	at::Tensor::variable_data	at::Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#variable_data	candidate
 164f659f4e8cdcfa7be7	at::Tensor::vdot	at::Tensor (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#vdot	candidate
-b57ca85bef21f2cf92c4	at::Tensor::ve	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+b57ca85bef21f2cf92c4	at::Tensor::ve	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#ve	candidate
 b78fc763241807f61bbb	at::Tensor::view	at::Tensor (at::IntArrayRef) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#view	candidate
 5e237ee3cc134edd8361	at::Tensor::view	at::Tensor (at::ScalarType) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#view	candidate
 2ec28bff2310718f5cd3	at::Tensor::view_as	at::Tensor (const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#view_as	candidate
 2b1e4242cb851a948fec	at::Tensor::view_symint	at::Tensor (c10::SymIntArrayRef) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#view_symint	candidate
 bb8127028cb33623aa3a	at::Tensor::vsplit	::std::vector<at::Tensor> (at::IntArrayRef) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#vsplit	candidate
 7d0e3c519a0a872df537	at::Tensor::vsplit	::std::vector<at::Tensor> (int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#vsplit	candidate
-f8222115a832e49296d7	at::Tensor::vulkan	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f8222115a832e49296d7	at::Tensor::vulkan	Tensor () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#vulkan	candidate
 fd6627791192a9e991e1	at::Tensor::where	at::Tensor (const at::Tensor &, const at::Scalar &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#where	candidate
 54f5b0a5f85b960d8cc1	at::Tensor::where	at::Tensor (const at::Tensor &, const at::Tensor &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#where	candidate
 44c019782e8566c1c99d	at::Tensor::wrap_tensor_impl	Tensor (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -1290,27 +1290,27 @@ defcf44444ea8fd89e62	at::TensorArg::operator->	const Tensor *() const	cpu,window
 a21d3435d9ac750dab9e	at::TensorBase::TensorBase	void (TensorBase &&) noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 11442b2f5393eb4d2480	at::TensorBase::TensorBase	void (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 433a9cf51133a7adb47c	at::TensorBase::TensorBase	void (const TensorBase &) noexcept(false)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4a55f8d3952f820ad438	at::TensorBase::_base	const TensorBase &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-e8483504834d5dc41cbd	at::TensorBase::_fw_grad	const Tensor &(uint64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4d465af44ac6d224ddb7	at::TensorBase::_is_zerotensor	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a26bf4adb536c78792a5	at::TensorBase::_set_conj	void (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-47e7331d5069f6768a6a	at::TensorBase::_set_fw_grad	void (const TensorBase &, uint64_t, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-686883976ad1b202c451	at::TensorBase::_set_neg	void (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a518caa49c8d9e80859a	at::TensorBase::_set_zero	void (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-ca62c0209fcea0b025b2	at::TensorBase::_version	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4a55f8d3952f820ad438	at::TensorBase::_base	const TensorBase &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_base	candidate
+e8483504834d5dc41cbd	at::TensorBase::_fw_grad	const Tensor &(uint64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_fw_grad	candidate
+4d465af44ac6d224ddb7	at::TensorBase::_is_zerotensor	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_is_zerotensor	candidate
+a26bf4adb536c78792a5	at::TensorBase::_set_conj	void (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_set_conj	candidate
+47e7331d5069f6768a6a	at::TensorBase::_set_fw_grad	void (const TensorBase &, uint64_t, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_set_fw_grad	candidate
+686883976ad1b202c451	at::TensorBase::_set_neg	void (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_set_neg	candidate
+a518caa49c8d9e80859a	at::TensorBase::_set_zero	void (bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_set_zero	candidate
+ca62c0209fcea0b025b2	at::TensorBase::_version	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#_version	candidate
 2554732c1ab05effd999	at::TensorBase::accessor	TensorAccessor<T, N> () &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a786b296393ea645e8e7	at::TensorBase::accessor	TensorAccessor<T, N> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 88d2faebdfffab80c136	at::TensorBase::const_data_ptr	const T *() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#const_data_ptr	candidate
 75867dfc19ed854c0793	at::TensorBase::const_data_ptr	const std::remove_const_t<T> *() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#const_data_ptr	candidate
 a3717137bd79716b304f	at::TensorBase::const_data_ptr	const void *() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#const_data_ptr	candidate
 359408282fe95e13c7ed	at::TensorBase::contiguous	TensorBase (MemoryFormat) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#contiguous	candidate
-6f9f1b7b3d8ee91e1691	at::TensorBase::data	TensorBase () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+6f9f1b7b3d8ee91e1691	at::TensorBase::data	TensorBase () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#data	candidate
 09582b5f27fb2cf52bae	at::TensorBase::data_ptr	T *() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#data_ptr	candidate
 929c4519dff5cc9cd4a0	at::TensorBase::data_ptr	void *() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#data_ptr	candidate
 d7d2d5e998f2c03a427e	at::TensorBase::defined	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#defined	candidate
 90e6cc925505f9174211	at::TensorBase::device	Device () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#device	candidate
 12ad3251e05c7b0a2745	at::TensorBase::dim	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#dim	candidate
-90efed2b762eaabe195d	at::TensorBase::dtype	caffe2::TypeMeta () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+90efed2b762eaabe195d	at::TensorBase::dtype	caffe2::TypeMeta () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#dtype	candidate
 55cf5723cbdef05e4b2f	at::TensorBase::element_size	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#element_size	candidate
 2ce46911ed4d0fa6f169	at::TensorBase::expect_contiguous	c10::MaybeOwned<TensorBase> (MemoryFormat) const &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 7f5e6a2f5f6fd4916787	at::TensorBase::fill_	const TensorBase &(const c10::Scalar &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#fill_	candidate
@@ -1369,23 +1369,23 @@ b17baacb011eae8bdece	at::TensorBase::numel	int64_t () const	cpu,windows,cuda,xpu
 2b2e944cb7bc8c027fcd	at::TensorBase::operator=	TensorBase &(TensorBase &&) & noexcept	cpu,cuda,xpu,python,distributed,runtime	-	unmapped
 86d33f4541015ad65056	at::TensorBase::operator=	TensorBase &(const TensorBase &) &	cpu,cuda,xpu,python,distributed,runtime	-	unmapped
 6cdbccb52b5e92195027	at::TensorBase::opt_names	std::optional<DimnameList> () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c9f991003d92c6bb351f	at::TensorBase::options	TensorOptions () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c9f991003d92c6bb351f	at::TensorBase::options	TensorOptions () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#options	candidate
 d7dad448cf95457f7b8b	at::TensorBase::output_nr	int64_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#output_nr	candidate
 cec63eaee4c4f06e3388	at::TensorBase::packed_accessor32	PackedTensorAccessor32<T, N, PtrTraits> () &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5fb456de2d57cbb28001	at::TensorBase::packed_accessor32	PackedTensorAccessor32<T, N, PtrTraits> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 412388fa458325ebdb9e	at::TensorBase::packed_accessor64	PackedTensorAccessor64<T, N, PtrTraits> () &&	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b5701c51832bee987ab9	at::TensorBase::packed_accessor64	PackedTensorAccessor64<T, N, PtrTraits> () const &	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-fce038f989f66b68c1eb	at::TensorBase::print	void () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+fce038f989f66b68c1eb	at::TensorBase::print	void () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#print	candidate
 430fdf510df3dae0c29d	at::TensorBase::quantizer	QuantizerPtr () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 451fc801123ba23fee6a	at::TensorBase::requires_grad	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#requires_grad	candidate
 2a6470fd3dc8e74ba80a	at::TensorBase::requires_grad_	const TensorBase &(bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#requires_grad_	candidate
-d76be8f56f492043f5c7	at::TensorBase::reset	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+d76be8f56f492043f5c7	at::TensorBase::reset	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#reset	candidate
 10addf2558720f914502	at::TensorBase::retain_grad	void () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#retain_grad	candidate
 51bb18515c9f08dfeabf	at::TensorBase::retains_grad	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#retains_grad	candidate
 65ca68734105f80981cd	at::TensorBase::scalar_type	ScalarType () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#scalar_type	candidate
-dfa313a87fae6c945a2a	at::TensorBase::set_data	void (const TensorBase &) const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+dfa313a87fae6c945a2a	at::TensorBase::set_data	void (const TensorBase &) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#set_data	candidate
 0da05f1ea5a7d8a5dbe0	at::TensorBase::set_requires_grad	const TensorBase &(bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#set_requires_grad	candidate
-cbfe9518cbfb91252dfa	at::TensorBase::share_memory_	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+cbfe9518cbfb91252dfa	at::TensorBase::share_memory_	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#share_memory_	candidate
 3eaeda8309cab68449f0	at::TensorBase::size	int64_t (int64_t) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#size	candidate
 255b6217b15d2ab7fe80	at::TensorBase::sizes	IntArrayRef () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#sizes	candidate
 7a171e9fc47cc30f0f7f	at::TensorBase::storage	const Storage &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#storage	candidate
@@ -1402,14 +1402,14 @@ a59031fdd36e4c1dfeec	at::TensorBase::sym_numel	c10::SymInt () const	cpu,windows,
 7f567a85ae4b62230933	at::TensorBase::sym_strides	c10::SymIntArrayRef () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#sym_strides	candidate
 b48f6812ca0ac2a04a18	at::TensorBase::tensor_data	at::TensorBase () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#tensor_data	candidate
 d2e97facf78b84b32b5b	at::TensorBase::to	TensorBase (at::TensorOptions, bool, bool, std::optional<at::MemoryFormat>) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to	candidate
-9bb535fde00cc3aeccf2	at::TensorBase::toString	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+9bb535fde00cc3aeccf2	at::TensorBase::toString	std::string () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#to_string	candidate
 492387a608d4da866abc	at::TensorBase::unsafeGetTensorImpl	TensorImpl *() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 233b40feb5d6bf5c5665	at::TensorBase::unsafeReleaseIntrusivePtr	c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl> ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 58a4dc2d76e467045e52	at::TensorBase::unsafeReleaseTensorImpl	TensorImpl *()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 02ca68d5282d2db6c7db	at::TensorBase::unsafe_borrow_t::unsafe_borrow_t	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-f511b21510b636cd1d6d	at::TensorBase::use_count	size_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+f511b21510b636cd1d6d	at::TensorBase::use_count	size_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#use_count	candidate
 9eb96a47451f85ca1994	at::TensorBase::variable_data	at::TensorBase () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#variable_data	candidate
-0a115636d39f47d5726b	at::TensorBase::weak_use_count	size_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+0a115636d39f47d5726b	at::TensorBase::weak_use_count	size_t () const noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#weak_use_count	candidate
 7f96350d390defa10f10	at::TensorBase::wrap_tensor_impl	TensorBase (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 0d997e8df29751cf3604	at::TensorBase::zero_	const TensorBase &() const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Tensor#zero_	candidate
 1d1d75dd58f17d47b80a	at::TensorBase::~TensorBase	void () noexcept	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -1743,7 +1743,7 @@ a0652924855265c69ecc	at::_convolution_symint_out	at::Tensor &(at::Tensor &, cons
 8b878b26a44499ad3b1d	at::_copy_from_and_resize_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._copy_from_and_resize_outf	candidate
 b6e51a7832264a540e5c	at::_copy_from_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Tensor &, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._copy_from_out	candidate
 d71576d2d00ff16cda43	at::_copy_from_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, bool, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._copy_from_outf	candidate
-c4dd1f84c0e6f2089888	at::_crash_if_asan	int (int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c4dd1f84c0e6f2089888	at::_crash_if_asan	int (int)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._crash_if_asan	candidate
 20f3b00f0fcc2e179f2e	at::_cslt_compress	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._cslt_compress	candidate
 2512146614a6631b0d06	at::_cslt_sparse_mm	at::Tensor (const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, ::std::optional<at::ScalarType>, bool, int64_t, int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._cslt_sparse_mm	candidate
 8c21fc148b76cdc2ccb6	at::_cslt_sparse_mm_search	int64_t (const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, ::std::optional<at::ScalarType>, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._cslt_sparse_mm_search	candidate
@@ -2250,7 +2250,7 @@ f9ff0e13226c75228c2d	at::_indices_copy_outf	at::Tensor &(const at::Tensor &, at:
 020d99f28f0a3802313a	at::_int_mm_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._int_mm_outf	candidate
 558da2da2ae119234ef6	at::_is_all_true	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._is_all_true	candidate
 6f046d56d2c64ef888e9	at::_is_any_true	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._is_any_true	candidate
-c6ec965b0bcc0c5521b1	at::_is_zerotensor	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c6ec965b0bcc0c5521b1	at::_is_zerotensor	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._is_zerotensor	candidate
 ed2ae8c1c33c4faf10e1	at::_jagged_to_padded_dense_forward	at::Tensor (const at::Tensor &, at::TensorList, at::IntArrayRef, double)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._jagged_to_padded_dense_forward	candidate
 46e87ad5ec32fc98d82b	at::_jagged_to_padded_dense_forward_symint	at::Tensor (const at::Tensor &, at::TensorList, c10::SymIntArrayRef, double)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._jagged_to_padded_dense_forward_symint	candidate
 d103bfaa3145619b6b6a	at::_lazy_clone	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI._lazy_clone	candidate
@@ -2791,17 +2791,17 @@ c98faa33980cffa280ee	at::_weight_norm_interface_outf	::std::tuple<at::Tensor &, 
 5370ee2d1e024348813a	at::absolute	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.absolute	candidate
 6641f933639bd882aced	at::absolute_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.absolute_out	candidate
 60f0beea097433a8b526	at::absolute_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.absolute_outf	candidate
-c9f5c0c0486749e680b4	at::accelerator::deviceCount	c10::DeviceIndex ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-38a018fda8300332b94c	at::accelerator::exchangeDevice	c10::DeviceIndex (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c9f5c0c0486749e680b4	at::accelerator::deviceCount	c10::DeviceIndex ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Accelerator.device_count	candidate
+38a018fda8300332b94c	at::accelerator::exchangeDevice	c10::DeviceIndex (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Accelerator.exchange_device	candidate
 6c763eacfe7c64b18c90	at::accelerator::getAccelerator	std::optional<c10::DeviceType> (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 79f1a4fc4cddb3c3fc3a	at::accelerator::getCurrentStream	c10::Stream (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9a3b2e304ddbf856998d	at::accelerator::getDeviceIndex	c10::DeviceIndex ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-458175e863d9f6704401	at::accelerator::isAccelerator	bool (c10::DeviceType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+9a3b2e304ddbf856998d	at::accelerator::getDeviceIndex	c10::DeviceIndex ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Accelerator.get_device_index	candidate
+458175e863d9f6704401	at::accelerator::isAccelerator	bool (c10::DeviceType)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Accelerator.is_accelerator	candidate
 1974d57b3531fcf0e125	at::accelerator::isAcceleratorExcluded	bool (c10::DeviceType, c10::DeviceType, T...)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-707c5ced36ead7de3bd9	at::accelerator::maybeExchangeDevice	c10::DeviceIndex (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+707c5ced36ead7de3bd9	at::accelerator::maybeExchangeDevice	c10::DeviceIndex (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Accelerator.maybe_exchange_device	candidate
 a7ee367a4632af52aa9d	at::accelerator::setCurrentStream	void (c10::Stream)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-de7e97103429a02717c3	at::accelerator::setDeviceIndex	void (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-01b8a933d844da165674	at::accelerator::synchronizeDevice	void (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+de7e97103429a02717c3	at::accelerator::setDeviceIndex	void (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Accelerator.set_device_index	candidate
+01b8a933d844da165674	at::accelerator::synchronizeDevice	void (c10::DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Accelerator.synchronize_device	candidate
 aac47107be26557a37b6	at::acos	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.acos	candidate
 46ed582955612027b1db	at::acos_	at::Tensor &(at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.acos_	candidate
 05a506843af8d4dcadc5	at::acos_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.acos_out	candidate
@@ -2960,7 +2960,7 @@ f69cd651327721307160	at::arctan_	at::Tensor &(at::Tensor &)	cpu,windows,cuda,xpu
 710e37c5a48c80a534dd	at::arctanh_	at::Tensor &(at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.arctanh_	candidate
 83b1ce518f876d7fb347	at::arctanh_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.arctanh_out	candidate
 e25d72aed7ae40cc81f3	at::arctanh_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.arctanh_outf	candidate
-4684126d5027fa9b7ed3	at::are_expandable	bool (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4684126d5027fa9b7ed3	at::are_expandable	bool (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.are_expandable	candidate
 8d0034380a8f38ba6a57	at::argmax	at::Tensor (const at::Tensor &, ::std::optional<int64_t>, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.argmax	candidate
 1d7ebf87cb918aa54ca6	at::argmax_out	at::Tensor &(at::Tensor &, const at::Tensor &, ::std::optional<int64_t>, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.argmax_out	candidate
 974a88c6e40f1cdbaf39	at::argmax_outf	at::Tensor &(const at::Tensor &, ::std::optional<int64_t>, bool, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.argmax_outf	candidate
@@ -2998,11 +2998,11 @@ d496a2ea6116fabd721a	at::asinh	at::Tensor (const at::Tensor &)	cpu,windows,cuda,
 c572a0a7e50c2bab5226	at::asinh_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.asinh_out	candidate
 e801ed5c5a3193ecf071	at::asinh_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.asinh_outf	candidate
 285aaa708a4f3bdfe268	at::assert_no_internal_overlap	void (c10::TensorImpl *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3ccf507fc2709fdc16bf	at::assert_no_internal_overlap	void (const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+3ccf507fc2709fdc16bf	at::assert_no_internal_overlap	void (const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.assert_no_internal_overlap	candidate
 734025302d2fa0b19929	at::assert_no_overlap	void (c10::TensorImpl *, c10::TensorImpl *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-679f61dfb3339ed0bd9e	at::assert_no_overlap	void (const TensorBase &, const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+679f61dfb3339ed0bd9e	at::assert_no_overlap	void (const TensorBase &, const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.assert_no_overlap	candidate
 693ef1afd6f0c2e9ed5a	at::assert_no_partial_overlap	void (c10::TensorImpl *, c10::TensorImpl *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6567604338270c77f639	at::assert_no_partial_overlap	void (const TensorBase &, const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+6567604338270c77f639	at::assert_no_partial_overlap	void (const TensorBase &, const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.assert_no_partial_overlap	candidate
 58793176a44364f348d6	at::atan	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.atan	candidate
 4a3aa674d5b954c9fbac	at::atan2	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.atan2	candidate
 0444c1fda471395f4308	at::atan2_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.atan2_out	candidate
@@ -3236,7 +3236,7 @@ f84d9252de14169a168f	at::checkSize	void (CheckedFrom, const TensorGeometryArg &,
 bbfe43b00238ef9f584d	at::checkSize_symint	void (CheckedFrom, const TensorGeometryArg &, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 e383f76f4dc46a8211e3	at::checkSize_symint	void (CheckedFrom, const TensorGeometryArg &, int64_t, const c10::SymInt &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 d6a4f46b3fa4444d74ef	at::check_defined	void (std::initializer_list<std::reference_wrapper<const Tensor>>, const char *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-101bace9fe90a1d1f668	at::check_dim_size	void (const Tensor &, int64_t, int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+101bace9fe90a1d1f668	at::check_dim_size	void (const Tensor &, int64_t, int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.check_dim_size	candidate
 7c68a29d04a03537181d	at::check_generator	T *(std::optional<Generator>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 bfeaf5d504a51177590d	at::check_intlist	std::array<int64_t, N> (ArrayRef<int64_t>, const char *, int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 862660f3e65ac4910f4b	at::check_names_valid_for	void (const TensorBase &, DimnameList)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -3277,9 +3277,9 @@ f5798a1e2bfec60a06aa	at::clamp_out	at::Tensor &(at::Tensor &, const at::Tensor &
 80898c414dc5c4fc91a2	at::clamp_out	at::Tensor &(at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clamp_out	candidate
 eede96b47acc49f57345	at::clamp_outf	at::Tensor &(const at::Tensor &, const ::std::optional<at::Scalar> &, const ::std::optional<at::Scalar> &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clamp_outf	candidate
 99db74e02de3510492f0	at::clamp_outf	at::Tensor &(const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clamp_outf	candidate
-d88fe9b5e6001fbfdf7e	at::clearCallbacks	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4d1015f29b6b802256d0	at::clearGlobalCallbacks	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-cd337604547b485dd4b3	at::clearThreadLocalCallbacks	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+d88fe9b5e6001fbfdf7e	at::clearCallbacks	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clear_callbacks	candidate
+4d1015f29b6b802256d0	at::clearGlobalCallbacks	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clear_global_callbacks	candidate
+cd337604547b485dd4b3	at::clearThreadLocalCallbacks	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clear_thread_local_callbacks	candidate
 165cab33fed080d92210	at::clip	at::Tensor (const at::Tensor &, const ::std::optional<at::Scalar> &, const ::std::optional<at::Scalar> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clip	candidate
 f6aa100ccfb5b6901659	at::clip	at::Tensor (const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clip	candidate
 c86ea57ef4b9840f6de2	at::clip_	at::Tensor &(at::Tensor &, const ::std::optional<at::Scalar> &, const ::std::optional<at::Scalar> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.clip_	candidate
@@ -3319,7 +3319,7 @@ cf7e56ac9dd6e106e8df	at::concatenate	at::Tensor (at::TensorList, int64_t)	cpu,wi
 3974bfe62eaa7e15c4c0	at::concatenate_out	at::Tensor &(at::Tensor &, at::TensorList, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.concatenate_out	candidate
 b82d2e4df2fb23151f8c	at::concatenate_outf	at::Tensor &(at::TensorList, at::Dimname, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.concatenate_outf	candidate
 90c4e2c2621c2a446e27	at::concatenate_outf	at::Tensor &(at::TensorList, int64_t, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.concatenate_outf	candidate
-7f376626afbb76bd9870	at::conj	Tensor (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+7f376626afbb76bd9870	at::conj	Tensor (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.conj	candidate
 89e5c9bc5c6704046533	at::conj_physical	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.conj_physical	candidate
 3cf35a8af937b3f6f951	at::conj_physical_	at::Tensor &(at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.conj_physical_	candidate
 b346273f3c0556948a8f	at::conj_physical_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.conj_physical_out	candidate
@@ -3512,8 +3512,8 @@ d7fcfb7583d5a944b348	at::detach_copy	at::Tensor (const at::Tensor &)	cpu,windows
 c604447bcbdb6d1f6147	at::detach_copy_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.detach_copy_out	candidate
 267143363c5f4172f548	at::detach_copy_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.detach_copy_outf	candidate
 f129e471eb29bd2ead3c	at::device_of	std::optional<Device> (ITensorListRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-65e852a40ea5649cd33e	at::device_of	std::optional<Device> (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4832f823fadcf4fb783b	at::device_of	std::optional<Device> (const std::optional<Tensor> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+65e852a40ea5649cd33e	at::device_of	std::optional<Device> (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.device_of	candidate
+4832f823fadcf4fb783b	at::device_of	std::optional<Device> (const std::optional<Tensor> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.device_of	candidate
 4a8a9496a9e1266bf96f	at::diag	at::Tensor (const at::Tensor &, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.diag	candidate
 da9d4f80776e29c37759	at::diag_embed	at::Tensor (const at::Tensor &, int64_t, int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.diag_embed	candidate
 73feae7b31e5b40808fc	at::diag_embed_out	at::Tensor &(at::Tensor &, const at::Tensor &, int64_t, int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.diag_embed_out	candidate
@@ -3568,7 +3568,7 @@ ddfbe1537a27f3e9dd2a	at::div_out	at::Tensor &(at::Tensor &, const at::Tensor &, 
 b4c9c3075c9f394f93dd	at::divide_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Tensor &, ::std::optional<c10::string_view>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.divide_out	candidate
 2b5af0260e759dc2df67	at::divide_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, ::std::optional<c10::string_view>, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.divide_outf	candidate
 45a1f9ae5e7272e53d0f	at::divide_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.divide_outf	candidate
-1b1443e9e8cbf2085089	at::divup	int64_t (int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+1b1443e9e8cbf2085089	at::divup	int64_t (int64_t, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.divup	candidate
 6dad6f1f9189f3fcc467	at::dot	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.dot	candidate
 3b272705cc4887dccb75	at::dot_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.dot_out	candidate
 64467b8d31b8c763f625	at::dot_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.dot_outf	candidate
@@ -3644,7 +3644,7 @@ cda1886b528114bbeb30	at::empty_symint	at::Tensor (c10::SymIntArrayRef, ::std::op
 8017c852cd40848ed98b	at::empty_symint	at::Tensor (c10::SymIntArrayRef, at::TensorOptions, ::std::optional<at::MemoryFormat>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.empty_symint	candidate
 cfaadaa3eeb8595e03cb	at::empty_symint_out	at::Tensor &(at::Tensor &, c10::SymIntArrayRef, ::std::optional<at::MemoryFormat>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.empty_symint_out	candidate
 d9cebe6d71bad815045c	at::empty_symint_outf	at::Tensor &(c10::SymIntArrayRef, ::std::optional<at::MemoryFormat>, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.empty_symint_outf	candidate
-d1a8215888cd56f1edd3	at::enableRecordFunction	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+d1a8215888cd56f1edd3	at::enableRecordFunction	void (bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.enable_record_function	candidate
 7984e8663eaf7dbae02e	at::eq	at::Tensor (const at::Tensor &, const at::Scalar &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.eq	candidate
 718e9b0778588b5f593e	at::eq	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.eq	candidate
 0c55027dc88fbce2f29d	at::eq_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Scalar &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.eq_out	candidate
@@ -4020,7 +4020,7 @@ e0fb4a5c14f354f06c9d	at::gelu_backward_outf	at::Tensor &(const at::Tensor &, con
 d937f9f6c0c777b7ef0b	at::geometric	at::Tensor (const at::Tensor &, double, ::std::optional<at::Generator>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.geometric	candidate
 010ae34cfdedfbc2919a	at::geometric_out	at::Tensor &(at::Tensor &, const at::Tensor &, double, ::std::optional<at::Generator>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.geometric_out	candidate
 b4094a818964e60c6faf	at::geometric_outf	at::Tensor &(const at::Tensor &, double, ::std::optional<at::Generator>, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.geometric_outf	candidate
-628479d32bfa4f8eb03c	at::geometry_is_contiguous	bool (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+628479d32bfa4f8eb03c	at::geometry_is_contiguous	bool (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.geometry_is_contiguous	candidate
 e1998853762f979a93b9	at::geqrf	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.geqrf	candidate
 c38c0d2cc698865c5e08	at::geqrf_out	::std::tuple<at::Tensor &, at::Tensor &> (at::Tensor &, at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.geqrf_out	candidate
 062f59cc9c64a70666b1	at::geqrf_outf	::std::tuple<at::Tensor &, at::Tensor &> (const at::Tensor &, at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.geqrf_outf	candidate
@@ -4029,25 +4029,25 @@ f143fcd657cd4b8174b5	at::ger_out	at::Tensor &(at::Tensor &, const at::Tensor &, 
 31bf316d53b6cf07f4bb	at::ger_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.ger_outf	candidate
 049421cc20c56e71820d	at::getCPUAllocator	Allocator *()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 5b7be01bc00af3777e88	at::getDeprecatedTypeProperties	DeprecatedTypeProperties &(Backend, ScalarType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-ecaabbd70f7a5c40e113	at::getNumGPUs	size_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+ecaabbd70f7a5c40e113	at::getNumGPUs	size_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_num_gpus	candidate
 4944ceb99943d2ea3226	at::getStepCallbacks	StepCallbacks (RecordScope)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 3fd077455cdd1109ded8	at::getStepCallbacksUnlessEmpty	std::optional<StepCallbacks> (RecordScope)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c2bdd2ad3b81ae781312	at::get_cpu_capability	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-62fa29a596c3cdba04b5	at::get_cxx_flags	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c2bdd2ad3b81ae781312	at::get_cpu_capability	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_cpu_capability	candidate
+62fa29a596c3cdba04b5	at::get_cxx_flags	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_cxx_flags	candidate
 b5afe092885e774af429	at::get_device	DeviceIndex (const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 4ae3c362c72b9909d285	at::get_generator_or_default	T *(const std::optional<Generator> &, const Generator &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-5a489f4d8bfbe323bb67	at::get_mkl_version	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7026371294f8c379817d	at::get_mkldnn_version	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-19e55ee843f417333545	at::get_num_interop_threads	size_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-919ee677b93c942b195c	at::get_num_threads	int ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9bd671c0b83f8251dcaa	at::get_openmp_version	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+5a489f4d8bfbe323bb67	at::get_mkl_version	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_mkl_version	candidate
+7026371294f8c379817d	at::get_mkldnn_version	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_mkldnn_version	candidate
+19e55ee843f417333545	at::get_num_interop_threads	size_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_num_interop_threads	candidate
+919ee677b93c942b195c	at::get_num_threads	int ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_num_threads	candidate
+9bd671c0b83f8251dcaa	at::get_openmp_version	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_openmp_version	candidate
 87e08e5e75ccafeddfa4	at::get_overlap_status	MemOverlapStatus (const TensorBase &, const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 cea801bbc958fa2c6aa4	at::get_overlap_status	MemOverlapStatus (const c10::TensorImpl *, const c10::TensorImpl *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2934a4e6c67fc5126795	at::get_parallel_info	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+2934a4e6c67fc5126795	at::get_parallel_info	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_parallel_info	candidate
 6bea3302a94c2eff2014	at::get_record_function_tls_	const RecordFunctionTLS &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-cb675ee995ac229c011b	at::get_tensor_base	const TensorBase &(const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-785f57195162264a79c0	at::get_thread_num	int ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-30178b3f463cf53d7029	at::globalContext	Context &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+cb675ee995ac229c011b	at::get_tensor_base	const TensorBase &(const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_tensor_base	candidate
+785f57195162264a79c0	at::get_thread_num	int ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.get_thread_num	candidate
+30178b3f463cf53d7029	at::globalContext	Context &()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.global_context	candidate
 4531bb2ce10c5501d51c	at::globalDeprecatedTypePropertiesRegistry	DeprecatedTypePropertiesRegistry &()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 91a68321570bd63fd39e	at::glu	at::Tensor (const at::Tensor &, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.glu	candidate
 01f703082c3860cb240d	at::glu_backward	at::Tensor (const at::Tensor &, const at::Tensor &, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.glu_backward	candidate
@@ -4154,24 +4154,24 @@ f94b24676301fb46b22e	at::hardtanh_backward	at::Tensor (const at::Tensor &, const
 02f59b57e87a55d10ab8	at::hardtanh_backward_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.hardtanh_backward_outf	candidate
 32b1d43c35b4e89e9286	at::hardtanh_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.hardtanh_out	candidate
 f962e151acdabaa9f9c7	at::hardtanh_outf	at::Tensor &(const at::Tensor &, const at::Scalar &, const at::Scalar &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.hardtanh_outf	candidate
-11edaff7fec09e753ad6	at::hasCUDA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3a947894660ce7dcdb9f	at::hasCallbacks	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-643677036bf65d1f7ebf	at::hasGlobalCallbacks	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-6af84c03494013f490da	at::hasHIP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-52cc20067b39b38a303c	at::hasHPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c7384fdad6ee6ba87f04	at::hasIPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b1ec0c6a59d78f1293e1	at::hasKleidiAI	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-18b1d8c6b10072f11091	at::hasLAPACK	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-ff6de65a5aa37ad0310c	at::hasMAGMA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a99f29dd02d3a449cbbc	at::hasMAIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9c53a64eaa0e5d78f85b	at::hasMKL	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-94fcc5bd0ff6830b3621	at::hasMKLDNN	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-834042f34179f4b2d819	at::hasMPS	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-18765dd4d7f3edd8b2ec	at::hasMTIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-2ee9eee527a8e02c9233	at::hasOpenMP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-86158e58abeb47c13477	at::hasThreadLocalCallbacks	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-242092f738903d338ba5	at::hasXLA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c814bbdfa9ccd6e923f3	at::hasXPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+11edaff7fec09e753ad6	at::hasCUDA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_cuda	candidate
+3a947894660ce7dcdb9f	at::hasCallbacks	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_callbacks	candidate
+643677036bf65d1f7ebf	at::hasGlobalCallbacks	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_global_callbacks	candidate
+6af84c03494013f490da	at::hasHIP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_hip	candidate
+52cc20067b39b38a303c	at::hasHPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_hpu	candidate
+c7384fdad6ee6ba87f04	at::hasIPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_ipu	candidate
+b1ec0c6a59d78f1293e1	at::hasKleidiAI	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_kleidiai	candidate
+18b1d8c6b10072f11091	at::hasLAPACK	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_lapack	candidate
+ff6de65a5aa37ad0310c	at::hasMAGMA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_magma	candidate
+a99f29dd02d3a449cbbc	at::hasMAIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_maia	candidate
+9c53a64eaa0e5d78f85b	at::hasMKL	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_mkl	candidate
+94fcc5bd0ff6830b3621	at::hasMKLDNN	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_mkldnn	candidate
+834042f34179f4b2d819	at::hasMPS	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_mps	candidate
+18765dd4d7f3edd8b2ec	at::hasMTIA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_mtia	candidate
+2ee9eee527a8e02c9233	at::hasOpenMP	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_openmp	candidate
+86158e58abeb47c13477	at::hasThreadLocalCallbacks	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_thread_local_callbacks	candidate
+242092f738903d338ba5	at::hasXLA	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_xla	candidate
+c814bbdfa9ccd6e923f3	at::hasXPU	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.has_xpu	candidate
 ad076407de372b8e363a	at::has_internal_overlap	MemOverlap (c10::TensorImpl *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 18996a4689d6a094f9c2	at::has_internal_overlap	MemOverlap (const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 84287572ca3be9e6c042	at::has_names	bool (const ITensorListRef &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -4222,7 +4222,7 @@ f635f3c97b44eae0caed	at::im2col	at::Tensor (const at::Tensor &, at::IntArrayRef,
 07b8ded7b2e0cb9a9a0c	at::im2col_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::IntArrayRef, at::IntArrayRef, at::IntArrayRef, at::IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.im2col_out	candidate
 62ffa5015d16b7953f18	at::im2col_outf	at::Tensor &(const at::Tensor &, at::IntArrayRef, at::IntArrayRef, at::IntArrayRef, at::IntArrayRef, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.im2col_outf	candidate
 0fccae63f196a7db25f6	at::imag	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.imag	candidate
-3ddc9da928cf2284c189	at::in_parallel_region	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+3ddc9da928cf2284c189	at::in_parallel_region	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.in_parallel_region	candidate
 223d9a707254b58f7c88	at::index	at::Tensor (const at::Tensor &, const c10::List< ::std::optional<at::Tensor>> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.index	candidate
 aefdf8f4d3507ed12a88	at::index_add	at::Tensor (const at::Tensor &, at::Dimname, const at::Tensor &, const at::Tensor &, const at::Scalar &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.index_add	candidate
 2ee8c8f30a956452f137	at::index_add	at::Tensor (const at::Tensor &, int64_t, const at::Tensor &, const at::Tensor &, const at::Scalar &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.index_add	candidate
@@ -4281,7 +4281,7 @@ ec173b65833de86b5285	at::indexing::TensorIndex::is_slice	bool () const	cpu,windo
 f6b78277e23c76eff0f2	at::indexing::TensorIndex::is_tensor	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b783f5dceb187d48dac1	at::indexing::TensorIndex::slice	const Slice &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 be9c1fdc01ccd92a621f	at::indexing::TensorIndex::tensor	const Tensor &() const	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-e629fdc7fbda3bb3008f	at::indexing::copy_to	void (const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+e629fdc7fbda3bb3008f	at::indexing::copy_to	void (const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Indexing.copy_to	candidate
 00628b97166217a687b6	at::indexing::dispatch_index	Tensor (const Tensor &, std::vector<Tensor> &&)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 656d5631d082b6dda228	at::indexing::dispatch_index_put_	Tensor (Tensor &, std::vector<Tensor> &&, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 7d0690a47e80be043aaa	at::indexing::get_item	Tensor (const Tensor &, const ArrayRef<TensorIndex> &, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -4297,14 +4297,14 @@ fa728d7af19670ac89b3	at::indexing::operator<<	std::ostream &(std::ostream &, con
 3e6f98eb3d695f625430	at::indices_copy_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.indices_copy_outf	candidate
 03cafe0ee6fbcca9a397	at::inferExpandGeometry	std::tuple<std::vector<int64_t>, std::vector<int64_t>> (IntArrayRef, IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a4824a924acb63902293	at::inferExpandGeometry_dimvector	InferExpandGeometryResult<DimVector> (IntArrayRef, IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c98fbdbbca7a896e2637	at::infer_dense_strides	std::vector<int64_t> (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-e282b12f5bcf51e640e3	at::infer_size	std::vector<int64_t> (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8709ffe60f0d3f788c30	at::infer_size_dimvector	DimVector (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+c98fbdbbca7a896e2637	at::infer_dense_strides	std::vector<int64_t> (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.infer_dense_strides	candidate
+e282b12f5bcf51e640e3	at::infer_size	std::vector<int64_t> (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.infer_size	candidate
+8709ffe60f0d3f788c30	at::infer_size_dimvector	DimVector (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.infer_size_dimvector	candidate
 ba8fbbb29fe76dc7c95d	at::infer_size_symdimvector	SymDimVector (SymIntArrayRef, SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 541f410780dd451413d8	at::infer_size_symint	std::vector<SymInt> (SymIntArrayRef, SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 735ac7098c830cb854bc	at::infinitely_differentiable_gelu_backward	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.infinitely_differentiable_gelu_backward	candidate
-9905c949d8335cb09d58	at::init	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b46289aca863b4e83345	at::init_num_threads	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+9905c949d8335cb09d58	at::init	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.init	candidate
+b46289aca863b4e83345	at::init_num_threads	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.init_num_threads	candidate
 927f06d813bf2cf028a4	at::inner	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.inner	candidate
 73b8caec02f10baf23c4	at::inner_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.inner_out	candidate
 a5e1804f75f9828ee42f	at::inner_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.inner_outf	candidate
@@ -4328,28 +4328,28 @@ f73122b54a8b97b334c2	at::internal::OpaqueOptionalTensorRef::~OpaqueOptionalTenso
 805cae6d5772aab901d2	at::internal::ThreadIdGuard::ThreadIdGuard	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 4f24486c6d6cc52e8c67	at::internal::ThreadIdGuard::~ThreadIdGuard	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 6b7f668e9637081d970f	at::internal::launch_no_thread_state	void (std::function<void ()>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-8b5aba0cecc8e29f7a9e	at::internal::lazy_init_num_threads	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-20a54f7ea730676f25f4	at::internal::set_thread_num	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+8b5aba0cecc8e29f7a9e	at::internal::lazy_init_num_threads	void ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Internal.lazy_init_num_threads	candidate
+20a54f7ea730676f25f4	at::internal::set_thread_num	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Internal.set_thread_num	candidate
 f919220f42606bb0bb04	at::internal_set_names_inplace	const TensorBase &(const TensorBase &, std::optional<DimnameList>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 12032ef4cde9d59cb995	at::internal_set_names_inplace	const TensorBase &(const TensorBase &, std::vector<Dimname> &&, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4b30ba2af849f1558917	at::intraop_default_num_threads	int ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4b30ba2af849f1558917	at::intraop_default_num_threads	int ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.intraop_default_num_threads	candidate
 7abcbbdac86fc1a8ef49	at::intraop_launch	void (const std::function<void ()> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 38f5a793dff11c6d6da5	at::inverse	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.inverse	candidate
 e109d1ef67d3d54e16ea	at::inverse_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.inverse_out	candidate
 7a9a335bbf34b439deff	at::inverse_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.inverse_outf	candidate
-192c85213ab642342fc6	at::isRecordFunctionEnabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9bf91be26959b6e59e68	at::is_complex	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-037a63cb7010241d4574	at::is_conj	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+192c85213ab642342fc6	at::isRecordFunctionEnabled	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_record_function_enabled	candidate
+9bf91be26959b6e59e68	at::is_complex	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_complex	candidate
+037a63cb7010241d4574	at::is_conj	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_conj	candidate
 4b3edd80d829719381c9	at::is_custom_op	bool (const c10::OperatorName &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 4cc6e37d431341ebfa22	at::is_distributed	bool (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_distributed	candidate
-2b2528d302d03b9e0eeb	at::is_expandable_to	bool (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-632f48bef17fff6b1de1	at::is_expandable_to	bool (SymIntArrayRef, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-79d548e00f582a2a6178	at::is_floating_point	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-fb0f66768e9e9e3f8329	at::is_inference	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7469ef486f619a8904fe	at::is_neg	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+2b2528d302d03b9e0eeb	at::is_expandable_to	bool (IntArrayRef, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_expandable_to	candidate
+632f48bef17fff6b1de1	at::is_expandable_to	bool (SymIntArrayRef, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_expandable_to	candidate
+79d548e00f582a2a6178	at::is_floating_point	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_floating_point	candidate
+fb0f66768e9e9e3f8329	at::is_inference	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_inference	candidate
+7469ef486f619a8904fe	at::is_neg	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_neg	candidate
 cb621d379060ad095ccf	at::is_nonzero	bool (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_nonzero	candidate
 47588d3d187901615afc	at::is_same_size	bool (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_same_size	candidate
-4035b16c717c65ab3dd4	at::is_signed	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4035b16c717c65ab3dd4	at::is_signed	bool (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_signed	candidate
 5c30ac494f3235afa036	at::is_vulkan_available	bool ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.is_vulkan_available	candidate
 1fb990059a41aeeebf2d	at::isclose	at::Tensor (const at::Tensor &, const at::Tensor &, double, double, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.isclose	candidate
 1a06bb71b966370ad2f5	at::isfinite	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.isfinite	candidate
@@ -4735,7 +4735,7 @@ d4be6d2f4518bb39c7b9	at::lt_outf	at::Tensor &(const at::Tensor &, const at::Tens
 65ebd4a92c15b57aaf0c	at::lu_unpack_out	::std::tuple<at::Tensor &, at::Tensor &, at::Tensor &> (at::Tensor &, at::Tensor &, at::Tensor &, const at::Tensor &, const at::Tensor &, bool, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.lu_unpack_out	candidate
 beeadc8a260bb3e2217c	at::lu_unpack_outf	::std::tuple<at::Tensor &, at::Tensor &, at::Tensor &> (const at::Tensor &, const at::Tensor &, bool, bool, at::Tensor &, at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.lu_unpack_outf	candidate
 bb39860fed739e6b4dc0	at::make_generator	Generator (Args &&...)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-95db159fcd6237337279	at::manual_seed	void (uint64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+95db159fcd6237337279	at::manual_seed	void (uint64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.manual_seed	candidate
 03ac0cd75c4ab32806e0	at::margin_ranking_loss	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, double, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.margin_ranking_loss	candidate
 78ed8a121921e9059084	at::masked_fill	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Scalar &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.masked_fill	candidate
 284bd6598ffcc28d9111	at::masked_fill	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.masked_fill	candidate
@@ -4812,7 +4812,7 @@ dc3866409852eb0546fa	at::maximum	at::Tensor (const at::Tensor &, const at::Tenso
 e945f37eca6d4baae86a	at::maybe_data_ptr	void *(const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 175cb109ec4c58f5929c	at::maybe_data_ptr	void *(const TensorArg &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 b6881e68cf655d88b3c2	at::maybe_wrap_dim	int64_t (int64_t, TensorImpl *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-677a97513a73cb3bb83f	at::maybe_wrap_dim	int64_t (int64_t, TensorList)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+677a97513a73cb3bb83f	at::maybe_wrap_dim	int64_t (int64_t, TensorList)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.maybe_wrap_dim	candidate
 674f9896027e9c7efe1e	at::maybe_wrap_dim	int64_t (int64_t, const std::vector<std::vector<int64_t>> &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 7adc497d1d34be5ee8e2	at::maybe_wrap_dims	void (Container &, int64_t, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a80311288c8b4e5b513c	at::maybe_wrap_dims_n	void (int64_t *, int64_t, int64_t, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -5350,14 +5350,14 @@ d2912e5c5c55ee0ad206	at::namedinference::compute_squeeze_outnames	std::vector<Di
 b14a68fa562a4fbf6689	at::namedinference::propagate_names	TensorImpl *(TensorImpl *, DimnameList, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 999bec9c7225e1a00b68	at::namedinference::propagate_names	const Tensor &(const Tensor &, DimnameList, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a1133f7fea18210cad87	at::namedinference::propagate_names	void (TensorImpl *, TensorImpl *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-649abe28b2eab43672ec	at::namedinference::propagate_names	void (const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+649abe28b2eab43672ec	at::namedinference::propagate_names	void (const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Namedinference.propagate_names	candidate
 66aacc1ca2dce77d4a32	at::namedinference::propagate_names	void (const TensorBase &, DimnameList, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-901bcbcf9b3770034138	at::namedinference::propagate_names	void (const TensorBase &, const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-95639528d0274bab306e	at::namedinference::propagate_names_except	void (const Tensor &, const Tensor &, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+901bcbcf9b3770034138	at::namedinference::propagate_names	void (const TensorBase &, const TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Namedinference.propagate_names	candidate
+95639528d0274bab306e	at::namedinference::propagate_names_except	void (const Tensor &, const Tensor &, IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Namedinference.propagate_names_except	candidate
 7413d04d098283bb8843	at::namedinference::propagate_names_for_addmm	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 a4f675c7891fc37691ad	at::namedinference::propagate_names_for_addmv	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-bbe5efb6fccbc4579047	at::namedinference::propagate_names_for_expand	void (const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-65fc42129b692cf533e6	at::namedinference::propagate_names_for_reduction	void (const Tensor &, const Tensor &, IntArrayRef, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+bbe5efb6fccbc4579047	at::namedinference::propagate_names_for_expand	void (const Tensor &, const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Namedinference.propagate_names_for_expand	candidate
+65fc42129b692cf533e6	at::namedinference::propagate_names_for_reduction	void (const Tensor &, const Tensor &, IntArrayRef, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Namedinference.propagate_names_for_reduction	candidate
 42a6a0d4a25acbdf2507	at::namedinference::propagate_names_if_nonempty	TensorImpl *(TensorImpl *, DimnameList, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 4c7f235440aace1d1d63	at::namedinference::propagate_names_if_nonempty	const Tensor &(const Tensor &, DimnameList, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 9cfa1d3a9aa26307e534	at::namedinference::propagate_names_if_nonempty	void (const TensorBase &, DimnameList, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -5579,7 +5579,7 @@ f9289ad3e84ebfd01c7b	at::nuclear_norm_out	at::Tensor &(at::Tensor &, const at::T
 878b45c61c4456482c65	at::nuclear_norm_out	at::Tensor &(at::Tensor &, const at::Tensor &, bool)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.nuclear_norm_out	candidate
 c3421e23861f20c3c20d	at::nuclear_norm_outf	at::Tensor &(const at::Tensor &, at::IntArrayRef, bool, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.nuclear_norm_outf	candidate
 7ac23772ace6fb92aad4	at::nuclear_norm_outf	at::Tensor &(const at::Tensor &, bool, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.nuclear_norm_outf	candidate
-1439723c12858ae6f396	at::numel	int64_t (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+1439723c12858ae6f396	at::numel	int64_t (const Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.numel	candidate
 da307bf487ef5d3662da	at::one_hot	at::Tensor (const at::Tensor &, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.one_hot	candidate
 b84ceb76e7525b1876fd	at::ones	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.ones	candidate
 0ed45ed7912ece61e497	at::ones	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.ones	candidate
@@ -5698,7 +5698,7 @@ c643dbf4a694d74df2cc	at::pow_outf	at::Tensor &(const at::Tensor &, const at::Sca
 18b8b53a88479ebc09ca	at::pow_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.pow_outf	candidate
 8c8602592a545ffc3411	at::prelu	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.prelu	candidate
 77a4f07e00c18d54f185	at::print	std::ostream &(std::ostream &, const Tensor &, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-e9fe9bc6b814d8526435	at::print	void (const Tensor &, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+e9fe9bc6b814d8526435	at::print	void (const Tensor &, int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.print	candidate
 ea104a6aa1484c6cb019	at::prod	at::Tensor (const at::Tensor &, ::std::optional<at::ScalarType>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.prod	candidate
 7b25ef82c707c72544ae	at::prod	at::Tensor (const at::Tensor &, at::Dimname, bool, ::std::optional<at::ScalarType>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.prod	candidate
 a6a9e4b9884f2d8f4279	at::prod	at::Tensor (const at::Tensor &, int64_t, bool, ::std::optional<at::ScalarType>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.prod	candidate
@@ -6034,7 +6034,7 @@ d161d12a8cab76956c37	at::replication_pad3d_backward_symint_outf	at::Tensor &(con
 52ade67fd7428ca9794b	at::replication_pad3d_symint	at::Tensor (const at::Tensor &, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.replication_pad3d_symint	candidate
 52e8143c880f691e3e64	at::replication_pad3d_symint_out	at::Tensor &(at::Tensor &, const at::Tensor &, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.replication_pad3d_symint_out	candidate
 e528544307ffcb13993f	at::replication_pad3d_symint_outf	at::Tensor &(const at::Tensor &, c10::SymIntArrayRef, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.replication_pad3d_symint_outf	candidate
-639be7ee0a8c5efd200a	at::reportNYIDimnameOverload	void (const char *)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+639be7ee0a8c5efd200a	at::reportNYIDimnameOverload	void (const char *)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.report_nyi_dimname_overload	candidate
 7187b56f0c79d0cac5ce	at::reshape	at::Tensor (const at::Tensor &, at::IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.reshape	candidate
 695950d7539a7c8bf77e	at::reshape_symint	at::Tensor (const at::Tensor &, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.reshape_symint	candidate
 657b3dac79b820f6a9bf	at::resize	at::Tensor (const at::Tensor &, at::IntArrayRef, ::std::optional<at::MemoryFormat>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.resize	candidate
@@ -6166,14 +6166,14 @@ d7b1f1bd60da2508f553	at::select_scatter_symint_outf	at::Tensor &(const at::Tenso
 c139d4af2b7905e7762d	at::select_symint	at::Tensor (const at::Tensor &, int64_t, c10::SymInt)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.select_symint	candidate
 157d9a4dd50526da674c	at::selu	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.selu	candidate
 0b6d804a28fc0a4e6cec	at::selu_	at::Tensor &(at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.selu_	candidate
-4406341853661c971133	at::sequence_number::get_and_increment	uint64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b311f0cf62771f92ab6b	at::sequence_number::peek	uint64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4406341853661c971133	at::sequence_number::get_and_increment	uint64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::SequenceNumber.get_and_increment	candidate
+b311f0cf62771f92ab6b	at::sequence_number::peek	uint64_t ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::SequenceNumber.peek	candidate
 b96aa7a482d3571db1bf	at::set	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set	candidate
 38647d93399b49b6efed	at::set	at::Tensor (const at::Tensor &, at::Storage)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set	candidate
 3b0cb10216ca95880757	at::set	at::Tensor (const at::Tensor &, at::Storage, int64_t, at::IntArrayRef, at::IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set	candidate
 fa5a5563f70083c0cec4	at::set	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set	candidate
-7c562078973ed51d113f	at::set_num_interop_threads	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-9500ef5b332e2a152520	at::set_num_threads	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+7c562078973ed51d113f	at::set_num_interop_threads	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_num_interop_threads	candidate
+9500ef5b332e2a152520	at::set_num_threads	void (int)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_num_threads	candidate
 0e841f3defed8ed377a8	at::set_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_out	candidate
 49ea7ce9c97c4aa5d882	at::set_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::Storage)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_out	candidate
 058159bf024af176d529	at::set_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::Storage, int64_t, at::IntArrayRef, at::IntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_out	candidate
@@ -6182,7 +6182,7 @@ fa5a5563f70083c0cec4	at::set	at::Tensor (const at::Tensor &, const at::Tensor &)
 c389a4d23dbac42d7f0e	at::set_outf	at::Tensor &(const at::Tensor &, at::Storage, int64_t, at::IntArrayRef, at::IntArrayRef, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_outf	candidate
 20b74d2989a30a1082e5	at::set_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_outf	candidate
 d1969d22957223392eec	at::set_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_outf	candidate
-ae18f034b6b2236127ee	at::set_record_function_seed_for_testing	void (uint32_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+ae18f034b6b2236127ee	at::set_record_function_seed_for_testing	void (uint32_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_record_function_seed_for_testing	candidate
 7616e79255e43dad78d3	at::set_record_function_tls_	void (const RecordFunctionTLS &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 8fe9f1729676c1e33a56	at::set_symint	at::Tensor (const at::Tensor &, at::Storage, c10::SymInt, c10::SymIntArrayRef, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_symint	candidate
 7135eebdb17f14030b4d	at::set_symint_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::Storage, c10::SymInt, c10::SymIntArrayRef, c10::SymIntArrayRef)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.set_symint_out	candidate
@@ -6190,9 +6190,9 @@ e93aae0b3d596a2dc535	at::set_symint_outf	at::Tensor &(const at::Tensor &, at::St
 a3f0ef98b17a57203cde	at::sgn	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.sgn	candidate
 dfa04320247e8769f0d4	at::sgn_out	at::Tensor &(at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.sgn_out	candidate
 5a439163e5c32dd355aa	at::sgn_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.sgn_outf	candidate
-84e9cdf087125ef1400d	at::share_memory_	void (TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+84e9cdf087125ef1400d	at::share_memory_	void (TensorBase &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.share_memory_	candidate
 fe72bab13f03b6319ea0	at::should_include_kernel_dtype	bool (const char *, at::ScalarType)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-0902f950c6dd45aa5827	at::show_config	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+0902f950c6dd45aa5827	at::show_config	std::string ()	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.show_config	candidate
 9d1faed6d7b48b4035cb	at::sigmoid	at::Tensor (const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.sigmoid	candidate
 65da7fe1dfa338a33c8f	at::sigmoid_	at::Tensor &(at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.sigmoid_	candidate
 8b544a1d0bcf175f8768	at::sigmoid_backward	at::Tensor (const at::Tensor &, const at::Tensor &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.sigmoid_backward	candidate
@@ -8107,8 +8107,8 @@ ebffd6c86f0dde0e6018	at::tensor	Tensor (ArrayRef<float>)	cpu,windows,cuda,xpu,py
 39b640356c066d23e72f	at::tensor	Tensor (ArrayRef<float>, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 fab87dd8f44db51cf059	at::tensor	Tensor (ArrayRef<int16_t>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 caa46782802fcb855404	at::tensor	Tensor (ArrayRef<int16_t>, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-b41d25d04066ca432ec5	at::tensor	Tensor (ArrayRef<int64_t>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-a49bea837381f6453a0a	at::tensor	Tensor (ArrayRef<int64_t>, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+b41d25d04066ca432ec5	at::tensor	Tensor (ArrayRef<int64_t>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
+a49bea837381f6453a0a	at::tensor	Tensor (ArrayRef<int64_t>, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
 09f99ffd368c98b48b49	at::tensor	Tensor (ArrayRef<int8_t>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 f2ac032b9844e1fc822b	at::tensor	Tensor (ArrayRef<int8_t>, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 e0f762626f012106ca90	at::tensor	Tensor (ArrayRef<int>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
@@ -8125,16 +8125,16 @@ cfe9410afa153ce98068	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPTyp
 17deefec6f6f86484aaa	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t), const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 d203badcae6572ead0ec	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t))	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 dbcd7c023ac3c53517c1	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t), const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4b7cca6a101d18f39a65	at::tensor	Tensor (double)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-c3bc67d9df583815688c	at::tensor	Tensor (double, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+4b7cca6a101d18f39a65	at::tensor	Tensor (double)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
+c3bc67d9df583815688c	at::tensor	Tensor (double, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
 ce0bce3421e8853fea9a	at::tensor	Tensor (float)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 79705b4d5ca592c83a8e	at::tensor	Tensor (float, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-7e67cca8dcfe84be79ec	at::tensor	Tensor (int)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-319033b0e43732b1f108	at::tensor	Tensor (int, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-3a29943ab6f4e70c8f03	at::tensor	Tensor (int16_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-1ecf1ac647412c911c5d	at::tensor	Tensor (int16_t, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-4a609aad7aa6e88c910d	at::tensor	Tensor (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
-aac0e5d5f18c13d7586c	at::tensor	Tensor (int64_t, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
+7e67cca8dcfe84be79ec	at::tensor	Tensor (int)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
+319033b0e43732b1f108	at::tensor	Tensor (int, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
+3a29943ab6f4e70c8f03	at::tensor	Tensor (int16_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
+1ecf1ac647412c911c5d	at::tensor	Tensor (int16_t, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
+4a609aad7aa6e88c910d	at::tensor	Tensor (int64_t)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
+aac0e5d5f18c13d7586c	at::tensor	Tensor (int64_t, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::ATen.tensor	candidate
 aa4d61198092f977c412	at::tensor	Tensor (int8_t)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 c44469d2e8cddd70332b	at::tensor	Tensor (int8_t, const TensorOptions &)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
 6c95c95470ae83345cde	at::tensor	Tensor (std::initializer_list<c10::complex<double>>)	cpu,windows,cuda,xpu,python,distributed,runtime	-	unmapped
