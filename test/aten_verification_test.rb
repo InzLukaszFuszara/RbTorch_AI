@@ -1,0 +1,36 @@
+# frozen_string_literal: true
+
+require 'csv'
+require 'minitest/autorun'
+
+# Spójność tabeli audit/aten-verification.tsv (tools/aten_verify.py) z rejestrem 1.4.
+class AtenVerificationTest < Minitest::Test
+  AUDIT = File.expand_path('../audit', __dir__)
+  STATUSES = %w[values shape error crash unsupported mismatch].freeze
+
+  def table(name)
+    CSV.read(File.join(AUDIT, name), col_sep: "\t", headers: true, encoding: 'UTF-8', quote_char: "\x00")
+  end
+
+  def test_every_dispatcher_overload_has_a_result
+    scope = table('scope.tsv').to_h { |row| [row['id'], row['schema']] }
+    expected = table('aten-overloads.tsv').map { |row| row['id'] }.reject { |id| scope.fetch(id) == '-' }
+    rows = table('aten-verification.tsv')
+    assert_empty expected - rows.map { |row| row['id'] }
+    assert_equal rows.size, rows.map { |row| row['id'] }.uniq.size
+    assert_empty rows.map { |row| row['status'] } - STATUSES
+  end
+
+  def test_no_open_mismatch
+    open = table('aten-verification.tsv').select { |row| row['status'] == 'mismatch' }
+    assert_empty open.map { |row| "#{row['cpp']} #{row['note']}" }
+  end
+
+  def test_other_ids_are_classified
+    ids = table('aten-verification.tsv').map { |row| row['id'] }
+    other = table('aten-verification-other.tsv').map { |row| row['id'] }
+    assert_empty ids & other
+    assert_equal 8819, (ids | other).size
+    assert_equal 3638, table('c10-verification.tsv').size
+  end
+end

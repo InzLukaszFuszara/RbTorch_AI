@@ -219,11 +219,51 @@ struct Overload {
     c10::OperatorHandle op;
     std::vector<ID> keys;
     std::vector<int> positions;
+    std::vector<bool> dimnames;  // str arguments declared as Dimname in the schema
+    bool returns_self = false;   // see add_overload
+    bool options = false;        // the schema has dtype, layout, device and pin_memory
 };
 std::unordered_map<ID, std::vector<Overload>> registry, methods, symbolic;
 
-Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* argv, VALUE kwargs, Writes& writes) {
+#ifdef RBTORCH_AUDIT
+// Audit build only (--enable-audit): the schema chosen by the last dispatch in this thread.
+thread_local std::string audit_overload;
+VALUE audit_last_overload(VALUE) { return audit_overload.empty() ? Qnil : ruby_string(audit_overload); }
+VALUE audit_reset(VALUE) { audit_overload.clear(); return Qnil; }
+#endif
+
+// The C++ API takes at::Dimname; boxed calls carry the qualified string "dimname::N".
+// Accept RbTorchAI::Dimname objects and plain names, keep qualified strings unchanged.
+VALUE dimname_value(VALUE value) {
+    if (RB_TYPE_P(value, T_ARRAY)) {
+        VALUE result = rb_ary_new_capa(RARRAY_LEN(value));
+        for (long i = 0; i < RARRAY_LEN(value); ++i) rb_ary_push(result, dimname_value(rb_ary_entry(value, i)));
+        return result;
+    }
+    static VALUE dimname_class = rb_path2class("RbTorchAI::Dimname");
+    if (rb_obj_is_kind_of(value, dimname_class)) {
+        auto convert = [&] {
+            return rb_funcall(rb_funcall(value, rb_intern("symbol"), 0), rb_intern("to_qual_string"), 0);
+        };
+        return protect(convert);
+    }
+    if (SYMBOL_P(value)) value = rb_sym2str(value);
+    if (RB_TYPE_P(value, T_STRING) &&
+        std::string_view(RSTRING_PTR(value), RSTRING_LEN(value)).find("::") == std::string_view::npos)
+        return ruby_string("dimname::" + std::string(RSTRING_PTR(value), RSTRING_LEN(value)));
+    return value;
+}
+
+// defaults counts schema arguments filled from their default value, exact the given
+// arguments bound to a type that is not optional. Dispatch prefers the binding candidate
+// with the fewest defaults and then the most exact arguments, as C++ overload resolution
+// prefers the declaration without default arguments and without conversions to optional.
+Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* argv, VALUE kwargs, Writes& writes,
+                     int& defaults, int& exact, VALUE& self_value) {
     Stack stack;
+    defaults = 0;
+    exact = 0;
+    self_value = Qundef;
     const auto& args = candidate.op.schema().arguments();
     if (argc + (NIL_P(self) ? 0 : 1) > static_cast<int>(args.size())) throw Mismatch{};
     size_t unused = NIL_P(kwargs) ? 0 : RHASH_SIZE(kwargs);
@@ -238,14 +278,19 @@ Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* arg
             if (value != Qundef) --unused;
         }
         if (value != Qundef) {
+            if (candidate.dimnames[i] && !NIL_P(value)) value = dimname_value(value);
+            if (arg.name() == "self") self_value = value;
             if (arg.N() && RB_TYPE_P(value, T_ARRAY) &&
                 arg.type()->str().find("bool") != std::string::npos &&
                 *arg.N() != RARRAY_LEN(value)) throw Mismatch{};
             stack.push_back(argument(value, arg.real_type()));
+            if (arg.real_type()->kind() != Kind::OptionalType) ++exact;
             if (arg.alias_info() && arg.alias_info()->isWrite() && stack.back().isTensor())
                 writes.emplace_back(stack.back().toTensor(), value);
-        } else if (arg.default_value()) stack.push_back(*arg.default_value());
-        else throw Mismatch{};
+        } else if (arg.default_value()) {
+            stack.push_back(*arg.default_value());
+            ++defaults;
+        } else throw Mismatch{};
     }
     if (unused) throw Mismatch{};
     return stack;
@@ -256,17 +301,23 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     VALUE self = instance ? receiver : Qnil;
     ID id = rb_frame_this_func();
     VALUE kwargs = rb_keyword_given_p() ? argv[--argc] : Qnil;
-    bool options = !instance && argc && rb_obj_is_kind_of(argv[argc - 1], options_class);
+    // A trailing TensorOptions object expands to keywords, as C++ expands it to four optionals.
+    bool options = argc && rb_obj_is_kind_of(argv[argc - 1], options_class);
     if (options) {
         VALUE opts = argv[--argc];
         kwargs = NIL_P(kwargs) ? rb_hash_new() : rb_hash_dup(kwargs);
         for (auto name : {"dtype", "layout", "device", "requires_grad", "pinned_memory", "memory_format"}) {
             ID reader = rb_intern((std::string(name) + "_opt").c_str());
             VALUE v = rb_funcall(opts, reader, 0);
-            if (NIL_P(v)) continue;
+            // C++ expands TensorOptions to dtype, layout, device and pin_memory, so an unset
+            // field is passed as None and the schema default (e.g. dtype=long) does not apply.
+            bool expanded = strcmp(name, "requires_grad") != 0 && strcmp(name, "memory_format") != 0;
+            if (NIL_P(v) && !expanded) continue;
             ID key = rb_intern(strcmp(name, "pinned_memory") == 0 ? "pin_memory" : name);
-            if (rb_hash_lookup2(kwargs, ID2SYM(key), Qundef) != Qundef)
+            if (rb_hash_lookup2(kwargs, ID2SYM(key), Qundef) != Qundef) {
+                if (NIL_P(v)) continue;
                 rb_raise(rb_eArgError, "Duplicate TensorOptions field");
+            }
             rb_hash_aset(kwargs, ID2SYM(key), v);
         }
     }
@@ -281,26 +332,49 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
         }
     }
     return checked([&]() -> VALUE {
+        const Overload* best = nullptr;
+        Stack stack;
+        Writes writes;
+        VALUE self_value = Qundef;
+        int fewest = std::numeric_limits<int>::max(), most_exact = -1;
         for (const auto& candidate : (symint ? symbolic : instance ? methods : registry).at(id)) {
-            if ((options || grad != Qundef) && !candidate.factory) continue;
-            Stack stack;
-            Writes writes;
+            if (options && !candidate.factory && !candidate.options) continue;
+            if (grad != Qundef && !candidate.factory) continue;
+            Stack trial;
+            Writes trial_writes;
+            int defaults = 0, exact = 0;
+            VALUE trial_self = Qundef;
             try {
-                stack = bind_arguments(candidate, self, argc, argv, kwargs, writes);
+                trial = bind_arguments(candidate, self, argc, argv, kwargs, trial_writes, defaults, exact, trial_self);
             } catch (const Mismatch&) {
                 continue;
             }
-            if (grad == Qundef) {
-                candidate.op.callBoxed(&stack);
-            } else {
-                // Follow torch/csrc/autograd/generated/variable_factories.h.
-                at::AutoDispatchBelowADInplaceOrView guard;
-                candidate.op.callBoxed(&stack);
-                stack.at(0) = torch::autograd::make_variable(stack.at(0).toTensor(), grad == Qtrue);
+            if (defaults < fewest || (defaults == fewest && exact > most_exact)) {
+                best = &candidate;
+                fewest = defaults;
+                most_exact = exact;
+                stack = std::move(trial);
+                writes = std::move(trial_writes);
+                self_value = trial_self;
             }
-            auto convert = [&] { return results(stack, candidate.op.schema(), writes); };
-            return protect(convert);
         }
+        if (!best) throw Mismatch{};
+        const auto& candidate = *best;
+#ifdef RBTORCH_AUDIT
+        const auto& chosen = candidate.op.schema();
+        audit_overload = chosen.name() + (chosen.overload_name().empty() ? "" : "." + chosen.overload_name());
+#endif
+        if (grad == Qundef) {
+            candidate.op.callBoxed(&stack);
+        } else {
+            // Follow torch/csrc/autograd/generated/variable_factories.h.
+            at::AutoDispatchBelowADInplaceOrView guard;
+            candidate.op.callBoxed(&stack);
+            stack.at(0) = torch::autograd::make_variable(stack.at(0).toTensor(), grad == Qtrue);
+        }
+        if (candidate.returns_self && self_value != Qundef) return self_value;
+        auto convert = [&] { return results(stack, candidate.op.schema(), writes); };
+        return protect(convert);
         throw Mismatch{};
     });
 }
@@ -322,8 +396,26 @@ void add_overload(VALUE mod, int owner, const char* ruby, const char* name, cons
     auto op = c10::Dispatcher::singleton().findSchemaOrThrow(name, overload);
     if (op.schema().name() == "aten::normal" && op.schema().overload_name() != "float_float")
         factory = false;
-    Overload candidate{factory, op, {}, {}};
+    Overload candidate{factory, op, {}, {}, {}};
     const auto& args = op.schema().arguments();
+    static const struct { const char *name, *overload, *arg; } dimname_args[] = {
+#include "dimnames.inc"
+    };
+    for (const auto& arg : args) {
+        bool dimname = false;
+        for (const auto& entry : dimname_args)
+            dimname = dimname || (op.schema().name() == entry.name && op.schema().overload_name() == entry.overload &&
+                                  arg.name() == entry.arg);
+        candidate.dimnames.push_back(dimname);
+    }
+    // LibTorch 2.8.0: the typed at::resize_out and at::resize_as_out return self,
+    // while the boxed kernel returns out. Ruby follows the C++ API.
+    auto has = [&](const char* name) {
+        return std::any_of(args.begin(), args.end(), [&](const auto& arg) { return arg.name() == name; });
+    };
+    candidate.options = has("dtype") && has("layout") && has("device") && has("pin_memory");
+    candidate.returns_self = op.schema().overload_name() == "out" &&
+        (op.schema().name() == "aten::resize" || op.schema().name() == "aten::resize_as");
     // ATen _out puts writable outputs first, _outf follows schema order.
     bool first = !instance && c10::ends_with(std::string_view(ruby), "_out");
     int output = 0;
@@ -369,6 +461,11 @@ void register_operators(VALUE mod) {
     } aten[] = {
 #include "aten_ops.inc"
     };
+#ifdef RBTORCH_AUDIT
+    VALUE audit = rb_define_module_under(mod, "Audit");
+    rb_define_singleton_method(audit, "last_overload", RUBY_METHOD_FUNC(audit_last_overload), 0);
+    rb_define_singleton_method(audit, "reset", RUBY_METHOD_FUNC(audit_reset), 0);
+#endif
     VALUE symint = rb_define_module_under(mod, "Symint");
     for (auto spec : aten)
         add_overload(spec.owner == 2 ? symint : mod, spec.owner, spec.ruby, spec.name, spec.overload,

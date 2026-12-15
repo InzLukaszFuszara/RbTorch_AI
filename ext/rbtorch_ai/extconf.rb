@@ -38,6 +38,8 @@ if enable_config('xpu', false)
   $libs = "-ltorch_xpu -lc10_xpu -lsycl #{$libs}"
   $defs << '-DRBTORCH_XPU'
 end
+# Audit build for tools/aten_verify.rb: records the schema chosen by dispatch.
+$defs << '-DRBTORCH_AUDIT' if enable_config('audit', false)
 if enable_config('python', false)
   config = find_executable('python3-config') or abort 'Missing python3-config'
   abort 'Use the torch package directory as LIBTORCH' unless File.file?(File.join(root, 'lib/libtorch_python.so'))
