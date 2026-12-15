@@ -680,3 +680,51 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_rest_reference
 ATEN_REST_REFERENCE="$(/tmp/aten_rest_reference)" ruby -Ilib -Iext test/aten_rest_test.rb
 ```
+
+### Weryfikacja przeciążeń 1.3 i 1.4
+
+[aten-verification.tsv](aten-verification.tsv) porównuje każde ID 1.4 ze schematem dyspozytora oraz
+typowane metody i funkcje bez schematu z programem C++, który wywołuje deklarację przez wskaźnik
+o typie z inwentarza (tools/aten_verify.py, tools/aten_verify.hpp). Ruby wywołuje ścieżkę z kolumny ruby
+z tymi samymi danymi (tools/aten_verify.rb). Każdy wariant danych działa w osobnym procesie i katalogu.
+Porównanie obejmuje dtype, układ, rozmiary, kroki, offset, flagi conj/neg, nazwy wymiarów, wartości
+(tolerancja względna 1e-9), aliasy i tożsamość wyniku, zmiany argumentów oraz komunikaty błędów.
+Kompilacja z `--enable-audit` udostępnia `RbTorchAI::Audit.last_overload`, więc tabela sprawdza też,
+czy dyspozytor wybrał ten sam schemat co C++.
+
+| Status | ID | Znaczenie |
+| --- | ---: | --- |
+| values | 5153 | Zgodne wartości co najmniej jednego wariantu danych |
+| error | 2063 | Wszystkie warianty odrzucone z tym samym błędem w C++ i Ruby (słabszy dowód) |
+| shape | 146 | Zgodne metadane, wartości nieczytelne lub niezainicjowane |
+| unsupported | 1 | at::Stream bez urządzenia w profilu CPU |
+| mismatch | 0 | Rozbieżność |
+
+Kolumna overload: 6949 zgodnych schematów, 413 deklaracji bez schematu (`-`), 1 wywołanie bezpośrednie.
+Przebieg wykrył i naprawił w dispatch.hpp: wybór przeciążenia (najmniej domyślnych argumentów,
+potem najwięcej argumentów bez Optional), rozwinięcie pustego TensorOptions do jawnych None
+(również dla metod Tensor), argumenty Dimname podawane jako nazwa, Symbol lub obiekt
+([dimnames.inc](../ext/rbtorch_ai/dimnames.inc) z tools/aten_dimnames.py) oraz wynik resize_out i resize_as_out,
+który w C++ jest argumentem self. Reguły opisuje lib/rbtorch_ai/dispatch_rules.rb.
+
+Pozostałe ID mają dowody na poziomie nazw ([aten-verification-other.tsv](aten-verification-other.tsv), 1456 ID 1.4,
+oraz [c10-verification.tsv](c10-verification.tsv), 3638 ID 1.3) z tools/verification_evidence.py:
+
+| Dowód | 1.4 | 1.3 | Znaczenie |
+| --- | ---: | ---: | --- |
+| reference | 229 | 0 | Wynik ID porównany z programem C++ |
+| reference-name | 256 | 429 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
+| reference-shared | 188 | 331 | Ścieżka Ruby wspólna z ID porównanym z C++ |
+| tested | 43 | 579 | Ścieżka wywołana w teście Minitest |
+| tested-shared | 15 | 399 | Ścieżka wspólna z wywołaną w teście |
+| untested | 725 | 1900 | Brak dowodu zachowania |
+
+```sh
+cd ext/rbtorch_ai && LIBTORCH=... ruby extconf.rb --enable-audit && make -j4 && cd ../..
+python3 -B tools/aten_verify.py /tmp/av          # program C++ i expected.jsonl
+for i in 0 1 2 3; do ruby -Ilib -Iext tools/aten_verify.rb /tmp/av $i 4 & done; wait
+python3 -B tools/aten_verify.py --audit /tmp/av  # audit/aten-verification.tsv
+python3 -B tools/verification_evidence.py /tmp/meta/cases.json
+```
+
+Pełny przebieg trwa około 25 minut na 4 rdzeniach. `ONLY=12,40` powtarza wybrane przypadki do actual_extra.jsonl.
