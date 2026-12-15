@@ -8,7 +8,8 @@ import csv
 from pathlib import Path
 
 AUDIT = Path(__file__).resolve().parents[1] / "audit"
-MANIFESTS = {"aten-implemented.tsv": 500, "aten-implemented-2.tsv": 500, "aten-implemented-3.tsv": 554}
+MANIFESTS = {"aten-implemented.tsv": 500, "aten-implemented-2.tsv": 500, "aten-implemented-3.tsv": 554,
+             "aten-implemented-4.tsv": 302}
 
 
 def rows(filename):

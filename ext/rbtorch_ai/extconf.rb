@@ -54,7 +54,7 @@ File.open('Makefile', 'a') do |file|
   file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc $(srcdir)/*.hpp)'
   file.puts 'layers.o modules.o training.o archive.o accelerators.o: CXXFLAGS += -O0'
   file.puts 'value_lifetime.o registry.o utilities.o shapes.o functions.o: CXXFLAGS += -O0'
-  file.puts 'handles.o conversions.o descriptors.o: CXXFLAGS += -O0'
+  file.puts 'handles.o conversions.o descriptors.o meta.o: CXXFLAGS += -O0'
   file.puts 'buffers.o dispatching.o type_tools.o extras.o diagnostics.o support.o: CXXFLAGS += -O0'
   file.puts 'numbers.o value_types.o containers.o tensor_impl.o c10_values.o: CXXFLAGS += -O0'
   file.puts 'stable.o registration.o dictionary.o python.o custom.o frontend.o inputs.o jit.o: CXXFLAGS += -O0'

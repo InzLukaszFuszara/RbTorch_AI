@@ -556,3 +556,24 @@ ruby -Ilib -Iext test/aten_ops_parity_test.rb
 W wersji 2.8.0 z 702 obsługiwanych przypadków 406 zwraca wynik, 291 zgłasza błąd, a 4 kończą proces.
 Przypadek _add_batch_dim zwraca tensor bez kroków, więc test sprawdza tylko powodzenie wywołania.
 Wywołania z TensorOptions, Generator, Storage, Dimname i napisami sprawdzają osobne testy.
+
+### Czwarta partia 1.4
+
+[aten-implemented-4.tsv](aten-implemented-4.tsv) obejmuje 272 funkcje meta jąder strukturalnych
+i 30 setterów precompute_out. Klasa `RbTorchAI::Meta::StructuredAddTensor` odpowiada
+at::meta::structured_add_Tensor. Metoda meta przyjmuje argumenty schematu funkcyjnego
+o tej samej nazwie i przeciążeniu, w tym argumenty nazwane i domyślne. Wynik void daje nil.
+Wyjścia przydzielone przez set_output_* odczytuje `#outputs`, tak jak w funkcyjnych
+rejestracjach LibTorch. Meta nie sprawdza obsługi typu przez jądro, np. bitwise_xor dla float64.
+
+```sh
+python3 -B tools/aten_meta.py
+python3 -B tools/aten_coverage.py
+export RBTORCH_ATEN_META_REFERENCE="$(mktemp -d)"
+(cd tools && python3 -B aten_meta_reference.py "$RBTORCH_ATEN_META_REFERENCE")
+ruby -Ilib -Iext test/aten_meta_test.rb
+```
+
+Program referencyjny wywołuje meta bezpośrednio przez własną klasę pochodną. W 229 przypadkach
+zgadza się typ, kształt i kroki wyjść lub błąd. Pozostałe 43 klasy wymagają argumentów,
+których generator nie tworzy, np. list tensorów opcjonalnych lub napisów. Sprawdzają je testy jednostkowe.

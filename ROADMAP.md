@@ -4758,6 +4758,7 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
 | [Pierwsza](audit/aten-implemented.tsv) | 500 | Operatory ATen przez dyspozytor |
 | [Druga](audit/aten-implemented-2.tsv) | 500 | Operatory ATen przez dyspozytor |
 | [Trzecia](audit/aten-implemented-3.tsv) | 554 | Operatory ATen, metody Tensor i szablony at::symint |
+| [Czwarta](audit/aten-implemented-4.tsv) | 302 | 272 funkcje meta jąder strukturalnych i 30 setterów precompute_out |
 
 - [x] Udostępnić 1554 przeciążenia ze schematem dyspozytora. Funkcje at:: trafiają do `RbTorchAI`,
   metody do `RbTorchAI::Tensor`, a szablony at::symint do `RbTorchAI::Symint`.
@@ -4765,8 +4766,13 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
 - [x] Porównać 702 przypadki z [programem C++](tools/aten_ops_reference.py) o typach z inwentarza.
   Zgadza się 406 wyników i 291 błędów LibTorch. Jedno wywołanie zwraca tensor bez kroków,
   a 4 przypadki kończą proces w C++.
-- [ ] Udostępnić 1407 deklaracji bez schematu dyspozytora, w tym TensorIterator, Context,
-  record_function, funkcje meta i metody TensorBase.
+- [x] Udostępnić funkcje at::meta::structured_*::meta jako `RbTorchAI::Meta::<Klasa>#meta`.
+  Wyjścia zapisane przez set_output_* trafiają do `#outputs`. Pola precompute_out zwraca
+  `PrecomputeOut`, którego settery tworzą kopię i odrzucają ponowne ustawienie pola.
+- [x] Porównać 229 wywołań meta z bezpośrednim wywołaniem C++ ([program](tools/aten_meta_reference.py)).
+  Zgadza się typ, kształt i kroki 189 zestawów wyjść oraz 40 błędów.
+- [ ] Udostępnić pozostałe 1105 deklaracji bez schematu dyspozytora, w tym TensorIterator,
+  Context, record_function i metody TensorBase.
 
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).

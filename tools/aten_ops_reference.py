@@ -62,6 +62,8 @@ def signature(text):
 
 def value(param, index, symint):
     """Return (C++ expression, Ruby argument spec) or None for unsupported types."""
+    if param in ("at::OptionalScalarRef", "at::OptionalTensorRef"):
+        return f"{param}()", None
     if param.startswith("::std::optional<") or param.startswith("const ::std::optional<") \
             or param.startswith("at::Optional"):
         return "::std::nullopt", None
