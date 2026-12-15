@@ -7,7 +7,7 @@
 #include <c10/core/QScheme.h>
 namespace rbtorch {
 extern VALUE options_class;
-namespace implementation { c10::DispatchKey key(VALUE); extern VALUE keys_class; }
+namespace implementation { c10::DispatchKey key(VALUE); c10::DispatchKey any_key(VALUE); extern VALUE keys_class; }
 namespace functions {
 c10::ScalarType dtype_arg(VALUE);
 VALUE dtype_name(c10::ScalarType);
@@ -20,6 +20,7 @@ namespace dispatching {
 using namespace c10;
 using namespace functions;
 using implementation::key;
+using implementation::any_key;
 using implementation::keys_class;
 using K = DispatchKeySet;
 using Keys = Owned<K>;
@@ -29,7 +30,7 @@ VALUE meta;
 VALUE flag(bool v) { return v ? Qtrue : Qfalse; }
 BackendComponent component(VALUE v) {
     auto name = string_arg(v);
-    for (int i=1;i<=num_backends;i++) {
+    for (int i=0;i<=num_backends;i++) {
         auto b = static_cast<BackendComponent>(i);
         if (name == toString(b)) return b;
     }
@@ -78,7 +79,14 @@ VALUE compare(VALUE self,VALUE v) {
     });
 }
 VALUE runtime(VALUE,VALUE v,VALUE b) {
-    return checked([&]{return sym(toString(toRuntimePerBackendFunctionalityKey(key(v),component(b))));});
+    return checked([&]{return sym(toString(toRuntimePerBackendFunctionalityKey(any_key(v),component(b))));});
+}
+// A Backend by its own name (as returned by dispatch_key_to_backend) or by a dispatch key.
+Backend backend_arg(VALUE v) {
+    auto name = string_arg(v);
+    for (int i=0;i<static_cast<int>(Backend::NumOptions);i++)
+        if (name == toString(static_cast<Backend>(i))) return static_cast<Backend>(i);
+    return dispatchKeyToBackend(any_key(v));
 }
 VALUE backend(VALUE,VALUE v) {
     return checked([&]() -> VALUE {
@@ -87,7 +95,7 @@ VALUE backend(VALUE,VALUE v) {
         if (IS(get_autograd_key_from_backend)) return sym(toString(getAutogradKeyFromBackend(component(v))));
         if (IS(get_autocast_related_key_set_from_backend)) return wrap(getAutocastRelatedKeySetFromBackend(component(v)));
         if (IS(get_autograd_related_key_set_from_backend)) return wrap(getAutogradRelatedKeySetFromBackend(component(v)));
-        auto b=dispatchKeyToBackend(key(v));
+        auto b=backend_arg(v);
         if (IS(backend_to_device_type)) return sym(DeviceTypeName(backendToDeviceType(b),true));
         if (IS(backend_to_dispatch_key)) return sym(toString(backendToDispatchKey(b)));
         if (IS(layout_from_backend)) return layout_name(layout_from_backend(b));
@@ -150,9 +158,9 @@ VALUE format(VALUE,VALUE kind,VALUE v) {
         if (k=="alias") { auto n=integer(v); TORCH_CHECK(n>=0 && n<=3); return ruby_string(toString(AliasAnalysisKind(n))); }
         bool out=rb_frame_this_func()==rb_intern("stream_string");
 #define FORMAT(name, x) if(k==name) return out ? stream(x) : ruby_string(toString(x))
-        FORMAT("backend",dispatchKeyToBackend(key(v)));
+        FORMAT("backend",backend_arg(v));
         FORMAT("component",component(v));
-        FORMAT("key",key(v));
+        FORMAT("key",any_key(v));
         FORMAT("dtype",dtype_arg(v));
         FORMAT("scalar",Scalar(integer(v)));
         FORMAT("options",Owned<TensorOptions>::get(v));

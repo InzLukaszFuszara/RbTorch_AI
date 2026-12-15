@@ -726,12 +726,32 @@ oraz [c10-verification.tsv](c10-verification.tsv), 3638 ID 1.3) z tools/verifica
 
 | Dowód | 1.4 | 1.3 | Znaczenie |
 | --- | ---: | ---: | --- |
-| reference | 229 | 380 | Wynik ID porównany z programem C++ (funkcje meta, operatory liczb c10 z numbers-reference.tsv) |
-| reference-name | 256 | 405 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
-| reference-shared | 188 | 375 | Ścieżka Ruby wspólna z ID porównanym z C++ |
-| tested | 43 | 579 | Ścieżka wywołana w teście Minitest |
-| tested-shared | 15 | 399 | Ścieżka wspólna z wywołaną w teście |
-| untested | 725 | 1500 | Brak dowodu zachowania |
+| reference | 229 | 441 | Wynik ID porównany z programem C++ (funkcje meta, operatory liczb c10 z numbers-reference.tsv, funkcje enumów c10 z c10-verify-reference.tsv) |
+| reference-name | 253 | 394 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
+| reference-shared | 188 | 366 | Ścieżka Ruby wspólna z ID porównanym z C++ |
+| tested | 45 | 585 | Ścieżka wywołana w teście Minitest |
+| tested-shared | 15 | 408 | Ścieżka wspólna z wywołaną w teście |
+| untested | 726 | 1444 | Brak dowodu zachowania |
+
+Wzorzec metody instancji `.nazwa` nie liczy wywołań `C.nazwa` i `T.nazwa` (funkcje modułów), więc kilka
+wcześniejszych dopasowań nazw spadło do tested lub untested.
+
+[c10-verify-reference.tsv](c10-verify-reference.tsv) przechowuje 33793 wyniki C++ dla 61 funkcji c10 z argumentami
+enumów (ScalarType, DispatchKey, Backend, BackendComponent, DeviceType, Layout) i małych liczb całkowitych.
+[tools/c10_verify.py](../tools/c10_verify.py) wywołuje każdą funkcję dla całej dziedziny argumentów (iloczyn
+kartezjański), generuje program C++ i [test/c10_verify_cases.rb](../test/c10_verify_cases.rb);
+[test/c10_verify_test.rb](../test/c10_verify_test.rb) porównuje wynik lub błąd każdego wywołania. Przebieg wykrył
+i usunął w Ruby odrzucanie danych, które C++ przyjmuje: `nil` jako ScalarType::Undefined, klucze aliasów i
+Undefined w is_included_in_alias, runtime_dispatch_key_set_has, to_runtime_per_backend_functionality_key i
+format_value('key'), BackendComponent InvalidBit, nazwy Backend (np. QuantizedXPU, UNKNOWN_BACKEND) oraz
+DeviceType metal w device_type_name i is_valid_device_type.
+
+```sh
+python3 -B tools/c10_verify.py /tmp/c10_verify.cpp   # program C++ i test/c10_verify_cases.rb
+c++ -std=c++17 -I"$LIBTORCH/include" /tmp/c10_verify.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
+  -ltorch_cpu -lc10 -o /tmp/c10_verify && /tmp/c10_verify > audit/c10-verify-reference.tsv
+ruby -Ilib -Iext test/c10_verify_test.rb
+```
 
 ```sh
 cd ext/rbtorch_ai && LIBTORCH=... ruby extconf.rb --enable-audit && make -j4 && cd ../..

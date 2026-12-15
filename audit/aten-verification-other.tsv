@@ -138,7 +138,7 @@ a79cbf1ac94b0dbd5c8e	at::Context::userEnabledOverrideableSDP	bool () const	RbTor
 27a879901e8e95572e46	at::DeprecatedTypeProperties::DeprecatedTypeProperties	void (Backend, ScalarType)	RbTorchAI::DeprecatedTypeProperties.new	untested	1
 b5d708148fb422d12146	at::DeprecatedTypeProperties::backend	Backend () const	RbTorchAI::DeprecatedTypeProperties#backend	tested	1
 5e58bbea51966fa36445	at::DeprecatedTypeProperties::copy	Tensor (const Tensor &, bool, std::optional<Device>) const	RbTorchAI::DeprecatedTypeProperties#copy	tested	1
-97be71bd54cd891bbac3	at::DeprecatedTypeProperties::cpu	DeprecatedTypeProperties &() const	RbTorchAI::DeprecatedTypeProperties#cpu	reference-name	1
+97be71bd54cd891bbac3	at::DeprecatedTypeProperties::cpu	DeprecatedTypeProperties &() const	RbTorchAI::DeprecatedTypeProperties#cpu	tested	1
 d4ec85d65fa112b2f264	at::DeprecatedTypeProperties::cuda	DeprecatedTypeProperties &() const	RbTorchAI::DeprecatedTypeProperties#cuda	untested	1
 f22dea5640feb9536fa7	at::DeprecatedTypeProperties::device_type	c10::DeviceType () const	RbTorchAI::DeprecatedTypeProperties#device_type	reference-name	1
 24f021f5d9a4965fe373	at::DeprecatedTypeProperties::hip	DeprecatedTypeProperties &() const	RbTorchAI::DeprecatedTypeProperties#hip	untested	1
@@ -472,7 +472,7 @@ a3717137bd79716b304f	at::TensorBase::const_data_ptr	const void *() const	RbTorch
 4d3a235369081c1547d3	at::TensorBase::generic_packed_accessor	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> () const &	RbTorchAI::Tensor#generic_packed_accessor	untested	2
 455cf65134d8eef04df0	at::TensorBase::generic_packed_accessor	GenericPackedTensorAccessor<T, N> () &&	RbTorchAI::Tensor#generic_packed_accessor	untested	2
 e5801bb1ec42d954f769	at::TensorBase::getIntrusivePtr	const c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl> &() const	RbTorchAI::Tensor#get_intrusive_ptr	tested	1
-1d831a15718640bb140d	at::TensorBase::get_device	DeviceIndex () const	RbTorchAI::Tensor#get_device	reference-name	1
+1d831a15718640bb140d	at::TensorBase::get_device	DeviceIndex () const	RbTorchAI::Tensor#get_device	tested	1
 1d0694edbd19b5d45b7d	at::TensorBase::get_named_tensor_meta	NamedTensorMeta *()	RbTorchAI::Tensor#get_named_tensor_meta	reference-shared	2
 817532da2e757afd4a66	at::TensorBase::get_named_tensor_meta	const NamedTensorMeta *() const	RbTorchAI::Tensor#get_named_tensor_meta	reference-shared	2
 f72424b987d231e087eb	at::TensorBase::grad_fn	const std::shared_ptr<torch::autograd::Node> &() const	RbTorchAI::Tensor#grad_fn	untested	1
@@ -608,7 +608,7 @@ a5235d8f7154435fbba9	at::TensorIteratorBase::numel	int64_t () const	RbTorchAI::T
 3d339c2aaa0fdd4eddb2	at::TensorIteratorBase::original_scalar_value	T (int64_t)	RbTorchAI::TensorIterator#original_scalar_value	untested	1
 1cd14a6cd5d878a83f31	at::TensorIteratorBase::output	const Tensor &(int64_t) const	RbTorchAI::TensorIterator#output	reference-name	1
 8a1b802555b03c2c7620	at::TensorIteratorBase::output_base	const TensorBase &(int64_t) const	RbTorchAI::TensorIterator#output_base	untested	1
-f1e7595f88496e8deaf7	at::TensorIteratorBase::parallel_reduce	void (loop2d_t)	RbTorchAI::TensorIterator#parallel_reduce	reference-name	1
+f1e7595f88496e8deaf7	at::TensorIteratorBase::parallel_reduce	void (loop2d_t)	RbTorchAI::TensorIterator#parallel_reduce	untested	1
 326f8215375b0c761c42	at::TensorIteratorBase::remove_operand	void (int64_t)	RbTorchAI::TensorIterator#remove_operand	untested	1
 d84e9c5d3a1ba9e38963	at::TensorIteratorBase::scalar_value	T (int64_t)	RbTorchAI::TensorIterator#scalar_value	untested	1
 2d326dc29da2693de20a	at::TensorIteratorBase::select_all_keeping_dim	void (int, IntArrayRef)	RbTorchAI::TensorIterator#select_all_keeping_dim	untested	1

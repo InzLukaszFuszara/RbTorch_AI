@@ -49,6 +49,7 @@ module RbTorchAI
     # :singleton-method: device_type_name
     #
     # Odpowiednik c10::DeviceTypeName.
+    # Przyjmuje nazwę DeviceType małymi literami, np. :metal, albo opis urządzenia.
 
     ##
     # :singleton-method: dispatch_key_to_backend
@@ -84,6 +85,7 @@ module RbTorchAI
     # :singleton-method: element_size
     #
     # Odpowiednik c10::elementSize.
+    # Typ podaje się nazwą LibTorch, np. :float32; nil oznacza ScalarType::Undefined.
 
     ##
     # :singleton-method: element_type_can_be_inferred_from_members
@@ -240,11 +242,13 @@ module RbTorchAI
     # :singleton-method: is_included_in_alias
     #
     # Odpowiednik c10::isIncludedInAlias.
+    # Przyjmuje także klucze aliasów i Undefined, jak LibTorch.
 
     ##
     # :singleton-method: is_integral_type
     #
     # Odpowiednik c10::isIntegralType.
+    # Typ podaje się nazwą LibTorch, np. :float32; nil oznacza ScalarType::Undefined.
 
     ##
     # :singleton-method: is_negative
@@ -290,6 +294,7 @@ module RbTorchAI
     # :singleton-method: is_valid_device_type
     #
     # Odpowiednik c10::isValidDeviceType.
+    # Przyjmuje nazwę DeviceType małymi literami, np. :metal, albo opis urządzenia.
 
     ##
     # :singleton-method: layout
@@ -372,6 +377,7 @@ module RbTorchAI
     # :singleton-method: runtime_dispatch_key_set_has
     #
     # Odpowiednik c10::runtimeDispatchKeySetHas.
+    # Przyjmuje także klucze aliasów i Undefined, jak LibTorch.
 
     ##
     # :singleton-method: scalar_to_tensor
