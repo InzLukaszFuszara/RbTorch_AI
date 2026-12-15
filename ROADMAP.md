@@ -4742,9 +4742,13 @@ Dodatkowe tabele obejmują [317 sygnatur liczbowych](audit/numbers.tsv), [203 sy
   Test metod Tensor wymaga nazw z 0.3 i rejestracji późniejszych metod w ROADMAP.md lub audit/*.tsv.
 - [ ] Potwierdzić zgodność każdego przeciążenia z LibTorch, w tym warianty
   SymNode, IValue i TensorOptions poza sprawdzonymi specjalizacjami.
-  [c10-verification.tsv](audit/c10-verification.tsv) przypisuje każdemu z 3638 ID dowód: 282 ID porównane z C++
-  jedno po drugim (operatory liczb c10), 405 nazw porównanych z C++, 331 ścieżek wspólnych z porównanymi,
-  579 wywołanych w testach, 399 wspólnych z testowanymi. 1642 ID nie ma jeszcze dowodu zachowania.
+  [c10-verification.tsv](audit/c10-verification.tsv) przypisuje każdemu z 3638 ID dowód: 380 ID porównanych z C++
+  jedno po drugim (operatory liczb c10), 405 nazw porównanych z C++, 375 ścieżek wspólnych z porównanymi,
+  579 wywołanych w testach, 399 wspólnych z testowanymi. 1500 ID nie ma jeszcze dowodu zachowania.
+- [x] Udostępnić przeciążenia c10 z parametrem float przez `RbTorchAI::C10::Float32`
+  (`Half.new(6) / Float32.new(2.25)` liczy w pojedynczej precyzji jak C++; Float Ruby wybiera double).
+  Integer powyżej INT64_MAX wybiera przeciążenia SymInt z uint64_t. Porównano 142 kolejne operatory
+  liczb z [programem C++](tools/c10_numbers.py) (float, uint32_t, uint64_t, `float &operator+=`).
 
 **Warunek odbioru** — dla każdego publicznego wariantu konwersja w obie strony zachowuje
 typ i wartość. Testy obejmują wartości graniczne, brak wartości, aliasy oraz GC.

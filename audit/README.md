@@ -293,8 +293,13 @@ python3 -B tools/c10_coverage.py
 ```
 
 Program referencyjny wymaga C++17, include z LibTorch oraz torch_cpu i c10.
-[numbers-reference.tsv](numbers-reference.tsv) przechowuje 282 wyniki CPU
-w kolejności identyfikator, wartość. Dla każdej nowej sygnatury porównaj
+[numbers-reference.tsv](numbers-reference.tsv) przechowuje 424 wyniki CPU
+w kolejności identyfikator, wartość. Od weryfikacji przeciążeń tabela obejmuje też operandy
+float, uint32_t i uint64_t oraz `float &operator+=(float &, const Half &)` (`RbTorchAI::C10.add!([x], half)`).
+Przeciążenia z float wybiera `RbTorchAI::C10::Float32`, bo Float Ruby wybiera double:
+`Half(6) / 2.25f` daje 2.6666667, a `Half(6) / 2.25` daje 2.6666666666666665.
+Integer Ruby poniżej 2**63 wybiera przeciążenia int32_t/int64_t, więc ID z operandem bez znaku
+mają w c10-verification.tsv status reference-shared; większe wartości wybierają uint64_t. Dla każdej nowej sygnatury porównaj
 osobno wynik z Ruby. W test/numbers_test.rb nazwa testu zawiera identyfikator.
 Zgodność dla jednej pary wartości nie rozstrzyga zachowania całego przeciążenia.
 Natywne kontenery z test/value_types_test.rb zachowują typ także bez elementów.
@@ -721,12 +726,12 @@ oraz [c10-verification.tsv](c10-verification.tsv), 3638 ID 1.3) z tools/verifica
 
 | Dowód | 1.4 | 1.3 | Znaczenie |
 | --- | ---: | ---: | --- |
-| reference | 229 | 282 | Wynik ID porównany z programem C++ (funkcje meta, operatory liczb c10 z numbers-reference.tsv) |
+| reference | 229 | 380 | Wynik ID porównany z programem C++ (funkcje meta, operatory liczb c10 z numbers-reference.tsv) |
 | reference-name | 256 | 405 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
-| reference-shared | 188 | 331 | Ścieżka Ruby wspólna z ID porównanym z C++ |
+| reference-shared | 188 | 375 | Ścieżka Ruby wspólna z ID porównanym z C++ |
 | tested | 43 | 579 | Ścieżka wywołana w teście Minitest |
 | tested-shared | 15 | 399 | Ścieżka wspólna z wywołaną w teście |
-| untested | 725 | 1642 | Brak dowodu zachowania |
+| untested | 725 | 1500 | Brak dowodu zachowania |
 
 ```sh
 cd ext/rbtorch_ai && LIBTORCH=... ruby extconf.rb --enable-audit && make -j4 && cd ../..

@@ -20,9 +20,7 @@ class NumbersTest < Minitest::Test
 
     define_method("test_#{id}") do
       inputs = types.split(',').zip([6, 2]).map { |kind, value| operand(kind, value) }
-      receiver = inputs.shift
-      result = receiver.public_send(method.split('#').last, *inputs)
-      compare(REFERENCE.fetch(id), numeric(result))
+      compare(REFERENCE.fetch(id), numeric(call(method, inputs)))
     end
   end
 
@@ -46,6 +44,15 @@ class NumbersTest < Minitest::Test
     assert_raises(FrozenError) { a.freeze.mul!(a) }
   end
 
+  # Half(6) / 2.25f == 2.6666667f, Half(6) / 2.25 == 2.6666666666666665 (LibTorch 2.8.0)
+  def test_float32_selects_float_overloads
+    half = Core::Half.new(6)
+    assert_equal 2.6666667461395264, half / Core::Float32.new(2.25)
+    assert_equal 2.6666666666666665, half / 2.25
+    assert_equal [0.1].pack('f').unpack1('f'), Core::Float32.new(0.1).to_f
+    assert Core::Float32.new(2.0) < Core::SymInt.new(3)
+  end
+
   def test_limits
     n = Core::SymInt.new(-(2**63))
     assert_raises(RuntimeError) { -n }
@@ -57,11 +64,21 @@ class NumbersTest < Minitest::Test
 
   private
 
+  # RbTorchAI::C10.add!(float, number) or a method of the first operand (Ruby coerce for numbers).
+  def call(method, inputs)
+    # float & is a one-element Array of Float, because Ruby Float is immutable.
+    return Core.public_send(method.split('.').last, [inputs.first.to_f], *inputs.drop(1)) unless method.include?('#')
+
+    receiver = inputs.shift
+    receiver.public_send(method.split('#').last, *inputs)
+  end
+
   def operand(kind, value)
     case kind
-    when 'int' then value
-    when 'long' then 2**32
+    when 'int', 'uint' then value
+    when 'long', 'ulong' then 2**32
     when 'double' then value + 0.25
+    when 'float' then Core::Float32.new(value + 0.25)
     when 'SymBool' then Core::SymBool.new(value == 6)
     else Core.const_get(kind).new(value)
     end

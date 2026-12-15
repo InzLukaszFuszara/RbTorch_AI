@@ -56,13 +56,15 @@ def pattern(ruby):
     return re.compile(r"\b" + re.escape(short) + r"\." + re.escape(name) + r"(?![\w?!=])")
 
 
-def classify(entries, meta_ids, reference, tests):
+def classify(entries, meta_ids, reference, tests, shared_ids=frozenset()):
     paths = Counter(path for row in entries for path in row["ruby_candidates"].split(" | "))
     for row in entries:
         candidates = row["ruby_candidates"].split(" | ")
         shared = max(paths[p] for p in candidates) > 1
         if row["id"] in meta_ids:
             status = "reference"
+        elif row["id"] in shared_ids:
+            status = "reference-shared"
         elif any(pattern(p).search(reference) for p in candidates):
             status = "reference-shared" if shared else "reference-name"
         elif any(pattern(p).search(tests) for p in candidates):
@@ -82,10 +84,19 @@ def write(name, data):
 
 
 def number_ids():
-    """IDs that test/numbers_test.rb calls one by one and compares with tools/c10_numbers.py output."""
+    """IDs that test/numbers_test.rb calls one by one and compares with tools/c10_numbers.py output.
+
+    Ruby Integer below 2**63 selects the int32_t/int64_t overloads, so IDs with uint32_t/uint64_t
+    operands are compared through an overload with the same result (reference-shared).
+    """
     reference = {line.split("\t", 1)[0] for line in
                  (AUDIT / "numbers-reference.tsv").read_text(encoding="utf-8").splitlines()}
-    return {row["id"] for row in rows("numbers.tsv") if row["operands"] != "-" and row["id"] in reference}
+    exact, shared = set(), set()
+    for row in rows("numbers.tsv"):
+        if row["operands"] != "-" and row["id"] in reference:
+            unsigned = {"uint", "ulong"} & set(row["operands"].split(","))
+            (shared if unsigned else exact).add(row["id"])
+    return exact, shared
 
 
 if __name__ == "__main__":
@@ -97,4 +108,5 @@ if __name__ == "__main__":
     harness = {r["id"] for r in rows("aten-verification.tsv")}
     aten = [r for r in rows("aten-overloads.tsv") if r["id"] not in harness]
     write("aten-verification-other.tsv", list(classify(aten, meta, reference, tests)))
-    write("c10-verification.tsv", list(classify(list(rows("c10-overloads.tsv")), number_ids(), reference, tests)))
+    exact, shared = number_ids()
+    write("c10-verification.tsv", list(classify(list(rows("c10-overloads.tsv")), exact, reference, tests, shared)))
