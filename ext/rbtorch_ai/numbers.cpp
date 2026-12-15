@@ -2,11 +2,19 @@
 #include <limits>
 
 namespace rbtorch {
+namespace utilities { uint64_t unsigned_word(VALUE); }
 namespace numbers {
 using namespace c10;
 using Int = Owned<SymInt>;
 using Real = Owned<SymFloat>;
-VALUE int_class, real_class;
+VALUE int_class, real_class, single_class;
+
+// RbTorchAI::C10::Float32 selects the C++ float overloads; Ruby Float selects double.
+bool single(VALUE value, float& number) {
+    if (!rb_obj_is_kind_of(value, single_class)) return false;
+    number = static_cast<float>(RFLOAT_VALUE(rb_iv_get(value, "@value")));
+    return true;
+}
 
 template<class T>
 VALUE klass;
@@ -77,6 +85,8 @@ VALUE calculate(VALUE obj, VALUE other, bool reverse) {
         return arithmetic(op, a, b);
     }
     if (RB_FLOAT_TYPE_P(other)) return mixed(op, a, RFLOAT_VALUE(other), reverse);
+    float f;
+    if (single(other, f)) return mixed(op, a, f, reverse);
     const auto n = integer(other);
     if (n >= INT_MIN && n <= INT_MAX) return mixed(op, a, static_cast<int>(n), reverse);
     return mixed(op, a, n, reverse);
@@ -186,6 +196,13 @@ VALUE sym_operation(VALUE obj, VALUE other, bool reverse) {
         double n = RFLOAT_VALUE(other);
         return reverse ? symbolic(op, n, a) : symbolic(op, a, n);
     }
+    float f;
+    if (single(other, f)) return reverse ? symbolic(op, f, a) : symbolic(op, a, f);
+    // Integers above INT64_MAX select the uint64_t overloads.
+    if (RB_INTEGER_TYPE_P(other) && RTEST(rb_funcall(other, rb_intern(">"), 1, LL2NUM(INT64_MAX)))) {
+        uint64_t u = utilities::unsigned_word(other);
+        return reverse ? symbolic(op, u, a) : symbolic(op, a, u);
+    }
     if (!RB_INTEGER_TYPE_P(other)) {
         if (op == rb_intern("==")) return Qfalse;
         if (op == rb_intern("!=")) return Qtrue;
@@ -209,9 +226,16 @@ VALUE sym_negative(VALUE self) {
     });
 }
 
+// float on the left: operator+(float, Half), operator<(float, const SymInt &)...
+VALUE single_left(VALUE self, VALUE other);
+
 void register_all(VALUE core) {
     int_class = rb_const_get(core, rb_intern("SymInt"));
     real_class = rb_const_get(core, rb_intern("SymFloat"));
+    single_class = rb_define_class_under(core, "Float32", rb_cObject);
+    rb_global_variable(&single_class);
+    for (auto op : {"+", "-", "*", "/", "<", ">", "<=", ">="})
+        rb_define_method(single_class, op, RUBY_METHOD_FUNC(single_left), 1);
     rb_global_variable(&int_class);
     rb_global_variable(&real_class);
     for (auto k : {int_class, real_class})
@@ -262,5 +286,9 @@ bool reduced_number(VALUE obj, double& value) {
     READ(Float8_e8m0fnu)
 #undef READ
     return false;
+}
+
+namespace numbers {
+VALUE single_left(VALUE self, VALUE other) { return reverse_number(self, other); }
 }
 }

@@ -10,7 +10,8 @@ FLOATS = ('Half', 'BFloat16', 'Float8_e4m3fn', 'Float8_e4m3fnuz', 'Float8_e5m2',
 NAMES = {n: n.replace('Float8_', 'Float8').replace('e', 'E').replace('m', 'M').replace('fnuz', 'FNUZ').replace('fnu', 'FNU').replace('fn', 'FN') if n.startswith('Float8') else n for n in FLOATS}
 NAMES.update({n: n for n in ('SymInt', 'SymFloat', 'SymBool')})
 UPDATES = {'+=': 'add!', '-=': 'sub!', '*=': 'mul!', '/=': 'div!'}
-TYPES = {'int': 'int', 'int32_t': 'int', 'int64_t': 'long', 'double': 'double'}
+TYPES = {'int': 'int', 'int32_t': 'int', 'int64_t': 'long', 'double': 'double', 'uint32_t': 'uint',
+         'uint64_t': 'ulong', 'float': 'float'}
 ROOT = AUDIT.parent
 
 
@@ -47,10 +48,12 @@ def entries():
         if any(t not in NAMES and t not in TYPES for t in types):
             continue
         receiver = next((t for t in types if t in NAMES), None)
-        if not receiver or (types[0] in TYPES and op in ('==', '!=')):
+        if not receiver:
             continue
         method = '-@' if op == '-' and len(types) == 1 else UPDATES.get(op, op)
-        yield row, receiver, '#' + method, (op, types)
+        # float &operator+=(float &, const Half &) is the module function C10.add!(float, number).
+        prefix = '.' if types[0] in TYPES and op in UPDATES else '#'
+        yield row, receiver, prefix + method, (op, types)
 
 
 def reference(out, cases):
@@ -70,7 +73,8 @@ int main() {
         op, types = case
         print('    {', file=out)
         for t, var, n in zip(types, 'ab', [6, 2]):
-            value = {'int64_t': '4294967296LL', 'double': str(n + 0.25), 'SymBool': str(n == 6).lower()}.get(t, str(n))
+            value = {'int64_t': '4294967296LL', 'uint64_t': '4294967296ULL', 'double': str(n + 0.25),
+                     'float': str(n + 0.25) + 'f', 'SymBool': str(n == 6).lower()}.get(t, str(n))
             print(f'        {t} {var}({value});', file=out)
         expr = op + 'a' if len(types) == 1 else 'a ' + op + ' b'
         print(f'        std::cout << "{row["id"]}\\t" << number({expr}) << "\\n";', file=out)
@@ -80,7 +84,9 @@ int main() {
 
 def docs(cases):
     methods = {}
-    for row, cls, method, _ in cases:
+    for row, cls, method, case in cases:
+        if method.startswith('.') and case:
+            continue  # module functions of RbTorchAI::C10 are documented with the module
         methods.setdefault(cls, {})[method] = row['cpp']
     lines = ['# frozen_string_literal: true', '', '# Wygenerowano przez tools/c10_numbers.py.',
              'module RbTorchAI', '  module C10', '    # Konwersja lewego operandu w protokole Ruby.',
@@ -111,4 +117,5 @@ if __name__ == '__main__':
         writer.writerow(['id', 'cpp', 'ruby', 'operands'])
         for row, cls, method, case in cases:
             operands = ','.join(TYPES.get(t, NAMES.get(t)) for t in case[1]) if case else '-'
-            writer.writerow([row['id'], row['cpp'], 'RbTorchAI::C10::' + NAMES[cls] + method, operands])
+            owner = 'RbTorchAI::C10' if method.startswith('.') and case else 'RbTorchAI::C10::' + NAMES[cls]
+            writer.writerow([row['id'], row['cpp'], owner + method, operands])

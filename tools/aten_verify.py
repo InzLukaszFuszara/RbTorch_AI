@@ -31,8 +31,9 @@ SCHEMA = re.compile(r'struct TORCH_API \w+ \{.*? name = "(.*?)";.*? overload_nam
                     r'.*? schema_str = "(.*?)";', re.S)
 # Values are skipped for uninitialized memory. Shapes, strides and aliasing are still compared.
 # linalg_lstsq: LAPACK gelsy decides the rank from values that depend on buffer alignment.
+# Results without comparable values: uninitialized memory, or fbgemm packed buffers holding object addresses.
 UNINITIALIZED = re.compile(r"empty|resize|_unsafe_view|new_empty|_make_dep_token|_weight_norm_interface|"
-                           r"_compute_linear_combination|linalg_lstsq")
+                           r"_compute_linear_combination|linalg_lstsq|fbgemm_pack")
 # Output tensors whose name marks integer indices.
 INDEX_OUT = re.compile(r"^(indices|argmax|index|counts|inverse_indices|out1)$")
 INDEX_IN = re.compile(r"^(index|indices|idx|offsets|lengths|crow_indices|col_indices|ccol_indices|"
@@ -336,8 +337,131 @@ def value(ctype, name, variant, k, outs, op=""):
     return None
 
 
+SAMPLES = AUDIT / "aten-samples.json"
+SAMPLE_VARIANTS = 2  # extra variants per ID taken from tools/aten_samples.py
+SAMPLE_BASE = 100  # variant numbers of the samples, after the synthetic VARIANTS
+OUT_NAMES = re.compile(r"^(out\d*|result\d*|grad_input|grad_weight|grad_bias|values|indices|output|"
+                       r"L|U|P|Q|R|S|V|Vh|LU|LD|pivots|info|eigenvalues|eigenvectors|solution|residuals|rank|"
+                       r"singular_values|sign|logabsdet|mantissa|exponent|min|max|min_indices|max_indices|"
+                       r"save_mean|save_invstd|running_mean|running_var|a|b|c|d)$")
+
+
+def load_samples(path=SAMPLES):
+    if not path.exists():
+        return {}
+    data = json.loads(path.read_text(encoding="utf-8"))
+    return {name: entries for name, entries in data.items() if entries}
+
+
+def captured(value):
+    return isinstance(value, dict) and value.get("t") == "v"
+
+
+def finite(value):
+    return not isinstance(value, str)
+
+
+def sample_value(ctype, value):
+    """Argument spec of one captured schema value for a C++ parameter type, or None."""
+    opt = ctype.startswith(("::std::optional<", "const ::std::optional<", "at::Optional"))
+    if value is None:
+        return {"none": True} if opt or ctype == "const c10::List< ::std::optional<at::Tensor>> &" else None
+    base = re.sub(r"^const |\s*&$", "", ctype).strip()
+    base = re.sub(r"^::std::optional<(.*)>$", r"\1", base)
+    base = {"at::OptionalIntArrayRef": "at::IntArrayRef", "at::OptionalSymIntArrayRef": "c10::SymIntArrayRef"}.get(base, base)
+    if base == "at::Tensor" and captured(value):
+        return {"tensor": value}
+    if base in ("at::TensorList", "at::ITensorListRef") and isinstance(value, list) and all(map(captured, value)):
+        return {"tensors": value}
+    if base == "c10::List< ::std::optional<at::Tensor>>" and isinstance(value, list) \
+            and all(v is None or captured(v) for v in value):
+        return {"opt_tensors": value}
+    if base in ("int64_t", "c10::SymInt", "at::DeviceIndex") and isinstance(value, int):
+        return {"int": int(value)}
+    if base in ("at::IntArrayRef", "c10::SymIntArrayRef") and isinstance(value, list):
+        return {"ints": [int(v) for v in value]}
+    if base == "bool" and isinstance(value, (bool, int)):
+        return {"bool": bool(value)}
+    if base == "double" and isinstance(value, (int, float)) and not isinstance(value, bool):
+        return {"double": float(value)}
+    if base == "at::Scalar" and isinstance(value, dict) and "s" in value and finite(value["v"]):
+        return {"scalar": value}
+    if base == "at::ArrayRef<at::Scalar>" and isinstance(value, list) and all(finite(v["v"]) for v in value):
+        return {"scalars": value}
+    if base == "at::ArrayRef<double>" and isinstance(value, list) and all(map(finite, value)):
+        return {"doubles": [float(v) for v in value]}
+    if base == "c10::string_view" and isinstance(value, str):
+        return {"string": value}
+    if re.fullmatch(r"::std::array<bool, \d>", base) and isinstance(value, list):
+        return {"bools": [bool(v) for v in value]}
+    keys = {"at::ScalarType": "dtype", "at::Layout": "layout", "at::Device": "device",
+            "at::MemoryFormat": "memory_format", "at::Generator": "generator"}
+    if base in keys and isinstance(value, dict) and keys[base] in value:
+        return value
+    return None
+
+
+def sample_entries(case, samples, by_name):
+    """Captured argument sets for the schema of the case, also from overloads of the same operator."""
+    exact = samples.get(case["schema"], [])
+    if exact:
+        return exact
+    names = set(case["names"])
+    for other in by_name.get(case["schema"].split(".")[0], []):
+        keys = set(samples[other][0]) - {"__results__"}
+        if keys - names <= {"self"} and all(OUT_NAMES.match(n) or n in keys or "TensorOptions" in t
+                                            for n, t in zip(case["names"], case["types"])):
+            return samples[other]
+    return []
+
+
+def sample_variant(case, entry, outs, number):
+    out_index = 0
+    args = []
+    for ctype, name in zip(case["types"], case["names"]):
+        if "TensorOptions" in ctype:
+            dtype = entry.get("dtype")
+            args.append({"options": dtype["dtype"] if isinstance(dtype, dict) else None})
+        elif name in entry and not (name in outs and entry[name] is None):
+            spec = sample_value(ctype, entry[name])
+            if spec is None:
+                return None
+            args.append(spec)
+        elif ctype == "at::Tensor &" and (name in outs or OUT_NAMES.match(name)):
+            results = entry["__results__"]
+            dtype = results[out_index] if out_index < len(results) and results[out_index] else "float64"
+            out_index += 1
+            args.append({"tensor": {"t": "e", "dtype": dtype}})
+        else:
+            return None
+    self_spec = None
+    if case["receiver"] >= 0:
+        receiver = entry.get("self")
+        if not (isinstance(receiver, dict) and receiver.get("t") == "v"):
+            return None
+        self_spec = {"tensor": receiver}
+    return {"variant": number, "self": self_spec, "args": args}
+
+
+def add_samples(case, outs, samples, by_name):
+    if case["schema"] == "-" or case["unsupported"]:
+        return
+    found = 0
+    for entry in sample_entries(case, samples, by_name):
+        variant = sample_variant(case, entry, outs, SAMPLE_BASE + found)
+        if variant:
+            case["variants"].append(variant)
+            found += 1
+        if found == SAMPLE_VARIANTS:
+            break
+
+
 def cases(include):
     texts = schemas(include)
+    samples = load_samples()
+    by_name = {}
+    for name in samples:
+        by_name.setdefault(name.split(".")[0], []).append(name)
     scope = {r["id"]: r for r in rows("scope.tsv")}
     receivers = {(r["cpp"], r["type"]): int(r["receiver"]) for r in rows("tensor_overloads.tsv")}
     for row in rows("aten-overloads.tsv"):
@@ -378,13 +502,15 @@ def cases(include):
             self_arg = {"tensor": tensor(variant, 0, "data")} if method else None
             variants.append({"variant": index, "self": self_arg, "args": args})
         unsupported = [t for t, (n, _) in zip(types, params) if value(t, n, VARIANTS[1], 1, outs) is None]
-        yield {"id": row["id"], "cpp": row["cpp"], "type": row["type"], "schema": entry["schema"],
+        case = {"id": row["id"], "cpp": row["cpp"], "type": row["type"], "schema": entry["schema"],
                "ruby": row["ruby_candidates"], "result": result, "types": types, "tail": tail,
                "names": [n for n, _ in params], "defaults": [d for _, d in params], "template": template,
                "receiver": receiver, "schema_names": names,
                "values": not UNINITIALIZED.search(row["cpp"].rsplit("::", 1)[1]),
                "variants": variants if not unsupported else [],
                "unsupported": unsupported[0] if unsupported else None}
+        add_samples(case, outs, samples, by_name)
+        yield case
 
 
 def pointer(case):
@@ -460,6 +586,9 @@ def tokens(spec):
 def tensor_tokens(item):
     if item["t"] == "e":
         return ["e", item["dtype"]]
+    if item["t"] == "v":
+        return ["v", item["dtype"], ",".join(map(str, item["shape"])) or "_", str(len(item["values"]))] + \
+            [repr(float(v)) if not isinstance(v, str) else v for v in item["values"]]
     names = ",".join(item["names"]) if item["names"] else "-"
     return [item["t"], ",".join(map(str, item["shape"])) or "_", str(item["mod"]), str(item["k"]), names]
 

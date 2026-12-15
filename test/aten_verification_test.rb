@@ -6,7 +6,7 @@ require 'minitest/autorun'
 # Spójność tabeli audit/aten-verification.tsv (tools/aten_verify.py) z rejestrem 1.4.
 class AtenVerificationTest < Minitest::Test
   AUDIT = File.expand_path('../audit', __dir__)
-  STATUSES = %w[values shape error crash unsupported mismatch].freeze
+  STATUSES = %w[values shape error unavailable crash unsupported mismatch].freeze
 
   def table(name)
     CSV.read(File.join(AUDIT, name), col_sep: "\t", headers: true, encoding: 'UTF-8', quote_char: "\x00")

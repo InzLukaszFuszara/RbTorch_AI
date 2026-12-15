@@ -5,6 +5,8 @@ Statuses per declaration ID (best evidence over all variants, a mismatch wins):
              including values
   shape    - as values, without values (uninitialized memory)
   error    - every variant raised in C++ and in Ruby with the same first line of the message
+  unavailable - as error, and LibTorch rejects the call for any data in the CPU profile
+             (kernel only for CUDA/MPS/MIOpen/XLA, named dimension not supported by the operator)
   crash    - LibTorch ends the C++ process for every variant that does not raise
   mismatch - a difference in a result, an argument, an error or the chosen schema
   unsupported - the harness has no generator for a parameter type
@@ -12,12 +14,16 @@ The overload column says whether Ruby dispatch chose the schema of the declarati
 (match), another schema (the name is given) or a binding outside the dispatcher (direct).
 """
 import csv
+import re
 import json
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = {"at::Tensor &", "const at::Tensor &"}
+UNAVAILABLE = re.compile(r"Could not run '|with tensor backend other than CPU|Cannot access accelerator device|"
+                         r"not an accelerator|== kXLA|You passed a dimname \(string\) to this op in place of a "
+                         r"dimension index but it does not yet support")
 
 
 def records(path):
@@ -113,7 +119,7 @@ def compare(case, expected, actual):
     if other:
         # Both raise: for None arguments C++ picks the overload by the static type of nullopt,
         # which Ruby nil does not carry, so another schema rejects the same arguments.
-        return "error", None
+        return "error", expected["error"]
     return compare_values(case, expected, actual)
 
 
@@ -122,7 +128,7 @@ def compare_values(case, expected, actual):
         if "error" not in actual:
             return "mismatch", "C++ raised: " + expected["error"][:120]
         if expected["error"] == actual["error"]:
-            return "error", None
+            return "error", expected["error"]
         return "error-message", f"C++: {expected['error'][:100]} | Ruby: {actual['error'][:100]}"
     if "error" in actual:
         return "mismatch", "Ruby raised: " + actual["error"][:160]
@@ -151,7 +157,9 @@ def summarize(case, states):
     if kinds["error-message"]:
         return "mismatch", next(note for state, note in states if state == "error-message")
     if kinds["error"]:
-        return "error", None
+        messages = [note for state, note in states if state == "error"]
+        status = "unavailable" if all(UNAVAILABLE.search(m) for m in messages) else "error"
+        return status, messages[0][:160]
     return "crash", states[0][1] if states else "no variant"
 
 
@@ -186,7 +194,8 @@ def write_audit(folder):
             overload = ",".join(sorted(chosen)) or "-"
         tally = Counter(state for state, _ in states)
         rows.append([case["id"], case["cpp"], case["type"], case["schema"], case["ruby"], status, overload,
-                     " ".join(f"{k}:{v}" for k, v in sorted(tally.items())), note or "-"])
+                     " ".join(f"{k}:{v}" for k, v in sorted(tally.items())),
+                     (note or "-").replace("\t", " ").replace('"', "'")])
         counts[status] += 1
         overloads[overload if overload in ("match", "direct", "-") else "other"] += 1
     with (ROOT / "audit" / "aten-verification.tsv").open("w", encoding="utf-8", newline="") as stream:
