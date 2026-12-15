@@ -21,7 +21,10 @@ const std::pair<const char*, at::ScalarType> dtypes[] = {
     {"complex128", at::kComplexDouble}, {"complex32", at::kComplexHalf},
     {"uint16", at::kUInt16}, {"uint32", at::kUInt32}, {"uint64", at::kUInt64},
     {"float8_e4m3fn", at::kFloat8_e4m3fn}, {"float8_e5m2", at::kFloat8_e5m2},
-    {"float8_e4m3fnuz", at::kFloat8_e4m3fnuz}, {"float8_e5m2fnuz", at::kFloat8_e5m2fnuz}
+    {"float8_e4m3fnuz", at::kFloat8_e4m3fnuz}, {"float8_e5m2fnuz", at::kFloat8_e5m2fnuz},
+    // Quantized types, needed by the quantized factories of 1.4 (torch::_empty_affine_quantized).
+    {"qint8", at::kQInt8}, {"quint8", at::kQUInt8}, {"qint32", at::kQInt32},
+    {"quint4x2", at::kQUInt4x2}, {"quint2x4", at::kQUInt2x4}
 };
 
 const std::pair<const char*, at::Layout> layouts[] = {
@@ -346,6 +349,10 @@ void register_operators(VALUE mod) {
     };
     static const std::string_view factories[] = {
 #include "factories.inc"
+        // torch:: variable factories of 1.4 (variable_factories.h) whose operators were registered
+        // before 1.4: they also accept requires_grad and a TensorOptions object.
+        "sparse_bsc_tensor", "sparse_bsr_tensor", "sparse_compressed_tensor",
+        "sparse_compressed_tensor_symint", "sparse_coo_tensor", "sparse_csc_tensor", "sparse_csr_tensor",
     };
     for (auto spec : specs) {
         bool factory = spec.receiver < 0 && std::find(std::begin(factories), std::end(factories),

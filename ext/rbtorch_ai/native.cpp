@@ -19,7 +19,7 @@ namespace descriptors { void register_all(VALUE); }
 namespace buffers { void register_all(VALUE); }
 namespace dispatching { void register_all(VALUE); }
 namespace meta { void register_all(VALUE); }
-namespace simple { void register_all(VALUE); }
+namespace simple { void register_all(VALUE); void register_rest(VALUE); }
 namespace type_tools { void register_all(VALUE); }
 namespace custom { void register_values(VALUE); }
 namespace support { void register_all(VALUE); }
@@ -193,6 +193,7 @@ extern "C" void Init_native() {
     checked([&] { register_operators(mod); return Qnil; });
     meta::register_all(mod);
     simple::register_all(mod);
+    simple::register_rest(mod);
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);
 }

@@ -646,3 +646,37 @@ ATEN_TYPES_REFERENCE="$(/tmp/aten_types_reference)" ruby -Ilib -Iext test/aten_t
 ```
 
 Program referencyjny sprawdza funkcje bez symbolu pośrednio, np. przez internal_set_names_inplace.
+
+### Ósma i dziewiąta partia 1.4
+
+[aten-implemented-8.tsv](aten-implemented-8.tsv) zawiera 13 deklaracji, które tools/aten_simple.py obsługuje
+po dodaniu typów MaybeOwned<TensorBase>, intrusive_ptr<GeneratorImpl>, MaterializedITensorListRef i bitset.
+[aten-implemented-9.tsv](aten-implemented-9.tsv) z tools/aten_rest.py przypisuje pozostałe 347 ID:
+297 wiązań natywnych z ext/rbtorch_ai/rest.hpp, blob.hpp i dispatch.hpp oraz 50 adapterów
+z lib/rbtorch_ai/aten_adapters.rb. Po tej partii [aten-open.tsv](aten-open.tsv) jest puste:
+8819/8819 ID ma kandydata. RDoc ścieżek jest w lib/rbtorch_ai/aten_rest.rb.
+
+- Operatory i destruktory mają nazwy z etapu c10. Przypisanie do tymczasowego tensora (`Tensor &&` po prawej
+  stronie operatora) to `assign_values`, przypisanie uchwytu to `assign`.
+- Szablony dostają typ jako argument: dtype dla akcesorów i `typed_data_ptr`, `CPUGeneratorImpl` dla
+  generatorów, typ elementu C++ dla `ATen.tensor_of`. LibTorch nie obsługuje at::tensor dla bool i Half
+  na CPU; Ruby zgłasza ten sam błąd. Akcesory sprawdzają zakres indeksów, czego C++ nie robi.
+- Przeciążenia expand_* z `Tensor &&` są w nagłówku usunięte (`= delete`), więc adapter wskazuje wariant
+  `const Tensor &`. TensorBase jest reprezentowany przez `RbTorchAI::Tensor`.
+- `TensorMaker` kopiuje wartości Ruby do pamięci natywnej i sprawdza, czy rozmiary, kroki i storage_offset
+  mieszczą się w buforze. deleter i context są wzajemnie wykluczające się jak w C++.
+- Fabryki torch:: z variable_factories.h używają tych samych operatorów co at::, a `requires_grad`
+  przechodzi przez autograd::make_variable. Dodano dtype kwantowane (`:quint8`, `:qint8`, `:qint32`…).
+- RecordFunctionCallback ma 16 gniazd ze wskaźnikami funkcji; zdarzenia jako Hash, deleter z adresem
+  i context z obiektem Ruby trafiają do kolejki, którą opróżnia `RbTorchAI.poll_callbacks` w wątku Ruby.
+- launch, intraop_launch i launch_no_thread_state zwracają Thread Ruby uruchamiany przez zadanie LibTorch.
+  at::internal::launch_no_thread_state i operator<< dla Range nie mają eksportowanego symbolu:
+  wiązanie używa at::launch na tej samej puli i formatu z Range.cpp.
+
+```sh
+python3 -B tools/aten_rest.py
+python3 -B tools/aten_coverage.py
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/aten_rest_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_rest_reference
+ATEN_REST_REFERENCE="$(/tmp/aten_rest_reference)" ruby -Ilib -Iext test/aten_rest_test.rb
+```

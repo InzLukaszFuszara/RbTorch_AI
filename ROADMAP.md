@@ -31,7 +31,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.1 | Natywna kompilacja i instalacja gema na Windows x64 bez WSL | 1.1.0 |
 | 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | 7 profili, trwa weryfikacja pozostałych konfiguracji |
 | 1.3 | c10, typy wartości, pamięć i konwersje | 1.3.0 — 3638/3638 dopasowań, trwa weryfikacja semantyki |
-| 1.4 | ATen, Tensor, fabryki i operatory | Plan |
+| 1.4 | ATen, Tensor, fabryki i operatory | 1.4.0 — 8819/8819 kandydatów, trwa weryfikacja semantyki |
 | 1.5 | Autograd i sterowanie wykonaniem | Plan |
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | Plan |
 | 1.7 | Optymalizatory, harmonogramy i dane | Plan |
@@ -4762,6 +4762,8 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
 | [Piąta](audit/aten-implemented-5.tsv) | 234 | Context, wątki, wersje, metody Tensor i funkcje wolne bez schematu |
 | [Szósta](audit/aten-implemented-6.tsv) | 186 | TensorIterator, TensorGeometry, DeprecatedTypeProperties, CPUGeneratorImpl i expand_* |
 | [Siódma](audit/aten-implemented-7.tsv) | 325 | Dimname, wyliczenia, strażniki, RecordFunction, indeksowanie, NamedTensorMeta i TensorArg |
+| [Ósma](audit/aten-implemented-8.tsv) | 13 | Generator, OperandInfo, Quantizer, NamedTensorMeta i funkcje z nowymi typami |
+| [Dziewiąta](audit/aten-implemented-9.tsv) | 347 | Operatory, destruktory, szablony, akcesory, TensorMaker, fabryki torch:: i wywołania zwrotne |
 
 - [x] Udostępnić 1554 przeciążenia ze schematem dyspozytora. Funkcje at:: trafiają do `RbTorchAI`,
   metody do `RbTorchAI::Tensor`, a szablony at::symint do `RbTorchAI::Symint`.
@@ -4786,8 +4788,16 @@ Status candidate oznacza przypisanie interfejsu Ruby. Zgodność zachowania spra
   Konstruktory przechowują przekształcone argumenty, więc wskaźniki i referencje C++ pozostają ważne.
   Siedem funkcji bez eksportowanego symbolu w libtorch_cpu.so odtworzono według źródeł LibTorch 2.8.0.
 - [x] Porównać 49 wyników z [programem C++](tools/aten_types_reference.cpp).
-- [ ] Udostępnić pozostałe 360 deklaracji z [listy otwartych](audit/aten-open.tsv), w tym operatory,
-  szablony, wywołania zwrotne i fabryki torch::. Kolumna remaining podaje przyczynę.
+- [x] Udostępnić pozostałe 360 deklaracji ([13 ID](audit/aten-implemented-8.tsv) i [347 ID](audit/aten-implemented-9.tsv),
+  297 natywnych i 50 adapterów). [Rejestr](audit/aten-overloads.tsv) ma 8819/8819 kandydatów,
+  a [lista otwartych](audit/aten-open.tsv) jest pusta. Operatory mają nazwy z etapu c10
+  (`assign`, `deref`, `get`, `to_bool`, `increment`, `add!`…`bit_xor!`, `assign_values`), destruktory `close`.
+  Szablony przyjmują typ jako argument (dtype, `CPUGeneratorImpl`), at::tensor ma `ATen.tensor_of(typ, wartości)`.
+  Przeciążenia z `Tensor &&` usunięte w C++ (`= delete`) wskazują wariant `const Tensor &`.
+  Fabryki torch:: przyjmują `requires_grad` i TensorOptions, `TensorMaker` ma wszystkie settery.
+  Wywołania zwrotne z wątków LibTorch (RecordFunctionCallback, deleter, context) czekają na `RbTorchAI.poll_callbacks`.
+- [x] Porównać 28 wyników z [programem C++](tools/aten_rest_reference.cpp) oraz sprawdzić widoczność
+  wszystkich 360 ścieżek Ruby i zachowanie wywołań zwrotnych, akcesorów i pętli TensorIterator.
 
 - [ ] Rozliczyć [funkcje wolne](audit/overloads.tsv), [metody](audit/tensor_overloads.tsv),
   [fabryki](audit/factories.tsv) i [operatory](audit/tensor_access.tsv).

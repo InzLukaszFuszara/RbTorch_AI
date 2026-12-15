@@ -187,6 +187,11 @@ module RbTorchAI
   #   at::checkSize_symint: void (CheckedFrom, const TensorGeometryArg &, int64_t, const c10::SymInt &)
 
   ##
+  # :singleton-method: checked_dense_tensor_list_unwrap
+  #
+  #   at::checked_dense_tensor_list_unwrap: std::vector<TensorImpl *> (ArrayRef<Tensor>, const char *, int, c10::DeviceType, ScalarType)
+
+  ##
   # :singleton-method: clear_callbacks
   #
   #   at::clearCallbacks: void ()
@@ -598,6 +603,7 @@ module RbTorchAI
   ##
   # :singleton-method: legacy_cat_wrap_dim
   #
+  #   at::legacy_cat_wrap_dim: int64_t (int64_t, const MaterializedITensorListRef &)
   #   at::legacy_cat_wrap_dim: int64_t (int64_t, const std::vector<std::vector<int64_t>> &)
 
   ##
@@ -637,6 +643,11 @@ module RbTorchAI
   # :singleton-method: mps
   #
   #   at::MPS: DeprecatedTypeProperties &(ScalarType)
+
+  ##
+  # :singleton-method: new_shm_fd_storage
+  #
+  #   at::new_shm_fd_storage: c10::intrusive_ptr<c10::StorageImpl> (size_t)
 
   ##
   # :singleton-method: numel
@@ -890,6 +901,11 @@ module RbTorchAI
       # :method: dequantize_out
       #
       #   at::Quantizer::dequantize_out: Tensor &(Tensor &, const Tensor &)
+
+      ##
+      # :method: equal_to
+      #
+      #   at::Quantizer::equalTo: bool (QuantizerPtr) const
 
       ##
       # :method: intrusive_from_this
@@ -1753,6 +1769,24 @@ module RbTorchAI
     end
   end
 
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class Generator
+    ##
+    # :method: get_intrusive_ptr
+    #
+    #   at::Generator::getIntrusivePtr: const c10::intrusive_ptr<c10::GeneratorImpl> &() const
+
+    ##
+    # :method: unsafe_get_generator_impl
+    #
+    #   at::Generator::unsafeGetGeneratorImpl: c10::GeneratorImpl *() const
+
+    ##
+    # :method: unsafe_release_generator_impl
+    #
+    #   at::Generator::unsafeReleaseGeneratorImpl: c10::GeneratorImpl *()
+  end
+
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
   module Indexing
     ##
@@ -1996,6 +2030,11 @@ module RbTorchAI
     #   at::NamedTensorMeta::check_invariants: void () const
 
     ##
+    # :method: clone
+    #
+    #   at::NamedTensorMeta::clone: std::unique_ptr<c10::NamedTensorMetaInterface> () const
+
+    ##
     # :method: names
     #
     #   at::NamedTensorMeta::names: DimnameList () const
@@ -2045,6 +2084,11 @@ module RbTorchAI
     #   at::namedinference::compute_broadcast_outnames: std::vector<Dimname> (const Tensor &, const Tensor &)
 
     ##
+    # :singleton-method: compute_cat_outnames
+    #
+    #   at::namedinference::compute_cat_outnames: std::vector<Dimname> (const MaterializedITensorListRef &)
+
+    ##
     # :singleton-method: compute_cdist_outnames
     #
     #   at::namedinference::compute_cdist_outnames: std::vector<Dimname> (const Tensor &, const Tensor &)
@@ -2063,6 +2107,7 @@ module RbTorchAI
     # :singleton-method: compute_squeeze_outnames
     #
     #   at::namedinference::compute_squeeze_outnames: std::vector<Dimname> (const Tensor &)
+    #   at::namedinference::compute_squeeze_outnames: std::vector<Dimname> (const Tensor &, std::bitset<dim_bitset_size>)
 
     ##
     # :singleton-method: propagate_names
@@ -2226,11 +2271,17 @@ module RbTorchAI
     # :singleton-method: new
     #
     #   at::OperandInfo::OperandInfo: void ()
+    #   at::OperandInfo::OperandInfo: void (c10::MaybeOwned<TensorBase> &&)
     #   at::OperandInfo::OperandInfo: void (const OperandInfo &) noexcept(false)
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody instancji).
   class OperandInfo
+    ##
+    # :method: exchange_tensor
+    #
+    #   at::OperandInfo::exchange_tensor: void (c10::MaybeOwned<TensorBase> &&)
+
     ##
     # :method: is_device_defined
     #
@@ -2265,6 +2316,7 @@ module RbTorchAI
     # :method: tensor
     #
     #   at::OperandInfo::tensor: const Tensor &() const
+    #   at::OperandInfo::tensor: void (c10::MaybeOwned<TensorBase> &&)
 
     ##
     # :method: tensor_base
