@@ -18,7 +18,10 @@ class WindowsBuild
 
   # Cudzysłowy zachowują spacje w ścieżkach przekazanych do cl.exe.
   def includes
-    %w[include include/torch/csrc/api/include].map { |path| %(/I"#{@root}/#{path}") }.join(' ')
+    paths = %w[include include/torch/csrc/api/include]
+    # Profiler 1.5 (kineto_shim.h) dołącza <ActivityType.h> z include/kineto.
+    paths << 'include/kineto' if File.directory?(File.join(@root, 'include/kineto'))
+    paths.map { |path| %(/I"#{@root}/#{path}") }.join(' ')
   end
 
   # Pełne ścieżki wykluczają przypadkowy wybór innej biblioteki importowej.

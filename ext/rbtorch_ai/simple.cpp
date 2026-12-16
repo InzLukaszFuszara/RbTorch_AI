@@ -872,3 +872,6 @@ void define(int owner, VALUE target, const char* name, bool instance, VALUE (*fu
 
 // Hand-written bindings for declarations that need a Ruby-specific form.
 #include "rest.hpp"
+
+// Stage 1.5: torch::autograd.
+#include "autograd_api.hpp"

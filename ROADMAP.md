@@ -4833,9 +4833,36 @@ Zgadzają się wartości, typ, kształt, kroki, urządzenie, mutacja oraz wspó�
 
 ### 1.5 — Autograd
 
-- [ ] Domknąć backward, grad, Function, kontekst, zapisane tensory, hooki
+[Manifest 1.5](audit/autograd-implemented.tsv) przypisuje ścieżkę Ruby każdemu z 431 publicznych ID etapu
+(428 wiązań natywnych i 3 adaptery), a [lista otwartych](audit/autograd-open.tsv) jest pusta.
+Zakres to torch::autograd z nagłówków variable.h, function.h, custom_function.h, graph_task.h, input_metadata.h,
+forward_grad.h, saved_variable.h, hooków i anomaly_mode.h, profiler_kineto.h i profiler_legacy.h oraz
+`Tensor#backward`, `#register_hook` i `#remove_hook`. Klasy są w `RbTorchAI::Autograd`, profiler w `Autograd::Profiler`.
+
+- [x] Domknąć backward, grad, Function, kontekst, zapisane tensory, hooki
   i ich usuwanie, pochodne wyższych rzędów, tryby gradientu i inferencji.
-- [ ] Sprawdzić zwalnianie grafu, wyjątki w blokach Ruby oraz współpracę z GVL.
+  `Autograd::Function` to klasa Ruby z `self.forward(ctx, inputs)` i `self.backward(ctx, grads)` (CppNode<RubyFunction>).
+  Węzły (`Node`, `TraceableFunction`, `CppNode`) mają jeden obiekt Ruby na węzeł; podklasy Ruby definiują `apply`.
+  Hooki węzłów, tensorów, zapisanych tensorów i akumulacji przyjmują Proc lub blok.
+  Tryby gradientu, inferencji, anomalii, NodeGuard i GraphTaskGuard działają jako bloki i przywracają stan po wyjątku.
+  Funkcje bez eksportu w libtorch_cpu.so ( GraphTask, GraphTaskGuard, NodeGuard, ChainedViewFunc,
+  CppFunction*PreHook, DelayWarningHandler, InputBuffer::variables, TypeAndSize::zeros) odtworzono według źródeł 2.8.0;
+  GraphTaskGuard i NodeGuard mają własny stan wątku, który `get_current_*` czytają przed stanem LibTorch.
+  Scatter i Gather wymagają kompilacji CUDA.
+- [x] Porównać 54 przypadki z [programem C++](tools/autograd_reference.cpp) ([wyniki](audit/autograd-reference.tsv)):
+  gradienty 1–3 rzędu, akumulacja, retain_graph, inputs, hooki (kolejność, usunięcie, zmiana kształtu),
+  funkcje własne (needs_input_grad, mark_dirty, mark_non_differentiable, set_materialize_grads, podwójny backward),
+  tryby i błędy (wersje, in-place na liściu i widokach, inferencja, anomalie NaN), forward AD, SavedVariable,
+  InputMetadata, Edge, CreationMeta i tryb fallback. Zgadza się 54/54 wyników i komunikatów błędów.
+- [x] Sprawdzić zwalnianie grafu, wyjątki w blokach Ruby oraz współpracę z GVL.
+  Silnik działa bez GVL, a callbacki Ruby odzyskują go w wątku silnika; wyjątek Ruby przechodzi przez silnik
+  i wraca jako ten sam obiekt (klasa i komunikat). Obiekty Ruby trzymane przez C++ są w rejestrze,
+  a destruktory C++ tylko kolejkują zwolnienie. Test sprawdza wątek Ruby działający podczas backward,
+  4 wątki z hookami Ruby, przywrócenie trybów po wyjątku i brak wywołań usuniętych hooków.
+  `RbTorchAI.tensor` zwraca teraz nowy tensor jak at::tensor, a nie widok bufora (różnica w błędach in-place).
+- [ ] Rozwiązać cykl Proc–tensor: Proc hooka, który zamyka tensor lub węzeł, na którym wisi, nie jest
+  zwalniany do `remove_hook`, bo rejestr obiektów Ruby jest korzeniem GC. Procy bez takiego cyklu
+  są zwalniane razem z grafem (test_graph_and_callbacks_released).
 
 **Warunek odbioru** — dla każdego wariantu zgadzają się gradienty, stan grafu i błędy.
 Po wyjątku przywracany jest poprzedni tryb, a usunięty hook nie jest wywoływany.

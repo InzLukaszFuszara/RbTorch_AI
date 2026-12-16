@@ -763,3 +763,31 @@ python3 -B tools/verification_evidence.py /tmp/meta/cases.json
 ```
 
 Pełny przebieg trwa około 25 minut na 4 rdzeniach. `ONLY=12,40` powtarza wybrane przypadki do actual_extra.jsonl.
+
+## Wersja 1.5.0
+
+[autograd-implemented.tsv](autograd-implemented.tsv) z tools/autograd_api.py przypisuje ścieżkę Ruby
+wszystkim 431 ID etapu 1.5 ze [scope.tsv](scope.tsv) (414 we wszystkich profilach i 17 tylko CUDA):
+428 wiązań natywnych z ext/rbtorch_ai/autograd_*.hpp i 3 adaptery (`Autograd.backward`, `Autograd.grad`,
+`Tensor#backward`). Kolumna scope opisuje ograniczenia, a [autograd-open.tsv](autograd-open.tsv) jest puste.
+RDoc ścieżek jest w lib/rbtorch_ai/autograd_api.rb.
+
+- ext/rbtorch_ai/gvl.hpp: silnik działa przez rb_thread_call_without_gvl, callbacki Ruby przez
+  rb_thread_call_with_gvl. Wyjątek Ruby przechodzi przez C++ jako `CallbackError` i jest zgłaszany ponownie.
+  Obiekty Ruby trzymane przez C++ są w jednym Hash (korzeń GC); destruktory tylko kolejkują klucz.
+- Symbole bez eksportu (GraphTask, GraphTaskGuard, NodeGuard, ChainedViewFunc, CppFunctionTensorPreHook,
+  CppFunctionSingleTensorPreHook, DelayWarningHandler, InputBuffer::variables, TypeAndSize::zeros) są
+  odtworzone w autograd_engine.hpp i autograd_meta.hpp według źródeł v2.8.0. VariableHooks wywołuje się
+  przez at::impl::GetVariableHooks().
+- Profiler Kineto potrzebuje include/kineto (extconf.rb i windows.rb dodają katalog, jeśli istnieje).
+- [autograd-reference.tsv](autograd-reference.tsv) to wynik tools/autograd_reference.cpp; test/autograd_api_test.rb
+  porównuje z nim wyrażenia z test/autograd_api_cases.rb, a test/autograd_engine_test.rb sprawdza GVL,
+  wątki, wyjątki, tryby, hooki i zwalnianie callbacków.
+
+```sh
+python3 -B tools/autograd_api.py
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/autograd_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/autograd_reference
+/tmp/autograd_reference > audit/autograd-reference.tsv
+ruby -Ilib -Iext test/autograd_api_test.rb && ruby -Ilib -Iext test/autograd_engine_test.rb
+```

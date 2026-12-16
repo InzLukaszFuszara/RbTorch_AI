@@ -7,7 +7,7 @@ class WindowsC10Test < Minitest::Test
   def test_installed_box_on_msvc
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.4.0'
+    gem 'rbtorch_ai', '= 1.5.0'
     require 'rbtorch_ai'
     tensor, integer = unpack_box
     assert_equal 2**40, integer

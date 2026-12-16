@@ -62,34 +62,6 @@ VALUE contiguous(int argc, VALUE* argv, VALUE self) {
     });
 }
 
-// A C++ graph may outlive its Ruby wrapper. Keep the Proc visible to Ruby GC
-// while the wrapper lives and never enter Ruby from an autograd worker.
-extern "C" int ruby_thread_has_gvl_p();
-VALUE register_hook(VALUE self) {
-    VALUE block = rb_block_proc();
-    auto& owner = handle(self);
-    return checked([&] {
-        TORCH_CHECK(owner.value.defined(), "Undefined tensor");
-        auto callback = std::make_shared<VALUE>(block);
-        auto hook = [weak = std::weak_ptr<VALUE>(callback)](const at::Tensor& grad) {
-            TORCH_CHECK(ruby_thread_has_gvl_p(), "Ruby gradient hooks require the GVL");
-            auto proc = weak.lock();
-            TORCH_CHECK(proc, "Ruby hook owner was collected");
-            auto invoke = [&]() -> VALUE {
-                VALUE value = wrap([&] { return grad; });
-                return rb_proc_call(*proc, rb_ary_new_from_args(1, value));
-            };
-            VALUE result = protect(invoke);
-            if (NIL_P(result)) return at::Tensor();
-            if (!rb_typeddata_is_kind_of(result, &type_descriptor)) throw Mismatch{};
-            return at::Tensor(tensor(result));
-        };
-        auto id = owner.value.register_hook(hook);
-        owner.hooks.push_back(callback);
-        return UINT2NUM(id);
-    });
-}
-
 void register_metadata() {
     rb_define_singleton_method(tensor_class, "new", RUBY_METHOD_FUNC(tensor_new), -1);
     for (auto name : {"dim", "strides", "is_cpu", "device", "layout", "scalar_type",
@@ -97,5 +69,4 @@ void register_metadata() {
         rb_define_method(tensor_class, name, RUBY_METHOD_FUNC(metadata), 0);
     rb_define_method(tensor_class, "requires_grad_", RUBY_METHOD_FUNC(requires_grad), -1);
     rb_define_method(tensor_class, "contiguous", RUBY_METHOD_FUNC(contiguous), -1);
-    rb_define_method(tensor_class, "register_hook", RUBY_METHOD_FUNC(register_hook), 0);
 }
