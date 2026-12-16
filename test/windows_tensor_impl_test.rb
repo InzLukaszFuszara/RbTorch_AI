@@ -7,7 +7,7 @@ class WindowsTensorImplTest < Minitest::Test
   def test_msvc_reference
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.5.0'
+    gem 'rbtorch_ai', '= 1.6.0'
     require 'rbtorch_ai'
     impl = RbTorchAI.zeros([3, 7]).get_intrusive_ptr
     GC.start

@@ -32,8 +32,8 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.2 | Ustalenie pełnej listy publicznych sygnatur i konfiguracji | 7 profili, trwa weryfikacja pozostałych konfiguracji |
 | 1.3 | c10, typy wartości, pamięć i konwersje | 1.3.0 — 3638/3638 dopasowań, trwa weryfikacja semantyki |
 | 1.4 | ATen, Tensor, fabryki i operatory | 1.4.0 — 8819/8819 kandydatów, trwa weryfikacja semantyki |
-| 1.5 | Autograd i sterowanie wykonaniem | Plan |
-| 1.6 | torch::nn, opcje i funkcje sieci neuronowych | Plan |
+| 1.5 | Autograd i sterowanie wykonaniem | 1.5.0 — 431/431 ID, 54/54 zgodnych z C++ |
+| 1.6 | torch::nn, opcje i funkcje sieci neuronowych | 1.6.0 — 2539/2539 ID, 316/316 zgodnych z C++ |
 | 1.7 | Optymalizatory, harmonogramy i dane | Plan |
 | 1.8 | TorchScript, serializacja i wymiana modeli | Plan |
 | 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | Plan |
@@ -4869,10 +4869,41 @@ Po wyjątku przywracany jest poprzedni tryb, a usunięty hook nie jest wywoływa
 
 ### 1.6 — Sieci neuronowe
 
-- [ ] Zweryfikować konstruktory, klasy Options, gettery i settery, wartości
+[Manifest 1.6](audit/nn-implemented.tsv) przypisuje ścieżkę Ruby każdemu z 2539 publicznych ID etapu
+(2432 wiązania natywne i 107 adapterów), a [lista otwartych](audit/nn-open.tsv) jest pusta.
+Rodziny szablonów (np. `ConvNdImpl`, `AdaptiveAvgPoolOptions<…>`) wskazują pierwszą konkretną klasę.
+
+- [x] Zweryfikować konstruktory, klasy Options, gettery i settery, wartości
   domyślne, moduły, kontenery, funkcje functional, inicjalizację oraz utils.
-- [ ] Porównać forward i backward, tryby train i eval, klonowanie,
+  139 klas Options jest natywnych ([generator](tools/nn_options.py), [opis pól](audit/nn-options.json)):
+  `new` z argumentami konstruktora C++ i słowami kluczowymi pól, getter zwraca kopię pola, setter `pole(v)` zwraca
+  self, a `pole=` ustawia wartość; `to_h`, `dup` i `fields`. 69 aliasów C++ (np. `Functional::ReLUFuncOptions`,
+  `BatchNorm1dOptions`) to stałe Ruby wskazujące tę samą klasę. Nazwy kolidujące z metodami Object mają
+  przyrostek `_` (`freeze_`). Pola std::function przyjmują Proc lub blok, a zwracają `Nn::OptionsFunction`.
+  Moduły przyjmują obiekt opcji w `new` i zwracają go przez `#options`; funkcje functional przyjmują obiekt
+  FuncOptions zamiast słów kluczowych. `layer_options.rb` zastąpiły natywne klasy.
+  Kontenery `ModuleListImpl`, `ModuleDictImpl`, `Sequential` (także z nazwami), `AnyModule`/`AnyValue`,
+  `NamedAnyModule`, `ParameterList`/`ParameterDict` mają metody C++ (`push_back`, `extend`, `insert`, `[]`, `at`, `ptr`,
+  `begin`/`end`). Dodano `reset_running_stats`, `reset_parameters`, `AdaptiveLogSoftmaxWithLoss#log_prob`/`#predict`,
+  `Nn::Parallel.replicate`/`data_parallel`/`parallel_apply`, `Init._calculate_fan_in_and_fan_out`,
+  `Utils._check_param_device` oraz archiwa w `save`/`load`. Nowe funkcje functional:
+  `RbTorchAI::Nn::Functional._interp_output_size`, `RbTorchAI::Nn::Functional._smooth_l1_loss`,
+  `RbTorchAI::Nn::Functional._unpool_output_size`, `RbTorchAI::Nn::Functional.adaptive_max_pool1d_with_indices`,
+  `RbTorchAI::Nn::Functional.adaptive_max_pool2d_with_indices`, `RbTorchAI::Nn::Functional.adaptive_max_pool3d_with_indices`,
+  `RbTorchAI::Nn::Functional.fractional_max_pool2d_with_indices`, `RbTorchAI::Nn::Functional.fractional_max_pool3d_with_indices`,
+  `RbTorchAI::Nn::Functional.multi_head_attention_forward` i `RbTorchAI::Nn::Functional.smooth_l1_loss_beta`.
+  Funkcje bez eksportu w libtorch_cpu.so (`CrossMapLRN2d` forward/backward, `parallel::replicate`, `ReduceAdd`,
+  `replicate_grad_edges`, warianty `*_with_indices`, `_interp_output_size`, `_unpool_output_size`) odtworzono według
+  źródeł 2.8.0 w ext/rbtorch_ai/nn_extras.cpp.
+- [x] Porównać forward i backward, tryby train i eval, klonowanie,
   rejestrację parametrów, buforów i podmodułów oraz przenoszenie między urządzeniami.
+  [Program C++](tools/nn_reference.cpp) z [generatora](tools/nn_reference.py) daje 316 przypadków
+  ([wyniki](audit/nn-reference.tsv)): wartości domyślne i settery 139 klas Options, 132 moduły
+  (pretty_print, parametry, forward, gradienty wejść i parametrów, forward w eval bez gradientu, clone, kopia float64),
+  33 wywołania functional z obiektem opcji oraz kontenery, rejestracja parametrów i buforów, tryby, init,
+  clip_grad i parameters_to_vector, rnn utils, błędy, `Functional` jako moduł, `from_pretrained` i archiwum.
+  Zgadza się 316/316 wyników przy tych samych ziarnach, wagach i danych. Na CPU przenoszenie sprawdza zmiana dtype;
+  przenoszenie na CUDA wymaga kompilacji CUDA.
 
 **Warunek odbioru** — każdy publiczny wariant opcji działa z właściwym modułem lub funkcją.
 Porównania wykorzystują te same wagi, dane wejściowe i tryb wykonania.

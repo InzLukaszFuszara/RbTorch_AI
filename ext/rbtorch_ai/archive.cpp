@@ -58,6 +58,20 @@ const rb_data_type_t Object<T>::type = {
     nullptr, nullptr, RUBY_TYPED_FREE_IMMEDIATELY
 };
 
+} // namespace serialization
+
+// Archives passed to Module#save and Module#load (torch::nn::operator<< and operator>>).
+torch::serialize::OutputArchive* output_archive(VALUE value) {
+    if (!rb_typeddata_is_kind_of(value, &serialization::Object<serialization::Output>::type)) return nullptr;
+    return &serialization::Object<serialization::Output>::ref(value);
+}
+
+torch::serialize::InputArchive* input_archive(VALUE value) {
+    if (!rb_typeddata_is_kind_of(value, &serialization::Object<serialization::Input>::type)) return nullptr;
+    return &serialization::Object<serialization::Input>::ref(value);
+}
+
+namespace serialization {
 VALUE input_new(VALUE klass) {
     return checked([&] { return Object<Input>::create(klass); });
 }

@@ -31,7 +31,7 @@ class FunctionalBinding
   end
 
   def cpp
-    lines = ["NN(#{name}, #{@inputs.size + @required.size},"]
+    lines = ["NN(#{name}, #{limit},"]
     @inputs.each_with_index { |key, index| lines << input(key, index) }
     lines.concat(options) if @type
     args = @inputs + (@type ? ['opts'] : [])
@@ -46,10 +46,20 @@ class FunctionalBinding
     args.concat(@required)
     args.concat(@optional.map { |key| "#{key}: ..." })
     ['    ##', "    # :singleton-method: #{name}", '    #', "    # torch::nn::functional::#{name}",
-     "    #   #{name}(#{args.join(', ')})"].join("\n")
+     "    #   #{name}(#{args.join(', ')})", *given_doc].join("\n")
   end
 
   private
+
+  # Obiekt FuncOptions zajmuje pozycję po tensorach wejściowych.
+  def limit
+    count = @inputs.size + @required.size
+    @type ? [count, @inputs.size + 1].max : count
+  end
+
+  def given_doc
+    @type ? ["    #   #{name}(#{(@inputs + [@type]).join(', ')})"] : []
+  end
 
   def required_count(signature)
     return 0 if signature.include?('options =') || !@type
@@ -68,7 +78,9 @@ class FunctionalBinding
       %(args.read<Field<decltype(std::declval<Options>().#{key}())>>(#{@inputs.size + offset}, "#{key}"))
     end
     init = values.empty? ? '' : "(#{values.join(', ')})"
-    ["    using Options = F::#{@type};", "    Options opts#{init};"] +
+    given = "    if (auto given = args.options_object<Options>(#{@inputs.size})) " \
+            "{ args.validate(); return pack(F::#{name}(#{(@inputs + ['*given']).join(', ')})); }"
+    ["    using Options = F::#{@type};", given, "    Options opts#{init};"] +
       @optional.map { |key| "    SET(#{key});" }
   end
 end

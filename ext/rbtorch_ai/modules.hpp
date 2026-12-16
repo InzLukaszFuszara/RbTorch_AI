@@ -5,6 +5,11 @@
 #include <ruby.h>
 #include "bridge.hpp"
 
+namespace rbtorch {
+torch::serialize::OutputArchive* output_archive(VALUE value);
+torch::serialize::InputArchive* input_archive(VALUE value);
+}
+
 namespace rbtorch::layers {
 namespace nn = torch::nn;
 using namespace functional;
@@ -18,6 +23,24 @@ Ptr get(VALUE obj);
 Packed& packed(VALUE obj);
 VALUE output(const Tensor& tensor);
 VALUE output(const Packed& seq);
+VALUE output(const Ptr& ptr);
+VALUE output(const std::string& str);
+VALUE output(const std::vector<Ptr>& list);
+VALUE output(const nn::ASMoutput& result);
+nn::AnyModule any_module(VALUE obj);
+
+// Options objects (nn_options.cpp): copy of a C++ options value in its Ruby class.
+VALUE box_options(const void* value, const std::type_info& type);
+template<class O> const O& unbox(VALUE value) {
+    auto payload = options_payload(value, typeid(O));
+    if (!payload) throw Mismatch{};
+    return *static_cast<const O*>(payload);
+}
+
+template<class L, class = void> struct OptionsField { using type = void; };
+template<class L> struct OptionsField<L, std::void_t<decltype(std::declval<L&>().options)>> {
+    using type = std::decay_t<decltype(std::declval<L&>().options)>;
+};
 template<class A, class B>
 VALUE output(const std::tuple<A, B>& pair) {
     VALUE a = output(std::get<0>(pair));
@@ -56,8 +79,35 @@ struct Binding {
     void (*reset)(nn::Module&);
     void (*parameters)(nn::Module&) = nullptr;
     nn::AnyModule (*erase)(Ptr) = nullptr;
+    Ptr (*from_options)(VALUE) = nullptr;
+    VALUE (*options)(nn::Module&) = nullptr;
 };
+
+// Constructor from an options object of type O (the public constructor's parameter);
+// the options getter exists when the options field has the same type.
+template<class L, class O> void with_options(Binding& spec) {
+    spec.from_options = [](VALUE value) -> Ptr { return std::make_shared<L>(unbox<O>(value)); };
+    if constexpr (std::is_same_v<typename OptionsField<L>::type, O>)
+        spec.options = [](nn::Module& base) { return box_options(&static_cast<L&>(base).options, typeid(O)); };
+}
 
 void add_layer(std::type_index type, Binding binding);
 void bind_layers();
+} // namespace rbtorch::layers
+
+namespace rbtorch::functional {
+template<class H> H holder(VALUE v) {
+    auto ptr = std::dynamic_pointer_cast<typename H::ContainedType>(layers::get(v));
+    if (!ptr) throw Mismatch{};
+    return H(ptr);
 }
+template<> struct Read<torch::nn::TransformerEncoderLayer> {
+    static torch::nn::TransformerEncoderLayer get(VALUE v) { return holder<torch::nn::TransformerEncoderLayer>(v); }
+};
+template<> struct Read<torch::nn::TransformerDecoderLayer> {
+    static torch::nn::TransformerDecoderLayer get(VALUE v) { return holder<torch::nn::TransformerDecoderLayer>(v); }
+};
+template<> struct Read<torch::nn::AnyModule> {
+    static torch::nn::AnyModule get(VALUE v) { return layers::any_module(v); }
+};
+} // namespace rbtorch::functional

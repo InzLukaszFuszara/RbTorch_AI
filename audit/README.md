@@ -791,3 +791,29 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 /tmp/autograd_reference > audit/autograd-reference.tsv
 ruby -Ilib -Iext test/autograd_api_test.rb && ruby -Ilib -Iext test/autograd_engine_test.rb
 ```
+
+## Wersja 1.6.0
+
+[nn-implemented.tsv](nn-implemented.tsv) z tools/nn_api.py przypisuje ścieżkę Ruby wszystkim 2539 ID etapu 1.6
+ze [scope.tsv](scope.tsv): 2432 wiązania natywne i 107 adapterów (AnyModule/AnyValue, ModuleHolder, kontenery
+Ruby, `Parallel.data_parallel`). Rodziny szablonów wskazują pierwszą konkretną klasę, kolumna scope opisuje
+ograniczenia, a [nn-open.tsv](nn-open.tsv) jest puste. RDoc ścieżek jest w lib/rbtorch_ai/nn_api.rb.
+
+- tools/nn_options.py czyta nagłówki opcji i tworzy ext/rbtorch_ai/nn_options.inc (139 klas, 69 aliasów)
+  oraz [nn-options.json](nn-options.json) (pola w kolejności nagłówka). tools/generate_modules.rb i
+  tools/generate_functional.rb biorą z niego konstruktory modułów i funkcji przyjmujących obiekt opcji.
+- Symbole bez eksportu (CrossMapLRN2d forward/backward, parallel::replicate, ReduceAdd, replicate_grad_edges,
+  `*_with_indices`, `_interp_output_size`, `_unpool_output_size`) są odtworzone w ext/rbtorch_ai/nn_extras.cpp
+  według źródeł v2.8.0, bez nagłówków CUDA.
+- [nn-reference.tsv](nn-reference.tsv) to wynik tools/nn_reference.cpp (generuje go tools/nn_reference.py razem
+  z test/nn_api_cases.rb). test/nn_api_test.rb porównuje 316 przypadków w jednym wątku: opcje, 132 moduły
+  (forward, gradienty, eval, clone, float64), functional, kontenery, init, utils i archiwa.
+
+```sh
+python3 -B tools/nn_options.py && ruby tools/generate_modules.rb && ruby tools/generate_functional.rb
+python3 -B tools/nn_api.py && python3 -B tools/nn_reference.py
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/nn_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/nn_reference
+/tmp/nn_reference > audit/nn-reference.tsv
+ruby -Ilib -Iext test/nn_api_test.rb
+```
