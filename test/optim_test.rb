@@ -29,7 +29,7 @@ class OptimTest < Minitest::Test
       @weight.square.sum.backward
       optimizer.step
       assert_in_delta expected, @weight.item, 1e-5
-      assert_instance_of O::OptimizerParamState, optimizer.state.fetch(@weight).clone
+      assert_instance_of O.const_get(:"#{name}ParamState"), optimizer.state.fetch(@weight).clone
     end
   end
 

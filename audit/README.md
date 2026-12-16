@@ -817,3 +817,27 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 /tmp/nn_reference > audit/nn-reference.tsv
 ruby -Ilib -Iext test/nn_api_test.rb
 ```
+
+## Wersja 1.7.0
+
+[training-implemented.tsv](training-implemented.tsv) z tools/training_api.py przypisuje ścieżkę Ruby wszystkim
+565 ID etapu 1.7 ze [scope.tsv](scope.tsv): 411 wiązań natywnych (torch::optim, samplery, MNIST, Normalize,
+TensorDataset, Stack) i 154 adaptery (potok danych w wątkach Ruby, grupy parametrów, operatory archiwów).
+[training-open.tsv](training-open.tsv) jest puste, a RDoc ścieżek jest w lib/rbtorch_ai/training_api.rb.
+
+- tools/optim_options.py czyta pola TORCH_ARG nagłówków sześciu algorytmów i tworzy
+  ext/rbtorch_ai/optim_fields.inc (makra klas i pól dla training.cpp), lib/rbtorch_ai/optim_options.rb (klasy
+  Ruby z RDoc) oraz [optim-options.json](optim-options.json) (12 klas, 59 pól w kolejności nagłówka).
+- `torch::optim::serialize` dla int64_t i std::vector<int64_t> nie jest eksportowane przez libtorch_cpu.so;
+  training.cpp odtwarza je według torch/csrc/api/src/optim/serialize.cpp v2.8.0.
+- [training-reference.tsv](training-reference.tsv) to wynik tools/training_reference.cpp, który drukuje pola
+  przez te same makra optim_fields.inc. test/training_api_test.rb porównuje 57 przypadków z
+  test/training_api_cases.rb w jednym wątku.
+
+```sh
+python3 -B tools/optim_options.py && python3 -B tools/training_api.py
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/training_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/training_reference
+/tmp/training_reference > audit/training-reference.tsv
+ruby -Ilib -Iext test/training_api_test.rb
+```

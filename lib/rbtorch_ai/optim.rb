@@ -26,21 +26,57 @@ module RbTorchAI
 
   # Algorytmy optymalizacji parametrów i harmonogramy LibTorch.
   module Optim
-    # Wspólne operacje na stanie parametru oraz opcjach.
+    # Wspólne operacje na stanie parametru oraz opcjach. Klasy konkretne (AdamParamState,
+    # AdamOptions, ...) mają pola C++ z optim_options.rb (tools/optim_options.py).
     class OptimizerParamState
       include TrainingResource
 
-      # Tworzy stan bazowy. Stan algorytmu uzyskasz z Optimizer#state.
-      def initialize(handle = nil)
-        @handle = handle || TrainingHandle.build(self.class.name.split('::').last, [])
+      FIELDS = [].freeze
+
+      # Opakowuje uchwyt C++ w klasę Ruby odpowiadającą jego typowi C++.
+      def self.wrap(handle)
+        object = Optim.const_get(handle.invoke(:kind, [])).allocate
+        object.instance_variable_set(:@handle, handle)
+        object
       end
 
-      # Kopiuje stan do odrębnego obiektu C++.
+      # Definiuje getter, setter łańcuchowy i <tt>pole=</tt> dla FIELDS.
+      def self.define_fields
+        self::FIELDS.each do |name|
+          define_method(name) do |*value|
+            raise ArgumentError, "wrong number of arguments (given #{value.size}, expected 0..1)" if value.size > 1
+
+            result = invoke(:field, name, *value)
+            value.empty? ? result : self
+          end
+          define_method(:"#{name}=") { |value| invoke(:field, name, value) }
+        end
+      end
+      private_class_method :define_fields
+
+      # Tworzy niezależny stan z wartościami domyślnymi C++; słowa kluczowe ustawiają pola.
+      def initialize(**fields)
+        @handle = TrainingHandle.build(self.class.name.split('::').last, [])
+        fields.each { |name, value| public_send(name, value) }
+      end
+
+      # Nazwy pól C++ w kolejności deklaracji.
+      def fields
+        self.class::FIELDS
+      end
+
+      # Hash pól i wartości.
+      def to_h
+        fields.to_h { |name| [name, public_send(name)] }
+      end
+
+      # Kopiuje obiekt do odrębnego obiektu C++ (clone).
       def clone
-        self.class.new(invoke(:clone))
+        self.class.wrap(invoke(:clone))
       end
+      alias dup clone
 
-      # Zastępuje stan kopią źródła.
+      # Zastępuje obiekt kopią źródła. Widok staje się niezależną kopią.
       def assign(other)
         raise TypeError unless other.instance_of?(self.class)
 
@@ -48,14 +84,25 @@ module RbTorchAI
         self
       end
 
-      # Zapisuje archiwum lub wczytuje je do niezależnej kopii.
-      def serialize(path, load: false)
-        invoke(load ? :deserialize : :serialize, path)
+      # serialize(InputArchive) wczytuje, serialize(OutputArchive) zapisuje pola.
+      # Ścieżka pliku: zapis albo odczyt (load: true).
+      def serialize(target, load: false)
+        load ||= target.is_a?(Serialize::InputArchive)
+        invoke(load ? :deserialize : :serialize, target)
+        nil
       end
     end
 
-    # Widok domyślnych opcji lub opcji grupy parametrów.
+    # Opcje optymalizatora. Obiekt z Optimizer#defaults lub OptimizerParamGroup#options jest widokiem:
+    # zmiana pola zmienia optymalizator jak referencja C++.
     class OptimizerOptions < OptimizerParamState
+      # Tworzy opcje konkretnego algorytmu (lr = nil oznacza wartość domyślną C++).
+      # Uchwyt C++ zależy od klasy, więc konstruktor bazowy nie jest wywoływany.
+      def initialize(lr = nil, **fields) # rubocop:disable Lint/MissingSuper
+        @handle = TrainingHandle.build(self.class.name.split('::').last, [lr].compact)
+        fields.each { |name, value| public_send(name, value) }
+      end
+
       # Zwraca bieżący współczynnik uczenia.
       def get_lr # rubocop:disable Naming/AccessorMethodName
         invoke(:get_lr)
@@ -111,11 +158,23 @@ module RbTorchAI
     class Optimizer
       include TrainingResource
 
-      # Przyjmuje listę tensorów lub grup oraz ustawienia algorytmu.
-      def initialize(params, *settings)
+      ALGORITHMS = %i[SGD Adam AdamW Adagrad RMSprop LBFGS].freeze
+
+      # Przyjmuje listę tensorów lub grup oraz obiekt opcji algorytmu (np. SGDOptions).
+      def initialize(params, options)
         groups = normalize_groups(params)
-        @handle = TrainingHandle.build(self.class.name.split('::').last, [groups, *settings])
+        @handle = TrainingHandle.build(algorithm, [groups, options.send(:handle)])
         @lists = groups.map(&:first)
+      end
+
+      # Obiekt opcji klasy klass: gotowy obiekt, lr albo słowa kluczowe pól.
+      def self.options_for(klass, options, fields)
+        return klass.new(fields[:lr], **fields.except(:lr)) if options.nil?
+        return klass.new(options, **fields) if options.is_a?(Numeric)
+        raise TypeError, "expected #{klass}" unless options.is_a?(klass)
+        raise ArgumentError, 'options object and keywords' unless fields.empty?
+
+        options
       end
 
       # Wykonuje krok. Blok ma obliczyć gradienty i zwrócić tensor straty.
@@ -139,9 +198,9 @@ module RbTorchAI
         invoke(:size)
       end
 
-      # Zwraca opcje używane do tworzenia nowych grup.
+      # Widok opcji domyślnych (np. SGDOptions) używanych do tworzenia nowych grup.
       def defaults
-        OptimizerOptions.new(invoke(:options, nil))
+        OptimizerParamState.wrap(invoke(:options, nil))
       end
 
       # Zwraca grupy z widokami na aktywne opcje.
@@ -154,12 +213,12 @@ module RbTorchAI
         end
       end
 
-      # Kopie stanu według tensorów parametrów.
+      # Widoki stanu (np. AdamParamState) według tensorów parametrów; zmiana pola zmienia stan C++.
       def state
         handle
         @lists.flatten.each_with_object({}.compare_by_identity) do |param, states|
-          snapshot = invoke(:state, param)
-          states[param] = OptimizerParamState.new(snapshot) if snapshot
+          view = invoke(:state, param)
+          states[param] = OptimizerParamState.wrap(view) if view
         end
       end
 
@@ -188,20 +247,27 @@ module RbTorchAI
         self
       end
 
-      # Zapisuje stan optymalizatora.
-      def save(path)
-        invoke(:save, path)
+      # Zapisuje stan optymalizatora do Serialize::OutputArchive albo pliku.
+      def save(target)
+        invoke(:save, target)
       end
 
-      # Odtwarza stan dla zgodnych grup parametrów.
-      def load(path)
-        invoke(:load, path)
+      # Odtwarza stan z Serialize::InputArchive albo pliku dla zgodnych grup parametrów.
+      def load(target)
+        invoke(:load, target)
       end
 
       private
 
+      def algorithm
+        found = self.class.ancestors.find { |klass| klass.name&.start_with?('RbTorchAI::Optim::') && ALGORITHMS.include?(klass.name.split('::').last.to_sym) }
+        raise NotImplementedError, 'use a concrete optimizer (SGD, Adam, ...)' unless found
+
+        found.name.split('::').last
+      end
+
       def group_options(index)
-        OptimizerOptions.new(invoke(:options, index))
+        OptimizerParamState.wrap(invoke(:options, index))
       end
 
       def replace_options(index, options)
@@ -217,70 +283,58 @@ module RbTorchAI
       end
     end
 
-    # Stochastyczny spadek gradientu.
-    class SGD < Optimizer
-      # Wymaga współczynnika uczenia lr. Opcjonalnie stosuje momentum i korektę Nesterova.
-      def initialize(params, lr:, momentum: 0, dampening: 0, weight_decay: 0, nesterov: false)
-        super(params, lr, momentum, dampening, weight_decay, nesterov)
+    require_relative 'optim_options'
+
+    # Algorytmy LibTorch. Konstruktor przyjmuje parametry (Array tensorów albo grup) oraz obiekt opcji
+    # (np. <tt>SGD.new(params, SGDOptions.new(0.1).momentum(0.9))</tt>), współczynnik lr albo słowa
+    # kluczowe pól opcji (<tt>SGD.new(params, lr: 0.1, momentum: 0.9)</tt>). Wartości domyślne pochodzą z C++.
+    %i[SGD Adam AdamW Adagrad RMSprop LBFGS].each do |name|
+      options = const_get(:"#{name}Options")
+      klass = Class.new(Optimizer) do
+        define_method(:initialize) do |params, value = nil, **fields|
+          super(params, Optimizer.options_for(options, value, fields))
+        end
       end
+      const_set(name, klass)
     end
 
-    # Adaptacyjna optymalizacja Adam.
-    class Adam < Optimizer
-      # Konfiguruje średnie ruchome przez parę współczynników betas.
-      def initialize(params, lr: 0.001, betas: [0.9, 0.999], eps: 1e-8, weight_decay: 0, amsgrad: false)
-        super(params, lr, betas, eps, weight_decay, amsgrad)
-      end
-    end
-
-    # Adam z oddzielnym zanikiem wag.
-    class AdamW < Adam
-      # Przyjmuje opcje Adam i niezależny współczynnik zaniku wag.
-      def initialize(params, weight_decay: 0.01, **options)
-        super
-      end
-    end
-
-    # Adagrad z akumulacją kwadratów gradientów.
-    class Adagrad < Optimizer
-      # Ustawia początkową wartość akumulatora i tempo spadku współczynnika uczenia.
-      def initialize(params, lr: 0.01, lr_decay: 0, weight_decay: 0, initial_accumulator_value: 0, eps: 1e-10)
-        super(params, lr, lr_decay, weight_decay, initial_accumulator_value, eps)
-      end
-    end
-
-    # RMSprop z opcjonalnym centrowaniem.
-    class RMSprop < Optimizer
-      # Ustawia wygładzanie alpha, momentum i centrowanie.
-      def initialize(params, lr: 0.01, alpha: 0.99, eps: 1e-8, weight_decay: 0, momentum: 0, centered: false)
-        super(params, lr, alpha, eps, weight_decay, momentum, centered)
-      end
-    end
-
-    # L-BFGS. Wywołanie step wymaga bloku.
-    class LBFGS < Optimizer
-      # Przyjmuje jedną grupę parametrów i rozmiar historii przybliżenia hesjanu.
-      def initialize(params, lr: 1, max_iter: 20, max_eval: nil, tolerance_grad: 1e-7,
-                     tolerance_change: 1e-9, history_size: 100, line_search_fn: nil)
-        super(params, lr, max_iter, max_eval, tolerance_grad, tolerance_change, history_size, line_search_fn)
-      end
-    end
-
-    # Interfejs harmonogramu współczynnika uczenia.
+    # Interfejs harmonogramu współczynnika uczenia (torch::optim::LRScheduler).
+    # Podklasa Ruby definiuje get_lrs zwracające Array współczynników dla każdej grupy.
     class LRScheduler
       include TrainingResource
 
-      # Przesuwa harmonogram o jeden krok.
+      # Przyjmuje optymalizator, którego współczynniki zmienia step.
+      def initialize(optimizer)
+        @handle = TrainingHandle.build(:LRScheduler, [optimizer.send(:handle)])
+      end
+
+      # Przesuwa harmonogram o jeden krok i ustawia współczynniki z get_lrs.
       def step
-        invoke(:schedule)
+        invoke(:schedule, self)
+      end
+
+      protected
+
+      # Współczynniki uczenia dla każdej grupy (wywołuje LRScheduler#step).
+      def get_lrs # rubocop:disable Naming/AccessorMethodName
+        raise NotImplementedError, "#{self.class} must define get_lrs"
+      end
+
+      # Bieżące współczynniki grup optymalizatora.
+      def get_current_lrs # rubocop:disable Naming/AccessorMethodName
+        invoke(:get_current_lrs)
+      end
+
+      # Liczba wykonanych kroków (step_count_ C++).
+      def step_count
+        invoke(:step_count)
       end
     end
 
     # Mnoży współczynnik uczenia przez gamma co step_size kroków.
     class StepLR < LRScheduler
       # Przyjmuje optymalizator, długość okresu i mnożnik.
-      def initialize(optimizer, step_size, gamma = 0.1)
-        super()
+      def initialize(optimizer, step_size, gamma = 0.1) # rubocop:disable Lint/MissingSuper
         @handle = TrainingHandle.build(:StepLR, [optimizer.send(:handle), step_size, gamma])
       end
     end
@@ -288,9 +342,8 @@ module RbTorchAI
     # Zmniejsza współczynnik uczenia po zatrzymaniu poprawy metryki.
     class ReduceLROnPlateauScheduler < LRScheduler
       # Wybiera poprawę w kierunku :min albo :max oraz próg :rel albo :abs.
-      def initialize(optimizer, mode: :min, factor: 0.1, patience: 10, threshold: 1e-4,
+      def initialize(optimizer, mode: :min, factor: 0.1, patience: 10, threshold: 1e-4, # rubocop:disable Lint/MissingSuper
                      threshold_mode: :rel, cooldown: 0, min_lr: [], eps: 1e-8, verbose: false)
-        super()
         @handle = TrainingHandle.build(:Plateau, [optimizer.send(:handle), mode, factor, patience, threshold,
                                                   threshold_mode, cooldown, min_lr, eps, verbose])
       end
@@ -299,6 +352,39 @@ module RbTorchAI
       def step(metric)
         invoke(:schedule, metric)
       end
+    end
+
+    # serialize(archive, optimizer) zapisuje lub wczytuje optymalizator. serialize(archive, key, value)
+    # zapisuje do OutputArchive Integer (int64_t), <tt>[:int64_list, Array]</tt> (std::vector<int64_t>) albo
+    # <tt>[:buffers, Array<Tensor>]</tt>; dla InputArchive trzeci argument to typ (Integer, :int64_list,
+    # :buffers), a wynikiem jest odczytana wartość.
+    def self.serialize(archive, key, value = nil)
+      if key.is_a?(Optimizer)
+        archive.is_a?(Serialize::OutputArchive) ? key.save(archive) : key.load(archive)
+        return
+      end
+      kind, value = serialize_kind(archive, value)
+      TrainingHandle.serialize(archive, key, kind, value)
+    end
+
+    def self.serialize_kind(archive, value)
+      return [value == Integer ? :int64 : value, nil] if archive.is_a?(Serialize::InputArchive)
+      return [:int64, value] if value.is_a?(Integer)
+
+      value
+    end
+    private_class_method :serialize_kind
+
+    # std::deque → c10::List (deque_to_list); elementy to tensory.
+    def self.deque_to_list(values)
+      list = C10::List.new(C10::TensorType.get)
+      values.each { |value| list.push_back(value) }
+      list
+    end
+
+    # c10::List → Array zachowujący kolejność (list_to_deque).
+    def self.list_to_deque(list)
+      list.vec
     end
   end
 end

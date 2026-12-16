@@ -4,9 +4,18 @@
 #include <torch/data/samplers.h>
 #include <torch/data/datasets/mnist.h>
 #include <torch/data/transforms/tensor.h>
+#include <torch/data/transforms/stack.h>
+#include <torch/data/datasets/tensor.h>
 #include <torch/serialize/archive.h>
 #include <ruby.h>
+#include <deque>
 #include "bridge.hpp"
+#include "optim_fields.inc"
+
+namespace rbtorch {
+torch::serialize::OutputArchive* output_archive(VALUE value);
+torch::serialize::InputArchive* input_archive(VALUE value);
+}
 
 namespace rbtorch::training {
 using namespace torch::optim;
@@ -18,7 +27,21 @@ using Group = OptimizerParamGroup;
 using Options = OptimizerOptions;
 using State = OptimizerParamState;
 using at::Tensor;
+using torch::data::datasets::TensorDataset;
 static VALUE klass;
+
+// LRScheduler whose get_lrs is a Ruby method. The Ruby owner is passed on every step, so no
+// VALUE is kept between calls (GC compaction may move it).
+struct RubyScheduler : LRScheduler {
+    VALUE self = Qnil;
+    explicit RubyScheduler(Optimizer& optimizer) : LRScheduler(optimizer) {}
+    std::vector<double> get_lrs() override {
+        auto call = [&] { return rb_funcall(self, rb_intern("get_lrs"), 0); };
+        return functional::Read<std::vector<double>>::get(protect(call));
+    }
+    std::vector<double> current() const { return get_current_lrs(); }
+    unsigned count() const { return step_count_; }
+};
 
 struct Handle {
     std::shared_ptr<Optimizer> opt;
@@ -30,8 +53,12 @@ struct Handle {
     std::unique_ptr<Normalize> normalize;
     std::unique_ptr<State> state;
     std::unique_ptr<Options> copy;
+    std::unique_ptr<RubyScheduler> custom;
+    std::unique_ptr<TensorDataset> tensors;
     // Resolve the group on every access. Adding a group may reallocate the vector.
     std::optional<size_t> group;
+    // View of Optimizer::state()[key]; resolved on every access.
+    std::optional<void*> state_key;
     bool busy = false;
     size_t scheduled_groups = 0;
 
@@ -39,6 +66,16 @@ struct Handle {
         if (copy) return *copy;
         TORCH_CHECK(opt, "Missing optimizer");
         return group ? opt->param_groups().at(*group).options() : opt->defaults();
+    }
+
+    bool is_state() const { return state || state_key; }
+
+    State& param_state() {
+        if (state) return *state;
+        TORCH_CHECK(opt && state_key, "Missing parameter state");
+        auto it = opt->state().find(*state_key);
+        TORCH_CHECK(it != opt->state().end() && it->second, "Parameter state was removed");
+        return *it->second;
     }
 };
 
@@ -97,8 +134,116 @@ std::vector<Tensor> parameters(Args a) {
     return result;
 }
 
+// Ruby <-> C++ values of the TORCH_ARG fields (types from decltype of the getter).
+VALUE out(double v) { return DBL2NUM(v); }
+VALUE out(bool v) { return v ? Qtrue : Qfalse; }
+VALUE out(int64_t v) { return LL2NUM(v); }
+VALUE out(const Tensor& v) { return v.defined() ? wrap_tensor(v) : Qnil; }
+VALUE out(const std::string& v) { return rb_utf8_str_new(v.data(), static_cast<long>(v.size())); }
+template<class T> VALUE out(const std::vector<T>& v);
+template<class T> VALUE out(const std::deque<T>& v);
+template<class T> VALUE out(const std::optional<T>& v) { return v ? out(*v) : Qnil; }
+VALUE out(const std::tuple<double, double>& v) { return rb_assoc_new(out(std::get<0>(v)), out(std::get<1>(v))); }
+template<class C> VALUE out_list(const C& values) {
+    auto result = rb_ary_new();
+    for (const auto& v : values) rb_ary_push(result, out(v));
+    return result;
+}
+template<class T> VALUE out(const std::vector<T>& v) { return out_list(v); }
+template<class T> VALUE out(const std::deque<T>& v) { return out_list(v); }
+
+template<class T> struct In {
+    static T get(VALUE v) { return functional::Read<T>::get(v); }
+};
+template<class T> struct In<std::optional<T>> {
+    static std::optional<T> get(VALUE v) {
+        if (NIL_P(v)) return std::nullopt;
+        return In<T>::get(v);
+    }
+};
+template<> struct In<std::tuple<double, double>> {
+    static std::tuple<double, double> get(VALUE v) {
+        Args a(v);
+        TORCH_CHECK(a.size() == 2, "Expected two betas");
+        return {a.number(0), a.number(1)};
+    }
+};
+template<class T> struct In<std::deque<T>> {
+    static std::deque<T> get(VALUE v) {
+        auto list = functional::Read<std::vector<T>>::get(v);
+        return {list.begin(), list.end()};
+    }
+};
+
+template<class K, class Base, class F>
+bool with(Base* p, F&& f) {
+    if constexpr (std::is_base_of_v<Base, K>) {
+        if (auto* typed = p ? dynamic_cast<K*>(p) : nullptr) {
+            f(*typed);
+            return true;
+        }
+    }
+    return false;
+}
+
+// Name of the concrete C++ class behind an options or state handle.
+const char* kind_of(Handle& h) {
+    const char* result = nullptr;
+    Options* Options_ptr = h.is_state() ? nullptr : &h.options();
+    State* State_ptr = h.is_state() ? &h.param_state() : nullptr;
+#define RBTORCH_KIND(K, B, A, D) if (!result) with<K>(B##_ptr, [&](K&) { result = #K; });
+    RBTORCH_OPTIM_CLASSES(RBTORCH_KIND)
+#undef RBTORCH_KIND
+    return result ? result : (State_ptr ? "OptimizerParamState" : "OptimizerOptions");
+}
+
+// a[0] = field name, a[1] = optional new value. Returns the (new) value of the field.
+VALUE field(Handle& h, Args a) {
+    auto name = string_arg(a[0]);
+    Options* Options_ptr = h.is_state() ? nullptr : &h.options();
+    State* State_ptr = h.is_state() ? &h.param_state() : nullptr;
+    VALUE result = Qundef;
+#define RBTORCH_FIELD(K, B, N) \
+    if (result == Qundef && name == #N) with<K>(B##_ptr, [&](K& o) { \
+        if (a.size() > 1) o.N(In<std::decay_t<decltype(o.N())>>::get(a[1])); \
+        auto read = [&] { return out(o.N()); }; \
+        result = protect(read); \
+    });
+    RBTORCH_OPTIM_FIELDS(RBTORCH_FIELD)
+#undef RBTORCH_FIELD
+    if (result == Qundef) throw Mismatch{};
+    return result;
+}
+
+template<class K, int D>
+void make_typed(Handle& h, Args a, std::true_type) {
+    if constexpr (D) {
+        if (a.size() == 0 || NIL_P(a[0])) {
+            h.copy = std::make_unique<K>();
+            return;
+        }
+    }
+    TORCH_CHECK(a.size() > 0 && !NIL_P(a[0]), "lr is required");
+    h.copy = std::make_unique<K>(a.number(0));
+}
+
+template<class K, int D>
+void make_typed(Handle& h, Args, std::false_type) {
+    h.state = std::make_unique<K>();
+}
+
+bool make_typed(Handle& h, const std::string& kind, Args a) {
+#define RBTORCH_MAKE(K, B, A, D) \
+    if (kind == #K) { make_typed<K, D>(h, a, std::is_base_of<Options, K>{}); return true; }
+    RBTORCH_OPTIM_CLASSES(RBTORCH_MAKE)
+#undef RBTORCH_MAKE
+    return false;
+}
+
 template<class T, class O>
-void build_optimizer(Handle& h, Args groups, O defaults) {
+void build_optimizer(Handle& h, Args groups, VALUE defaults) {
+    auto* typed = dynamic_cast<O*>(&get(defaults).options());
+    TORCH_CHECK(typed, "Incompatible optimizer options");
     std::vector<Group> list;
     for (long i = 0; i < groups.size(); ++i) {
         Args pair(groups[i]);
@@ -111,39 +256,25 @@ void build_optimizer(Handle& h, Args groups, O defaults) {
         list.push_back(group);
     }
     TORCH_CHECK(!list.empty(), "Empty parameter groups");
-    h.opt = std::make_shared<T>(list, defaults);
+    h.opt = std::make_shared<T>(list, *typed);
 }
 
-void make_optimizer(Handle& h, std::string kind, Args a) {
-    Args groups(a[0]);
-    double lr = a.number(1);
-    if (kind == "SGD")
-        build_optimizer<SGD>(h, groups, SGDOptions(lr).momentum(a.number(2))
-            .dampening(a.number(3)).weight_decay(a.number(4)).nesterov(boolean(a[5])));
-    else if (kind == "Adam" || kind == "AdamW") {
-        Args betas(a[2]);
-        TORCH_CHECK(betas.size() == 2, "Expected two betas");
-        auto configure = [&](auto options) {
-            options.betas(std::make_tuple(betas.number(0), betas.number(1)));
-            return options.eps(a.number(3)).weight_decay(a.number(4)).amsgrad(boolean(a[5]));
-        };
-        if (kind == "Adam") build_optimizer<Adam>(h, groups, configure(AdamOptions(lr)));
-        else build_optimizer<AdamW>(h, groups, configure(AdamWOptions(lr)));
-    } else if (kind == "Adagrad")
-        build_optimizer<Adagrad>(h, groups, AdagradOptions(lr).lr_decay(a.number(2))
-            .weight_decay(a.number(3)).initial_accumulator_value(a.number(4)).eps(a.number(5)));
-    else if (kind == "RMSprop")
-        build_optimizer<RMSprop>(h, groups, RMSpropOptions(lr).alpha(a.number(2)).eps(a.number(3))
-            .weight_decay(a.number(4)).momentum(a.number(5)).centered(boolean(a[6])));
-    else if (kind == "LBFGS") {
-        TORCH_CHECK(groups.size() == 1, "LBFGS requires one parameter group");
-        LBFGSOptions options(lr);
-        options.max_iter(a.count(2,true)).tolerance_grad(a.number(4))
-            .tolerance_change(a.number(5)).history_size(a.count(6,true));
-        if (!NIL_P(a[3])) options.max_eval(a.count(3,true));
-        if (!NIL_P(a[7])) options.line_search_fn(string_arg(a[7]));
-        build_optimizer<LBFGS>(h, groups, options);
-    } else throw Mismatch{};
+template<class K, class A>
+bool try_build(Handle& h, const std::string& kind, Args a, const char* name) {
+    if constexpr (std::is_base_of_v<Options, K>) {
+        if (kind == name) {
+            build_optimizer<A, K>(h, Args(a[0]), a[1]);
+            return true;
+        }
+    }
+    return false;
+}
+
+void make_optimizer(Handle& h, const std::string& kind, Args a) {
+#define RBTORCH_OPTIMIZER(K, B, A, D) if (try_build<K, A>(h, kind, a, #A)) return;
+    RBTORCH_OPTIM_CLASSES(RBTORCH_OPTIMIZER)
+#undef RBTORCH_OPTIMIZER
+    throw Mismatch{};
 }
 
 VALUE build(VALUE, VALUE tag, VALUE values) {
@@ -152,6 +283,7 @@ VALUE build(VALUE, VALUE tag, VALUE values) {
         auto kind = string_arg(tag);
         VALUE object = create();
         auto& h = get(object);
+        if (make_typed(h, kind, a)) return object;
         if (kind == "OptimizerOptions") h.copy = std::make_unique<Options>();
         else if (kind == "OptimizerParamState") h.state = std::make_unique<State>();
         else if (kind == "SequentialSampler") h.sampler = std::make_unique<SequentialSampler>(a.count(0));
@@ -173,7 +305,14 @@ VALUE build(VALUE, VALUE tag, VALUE values) {
             h.mnist = std::make_unique<MNIST>(string_arg(a[0]), mode == "train" ? MNIST::Mode::kTrain : MNIST::Mode::kTest);
         } else if (kind == "Normalize")
             h.normalize = std::make_unique<Normalize>(Args(a[0]).numbers<double>(), Args(a[1]).numbers<double>());
-        else if (kind == "StepLR" || kind == "Plateau") {
+        else if (kind == "TensorDataset") {
+            if (RB_TYPE_P(a[0], T_ARRAY)) h.tensors = std::make_unique<TensorDataset>(parameters(Args(a[0])));
+            else h.tensors = std::make_unique<TensorDataset>(as_tensor(a[0]));
+        } else if (kind == "LRScheduler") {
+            h.opt = get(a[0]).opt;
+            TORCH_CHECK(h.opt, "Expected optimizer");
+            h.custom = std::make_unique<RubyScheduler>(*h.opt);
+        } else if (kind == "StepLR" || kind == "Plateau") {
             h.opt = get(a[0]).opt;
             TORCH_CHECK(h.opt, "Expected optimizer");
             if (kind == "StepLR") {
@@ -196,18 +335,44 @@ VALUE build(VALUE, VALUE tag, VALUE values) {
     });
 }
 
+// target is a Serialize::OutputArchive/InputArchive or a file path.
 template<class T>
-VALUE archive(T& obj, bool save, VALUE path) {
-    auto filename = string_arg(path);
+VALUE archive(T& obj, bool save, VALUE target) {
     if (save) {
-        torch::serialize::OutputArchive out;
-        obj.save(out);
-        out.save_to(filename);
-    } else {
-        torch::serialize::InputArchive in;
-        in.load_from(filename);
-        obj.load(in);
+        if (auto* given = output_archive(target)) obj.save(*given);
+        else {
+            torch::serialize::OutputArchive file;
+            obj.save(file);
+            file.save_to(string_arg(target));
+        }
+    } else if (auto* given = input_archive(target)) obj.load(*given);
+    else {
+        torch::serialize::InputArchive file;
+        file.load_from(string_arg(target));
+        obj.load(file);
     }
+    return Qnil;
+}
+
+// Options and parameter state: serialize(archive) of the concrete C++ class.
+VALUE serialize_entry(Handle& h, bool save, VALUE target) {
+    if (save) {
+        auto* out = output_archive(target);
+        std::optional<torch::serialize::OutputArchive> file;
+        if (!out) out = &file.emplace();
+        if (h.is_state()) h.param_state().serialize(*out);
+        else h.options().serialize(*out);
+        if (file) file->save_to(string_arg(target));
+        return Qnil;
+    }
+    auto* in = input_archive(target);
+    std::optional<torch::serialize::InputArchive> file;
+    if (!in) {
+        in = &file.emplace();
+        in->load_from(string_arg(target));
+    }
+    if (h.is_state()) h.param_state().serialize(*in);
+    else h.options().serialize(*in);
     return Qnil;
 }
 
@@ -276,6 +441,12 @@ VALUE update(Handle& h, VALUE block) {
     return loss.defined() ? wrap_tensor(loss) : Qnil;
 }
 
+template<class T>
+VALUE protect_out(const T& value) {
+    auto make = [&] { return out(value); };
+    return protect(make);
+}
+
 VALUE invoke(VALUE self, VALUE operation, VALUE values) {
     return checked([&]() -> VALUE {
         auto& h = get(self);
@@ -289,24 +460,32 @@ VALUE invoke(VALUE self, VALUE operation, VALUE values) {
             if (op == "is_train") return h.mnist->is_train() ? Qtrue : Qfalse;
         }
         if (h.normalize && op == "call") return wrap_tensor((*h.normalize)(as_tensor(a[0])));
-        if (op == "deserialize") {
-            TORCH_CHECK(h.state || h.copy, "Load into a standalone copy");
-            torch::serialize::InputArchive in;
-            in.load_from(string_arg(a[0]));
-            if (h.state) h.state->serialize(in);
-            else h.options().serialize(in);
-            return Qnil;
+        if (h.tensors) {
+            if (op == "get") return wrap_tensor(h.tensors->get(a.count(0)).data);
+            if (op == "size") return SIZET2NUM(h.tensors->size().value());
+            if (op == "tensor") return wrap_tensor(h.tensors->tensor);
+            throw Mismatch{};
         }
-        if (op == "serialize") {
-            torch::serialize::OutputArchive out;
-            if (h.state) h.state->serialize(out);
-            else h.options().serialize(out);
-            out.save_to(string_arg(a[0]));
-            return Qnil;
+        if (h.custom) {
+            if (op == "schedule") {
+                h.custom->self = a[0];
+                struct Reset {
+                    RubyScheduler& s;
+                    ~Reset() { s.self = Qnil; }
+                } reset{*h.custom};
+                h.custom->step();
+                return Qnil;
+            }
+            if (op == "get_current_lrs") return protect_out(h.custom->current());
+            if (op == "step_count") return UINT2NUM(h.custom->count());
+            throw Mismatch{};
         }
+        if (op == "deserialize" || op == "serialize") return serialize_entry(h, op == "serialize", a[0]);
+        if (op == "kind") return rb_str_new_cstr(kind_of(h));
+        if (op == "field") return field(h, a);
         if (op == "clone") {
             auto result = create();
-            if (h.state) get(result).state = h.state->clone();
+            if (h.is_state()) get(result).state = h.param_state().clone();
             else get(result).copy = h.options().clone();
             return result;
         }
@@ -333,10 +512,13 @@ VALUE invoke(VALUE self, VALUE operation, VALUE values) {
             view.options();
             return result;
         } else if (op == "state") {
-            auto it = opt.state().find(as_tensor(a[0]).unsafeGetTensorImpl());
+            void* key = as_tensor(a[0]).unsafeGetTensorImpl();
+            auto it = opt.state().find(key);
             if (it == opt.state().end() || !it->second) return Qnil;
             auto result = create();
-            get(result).state = it->second->clone();
+            auto& view = get(result);
+            view.opt = h.opt;
+            view.state_key = key;
             return result;
         } else if (op == "load" || op == "save") {
             TORCH_CHECK(!h.busy, "Optimizer in use");
@@ -354,6 +536,69 @@ VALUE invoke(VALUE self, VALUE operation, VALUE values) {
         return Qnil;
     });
 }
+// torch::optim::serialize(archive, key, int64_t / std::vector<int64_t>) are not exported by
+// libtorch_cpu.so: copied from torch/csrc/api/src/optim/serialize.cpp of v2.8.0.
+void write_steps(torch::serialize::OutputArchive& archive, const std::string& key,
+                 const std::vector<int64_t>& steps) {
+    std::vector<Tensor> tensors;
+    tensors.reserve(steps.size());
+    for (const auto& step : steps) tensors.push_back(torch::tensor(static_cast<int64_t>(step)));
+    torch::optim::serialize(archive, key, tensors);
+}
+
+std::vector<int64_t> read_steps(torch::serialize::InputArchive& archive, const std::string& key) {
+    std::vector<int64_t> steps;
+    std::vector<Tensor> tensors;
+    torch::optim::serialize(archive, key, tensors);
+    for (const auto& step : tensors) steps.push_back(step.item<int64_t>());
+    return steps;
+}
+
+// serialize(archive, key, kind, value): kind is int64, int64_list or buffers.
+VALUE serialize_value(VALUE, VALUE target, VALUE key, VALUE kind, VALUE value) {
+    return checked([&]() -> VALUE {
+        auto name = string_arg(key), type = string_arg(kind);
+        if (auto* out = output_archive(target)) {
+            if (type == "int64") out->write(name, c10::IValue(integer(value)));
+            else if (type == "int64_list") write_steps(*out, name, functional::Read<std::vector<int64_t>>::get(value));
+            else if (type == "buffers")
+                torch::optim::serialize(*out, name, functional::Read<std::vector<Tensor>>::get(value));
+            else throw Mismatch{};
+            return Qnil;
+        }
+        auto* in = input_archive(target);
+        if (!in) throw Mismatch{};
+        if (type == "int64") {
+            c10::IValue ivalue;
+            in->read(name, ivalue);
+            return LL2NUM(ivalue.toInt());
+        }
+        if (type == "int64_list") return protect_out(read_steps(*in, name));
+        if (type == "buffers") {
+            std::vector<Tensor> buffers;
+            torch::optim::serialize(*in, name, buffers);
+            return protect_out(buffers);
+        }
+        throw Mismatch{};
+    });
+}
+
+// transforms::Stack: datas (and targets, or nil for TensorExample) are stacked along dim 0.
+VALUE stack(VALUE, VALUE datas, VALUE targets) {
+    return checked([&]() -> VALUE {
+        auto data = functional::Read<std::vector<Tensor>>::get(datas);
+        if (NIL_P(targets)) {
+            std::vector<torch::data::TensorExample> batch(data.begin(), data.end());
+            return wrap_tensor(torch::data::transforms::Stack<torch::data::TensorExample>().apply_batch(batch).data);
+        }
+        auto target = functional::Read<std::vector<Tensor>>::get(targets);
+        TORCH_CHECK(target.size() == data.size(), "Expected one target per example");
+        std::vector<torch::data::Example<>> batch;
+        for (size_t i = 0; i < data.size(); ++i) batch.emplace_back(data[i], target[i]);
+        auto result = torch::data::transforms::Stack<>().apply_batch(batch);
+        return rb_assoc_new(wrap_tensor(result.data), wrap_tensor(result.target));
+    });
+}
 } // namespace rbtorch::training
 
 extern "C" void register_training(VALUE mod) {
@@ -363,4 +608,6 @@ extern "C" void register_training(VALUE mod) {
     rb_undef_alloc_func(klass);
     rb_define_singleton_method(klass, "build", RUBY_METHOD_FUNC(build), 2);
     rb_define_method(klass, "invoke", RUBY_METHOD_FUNC(invoke), 2);
+    rb_define_singleton_method(klass, "serialize", RUBY_METHOD_FUNC(serialize_value), 4);
+    rb_define_singleton_method(klass, "stack", RUBY_METHOD_FUNC(stack), 2);
 }
