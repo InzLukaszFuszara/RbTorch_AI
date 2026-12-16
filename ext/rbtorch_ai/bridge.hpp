@@ -57,6 +57,8 @@ VALUE protect(F& callback) {
 namespace functional {
 
 template<class T> using Field = std::decay_t<T>;
+template<class T> struct is_std_function : std::false_type {};
+template<class R, class... A> struct is_std_function<std::function<R(A...)>> : std::true_type {};
 
 // Use the actual getter types from FuncOptions so LibTorch owns the defaults.
 template<class T>
@@ -121,6 +123,13 @@ struct Read<std::variant<Ts...>> {
     using Variant = std::variant<Ts...>;
     static Variant get(VALUE v) {
         using First = std::variant_alternative_t<0, Variant>;
+        if (!SYMBOL_P(v) && !RB_TYPE_P(v, T_STRING) && rb_respond_to(v, rb_intern("call"))) {
+            std::optional<Variant> result;
+            ([&] {
+                if constexpr (is_std_function<Ts>::value) { if (!result) result = Read<Ts>::get(v); }
+            }(), ...);
+            if (result) return *result;
+        }
         if constexpr (std::is_constructible_v<First, int64_t>) {
             if (!SYMBOL_P(v) && !RB_TYPE_P(v, T_STRING)) return Read<First>::get(v);
         }
@@ -156,20 +165,42 @@ struct Read<std::variant<Ts...>> {
     }
 };
 
-using Distance = std::function<at::Tensor(const at::Tensor&, const at::Tensor&)>;
-template<> struct Read<Distance> {
-    static Distance get(VALUE proc) {
-        if (!rb_obj_is_proc(proc)) throw Mismatch{};
-        return [proc](const at::Tensor& a, const at::Tensor& b) {
+// Ruby callables stored in C++ options stay reachable while any copy of the function lives.
+struct Callable {
+    VALUE proc;
+    explicit Callable(VALUE value) : proc(value) { rb_gc_register_address(&proc); }
+    ~Callable() { rb_gc_unregister_address(&proc); }
+    Callable(const Callable&) = delete;
+    Callable& operator=(const Callable&) = delete;
+};
+
+template<class... A>
+struct Read<std::function<at::Tensor(A...)>> {
+    static std::function<at::Tensor(A...)> get(VALUE proc) {
+        if (SYMBOL_P(proc) || !rb_respond_to(proc, rb_intern("call"))) throw Mismatch{};
+        auto holder = std::make_shared<Callable>(proc);
+        return [holder](A... inputs) {
             auto call = [&] {
-                VALUE x = wrap_tensor(a);
-                VALUE y = wrap_tensor(b);
-                return rb_funcall(proc, rb_intern("call"), 2, x, y);
+                VALUE values[] = {wrap_tensor(inputs)...};
+                return rb_funcallv(holder->proc, rb_intern("call"), sizeof...(A), values);
             };
             return argument(protect(call), c10::TensorType::get()).toTensor();
         };
     }
 };
+using Distance = std::function<at::Tensor(const at::Tensor&, const at::Tensor&)>;
+
+template<class A, class B>
+struct Read<std::pair<A, B>> {
+    static std::pair<A, B> get(VALUE v) {
+        if (!RB_TYPE_P(v, T_ARRAY) || RARRAY_LEN(v) != 2) throw Mismatch{};
+        return {Read<A>::get(rb_ary_entry(v, 0)), Read<B>::get(rb_ary_entry(v, 1))};
+    }
+};
+
+
+// Options objects of stage 1.6 (nn_options.cpp): the C++ value or nullptr for another type.
+void* options_payload(VALUE value, const std::type_info& type);
 
 struct Args {
     int argc;
@@ -206,6 +237,13 @@ struct Args {
                 std::string_view(key) != "running_var") throw Mismatch{};
         }
         return Read<T>::get(value);
+    }
+
+    // Options object of type O given at a position (functional calls with FuncOptions).
+    template<class O>
+    const O* options_object(int index) const {
+        if (index >= argc) return nullptr;
+        return static_cast<const O*>(options_payload(argv[index], typeid(O)));
     }
 
     void validate() const {

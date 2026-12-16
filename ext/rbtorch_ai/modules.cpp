@@ -56,8 +56,25 @@ VALUE output(const Ptr& ptr) {
     return result;
 }
 
+VALUE output(const nn::ASMoutput& result) {
+    VALUE values[] = {output(result.output), DBL2NUM(result.loss)};
+    auto make = [&] {
+        VALUE klass = rb_path2class("RbTorchAI::Nn::ASMoutput");
+        return rb_class_new_instance(2, values, klass);
+    };
+    return protect(make);
+}
+
 VALUE output(const std::string& str) {
     auto convert = [&] { return rb_utf8_str_new(str.data(), str.size()); };
+    return protect(convert);
+}
+
+template<class A, class B>
+VALUE output(const std::pair<A, B>& pair) {
+    VALUE a = output(pair.first);
+    VALUE b = output(pair.second);
+    auto convert = [&] { return rb_assoc_new(a, b); };
     return protect(convert);
 }
 
@@ -86,6 +103,10 @@ VALUE output(const torch::OrderedDict<std::string,T>& dict) {
     return hash;
 }
 
+VALUE output(const std::vector<Ptr>& list) {
+    return output<Ptr>(list);
+}
+
 Call arguments(int argc, VALUE* argv) {
     VALUE kwargs = argc && rb_keyword_given_p() ? argv[--argc] : Qnil;
     return Call{{argc, argv, kwargs, NIL_P(kwargs) ? 0 : RHASH_SIZE(kwargs)}};
@@ -93,9 +114,35 @@ Call arguments(int argc, VALUE* argv) {
 
 VALUE construct(int argc, VALUE* argv, VALUE klass) {
     return checked([&] {
+        auto spec = factories.at(klass);
+        if (argc == 1 && spec->from_options && !rb_keyword_given_p()) {
+            try {
+                return output(spec->from_options(argv[0]));
+            } catch (const Mismatch&) {
+            }
+        }
         auto args = arguments(argc, argv);
-        return output(factories.at(klass)->create(args));
+        return output(spec->create(args));
     });
+}
+
+VALUE module_options(VALUE self) {
+    return checked([&] {
+        auto ptr = get(self);
+        auto fn = bindings.at(typeid(*ptr)).options;
+        if (!fn) throw Mismatch{};
+        return fn(*ptr);
+    });
+}
+
+nn::AnyModule any_module(VALUE obj) {
+    if (NIL_P(obj)) return {};
+    auto ptr = get(obj);
+    if (auto encoder = std::dynamic_pointer_cast<nn::TransformerEncoderImpl>(ptr)) return nn::AnyModule(encoder);
+    if (auto decoder = std::dynamic_pointer_cast<nn::TransformerDecoderImpl>(ptr)) return nn::AnyModule(decoder);
+    auto it = bindings.find(typeid(*ptr));
+    if (it == bindings.end() || !it->second.erase) throw Mismatch{};
+    return it->second.erase(ptr);
 }
 
 VALUE forward(int argc, VALUE* argv, VALUE self) {
@@ -161,7 +208,11 @@ VALUE single_arg(VALUE self, VALUE value) {
     ID id = rb_frame_this_func();
     return checked([&]() -> VALUE {
         auto ptr = get(self);
-        if (id == rb_intern("save")) {
+        if (id == rb_intern("save") && output_archive(value)) {
+            ptr->save(*output_archive(value));
+        } else if (id == rb_intern("load") && input_archive(value)) {
+            ptr->load(*input_archive(value));
+        } else if (id == rb_intern("save")) {
             torch::serialize::OutputArchive archive;
             ptr->save(archive);
             archive.save_to(string_arg(value));
@@ -314,6 +365,11 @@ VALUE pretrained(int argc, VALUE* argv, VALUE) {
         using Options = std::conditional_t<bag, nn::EmbeddingBagFromPretrainedOptions,
                                           nn::EmbeddingFromPretrainedOptions>;
         Options opts;
+        if (auto given = args.options_object<Options>(1)) {
+            args.check(2);
+            using Embedding = std::conditional_t<bag, nn::EmbeddingBag, nn::Embedding>;
+            return output(Ptr(Embedding::from_pretrained(weights, *given).ptr()));
+        }
 #define SET(key) if (VALUE v = args.option(#key); v != Qundef) \
         opts.key(Read<Field<decltype(opts.key())>>::get(v))
         SET(freeze);
@@ -352,16 +408,172 @@ Ptr functional_layer(Call& args) {
     return std::make_shared<nn::FunctionalImpl>(std::move(fn));
 }
 
+nn::AnyModule erased(const Ptr& child) {
+    auto it = bindings.find(typeid(*child));
+    TORCH_CHECK(it != bindings.end() && it->second.erase, "Sequential expects single-input tensor layers");
+    return it->second.erase(child);
+}
+
+bool module_value(VALUE value) {
+    return rb_typeddata_is_kind_of(value, &module_type);
+}
+
+// Pairs [name, module] from a Hash, an Array of pairs or NamedAnyModule objects (#name, #module).
+std::vector<std::pair<std::string, Ptr>> named_modules(VALUE value) {
+    std::vector<std::pair<std::string, Ptr>> result;
+    if (RB_TYPE_P(value, T_HASH)) value = rb_funcall(value, rb_intern("to_a"), 0);
+    if (!RB_TYPE_P(value, T_ARRAY)) throw Mismatch{};
+    for (long i = 0; i < RARRAY_LEN(value); ++i) {
+        VALUE entry = rb_ary_entry(value, i);
+        if (!RB_TYPE_P(entry, T_ARRAY) && rb_respond_to(entry, rb_intern("module"))) {
+            auto pair = [&] {
+                return rb_assoc_new(rb_funcall(entry, rb_intern("name"), 0), rb_funcall(entry, rb_intern("module"), 0));
+            };
+            entry = protect(pair);
+        }
+        if (!RB_TYPE_P(entry, T_ARRAY) || RARRAY_LEN(entry) != 2) throw Mismatch{};
+        VALUE child = rb_ary_entry(entry, 1);
+        if (!module_value(child) && rb_respond_to(child, rb_intern("get"))) {
+            auto unwrap = [&] { return rb_funcall(child, rb_intern("get"), 0); };
+            child = protect(unwrap);
+        }
+        result.emplace_back(string_arg(rb_ary_entry(entry, 0)), get(child));
+    }
+    return result;
+}
+
 Ptr sequential(Call& args) {
     args.validate();
     auto seq = std::make_shared<nn::SequentialImpl>();
-    for (int i = 0; i < args.argc; ++i) {
-        auto child = get(args.argv[i]);
-        auto erase = bindings.at(typeid(*child)).erase;
-        TORCH_CHECK(erase, "Sequential expects single-input tensor layers");
-        seq->push_back(erase(child));
+    if (args.argc == 1 && !module_value(args.argv[0])) {
+        for (auto& [name, child] : named_modules(args.argv[0])) seq->push_back(name, erased(child));
+        return seq;
     }
+    for (int i = 0; i < args.argc; ++i) seq->push_back(erased(get(args.argv[i])));
     return seq;
+}
+
+Ptr module_list(Call& args) {
+    args.validate();
+    auto list = std::make_shared<nn::ModuleListImpl>();
+    for (int i = 0; i < args.argc; ++i) list->push_back(get(args.argv[i]));
+    return list;
+}
+
+Ptr module_dict(Call& args) {
+    args.validate();
+    if (args.argc > 1) throw Mismatch{};
+    if (!args.argc) return std::make_shared<nn::ModuleDictImpl>();
+    return std::make_shared<nn::ModuleDictImpl>(named_modules(args.argv[0]));
+}
+
+size_t position(VALUE index, size_t size, bool end = false) {
+    auto value = integer(index);
+    TORCH_CHECK(value >= 0 && static_cast<size_t>(value) < size + (end ? 1 : 0), "Index ", value, " is out of range");
+    return static_cast<size_t>(value);
+}
+
+// SequentialImpl and ModuleListImpl: push_back, insert, extend, size, at/ptr/[].
+VALUE container_call(int argc, VALUE* argv, VALUE self) {
+    ID id = rb_frame_this_func();
+    return checked([&]() -> VALUE {
+        auto ptr = get(self);
+        auto seq = std::dynamic_pointer_cast<nn::SequentialImpl>(ptr);
+        auto list = std::dynamic_pointer_cast<nn::ModuleListImpl>(ptr);
+        if (!seq && !list) throw Mismatch{};
+        size_t size = seq ? seq->size() : list->size();
+        if (id == rb_intern("size")) { rb_check_arity(argc, 0, 0); return SIZET2NUM(size); }
+        if (id == rb_intern("is_empty")) { rb_check_arity(argc, 0, 0); return size ? Qfalse : Qtrue; }
+        if (id == rb_intern("push_back")) {
+            rb_check_arity(argc, 1, seq ? 2 : 1);
+            if (argc == 2) seq->push_back(string_arg(argv[0]), erased(get(argv[1])));
+            else if (seq) seq->push_back(erased(get(argv[0])));
+            else list->push_back(get(argv[0]));
+            return self;
+        }
+        if (id == rb_intern("insert")) {
+            rb_check_arity(argc, 2, 2);
+            TORCH_CHECK(list, "insert is a ModuleList method");
+            list->insert(position(argv[0], size, true), get(argv[1]));
+            return self;
+        }
+        if (id == rb_intern("extend")) {
+            rb_check_arity(argc, 1, 1);
+            std::vector<Ptr> children;
+            if (module_value(argv[0])) children = get(argv[0])->children();
+            else {
+                if (!RB_TYPE_P(argv[0], T_ARRAY)) throw Mismatch{};
+                for (long i = 0; i < RARRAY_LEN(argv[0]); ++i) children.push_back(get(rb_ary_entry(argv[0], i)));
+            }
+            for (auto& child : children) {
+                if (seq) seq->push_back(erased(child));
+                else list->push_back(child);
+            }
+            return self;
+        }
+        rb_check_arity(argc, 1, 1);
+        auto index = position(argv[0], size);
+        return output(seq ? seq->ptr(index) : list->ptr(index));
+    });
+}
+
+// ModuleDictImpl: [] / at, contains, keys, values, items, pop, clear, update, size, empty.
+VALUE dict_call(int argc, VALUE* argv, VALUE self) {
+    ID id = rb_frame_this_func();
+    return checked([&]() -> VALUE {
+        auto dict = std::dynamic_pointer_cast<nn::ModuleDictImpl>(get(self));
+        if (!dict) throw Mismatch{};
+        auto none = [&] { rb_check_arity(argc, 0, 0); };
+        if (id == rb_intern("size")) { none(); return SIZET2NUM(dict->size()); }
+        if (id == rb_intern("empty")) { none(); return dict->empty() ? Qtrue : Qfalse; }
+        if (id == rb_intern("keys")) { none(); return output(dict->keys()); }
+        if (id == rb_intern("values")) { none(); return output(dict->values()); }
+        if (id == rb_intern("items")) { none(); return output(dict->items()); }
+        if (id == rb_intern("clear")) { none(); dict->clear(); return self; }
+        rb_check_arity(argc, 1, 1);
+        if (id == rb_intern("update")) {
+            if (module_value(argv[0])) {
+                auto other = std::dynamic_pointer_cast<nn::ModuleDictImpl>(get(argv[0]));
+                if (!other) throw Mismatch{};
+                dict->update(*other);
+            } else dict->update(named_modules(argv[0]));
+            return self;
+        }
+        auto key = string_arg(argv[0]);
+        if (id == rb_intern("contains")) return dict->contains(key) ? Qtrue : Qfalse;
+        if (id == rb_intern("pop")) return output(dict->pop(key));
+        return output((*dict)[key]);
+    });
+}
+
+// NormImplBase (BatchNorm and InstanceNorm 1d–3d).
+template<class... L>
+bool reset_stats(nn::Module& module) {
+    return ((dynamic_cast<L*>(&module) ? (dynamic_cast<L*>(&module)->reset_running_stats(), true) : false) || ...);
+}
+
+VALUE running_stats(VALUE self) {
+    return checked([&] {
+        auto ptr = get(self);
+        bool done = reset_stats<nn::BatchNorm1dImpl, nn::BatchNorm2dImpl, nn::BatchNorm3dImpl,
+                                nn::InstanceNorm1dImpl, nn::InstanceNorm2dImpl, nn::InstanceNorm3dImpl>(*ptr);
+        if (!done) throw Mismatch{};
+        return Qnil;
+    });
+}
+
+// AdaptiveLogSoftmaxWithLossImpl: log_prob, predict, _get_full_log_prob.
+VALUE adaptive_call(int argc, VALUE* argv, VALUE self) {
+    ID id = rb_frame_this_func();
+    bool full = id == rb_intern("_get_full_log_prob");
+    rb_check_arity(argc, full ? 2 : 1, full ? 2 : 1);
+    return checked([&] {
+        auto layer = std::dynamic_pointer_cast<nn::AdaptiveLogSoftmaxWithLossImpl>(get(self));
+        if (!layer) throw Mismatch{};
+        auto x = Read<Tensor>::get(argv[0]);
+        if (full) return output(layer->_get_full_log_prob(x, Read<Tensor>::get(argv[1])));
+        return output(id == rb_intern("predict") ? layer->predict(x) : layer->log_prob(x));
+    });
 }
 
 template<class T>
@@ -378,7 +590,12 @@ void register_specials(VALUE nn_mod) {
         if (args.argc) return std::make_shared<nn::Module>(string_arg(args.argv[0]));
         return std::make_shared<nn::Module>();
     }, nullptr, nullptr});
-    add_layer(typeid(nn::SequentialImpl), {"Sequential", sequential, single_input<nn::SequentialImpl>, nullptr});
+    add_layer(typeid(nn::SequentialImpl), {"Sequential", sequential, single_input<nn::SequentialImpl>,
+        [](nn::Module& m) { static_cast<nn::SequentialImpl&>(m).reset(); }});
+    add_layer(typeid(nn::ModuleListImpl), {"ModuleListImpl", module_list, nullptr,
+        [](nn::Module& m) { static_cast<nn::ModuleListImpl&>(m).reset(); }});
+    add_layer(typeid(nn::ModuleDictImpl), {"ModuleDictImpl", module_dict, nullptr,
+        [](nn::Module& m) { static_cast<nn::ModuleDictImpl&>(m).reset(); }});
     add_layer(typeid(nn::FunctionalImpl), {"FunctionalImpl", functional_layer, single_input<nn::FunctionalImpl>,
         [](nn::Module& m) { static_cast<nn::FunctionalImpl&>(m).reset(); }, nullptr,
         [](Ptr ptr) { return nn::AnyModule(std::static_pointer_cast<nn::FunctionalImpl>(ptr)); }});
@@ -390,6 +607,7 @@ void register_specials(VALUE nn_mod) {
         factories[klass] = &spec;
         rb_define_singleton_method(klass, "new", RUBY_METHOD_FUNC(construct), -1);
         if (spec.forward) rb_define_method(klass, "forward", RUBY_METHOD_FUNC(forward), -1);
+        if (spec.options) rb_define_method(klass, "options", RUBY_METHOD_FUNC(module_options), 0);
         if (spec.parameters) {
             auto method = type == typeid(nn::MultiheadAttentionImpl) ? "_reset_parameters" : "reset_parameters";
             rb_define_method(klass, method, RUBY_METHOD_FUNC(reset), 0);
@@ -408,6 +626,18 @@ void register_specials(VALUE nn_mod) {
     auto list = classes.at(typeid(nn::ParameterListImpl));
     for (auto key : {"append", "at", "[]"})
         rb_define_method(list, key, RUBY_METHOD_FUNC(parameter_item), -1);
+    for (auto type : {std::type_index(typeid(nn::SequentialImpl)), std::type_index(typeid(nn::ModuleListImpl))})
+        for (auto key : {"size", "is_empty", "push_back", "extend", "at", "ptr", "[]", "insert"})
+            rb_define_method(classes.at(type), key, RUBY_METHOD_FUNC(container_call), -1);
+    rb_undef_method(classes.at(typeid(nn::SequentialImpl)), "insert");
+    for (auto key : {"size", "empty", "keys", "values", "items", "clear", "update", "contains", "pop", "at", "[]"})
+        rb_define_method(classes.at(typeid(nn::ModuleDictImpl)), key, RUBY_METHOD_FUNC(dict_call), -1);
+    for (auto type : {std::type_index(typeid(nn::BatchNorm1dImpl)), std::type_index(typeid(nn::BatchNorm2dImpl)),
+                      std::type_index(typeid(nn::BatchNorm3dImpl)), std::type_index(typeid(nn::InstanceNorm1dImpl)),
+                      std::type_index(typeid(nn::InstanceNorm2dImpl)), std::type_index(typeid(nn::InstanceNorm3dImpl))})
+        rb_define_method(classes.at(type), "reset_running_stats", RUBY_METHOD_FUNC(running_stats), 0);
+    for (auto key : {"log_prob", "predict", "_get_full_log_prob"})
+        rb_define_method(classes.at(typeid(nn::AdaptiveLogSoftmaxWithLossImpl)), key, RUBY_METHOD_FUNC(adaptive_call), -1);
     auto transformer = classes.at(typeid(nn::TransformerImpl));
     rb_define_singleton_method(transformer, "generate_square_subsequent_mask", RUBY_METHOD_FUNC(subsequent_mask), 1);
     rb_define_singleton_method(classes.at(typeid(nn::EmbeddingImpl)), "from_pretrained", RUBY_METHOD_FUNC(pretrained<false>), -1);
@@ -423,7 +653,11 @@ void register_specials(VALUE nn_mod) {
     rb_define_method(packed_class, "to", RUBY_METHOD_FUNC(packed_to), 1);
 }
 
+void bind_options(VALUE mod);
+void bind_extras(VALUE mod);
+
 void init(VALUE mod) {
+    bind_options(mod);
     auto nn_mod = rb_define_module_under(mod, "Nn");
     base_class = rb_define_class_under(nn_mod, "Module", rb_cObject);
     cloneable = rb_define_class_under(nn_mod, "Cloneable", base_class);
@@ -445,6 +679,7 @@ void init(VALUE mod) {
     rb_define_method(base_class, "clone", RUBY_METHOD_FUNC(clone_module), -1);
     bind_layers();
     register_specials(nn_mod);
+    bind_extras(mod);
     rb_undef_method(rb_singleton_class(cloneable), "new");
 }
 } // namespace rbtorch::layers

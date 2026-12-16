@@ -7,7 +7,7 @@ class WindowsOptionalTest < Minitest::Test
   def test_msvc_optional_list
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.5.0'
+    gem 'rbtorch_ai', '= 1.6.0'
     require 'rbtorch_ai'
     box = RbTorchAI::C10::IValue.new([RbTorchAI.ones([]), nil, nil])
     assert box.is_optional_tensor_list
