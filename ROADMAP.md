@@ -34,7 +34,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.4 | ATen, Tensor, fabryki i operatory | 1.4.0 — 8819/8819 kandydatów, trwa weryfikacja semantyki |
 | 1.5 | Autograd i sterowanie wykonaniem | 1.5.0 — 431/431 ID, 54/54 zgodnych z C++ |
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | 1.6.0 — 2539/2539 ID, 316/316 zgodnych z C++ |
-| 1.7 | Optymalizatory, harmonogramy i dane | Plan |
+| 1.7 | Optymalizatory, harmonogramy i dane | 1.7.0 — 565/565 ID, 57/57 zgodnych z C++ |
 | 1.8 | TorchScript, serializacja i wymiana modeli | Plan |
 | 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | Plan |
 | 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | Cel 100% |
@@ -4920,10 +4920,42 @@ Porównania wykorzystują te same wagi, dane wejściowe i tryb wykonania.
 
 ### 1.7 — Trening i dane
 
-- [ ] Uzupełnić optymalizatory, grupy parametrów, opcje i stan, harmonogramy
+[Manifest 1.7](audit/training-implemented.tsv) przypisuje ścieżkę Ruby każdemu z 565 publicznych ID etapu
+(411 wiązań natywnych i 154 adaptery), a [lista otwartych](audit/training-open.tsv) jest pusta.
+Adaptery to potok danych w Ruby (zbiory, DataLoader, iteratory, przekształcenia z blokami),
+który zgodnie z zasadą 0.7 czyta partie w wątkach Ruby.
+
+- [x] Uzupełnić optymalizatory, grupy parametrów, opcje i stan, harmonogramy
   uczenia, zbiory danych, transformacje, samplery, iteratory i DataLoader.
-- [ ] Porównać kolejne kroki treningu, wznowienie z zapisu, kolejność próbek,
+  12 klas Options i ParamState jest natywnych ([generator](tools/optim_options.py), [opis pól](audit/optim-options.json)):
+  `new(lr = domyślne C++, **pola)`, getter, setter `pole(v)` zwracający self, `pole=`, `to_h`, `fields`, `clone`/`dup`,
+  `serialize(archiwum)`. `Optimizer#defaults`, opcje grup i `Optimizer#state` zwracają widoki obiektów C++
+  (`SGDOptions`, `AdamParamState`, ...), więc zmiana pola zmienia optymalizator jak referencja C++.
+  Optymalizatory przyjmują obiekt opcji, `lr` albo słowa kluczowe pól; domyślne wartości pochodzą z nagłówków
+  (np. `AdamW` ma `weight_decay` 0.01). `save`/`load` optymalizatorów, samplerów i ChunkDataset przyjmują archiwum
+  albo ścieżkę; `OutputArchive#<<` i `InputArchive#>>` działają dla nich jak `operator<<`/`operator>>`.
+  `Optim.serialize` zapisuje i czyta int64, listę int64 i bufory; funkcje dla int64 nie są eksportowane przez
+  libtorch_cpu.so i odtworzono je według serialize.cpp 2.8.0. `Optim.deque_to_list`/`list_to_deque` używają
+  `C10::List`. `LRScheduler` można dziedziczyć w Ruby: `get_lrs` wywołuje podklasa C++ (`get_current_lrs`,
+  `step_count`). Dane: natywne `TensorDataset` i `Transforms::Stack`, `TensorExample`, `Samplers::BatchSize`
+  (wynik `StreamSampler#next`) i `CustomBatchRequest`, `FullDataLoaderOptions` (wynik `DataLoaderBase#options`),
+  `ChunkDatasetOptions` z kontrolą wartości C++, `WorkerException`, `Data.make_data_loader`,
+  `Datasets.make_shared_dataset` i `Datasets.map`. ChunkDataset wymaga teraz `ChunkDatasetOptions` i działa jak C++:
+  `preloader_count` wątków Ruby, bufor `cache_size`, łączenie `cross_chunk_shuffle_count` porcji, `get_batch()` bez
+  argumentu, błąd wątku jako `WorkerException`. Jak w LibTorch 2.8.0 po `load` kolejne `reset` nie resetują czytnika
+  ani samplera porcji.
+- [x] Porównać kolejne kroki treningu, wznowienie z zapisu, kolejność próbek,
   ostatnią niepełną partię oraz zamykanie wątków po przerwaniu iteracji.
+  [Program C++](tools/training_reference.cpp) daje 57 przypadków ([wyniki](audit/training-reference.tsv)): wartości
+  domyślne i settery opcji, stany domyślne, 3 kroki treningu dla 8 konfiguracji (SGD z Nesterovem i tłumieniem,
+  Adam i AdamW z amsgrad, Adagrad, RMSprop centered, LBFGS z i bez strong_wolfe) ze stanem po krokach, wznowienie
+  z archiwum po 2 krokach, grupy parametrów, widok stanu, zero_grad, StepLR, ReduceLROnPlateau, harmonogram
+  użytkownika, archiwa opcji, stanu i buforów, błędy konstruktorów, samplery (losowy z wznowieniem, sekwencyjny,
+  rozproszone, strumieniowy), DataLoader z TensorDataset i Stack (drop_last, losowy, 2 wątki, dwie epoki),
+  ChunkDataset z jednym wątkiem i błędy opcji. Zgadza się 57/57 wyników przy tych samych ziarnach i danych.
+  Wznowienie LBFGS ze strong_wolfe kończy się w LibTorch 2.8.0 błędem „Cannot access storage of UndefinedTensorImpl”
+  (zapis stanu z niezdefiniowanym tensorem); Ruby zgłasza ten sam błąd. Zatrzymanie wątków ChunkDataset po
+  przerwaniu odczytu i `WorkerException` sprawdza test/training_api_test.rb.
 
 **Warunek odbioru** — przebieg treningu po wznowieniu zgadza się z referencją C++.
 Każdy wariant ładowania danych zwraca oczekiwane partie i zwalnia zasoby.

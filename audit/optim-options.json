@@ -1,0 +1,387 @@
+[
+ {
+  "name": "AdagradOptions",
+  "kind": "Options",
+  "algorithm": "Adagrad",
+  "fields": [
+   {
+    "name": "lr",
+    "type": "double",
+    "default": "1e-2"
+   },
+   {
+    "name": "lr_decay",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "weight_decay",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "initial_accumulator_value",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "eps",
+    "type": "double",
+    "default": "1e-10"
+   }
+  ],
+  "lr": "1e-2"
+ },
+ {
+  "name": "AdagradParamState",
+  "kind": "ParamState",
+  "algorithm": "Adagrad",
+  "fields": [
+   {
+    "name": "sum",
+    "type": "torch::Tensor",
+    "default": null
+   },
+   {
+    "name": "step",
+    "type": "int64_t",
+    "default": "0"
+   }
+  ]
+ },
+ {
+  "name": "AdamOptions",
+  "kind": "Options",
+  "algorithm": "Adam",
+  "fields": [
+   {
+    "name": "lr",
+    "type": "double",
+    "default": "1e-3"
+   },
+   {
+    "name": "betas",
+    "type": "betas_t",
+    "default": "std::make_tuple(0.9, 0.999)"
+   },
+   {
+    "name": "eps",
+    "type": "double",
+    "default": "1e-8"
+   },
+   {
+    "name": "weight_decay",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "amsgrad",
+    "type": "bool",
+    "default": "false"
+   }
+  ],
+  "lr": "1e-3"
+ },
+ {
+  "name": "AdamParamState",
+  "kind": "ParamState",
+  "algorithm": "Adam",
+  "fields": [
+   {
+    "name": "step",
+    "type": "int64_t",
+    "default": "0"
+   },
+   {
+    "name": "exp_avg",
+    "type": "torch::Tensor",
+    "default": null
+   },
+   {
+    "name": "exp_avg_sq",
+    "type": "torch::Tensor",
+    "default": null
+   },
+   {
+    "name": "max_exp_avg_sq",
+    "type": "torch::Tensor",
+    "default": "{}"
+   }
+  ]
+ },
+ {
+  "name": "AdamWOptions",
+  "kind": "Options",
+  "algorithm": "AdamW",
+  "fields": [
+   {
+    "name": "lr",
+    "type": "double",
+    "default": "1e-3"
+   },
+   {
+    "name": "betas",
+    "type": "betas_t",
+    "default": "std::make_tuple(0.9, 0.999)"
+   },
+   {
+    "name": "eps",
+    "type": "double",
+    "default": "1e-8"
+   },
+   {
+    "name": "weight_decay",
+    "type": "double",
+    "default": "1e-2"
+   },
+   {
+    "name": "amsgrad",
+    "type": "bool",
+    "default": "false"
+   }
+  ],
+  "lr": "1e-3"
+ },
+ {
+  "name": "AdamWParamState",
+  "kind": "ParamState",
+  "algorithm": "AdamW",
+  "fields": [
+   {
+    "name": "step",
+    "type": "int64_t",
+    "default": "0"
+   },
+   {
+    "name": "exp_avg",
+    "type": "torch::Tensor",
+    "default": null
+   },
+   {
+    "name": "exp_avg_sq",
+    "type": "torch::Tensor",
+    "default": null
+   },
+   {
+    "name": "max_exp_avg_sq",
+    "type": "torch::Tensor",
+    "default": "{}"
+   }
+  ]
+ },
+ {
+  "name": "LBFGSOptions",
+  "kind": "Options",
+  "algorithm": "LBFGS",
+  "fields": [
+   {
+    "name": "lr",
+    "type": "double",
+    "default": "1"
+   },
+   {
+    "name": "max_iter",
+    "type": "int64_t",
+    "default": "20"
+   },
+   {
+    "name": "max_eval",
+    "type": "std::optional<int64_t>",
+    "default": "std::nullopt"
+   },
+   {
+    "name": "tolerance_grad",
+    "type": "double",
+    "default": "1e-7"
+   },
+   {
+    "name": "tolerance_change",
+    "type": "double",
+    "default": "1e-9"
+   },
+   {
+    "name": "history_size",
+    "type": "int64_t",
+    "default": "100"
+   },
+   {
+    "name": "line_search_fn",
+    "type": "std::optional<std::string>",
+    "default": "std::nullopt"
+   }
+  ],
+  "lr": "1"
+ },
+ {
+  "name": "LBFGSParamState",
+  "kind": "ParamState",
+  "algorithm": "LBFGS",
+  "fields": [
+   {
+    "name": "func_evals",
+    "type": "int64_t",
+    "default": "0"
+   },
+   {
+    "name": "n_iter",
+    "type": "int64_t",
+    "default": "0"
+   },
+   {
+    "name": "t",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "prev_loss",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "d",
+    "type": "Tensor",
+    "default": "{}"
+   },
+   {
+    "name": "H_diag",
+    "type": "Tensor",
+    "default": "{}"
+   },
+   {
+    "name": "prev_flat_grad",
+    "type": "Tensor",
+    "default": "{}"
+   },
+   {
+    "name": "old_dirs",
+    "type": "std::deque<Tensor>",
+    "default": null
+   },
+   {
+    "name": "old_stps",
+    "type": "std::deque<Tensor>",
+    "default": null
+   },
+   {
+    "name": "ro",
+    "type": "std::deque<Tensor>",
+    "default": null
+   },
+   {
+    "name": "al",
+    "type": "std::optional<std::vector<Tensor>>",
+    "default": "std::nullopt"
+   }
+  ]
+ },
+ {
+  "name": "RMSpropOptions",
+  "kind": "Options",
+  "algorithm": "RMSprop",
+  "fields": [
+   {
+    "name": "lr",
+    "type": "double",
+    "default": "1e-2"
+   },
+   {
+    "name": "alpha",
+    "type": "double",
+    "default": "0.99"
+   },
+   {
+    "name": "eps",
+    "type": "double",
+    "default": "1e-8"
+   },
+   {
+    "name": "weight_decay",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "momentum",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "centered",
+    "type": "bool",
+    "default": "false"
+   }
+  ],
+  "lr": "1e-2"
+ },
+ {
+  "name": "RMSpropParamState",
+  "kind": "ParamState",
+  "algorithm": "RMSprop",
+  "fields": [
+   {
+    "name": "step",
+    "type": "int64_t",
+    "default": "0"
+   },
+   {
+    "name": "square_avg",
+    "type": "torch::Tensor",
+    "default": null
+   },
+   {
+    "name": "momentum_buffer",
+    "type": "torch::Tensor",
+    "default": "{}"
+   },
+   {
+    "name": "grad_avg",
+    "type": "torch::Tensor",
+    "default": "{}"
+   }
+  ]
+ },
+ {
+  "name": "SGDOptions",
+  "kind": "Options",
+  "algorithm": "SGD",
+  "fields": [
+   {
+    "name": "lr",
+    "type": "double",
+    "default": null
+   },
+   {
+    "name": "momentum",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "dampening",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "weight_decay",
+    "type": "double",
+    "default": "0"
+   },
+   {
+    "name": "nesterov",
+    "type": "bool",
+    "default": "false"
+   }
+  ],
+  "lr": null
+ },
+ {
+  "name": "SGDParamState",
+  "kind": "ParamState",
+  "algorithm": "SGD",
+  "fields": [
+   {
+    "name": "momentum_buffer",
+    "type": "torch::Tensor",
+    "default": null
+   }
+  ]
+ }
+]

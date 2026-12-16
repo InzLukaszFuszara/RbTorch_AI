@@ -85,7 +85,8 @@ class DataTest < Minitest::Test
   end
 
   def test_chunks
-    dataset = D::Datasets::ChunkDataset.new(Chunks.new, @sampler, S::SequentialSampler.new(0))
+    dataset = D::Datasets::ChunkDataset.new(Chunks.new, @sampler, S::SequentialSampler.new(0),
+                                            D::Datasets::ChunkDatasetOptions.new(1, 3))
     loader = D::StatefulDataLoader.new(dataset, 3)
     assert_equal [[1, 2, 3], [4]], batches(loader)
     assert_nil dataset.size

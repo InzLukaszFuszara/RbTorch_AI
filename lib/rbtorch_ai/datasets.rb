@@ -176,73 +176,261 @@ module RbTorchAI
         end
       end
 
-      # Synchroniczny odczyt fragmentów z dwoma samplerami.
-      class ChunkDataset < StatefulDataset
-        # Sampler ustalający kolejność fragmentów.
-        attr_reader :chunk_sampler
+      # Opcje ChunkDataset (datasets::ChunkDatasetOptions) ze sprawdzeniem wartości jak w C++.
+      class ChunkDatasetOptions
+        FIELDS = %i[preloader_count batch_size cache_size cross_chunk_shuffle_count].freeze
+        CHECKS = [
+          [->(o) { o.preloader_count.positive? },
+           'Preloader count is 0. At least one preloader needs to be specified.'],
+          [->(o) { o.batch_size.positive? }, 'Batch size is 0. A positive batch size needs to be specified.'],
+          [->(o) { o.cache_size.positive? }, 'Cache size is 0. A positive cache size needs to be specified.'],
+          [->(o) { o.cache_size >= o.batch_size },
+           'Cache size is less than batch size. Cache needs to be large enough to hold at least one batch.'],
+          [->(o) { o.cross_chunk_shuffle_count.positive? }, 'cross_chunk_shuffle_count needs to be greater than 0.']
+        ].freeze
+        private_constant :CHECKS
 
-        # Wybiera fragmenty i próbki osobnymi samplerami. Blok modyfikuje fragment przed losowaniem.
-        def initialize(reader, chunk_sampler, example_sampler, &preprocess)
+        # Liczba wątków wczytujących, rozmiar partii, pojemność bufora i liczba łączonych porcji.
+        def initialize(preloader_count, batch_size, cache_size = 2048, cross_chunk_shuffle_count = 1)
+          @preloader_count = preloader_count
+          @batch_size = batch_size
+          @cache_size = cache_size
+          @cross_chunk_shuffle_count = cross_chunk_shuffle_count
+          CHECKS.each { |check, message| raise ArgumentError, message unless check.call(self) }
+        end
+
+        FIELDS.each do |key|
+          # Getter bez argumentu; z argumentem ustawia pole i zwraca self.
+          define_method(key) do |*values|
+            return instance_variable_get("@#{key}") if values.empty?
+            raise ArgumentError unless values.size == 1
+
+            instance_variable_set("@#{key}", Integer(values.first))
+            self
+          end
+          define_method(:"#{key}=") { |value| instance_variable_set("@#{key}", Integer(value)) }
+        end
+
+        # Hash pól.
+        def to_h
+          FIELDS.to_h { |key| [key, public_send(key)] }
+        end
+      end
+
+      # Bufor partii ChunkDataset (detail::BatchDataBuffer): kolejka partii i wyjątków wątków
+      # wczytujących, ograniczona pojemnością cache_size przykładów.
+      class BatchDataBuffer
+        def initialize(batch_size, example_sampler, capacity)
+          @batch_size = batch_size
+          @examples = example_sampler
+          @capacity = capacity
+          @queue = []
+          @count = 0
+          @stopped = false
+          @lock = Mutex.new
+          @readable = ConditionVariable.new
+          @writable = ConditionVariable.new
+        end
+
+        # Czeka na pełną partię albo zatrzymanie; nil po końcu danych.
+        def get_batch # rubocop:disable Naming/AccessorMethodName
+          @lock.synchronize do
+            @readable.wait(@lock) until @count >= @batch_size || @stopped
+            return if @queue.empty?
+
+            batch = @queue.shift
+            raise WorkerException.new(batch), cause: batch if batch.is_a?(Exception)
+
+            @count -= batch.size
+            @writable.broadcast
+            batch
+          end
+        end
+
+        # Dodaje przykłady porcji (w kolejności samplera przykładów) albo wyjątek wątku.
+        def add_chunk_data(data)
+          @lock.synchronize do
+            @writable.wait(@lock) until @count < @capacity || @stopped
+            next if @stopped
+
+            data.is_a?(Exception) ? @queue << data : add_examples(data)
+            @readable.broadcast
+          end
+        end
+
+        # Budzi czytelników i piszących; kolejne dodania są pomijane.
+        def stop
+          @lock.synchronize do
+            @stopped = true
+            @readable.broadcast
+            @writable.broadcast
+          end
+        end
+
+        private
+
+        def add_examples(data)
+          @examples.reset(data.size)
+          remaining = data.size
+          last = @queue.last
+          remaining -= fill(data, last, [remaining, @batch_size - last.size].min) if open_batch?(last)
+          while remaining.positive?
+            @queue << (batch = [])
+            remaining -= fill(data, batch, [remaining, @batch_size].min)
+          end
+          @count += data.size
+        end
+
+        def open_batch?(batch)
+          batch.is_a?(Array) && batch.size < @batch_size
+        end
+
+        def fill(data, batch, count)
+          @examples.next(count).each do |index|
+            raise IndexError, 'Index out of range' unless index < data.size
+
+            batch << data[index]
+          end
+          count
+        end
+      end
+      private_constant :BatchDataBuffer
+
+      # Zbiór czytany porcjami (datasets::ChunkDataset) przez preloader_count wątków Ruby. Porcje z
+      # chunk_sampler.next(cross_chunk_shuffle_count) są łączone, przetwarzane blokiem i tasowane
+      # samplerem przykładów; bufor mieści cache_size przykładów. Jak w LibTorch 2.8.0 po load
+      # kolejne reset nie resetują czytnika ani samplera porcji. Przy jednym wątku kolejność
+      # przykładów jest taka jak w C++. Błąd wątku zgłasza get_batch jako WorkerException.
+      class ChunkDataset < StatefulDataset
+        # Sampler porcji i opcje.
+        attr_reader :chunk_sampler, :options
+
+        # Przyjmuje czytnik, sampler porcji, sampler przykładów, ChunkDatasetOptions i blok przetwarzania.
+        def initialize(reader, chunk_sampler, example_sampler, options, &preprocess)
           super()
           @reader = reader
           @chunk_sampler = chunk_sampler
           @examples = example_sampler
+          @options = options
           @preprocess = preprocess
-          @buffer = []
+          @index_lock = Mutex.new
+          @threads = []
         end
 
-        # Czyści bufor i zaczyna epokę lub wznawia zapisany odczyt.
+        # Zatrzymuje wątki, opcjonalnie resetuje czytnik i sampler porcji, uruchamia wątki wczytujące.
         def reset
-          @buffer.clear
-          unless @resume
+          stop_workers
+          unless @checkpoint
             @reader.reset
             chunk_sampler.reset(@reader.chunk_count)
           end
-          @resume = false
+          @buffer = BatchDataBuffer.new(options.batch_size, @examples, options.cache_size)
+          start_workers
         end
 
-        # Łączy próbki z kolejnych fragmentów.
-        def get_batch(size)
-          raise ArgumentError unless size.positive?
-
-          while @buffer.size < size
-            indices = chunk_sampler.next(1)
-            break unless indices
-
-            append_chunk(indices.first)
+        # Partia przykładów (Array) albo nil po końcu danych. Rozmiar musi być równy options.batch_size.
+        def get_batch(size = options.batch_size)
+          raise ArgumentError, 'Dataset needs to call reset() before calling get_batch().' unless @buffer
+          unless size == options.batch_size
+            raise ArgumentError, "The requested batch size does not match with the initialized batch size.\n " \
+                                 "The requested batch size is #{size}, while the dataset is created with batch size " \
+                                 "equal to #{options.batch_size}"
           end
-          @buffer.shift(size) unless @buffer.empty?
+
+          @buffer.get_batch
         end
 
-        # Zapisuje pozycję samplera fragmentów.
-        def save(path)
-          chunk_sampler.save(path)
+        # Zapisuje stan samplera porcji (Serialize::OutputArchive albo plik).
+        def save(target)
+          @index_lock.synchronize { chunk_sampler.save(target) }
         end
 
-        # Wznawia od następnego fragmentu.
-        def load(path)
-          chunk_sampler.load(path)
-          @resume = true
-          @buffer.clear
+        # Wczytuje stan samplera porcji; następny reset wznawia od zapisanej pozycji.
+        def load(target)
+          @index_lock.synchronize do
+            chunk_sampler.load(target)
+            @checkpoint = true
+          end
         end
 
-        # Zwalnia bufor i zamyka czytnik.
+        # Zatrzymuje wątki i zamyka czytnik.
         def close
-          @buffer.clear
+          stop_workers
           @reader.close
           super
         end
 
         private
 
-        def append_chunk(index)
-          data = @reader.read_chunk(index)
-          @preprocess&.call(data)
-          return if data.empty?
-
-          @examples.reset(data.size)
-          @buffer.concat(data.values_at(*@examples.next(data.size)))
+        def start_workers
+          @quit = false
+          @running = options.preloader_count
+          @threads = Array.new(options.preloader_count) { Thread.new { preload } }
         end
+
+        def stop_workers
+          @quit = true
+          @buffer&.stop
+          @threads.each(&:join)
+          @threads = []
+        end
+
+        def preload
+          until @quit
+            indices = @index_lock.synchronize { chunk_sampler.next(options.cross_chunk_shuffle_count) }
+            break unless indices
+
+            data = read(indices)
+            @buffer.add_chunk_data(data) unless data.is_a?(Array) && data.empty?
+          end
+        ensure
+          @buffer.stop if @index_lock.synchronize { (@running -= 1).zero? }
+        end
+
+        def read(indices)
+          data = indices.flat_map { |index| @reader.read_chunk(index).to_a }
+          @preprocess&.call(data)
+          data
+        rescue StandardError, NotImplementedError => e
+          e
+        end
+      end
+
+      # Zbiór przykładów z jednego tensora (datasets::TensorDataset): Array tensorów jest łączony
+      # przez torch::stack. get zwraca TensorExample z wierszem tensora.
+      class TensorDataset < Dataset
+        include TrainingResource
+
+        # Przyjmuje Tensor albo Array tensorów o tym samym kształcie.
+        def initialize(tensors)
+          super()
+          @handle = TrainingHandle.build(:TensorDataset, [tensors])
+        end
+
+        # Przykład o indeksie index.
+        def get(index)
+          TensorExample.new(invoke(:get, index))
+        end
+
+        # Liczba przykładów (rozmiar pierwszego wymiaru).
+        def size
+          invoke(:size)
+        end
+
+        # Tensor z danymi.
+        def tensor
+          invoke(:tensor)
+        end
+      end
+
+      # Tworzy zbiór klasy klass i opakowuje go w SharedBatchDataset (make_shared_dataset).
+      def self.make_shared_dataset(klass, ...)
+        SharedBatchDataset.new(klass.new(...))
+      end
+
+      # MapDataset zbioru i przekształcenia (datasets::map).
+      def self.map(dataset, transform)
+        MapDataset.new(dataset, transform)
       end
     end
   end

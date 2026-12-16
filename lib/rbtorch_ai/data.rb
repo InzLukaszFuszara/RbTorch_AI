@@ -6,8 +6,55 @@ require_relative 'loader'
 module RbTorchAI
   # Zbiory danych i przekształcenia frontendu C++.
   module Data
-    # Przykład wejściowy z opcjonalną etykietą.
+    # Przykład wejściowy z etykietą (torch::data::Example<Data, Target>).
     Example = Struct.new(:data, :target)
+
+    # Przykład bez etykiety (Example<Tensor, NoTarget>); #data odpowiada konwersji na Data&.
+    TensorExample = Struct.new(:data)
+
+    # Wyjątek wątku roboczego (torch::data::WorkerException). DataLoader przekazuje oryginalny wyjątek;
+    # ChunkDataset zgłasza WorkerException jak LibTorch, z oryginałem w original_exception i cause.
+    class WorkerException < StandardError
+      # Oryginalny wyjątek wątku.
+      attr_reader :original_exception
+
+      # Komunikat jak what() w C++.
+      def initialize(original)
+        @original_exception = original
+        super("Caught exception in DataLoader worker thread. Original message: #{original.message}")
+      end
+    end
+
+    # Tworzy DataLoader jak torch::data::make_data_loader. Z samplerem (klasa albo obiekt) lub bez niego
+    # dla zbioru bezstanowego (domyślnie RandomSampler o rozmiarze zbioru) tworzy StatelessDataLoader;
+    # dla Datasets::StatefulDataset tworzy StatefulDataLoader. options to DataLoaderOptions albo batch_size.
+    def self.make_data_loader(dataset, sampler = nil, options = nil)
+      unless options || sampler.nil? || sampler_like?(sampler)
+        options = sampler
+        sampler = nil
+      end
+      options ||= DataLoaderOptions.new
+      return StatefulDataLoader.new(dataset, options) if stateful?(dataset)
+
+      StatelessDataLoader.new(dataset, build_sampler(sampler || Samplers::RandomSampler, dataset), options)
+    end
+
+    def self.build_sampler(sampler, dataset)
+      return sampler unless sampler.is_a?(Class)
+
+      size = dataset.size or raise ArgumentError, 'Expected the dataset to be sized in order to construct the Sampler'
+      sampler.new(size)
+    end
+
+    def self.stateful?(dataset)
+      dataset = dataset.get if dataset.is_a?(Datasets::SharedBatchDataset)
+      dataset.is_a?(Datasets::StatefulDataset)
+    end
+
+    def self.sampler_like?(value)
+      value.is_a?(Samplers::Sampler) || (value.is_a?(Class) && value <= Samplers::Sampler)
+    end
+    private_class_method :sampler_like?, :stateful?, :build_sampler
 
     # Natywne strategie wyboru próbek.
     module Samplers
@@ -35,9 +82,60 @@ module RbTorchAI
           invoke(:save, path)
         end
 
-        # Wczytuje stan samplera.
-        def load(path)
-          invoke(:load, path)
+        # Wczytuje stan samplera z Serialize::InputArchive albo pliku.
+        def load(target)
+          invoke(:load, target)
+        end
+      end
+
+      # Żądanie partii o własnym rozmiarze (samplers::CustomBatchRequest). Podklasa definiuje size.
+      class CustomBatchRequest
+        # Liczba przykładów w żądaniu.
+        def size
+          raise NotImplementedError
+        end
+
+        # Zwalnia zasoby żądania (destruktor C++).
+        def close; end
+      end
+
+      # Rozmiar partii zwracany przez StreamSampler#next (samplers::BatchSize). Porównuje się z Integer
+      # i konwertuje przez to_i/to_int jak operator size_t.
+      class BatchSize < CustomBatchRequest
+        include Comparable
+
+        # Liczba przykładów.
+        attr_reader :size
+        alias to_i size
+        alias to_int size
+
+        # Przyjmuje nieujemną liczbę przykładów.
+        def initialize(size)
+          super()
+          raise ArgumentError, 'negative batch size' if size.negative?
+
+          @size = Integer(size)
+        end
+
+        # Porównanie z BatchSize albo Integer.
+        def <=>(other)
+          size <=> (other.is_a?(BatchSize) ? other.size : other)
+        end
+
+        # Równe rozmiary dają ten sam klucz Hash.
+        def hash
+          size.hash
+        end
+        alias eql? ==
+
+        # Tekst jak Integer.
+        def inspect
+          "#<BatchSize #{size}>"
+        end
+
+        # Pozwala na Integer == BatchSize i działania arytmetyczne.
+        def coerce(other)
+          [other, size]
         end
       end
 
@@ -98,11 +196,17 @@ module RbTorchAI
       class DistributedSequentialSampler < DistributedSampler
       end
 
-      # Zwraca liczebność kolejnej partii.
+      # Zwraca liczebność kolejnej partii (BatchSize).
       class StreamSampler < Sampler
         # Ustala liczbę próbek w epoce.
         def initialize(epoch_size) # rubocop:disable Lint/UselessMethodDefinition, Style/RedundantInitialize
           super
+        end
+
+        # BatchSize kolejnej partii albo nil po końcu epoki.
+        def next(batch_size)
+          size = super
+          size && BatchSize.new(size)
         end
       end
     end
@@ -137,8 +241,10 @@ module RbTorchAI
 
       # Przetwarza tylko dane wejściowe przykładu.
       class TensorTransform < Transform
-        # Zachowuje etykietę.
+        # Zachowuje etykietę (TensorExample pozostaje bez etykiety).
         def apply(example)
+          return TensorExample.new(call(example.data)) if example.is_a?(TensorExample)
+
           Example.new(call(example.data), example.target)
         end
 
@@ -161,6 +267,18 @@ module RbTorchAI
         # Odejmuje średnią i dzieli przez odchylenie standardowe.
         def call(tensor)
           invoke(:call, tensor)
+        end
+      end
+
+      # Łączy partię przykładów w jeden przykład (transforms::Stack) przez torch::stack w LibTorch.
+      # Partia Example daje Example z danymi i etykietami, partia TensorExample daje TensorExample.
+      class Stack < BatchTransform
+        # Zwraca złączony przykład.
+        def apply_batch(batch)
+          raise ArgumentError, 'empty batch' if batch.empty?
+          return TensorExample.new(TrainingHandle.stack(batch.map(&:data), nil)) if batch.first.is_a?(TensorExample)
+
+          Example.new(*TrainingHandle.stack(batch.map(&:data), batch.map(&:target)))
         end
       end
 

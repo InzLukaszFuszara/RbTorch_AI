@@ -52,6 +52,30 @@ module RbTorchAI
           instance_variable_set("@#{key}", values.first)
           self
         end
+        define_method(:"#{key}=") { |value| instance_variable_set("@#{key}", value) }
+      end
+    end
+
+    # Opcje po uzupełnieniu wartości domyślnych (FullDataLoaderOptions): max_jobs = 2 * workers,
+    # gdy nie podano limitu. Zwraca je DataLoaderBase#options; obiekt jest zamrożony.
+    class FullDataLoaderOptions
+      FIELDS = %i[batch_size workers max_jobs timeout enforce_ordering drop_last].freeze
+      attr_reader(*FIELDS)
+
+      # Kopiuje DataLoaderOptions.
+      def initialize(options)
+        @batch_size = options.batch_size
+        @workers = options.workers
+        @max_jobs = options.max_jobs || (2 * options.workers)
+        @timeout = options.timeout
+        @enforce_ordering = options.enforce_ordering
+        @drop_last = options.drop_last
+        freeze
+      end
+
+      # Hash pól.
+      def to_h
+        FIELDS.to_h { |key| [key, public_send(key)] }
       end
     end
 
@@ -156,9 +180,7 @@ module RbTorchAI
       # Zachowuje zbiór i niezmienną kopię opcji.
       def initialize(dataset, options)
         @dataset = dataset
-        @options = options.is_a?(Integer) ? DataLoaderOptions.new(options) : options.dup
-        @options.max_jobs(2 * @options.workers) unless @options.max_jobs
-        @options.freeze
+        @options = FullDataLoaderOptions.new(options.is_a?(Integer) ? DataLoaderOptions.new(options) : options)
         validate
       end
 
