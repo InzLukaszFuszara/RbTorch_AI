@@ -24,7 +24,7 @@ module RbTorchAI
 
       # Odpowiednik torch::jit::Module::save. Zapisuje do ścieżki albo strumienia z +write+.
       def save(target, extra_files: nil)
-        return _save(target, extra_files, false) if target.is_a?(String)
+        return _save(target, extra_files, false) if target.is_a?(::String)
 
         target.write(_save(nil, extra_files, true))
         nil
@@ -32,7 +32,7 @@ module RbTorchAI
 
       # Odpowiednik torch::jit::Module::_save_for_mobile.
       def _save_for_mobile(target, extra_files: nil, save_mobile_debug_info: false, use_flatbuffer: false)
-        to_string = !target.is_a?(String)
+        to_string = !target.is_a?(::String)
         data = _save_for_mobile_native(to_string ? nil : target, extra_files,
                                        save_mobile_debug_info, use_flatbuffer, to_string)
         target.write(data) if to_string
@@ -99,11 +99,128 @@ module RbTorchAI
     module Tracer
       # Odpowiednik torch::jit::tracer::trace. Blok dostaje tablicę wejść i zwraca wyniki;
       # wynik to para [TracingState, wyjścia].
-      def self.trace(inputs, var_name_lookup: nil, strict: true, force_outplace: false,
-                     self_module: nil, argument_names: [], &block)
+      # Opcje: var_name_lookup (Proc), strict (true), force_outplace (false), self_module, argument_names ([]).
+      def self.trace(inputs, **options, &block)
         raise ArgumentError, 'block required' unless block
 
-        _trace(inputs, block, var_name_lookup, strict, force_outplace, self_module, argument_names)
+        _trace(inputs, block, options[:var_name_lookup], options.fetch(:strict, true),
+               options.fetch(:force_outplace, false), options[:self_module], options.fetch(:argument_names, []))
+      end
+    end
+
+    # Odpowiednik torch::jit::TuplePacker: wkłada elementy krotki na stos (Jit.pack).
+    module TuplePacker
+      # Odpowiednik TuplePacker::execute(stack, tuple).
+      def self.execute(stack, tuple)
+        Jit.pack(stack, tuple.to_a)
+      end
+    end
+
+    # Odpowiednik torch::jit::SourceRangeHasher (std::hash dla SourceRange).
+    class SourceRangeHasher
+      # Odpowiednik SourceRangeHasher::operator().
+      def call(range)
+        Jit.source_range_hash(range)
+      end
+    end
+
+    # Odpowiednik torch::jit::ErrorReport#operator<<: dopisuje tekst do komunikatu.
+    class ErrorReport
+      # Zwraca kopię raportu z dopisaną wartością (Exception#exception).
+      def <<(other)
+        exception("#{message}#{other}")
+      end
+    end
+
+    # Odpowiednik torch::jit::slot_list_impl<Policy>: lista slotów modułu dla polityki
+    # (:parameters, :buffers, :attributes, :modules, :children lub ich wersji named_*).
+    class SlotList
+      include Enumerable
+
+      POLICIES = %i[parameters buffers attributes modules children named_parameters named_buffers
+                    named_attributes named_modules named_children].freeze
+
+      attr_reader :policy
+
+      # Odpowiednik konstruktora slot_list_impl(module, recurse, return_module).
+      def initialize(mod, policy = :parameters, recurse: true, return_module: false)
+        raise ArgumentError, "Unknown slot policy: #{policy}" unless POLICIES.include?(policy)
+
+        @module = mod
+        @policy = policy
+        @recurse = recurse
+        @return_module = return_module
+      end
+
+      # Odpowiednik slot_list_impl::size.
+      def size
+        items.size
+      end
+
+      # Odpowiednik slot_list_impl::begin.
+      def begin
+        SlotIterator.new(items, 0)
+      end
+
+      # Odpowiednik slot_list_impl::end.
+      def end
+        SlotIterator.new(items, items.size)
+      end
+
+      def each(&)
+        items.each(&)
+      end
+
+      private
+
+      def items
+        @items ||= begin
+          list = if %i[modules children named_modules named_children].include?(@policy)
+                   @module.public_send(@policy)
+                 else
+                   @module.public_send(@policy, @recurse)
+                 end
+          list = list.to_a
+          # modules() zawiera sam moduł; slot_list_impl bez return_module go pomija.
+          %i[modules named_modules].include?(@policy) && !@return_module ? list.drop(1) : list
+        end
+      end
+    end
+
+    # Odpowiednik torch::jit::slot_iterator_impl<Policy>.
+    class SlotIterator
+      attr_reader :position
+
+      # Odpowiednik konstruktora slot_iterator_impl (lista i pozycja).
+      def initialize(items, position = 0)
+        @items = items
+        @position = position
+      end
+
+      # Odpowiednik operator*.
+      def deref
+        raise IndexError, 'slot iterator at end' if @position >= @items.size
+
+        @items[@position]
+      end
+
+      # Odpowiednik operator->.
+      def get
+        deref
+      end
+
+      # Odpowiednik operator++ (przesuwa iterator i zwraca self).
+      def increment
+        @position += 1
+        self
+      end
+
+      def ==(other)
+        other.is_a?(SlotIterator) && other.position == @position
+      end
+
+      def !=(other)
+        !other.is_a?(SlotIterator) || other.position != @position
       end
     end
   end

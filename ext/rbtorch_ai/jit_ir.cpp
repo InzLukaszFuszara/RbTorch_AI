@@ -6,6 +6,15 @@
 #include <torch/csrc/jit/ir/graph_node_list.h>
 #include <torch/csrc/jit/frontend/schema_matching.h>
 #include "jit_common.hpp"
+#ifdef RBTORCH_PYTHON
+#include <torch/csrc/utils/object_ptr.h>
+namespace rbtorch::python {
+// python.cpp: Python references held by RbTorchAI::Python::PyObject handles, under the GIL.
+PyObject* new_reference(VALUE object);
+VALUE wrap_reference(PyObject* owned);
+VALUE locked(const std::function<VALUE()>& body);
+}  // namespace rbtorch::python
+#endif
 
 namespace rbtorch {
 namespace jit {
@@ -31,7 +40,7 @@ using AttrH = Owned<std::shared_ptr<tj::AttributeValue>>;
 VALUE graph_class, node_class, value_class, block_class, use_class, scope_class, callstack_class,
     info_class, list_class, iter_class, insert_class, current_scope_class, wrap_class, attr_class,
     scalar_attr_class, vector_attr_class, graph_attr_class, graphs_attr_class, profile_class,
-    profile_ivalue_class, attr_error_class;
+    profile_ivalue_class, attr_error_class, python_op_class;
 
 Node* step(Node* n, int dir) { return dir == tj::kNextDirection ? n->next() : n->prev(); }
 template <class T>
@@ -82,7 +91,8 @@ VALUE wrap_node(Node* n) {
     if (!n) return Qnil;
     revive(n);
     VALUE k = n->kind() == c10::prim::profile ? profile_class
-            : n->kind() == c10::prim::profile_ivalue ? profile_ivalue_class : node_class;
+            : n->kind() == c10::prim::profile_ivalue ? profile_ivalue_class
+            : n->kind() == c10::prim::PythonOp ? python_op_class : node_class;
     return NodeH::create(k, Ir<Node>{shared(n->owningGraph()), n});
 }
 VALUE wrap_value(Value* v) {
@@ -451,6 +461,7 @@ void define_graph() {
     JDEF(k, "insert_point", 0, 0, return wrap_node(graph(self)->insertPoint()););
     JDEF(k, "lint", 0, 0, graph(self)->lint(); return Qnil;);
     JDEF(k, "dump", 0, 0, graph(self)->dump(); return Qnil;);
+    JDEF(k, "to_s", 0, 0, { std::ostringstream out; out << *graph(self); return rstr(out.str()); });
     JDEF(k, "to_string", 0, 1, return rstr(graph(self)->toString(argc ? boolean(argv[0]) : true)););
     JDEF(k, "print", 0, 1, {
         std::ostringstream out;
@@ -633,6 +644,7 @@ void define_node() {
     JDEF(k, "set_attribute", 3, 3, set_attribute(node(self), kind_arg(argv[0]), symbol(argv[1]), argv[2]); return self;);
     JDEF(k, "print", 0, 5, return rstr(print_node(node(self), rb_ary_new_from_values(argc, argv))););
     JDEF(k, "dump", 0, 0, node(self)->dump(); return Qnil;);
+    JDEF(k, "to_s", 0, 0, { std::ostringstream out; out << *node(self); return rstr(out.str()); });
     JDEF(k, "wrap", 0, 0, {
         auto& h = NodeH::get(self);
         auto ref = WrapRef{h.graph, live(h)->wrap(), nullptr, nullptr};
@@ -709,6 +721,43 @@ void define_node() {
         auto& g = graph(argv[0]);
         return NodeH::create(profile_ivalue_class, Ir<Node>{g, profile_node<tj::ProfileIValueOp>(self)->allocNewInstance(g.get())});
     });
+}
+
+// PythonOp: only Python creates these nodes (prim::PythonOp, ConcretePythonOp in
+// libtorch_python); its virtual members are called through the node's own vtable.
+tj::PythonOp* python_op(VALUE self) {
+    Node* n = node(self);
+    TORCH_CHECK(n->kind() == c10::prim::PythonOp, "Expected a prim::PythonOp node");
+    return static_cast<tj::PythonOp*>(n);
+}
+void define_python_op() {
+    VALUE k = python_op_class;
+    JDEF(k, "name", 0, 0, return rstr(python_op(self)->name()););
+    JDEF(k, "write_scalars", 0, 0, { std::ostringstream out; python_op(self)->writeScalars(out); return rstr(out.str()); });
+    JDEF(k, "lint_python", 0, 0, python_op(self)->lint_python(); return Qnil;);
+    JDEF(k, "clone_from", 1, 1, python_op(self)->cloneFrom(node(argv[0])); return Qnil;);
+    JDEF(k, "alloc_new_instance", 1, 1, {
+        auto& g = graph(argv[0]);
+        return NodeH::create(python_op_class, Ir<Node>{g, python_op(self)->allocNewInstance(g.get())});
+    });
+#ifdef RBTORCH_PYTHON
+    JDEF(k, "autograd_function", 0, 0, {
+        return python::locked([&]() -> VALUE {
+            auto f = python_op(self)->autogradFunction();
+            return f ? python::wrap_reference(f->release()) : Qnil;
+        });
+    });
+    JDEF(graph_class, "create_python_op", 3, 3, {
+        auto& g = graph(self);
+        auto cconv = str(argv[1]);
+        return python::locked([&]() -> VALUE {
+            THPObjectPtr fn(python::new_reference(argv[0]));
+            ::pyobj_list scalars;
+            for (long i = 0; i < RARRAY_LEN(argv[2]); ++i) scalars.emplace_back(python::new_reference(rb_ary_entry(argv[2], i)));
+            return wrap_node(g->createPythonOp(std::move(fn), cconv, std::move(scalars)));
+        });
+    });
+#endif
 }
 
 void define_value() {
@@ -1114,17 +1163,19 @@ void register_ir(VALUE jit) {
     graphs_attr_class = define_class(jit, "GraphsAttr", attr_class);
     profile_class = define_class(jit, "ProfileOp", node_class);
     profile_ivalue_class = define_class(jit, "ProfileIValueOp", node_class);
+    python_op_class = define_class(jit, "PythonOp", node_class);
     attr_error_class = rb_define_class_under(jit, "IRAttributeError", rb_eStandardError);
     for (VALUE* k : {&graph_class, &node_class, &value_class, &block_class, &use_class, &scope_class, &callstack_class,
                      &info_class, &list_class, &iter_class, &insert_class, &current_scope_class, &wrap_class, &attr_class,
                      &scalar_attr_class, &vector_attr_class, &graph_attr_class, &graphs_attr_class, &profile_class,
-                     &profile_ivalue_class, &attr_error_class})
+                     &profile_ivalue_class, &attr_error_class, &python_op_class})
         rb_global_variable(k);
     rb_define_const(jit, "K_NEXT_DIRECTION", INT2NUM(tj::kNextDirection));
     rb_define_const(jit, "K_PREV_DIRECTION", INT2NUM(tj::kPrevDirection));
     define_graph();
     define_node();
     define_value();
+    define_python_op();
     define_block();
     define_lists();
     define_scopes();

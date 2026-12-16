@@ -593,6 +593,8 @@ void define_specs(VALUE jit) {
         return InfoH::create(info_class, InfoRef{std::make_shared<tj::ArgumentSpec>(SpecH::get(self)), i});
     });
 #define INFO(self) InfoH::get(self).spec->tensorAt(InfoH::get(self).i)
+    JDEF(info_class, "to_s", 0, 0, { std::ostringstream out; out << INFO(self); return rstr(out.str()); });
+    JDEF(spec_class, "to_s", 0, 0, { std::ostringstream out; out << SpecH::get(self); return rstr(out.str()); });
     JDEF(info_class, "defined", 0, 0, return flag(INFO(self).defined()););
     JDEF(info_class, "device", 0, 0, return wrap_device(INFO(self).device()););
     JDEF(info_class, "requires_grad", 0, 0, return flag(INFO(self).requires_grad()););
@@ -639,6 +641,7 @@ void define_specs(VALUE jit) {
     JDEF(complete_info_class, "sizes", 0, 0, return ints_value(CINFO(self).sizes()););
     JDEF(complete_info_class, "strides", 0, 0, return ints_value(CINFO(self).strides()););
     JDEF(complete_info_class, "to_type_ptr", 0, 0, return wrap_type(static_cast<c10::TypePtr>(CINFO(self))););
+    JDEF(complete_info_class, "to_type", 0, 0, return wrap_type(static_cast<c10::TypePtr>(CINFO(self))););
     JDEF(complete_info_class, "to_s", 0, 0, { std::ostringstream out; out << CINFO(self); return rstr(out.str()); });
     JSDEF(jit, "convert_optional", 1, 1, {
         std::optional<c10::ScalarType> t;

@@ -947,6 +947,23 @@ void define_sugared(VALUE jit) {
     JSDEF(jit, "to_values", 2, 2, return values_value(tj::toValues(*graph(argv[0]), named_values(argv[1]))););
     // Resolvers.
     JSDEF(jit, "native_resolver", 0, 0, return wrap_resolver(tj::nativeResolver()););
+    // NativeResolver: the resolver of nativeResolver() as a class; OwnedSourceRange keeps its own Source copy.
+    JSDEF(rb_path2class("RbTorchAI::Jit::NativeResolver"), "new", 0, 0, return ResolverH::create(self, tj::nativeResolver()););
+    JSDEF(rb_path2class("RbTorchAI::Jit::OwnedSourceRange"), "new", 1, 1, return RangeH::create(self, tj::OwnedSourceRange(range(argv[0]))););
+    JSDEF(jit, "get_pep604_union_members", 1, 1, return list(tj::get_pep604_union_members(tj::Expr(tree(argv[0]))), [](const tj::Expr& e) { return wrap_view(e); }););
+    JSDEF(jit, "_flatten_pep604_union", 1, 2, {
+        std::vector<tj::Expr> out;
+        tj::_flatten_pep604_union(tj::Expr(tree(argv[0])), &out);
+        VALUE result = argc > 1 && !NIL_P(argv[1]) ? argv[1] : array();
+        for (auto& e : out) push(result, wrap_view(e));
+        return result;
+    });
+    JSDEF(jit, "pep604union_to_union", 1, 1, return wrap_view(tj::pep604union_to_union(tj::Expr(tree(argv[0])))););
+    JDEF(range_class, "to_s", 0, 0, { std::ostringstream o; o << range(self); return rstr(o.str()); });
+    JDEF(tree_class, "close", 0, 0, return TreeH::close(self););
+    JDEF(source_class, "close", 0, 0, return SourceH::close(self););
+    JDEF(sugared_class, "close", 0, 0, return SugaredH::close(self););
+    JDEF(resolver_class, "close", 0, 0, return ResolverH::close(self););
     JSDEF(resolver_class, "new", 1, 1, return ResolverH::create(self, resolver(argv[0])););
     JDEF(resolver_class, "resolve_value", 3, 3, return with_callbacks([&] { return wrap_sugared(ResolverH::get(self)->resolveValue(str(argv[0]), fn(argv[1]), range(argv[2]))); }););
     JDEF(resolver_class, "resolve_type", 2, 2, return with_callbacks([&] { return wrap_type(ResolverH::get(self)->resolveType(str(argv[0]), range(argv[1]))); }););
@@ -1055,6 +1072,8 @@ void register_frontend(VALUE jit) {
     sugared_classes()["CastValue"] = define_class(jit, "CastValue", sugared_classes()["BuiltinFunction"]);
     sugared_classes()["LegacyTensorConstructor"] = define_class(jit, "LegacyTensorConstructor", sugared_classes()["SpecialFormValue"]);
     resolver_class = define_class(jit, "Resolver");
+    define_class(jit, "NativeResolver", resolver_class);
+    define_class(jit, "OwnedSourceRange", range_class);
     named_class = define_class(jit, "NamedValue");
     matched_class = define_class(jit, "MatchedSchema");
     type_parser_class = define_class(jit, "ScriptTypeParser");

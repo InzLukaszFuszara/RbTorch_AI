@@ -1153,9 +1153,12 @@ void define_unit() {
         std::shared_ptr<tj::Self> s = std::make_shared<tj::SimpleSelf>(class_type(argv[0]));
         return SelfH::create(self, s);
     });
-    JDEF(self_class, "get_class_type", 0, 0, return wrap_type(SelfH::get(self)->getClassType()););
-    JDEF(self_class, "make_sugared", 1, 1, return wrap_sugared(SelfH::get(self)->makeSugared(value(argv[0]))););
-    JDEF(self_class, "close", 0, 0, return SelfH::close(self););
+    VALUE base = rb_class_superclass(self_class);
+    JDEF(base, "get_class_type", 0, 0, return wrap_type(SelfH::get(self)->getClassType()););
+    JDEF(base, "make_sugared", 1, 1, return wrap_sugared(SelfH::get(self)->makeSugared(value(argv[0]))););
+    JDEF(base, "close", 0, 0, return SelfH::close(self););
+    JSDEF(rb_path2class("RbTorchAI::Jit"), "check_has_valid_set_get_state", 1, 1, return flag(tj::checkHasValidSetGetState(class_type(argv[0]))););
+    JSDEF(rb_path2class("RbTorchAI::Jit"), "ensure_c10_registerer_defined", 0, 0, tj::ensure_c10_registerer_defined(); return Qnil;);
 }
 }  // namespace
 
@@ -1172,7 +1175,7 @@ void register_api(VALUE jit) {
     unit_class = rb_path2class("RbTorchAI::C10::CompilationUnit");
     rb_define_const(jit, "CompilationUnit", unit_class);
     property_class = define_class(object_class, "Property");
-    self_class = define_class(jit, "SimpleSelf");
+    self_class = define_class(jit, "SimpleSelf", define_class(jit, "Self"));
     reader_class = define_class(jit, "ReadAdapter");
     vector_reader_class = define_class(jit, "VectorReader", reader_class);
     string_reader_class = define_class(jit, "StringViewReader", reader_class);
