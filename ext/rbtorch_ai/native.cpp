@@ -46,15 +46,18 @@ void register_library(VALUE);
 void register_dictionary(VALUE);
 void register_accelerators(VALUE, VALUE, VALUE);
 
+// A Ruby tensor wrapper. gvl::tensor_wrappers lists them for the callback registry, which
+// tells TensorImpls owned only by Ruby from those held by C++ (gvl.hpp).
 struct Handle {
-    explicit Handle(at::Tensor input) : value(std::move(input)) {}
+    explicit Handle(at::Tensor input) : value(std::move(input)) { gvl::add_tensor_wrapper(&value); }
+    Handle(const Handle&) = delete;
+    Handle& operator=(const Handle&) = delete;
+    ~Handle() { gvl::remove_tensor_wrapper(&value); }
     at::Tensor value;
-    std::vector<std::shared_ptr<VALUE>> hooks;
 };
 
-void mark(void* ptr) {
-    for (const auto& proc : static_cast<Handle*>(ptr)->hooks) rb_gc_mark(*proc);
-}
+// Marks hook Procs anchored on this tensor or its grad_fn.
+void mark(void* ptr) { gvl::mark_tensor(static_cast<Handle*>(ptr)->value); }
 
 void release(void* ptr) { delete static_cast<Handle*>(ptr); }
 

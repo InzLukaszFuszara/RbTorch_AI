@@ -171,8 +171,13 @@ VALUE call_proc(VALUE proc, std::initializer_list<VALUE> args) {
     auto call = [&] { return rb_proc_call(proc, rb_ary_new_from_values(static_cast<long>(list.size()), list.data())); };
     return protect(call);
 }
-std::function<at::TensorBase(const at::TensorBase&)> tensor_hook(VALUE proc) {
+// A tensor hook calling proc. With anchor the Proc is anchored on that tensor and its grad_fn,
+// so a Proc closing over the tensor is collected with it (gvl.hpp); out receives the Held.
+std::function<at::TensorBase(const at::TensorBase&)> tensor_hook(VALUE proc, const at::TensorBase* anchor = nullptr,
+                                                                 std::shared_ptr<gvl::Held>* out = nullptr) {
     auto held = std::make_shared<gvl::Held>(proc);
+    if (anchor && anchor->defined()) held->anchor(anchor, anchor->grad_fn());
+    if (out) *out = held;
     return [held](const at::TensorBase& grad) -> at::TensorBase {
         return gvl::callback([&]() -> at::TensorBase {
             VALUE result = call_proc(held->get(), {tensor_or_nil(grad)});

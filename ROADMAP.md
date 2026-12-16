@@ -4860,9 +4860,19 @@ forward_grad.h, saved_variable.h, hooków i anomaly_mode.h, profiler_kineto.h i 
   a destruktory C++ tylko kolejkują zwolnienie. Test sprawdza wątek Ruby działający podczas backward,
   4 wątki z hookami Ruby, przywrócenie trybów po wyjątku i brak wywołań usuniętych hooków.
   `RbTorchAI.tensor` zwraca teraz nowy tensor jak at::tensor, a nie widok bufora (różnica w błędach in-place).
-- [ ] Rozwiązać cykl Proc–tensor: Proc hooka, który zamyka tensor lub węzeł, na którym wisi, nie jest
-  zwalniany do `remove_hook`, bo rejestr obiektów Ruby jest korzeniem GC. Procy bez takiego cyklu
-  są zwalniane razem z grafem (test_graph_and_callbacks_released).
+- [x] Rozwiązać cykl Proc–tensor: Proc hooka, który zamyka tensor lub węzeł, na którym wisi, jest
+  zwalniany przez GC bez `remove_hook`. Rejestr callbacków nie jest już Hash-korzeniem, tylko obiektem
+  z własną funkcją mark (gvl.hpp). Proc zakotwiczony na TensorImpl i grad_fn (`Tensor#register_hook`,
+  `VariableHooks#_register_hook`) lub na węźle (`Node#add_pre_hook`, `#add_post_hook`,
+  `#add_tensor_pre_hook`, `#add_retains_grad_hook`) jest korzeniem tylko wtedy, gdy C++ trzyma kotwicę
+  poza obiektami Ruby. GC liczy referencje z obiektów Ruby i znanych krawędzi C++ (grad_fn, next_edges,
+  AccumulateGrad, baza widoku), więc zwalnia także cykl przez graf, np. blok zamykający wynik po backward.
+  Inaczej Proc oznaczają obiekty Ruby, które do kotwicy docierają, jak tp_traverse w PyTorch. Hook działa
+  dalej, dopóki graf trzyma tensor lub węzeł ([test](test/autograd_hook_cycle_test.rb), także pod GC.stress).
+  Ograniczenia: tensory zapisane w grafie przed backward (SavedVariable) i inni właściciele C++ liczą się
+  jako trzymanie przez C++, więc Proc zamykający taki graf żyje do backward, `remove_hook` lub zwolnienia
+  grafu; hooki pack/unpack zapisanych tensorów nie są zakotwiczone. Pełny GC przy hooku i grafie
+  3000 węzłów trwa ok. 11 ms zamiast 2,5 ms.
 
 **Warunek odbioru** — dla każdego wariantu zgadzają się gradienty, stan grafu i błędy.
 Po wyjątku przywracany jest poprzedni tryb, a usunięty hook nie jest wywoływany.

@@ -84,9 +84,8 @@ class AutogradEngineTest < Minitest::Test
     refute profiler.is_profiler_enabled_in_main_thread
   end
 
-  # Proc zamykający tensor, na którym wisi, tworzy cykl przez rejestr callbacków
-  # (rejestr jest korzeniem GC); remove_hook go przerywa. Procy bez takiego cyklu
-  # są zwalniane razem z grafem.
+  # Procy hooków są zwalniane razem z grafem, także po remove_hook. Procy zamykające
+  # własny tensor lub węzeł sprawdza autograd_hook_cycle_test.rb.
   def test_graph_and_callbacks_released
     base = callbacks
     20.times { build_graph(remove: false) }

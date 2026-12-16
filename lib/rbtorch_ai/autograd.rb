@@ -34,7 +34,9 @@ module RbTorchAI
     #
     # Odpowiednik at::TensorBase::register_hook. Tensor zwrócony z bloku zastępuje gradient,
     # nil go zachowuje. Zwraca klucz dla remove_hook; usunięty hook nie jest wywoływany.
-    # Blok, który zamyka ten sam tensor, pozostaje w pamięci do remove_hook.
+    # Blok może zamykać ten sam tensor: GC zwalnia go razem z tensorem, gdy graf C++
+    # nie trzyma już tensora ani jego grad_fn. Graf przed backward trzyma zapisane tensory, więc blok
+    # zamykający taki graf żyje do backward, remove_hook lub zwolnienia grafu.
 
     ##
     # :method: grad_fn

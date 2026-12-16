@@ -215,12 +215,25 @@ VALUE node_class_for(ag::Node* node) {
     if (node->is_traceable()) return traceable_class;
     return node_class;
 }
+// Node wrappers are Owned<Ref<ag::Node>> objects with a mark function for hook Procs anchored on
+// the node (gvl.hpp); Ref::keep counts the wrappers of the node.
+void mark_node_wrapper(void* ptr) {
+    auto ref = static_cast<Ref<ag::Node>*>(ptr);
+    if (ref->owned) gvl::mark_node(ref->pointer);
+}
+const rb_data_type_t node_wrapper_type = {
+    "RbTorchAI::Autograd::Node", {mark_node_wrapper, Owned<Ref<ag::Node>>::release_owned},
+    &Owned<Ref<ag::Node>>::type, nullptr, RUBY_TYPED_FREE_IMMEDIATELY};
 VALUE wrap_node(const std::shared_ptr<ag::Node>& node) {
     if (!node) return Qnil;
     VALUE key = ULL2NUM(reinterpret_cast<uintptr_t>(node.get()));
     VALUE found = rb_funcall(node_wrappers, rb_intern("[]"), 1, key);
     if (!NIL_P(found)) return found;
-    VALUE result = wrap_shared_as(node_class_for(node.get()), node);
+    VALUE klass = node_class_for(node.get());
+    auto make = [&] { return TypedData_Wrap_Struct(klass, &node_wrapper_type, nullptr); };
+    VALUE result = protect(make);
+    auto counter = std::make_shared<gvl::NodeWrapper>(node.get());
+    RTYPEDDATA_DATA(result) = new Ref<ag::Node>{node.get(), node, std::move(counter)};
     rb_funcall(node_wrappers, rb_intern("[]="), 2, key, result);
     return result;
 }
@@ -291,6 +304,27 @@ struct RubyAccumulateHook : ag::PostAccumulateGradHook {
     }
 };
 
+// Hook Procs moved into a node are anchored on it, so a Proc that closes over the node is
+// collected with it (gvl.hpp). Pre-hooks built from lists of Procs record them in hook_procs.
+std::unordered_map<const ag::FunctionPreHook*, std::vector<std::weak_ptr<gvl::Held>>> hook_procs;
+void remember_procs(const ag::FunctionPreHook* hook, std::vector<std::weak_ptr<gvl::Held>> procs) {
+    for (auto it = hook_procs.begin(); it != hook_procs.end();) {
+        bool expired = true;
+        for (const auto& weak : it->second) expired = expired && weak.expired();
+        it = expired ? hook_procs.erase(it) : std::next(it);
+    }
+    hook_procs[hook] = std::move(procs);
+}
+void anchor_hook(const ag::FunctionPreHook* hook, VALUE self) {
+    auto node = node_of(self).getptr();
+    if (auto ruby = dynamic_cast<const RubyPreHook*>(hook)) ruby->proc.anchor(nullptr, node);
+    auto found = hook_procs.find(hook);
+    if (found == hook_procs.end()) return;
+    for (const auto& weak : found->second)
+        if (auto held = weak.lock()) held->anchor(nullptr, node);
+    hook_procs.erase(found);
+}
+
 VALUE pre_hook_class_for(ag::FunctionPreHook* hook) {
     const std::string name = typeid(*hook).name();
     if (name == typeid(ag::CppFunctionTensorPreHook).name()) return tensor_pre_hook_class;
@@ -336,12 +370,16 @@ VALUE tensor_pre_hook_new(VALUE klass, VALUE hooks, VALUE index) {
     return run([&] {
         if (!RB_TYPE_P(hooks, T_ARRAY)) throw Mismatch{};
         auto list = std::make_shared<ag::hooks_list>();
+        std::vector<std::weak_ptr<gvl::Held>> procs;
         for (long i = 0; i < RARRAY_LEN(hooks); ++i) {
             VALUE item = rb_ary_entry(hooks, i);
-            list->push_back(NIL_P(item) ? nullptr : tensor_hook(item));
+            std::shared_ptr<gvl::Held> held;
+            list->push_back(NIL_P(item) ? nullptr : tensor_hook(item, nullptr, &held));
+            if (held) procs.push_back(held);
         }
-        return wrap_unique_as<ag::FunctionPreHook>(
-            klass, std::make_unique<ag::CppFunctionTensorPreHook>(list, In<size_t>(index).get()));
+        auto hook = std::make_unique<ag::CppFunctionTensorPreHook>(list, In<size_t>(index).get());
+        remember_procs(hook.get(), std::move(procs));
+        return wrap_unique_as<ag::FunctionPreHook>(klass, std::move(hook));
     });
 }
 VALUE single_pre_hook_new(int argc, VALUE* argv, VALUE klass) {
@@ -349,8 +387,10 @@ VALUE single_pre_hook_new(int argc, VALUE* argv, VALUE klass) {
     VALUE proc = argc == 2 ? argv[0] : rb_block_proc();
     VALUE index = argv[argc - 1];
     return run([&] {
-        return wrap_unique_as<ag::FunctionPreHook>(
-            klass, std::make_unique<ag::CppFunctionSingleTensorPreHook>(tensor_hook(proc), In<size_t>(index).get()));
+        std::shared_ptr<gvl::Held> held;
+        auto hook = std::make_unique<ag::CppFunctionSingleTensorPreHook>(tensor_hook(proc, nullptr, &held), In<size_t>(index).get());
+        remember_procs(hook.get(), {held});
+        return wrap_unique_as<ag::FunctionPreHook>(klass, std::move(hook));
     });
 }
 VALUE pre_hook_call(VALUE self, VALUE values) {
@@ -586,7 +626,11 @@ VALUE node_set_pyobj(VALUE self, VALUE value) {
 VALUE node_add_post_hook(int argc, VALUE* argv, VALUE self) {
     VALUE hook = argc ? argv[0] : Qnil;
     if (NIL_P(hook) && rb_block_given_p()) hook = post_hook_new(0, nullptr, post_hook_class);
-    return run([&] { return ULL2NUM(node_of(self).add_post_hook(take<ag::FunctionPostHook>(hook))); });
+    return run([&] {
+        auto taken = take<ag::FunctionPostHook>(hook);
+        if (auto ruby = dynamic_cast<RubyPostHook*>(taken.get())) ruby->proc.anchor(nullptr, node_of(self).getptr());
+        return ULL2NUM(node_of(self).add_post_hook(std::move(taken)));
+    });
 }
 VALUE node_del_post_hook(VALUE self, VALUE key) {
     return run([&] { return flag(node_of(self).del_post_hook(In<uintptr_t>(key).get())); });
@@ -607,21 +651,27 @@ std::unique_ptr<ag::FunctionPreHook> pre_hook_arg(int argc, VALUE* argv) {
 VALUE node_add_pre_hook(int argc, VALUE* argv, VALUE self) {
     rb_check_arity(argc, 0, 1);
     return run([&] {
-        node_of(self).add_pre_hook(pre_hook_arg(argc, argv));
+        auto hook = pre_hook_arg(argc, argv);
+        anchor_hook(hook.get(), self);
+        node_of(self).add_pre_hook(std::move(hook));
         return Qnil;
     });
 }
 VALUE node_add_tensor_pre_hook(int argc, VALUE* argv, VALUE self) {
     rb_check_arity(argc, 0, 1);
     return run([&] {
-        node_of(self).add_tensor_pre_hook(pre_hook_arg(argc, argv));
+        auto hook = pre_hook_arg(argc, argv);
+        anchor_hook(hook.get(), self);
+        node_of(self).add_tensor_pre_hook(std::move(hook));
         return Qnil;
     });
 }
 VALUE node_add_retains_grad_hook(VALUE self, VALUE hook, VALUE index) {
     return run([&] {
         auto i = In<size_t>(index).get();
-        node_of(self).add_retains_grad_hook(take<ag::FunctionPreHook>(hook), i);
+        auto taken = take<ag::FunctionPreHook>(hook);
+        anchor_hook(taken.get(), self);
+        node_of(self).add_retains_grad_hook(std::move(taken), i);
         return Qnil;
     });
 }
@@ -813,7 +863,8 @@ VALUE tensor_register_hook(int argc, VALUE* argv, VALUE self) {
         auto& value = In<at::Tensor>(self).get();
         TORCH_CHECK(value.defined(), "Undefined tensor");
         gvl::drain();
-        return UINT2NUM(static_cast<const at::TensorBase&>(value).register_hook(tensor_hook(proc)));
+        const at::TensorBase& base = value;
+        return UINT2NUM(base.register_hook(tensor_hook(proc, &base)));
     });
 }
 VALUE tensor_remove_hook(VALUE self, VALUE pos) {
