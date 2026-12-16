@@ -61,5 +61,6 @@ File.open('Makefile', 'a') do |file|
   file.puts 'handles.o conversions.o descriptors.o meta.o simple.o: CXXFLAGS += -O0'
   file.puts 'buffers.o dispatching.o type_tools.o extras.o diagnostics.o support.o: CXXFLAGS += -O0'
   file.puts 'numbers.o value_types.o containers.o tensor_impl.o c10_values.o: CXXFLAGS += -O0'
-  file.puts 'stable.o registration.o dictionary.o python.o custom.o frontend.o inputs.o jit.o: CXXFLAGS += -O0'
+  file.puts 'stable.o registration.o dictionary.o python.o custom.o frontend.o inputs.o: CXXFLAGS += -O0'
+  file.puts 'jit_api.o jit_ir.o jit_runtime.o jit_frontend.o jit_tracer.o: CXXFLAGS += -O0'
 end
