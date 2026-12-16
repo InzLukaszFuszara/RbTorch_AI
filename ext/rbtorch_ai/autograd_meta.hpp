@@ -429,7 +429,8 @@ VALUE variable_hooks_call(int argc, VALUE* argv, VALUE) {
         VALUE proc = block_or(argc, argv, 1);
         return run([&] {
             TORCH_CHECK(rb_obj_is_proc(proc), "Expected a block or Proc");
-            return UINT2NUM(hooks()._register_hook(In<at::Tensor>(argv[0]).get(), tensor_hook(proc)));
+            const at::TensorBase& tensor = In<at::Tensor>(argv[0]).get();
+            return UINT2NUM(hooks()._register_hook(tensor, tensor_hook(proc, &tensor)));
         });
     }
     if (id == rb_intern("basic_autograd_not_implemented_fallback")) {
