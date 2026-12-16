@@ -7,12 +7,12 @@ class FunctionalTest < Minitest::Test
   F = RbTorchAI::Nn::Functional
   T = RbTorchAI
 
+  # 100 funkcji z 0.5 i 10 dodanych w 1.6.
   def test_roadmap
-    plan = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
-    section = plan.split('## 0.5').fetch(1).split('## 0.6').first
-    methods = section.scan(/`RbTorchAI::Nn::Functional\.(\w+)`/).flatten
-    assert_equal 100, methods.size
-    assert_equal methods.sort, F.singleton_methods(false).map(&:to_s).sort
+    methods = roadmap_functions('## 0.5', '## 0.6')
+    added = roadmap_functions('### 1.6', '### 1.7')
+    assert_equal [100, 10], [methods.size, added.size]
+    assert_equal (methods + added).sort, F.singleton_methods(false).map(&:to_s).sort
   end
 
   def test_linear_backward
@@ -49,6 +49,13 @@ class FunctionalTest < Minitest::Test
     assert_equal 6, F.embedding(ids, table).sum.item
     assert_equal 6, F.embedding_bag(ids.reshape([1, 2]), table, mode: :sum).sum.item
     assert_equal [2, 3], F.one_hot(ids, num_classes: 3).sizes
+  end
+
+  private
+
+  def roadmap_functions(from, to)
+    plan = File.read(File.expand_path('../ROADMAP.md', __dir__), encoding: 'UTF-8')
+    plan.split(from).fetch(1).split(to).first.scan(/`RbTorchAI::Nn::Functional\.(\w+)`/).flatten
   end
 end
 

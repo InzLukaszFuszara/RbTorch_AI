@@ -189,11 +189,94 @@ module RbTorchAI
 
     Embedding = EmbeddingImpl
     EmbeddingBag = EmbeddingBagImpl
+    SequentialImpl = Sequential
+
+    # Wynik AdaptiveLogSoftmaxWithLossImpl#forward (torch::nn::ASMoutput).
+    ASMoutput = Struct.new(:output, :loss)
+
+    # Iteratory kontenerów modułów są migawkami uchwytów (begin i end jak w C++).
+    module ModuleIteration
+      # Enumerator elementów od początku.
+      def begin
+        entries.each
+      end
+
+      # Enumerator ustawiony za ostatnim elementem.
+      def end
+        [].each
+      end
+
+      private
+
+      def entries
+        respond_to?(:items) ? items : (0...size).map { |index| ptr(index) }
+      end
+    end
+
+    Sequential.include(ModuleIteration)
+    ModuleListImpl.include(ModuleIteration)
+    ModuleDictImpl.include(ModuleIteration)
+
+    # Moduł z nazwą, element listy konstruktora Sequential (torch::nn::NamedAnyModule).
+    class NamedAnyModule
+      attr_reader :name
+
+      # Przechowuje nazwę i moduł (Module, ModuleHolder albo AnyModule).
+      def initialize(name, layer)
+        @name = String(name)
+        @module = layer.is_a?(ModuleHolder) ? layer : AnyModule.new(layer)
+      end
+
+      # Moduł jako AnyModule; Sequential przyjmuje także sam moduł.
+      def module
+        @module.is_a?(AnyModule) ? @module : AnyModule.new(@module.get)
+      end
+    end
+
+    # Wartość dowolnego typu zwracana przez AnyModule#any_forward (torch::nn::AnyValue).
+    class AnyValue
+      # Przechowuje wartość albo kopię innej AnyValue.
+      def initialize(value)
+        @value = value.is_a?(AnyValue) ? value.get : value
+      end
+
+      # Zwraca wartość; z klasą sprawdza typ jak AnyValue::get<T>.
+      def get(type = nil)
+        if type && !@value.is_a?(type)
+          raise TypeError, "Attempted to cast AnyValue to #{type}, but its actual type is #{@value.class}"
+        end
+
+        @value
+      end
+
+      # Wartość albo nil, gdy typ się nie zgadza (AnyValue::try_get<T>).
+      def try_get(type)
+        @value if @value.is_a?(type)
+      end
+
+      # Klasa przechowywanej wartości.
+      def type_info
+        @value.class
+      end
+
+      # Zastępuje wartość (operator=).
+      def assign(other)
+        @value = other.is_a?(AnyValue) ? other.get : other
+        self
+      end
+
+      # Zwalnia wartość (destruktor).
+      def close
+        @value = nil
+      end
+    end
 
     # Uchwyt do modułu. nil oznacza pusty uchwyt.
     class ModuleHolder
       # Przechowuje moduł lub tworzy pusty uchwyt.
+      # Inny uchwyt jest kopiowany: oba wskazują ten sam moduł.
       def initialize(layer = nil)
+        layer = layer.is_empty ? nil : layer.get if layer.is_a?(ModuleHolder)
         raise TypeError unless layer.nil? || layer.is_a?(Module)
 
         @layer = layer
@@ -209,9 +292,12 @@ module RbTorchAI
         !is_empty
       end
 
-      # Zwraca moduł albo zgłasza pusty uchwyt.
-      def get
-        @layer || raise('Empty module holder')
+      # Zwraca moduł albo zgłasza pusty uchwyt; klasa sprawdza typ jak get<T>().
+      def get(type = nil)
+        layer = @layer || raise('Empty module holder')
+        raise TypeError, "Attempted to cast module of type #{layer.class} to type #{type}" if type && !layer.is_a?(type)
+
+        layer
       end
       alias ptr get
       alias deref get
@@ -230,7 +316,11 @@ module RbTorchAI
     # Uchwyt zachowujący dynamiczny typ warstwy Ruby.
     class AnyModule < ModuleHolder
       alias forward call
-      alias any_forward call
+
+      # Wynik forward opakowany w AnyValue.
+      def any_forward(...)
+        AnyValue.new(call(...))
+      end
 
       # Typ przechowywanego modułu.
       def type_info

@@ -7,7 +7,7 @@ class WindowsNumbersTest < Minitest::Test
   def test_msvc_operators
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.5.0'
+    gem 'rbtorch_ai', '= 1.6.0'
     require 'rbtorch_ai'
     core = RbTorchAI::C10
     assert_equal 4.5, (7 - core::BFloat16.new(2.5)).to_float

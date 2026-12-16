@@ -11,6 +11,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AdaptiveAvgPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -28,6 +29,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AdaptiveAvgPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -45,6 +47,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AdaptiveAvgPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -63,6 +66,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AdaptiveMaxPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -81,6 +85,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AdaptiveMaxPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -99,6 +104,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AdaptiveMaxPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -121,6 +127,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AvgPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -143,6 +150,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AvgPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -165,6 +173,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AvgPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -187,6 +196,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::MaxPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -209,6 +219,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::MaxPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -231,6 +242,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::MaxPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -252,7 +264,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MaxUnpool1dOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -273,7 +285,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MaxUnpool2dOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -294,7 +306,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MaxUnpool3dOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -313,6 +325,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LPPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -332,6 +345,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LPPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -351,6 +365,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LPPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -372,6 +387,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::FractionalMaxPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -393,6 +409,7 @@
         if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::FractionalMaxPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -416,6 +433,8 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::Conv1dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -439,6 +458,8 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::Conv2dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -462,6 +483,8 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::Conv3dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -486,6 +509,8 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ConvTranspose1dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -510,6 +535,8 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ConvTranspose2dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -534,6 +561,8 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ConvTranspose3dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -552,6 +581,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LinearOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -572,6 +602,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::BilinearOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
@@ -591,6 +622,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::FlattenOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -608,6 +640,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::UnflattenOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -641,6 +674,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::DropoutOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -660,6 +694,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::Dropout2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -679,6 +714,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::Dropout3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -698,6 +734,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AlphaDropoutOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -717,6 +754,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::FeatureAlphaDropoutOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -740,6 +778,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::EmbeddingOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -768,6 +807,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::EmbeddingBagOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
@@ -787,6 +827,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LayerNormOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -807,6 +848,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::GroupNormOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -828,6 +870,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LocalResponseNormOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -847,6 +890,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::CELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -866,6 +910,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -884,6 +929,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::GELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -902,6 +948,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::GLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -920,6 +967,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::HardshrinkOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -940,6 +988,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::HardtanhOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -959,6 +1008,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LeakyReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -990,6 +1040,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::LogSoftmaxOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1023,6 +1074,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::PReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1043,6 +1095,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::RReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1061,6 +1114,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1079,6 +1133,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReLU6Options>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1097,6 +1152,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::SELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1142,6 +1198,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::SoftmaxOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1173,6 +1230,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::SoftminOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1192,6 +1250,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::SoftplusOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1210,6 +1269,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::SoftshrinkOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1270,6 +1330,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ThresholdOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -1290,7 +1351,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::BCELossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1311,7 +1372,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::BCEWithLogitsLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1334,7 +1395,7 @@
         args.check(4);
         return output(layer.forward(x0, x1, x2, x3));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::CTCLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1355,7 +1416,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::CosineEmbeddingLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1377,7 +1438,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::CrossEntropyLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1397,7 +1458,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::HingeEmbeddingLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1417,7 +1478,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::HuberLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1437,7 +1498,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::KLDivLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1456,7 +1517,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::L1LossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1475,7 +1536,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MSELossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1496,7 +1557,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MarginRankingLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1515,7 +1576,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MultiLabelMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1535,7 +1596,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MultiLabelSoftMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1557,7 +1618,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::MultiMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1578,7 +1639,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::NLLLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1600,7 +1661,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::PoissonNLLLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1620,7 +1681,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::SmoothL1LossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1639,7 +1700,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::SoftMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1663,7 +1724,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::TripletMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1685,7 +1746,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::TripletMarginWithDistanceLossOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1704,7 +1765,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::GRUCellOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1728,7 +1789,7 @@
         if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
         return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::GRUOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1747,7 +1808,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::LSTMCellOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1772,7 +1833,7 @@
         if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
         return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::LSTMOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1792,7 +1853,7 @@
         args.check(2);
         return output(layer.forward(x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::RNNCellOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1817,7 +1878,7 @@
         if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
         return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::RNNOptions>(spec);
     add_layer(typeid(Layer), spec);
 }
 
@@ -1846,6 +1907,7 @@
         args.check(7);
         return output(layer.forward(x0, x1, x2, x3, x4, x5, x6));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::MultiheadAttentionOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m)._reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
@@ -1868,6 +1930,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::TransformerEncoderLayerOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
@@ -1893,7 +1956,8 @@
         args.check(6);
         return output(layer.forward(x0, x1, x2, x3, x4, x5));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
-
+    with_options<Layer, nn::TransformerDecoderLayerOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
 
@@ -1912,6 +1976,7 @@
         args.check(3);
         return output(layer.forward(x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::TransformerEncoderOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
@@ -1934,6 +1999,7 @@
         args.check(6);
         return output(layer.forward(x0, x1, x2, x3, x4, x5));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::TransformerDecoderOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
@@ -1963,6 +2029,7 @@
         args.check(8);
         return output(layer.forward(x0, x1, x2, x3, x4, x5, x6, x7));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::TransformerOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }
@@ -2001,6 +2068,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::FoldOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -2021,6 +2089,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::UnfoldOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -2038,6 +2107,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::PixelShuffleOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -2055,6 +2125,7 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::PixelUnshuffleOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
 }
@@ -2076,6 +2147,444 @@
         args.check(1);
         return output(layer.forward(x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::UpsampleOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::BatchNorm1dImpl;
+    Binding spec{"BatchNorm1dImpl", [](Call& args) -> Ptr {
+        using Options = nn::BatchNorm1dOptions;
+        Options options(ARG(0, num_features));
+        SET(eps);
+        SET(momentum);
+        SET(affine);
+        SET(track_running_stats);
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::BatchNorm1dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::BatchNorm2dImpl;
+    Binding spec{"BatchNorm2dImpl", [](Call& args) -> Ptr {
+        using Options = nn::BatchNorm2dOptions;
+        Options options(ARG(0, num_features));
+        SET(eps);
+        SET(momentum);
+        SET(affine);
+        SET(track_running_stats);
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::BatchNorm2dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::BatchNorm3dImpl;
+    Binding spec{"BatchNorm3dImpl", [](Call& args) -> Ptr {
+        using Options = nn::BatchNorm3dOptions;
+        Options options(ARG(0, num_features));
+        SET(eps);
+        SET(momentum);
+        SET(affine);
+        SET(track_running_stats);
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::BatchNorm3dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::InstanceNorm1dImpl;
+    Binding spec{"InstanceNorm1dImpl", [](Call& args) -> Ptr {
+        using Options = nn::InstanceNorm1dOptions;
+        Options options(ARG(0, num_features));
+        SET(eps);
+        SET(momentum);
+        SET(affine);
+        SET(track_running_stats);
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::InstanceNorm1dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::InstanceNorm2dImpl;
+    Binding spec{"InstanceNorm2dImpl", [](Call& args) -> Ptr {
+        using Options = nn::InstanceNorm2dOptions;
+        Options options(ARG(0, num_features));
+        SET(eps);
+        SET(momentum);
+        SET(affine);
+        SET(track_running_stats);
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::InstanceNorm2dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::InstanceNorm3dImpl;
+    Binding spec{"InstanceNorm3dImpl", [](Call& args) -> Ptr {
+        using Options = nn::InstanceNorm3dOptions;
+        Options options(ARG(0, num_features));
+        SET(eps);
+        SET(momentum);
+        SET(affine);
+        SET(track_running_stats);
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::InstanceNorm3dOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ConstantPad1dImpl;
+    Binding spec{"ConstantPad1dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ConstantPad1dOptions;
+        Options options(ARG(0, padding), ARG(1, value));
+        args.check(2);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ConstantPad1dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ConstantPad2dImpl;
+    Binding spec{"ConstantPad2dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ConstantPad2dOptions;
+        Options options(ARG(0, padding), ARG(1, value));
+        args.check(2);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ConstantPad2dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ConstantPad3dImpl;
+    Binding spec{"ConstantPad3dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ConstantPad3dOptions;
+        Options options(ARG(0, padding), ARG(1, value));
+        args.check(2);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ConstantPad3dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ReflectionPad1dImpl;
+    Binding spec{"ReflectionPad1dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ReflectionPad1dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReflectionPad1dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ReflectionPad2dImpl;
+    Binding spec{"ReflectionPad2dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ReflectionPad2dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReflectionPad2dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ReflectionPad3dImpl;
+    Binding spec{"ReflectionPad3dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ReflectionPad3dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReflectionPad3dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ReplicationPad1dImpl;
+    Binding spec{"ReplicationPad1dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ReplicationPad1dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReplicationPad1dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ReplicationPad2dImpl;
+    Binding spec{"ReplicationPad2dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ReplicationPad2dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReplicationPad2dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ReplicationPad3dImpl;
+    Binding spec{"ReplicationPad3dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ReplicationPad3dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ReplicationPad3dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ZeroPad1dImpl;
+    Binding spec{"ZeroPad1dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ZeroPad1dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ZeroPad1dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ZeroPad2dImpl;
+    Binding spec{"ZeroPad2dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ZeroPad2dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ZeroPad2dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::ZeroPad3dImpl;
+    Binding spec{"ZeroPad3dImpl", [](Call& args) -> Ptr {
+        using Options = nn::ZeroPad3dOptions;
+        Options options(ARG(0, padding));
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::ZeroPad3dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::CosineSimilarityImpl;
+    Binding spec{"CosineSimilarityImpl", [](Call& args) -> Ptr {
+        using Options = nn::CosineSimilarityOptions;
+        Options options;
+        SET(dim);
+        SET(eps);
+        args.check(0);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input1");
+        auto x1 = args.read<Tensor>(1, "input2");
+        args.check(2);
+        return output(layer.forward(x0, x1));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::CosineSimilarityOptions>(spec);
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::PairwiseDistanceImpl;
+    Binding spec{"PairwiseDistanceImpl", [](Call& args) -> Ptr {
+        using Options = nn::PairwiseDistanceOptions;
+        Options options;
+        SET(p);
+        SET(eps);
+        SET(keepdim);
+        args.check(0);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input1");
+        auto x1 = args.read<Tensor>(1, "input2");
+        args.check(2);
+        return output(layer.forward(x0, x1));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::PairwiseDistanceOptions>(spec);
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::CrossMapLRN2dImpl;
+    Binding spec{"CrossMapLRN2dImpl", [](Call& args) -> Ptr {
+        using Options = nn::CrossMapLRN2dOptions;
+        Options options(ARG(0, size));
+        SET(alpha);
+        SET(beta);
+        SET(k);
+        args.check(1);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        args.check(1);
+        return output(layer.forward(x0));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::CrossMapLRN2dOptions>(spec);
+    spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
+    add_layer(typeid(Layer), spec);
+}
+
+{
+    using Layer = nn::AdaptiveLogSoftmaxWithLossImpl;
+    Binding spec{"AdaptiveLogSoftmaxWithLossImpl", [](Call& args) -> Ptr {
+        using Options = nn::AdaptiveLogSoftmaxWithLossOptions;
+        Options options(ARG(0, in_features), ARG(1, n_classes), ARG(2, cutoffs));
+        SET(div_value);
+        SET(head_bias);
+        args.check(3);
+        return std::make_shared<Layer>(options);
+    }, [](nn::Module& base, Call& args, ID id) -> VALUE {
+        auto& layer = static_cast<Layer&>(base);
+        auto x0 = args.read<Tensor>(0, "input");
+        auto x1 = args.read<Tensor>(1, "target");
+        args.check(2);
+        return output(layer.forward(x0, x1));
+    }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
+    with_options<Layer, nn::AdaptiveLogSoftmaxWithLossOptions>(spec);
+    spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
     add_layer(typeid(Layer), spec);
 }

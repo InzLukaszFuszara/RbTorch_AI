@@ -11,36 +11,42 @@ module RbTorchAI
       #
       # torch::nn::functional::adaptive_avg_pool1d
       #   adaptive_avg_pool1d(input, output_size)
+      #   adaptive_avg_pool1d(input, AdaptiveAvgPool1dFuncOptions)
 
       ##
       # :singleton-method: adaptive_avg_pool2d
       #
       # torch::nn::functional::adaptive_avg_pool2d
       #   adaptive_avg_pool2d(input, output_size)
+      #   adaptive_avg_pool2d(input, AdaptiveAvgPool2dFuncOptions)
 
       ##
       # :singleton-method: adaptive_avg_pool3d
       #
       # torch::nn::functional::adaptive_avg_pool3d
       #   adaptive_avg_pool3d(input, output_size)
+      #   adaptive_avg_pool3d(input, AdaptiveAvgPool3dFuncOptions)
 
       ##
       # :singleton-method: adaptive_max_pool1d
       #
       # torch::nn::functional::adaptive_max_pool1d
       #   adaptive_max_pool1d(input, output_size)
+      #   adaptive_max_pool1d(input, AdaptiveMaxPool1dFuncOptions)
 
       ##
       # :singleton-method: adaptive_max_pool2d
       #
       # torch::nn::functional::adaptive_max_pool2d
       #   adaptive_max_pool2d(input, output_size)
+      #   adaptive_max_pool2d(input, AdaptiveMaxPool2dFuncOptions)
 
       ##
       # :singleton-method: adaptive_max_pool3d
       #
       # torch::nn::functional::adaptive_max_pool3d
       #   adaptive_max_pool3d(input, output_size)
+      #   adaptive_max_pool3d(input, AdaptiveMaxPool3dFuncOptions)
 
       ##
       # :singleton-method: affine_grid
@@ -53,30 +59,35 @@ module RbTorchAI
       #
       # torch::nn::functional::alpha_dropout
       #   alpha_dropout(input, p: ..., training: ..., inplace: ...)
+      #   alpha_dropout(input, AlphaDropoutFuncOptions)
 
       ##
       # :singleton-method: avg_pool1d
       #
       # torch::nn::functional::avg_pool1d
       #   avg_pool1d(input, kernel_size, stride: ..., padding: ..., ceil_mode: ..., count_include_pad: ...)
+      #   avg_pool1d(input, AvgPool1dFuncOptions)
 
       ##
       # :singleton-method: avg_pool2d
       #
       # torch::nn::functional::avg_pool2d
       #   avg_pool2d(input, kernel_size, stride: ..., padding: ..., ceil_mode: ..., count_include_pad: ..., divisor_override: ...)
+      #   avg_pool2d(input, AvgPool2dFuncOptions)
 
       ##
       # :singleton-method: avg_pool3d
       #
       # torch::nn::functional::avg_pool3d
       #   avg_pool3d(input, kernel_size, stride: ..., padding: ..., ceil_mode: ..., count_include_pad: ..., divisor_override: ...)
+      #   avg_pool3d(input, AvgPool3dFuncOptions)
 
       ##
       # :singleton-method: batch_norm
       #
       # torch::nn::functional::batch_norm
       #   batch_norm(input, running_mean, running_var, weight: ..., bias: ..., training: ..., momentum: ..., eps: ...)
+      #   batch_norm(input, running_mean, running_var, BatchNormFuncOptions)
 
       ##
       # :singleton-method: bilinear
@@ -89,228 +100,266 @@ module RbTorchAI
       #
       # torch::nn::functional::binary_cross_entropy
       #   binary_cross_entropy(input, target, weight: ..., reduction: ...)
+      #   binary_cross_entropy(input, target, BinaryCrossEntropyFuncOptions)
 
       ##
       # :singleton-method: binary_cross_entropy_with_logits
       #
       # torch::nn::functional::binary_cross_entropy_with_logits
       #   binary_cross_entropy_with_logits(input, target, weight: ..., reduction: ..., pos_weight: ...)
+      #   binary_cross_entropy_with_logits(input, target, BinaryCrossEntropyWithLogitsFuncOptions)
 
       ##
       # :singleton-method: celu
       #
       # torch::nn::functional::celu
       #   celu(input, alpha: ..., inplace: ...)
+      #   celu(input, CELUFuncOptions)
 
       ##
       # :singleton-method: conv1d
       #
       # torch::nn::functional::conv1d
       #   conv1d(input, weight, bias: ..., stride: ..., padding: ..., dilation: ..., groups: ...)
+      #   conv1d(input, weight, Conv1dFuncOptions)
 
       ##
       # :singleton-method: conv2d
       #
       # torch::nn::functional::conv2d
       #   conv2d(input, weight, bias: ..., stride: ..., padding: ..., dilation: ..., groups: ...)
+      #   conv2d(input, weight, Conv2dFuncOptions)
 
       ##
       # :singleton-method: conv3d
       #
       # torch::nn::functional::conv3d
       #   conv3d(input, weight, bias: ..., stride: ..., padding: ..., dilation: ..., groups: ...)
+      #   conv3d(input, weight, Conv3dFuncOptions)
 
       ##
       # :singleton-method: conv_transpose1d
       #
       # torch::nn::functional::conv_transpose1d
       #   conv_transpose1d(input, weight, bias: ..., stride: ..., padding: ..., output_padding: ..., groups: ..., dilation: ...)
+      #   conv_transpose1d(input, weight, ConvTranspose1dFuncOptions)
 
       ##
       # :singleton-method: conv_transpose2d
       #
       # torch::nn::functional::conv_transpose2d
       #   conv_transpose2d(input, weight, bias: ..., stride: ..., padding: ..., output_padding: ..., groups: ..., dilation: ...)
+      #   conv_transpose2d(input, weight, ConvTranspose2dFuncOptions)
 
       ##
       # :singleton-method: conv_transpose3d
       #
       # torch::nn::functional::conv_transpose3d
       #   conv_transpose3d(input, weight, bias: ..., stride: ..., padding: ..., output_padding: ..., groups: ..., dilation: ...)
+      #   conv_transpose3d(input, weight, ConvTranspose3dFuncOptions)
 
       ##
       # :singleton-method: cosine_embedding_loss
       #
       # torch::nn::functional::cosine_embedding_loss
       #   cosine_embedding_loss(input1, input2, target, margin: ..., reduction: ...)
+      #   cosine_embedding_loss(input1, input2, target, CosineEmbeddingLossFuncOptions)
 
       ##
       # :singleton-method: cosine_similarity
       #
       # torch::nn::functional::cosine_similarity
       #   cosine_similarity(x1, x2, dim: ..., eps: ...)
+      #   cosine_similarity(x1, x2, CosineSimilarityFuncOptions)
 
       ##
       # :singleton-method: cross_entropy
       #
       # torch::nn::functional::cross_entropy
       #   cross_entropy(input, target, weight: ..., ignore_index: ..., reduction: ..., label_smoothing: ...)
+      #   cross_entropy(input, target, CrossEntropyFuncOptions)
 
       ##
       # :singleton-method: ctc_loss
       #
       # torch::nn::functional::ctc_loss
       #   ctc_loss(log_probs, targets, input_lengths, target_lengths, blank: ..., reduction: ..., zero_infinity: ...)
+      #   ctc_loss(log_probs, targets, input_lengths, target_lengths, CTCLossFuncOptions)
 
       ##
       # :singleton-method: dropout
       #
       # torch::nn::functional::dropout
       #   dropout(input, p: ..., training: ..., inplace: ...)
+      #   dropout(input, DropoutFuncOptions)
 
       ##
       # :singleton-method: dropout2d
       #
       # torch::nn::functional::dropout2d
       #   dropout2d(input, p: ..., training: ..., inplace: ...)
+      #   dropout2d(input, Dropout2dFuncOptions)
 
       ##
       # :singleton-method: dropout3d
       #
       # torch::nn::functional::dropout3d
       #   dropout3d(input, p: ..., training: ..., inplace: ...)
+      #   dropout3d(input, Dropout3dFuncOptions)
 
       ##
       # :singleton-method: elu
       #
       # torch::nn::functional::elu
       #   elu(input, alpha: ..., inplace: ...)
+      #   elu(input, ELUFuncOptions)
 
       ##
       # :singleton-method: embedding
       #
       # torch::nn::functional::embedding
       #   embedding(input, weight, padding_idx: ..., max_norm: ..., norm_type: ..., scale_grad_by_freq: ..., sparse: ...)
+      #   embedding(input, weight, EmbeddingFuncOptions)
 
       ##
       # :singleton-method: embedding_bag
       #
       # torch::nn::functional::embedding_bag
       #   embedding_bag(input, weight, offsets: ..., max_norm: ..., norm_type: ..., scale_grad_by_freq: ..., mode: ..., sparse: ..., per_sample_weights: ..., include_last_offset: ..., padding_idx: ...)
+      #   embedding_bag(input, weight, EmbeddingBagFuncOptions)
 
       ##
       # :singleton-method: feature_alpha_dropout
       #
       # torch::nn::functional::feature_alpha_dropout
       #   feature_alpha_dropout(input, p: ..., training: ..., inplace: ...)
+      #   feature_alpha_dropout(input, FeatureAlphaDropoutFuncOptions)
 
       ##
       # :singleton-method: fold
       #
       # torch::nn::functional::fold
       #   fold(input, output_size, kernel_size, dilation: ..., padding: ..., stride: ...)
+      #   fold(input, FoldFuncOptions)
 
       ##
       # :singleton-method: fractional_max_pool2d
       #
       # torch::nn::functional::fractional_max_pool2d
       #   fractional_max_pool2d(input, kernel_size, output_size: ..., output_ratio: ..., _random_samples: ...)
+      #   fractional_max_pool2d(input, FractionalMaxPool2dFuncOptions)
 
       ##
       # :singleton-method: fractional_max_pool3d
       #
       # torch::nn::functional::fractional_max_pool3d
       #   fractional_max_pool3d(input, kernel_size, output_size: ..., output_ratio: ..., _random_samples: ...)
+      #   fractional_max_pool3d(input, FractionalMaxPool3dFuncOptions)
 
       ##
       # :singleton-method: gelu
       #
       # torch::nn::functional::gelu
       #   gelu(input, approximate: ...)
+      #   gelu(input, GELUFuncOptions)
 
       ##
       # :singleton-method: glu
       #
       # torch::nn::functional::glu
       #   glu(input, dim: ...)
+      #   glu(input, GLUFuncOptions)
 
       ##
       # :singleton-method: grid_sample
       #
       # torch::nn::functional::grid_sample
       #   grid_sample(input, grid, mode: ..., padding_mode: ..., align_corners: ...)
+      #   grid_sample(input, grid, GridSampleFuncOptions)
 
       ##
       # :singleton-method: group_norm
       #
       # torch::nn::functional::group_norm
       #   group_norm(input, num_groups, weight: ..., bias: ..., eps: ...)
+      #   group_norm(input, GroupNormFuncOptions)
 
       ##
       # :singleton-method: gumbel_softmax
       #
       # torch::nn::functional::gumbel_softmax
       #   gumbel_softmax(logits, tau: ..., hard: ..., dim: ...)
+      #   gumbel_softmax(logits, GumbelSoftmaxFuncOptions)
 
       ##
       # :singleton-method: hardshrink
       #
       # torch::nn::functional::hardshrink
       #   hardshrink(input, lambda: ...)
+      #   hardshrink(input, HardshrinkFuncOptions)
 
       ##
       # :singleton-method: hardtanh
       #
       # torch::nn::functional::hardtanh
       #   hardtanh(input, min_val: ..., max_val: ..., inplace: ...)
+      #   hardtanh(input, HardtanhFuncOptions)
 
       ##
       # :singleton-method: hinge_embedding_loss
       #
       # torch::nn::functional::hinge_embedding_loss
       #   hinge_embedding_loss(input, target, margin: ..., reduction: ...)
+      #   hinge_embedding_loss(input, target, HingeEmbeddingLossFuncOptions)
 
       ##
       # :singleton-method: huber_loss
       #
       # torch::nn::functional::huber_loss
       #   huber_loss(input, target, reduction: ..., delta: ...)
+      #   huber_loss(input, target, HuberLossFuncOptions)
 
       ##
       # :singleton-method: instance_norm
       #
       # torch::nn::functional::instance_norm
       #   instance_norm(input, running_mean: ..., running_var: ..., weight: ..., bias: ..., use_input_stats: ..., momentum: ..., eps: ...)
+      #   instance_norm(input, InstanceNormFuncOptions)
 
       ##
       # :singleton-method: interpolate
       #
       # torch::nn::functional::interpolate
       #   interpolate(input, size: ..., scale_factor: ..., mode: ..., align_corners: ..., recompute_scale_factor: ..., antialias: ...)
+      #   interpolate(input, InterpolateFuncOptions)
 
       ##
       # :singleton-method: kl_div
       #
       # torch::nn::functional::kl_div
       #   kl_div(input, target, reduction: ..., log_target: ...)
+      #   kl_div(input, target, KLDivFuncOptions)
 
       ##
       # :singleton-method: l1_loss
       #
       # torch::nn::functional::l1_loss
       #   l1_loss(input, target, reduction: ...)
+      #   l1_loss(input, target, L1LossFuncOptions)
 
       ##
       # :singleton-method: layer_norm
       #
       # torch::nn::functional::layer_norm
       #   layer_norm(input, normalized_shape, weight: ..., bias: ..., eps: ...)
+      #   layer_norm(input, LayerNormFuncOptions)
 
       ##
       # :singleton-method: leaky_relu
       #
       # torch::nn::functional::leaky_relu
       #   leaky_relu(input, negative_slope: ..., inplace: ...)
+      #   leaky_relu(input, LeakyReLUFuncOptions)
 
       ##
       # :singleton-method: linear
@@ -323,12 +372,14 @@ module RbTorchAI
       #
       # torch::nn::functional::local_response_norm
       #   local_response_norm(input, size, alpha: ..., beta: ..., k: ...)
+      #   local_response_norm(input, LocalResponseNormFuncOptions)
 
       ##
       # :singleton-method: log_softmax
       #
       # torch::nn::functional::log_softmax
       #   log_softmax(input, dim, dtype: ...)
+      #   log_softmax(input, LogSoftmaxFuncOptions)
 
       ##
       # :singleton-method: logsigmoid
@@ -341,78 +392,91 @@ module RbTorchAI
       #
       # torch::nn::functional::lp_pool1d
       #   lp_pool1d(input, norm_type, kernel_size, stride: ..., ceil_mode: ...)
+      #   lp_pool1d(input, LPPool1dFuncOptions)
 
       ##
       # :singleton-method: lp_pool2d
       #
       # torch::nn::functional::lp_pool2d
       #   lp_pool2d(input, norm_type, kernel_size, stride: ..., ceil_mode: ...)
+      #   lp_pool2d(input, LPPool2dFuncOptions)
 
       ##
       # :singleton-method: lp_pool3d
       #
       # torch::nn::functional::lp_pool3d
       #   lp_pool3d(input, norm_type, kernel_size, stride: ..., ceil_mode: ...)
+      #   lp_pool3d(input, LPPool3dFuncOptions)
 
       ##
       # :singleton-method: margin_ranking_loss
       #
       # torch::nn::functional::margin_ranking_loss
       #   margin_ranking_loss(input1, input2, target, margin: ..., reduction: ...)
+      #   margin_ranking_loss(input1, input2, target, MarginRankingLossFuncOptions)
 
       ##
       # :singleton-method: max_pool1d
       #
       # torch::nn::functional::max_pool1d
       #   max_pool1d(input, kernel_size, stride: ..., padding: ..., dilation: ..., ceil_mode: ...)
+      #   max_pool1d(input, MaxPool1dFuncOptions)
 
       ##
       # :singleton-method: max_pool1d_with_indices
       #
       # torch::nn::functional::max_pool1d_with_indices
       #   max_pool1d_with_indices(input, kernel_size, stride: ..., padding: ..., dilation: ..., ceil_mode: ...)
+      #   max_pool1d_with_indices(input, MaxPool1dFuncOptions)
 
       ##
       # :singleton-method: max_pool2d
       #
       # torch::nn::functional::max_pool2d
       #   max_pool2d(input, kernel_size, stride: ..., padding: ..., dilation: ..., ceil_mode: ...)
+      #   max_pool2d(input, MaxPool2dFuncOptions)
 
       ##
       # :singleton-method: max_pool2d_with_indices
       #
       # torch::nn::functional::max_pool2d_with_indices
       #   max_pool2d_with_indices(input, kernel_size, stride: ..., padding: ..., dilation: ..., ceil_mode: ...)
+      #   max_pool2d_with_indices(input, MaxPool2dFuncOptions)
 
       ##
       # :singleton-method: max_pool3d
       #
       # torch::nn::functional::max_pool3d
       #   max_pool3d(input, kernel_size, stride: ..., padding: ..., dilation: ..., ceil_mode: ...)
+      #   max_pool3d(input, MaxPool3dFuncOptions)
 
       ##
       # :singleton-method: max_pool3d_with_indices
       #
       # torch::nn::functional::max_pool3d_with_indices
       #   max_pool3d_with_indices(input, kernel_size, stride: ..., padding: ..., dilation: ..., ceil_mode: ...)
+      #   max_pool3d_with_indices(input, MaxPool3dFuncOptions)
 
       ##
       # :singleton-method: max_unpool1d
       #
       # torch::nn::functional::max_unpool1d
       #   max_unpool1d(input, indices, kernel_size, stride: ..., padding: ..., output_size: ...)
+      #   max_unpool1d(input, indices, MaxUnpool1dFuncOptions)
 
       ##
       # :singleton-method: max_unpool2d
       #
       # torch::nn::functional::max_unpool2d
       #   max_unpool2d(input, indices, kernel_size, stride: ..., padding: ..., output_size: ...)
+      #   max_unpool2d(input, indices, MaxUnpool2dFuncOptions)
 
       ##
       # :singleton-method: max_unpool3d
       #
       # torch::nn::functional::max_unpool3d
       #   max_unpool3d(input, indices, kernel_size, stride: ..., padding: ..., output_size: ...)
+      #   max_unpool3d(input, indices, MaxUnpool3dFuncOptions)
 
       ##
       # :singleton-method: mish
@@ -425,36 +489,42 @@ module RbTorchAI
       #
       # torch::nn::functional::mse_loss
       #   mse_loss(input, target, reduction: ...)
+      #   mse_loss(input, target, MSELossFuncOptions)
 
       ##
       # :singleton-method: multi_margin_loss
       #
       # torch::nn::functional::multi_margin_loss
       #   multi_margin_loss(input, target, p: ..., margin: ..., weight: ..., reduction: ...)
+      #   multi_margin_loss(input, target, MultiMarginLossFuncOptions)
 
       ##
       # :singleton-method: multilabel_margin_loss
       #
       # torch::nn::functional::multilabel_margin_loss
       #   multilabel_margin_loss(input, target, reduction: ...)
+      #   multilabel_margin_loss(input, target, MultilabelMarginLossFuncOptions)
 
       ##
       # :singleton-method: multilabel_soft_margin_loss
       #
       # torch::nn::functional::multilabel_soft_margin_loss
       #   multilabel_soft_margin_loss(input, target, weight: ..., reduction: ...)
+      #   multilabel_soft_margin_loss(input, target, MultilabelSoftMarginLossFuncOptions)
 
       ##
       # :singleton-method: nll_loss
       #
       # torch::nn::functional::nll_loss
       #   nll_loss(input, target, weight: ..., ignore_index: ..., reduction: ...)
+      #   nll_loss(input, target, NLLLossFuncOptions)
 
       ##
       # :singleton-method: normalize
       #
       # torch::nn::functional::normalize
       #   normalize(input, p: ..., dim: ..., eps: ..., out: ...)
+      #   normalize(input, NormalizeFuncOptions)
 
       ##
       # :singleton-method: one_hot
@@ -467,12 +537,14 @@ module RbTorchAI
       #
       # torch::nn::functional::pad
       #   pad(input, pad, mode: ..., value: ...)
+      #   pad(input, PadFuncOptions)
 
       ##
       # :singleton-method: pairwise_distance
       #
       # torch::nn::functional::pairwise_distance
       #   pairwise_distance(x1, x2, p: ..., eps: ..., keepdim: ...)
+      #   pairwise_distance(x1, x2, PairwiseDistanceFuncOptions)
 
       ##
       # :singleton-method: pdist
@@ -485,18 +557,21 @@ module RbTorchAI
       #
       # torch::nn::functional::pixel_shuffle
       #   pixel_shuffle(input, upscale_factor)
+      #   pixel_shuffle(input, PixelShuffleFuncOptions)
 
       ##
       # :singleton-method: pixel_unshuffle
       #
       # torch::nn::functional::pixel_unshuffle
       #   pixel_unshuffle(input, downscale_factor)
+      #   pixel_unshuffle(input, PixelUnshuffleFuncOptions)
 
       ##
       # :singleton-method: poisson_nll_loss
       #
       # torch::nn::functional::poisson_nll_loss
       #   poisson_nll_loss(input, target, log_input: ..., full: ..., eps: ..., reduction: ...)
+      #   poisson_nll_loss(input, target, PoissonNLLLossFuncOptions)
 
       ##
       # :singleton-method: prelu
@@ -509,24 +584,28 @@ module RbTorchAI
       #
       # torch::nn::functional::relu
       #   relu(input, inplace: ...)
+      #   relu(input, ReLUFuncOptions)
 
       ##
       # :singleton-method: relu6
       #
       # torch::nn::functional::relu6
       #   relu6(input, inplace: ...)
+      #   relu6(input, ReLU6FuncOptions)
 
       ##
       # :singleton-method: rrelu
       #
       # torch::nn::functional::rrelu
       #   rrelu(input, lower: ..., upper: ..., training: ..., inplace: ...)
+      #   rrelu(input, RReLUFuncOptions)
 
       ##
       # :singleton-method: selu
       #
       # torch::nn::functional::selu
       #   selu(input, inplace: ...)
+      #   selu(input, SELUFuncOptions)
 
       ##
       # :singleton-method: silu
@@ -539,36 +618,42 @@ module RbTorchAI
       #
       # torch::nn::functional::smooth_l1_loss
       #   smooth_l1_loss(input, target, reduction: ..., beta: ...)
+      #   smooth_l1_loss(input, target, SmoothL1LossFuncOptions)
 
       ##
       # :singleton-method: soft_margin_loss
       #
       # torch::nn::functional::soft_margin_loss
       #   soft_margin_loss(input, target, reduction: ...)
+      #   soft_margin_loss(input, target, SoftMarginLossFuncOptions)
 
       ##
       # :singleton-method: softmax
       #
       # torch::nn::functional::softmax
       #   softmax(input, dim, dtype: ...)
+      #   softmax(input, SoftmaxFuncOptions)
 
       ##
       # :singleton-method: softmin
       #
       # torch::nn::functional::softmin
       #   softmin(input, dim, dtype: ...)
+      #   softmin(input, SoftminFuncOptions)
 
       ##
       # :singleton-method: softplus
       #
       # torch::nn::functional::softplus
       #   softplus(input, beta: ..., threshold: ...)
+      #   softplus(input, SoftplusFuncOptions)
 
       ##
       # :singleton-method: softshrink
       #
       # torch::nn::functional::softshrink
       #   softshrink(input, lambda: ...)
+      #   softshrink(input, SoftshrinkFuncOptions)
 
       ##
       # :singleton-method: softsign
@@ -587,24 +672,28 @@ module RbTorchAI
       #
       # torch::nn::functional::threshold
       #   threshold(input, threshold, value, inplace: ...)
+      #   threshold(input, ThresholdFuncOptions)
 
       ##
       # :singleton-method: triplet_margin_loss
       #
       # torch::nn::functional::triplet_margin_loss
       #   triplet_margin_loss(anchor, positive, negative, margin: ..., p: ..., eps: ..., swap: ..., reduction: ...)
+      #   triplet_margin_loss(anchor, positive, negative, TripletMarginLossFuncOptions)
 
       ##
       # :singleton-method: triplet_margin_with_distance_loss
       #
       # torch::nn::functional::triplet_margin_with_distance_loss
       #   triplet_margin_with_distance_loss(anchor, positive, negative, distance_function: ..., margin: ..., swap: ..., reduction: ...)
+      #   triplet_margin_with_distance_loss(anchor, positive, negative, TripletMarginWithDistanceLossFuncOptions)
 
       ##
       # :singleton-method: unfold
       #
       # torch::nn::functional::unfold
       #   unfold(input, kernel_size, dilation: ..., padding: ..., stride: ...)
+      #   unfold(input, UnfoldFuncOptions)
     end
   end
 end
