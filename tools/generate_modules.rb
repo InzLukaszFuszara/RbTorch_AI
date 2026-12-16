@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require 'json'
+
 # Each row describes the implementation, constructor, optional setters and forward.
 class Layer
   TYPES = { 'num_layers' => 'int64_t', 'need_weights' => 'bool', 'average_attn_weights' => 'bool',
@@ -9,7 +11,7 @@ class Layer
     @name = name
     @required, @optional, @inputs = fields.map { |field| field.to_s.split }
     @inputs ||= ['input']
-    @methods = methods
+    @methods = methods | fields.fetch(3, '').split
   end
 
   def render
@@ -96,6 +98,8 @@ class Layer
 
   def extras
     lines = []
+    options = OPTIONS[@name]
+    lines << "with_options<Layer, nn::#{options}>(spec);" if options
     reset = (@methods & %w[reset_parameters _reset_parameters]).first
     lines << "spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).#{reset}(); };" if reset
     if @inputs == ['input']
@@ -105,6 +109,12 @@ class Layer
   end
 end
 
+# Options classes of stage 1.6 (tools/nn_options.py): the layer constructor taking an options object.
+OPTIONS = JSON.parse(File.read('audit/nn-options.json', encoding: 'UTF-8')).each_with_object({}) do |entry, map|
+  ([entry['ruby']] + entry['aliases']).reject { |name| name.start_with?('Functional::') }.each do |name|
+    map[name.delete_suffix('Options')] = name
+  end
+end
 section = File.read('ROADMAP.md', encoding: 'UTF-8').split('## 0.6').fetch(1).split('## 0.7').first
 layers = DATA.each_line.flat_map do |row|
   name, *fields = row.strip.split('|', -1)
@@ -136,8 +146,8 @@ MaxUnpoolNd|kernel_size|stride padding|input indices output_size?
 LPPoolNd|norm_type kernel_size|stride ceil_mode
 FractionalMaxPool2d|kernel_size|output_size output_ratio _random_samples
 FractionalMaxPool3d|kernel_size|output_size output_ratio _random_samples
-ConvNd|in_channels out_channels kernel_size|stride padding dilation groups bias padding_mode
-ConvTransposeNd|in_channels out_channels kernel_size|stride padding output_padding groups bias dilation padding_mode
+ConvNd|in_channels out_channels kernel_size|stride padding dilation groups bias padding_mode|input|reset_parameters
+ConvTransposeNd|in_channels out_channels kernel_size|stride padding output_padding groups bias dilation padding_mode|input|reset_parameters
 Linear|in_features out_features|bias
 Bilinear|in1_features in2_features out_features|bias|input1 input2
 Flatten||start_dim end_dim
@@ -207,7 +217,7 @@ RNNCell|input_size hidden_size|bias nonlinearity|input hx?
 RNN|input_size hidden_size|num_layers bias batch_first dropout bidirectional nonlinearity|input hx?
 MultiheadAttention|embed_dim num_heads|dropout bias add_bias_kv add_zero_attn kdim vdim|query key value key_padding_mask? need_weights? attn_mask? average_attn_weights?
 TransformerEncoderLayer|d_model nhead|dim_feedforward dropout activation|src src_mask? src_key_padding_mask?
-TransformerDecoderLayer|d_model nhead|dim_feedforward dropout activation|tgt memory tgt_mask? memory_mask? tgt_key_padding_mask? memory_key_padding_mask?
+TransformerDecoderLayer|d_model nhead|dim_feedforward dropout activation|tgt memory tgt_mask? memory_mask? tgt_key_padding_mask? memory_key_padding_mask?|reset_parameters
 TransformerEncoder|encoder_layer num_layers||src src_mask? src_key_padding_mask?
 TransformerDecoder|decoder_layer num_layers||tgt memory tgt_mask? memory_mask? tgt_key_padding_mask? memory_key_padding_mask?
 Transformer|d_model nhead|num_encoder_layers num_decoder_layers dim_feedforward dropout activation|src tgt src_mask? tgt_mask? memory_mask? src_key_padding_mask? tgt_key_padding_mask? memory_key_padding_mask?
@@ -218,3 +228,13 @@ Unfold|kernel_size|dilation padding stride
 PixelShuffle|upscale_factor|
 PixelUnshuffle|downscale_factor|
 Upsample||size scale_factor mode align_corners
+BatchNormNd|num_features|eps momentum affine track_running_stats|input|reset_parameters
+InstanceNormNd|num_features|eps momentum affine track_running_stats|input|reset_parameters
+ConstantPadNd|padding value|
+ReflectionPadNd|padding|
+ReplicationPadNd|padding|
+ZeroPadNd|padding|
+CosineSimilarity||dim eps|input1 input2
+PairwiseDistance||p eps keepdim|input1 input2
+CrossMapLRN2d|size|alpha beta k
+AdaptiveLogSoftmaxWithLoss|in_features n_classes cutoffs|div_value head_bias|input target|reset_parameters

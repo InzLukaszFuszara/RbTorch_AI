@@ -370,6 +370,10 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
 
     # torch::nn::Conv2dImpl
@@ -386,6 +390,10 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
 
     # torch::nn::Conv3dImpl
@@ -402,6 +410,10 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
 
     # torch::nn::ConvTranspose1dImpl
@@ -418,6 +430,10 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
 
     # torch::nn::ConvTranspose2dImpl
@@ -434,6 +450,10 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
 
     # torch::nn::ConvTranspose3dImpl
@@ -450,6 +470,10 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
 
     # torch::nn::LinearImpl
@@ -1614,6 +1638,10 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
 
     # torch::nn::TransformerEncoderImpl
@@ -1778,6 +1806,386 @@ module RbTorchAI
       # :method: reset
       #
       #   reset()
+    end
+
+    # torch::nn::BatchNorm1dImpl
+    class BatchNorm1dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(num_features, eps: ..., momentum: ..., affine: ..., track_running_stats: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
+    end
+
+    # torch::nn::BatchNorm2dImpl
+    class BatchNorm2dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(num_features, eps: ..., momentum: ..., affine: ..., track_running_stats: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
+    end
+
+    # torch::nn::BatchNorm3dImpl
+    class BatchNorm3dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(num_features, eps: ..., momentum: ..., affine: ..., track_running_stats: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
+    end
+
+    # torch::nn::InstanceNorm1dImpl
+    class InstanceNorm1dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(num_features, eps: ..., momentum: ..., affine: ..., track_running_stats: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
+    end
+
+    # torch::nn::InstanceNorm2dImpl
+    class InstanceNorm2dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(num_features, eps: ..., momentum: ..., affine: ..., track_running_stats: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
+    end
+
+    # torch::nn::InstanceNorm3dImpl
+    class InstanceNorm3dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(num_features, eps: ..., momentum: ..., affine: ..., track_running_stats: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
+    end
+
+    # torch::nn::ConstantPad1dImpl
+    class ConstantPad1dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding, value)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ConstantPad2dImpl
+    class ConstantPad2dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding, value)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ConstantPad3dImpl
+    class ConstantPad3dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding, value)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ReflectionPad1dImpl
+    class ReflectionPad1dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ReflectionPad2dImpl
+    class ReflectionPad2dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ReflectionPad3dImpl
+    class ReflectionPad3dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ReplicationPad1dImpl
+    class ReplicationPad1dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ReplicationPad2dImpl
+    class ReplicationPad2dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ReplicationPad3dImpl
+    class ReplicationPad3dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ZeroPad1dImpl
+    class ZeroPad1dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ZeroPad2dImpl
+    class ZeroPad2dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::ZeroPad3dImpl
+    class ZeroPad3dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(padding)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::CosineSimilarityImpl
+    class CosineSimilarityImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(dim: ..., eps: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input1, input2)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::PairwiseDistanceImpl
+    class PairwiseDistanceImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(p: ..., eps: ..., keepdim: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input1, input2)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::CrossMapLRN2dImpl
+    class CrossMapLRN2dImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(size, alpha: ..., beta: ..., k: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input)
+      ##
+      # :method: reset
+      #
+      #   reset()
+    end
+
+    # torch::nn::AdaptiveLogSoftmaxWithLossImpl
+    class AdaptiveLogSoftmaxWithLossImpl < Cloneable
+      ##
+      # :singleton-method: new
+      #
+      #   new(in_features, n_classes, cutoffs, div_value: ..., head_bias: ...)
+      ##
+      # :method: forward
+      #
+      #   forward(input, target)
+      ##
+      # :method: reset
+      #
+      #   reset()
+      ##
+      # :method: reset_parameters
+      #
+      #   reset_parameters()
     end
   end
 end

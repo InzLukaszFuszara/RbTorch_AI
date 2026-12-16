@@ -1,6 +1,7 @@
 NN(adaptive_avg_pool1d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AdaptiveAvgPool1dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::adaptive_avg_pool1d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().output_size())>>(1, "output_size"));
     args.validate();
     return pack(F::adaptive_avg_pool1d(input, opts));
@@ -9,6 +10,7 @@ NN(adaptive_avg_pool1d, 2,
 NN(adaptive_avg_pool2d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AdaptiveAvgPool2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::adaptive_avg_pool2d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().output_size())>>(1, "output_size"));
     args.validate();
     return pack(F::adaptive_avg_pool2d(input, opts));
@@ -17,6 +19,7 @@ NN(adaptive_avg_pool2d, 2,
 NN(adaptive_avg_pool3d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AdaptiveAvgPool3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::adaptive_avg_pool3d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().output_size())>>(1, "output_size"));
     args.validate();
     return pack(F::adaptive_avg_pool3d(input, opts));
@@ -25,6 +28,7 @@ NN(adaptive_avg_pool3d, 2,
 NN(adaptive_max_pool1d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AdaptiveMaxPool1dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::adaptive_max_pool1d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().output_size())>>(1, "output_size"));
     args.validate();
     return pack(F::adaptive_max_pool1d(input, opts));
@@ -33,6 +37,7 @@ NN(adaptive_max_pool1d, 2,
 NN(adaptive_max_pool2d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AdaptiveMaxPool2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::adaptive_max_pool2d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().output_size())>>(1, "output_size"));
     args.validate();
     return pack(F::adaptive_max_pool2d(input, opts));
@@ -41,6 +46,7 @@ NN(adaptive_max_pool2d, 2,
 NN(adaptive_max_pool3d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AdaptiveMaxPool3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::adaptive_max_pool3d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().output_size())>>(1, "output_size"));
     args.validate();
     return pack(F::adaptive_max_pool3d(input, opts));
@@ -54,9 +60,10 @@ NN(affine_grid, 3,
     return pack(F::affine_grid(theta, size, align_corners));
 )
 
-NN(alpha_dropout, 1,
+NN(alpha_dropout, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AlphaDropoutFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::alpha_dropout(input, *given)); }
     Options opts;
     SET(p);
     SET(training);
@@ -68,6 +75,7 @@ NN(alpha_dropout, 1,
 NN(avg_pool1d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AvgPool1dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::avg_pool1d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -80,6 +88,7 @@ NN(avg_pool1d, 2,
 NN(avg_pool2d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AvgPool2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::avg_pool2d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -93,6 +102,7 @@ NN(avg_pool2d, 2,
 NN(avg_pool3d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::AvgPool3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::avg_pool3d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -103,11 +113,12 @@ NN(avg_pool3d, 2,
     return pack(F::avg_pool3d(input, opts));
 )
 
-NN(batch_norm, 3,
+NN(batch_norm, 4,
     auto input = args.read<at::Tensor>(0, "input");
     auto running_mean = args.read<at::Tensor>(1, "running_mean");
     auto running_var = args.read<at::Tensor>(2, "running_var");
     using Options = F::BatchNormFuncOptions;
+    if (auto given = args.options_object<Options>(3)) { args.validate(); return pack(F::batch_norm(input, running_mean, running_var, *given)); }
     Options opts;
     SET(weight);
     SET(bias);
@@ -127,10 +138,11 @@ NN(bilinear, 4,
     return pack(F::bilinear(input1, input2, weight, bias));
 )
 
-NN(binary_cross_entropy, 2,
+NN(binary_cross_entropy, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::BinaryCrossEntropyFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::binary_cross_entropy(input, target, *given)); }
     Options opts;
     SET(weight);
     SET(reduction);
@@ -138,10 +150,11 @@ NN(binary_cross_entropy, 2,
     return pack(F::binary_cross_entropy(input, target, opts));
 )
 
-NN(binary_cross_entropy_with_logits, 2,
+NN(binary_cross_entropy_with_logits, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::BinaryCrossEntropyWithLogitsFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::binary_cross_entropy_with_logits(input, target, *given)); }
     Options opts;
     SET(weight);
     SET(reduction);
@@ -150,9 +163,10 @@ NN(binary_cross_entropy_with_logits, 2,
     return pack(F::binary_cross_entropy_with_logits(input, target, opts));
 )
 
-NN(celu, 1,
+NN(celu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::CELUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::celu(input, *given)); }
     Options opts;
     SET(alpha);
     SET(inplace);
@@ -160,10 +174,11 @@ NN(celu, 1,
     return pack(F::celu(input, opts));
 )
 
-NN(conv1d, 2,
+NN(conv1d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::Conv1dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::conv1d(input, weight, *given)); }
     Options opts;
     SET(bias);
     SET(stride);
@@ -174,10 +189,11 @@ NN(conv1d, 2,
     return pack(F::conv1d(input, weight, opts));
 )
 
-NN(conv2d, 2,
+NN(conv2d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::Conv2dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::conv2d(input, weight, *given)); }
     Options opts;
     SET(bias);
     SET(stride);
@@ -188,10 +204,11 @@ NN(conv2d, 2,
     return pack(F::conv2d(input, weight, opts));
 )
 
-NN(conv3d, 2,
+NN(conv3d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::Conv3dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::conv3d(input, weight, *given)); }
     Options opts;
     SET(bias);
     SET(stride);
@@ -202,10 +219,11 @@ NN(conv3d, 2,
     return pack(F::conv3d(input, weight, opts));
 )
 
-NN(conv_transpose1d, 2,
+NN(conv_transpose1d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::ConvTranspose1dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::conv_transpose1d(input, weight, *given)); }
     Options opts;
     SET(bias);
     SET(stride);
@@ -217,10 +235,11 @@ NN(conv_transpose1d, 2,
     return pack(F::conv_transpose1d(input, weight, opts));
 )
 
-NN(conv_transpose2d, 2,
+NN(conv_transpose2d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::ConvTranspose2dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::conv_transpose2d(input, weight, *given)); }
     Options opts;
     SET(bias);
     SET(stride);
@@ -232,10 +251,11 @@ NN(conv_transpose2d, 2,
     return pack(F::conv_transpose2d(input, weight, opts));
 )
 
-NN(conv_transpose3d, 2,
+NN(conv_transpose3d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::ConvTranspose3dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::conv_transpose3d(input, weight, *given)); }
     Options opts;
     SET(bias);
     SET(stride);
@@ -247,11 +267,12 @@ NN(conv_transpose3d, 2,
     return pack(F::conv_transpose3d(input, weight, opts));
 )
 
-NN(cosine_embedding_loss, 3,
+NN(cosine_embedding_loss, 4,
     auto input1 = args.read<at::Tensor>(0, "input1");
     auto input2 = args.read<at::Tensor>(1, "input2");
     auto target = args.read<at::Tensor>(2, "target");
     using Options = F::CosineEmbeddingLossFuncOptions;
+    if (auto given = args.options_object<Options>(3)) { args.validate(); return pack(F::cosine_embedding_loss(input1, input2, target, *given)); }
     Options opts;
     SET(margin);
     SET(reduction);
@@ -259,10 +280,11 @@ NN(cosine_embedding_loss, 3,
     return pack(F::cosine_embedding_loss(input1, input2, target, opts));
 )
 
-NN(cosine_similarity, 2,
+NN(cosine_similarity, 3,
     auto x1 = args.read<at::Tensor>(0, "x1");
     auto x2 = args.read<at::Tensor>(1, "x2");
     using Options = F::CosineSimilarityFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::cosine_similarity(x1, x2, *given)); }
     Options opts;
     SET(dim);
     SET(eps);
@@ -270,10 +292,11 @@ NN(cosine_similarity, 2,
     return pack(F::cosine_similarity(x1, x2, opts));
 )
 
-NN(cross_entropy, 2,
+NN(cross_entropy, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::CrossEntropyFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::cross_entropy(input, target, *given)); }
     Options opts;
     SET(weight);
     SET(ignore_index);
@@ -283,12 +306,13 @@ NN(cross_entropy, 2,
     return pack(F::cross_entropy(input, target, opts));
 )
 
-NN(ctc_loss, 4,
+NN(ctc_loss, 5,
     auto log_probs = args.read<at::Tensor>(0, "log_probs");
     auto targets = args.read<at::Tensor>(1, "targets");
     auto input_lengths = args.read<at::Tensor>(2, "input_lengths");
     auto target_lengths = args.read<at::Tensor>(3, "target_lengths");
     using Options = F::CTCLossFuncOptions;
+    if (auto given = args.options_object<Options>(4)) { args.validate(); return pack(F::ctc_loss(log_probs, targets, input_lengths, target_lengths, *given)); }
     Options opts;
     SET(blank);
     SET(reduction);
@@ -297,9 +321,10 @@ NN(ctc_loss, 4,
     return pack(F::ctc_loss(log_probs, targets, input_lengths, target_lengths, opts));
 )
 
-NN(dropout, 1,
+NN(dropout, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::DropoutFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::dropout(input, *given)); }
     Options opts;
     SET(p);
     SET(training);
@@ -308,9 +333,10 @@ NN(dropout, 1,
     return pack(F::dropout(input, opts));
 )
 
-NN(dropout2d, 1,
+NN(dropout2d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::Dropout2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::dropout2d(input, *given)); }
     Options opts;
     SET(p);
     SET(training);
@@ -319,9 +345,10 @@ NN(dropout2d, 1,
     return pack(F::dropout2d(input, opts));
 )
 
-NN(dropout3d, 1,
+NN(dropout3d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::Dropout3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::dropout3d(input, *given)); }
     Options opts;
     SET(p);
     SET(training);
@@ -330,9 +357,10 @@ NN(dropout3d, 1,
     return pack(F::dropout3d(input, opts));
 )
 
-NN(elu, 1,
+NN(elu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::ELUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::elu(input, *given)); }
     Options opts;
     SET(alpha);
     SET(inplace);
@@ -340,10 +368,11 @@ NN(elu, 1,
     return pack(F::elu(input, opts));
 )
 
-NN(embedding, 2,
+NN(embedding, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::EmbeddingFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::embedding(input, weight, *given)); }
     Options opts;
     SET(padding_idx);
     SET(max_norm);
@@ -354,10 +383,11 @@ NN(embedding, 2,
     return pack(F::embedding(input, weight, opts));
 )
 
-NN(embedding_bag, 2,
+NN(embedding_bag, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto weight = args.read<at::Tensor>(1, "weight");
     using Options = F::EmbeddingBagFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::embedding_bag(input, weight, *given)); }
     Options opts;
     SET(offsets);
     SET(max_norm);
@@ -372,9 +402,10 @@ NN(embedding_bag, 2,
     return pack(F::embedding_bag(input, weight, opts));
 )
 
-NN(feature_alpha_dropout, 1,
+NN(feature_alpha_dropout, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::FeatureAlphaDropoutFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::feature_alpha_dropout(input, *given)); }
     Options opts;
     SET(p);
     SET(training);
@@ -386,6 +417,7 @@ NN(feature_alpha_dropout, 1,
 NN(fold, 3,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::FoldFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::fold(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().output_size())>>(1, "output_size"), args.read<Field<decltype(std::declval<Options>().kernel_size())>>(2, "kernel_size"));
     SET(dilation);
     SET(padding);
@@ -397,6 +429,7 @@ NN(fold, 3,
 NN(fractional_max_pool2d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::FractionalMaxPool2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::fractional_max_pool2d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(output_size);
     SET(output_ratio);
@@ -408,6 +441,7 @@ NN(fractional_max_pool2d, 2,
 NN(fractional_max_pool3d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::FractionalMaxPool3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::fractional_max_pool3d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(output_size);
     SET(output_ratio);
@@ -416,28 +450,31 @@ NN(fractional_max_pool3d, 2,
     return pack(F::fractional_max_pool3d(input, opts));
 )
 
-NN(gelu, 1,
+NN(gelu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::GELUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::gelu(input, *given)); }
     Options opts;
     SET(approximate);
     args.validate();
     return pack(F::gelu(input, opts));
 )
 
-NN(glu, 1,
+NN(glu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::GLUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::glu(input, *given)); }
     Options opts;
     SET(dim);
     args.validate();
     return pack(F::glu(input, opts));
 )
 
-NN(grid_sample, 2,
+NN(grid_sample, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto grid = args.read<at::Tensor>(1, "grid");
     using Options = F::GridSampleFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::grid_sample(input, grid, *given)); }
     Options opts;
     SET(mode);
     SET(padding_mode);
@@ -449,6 +486,7 @@ NN(grid_sample, 2,
 NN(group_norm, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::GroupNormFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::group_norm(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().num_groups())>>(1, "num_groups"));
     SET(weight);
     SET(bias);
@@ -457,9 +495,10 @@ NN(group_norm, 2,
     return pack(F::group_norm(input, opts));
 )
 
-NN(gumbel_softmax, 1,
+NN(gumbel_softmax, 2,
     auto logits = args.read<at::Tensor>(0, "logits");
     using Options = F::GumbelSoftmaxFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::gumbel_softmax(logits, *given)); }
     Options opts;
     SET(tau);
     SET(hard);
@@ -468,18 +507,20 @@ NN(gumbel_softmax, 1,
     return pack(F::gumbel_softmax(logits, opts));
 )
 
-NN(hardshrink, 1,
+NN(hardshrink, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::HardshrinkFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::hardshrink(input, *given)); }
     Options opts;
     SET(lambda);
     args.validate();
     return pack(F::hardshrink(input, opts));
 )
 
-NN(hardtanh, 1,
+NN(hardtanh, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::HardtanhFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::hardtanh(input, *given)); }
     Options opts;
     SET(min_val);
     SET(max_val);
@@ -488,10 +529,11 @@ NN(hardtanh, 1,
     return pack(F::hardtanh(input, opts));
 )
 
-NN(hinge_embedding_loss, 2,
+NN(hinge_embedding_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::HingeEmbeddingLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::hinge_embedding_loss(input, target, *given)); }
     Options opts;
     SET(margin);
     SET(reduction);
@@ -499,10 +541,11 @@ NN(hinge_embedding_loss, 2,
     return pack(F::hinge_embedding_loss(input, target, opts));
 )
 
-NN(huber_loss, 2,
+NN(huber_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::HuberLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::huber_loss(input, target, *given)); }
     Options opts;
     SET(reduction);
     SET(delta);
@@ -510,9 +553,10 @@ NN(huber_loss, 2,
     return pack(F::huber_loss(input, target, opts));
 )
 
-NN(instance_norm, 1,
+NN(instance_norm, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::InstanceNormFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::instance_norm(input, *given)); }
     Options opts;
     SET(running_mean);
     SET(running_var);
@@ -525,9 +569,10 @@ NN(instance_norm, 1,
     return pack(F::instance_norm(input, opts));
 )
 
-NN(interpolate, 1,
+NN(interpolate, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::InterpolateFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::interpolate(input, *given)); }
     Options opts;
     SET(size);
     SET(scale_factor);
@@ -539,10 +584,11 @@ NN(interpolate, 1,
     return pack(F::interpolate(input, opts));
 )
 
-NN(kl_div, 2,
+NN(kl_div, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::KLDivFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::kl_div(input, target, *given)); }
     Options opts;
     SET(reduction);
     SET(log_target);
@@ -550,10 +596,11 @@ NN(kl_div, 2,
     return pack(F::kl_div(input, target, opts));
 )
 
-NN(l1_loss, 2,
+NN(l1_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::L1LossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::l1_loss(input, target, *given)); }
     Options opts;
     SET(reduction);
     args.validate();
@@ -563,6 +610,7 @@ NN(l1_loss, 2,
 NN(layer_norm, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::LayerNormFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::layer_norm(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().normalized_shape())>>(1, "normalized_shape"));
     SET(weight);
     SET(bias);
@@ -571,9 +619,10 @@ NN(layer_norm, 2,
     return pack(F::layer_norm(input, opts));
 )
 
-NN(leaky_relu, 1,
+NN(leaky_relu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::LeakyReLUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::leaky_relu(input, *given)); }
     Options opts;
     SET(negative_slope);
     SET(inplace);
@@ -592,6 +641,7 @@ NN(linear, 3,
 NN(local_response_norm, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::LocalResponseNormFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::local_response_norm(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().size())>>(1, "size"));
     SET(alpha);
     SET(beta);
@@ -603,6 +653,7 @@ NN(local_response_norm, 2,
 NN(log_softmax, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::LogSoftmaxFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::log_softmax(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().dim())>>(1, "dim"));
     SET(dtype);
     args.validate();
@@ -618,6 +669,7 @@ NN(logsigmoid, 1,
 NN(lp_pool1d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::LPPool1dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::lp_pool1d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().norm_type())>>(1, "norm_type"), args.read<Field<decltype(std::declval<Options>().kernel_size())>>(2, "kernel_size"));
     SET(stride);
     SET(ceil_mode);
@@ -628,6 +680,7 @@ NN(lp_pool1d, 3,
 NN(lp_pool2d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::LPPool2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::lp_pool2d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().norm_type())>>(1, "norm_type"), args.read<Field<decltype(std::declval<Options>().kernel_size())>>(2, "kernel_size"));
     SET(stride);
     SET(ceil_mode);
@@ -638,6 +691,7 @@ NN(lp_pool2d, 3,
 NN(lp_pool3d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::LPPool3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::lp_pool3d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().norm_type())>>(1, "norm_type"), args.read<Field<decltype(std::declval<Options>().kernel_size())>>(2, "kernel_size"));
     SET(stride);
     SET(ceil_mode);
@@ -645,11 +699,12 @@ NN(lp_pool3d, 3,
     return pack(F::lp_pool3d(input, opts));
 )
 
-NN(margin_ranking_loss, 3,
+NN(margin_ranking_loss, 4,
     auto input1 = args.read<at::Tensor>(0, "input1");
     auto input2 = args.read<at::Tensor>(1, "input2");
     auto target = args.read<at::Tensor>(2, "target");
     using Options = F::MarginRankingLossFuncOptions;
+    if (auto given = args.options_object<Options>(3)) { args.validate(); return pack(F::margin_ranking_loss(input1, input2, target, *given)); }
     Options opts;
     SET(margin);
     SET(reduction);
@@ -660,6 +715,7 @@ NN(margin_ranking_loss, 3,
 NN(max_pool1d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::MaxPool1dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::max_pool1d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -672,6 +728,7 @@ NN(max_pool1d, 2,
 NN(max_pool1d_with_indices, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::MaxPool1dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::max_pool1d_with_indices(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -684,6 +741,7 @@ NN(max_pool1d_with_indices, 2,
 NN(max_pool2d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::MaxPool2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::max_pool2d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -696,6 +754,7 @@ NN(max_pool2d, 2,
 NN(max_pool2d_with_indices, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::MaxPool2dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::max_pool2d_with_indices(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -708,6 +767,7 @@ NN(max_pool2d_with_indices, 2,
 NN(max_pool3d, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::MaxPool3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::max_pool3d(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -720,6 +780,7 @@ NN(max_pool3d, 2,
 NN(max_pool3d_with_indices, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::MaxPool3dFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::max_pool3d_with_indices(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -733,6 +794,7 @@ NN(max_unpool1d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto indices = args.read<at::Tensor>(1, "indices");
     using Options = F::MaxUnpool1dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::max_unpool1d(input, indices, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(2, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -745,6 +807,7 @@ NN(max_unpool2d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto indices = args.read<at::Tensor>(1, "indices");
     using Options = F::MaxUnpool2dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::max_unpool2d(input, indices, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(2, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -757,6 +820,7 @@ NN(max_unpool3d, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto indices = args.read<at::Tensor>(1, "indices");
     using Options = F::MaxUnpool3dFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::max_unpool3d(input, indices, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(2, "kernel_size"));
     SET(stride);
     SET(padding);
@@ -771,20 +835,22 @@ NN(mish, 1,
     return pack(F::mish(input));
 )
 
-NN(mse_loss, 2,
+NN(mse_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::MSELossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::mse_loss(input, target, *given)); }
     Options opts;
     SET(reduction);
     args.validate();
     return pack(F::mse_loss(input, target, opts));
 )
 
-NN(multi_margin_loss, 2,
+NN(multi_margin_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::MultiMarginLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::multi_margin_loss(input, target, *given)); }
     Options opts;
     SET(p);
     SET(margin);
@@ -794,20 +860,22 @@ NN(multi_margin_loss, 2,
     return pack(F::multi_margin_loss(input, target, opts));
 )
 
-NN(multilabel_margin_loss, 2,
+NN(multilabel_margin_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::MultilabelMarginLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::multilabel_margin_loss(input, target, *given)); }
     Options opts;
     SET(reduction);
     args.validate();
     return pack(F::multilabel_margin_loss(input, target, opts));
 )
 
-NN(multilabel_soft_margin_loss, 2,
+NN(multilabel_soft_margin_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::MultilabelSoftMarginLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::multilabel_soft_margin_loss(input, target, *given)); }
     Options opts;
     SET(weight);
     SET(reduction);
@@ -815,10 +883,11 @@ NN(multilabel_soft_margin_loss, 2,
     return pack(F::multilabel_soft_margin_loss(input, target, opts));
 )
 
-NN(nll_loss, 2,
+NN(nll_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::NLLLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::nll_loss(input, target, *given)); }
     Options opts;
     SET(weight);
     SET(ignore_index);
@@ -827,9 +896,10 @@ NN(nll_loss, 2,
     return pack(F::nll_loss(input, target, opts));
 )
 
-NN(normalize, 1,
+NN(normalize, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::NormalizeFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::normalize(input, *given)); }
     Options opts;
     SET(p);
     SET(dim);
@@ -849,6 +919,7 @@ NN(one_hot, 2,
 NN(pad, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::PadFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::pad(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().pad())>>(1, "pad"));
     SET(mode);
     SET(value);
@@ -856,10 +927,11 @@ NN(pad, 2,
     return pack(F::pad(input, opts));
 )
 
-NN(pairwise_distance, 2,
+NN(pairwise_distance, 3,
     auto x1 = args.read<at::Tensor>(0, "x1");
     auto x2 = args.read<at::Tensor>(1, "x2");
     using Options = F::PairwiseDistanceFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::pairwise_distance(x1, x2, *given)); }
     Options opts;
     SET(p);
     SET(eps);
@@ -878,6 +950,7 @@ NN(pdist, 2,
 NN(pixel_shuffle, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::PixelShuffleFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::pixel_shuffle(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().upscale_factor())>>(1, "upscale_factor"));
     args.validate();
     return pack(F::pixel_shuffle(input, opts));
@@ -886,15 +959,17 @@ NN(pixel_shuffle, 2,
 NN(pixel_unshuffle, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::PixelUnshuffleFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::pixel_unshuffle(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().downscale_factor())>>(1, "downscale_factor"));
     args.validate();
     return pack(F::pixel_unshuffle(input, opts));
 )
 
-NN(poisson_nll_loss, 2,
+NN(poisson_nll_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::PoissonNLLLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::poisson_nll_loss(input, target, *given)); }
     Options opts;
     SET(log_input);
     SET(full);
@@ -911,27 +986,30 @@ NN(prelu, 2,
     return pack(F::prelu(input, weight));
 )
 
-NN(relu, 1,
+NN(relu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::ReLUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::relu(input, *given)); }
     Options opts;
     SET(inplace);
     args.validate();
     return pack(F::relu(input, opts));
 )
 
-NN(relu6, 1,
+NN(relu6, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::ReLU6FuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::relu6(input, *given)); }
     Options opts;
     SET(inplace);
     args.validate();
     return pack(F::relu6(input, opts));
 )
 
-NN(rrelu, 1,
+NN(rrelu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::RReLUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::rrelu(input, *given)); }
     Options opts;
     SET(lower);
     SET(upper);
@@ -941,9 +1019,10 @@ NN(rrelu, 1,
     return pack(F::rrelu(input, opts));
 )
 
-NN(selu, 1,
+NN(selu, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::SELUFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::selu(input, *given)); }
     Options opts;
     SET(inplace);
     args.validate();
@@ -956,10 +1035,11 @@ NN(silu, 1,
     return pack(F::silu(input));
 )
 
-NN(smooth_l1_loss, 2,
+NN(smooth_l1_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::SmoothL1LossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::smooth_l1_loss(input, target, *given)); }
     Options opts;
     SET(reduction);
     SET(beta);
@@ -967,10 +1047,11 @@ NN(smooth_l1_loss, 2,
     return pack(F::smooth_l1_loss(input, target, opts));
 )
 
-NN(soft_margin_loss, 2,
+NN(soft_margin_loss, 3,
     auto input = args.read<at::Tensor>(0, "input");
     auto target = args.read<at::Tensor>(1, "target");
     using Options = F::SoftMarginLossFuncOptions;
+    if (auto given = args.options_object<Options>(2)) { args.validate(); return pack(F::soft_margin_loss(input, target, *given)); }
     Options opts;
     SET(reduction);
     args.validate();
@@ -980,6 +1061,7 @@ NN(soft_margin_loss, 2,
 NN(softmax, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::SoftmaxFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::softmax(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().dim())>>(1, "dim"));
     SET(dtype);
     args.validate();
@@ -989,15 +1071,17 @@ NN(softmax, 2,
 NN(softmin, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::SoftminFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::softmin(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().dim())>>(1, "dim"));
     SET(dtype);
     args.validate();
     return pack(F::softmin(input, opts));
 )
 
-NN(softplus, 1,
+NN(softplus, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::SoftplusFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::softplus(input, *given)); }
     Options opts;
     SET(beta);
     SET(threshold);
@@ -1005,9 +1089,10 @@ NN(softplus, 1,
     return pack(F::softplus(input, opts));
 )
 
-NN(softshrink, 1,
+NN(softshrink, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::SoftshrinkFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::softshrink(input, *given)); }
     Options opts;
     SET(lambda);
     args.validate();
@@ -1029,17 +1114,19 @@ NN(tanhshrink, 1,
 NN(threshold, 3,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::ThresholdFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::threshold(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().threshold())>>(1, "threshold"), args.read<Field<decltype(std::declval<Options>().value())>>(2, "value"));
     SET(inplace);
     args.validate();
     return pack(F::threshold(input, opts));
 )
 
-NN(triplet_margin_loss, 3,
+NN(triplet_margin_loss, 4,
     auto anchor = args.read<at::Tensor>(0, "anchor");
     auto positive = args.read<at::Tensor>(1, "positive");
     auto negative = args.read<at::Tensor>(2, "negative");
     using Options = F::TripletMarginLossFuncOptions;
+    if (auto given = args.options_object<Options>(3)) { args.validate(); return pack(F::triplet_margin_loss(anchor, positive, negative, *given)); }
     Options opts;
     SET(margin);
     SET(p);
@@ -1050,11 +1137,12 @@ NN(triplet_margin_loss, 3,
     return pack(F::triplet_margin_loss(anchor, positive, negative, opts));
 )
 
-NN(triplet_margin_with_distance_loss, 3,
+NN(triplet_margin_with_distance_loss, 4,
     auto anchor = args.read<at::Tensor>(0, "anchor");
     auto positive = args.read<at::Tensor>(1, "positive");
     auto negative = args.read<at::Tensor>(2, "negative");
     using Options = F::TripletMarginWithDistanceLossFuncOptions;
+    if (auto given = args.options_object<Options>(3)) { args.validate(); return pack(F::triplet_margin_with_distance_loss(anchor, positive, negative, *given)); }
     Options opts;
     SET(distance_function);
     SET(margin);
@@ -1067,6 +1155,7 @@ NN(triplet_margin_with_distance_loss, 3,
 NN(unfold, 2,
     auto input = args.read<at::Tensor>(0, "input");
     using Options = F::UnfoldFuncOptions;
+    if (auto given = args.options_object<Options>(1)) { args.validate(); return pack(F::unfold(input, *given)); }
     Options opts(args.read<Field<decltype(std::declval<Options>().kernel_size())>>(1, "kernel_size"));
     SET(dilation);
     SET(padding);

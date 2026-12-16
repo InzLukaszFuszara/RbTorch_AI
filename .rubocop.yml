@@ -1,5 +1,12 @@
+inherit_mode:
+  merge:
+    - Exclude
+
 AllCops:
   NewCops: enable
+  # Jednowierszowe wyrażenia generowane przez tools/nn_reference.py, jak wiersze programu C++.
+  Exclude:
+    - test/nn_api_cases.rb
   TargetRubyVersion: 3.1
 
 # mkmf konfiguruje kompilator przez zmienne globalne.
@@ -28,6 +35,7 @@ Lint/EmptyClass:
     - lib/rbtorch_ai/simple.rb
     - lib/rbtorch_ai/aten_rest.rb
     - lib/rbtorch_ai/autograd_api.rb
+    - lib/rbtorch_ai/nn_api.rb
 
 # Zachowaj oryginalne sygnatury ATen w generowanym RDoc.
 Layout/LineLength:
@@ -38,6 +46,7 @@ Layout/LineLength:
     - lib/rbtorch_ai/simple.rb
     - lib/rbtorch_ai/aten_rest.rb
     - lib/rbtorch_ai/autograd_api.rb
+    - lib/rbtorch_ai/nn_api.rb
     - lib/rbtorch_ai/functional.rb
     - lib/rbtorch_ai/tensor.rb
     - lib/rbtorch_ai/layers.rb
@@ -51,6 +60,7 @@ Metrics/ModuleLength:
     - lib/rbtorch_ai/layers.rb
     - test/c10_verify_cases.rb
     - test/autograd_api_cases.rb
+    - lib/rbtorch_ai/nn_api.rb
 
 # Sygnatury i nazwy parametrów odpowiadają opcjom LibTorch.
 Metrics/ParameterLists:

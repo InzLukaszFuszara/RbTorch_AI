@@ -1,0 +1,1764 @@
+[
+ {
+  "owner": "torch::nn::AdaptiveAvgPoolOptions",
+  "cpp": "torch::nn::AdaptiveAvgPoolOptions<ExpandingArray<1>>",
+  "ruby": "AdaptiveAvgPool1dOptions",
+  "aliases": [
+   "Functional::AdaptiveAvgPool1dFuncOptions"
+  ],
+  "fields": [
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::AdaptiveAvgPoolOptions",
+  "cpp": "torch::nn::AdaptiveAvgPoolOptions<ExpandingArrayWithOptionalElem<2>>",
+  "ruby": "AdaptiveAvgPool2dOptions",
+  "aliases": [
+   "Functional::AdaptiveAvgPool2dFuncOptions"
+  ],
+  "fields": [
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::AdaptiveAvgPoolOptions",
+  "cpp": "torch::nn::AdaptiveAvgPoolOptions<ExpandingArrayWithOptionalElem<3>>",
+  "ruby": "AdaptiveAvgPool3dOptions",
+  "aliases": [
+   "Functional::AdaptiveAvgPool3dFuncOptions"
+  ],
+  "fields": [
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::AdaptiveLogSoftmaxWithLossOptions",
+  "cpp": "torch::nn::AdaptiveLogSoftmaxWithLossOptions",
+  "ruby": "AdaptiveLogSoftmaxWithLossOptions",
+  "aliases": [],
+  "fields": [
+   "in_features",
+   "n_classes",
+   "cutoffs",
+   "div_value",
+   "head_bias"
+  ]
+ },
+ {
+  "owner": "torch::nn::AdaptiveMaxPoolOptions",
+  "cpp": "torch::nn::AdaptiveMaxPoolOptions<ExpandingArray<1>>",
+  "ruby": "AdaptiveMaxPool1dOptions",
+  "aliases": [
+   "Functional::AdaptiveMaxPool1dFuncOptions"
+  ],
+  "fields": [
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::AdaptiveMaxPoolOptions",
+  "cpp": "torch::nn::AdaptiveMaxPoolOptions<ExpandingArrayWithOptionalElem<2>>",
+  "ruby": "AdaptiveMaxPool2dOptions",
+  "aliases": [
+   "Functional::AdaptiveMaxPool2dFuncOptions"
+  ],
+  "fields": [
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::AdaptiveMaxPoolOptions",
+  "cpp": "torch::nn::AdaptiveMaxPoolOptions<ExpandingArrayWithOptionalElem<3>>",
+  "ruby": "AdaptiveMaxPool3dOptions",
+  "aliases": [
+   "Functional::AdaptiveMaxPool3dFuncOptions"
+  ],
+  "fields": [
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::AvgPoolOptions",
+  "cpp": "torch::nn::AvgPoolOptions<1>",
+  "ruby": "AvgPool1dOptions",
+  "aliases": [
+   "Functional::AvgPool1dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "ceil_mode",
+   "count_include_pad",
+   "divisor_override"
+  ]
+ },
+ {
+  "owner": "torch::nn::AvgPoolOptions",
+  "cpp": "torch::nn::AvgPoolOptions<2>",
+  "ruby": "AvgPool2dOptions",
+  "aliases": [
+   "Functional::AvgPool2dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "ceil_mode",
+   "count_include_pad",
+   "divisor_override"
+  ]
+ },
+ {
+  "owner": "torch::nn::AvgPoolOptions",
+  "cpp": "torch::nn::AvgPoolOptions<3>",
+  "ruby": "AvgPool3dOptions",
+  "aliases": [
+   "Functional::AvgPool3dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "ceil_mode",
+   "count_include_pad",
+   "divisor_override"
+  ]
+ },
+ {
+  "owner": "torch::nn::BCELossOptions",
+  "cpp": "torch::nn::BCELossOptions",
+  "ruby": "BCELossOptions",
+  "aliases": [
+   "Functional::BinaryCrossEntropyFuncOptions"
+  ],
+  "fields": [
+   "weight",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::BCEWithLogitsLossOptions",
+  "cpp": "torch::nn::BCEWithLogitsLossOptions",
+  "ruby": "BCEWithLogitsLossOptions",
+  "aliases": [
+   "Functional::BinaryCrossEntropyWithLogitsFuncOptions"
+  ],
+  "fields": [
+   "weight",
+   "reduction",
+   "pos_weight"
+  ]
+ },
+ {
+  "owner": "torch::nn::BatchNormOptions",
+  "cpp": "torch::nn::BatchNormOptions",
+  "ruby": "BatchNormOptions",
+  "aliases": [
+   "BatchNorm1dOptions",
+   "BatchNorm2dOptions",
+   "BatchNorm3dOptions"
+  ],
+  "fields": [
+   "num_features",
+   "eps",
+   "momentum",
+   "affine",
+   "track_running_stats"
+  ]
+ },
+ {
+  "owner": "torch::nn::BilinearOptions",
+  "cpp": "torch::nn::BilinearOptions",
+  "ruby": "BilinearOptions",
+  "aliases": [],
+  "fields": [
+   "in1_features",
+   "in2_features",
+   "out_features",
+   "bias"
+  ]
+ },
+ {
+  "owner": "torch::nn::CELUOptions",
+  "cpp": "torch::nn::CELUOptions",
+  "ruby": "CELUOptions",
+  "aliases": [
+   "Functional::CELUFuncOptions"
+  ],
+  "fields": [
+   "alpha",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::CTCLossOptions",
+  "cpp": "torch::nn::CTCLossOptions",
+  "ruby": "CTCLossOptions",
+  "aliases": [
+   "Functional::CTCLossFuncOptions"
+  ],
+  "fields": [
+   "blank",
+   "reduction",
+   "zero_infinity"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConstantPadOptions",
+  "cpp": "torch::nn::ConstantPadOptions<1>",
+  "ruby": "ConstantPad1dOptions",
+  "aliases": [],
+  "fields": [
+   "padding",
+   "value"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConstantPadOptions",
+  "cpp": "torch::nn::ConstantPadOptions<2>",
+  "ruby": "ConstantPad2dOptions",
+  "aliases": [],
+  "fields": [
+   "padding",
+   "value"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConstantPadOptions",
+  "cpp": "torch::nn::ConstantPadOptions<3>",
+  "ruby": "ConstantPad3dOptions",
+  "aliases": [],
+  "fields": [
+   "padding",
+   "value"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConvOptions",
+  "cpp": "torch::nn::ConvOptions<1>",
+  "ruby": "Conv1dOptions",
+  "aliases": [],
+  "fields": [
+   "in_channels",
+   "out_channels",
+   "kernel_size",
+   "stride",
+   "padding",
+   "dilation",
+   "groups",
+   "bias",
+   "padding_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConvOptions",
+  "cpp": "torch::nn::ConvOptions<2>",
+  "ruby": "Conv2dOptions",
+  "aliases": [],
+  "fields": [
+   "in_channels",
+   "out_channels",
+   "kernel_size",
+   "stride",
+   "padding",
+   "dilation",
+   "groups",
+   "bias",
+   "padding_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConvOptions",
+  "cpp": "torch::nn::ConvOptions<3>",
+  "ruby": "Conv3dOptions",
+  "aliases": [],
+  "fields": [
+   "in_channels",
+   "out_channels",
+   "kernel_size",
+   "stride",
+   "padding",
+   "dilation",
+   "groups",
+   "bias",
+   "padding_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConvTransposeOptions",
+  "cpp": "torch::nn::ConvTransposeOptions<1>",
+  "ruby": "ConvTranspose1dOptions",
+  "aliases": [],
+  "fields": [
+   "in_channels",
+   "out_channels",
+   "kernel_size",
+   "stride",
+   "padding",
+   "output_padding",
+   "groups",
+   "bias",
+   "dilation",
+   "padding_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConvTransposeOptions",
+  "cpp": "torch::nn::ConvTransposeOptions<2>",
+  "ruby": "ConvTranspose2dOptions",
+  "aliases": [],
+  "fields": [
+   "in_channels",
+   "out_channels",
+   "kernel_size",
+   "stride",
+   "padding",
+   "output_padding",
+   "groups",
+   "bias",
+   "dilation",
+   "padding_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::ConvTransposeOptions",
+  "cpp": "torch::nn::ConvTransposeOptions<3>",
+  "ruby": "ConvTranspose3dOptions",
+  "aliases": [],
+  "fields": [
+   "in_channels",
+   "out_channels",
+   "kernel_size",
+   "stride",
+   "padding",
+   "output_padding",
+   "groups",
+   "bias",
+   "dilation",
+   "padding_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::CosineEmbeddingLossOptions",
+  "cpp": "torch::nn::CosineEmbeddingLossOptions",
+  "ruby": "CosineEmbeddingLossOptions",
+  "aliases": [
+   "Functional::CosineEmbeddingLossFuncOptions"
+  ],
+  "fields": [
+   "margin",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::CosineSimilarityOptions",
+  "cpp": "torch::nn::CosineSimilarityOptions",
+  "ruby": "CosineSimilarityOptions",
+  "aliases": [
+   "Functional::CosineSimilarityFuncOptions"
+  ],
+  "fields": [
+   "dim",
+   "eps"
+  ]
+ },
+ {
+  "owner": "torch::nn::CrossEntropyLossOptions",
+  "cpp": "torch::nn::CrossEntropyLossOptions",
+  "ruby": "CrossEntropyLossOptions",
+  "aliases": [
+   "Functional::CrossEntropyFuncOptions"
+  ],
+  "fields": [
+   "weight",
+   "ignore_index",
+   "reduction",
+   "label_smoothing"
+  ]
+ },
+ {
+  "owner": "torch::nn::CrossMapLRN2dOptions",
+  "cpp": "torch::nn::CrossMapLRN2dOptions",
+  "ruby": "CrossMapLRN2dOptions",
+  "aliases": [],
+  "fields": [
+   "size",
+   "alpha",
+   "beta",
+   "k"
+  ]
+ },
+ {
+  "owner": "torch::nn::DropoutOptions",
+  "cpp": "torch::nn::DropoutOptions",
+  "ruby": "DropoutOptions",
+  "aliases": [
+   "Dropout2dOptions",
+   "Dropout3dOptions",
+   "AlphaDropoutOptions",
+   "FeatureAlphaDropoutOptions"
+  ],
+  "fields": [
+   "p",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::ELUOptions",
+  "cpp": "torch::nn::ELUOptions",
+  "ruby": "ELUOptions",
+  "aliases": [
+   "Functional::ELUFuncOptions"
+  ],
+  "fields": [
+   "alpha",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::EmbeddingBagFromPretrainedOptions",
+  "cpp": "torch::nn::EmbeddingBagFromPretrainedOptions",
+  "ruby": "EmbeddingBagFromPretrainedOptions",
+  "aliases": [],
+  "fields": [
+   "freeze",
+   "max_norm",
+   "norm_type",
+   "scale_grad_by_freq",
+   "mode",
+   "sparse",
+   "include_last_offset",
+   "padding_idx"
+  ]
+ },
+ {
+  "owner": "torch::nn::EmbeddingBagOptions",
+  "cpp": "torch::nn::EmbeddingBagOptions",
+  "ruby": "EmbeddingBagOptions",
+  "aliases": [],
+  "fields": [
+   "num_embeddings",
+   "embedding_dim",
+   "max_norm",
+   "norm_type",
+   "scale_grad_by_freq",
+   "mode",
+   "sparse",
+   "_weight",
+   "include_last_offset",
+   "padding_idx"
+  ]
+ },
+ {
+  "owner": "torch::nn::EmbeddingFromPretrainedOptions",
+  "cpp": "torch::nn::EmbeddingFromPretrainedOptions",
+  "ruby": "EmbeddingFromPretrainedOptions",
+  "aliases": [],
+  "fields": [
+   "freeze",
+   "padding_idx",
+   "max_norm",
+   "norm_type",
+   "scale_grad_by_freq",
+   "sparse"
+  ]
+ },
+ {
+  "owner": "torch::nn::EmbeddingOptions",
+  "cpp": "torch::nn::EmbeddingOptions",
+  "ruby": "EmbeddingOptions",
+  "aliases": [],
+  "fields": [
+   "num_embeddings",
+   "embedding_dim",
+   "padding_idx",
+   "max_norm",
+   "norm_type",
+   "scale_grad_by_freq",
+   "sparse",
+   "_weight"
+  ]
+ },
+ {
+  "owner": "torch::nn::FlattenOptions",
+  "cpp": "torch::nn::FlattenOptions",
+  "ruby": "FlattenOptions",
+  "aliases": [],
+  "fields": [
+   "start_dim",
+   "end_dim"
+  ]
+ },
+ {
+  "owner": "torch::nn::FoldOptions",
+  "cpp": "torch::nn::FoldOptions",
+  "ruby": "FoldOptions",
+  "aliases": [
+   "Functional::FoldFuncOptions"
+  ],
+  "fields": [
+   "output_size",
+   "kernel_size",
+   "dilation",
+   "padding",
+   "stride"
+  ]
+ },
+ {
+  "owner": "torch::nn::FractionalMaxPoolOptions",
+  "cpp": "torch::nn::FractionalMaxPoolOptions<2>",
+  "ruby": "FractionalMaxPool2dOptions",
+  "aliases": [
+   "Functional::FractionalMaxPool2dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "output_size",
+   "output_ratio",
+   "_random_samples"
+  ]
+ },
+ {
+  "owner": "torch::nn::FractionalMaxPoolOptions",
+  "cpp": "torch::nn::FractionalMaxPoolOptions<3>",
+  "ruby": "FractionalMaxPool3dOptions",
+  "aliases": [
+   "Functional::FractionalMaxPool3dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "output_size",
+   "output_ratio",
+   "_random_samples"
+  ]
+ },
+ {
+  "owner": "torch::nn::GELUOptions",
+  "cpp": "torch::nn::GELUOptions",
+  "ruby": "GELUOptions",
+  "aliases": [
+   "Functional::GELUFuncOptions"
+  ],
+  "fields": [
+   "approximate"
+  ]
+ },
+ {
+  "owner": "torch::nn::GLUOptions",
+  "cpp": "torch::nn::GLUOptions",
+  "ruby": "GLUOptions",
+  "aliases": [
+   "Functional::GLUFuncOptions"
+  ],
+  "fields": [
+   "dim"
+  ]
+ },
+ {
+  "owner": "torch::nn::GRUCellOptions",
+  "cpp": "torch::nn::GRUCellOptions",
+  "ruby": "GRUCellOptions",
+  "aliases": [],
+  "fields": [
+   "input_size",
+   "hidden_size",
+   "bias"
+  ]
+ },
+ {
+  "owner": "torch::nn::GRUOptions",
+  "cpp": "torch::nn::GRUOptions",
+  "ruby": "GRUOptions",
+  "aliases": [],
+  "fields": [
+   "input_size",
+   "hidden_size",
+   "num_layers",
+   "bias",
+   "batch_first",
+   "dropout",
+   "bidirectional"
+  ]
+ },
+ {
+  "owner": "torch::nn::GroupNormOptions",
+  "cpp": "torch::nn::GroupNormOptions",
+  "ruby": "GroupNormOptions",
+  "aliases": [],
+  "fields": [
+   "num_groups",
+   "num_channels",
+   "eps",
+   "affine"
+  ]
+ },
+ {
+  "owner": "torch::nn::HardshrinkOptions",
+  "cpp": "torch::nn::HardshrinkOptions",
+  "ruby": "HardshrinkOptions",
+  "aliases": [
+   "Functional::HardshrinkFuncOptions"
+  ],
+  "fields": [
+   "lambda"
+  ]
+ },
+ {
+  "owner": "torch::nn::HardtanhOptions",
+  "cpp": "torch::nn::HardtanhOptions",
+  "ruby": "HardtanhOptions",
+  "aliases": [
+   "Functional::HardtanhFuncOptions"
+  ],
+  "fields": [
+   "min_val",
+   "max_val",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::HingeEmbeddingLossOptions",
+  "cpp": "torch::nn::HingeEmbeddingLossOptions",
+  "ruby": "HingeEmbeddingLossOptions",
+  "aliases": [
+   "Functional::HingeEmbeddingLossFuncOptions"
+  ],
+  "fields": [
+   "margin",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::HuberLossOptions",
+  "cpp": "torch::nn::HuberLossOptions",
+  "ruby": "HuberLossOptions",
+  "aliases": [
+   "Functional::HuberLossFuncOptions"
+  ],
+  "fields": [
+   "reduction",
+   "delta"
+  ]
+ },
+ {
+  "owner": "torch::nn::InstanceNormOptions",
+  "cpp": "torch::nn::InstanceNormOptions",
+  "ruby": "InstanceNormOptions",
+  "aliases": [
+   "InstanceNorm1dOptions",
+   "InstanceNorm2dOptions",
+   "InstanceNorm3dOptions"
+  ],
+  "fields": [
+   "num_features",
+   "eps",
+   "momentum",
+   "affine",
+   "track_running_stats"
+  ]
+ },
+ {
+  "owner": "torch::nn::KLDivLossOptions",
+  "cpp": "torch::nn::KLDivLossOptions",
+  "ruby": "KLDivLossOptions",
+  "aliases": [
+   "Functional::KLDivFuncOptions"
+  ],
+  "fields": [
+   "reduction",
+   "log_target"
+  ]
+ },
+ {
+  "owner": "torch::nn::L1LossOptions",
+  "cpp": "torch::nn::L1LossOptions",
+  "ruby": "L1LossOptions",
+  "aliases": [
+   "Functional::L1LossFuncOptions"
+  ],
+  "fields": [
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::LPPoolOptions",
+  "cpp": "torch::nn::LPPoolOptions<1>",
+  "ruby": "LPPool1dOptions",
+  "aliases": [
+   "Functional::LPPool1dFuncOptions"
+  ],
+  "fields": [
+   "norm_type",
+   "kernel_size",
+   "stride",
+   "ceil_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::LPPoolOptions",
+  "cpp": "torch::nn::LPPoolOptions<2>",
+  "ruby": "LPPool2dOptions",
+  "aliases": [
+   "Functional::LPPool2dFuncOptions"
+  ],
+  "fields": [
+   "norm_type",
+   "kernel_size",
+   "stride",
+   "ceil_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::LPPoolOptions",
+  "cpp": "torch::nn::LPPoolOptions<3>",
+  "ruby": "LPPool3dOptions",
+  "aliases": [
+   "Functional::LPPool3dFuncOptions"
+  ],
+  "fields": [
+   "norm_type",
+   "kernel_size",
+   "stride",
+   "ceil_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::LSTMCellOptions",
+  "cpp": "torch::nn::LSTMCellOptions",
+  "ruby": "LSTMCellOptions",
+  "aliases": [],
+  "fields": [
+   "input_size",
+   "hidden_size",
+   "bias"
+  ]
+ },
+ {
+  "owner": "torch::nn::LSTMOptions",
+  "cpp": "torch::nn::LSTMOptions",
+  "ruby": "LSTMOptions",
+  "aliases": [],
+  "fields": [
+   "input_size",
+   "hidden_size",
+   "num_layers",
+   "bias",
+   "batch_first",
+   "dropout",
+   "bidirectional",
+   "proj_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::LayerNormOptions",
+  "cpp": "torch::nn::LayerNormOptions",
+  "ruby": "LayerNormOptions",
+  "aliases": [],
+  "fields": [
+   "normalized_shape",
+   "eps",
+   "elementwise_affine"
+  ]
+ },
+ {
+  "owner": "torch::nn::LeakyReLUOptions",
+  "cpp": "torch::nn::LeakyReLUOptions",
+  "ruby": "LeakyReLUOptions",
+  "aliases": [
+   "Functional::LeakyReLUFuncOptions"
+  ],
+  "fields": [
+   "negative_slope",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::LinearOptions",
+  "cpp": "torch::nn::LinearOptions",
+  "ruby": "LinearOptions",
+  "aliases": [],
+  "fields": [
+   "in_features",
+   "out_features",
+   "bias"
+  ]
+ },
+ {
+  "owner": "torch::nn::LocalResponseNormOptions",
+  "cpp": "torch::nn::LocalResponseNormOptions",
+  "ruby": "LocalResponseNormOptions",
+  "aliases": [
+   "Functional::LocalResponseNormFuncOptions"
+  ],
+  "fields": [
+   "size",
+   "alpha",
+   "beta",
+   "k"
+  ]
+ },
+ {
+  "owner": "torch::nn::LogSoftmaxOptions",
+  "cpp": "torch::nn::LogSoftmaxOptions",
+  "ruby": "LogSoftmaxOptions",
+  "aliases": [],
+  "fields": [
+   "dim"
+  ]
+ },
+ {
+  "owner": "torch::nn::MSELossOptions",
+  "cpp": "torch::nn::MSELossOptions",
+  "ruby": "MSELossOptions",
+  "aliases": [
+   "Functional::MSELossFuncOptions"
+  ],
+  "fields": [
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::MarginRankingLossOptions",
+  "cpp": "torch::nn::MarginRankingLossOptions",
+  "ruby": "MarginRankingLossOptions",
+  "aliases": [
+   "Functional::MarginRankingLossFuncOptions"
+  ],
+  "fields": [
+   "margin",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::MaxPoolOptions",
+  "cpp": "torch::nn::MaxPoolOptions<1>",
+  "ruby": "MaxPool1dOptions",
+  "aliases": [
+   "Functional::MaxPool1dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "dilation",
+   "ceil_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::MaxPoolOptions",
+  "cpp": "torch::nn::MaxPoolOptions<2>",
+  "ruby": "MaxPool2dOptions",
+  "aliases": [
+   "Functional::MaxPool2dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "dilation",
+   "ceil_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::MaxPoolOptions",
+  "cpp": "torch::nn::MaxPoolOptions<3>",
+  "ruby": "MaxPool3dOptions",
+  "aliases": [
+   "Functional::MaxPool3dFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "dilation",
+   "ceil_mode"
+  ]
+ },
+ {
+  "owner": "torch::nn::MaxUnpoolOptions",
+  "cpp": "torch::nn::MaxUnpoolOptions<1>",
+  "ruby": "MaxUnpool1dOptions",
+  "aliases": [],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::MaxUnpoolOptions",
+  "cpp": "torch::nn::MaxUnpoolOptions<2>",
+  "ruby": "MaxUnpool2dOptions",
+  "aliases": [],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::MaxUnpoolOptions",
+  "cpp": "torch::nn::MaxUnpoolOptions<3>",
+  "ruby": "MaxUnpool3dOptions",
+  "aliases": [],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::MultiLabelMarginLossOptions",
+  "cpp": "torch::nn::MultiLabelMarginLossOptions",
+  "ruby": "MultiLabelMarginLossOptions",
+  "aliases": [
+   "Functional::MultilabelMarginLossFuncOptions"
+  ],
+  "fields": [
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::MultiLabelSoftMarginLossOptions",
+  "cpp": "torch::nn::MultiLabelSoftMarginLossOptions",
+  "ruby": "MultiLabelSoftMarginLossOptions",
+  "aliases": [
+   "Functional::MultilabelSoftMarginLossFuncOptions"
+  ],
+  "fields": [
+   "weight",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::MultiMarginLossOptions",
+  "cpp": "torch::nn::MultiMarginLossOptions",
+  "ruby": "MultiMarginLossOptions",
+  "aliases": [
+   "Functional::MultiMarginLossFuncOptions"
+  ],
+  "fields": [
+   "p",
+   "margin",
+   "weight",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::MultiheadAttentionOptions",
+  "cpp": "torch::nn::MultiheadAttentionOptions",
+  "ruby": "MultiheadAttentionOptions",
+  "aliases": [],
+  "fields": [
+   "embed_dim",
+   "num_heads",
+   "dropout",
+   "bias",
+   "add_bias_kv",
+   "add_zero_attn",
+   "kdim",
+   "vdim"
+  ]
+ },
+ {
+  "owner": "torch::nn::NLLLossOptions",
+  "cpp": "torch::nn::NLLLossOptions",
+  "ruby": "NLLLossOptions",
+  "aliases": [
+   "Functional::NLLLossFuncOptions"
+  ],
+  "fields": [
+   "weight",
+   "ignore_index",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::PReLUOptions",
+  "cpp": "torch::nn::PReLUOptions",
+  "ruby": "PReLUOptions",
+  "aliases": [],
+  "fields": [
+   "num_parameters",
+   "init"
+  ]
+ },
+ {
+  "owner": "torch::nn::PairwiseDistanceOptions",
+  "cpp": "torch::nn::PairwiseDistanceOptions",
+  "ruby": "PairwiseDistanceOptions",
+  "aliases": [
+   "Functional::PairwiseDistanceFuncOptions"
+  ],
+  "fields": [
+   "p",
+   "eps",
+   "keepdim"
+  ]
+ },
+ {
+  "owner": "torch::nn::PixelShuffleOptions",
+  "cpp": "torch::nn::PixelShuffleOptions",
+  "ruby": "PixelShuffleOptions",
+  "aliases": [
+   "Functional::PixelShuffleFuncOptions"
+  ],
+  "fields": [
+   "upscale_factor"
+  ]
+ },
+ {
+  "owner": "torch::nn::PixelUnshuffleOptions",
+  "cpp": "torch::nn::PixelUnshuffleOptions",
+  "ruby": "PixelUnshuffleOptions",
+  "aliases": [
+   "Functional::PixelUnshuffleFuncOptions"
+  ],
+  "fields": [
+   "downscale_factor"
+  ]
+ },
+ {
+  "owner": "torch::nn::PoissonNLLLossOptions",
+  "cpp": "torch::nn::PoissonNLLLossOptions",
+  "ruby": "PoissonNLLLossOptions",
+  "aliases": [
+   "Functional::PoissonNLLLossFuncOptions"
+  ],
+  "fields": [
+   "log_input",
+   "full",
+   "eps",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::RNNCellOptions",
+  "cpp": "torch::nn::RNNCellOptions",
+  "ruby": "RNNCellOptions",
+  "aliases": [],
+  "fields": [
+   "input_size",
+   "hidden_size",
+   "bias",
+   "nonlinearity"
+  ]
+ },
+ {
+  "owner": "torch::nn::RNNOptions",
+  "cpp": "torch::nn::RNNOptions",
+  "ruby": "RNNOptions",
+  "aliases": [],
+  "fields": [
+   "input_size",
+   "hidden_size",
+   "num_layers",
+   "nonlinearity",
+   "bias",
+   "batch_first",
+   "dropout",
+   "bidirectional"
+  ]
+ },
+ {
+  "owner": "torch::nn::RReLUOptions",
+  "cpp": "torch::nn::RReLUOptions",
+  "ruby": "RReLUOptions",
+  "aliases": [],
+  "fields": [
+   "lower",
+   "upper",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReLU6Options",
+  "cpp": "torch::nn::ReLU6Options",
+  "ruby": "ReLU6Options",
+  "aliases": [
+   "Functional::ReLU6FuncOptions"
+  ],
+  "fields": [
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReLUOptions",
+  "cpp": "torch::nn::ReLUOptions",
+  "ruby": "ReLUOptions",
+  "aliases": [
+   "Functional::ReLUFuncOptions"
+  ],
+  "fields": [
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReflectionPadOptions",
+  "cpp": "torch::nn::ReflectionPadOptions<1>",
+  "ruby": "ReflectionPad1dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReflectionPadOptions",
+  "cpp": "torch::nn::ReflectionPadOptions<2>",
+  "ruby": "ReflectionPad2dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReflectionPadOptions",
+  "cpp": "torch::nn::ReflectionPadOptions<3>",
+  "ruby": "ReflectionPad3dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReplicationPadOptions",
+  "cpp": "torch::nn::ReplicationPadOptions<1>",
+  "ruby": "ReplicationPad1dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReplicationPadOptions",
+  "cpp": "torch::nn::ReplicationPadOptions<2>",
+  "ruby": "ReplicationPad2dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::ReplicationPadOptions",
+  "cpp": "torch::nn::ReplicationPadOptions<3>",
+  "ruby": "ReplicationPad3dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::SELUOptions",
+  "cpp": "torch::nn::SELUOptions",
+  "ruby": "SELUOptions",
+  "aliases": [
+   "Functional::SELUFuncOptions"
+  ],
+  "fields": [
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::SmoothL1LossOptions",
+  "cpp": "torch::nn::SmoothL1LossOptions",
+  "ruby": "SmoothL1LossOptions",
+  "aliases": [
+   "Functional::SmoothL1LossFuncOptions"
+  ],
+  "fields": [
+   "reduction",
+   "beta"
+  ]
+ },
+ {
+  "owner": "torch::nn::SoftMarginLossOptions",
+  "cpp": "torch::nn::SoftMarginLossOptions",
+  "ruby": "SoftMarginLossOptions",
+  "aliases": [
+   "Functional::SoftMarginLossFuncOptions"
+  ],
+  "fields": [
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::SoftmaxOptions",
+  "cpp": "torch::nn::SoftmaxOptions",
+  "ruby": "SoftmaxOptions",
+  "aliases": [],
+  "fields": [
+   "dim"
+  ]
+ },
+ {
+  "owner": "torch::nn::SoftminOptions",
+  "cpp": "torch::nn::SoftminOptions",
+  "ruby": "SoftminOptions",
+  "aliases": [],
+  "fields": [
+   "dim"
+  ]
+ },
+ {
+  "owner": "torch::nn::SoftplusOptions",
+  "cpp": "torch::nn::SoftplusOptions",
+  "ruby": "SoftplusOptions",
+  "aliases": [
+   "Functional::SoftplusFuncOptions"
+  ],
+  "fields": [
+   "beta",
+   "threshold"
+  ]
+ },
+ {
+  "owner": "torch::nn::SoftshrinkOptions",
+  "cpp": "torch::nn::SoftshrinkOptions",
+  "ruby": "SoftshrinkOptions",
+  "aliases": [
+   "Functional::SoftshrinkFuncOptions"
+  ],
+  "fields": [
+   "lambda"
+  ]
+ },
+ {
+  "owner": "torch::nn::ThresholdOptions",
+  "cpp": "torch::nn::ThresholdOptions",
+  "ruby": "ThresholdOptions",
+  "aliases": [
+   "Functional::ThresholdFuncOptions"
+  ],
+  "fields": [
+   "threshold",
+   "value",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::TransformerDecoderLayerOptions",
+  "cpp": "torch::nn::TransformerDecoderLayerOptions",
+  "ruby": "TransformerDecoderLayerOptions",
+  "aliases": [],
+  "fields": [
+   "d_model",
+   "nhead",
+   "dim_feedforward",
+   "dropout",
+   "activation"
+  ]
+ },
+ {
+  "owner": "torch::nn::TransformerDecoderOptions",
+  "cpp": "torch::nn::TransformerDecoderOptions",
+  "ruby": "TransformerDecoderOptions",
+  "aliases": [],
+  "fields": [
+   "decoder_layer",
+   "num_layers",
+   "norm"
+  ]
+ },
+ {
+  "owner": "torch::nn::TransformerEncoderLayerOptions",
+  "cpp": "torch::nn::TransformerEncoderLayerOptions",
+  "ruby": "TransformerEncoderLayerOptions",
+  "aliases": [],
+  "fields": [
+   "d_model",
+   "nhead",
+   "dim_feedforward",
+   "dropout",
+   "activation"
+  ]
+ },
+ {
+  "owner": "torch::nn::TransformerEncoderOptions",
+  "cpp": "torch::nn::TransformerEncoderOptions",
+  "ruby": "TransformerEncoderOptions",
+  "aliases": [],
+  "fields": [
+   "encoder_layer",
+   "num_layers",
+   "norm"
+  ]
+ },
+ {
+  "owner": "torch::nn::TransformerOptions",
+  "cpp": "torch::nn::TransformerOptions",
+  "ruby": "TransformerOptions",
+  "aliases": [],
+  "fields": [
+   "d_model",
+   "nhead",
+   "num_encoder_layers",
+   "num_decoder_layers",
+   "dim_feedforward",
+   "dropout",
+   "activation",
+   "custom_encoder",
+   "custom_decoder"
+  ]
+ },
+ {
+  "owner": "torch::nn::TripletMarginLossOptions",
+  "cpp": "torch::nn::TripletMarginLossOptions",
+  "ruby": "TripletMarginLossOptions",
+  "aliases": [
+   "Functional::TripletMarginLossFuncOptions"
+  ],
+  "fields": [
+   "margin",
+   "p",
+   "eps",
+   "swap",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::TripletMarginWithDistanceLossOptions",
+  "cpp": "torch::nn::TripletMarginWithDistanceLossOptions",
+  "ruby": "TripletMarginWithDistanceLossOptions",
+  "aliases": [
+   "Functional::TripletMarginWithDistanceLossFuncOptions"
+  ],
+  "fields": [
+   "distance_function",
+   "margin",
+   "swap",
+   "reduction"
+  ]
+ },
+ {
+  "owner": "torch::nn::UnflattenOptions",
+  "cpp": "torch::nn::UnflattenOptions",
+  "ruby": "UnflattenOptions",
+  "aliases": [],
+  "fields": [
+   "dim",
+   "dimname",
+   "sizes",
+   "namedshape"
+  ]
+ },
+ {
+  "owner": "torch::nn::UnfoldOptions",
+  "cpp": "torch::nn::UnfoldOptions",
+  "ruby": "UnfoldOptions",
+  "aliases": [
+   "Functional::UnfoldFuncOptions"
+  ],
+  "fields": [
+   "kernel_size",
+   "dilation",
+   "padding",
+   "stride"
+  ]
+ },
+ {
+  "owner": "torch::nn::UpsampleOptions",
+  "cpp": "torch::nn::UpsampleOptions",
+  "ruby": "UpsampleOptions",
+  "aliases": [],
+  "fields": [
+   "size",
+   "scale_factor",
+   "mode",
+   "align_corners"
+  ]
+ },
+ {
+  "owner": "torch::nn::ZeroPadOptions",
+  "cpp": "torch::nn::ZeroPadOptions<1>",
+  "ruby": "ZeroPad1dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::ZeroPadOptions",
+  "cpp": "torch::nn::ZeroPadOptions<2>",
+  "ruby": "ZeroPad2dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::ZeroPadOptions",
+  "cpp": "torch::nn::ZeroPadOptions<3>",
+  "ruby": "ZeroPad3dOptions",
+  "aliases": [],
+  "fields": [
+   "padding"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::AlphaDropoutFuncOptions",
+  "cpp": "torch::nn::functional::AlphaDropoutFuncOptions",
+  "ruby": "Functional::AlphaDropoutFuncOptions",
+  "aliases": [],
+  "fields": [
+   "p",
+   "training",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::BatchNormFuncOptions",
+  "cpp": "torch::nn::functional::BatchNormFuncOptions",
+  "ruby": "Functional::BatchNormFuncOptions",
+  "aliases": [],
+  "fields": [
+   "weight",
+   "bias",
+   "training",
+   "momentum",
+   "eps"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::ConvFuncOptions",
+  "cpp": "torch::nn::functional::ConvFuncOptions<1>",
+  "ruby": "Functional::Conv1dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "bias",
+   "stride",
+   "padding",
+   "dilation",
+   "groups"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::ConvFuncOptions",
+  "cpp": "torch::nn::functional::ConvFuncOptions<2>",
+  "ruby": "Functional::Conv2dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "bias",
+   "stride",
+   "padding",
+   "dilation",
+   "groups"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::ConvFuncOptions",
+  "cpp": "torch::nn::functional::ConvFuncOptions<3>",
+  "ruby": "Functional::Conv3dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "bias",
+   "stride",
+   "padding",
+   "dilation",
+   "groups"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::ConvTransposeFuncOptions",
+  "cpp": "torch::nn::functional::ConvTransposeFuncOptions<1>",
+  "ruby": "Functional::ConvTranspose1dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "bias",
+   "stride",
+   "padding",
+   "output_padding",
+   "groups",
+   "dilation"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::ConvTransposeFuncOptions",
+  "cpp": "torch::nn::functional::ConvTransposeFuncOptions<2>",
+  "ruby": "Functional::ConvTranspose2dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "bias",
+   "stride",
+   "padding",
+   "output_padding",
+   "groups",
+   "dilation"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::ConvTransposeFuncOptions",
+  "cpp": "torch::nn::functional::ConvTransposeFuncOptions<3>",
+  "ruby": "Functional::ConvTranspose3dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "bias",
+   "stride",
+   "padding",
+   "output_padding",
+   "groups",
+   "dilation"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::DropoutFuncOptions",
+  "cpp": "torch::nn::functional::DropoutFuncOptions",
+  "ruby": "Functional::DropoutFuncOptions",
+  "aliases": [
+   "Functional::Dropout2dFuncOptions",
+   "Functional::Dropout3dFuncOptions"
+  ],
+  "fields": [
+   "p",
+   "training",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::EmbeddingBagFuncOptions",
+  "cpp": "torch::nn::functional::EmbeddingBagFuncOptions",
+  "ruby": "Functional::EmbeddingBagFuncOptions",
+  "aliases": [],
+  "fields": [
+   "offsets",
+   "max_norm",
+   "norm_type",
+   "scale_grad_by_freq",
+   "mode",
+   "sparse",
+   "per_sample_weights",
+   "include_last_offset",
+   "padding_idx"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::EmbeddingFuncOptions",
+  "cpp": "torch::nn::functional::EmbeddingFuncOptions",
+  "ruby": "Functional::EmbeddingFuncOptions",
+  "aliases": [],
+  "fields": [
+   "padding_idx",
+   "max_norm",
+   "norm_type",
+   "scale_grad_by_freq",
+   "sparse"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::FeatureAlphaDropoutFuncOptions",
+  "cpp": "torch::nn::functional::FeatureAlphaDropoutFuncOptions",
+  "ruby": "Functional::FeatureAlphaDropoutFuncOptions",
+  "aliases": [],
+  "fields": [
+   "p",
+   "training",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::GridSampleFuncOptions",
+  "cpp": "torch::nn::functional::GridSampleFuncOptions",
+  "ruby": "Functional::GridSampleFuncOptions",
+  "aliases": [],
+  "fields": [
+   "mode",
+   "padding_mode",
+   "align_corners"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::GroupNormFuncOptions",
+  "cpp": "torch::nn::functional::GroupNormFuncOptions",
+  "ruby": "Functional::GroupNormFuncOptions",
+  "aliases": [],
+  "fields": [
+   "num_groups",
+   "weight",
+   "bias",
+   "eps"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::GumbelSoftmaxFuncOptions",
+  "cpp": "torch::nn::functional::GumbelSoftmaxFuncOptions",
+  "ruby": "Functional::GumbelSoftmaxFuncOptions",
+  "aliases": [],
+  "fields": [
+   "tau",
+   "hard",
+   "dim"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::InstanceNormFuncOptions",
+  "cpp": "torch::nn::functional::InstanceNormFuncOptions",
+  "ruby": "Functional::InstanceNormFuncOptions",
+  "aliases": [],
+  "fields": [
+   "running_mean",
+   "running_var",
+   "weight",
+   "bias",
+   "use_input_stats",
+   "momentum",
+   "eps"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::InterpolateFuncOptions",
+  "cpp": "torch::nn::functional::InterpolateFuncOptions",
+  "ruby": "Functional::InterpolateFuncOptions",
+  "aliases": [],
+  "fields": [
+   "size",
+   "scale_factor",
+   "mode",
+   "align_corners",
+   "recompute_scale_factor",
+   "antialias"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::LayerNormFuncOptions",
+  "cpp": "torch::nn::functional::LayerNormFuncOptions",
+  "ruby": "Functional::LayerNormFuncOptions",
+  "aliases": [],
+  "fields": [
+   "normalized_shape",
+   "weight",
+   "bias",
+   "eps"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::LogSoftmaxFuncOptions",
+  "cpp": "torch::nn::functional::LogSoftmaxFuncOptions",
+  "ruby": "Functional::LogSoftmaxFuncOptions",
+  "aliases": [],
+  "fields": [
+   "dim",
+   "dtype"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::MaxUnpoolFuncOptions",
+  "cpp": "torch::nn::functional::MaxUnpoolFuncOptions<1>",
+  "ruby": "Functional::MaxUnpool1dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::MaxUnpoolFuncOptions",
+  "cpp": "torch::nn::functional::MaxUnpoolFuncOptions<2>",
+  "ruby": "Functional::MaxUnpool2dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::MaxUnpoolFuncOptions",
+  "cpp": "torch::nn::functional::MaxUnpoolFuncOptions<3>",
+  "ruby": "Functional::MaxUnpool3dFuncOptions",
+  "aliases": [],
+  "fields": [
+   "kernel_size",
+   "stride",
+   "padding",
+   "output_size"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::MultiheadAttentionForwardFuncOptions",
+  "cpp": "torch::nn::functional::MultiheadAttentionForwardFuncOptions",
+  "ruby": "Functional::MultiheadAttentionForwardFuncOptions",
+  "aliases": [],
+  "fields": [
+   "embed_dim_to_check",
+   "num_heads",
+   "in_proj_weight",
+   "in_proj_bias",
+   "bias_k",
+   "bias_v",
+   "add_zero_attn",
+   "dropout_p",
+   "out_proj_weight",
+   "out_proj_bias",
+   "training",
+   "key_padding_mask",
+   "need_weights",
+   "attn_mask",
+   "use_separate_proj_weight",
+   "q_proj_weight",
+   "k_proj_weight",
+   "v_proj_weight",
+   "static_k",
+   "static_v",
+   "average_attn_weights"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::NormalizeFuncOptions",
+  "cpp": "torch::nn::functional::NormalizeFuncOptions",
+  "ruby": "Functional::NormalizeFuncOptions",
+  "aliases": [],
+  "fields": [
+   "p",
+   "dim",
+   "eps",
+   "out"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::PadFuncOptions",
+  "cpp": "torch::nn::functional::PadFuncOptions",
+  "ruby": "Functional::PadFuncOptions",
+  "aliases": [],
+  "fields": [
+   "pad",
+   "mode",
+   "value"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::RReLUFuncOptions",
+  "cpp": "torch::nn::functional::RReLUFuncOptions",
+  "ruby": "Functional::RReLUFuncOptions",
+  "aliases": [],
+  "fields": [
+   "lower",
+   "upper",
+   "training",
+   "inplace"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::SoftmaxFuncOptions",
+  "cpp": "torch::nn::functional::SoftmaxFuncOptions",
+  "ruby": "Functional::SoftmaxFuncOptions",
+  "aliases": [],
+  "fields": [
+   "dim",
+   "dtype"
+  ]
+ },
+ {
+  "owner": "torch::nn::functional::SoftminFuncOptions",
+  "cpp": "torch::nn::functional::SoftminFuncOptions",
+  "ruby": "Functional::SoftminFuncOptions",
+  "aliases": [],
+  "fields": [
+   "dim",
+   "dtype"
+  ]
+ }
+]
