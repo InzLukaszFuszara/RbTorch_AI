@@ -31,7 +31,14 @@ using CodeH = Owned<CodeRef>;
 struct ExecutorRef { std::shared_ptr<tj::GraphExecutor> own; tj::GraphExecutor* ptr; };
 using ExecutorH = Owned<ExecutorRef>;
 using PlanH = Owned<tj::ExecutionPlan>;
-using StateH = Owned<tj::InterpreterState>;
+// InterpreterState::getFuture is not exported: the handle keeps the future of run_async
+// (or one created first, completed together with the future of run_async).
+struct StateRef {
+    tj::InterpreterState state;
+    c10::TypePtr return_type;
+    c10::intrusive_ptr<c10::ivalue::Future> future;
+};
+using StateH = Owned<StateRef>;
 using SpecH = Owned<tj::ArgumentSpec>;
 struct InfoRef { std::shared_ptr<tj::ArgumentSpec> spec; size_t i; };
 using InfoH = Owned<InfoRef>;
@@ -428,15 +435,41 @@ void define_code(VALUE jit) {
     JDEF(k, "to_s", 0, 0, { std::ostringstream out; out << code(self); return rstr(out.str()); });
     // InterpreterState and continuation.
     JSDEF(state_class, "new", 1, 2, {
-        VALUE obj = StateH::create(self, code(argv[0]), launcher(JARG(1, Qnil)));
+        auto& c = code(argv[0]);
+        auto outputs = c.graph()->outputs();
+        c10::TypePtr ret;
+        if (outputs.size() == 1) ret = outputs[0]->type();
+        else {
+            std::vector<c10::TypePtr> types;
+            for (auto* o : outputs) types.push_back(o->type());
+            ret = c10::TupleType::create(types);
+        }
+        VALUE obj = StateH::create(self, StateRef{tj::InterpreterState(c, launcher(JARG(1, Qnil))), ret, {}});
         rb_iv_set(obj, "@code", argv[0]);
         return obj;
     });
-    JDEF(state_class, "run", 1, 1, with_callbacks([&] { StateH::get(self).run(stack(argv[0])); }); return Qnil;);
-    JDEF(state_class, "run_async", 1, 1, return with_callbacks([&] { return wrap_future(StateH::get(self).runAsync(stack(argv[0]))); }););
-    JDEF(state_class, "get_future", 0, 0, return wrap_future(StateH::get(self).getFuture()););
+    JDEF(state_class, "run", 1, 1, with_callbacks([&] { StateH::get(self).state.run(stack(argv[0])); }); return Qnil;);
+    JDEF(state_class, "run_async", 1, 1, {
+        auto& ref = StateH::get(self);
+        auto f = with_callbacks([&] { return ref.state.runAsync(stack(argv[0])); });
+        if (ref.future && ref.future != f) {
+            auto mine = ref.future;
+            f->addCallback([mine](c10::ivalue::Future& done) {
+                if (done.hasError()) mine->setError(done.exception_ptr());
+                else mine->markCompleted(done.value(), done.storages());
+            });
+            return wrap_future(mine);
+        }
+        ref.future = f;
+        return wrap_future(f);
+    });
+    JDEF(state_class, "get_future", 0, 0, {
+        auto& ref = StateH::get(self);
+        if (!ref.future) ref.future = c10::make_intrusive<c10::ivalue::Future>(ref.return_type);
+        return wrap_future(ref.future);
+    });
     JSDEF(continuation_class, "new", 2, 3, {
-        auto c = std::make_shared<tj::InterpreterContinuation>(StateH::get(argv[0]), stack(argv[1]), argc > 2 ? i64(argv[2]) : 0);
+        auto c = std::make_shared<tj::InterpreterContinuation>(StateH::get(argv[0]).state, stack(argv[1]), argc > 2 ? i64(argv[2]) : 0);
         return ContinuationH::create(self, c);
     });
     JDEF(continuation_class, "call", 0, 0, with_callbacks([&] { (*ContinuationH::get(self))(); }); return Qnil;);

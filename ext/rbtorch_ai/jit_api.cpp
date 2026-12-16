@@ -1171,7 +1171,7 @@ void register_api(VALUE jit) {
     strong_class = define_class(jit, "StrongFunctionPtr", function_class);
     unit_class = rb_path2class("RbTorchAI::C10::CompilationUnit");
     rb_define_const(jit, "CompilationUnit", unit_class);
-    property_class = define_class(jit, "Property");
+    property_class = define_class(object_class, "Property");
     self_class = define_class(jit, "SimpleSelf");
     reader_class = define_class(jit, "ReadAdapter");
     vector_reader_class = define_class(jit, "VectorReader", reader_class);

@@ -6,6 +6,8 @@
 
 namespace rbtorch {
 namespace jit {
+void stash_int_array_ref_elem(const std::string&, size_t, size_t, const at::Tensor&);
+void stash_value(const std::string&, size_t, const at::Tensor&, const c10::TypePtr&);
 namespace tr = torch::jit::tracer;
 namespace {
 using StateH = Owned<std::shared_ptr<tr::TracingState>>;
@@ -240,7 +242,7 @@ void register_tracer(VALUE jit) {
     JDEF(frame_class, "close", 0, 0, return FrameH::close(self););
     // ArgumentStash (thread-local in C++).
     JSDEF(stash_class, "empty", 0, 0, return flag(tr::ArgumentStash::empty()););
-    JSDEF(stash_class, "stash_int_array_ref_elem", 4, 4, tr::ArgumentStash::stashIntArrayRefElem(str(argv[0]), size_arg(argv[1]), size_arg(argv[2]), tensor_arg(argv[3])); return Qnil;);
+    JSDEF(stash_class, "stash_int_array_ref_elem", 4, 4, stash_int_array_ref_elem(str(argv[0]), size_arg(argv[1]), size_arg(argv[2]), tensor_arg(argv[3])); return Qnil;);
     JSDEF(stash_class, "has_int_array_ref", 1, 1, return flag(tr::ArgumentStash::hasIntArrayRef(str(argv[0]))););
     JSDEF(stash_class, "pop_int_array_ref", 1, 1, {
         auto r = tr::ArgumentStash::popIntArrayRef(str(argv[0]));
@@ -248,7 +250,7 @@ void register_tracer(VALUE jit) {
         for (auto* v : r) rb_ary_push(a, v ? wrap_value(v) : Qnil);
         return a;
     });
-    JSDEF(stash_class, "stash_value", 4, 4, tr::ArgumentStash::stashValue(str(argv[0]), size_arg(argv[1]), tensor_arg(argv[2]), type_arg(argv[3])); return Qnil;);
+    JSDEF(stash_class, "stash_value", 4, 4, stash_value(str(argv[0]), size_arg(argv[1]), tensor_arg(argv[2]), type_arg(argv[3])); return Qnil;);
     JSDEF(stash_class, "has_value", 1, 1, return flag(tr::ArgumentStash::hasValue(str(argv[0]))););
     JSDEF(stash_class, "pop_value", 1, 1, return wrap_value(tr::ArgumentStash::popValue(str(argv[0]))););
     JSDEF(trace_ref_class, "build", 1, 1, {
