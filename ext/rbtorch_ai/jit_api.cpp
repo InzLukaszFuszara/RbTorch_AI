@@ -780,9 +780,12 @@ void define_module() {
         auto& m = module(self);
         auto method = m.get_method("forward");
         const auto& args = method.function().getSchema().arguments();
-        TORCH_CHECK(static_cast<size_t>(RARRAY_LEN(argv[0])) + 1 <= args.size(), "Too many arguments for forward");
+        // Extra arguments are passed untyped, so the schema check of LibTorch reports them.
         Stack inputs;
-        for (long i = 0; i < RARRAY_LEN(argv[0]); ++i) inputs.push_back(ivalue_as(rb_ary_entry(argv[0], i), args[i + 1].type()));
+        for (long i = 0; i < RARRAY_LEN(argv[0]); ++i) {
+            VALUE item = rb_ary_entry(argv[0], i);
+            inputs.push_back(static_cast<size_t>(i) + 1 < args.size() ? ivalue_as(item, args[i + 1].type()) : ivalue(item));
+        }
         auto kw = kwargs(argv[1]);
         return with_callbacks([&] { return wrap_ivalue(m.forward(std::move(inputs), kw)); });
     });

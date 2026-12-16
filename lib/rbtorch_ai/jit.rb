@@ -48,6 +48,15 @@ module RbTorchAI
       end
     end
 
+    # Odpowiednik torch::jit::generic_graph_node_list; Enumerable przez to_a.
+    class GraphNodeList
+      include Enumerable
+
+      def each(&)
+        to_a.each(&)
+      end
+    end
+
     # Odpowiednik torch::jit::Method.
     class Method
       # Odpowiednik torch::jit::Method::operator() z argumentami nazwanymi.

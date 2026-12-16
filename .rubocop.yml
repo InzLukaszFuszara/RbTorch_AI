@@ -68,6 +68,7 @@ Metrics/ModuleLength:
     - lib/rbtorch_ai/training_api.rb
     - lib/rbtorch_ai/jit_api.rb
     - test/training_api_cases.rb
+    - test/jit_api_cases.rb
 
 # Sygnatury i nazwy parametrów odpowiadają opcjom LibTorch.
 Metrics/ParameterLists:
