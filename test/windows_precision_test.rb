@@ -7,7 +7,7 @@ class WindowsPrecisionTest < Minitest::Test
   def test_unsigned_and_optional_values
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.4.0'
+    gem 'rbtorch_ai', '= 1.5.0'
     require 'rbtorch_ai'
     assert_equal 34_359_738_368, RbTorchAI::Scalar.new(34_359_738_368).to_uint64
     list = RbTorchAI::C10::IValue.new([nil, RbTorchAI.zeros([4])])

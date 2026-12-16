@@ -24,6 +24,8 @@ end
 lib = File.join(root, 'lib').shellescape
 $INCFLAGS << " -isystem #{root.shellescape}/include"
 $INCFLAGS << " -isystem #{root.shellescape}/include/torch/csrc/api/include"
+# torch/csrc/profiler/kineto_shim.h (stage 1.5 profiler) includes <ActivityType.h> of Kineto.
+$INCFLAGS << " -isystem #{root.shellescape}/include/kineto" if File.directory?(File.join(root, 'include/kineto'))
 $CXXFLAGS << ' -std=c++17 -g0'
 $LDFLAGS << " -L#{lib} -Wl,-rpath,#{lib}"
 $libs = "-ltorch -ltorch_cpu -lc10 #{$libs}"

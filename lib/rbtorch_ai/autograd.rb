@@ -27,11 +27,26 @@ module RbTorchAI
     #
     # Zwraca zakumulowany gradient lub nil.
 
-    # Uruchamia propagację wsteczną od tego tensora.
-    def backward(gradient = nil, retain_graph: nil, create_graph: false, inputs: [])
-      seeds = gradient.nil? ? [] : [gradient]
-      Autograd.backward([self], grad_tensors: seeds, retain_graph: retain_graph, create_graph: create_graph,
-                                inputs: inputs)
+    ##
+    # :method: register_hook
+    # :call-seq:
+    #   register_hook { |grad| ... } -> Integer
+    #
+    # Odpowiednik at::TensorBase::register_hook. Tensor zwrócony z bloku zastępuje gradient,
+    # nil go zachowuje. Zwraca klucz dla remove_hook; usunięty hook nie jest wywoływany.
+    # Blok, który zamyka ten sam tensor, pozostaje w pamięci do remove_hook.
+
+    ##
+    # :method: grad_fn
+    #
+    # Węzeł grafu (RbTorchAI::Autograd::Node lub podklasa) albo nil dla liścia.
+    # Ten sam węzeł daje zawsze ten sam obiekt Ruby.
+
+    # Odpowiednik at::Tensor::backward(gradient, retain_graph, create_graph, inputs).
+    # inputs: nil oznacza std::nullopt, a tablica tensorów ogranicza akumulację do nich.
+    # Silnik działa bez GVL; bloki hooków i funkcji Ruby odzyskują GVL.
+    def backward(gradient = nil, retain_graph: nil, create_graph: false, inputs: nil)
+      _backward_native(gradient, retain_graph, create_graph, inputs)
     end
   end
 end

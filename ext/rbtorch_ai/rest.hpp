@@ -1063,12 +1063,6 @@ VALUE context_nvrtc(VALUE self) {
 VALUE quantizer_new(int, VALUE*, VALUE) {
     return run([&]() -> VALUE { TORCH_CHECK(false, "at::Quantizer is abstract; Tensor#quantizer returns its subclasses"); });
 }
-VALUE tensor_grad_fn(VALUE self) {
-    return run([&]() -> VALUE {
-        const auto& node = In<at::Tensor>(self).get().grad_fn();
-        return node ? wrap_shared(node) : Qnil;
-    });
-}
 VALUE node_name(VALUE self) { return run([&] { return text_value(object<torch::autograd::Node>(self).name()); }); }
 VALUE node_sequence_nr(VALUE self) { return run([&] { return ULL2NUM(object<torch::autograd::Node>(self).sequence_nr()); }); }
 VALUE tensor_to_s(VALUE self) { return run([&] { return text_value(streamed(In<at::Tensor>(self).get())); }); }
@@ -1283,7 +1277,7 @@ void register_rest(VALUE mod) {
     VALUE node = define_extra<torch::autograd::Node>(autograd, "Node");
     RB_DEF(node, "name", node_name, 0);
     RB_DEF(node, "sequence_nr", node_sequence_nr, 0);
-    RB_DEF(tensor, "grad_fn", tensor_grad_fn, 0);
+    // Tensor#grad_fn is bound in autograd_nodes.hpp (Node subclasses, one wrapper per node).
 }
 
 }  // namespace simple

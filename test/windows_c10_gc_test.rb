@@ -7,7 +7,7 @@ class WindowsC10GCTest < Minitest::Test
   def test_native_finalizers
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.4.0'
+    gem 'rbtorch_ai', '= 1.5.0'
     require 'rbtorch_ai'
     values = build_values
     GC.start

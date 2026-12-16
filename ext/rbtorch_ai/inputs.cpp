@@ -55,6 +55,8 @@ VALUE make_tensor(VALUE, VALUE data, VALUE dtype, VALUE device, VALUE grad) {
         Input input;
         auto shape = input.read(data);
         auto result = input.convert(options).reshape(shape);
+        // A new tensor, as at::tensor gives: not an autograd view of the flat buffer (1.5).
+        if (result.is_view()) result = result.clone();
         result.set_requires_grad(boolean(grad));
         return result;
     });
