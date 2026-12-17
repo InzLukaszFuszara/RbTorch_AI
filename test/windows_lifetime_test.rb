@@ -7,7 +7,7 @@ class WindowsLifetimeTest < Minitest::Test
   def test_future_on_msvc
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.8.0'
+    gem 'rbtorch_ai', '= 1.9.0'
     require 'rbtorch_ai'
     result = boxed_result
     GC.start

@@ -818,6 +818,37 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 ruby -Ilib -Iext test/nn_api_test.rb
 ```
 
+## Wersja 1.9.0
+
+[ext-implemented.tsv](ext-implemented.tsv) z tools/ext_api.py przypisuje ścieżkę Ruby 1254 z 1277 ID etapu 1.9
+ze [scope.tsv](scope.tsv): 1227 wiązań natywnych (ext/rbtorch_ai/ext_misc.cpp, ext_c10d.cpp, ext_aoti.cpp,
+ext_cuda.cpp, ext_python.cpp, autograd_dynamo.hpp, custom.cpp, registration.cpp, stable.cpp) i 27 adapterów
+(lib/rbtorch_ai/extensions.rb, kopie v2.8.0 w ext_c10d_hooks.cpp i ext_python_extras.cpp, szablony wariadyczne).
+[ext-open.tsv](ext-open.tsv) ma 23 ID z powodem: 14 funkcji c10::xpu (brak libtorch_xpu do linkowania i GPU
+Intel) oraz 9 funkcji bez eksportu, które inicjują wewnętrzny stan LibTorch (THPStream_init, THPException_init,
+THPGenerator_init, THPVariable_initModule, registerDtypeObject, registerLayoutObject, initializeMemoryFormats,
+tensor_from_cuda_array_interface, torch::unwind::stats); wiązania Ruby zgłaszają NotImplementedError.
+RDoc ścieżek jest w lib/rbtorch_ai/ext_api.rb.
+
+- tools/ext_methods.rb wypisuje metody załadowanych klas; manifest łączy trzy budowy (CPU, --enable-cuda,
+  --enable-python), a wiersze profilu cuda i python rozwiązuje w budowie danego wariantu.
+- [ext-reference.tsv](ext-reference.tsv) to wynik tools/ext_reference.cpp. test/ext_api_test.rb porównuje 15
+  przypadków z test/ext_api_cases.rb (enumtype, ExpandingArray, count_tensors, SchemaInfo, pickle, magazyny c10d,
+  ReduceOp, narzędzia c10d, uchwyty AOTInductor) i sprawdza adaptery oraz przypadki wariantów CUDA i Python.
+- Graph#create_python_op z 1.8 zgłasza teraz NotImplementedError: Graph::createPythonOp i ConcretePythonOp nie są
+  eksportowane przez libtorch_python 2.8.0, a wywołanie przez leniwe wiązanie kończyło proces.
+- [hardware-1.9.tsv](hardware-1.9.tsv) zapisuje dla każdego wariantu budowę, instalację, ładowanie, testy
+  i urządzenie. CUDA i XPU: brak sprzętu; Windows: niewykonane.
+
+```sh
+ruby -I<build> -Ilib tools/ext_methods.rb > /tmp/ext-cpu.json   # oraz budowy --enable-cuda i --enable-python
+python3 -B tools/ext_api.py /tmp/ext-cpu.json /tmp/ext-cuda.json /tmp/ext-python.json
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/ext_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/ext_reference
+/tmp/ext_reference > audit/ext-reference.tsv
+ruby -Ilib -Iext test/ext_api_test.rb
+```
+
 ## Wersja 1.8.0
 
 [jit-implemented.tsv](jit-implemented.tsv) z tools/jit_api.py przypisuje ścieżkę Ruby wszystkim 1480 ID etapu 1.8

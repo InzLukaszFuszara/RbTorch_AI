@@ -244,3 +244,4 @@ VALUE define_guard(VALUE parent, const char* name, VALUE (*create)(int, VALUE*, 
 #include "autograd_engine.hpp"
 #include "autograd_meta.hpp"
 #include "autograd_profiler.hpp"
+#include "autograd_dynamo.hpp"

@@ -3328,7 +3328,7 @@ module RbTorchAI
       #
       #   torch::jit::Graph::createPythonOp: Node *(THPObjectPtr &&, const std::string &, pyobj_list &&)
       #
-      # native: only with --enable-python (THPObjectPtr; createPythonOp is defined in libtorch_python)
+      # native: only with --enable-python; createPythonOp is not exported by libtorch_python 2.8.0, the method raises NotImplementedError
 
       ##
       # :method: create_set_attr

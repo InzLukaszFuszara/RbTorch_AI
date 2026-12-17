@@ -428,7 +428,7 @@ struct CompiledHolder {
 struct SwapHolder {
     std::shared_ptr<torch::dynamo::autograd::AutogradCompilerCall> compiler;
     std::shared_ptr<torch::dynamo::autograd::NodeCall> call;
-    std::unique_ptr<torch::dynamo::autograd::TraceState> state;
+    std::shared_ptr<torch::dynamo::autograd::TraceState> state;
     std::unique_ptr<SwapSaved> swap;
 };
 VALUE compiler_class, compiled_args_class, swap_saved_class;
@@ -452,14 +452,17 @@ VALUE compiler_info(VALUE self) {
         return result;
     });
 }
+// NodeCall argument: a Dynamo::Autograd::NodeCall (kept alive by the result) or a Node (new call 0).
+std::shared_ptr<torch::dynamo::autograd::NodeCall> node_call_arg(VALUE value);
 VALUE compiled_args_new(VALUE klass, VALUE compiler, VALUE node) {
     return run([&] {
         auto holder = std::make_unique<CompiledHolder>();
         holder->compiler = Owned<std::shared_ptr<CompilerCall>>::get(compiler);
-        holder->call = std::make_shared<torch::dynamo::autograd::NodeCall>(0, node_ptr(node));
+        holder->call = node_call_arg(node);
         holder->args = std::make_unique<CompiledArgs>(*holder->compiler, *holder->call);
         VALUE result = Owned<CompiledHolder>::create(klass, std::move(*holder));
         rb_iv_set(result, "@compiler", compiler);
+        rb_iv_set(result, "@node_call", node);
         return result;
     });
 }
@@ -470,15 +473,24 @@ VALUE compiled_args_key(VALUE self) {
         return rb_str_new(reinterpret_cast<const char*>(key.key), static_cast<long>(key.key_size));
     });
 }
-VALUE swap_new(VALUE klass, VALUE compiler, VALUE node) {
+std::shared_ptr<torch::dynamo::autograd::TraceState> trace_state_arg(VALUE value);
+PyObject* py_compiler_arg(VALUE value);
+// new(compiler, node_or_call) or new(compiler, trace_state, py_compiler, node_call).
+VALUE swap_new(int argc, VALUE* argv, VALUE klass) {
+    rb_check_arity(argc, 2, 4);
+    if (argc == 3) rb_raise(rb_eArgError, "wrong number of arguments (given 3, expected 2 or 4)");
     return run([&] {
+        VALUE compiler = argv[0];
         SwapHolder holder;
         holder.compiler = Owned<std::shared_ptr<CompilerCall>>::get(compiler);
-        holder.call = std::make_shared<torch::dynamo::autograd::NodeCall>(0, node_ptr(node));
-        holder.state = std::make_unique<torch::dynamo::autograd::TraceState>(std::vector<std::optional<c10::SymInt>>{}, 0);
-        holder.swap = std::make_unique<SwapSaved>(*holder.compiler, *holder.state, nullptr, *holder.call);
+        holder.call = node_call_arg(argv[argc - 1]);
+        holder.state = argc == 4 ? trace_state_arg(argv[1])
+                                 : std::make_shared<torch::dynamo::autograd::TraceState>(std::vector<std::optional<c10::SymInt>>{}, 0);
+        PyObject* py = argc == 4 ? py_compiler_arg(argv[2]) : nullptr;
+        holder.swap = std::make_unique<SwapSaved>(*holder.compiler, *holder.state, py, *holder.call);
         VALUE result = Owned<SwapHolder>::create(klass, std::move(holder));
         rb_iv_set(result, "@compiler", compiler);
+        rb_iv_set(result, "@arguments", rb_ary_new_from_values(argc, argv));
         return result;
     });
 }
@@ -1411,7 +1423,7 @@ void register_autograd_nodes(VALUE mod) {
     AG_DEF(compiled_args_class, "key", compiled_args_key, 0);
     swap_saved_class = subclass(dynamo, "SwapSavedVariables", rb_cObject);
     rb_global_variable(&swap_saved_class);
-    AG_SDEF(swap_saved_class, "new", swap_new, 2);
+    AG_SDEF(swap_saved_class, "new", swap_new, -1);
 
     // Tensor.
     AG_DEF(tensor_class, "grad_fn", tensor_grad_fn, 0);
@@ -1468,7 +1480,9 @@ void register_autograd_nodes(VALUE mod) {
     for (auto name : {"autograd_not_implemented_fallback", "autograd_not_implemented_inplace_or_view_fallback",
                       "basic_autograd_not_implemented_fallback"})
         rb_define_singleton_method(ag_module, name, RUBY_METHOD_FUNC(fallback_fn), 0);
-    cpp_function_class = subclass(mod, "CppFunction", rb_cObject);
+    // CppFunction keeps Object's allocator: lib/rbtorch_ai/library.rb builds Ruby kernels with
+    // CppFunction.new, the autograd fallbacks return native handles of the same class.
+    cpp_function_class = rb_define_class_under(mod, "CppFunction", rb_cObject);
     rb_global_variable(&cpp_function_class);
     AG_DEF(cpp_function_class, "close", Owned<std::unique_ptr<torch::CppFunction>>::close, 0);
     VALUE library = rb_const_get(mod, rb_intern("Library"));

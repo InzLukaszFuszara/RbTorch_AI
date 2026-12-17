@@ -747,16 +747,13 @@ void define_python_op() {
             return f ? python::wrap_reference(f->release()) : Qnil;
         });
     });
-    JDEF(graph_class, "create_python_op", 3, 3, {
-        auto& g = graph(self);
-        auto cconv = str(argv[1]);
-        return python::locked([&]() -> VALUE {
-            THPObjectPtr fn(python::new_reference(argv[0]));
-            ::pyobj_list scalars;
-            for (long i = 0; i < RARRAY_LEN(argv[2]); ++i) scalars.emplace_back(python::new_reference(rb_ary_entry(argv[2], i)));
-            return wrap_node(g->createPythonOp(std::move(fn), cconv, std::move(scalars)));
-        });
-    });
+    // Graph::createPythonOp and ConcretePythonOp are hidden in libtorch_python 2.8.0: a call through
+    // the lazy binding would end the process (symbol lookup error), so the method raises instead.
+    rb_define_method(graph_class, "create_python_op", RUBY_METHOD_FUNC(+[](int argc, VALUE*, VALUE) -> VALUE {
+        rb_check_arity(argc, 3, 3);
+        rb_raise(rb_eNotImpError, "torch::jit::Graph::createPythonOp is not exported by libtorch_python 2.8.0");
+        return Qnil;
+    }), -1);
 #endif
 }
 

@@ -16,6 +16,12 @@ using Gen = Owned<at::Generator>;
 
 VALUE make(VALUE klass, VALUE source) {
     return checked([&] {
+        if (rb_typeddata_is_kind_of(source, &Storage::type)) {  // Tensor(const Tensor&)
+            auto result = Storage::create(klass, Stable(Storage::get(source)));
+            auto mark = [&] { return rb_iv_set(result, "@get", rb_iv_get(source, "@get")); };
+            protect(mark);
+            return result;
+        }
         auto value = require_tensor(source);
         AtenTensorHandle handle = nullptr;
         AOTI_TORCH_ERROR_CODE_CHECK(aoti_torch_assign_tensors_out(
@@ -31,6 +37,7 @@ VALUE make(VALUE klass, VALUE source) {
 VALUE metadata(VALUE self) {
     return checked([&]() -> VALUE {
         const auto& s = Storage::get(self);
+        TORCH_CHECK(s.get(), "Moved stable::Tensor");
         auto& t = *torch::aot_inductor::tensor_handle_to_tensor_pointer(s.get());
         auto id = rb_frame_this_func();
         if (id == rb_intern("defined")) return t.defined() ? Qtrue : Qfalse;
@@ -38,7 +45,7 @@ VALUE metadata(VALUE self) {
         if (id == rb_intern("data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(s.data_ptr()));
         if (id == rb_intern("const_data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(t.const_data_ptr()));
         if (id == rb_intern("mutable_data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(t.mutable_data_ptr()));
-        if (id == rb_intern("get_device_index")) return INT2NUM(s.get_device());
+        if (id == rb_intern("get_device_index") || id == rb_intern("get_device")) return INT2NUM(s.get_device());
         if (id == rb_intern("device")) return wrap_device(t.device());
         if (id == rb_intern("dim")) return LL2NUM(s.dim());
         if (id == rb_intern("numel")) return LL2NUM(s.numel());
@@ -57,6 +64,7 @@ VALUE metadata(VALUE self) {
 VALUE dimension(VALUE self, VALUE axis) {
     return checked([&] {
         const auto& t = Storage::get(self);
+        TORCH_CHECK(t.get(), "Moved stable::Tensor");
         auto index = at::maybe_wrap_dim(integer(axis), t.dim(), false);
         return LL2NUM(rb_frame_this_func() == rb_intern("size") ? t.size(index) : t.stride(index));
     });
@@ -124,9 +132,24 @@ void register_stable(VALUE mod) {
     rb_define_singleton_method(klass, "new", RUBY_METHOD_FUNC(stable::make), 1);
     for (auto name : {"dim","numel","data_ptr","const_data_ptr","mutable_data_ptr","defined","device",
                       "is_cuda","is_cpu","is_contiguous","has_storage","is_conj","is_neg","is_inference",
-                      "element_size","storage_offset","get_device_index"})
+                      "element_size","storage_offset","get_device_index","get_device"})
         rb_define_method(klass, name, RUBY_METHOD_FUNC(stable::metadata), 0);
     for (auto name : {"size","stride"}) rb_define_method(klass, name, RUBY_METHOD_FUNC(stable::dimension), 1);
+    // operator=(const Tensor&) copies the shared handle; operator=(Tensor&&) is assign(other, move: true).
+    rb_define_method(klass, "assign", RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE self) -> VALUE {
+        rb_check_arity(argc, 1, 2);
+        bool move = argc == 2 && RTEST(argv[1]);
+        VALUE ref = rb_iv_get(argv[0], "@get");
+        checked([&] {
+            auto& target = stable::Storage::get(self);
+            auto& source = stable::Storage::get(argv[0]);
+            if (move) target = std::move(source); else target = source;
+            return Qnil;
+        });
+        rb_iv_set(self, "@get", ref);
+        return self;
+    }), -1);
+    rb_define_method(klass, "close", RUBY_METHOD_FUNC(stable::Storage::close), 0);  // ~Tensor
     generator_class = rb_define_class_under(ns, "Generator", rb_cObject);
     rb_global_variable(&generator_class);
     rb_undef_alloc_func(generator_class);

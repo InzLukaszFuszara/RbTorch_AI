@@ -17,9 +17,26 @@ template<> const rb_data_type_t Dictionary::type = {
 };
 
 namespace ordered {
+// OrderedDict(std::string key_description), OrderedDict(const OrderedDict&) and
+// OrderedDict(std::initializer_list<Item>) (Array of [key, value] pairs or Items).
 VALUE create(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 0, 1);
-    return checked([&] { return Dictionary::create(klass, argc ? string_arg(argv[0]) : "Key"); });
+    return checked([&] {
+        if (argc && rb_typeddata_is_kind_of(argv[0], &Dictionary::type))
+            return Dictionary::create(klass, Dict(Dictionary::get(argv[0])));
+        if (argc && RB_TYPE_P(argv[0], T_ARRAY)) {
+            VALUE result = Dictionary::create(klass, "Key");
+            auto& dict = Dictionary::get(result);
+            for (long i = 0; i < RARRAY_LEN(argv[0]); ++i) {
+                VALUE item = rb_ary_entry(argv[0], i);
+                if (!RB_TYPE_P(item, T_ARRAY)) item = rb_funcall(item, rb_intern("pair"), 0);
+                TORCH_CHECK(RARRAY_LEN(item) == 2, "Expected [key, value] pairs");
+                dict.insert(string_arg(rb_ary_entry(item, 0)), rb_ary_entry(item, 1));
+            }
+            return result;
+        }
+        return Dictionary::create(klass, argc ? string_arg(argv[0]) : "Key");
+    });
 }
 
 VALUE insert(VALUE self, VALUE key, VALUE value) {

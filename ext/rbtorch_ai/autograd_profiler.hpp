@@ -568,11 +568,13 @@ void register_autograd_profiler(VALUE) {
     define_guard(profiler_module, "TLSLegacyProfilerGuard", tls_legacy_guard_new);
 }
 
+void register_dynamo(VALUE mod);
 void register_autograd_api(VALUE mod) {
     register_autograd_nodes(mod);
     register_autograd_engine(mod);
     register_autograd_meta(mod);
     register_autograd_profiler(mod);
+    register_dynamo(mod);
 }
 
 }  // namespace simple
