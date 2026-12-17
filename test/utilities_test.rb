@@ -118,18 +118,6 @@ class WordOperationsTest < Minitest::Test
     assert_in_delta 1.5, Bits.bits_to_float(0x3fc0_0000)
     assert Bits.bits_to_double(0x7ff8_0000_0000_0000).nan?
   end
-
-  def test_bitset_copy
-    bits = C::Bitset.new
-    bits.set(1)
-    bits.set(5)
-    copy = C::Bitset.new(bits)
-    assert_equal [1, 5], copy.for_each_set_bit.to_a
-    bits.for_each_set_bit { |i| bits.unset(i) }
-    assert bits.is_entirely_unset
-    assert copy.get(1)
-    assert_raises(RuntimeError) { bits.set(C::Bitset.num_bits) }
-  end
 end
 
 # Kształty, typy dynamiczne i słabe referencje.

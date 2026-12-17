@@ -29,11 +29,6 @@ module RbTorchAI
       new(:boxed_kernel, kernel)
     end
 
-    # Jądro zgłaszające brak obsługi nazwanych tensorów.
-    def self.make_named_not_supported
-      new(:named_not_supported)
-    end
-
     # Klucz dyspozytora ustawiony przez RbTorchAI.dispatch (Symbol klucza lub typu urządzenia).
     attr_reader :dispatch_key
 
@@ -50,7 +45,7 @@ module RbTorchAI
       @block = block || kernel
     end
 
-    NO_KERNEL = %i[fallthrough named_not_supported].freeze
+    NO_KERNEL = %i[fallthrough].freeze
     private_constant :NO_KERNEL
 
     # Kopia z kluczem dyspozytora (torch::dispatch).

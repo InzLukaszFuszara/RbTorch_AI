@@ -5,7 +5,7 @@
 // reads ruby_module.pt, which Ruby writes first:
 //   ruby -I<build> -Ilib -rrbtorch_ai -e 'require_relative "test/jit_api_cases"; JitApiCases.write_fixture'
 //
-// Build: c++ -std=c++17 -O1 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
+// Build: c++ -std=c++20 -O1 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
 //   tools/jit_reference.cpp -L$LIBTORCH/lib -Wl,-rpath,$LIBTORCH/lib -ltorch_cpu -lc10 \
 //   -o /tmp/jit_reference && /tmp/jit_reference test/fixtures/jit > audit/jit-reference.tsv
 #include <torch/csrc/jit/frontend/tracer.h>

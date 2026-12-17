@@ -31,7 +31,7 @@ struct Handle {
         if (owned && ptr) aoti_torch_delete_tensor_object(ptr);
     }
 };
-VALUE handle_class, raii_class, maybe_class, constant_class, generator_handle_class, executor_class, runner_class;
+VALUE handle_class, raii_class, constant_class, generator_handle_class, executor_class, runner_class;
 
 VALUE wrap_handle(AtenTensorHandle h, bool owned, VALUE owner = Qnil) {
     if (!h) return Qnil;
@@ -59,7 +59,6 @@ int64_t dim(AtenTensorHandle h) {
 }
 
 ai::RAIIAtenTensorHandle& raii(VALUE v) { return Owned<ai::RAIIAtenTensorHandle>::get(v); }
-ai::MaybeOwningAtenTensorHandle& maybe(VALUE v) { return Owned<ai::MaybeOwningAtenTensorHandle>::get(v); }
 ai::ConstantHandle& constant(VALUE v) { return Owned<ai::ConstantHandle>::get(v); }
 
 AtenTensorHandle handle(VALUE v) {
@@ -69,12 +68,11 @@ AtenTensorHandle handle(VALUE v) {
         return h;
     }
     if (rb_typeddata_is_kind_of(v, &Owned<ai::RAIIAtenTensorHandle>::type)) return raii(v);  // operator AtenTensorHandle
-    if (rb_typeddata_is_kind_of(v, &Owned<ai::MaybeOwningAtenTensorHandle>::type)) return maybe(v);
     if (rb_typeddata_is_kind_of(v, &Owned<ai::ConstantHandle>::type)) return constant(v);
     throw Mismatch{};
 }
 
-// Members shared by the three handle classes (aoti_runtime/utils.h).
+// Members shared by the handle classes (aoti_runtime/utils.h).
 template <class H>
 void define_members(VALUE k) {
     XDEF(k, "get", 0, 0, return wrap_handle(Owned<H>::get(self).get(), false, self););
@@ -216,26 +214,7 @@ void register_handles(VALUE ns) {
     XDEF(raii_class, "assign", 1, 1, raii(self) = std::move(raii(argv[0])); return self;);
     define_members<ai::RAIIAtenTensorHandle>(raii_class);
 
-    maybe_class = define_class("AotInductor::MaybeOwningAtenTensorHandle");
-    rb_gc_register_mark_object(maybe_class);
-    // (), (AtenTensorHandle) as a new owning handle, (AtenTensorHandle, user_managed),
-    // (MaybeOwningAtenTensorHandle&&) and (RAIIAtenTensorHandle&&).
-    XSDEF(maybe_class, "new", 0, 2, {
-        using M = ai::MaybeOwningAtenTensorHandle;
-        if (argc == 0) return Owned<M>::create(self);
-        if (rb_typeddata_is_kind_of(argv[0], &Owned<M>::type)) return Owned<M>::create(self, std::move(maybe(argv[0])));
-        if (rb_typeddata_is_kind_of(argv[0], &Owned<ai::RAIIAtenTensorHandle>::type))
-            return Owned<M>::create(self, std::move(raii(argv[0])));
-        VALUE obj = argc == 2 ? Owned<M>::create(self, handle(argv[0]), RTEST(argv[1])) : Owned<M>::create(self, handle(argv[0]));
-        rb_iv_set(obj, "@source", argv[0]);  // a user-managed handle is borrowed
-        return obj;
-    });
-    XDEF(maybe_class, "assign", 1, 1, {
-        if (rb_typeddata_is_kind_of(argv[0], &Owned<ai::RAIIAtenTensorHandle>::type)) maybe(self) = std::move(raii(argv[0]));
-        else maybe(self) = std::move(maybe(argv[0]));
-        return self;
-    });
-    define_members<ai::MaybeOwningAtenTensorHandle>(maybe_class);
+    // MaybeOwningAtenTensorHandle was removed in LibTorch 2.15.0.
 
     constant_class = define_class("AotInductor::ConstantHandle");
     rb_gc_register_mark_object(constant_class);
@@ -392,13 +371,13 @@ void register_conversions(VALUE ns) {
     XSDEF(ns, "pointer_to_optional_list", 1, 1, {
         if (NIL_P(argv[0])) {
             int64_t** none = nullptr;
-            auto r = ai::pointer_to_optional_list<int64_t>(none, 0);
-            return r ? Qtrue : Qnil;
+            c10::OptionalArrayRef<int64_t> r = ai::pointer_to_optional_list<int64_t>(none, 0);
+            return r.has_value() ? Qtrue : Qnil;
         }
         auto v = jit::ints(argv[0]);
         int64_t* data = v.data();
-        auto r = ai::pointer_to_optional_list<int64_t>(&data, static_cast<int64_t>(v.size()));
-        return r ? jit::ints_value(std::vector<int64_t>(r->begin(), r->end())) : Qnil;
+        c10::OptionalArrayRef<int64_t> r = ai::pointer_to_optional_list<int64_t>(&data, static_cast<int64_t>(v.size()));
+        return r.has_value() ? jit::ints_value(std::vector<int64_t>(r->begin(), r->end())) : Qnil;
     });
     // DynamicArgType values: 0..5 or :tensor_type, :list_tensor_type, ...
     XSDEF(ns, "is_tensor_type", 1, 1, {

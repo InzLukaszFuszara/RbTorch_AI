@@ -1193,9 +1193,7 @@ int main() {
         O o(2, std::vector<int64_t>{2, 3});
         std::vector<std::string> items;
         { auto copy = o; copy.dim(bump(copy.dim())); items.push_back(list({show(std::string("dim")), show(o.dim()), show(copy.dim())})); }
-        { auto copy = o; copy.dimname(bump(copy.dimname())); items.push_back(list({show(std::string("dimname")), show(o.dimname()), show(copy.dimname())})); }
         { auto copy = o; copy.sizes(bump(copy.sizes())); items.push_back(list({show(std::string("sizes")), show(o.sizes()), show(copy.sizes())})); }
-        { auto copy = o; copy.namedshape(bump(copy.namedshape())); items.push_back(list({show(std::string("namedshape")), show(o.namedshape()), show(copy.namedshape())})); }
         return list(items);
     });
     case_("options_UnfoldOptions", [] {

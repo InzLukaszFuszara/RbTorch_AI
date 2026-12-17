@@ -1,8 +1,9 @@
-# Budowanie rbtorch_ai 2.0.0 na Windows x64
+# Budowanie rbtorch_ai 2.2.0 na Windows x64
 
-Natywną konfigurację CPU zweryfikowano na Windows Server 2022.
+Natywną konfigurację CPU zweryfikowano na Windows Server 2022 z LibTorch 2.8.0.
 [Wynik CI](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/49186215433)
 dla 1.1.0.pre.1 obejmuje budowę, instalację i 6 asercji poza katalogiem źródeł.
+Wariant z LibTorch 2.15.0 i C++20 nie był jeszcze uruchomiony na Windows.
 Alternatywną instalację w WSL opisano niżej.
 
 ## Natywna instalacja w PowerShell 7
@@ -11,8 +12,8 @@ Alternatywną instalację w WSL opisano niżej.
 |---|---|
 | System | Windows x64, w CI Windows Server 2022 |
 | Ruby | CRuby 3.4.11, x64-mswin64_140 |
-| Kompilator | Visual Studio 2022, MSVC v143 x64, C++17, /MD, NMAKE, Windows SDK |
-| LibTorch | 2.8.0+cpu Windows x64 Release shared with dependencies |
+| Kompilator | Visual Studio 2022, MSVC v143 x64, C++20 (/std:c++20), /MD, NMAKE, Windows SDK |
+| LibTorch | 2.15.0 CPU Windows x64 z koła torch w PyPI (katalog torch: include, lib z .lib i DLL, share) |
 
 Zainstaluj narzędzia Visual Studio 2022 z pakietem **Desktop development with C++**,
 Git i PowerShell 7. RubyInstaller z MinGW używa innego ABI C++.
@@ -24,12 +25,12 @@ Jeśli nie masz źródeł, pobierz je poleceniami
 ```powershell
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 Set-Location RbTorch_AI
-git fetch origin feature/1.3-c10
-git switch --detach FETCH_HEAD
+git switch main
 ```
 
-Włącz środowisko x64. Skrypt zależności pobierze dwa archiwa do **nowego**
-katalogu i sprawdzi SHA-256 przed rozpakowaniem. Zachowaj katalog po instalacji.
+Włącz środowisko x64. Skrypt zależności pobierze Ruby i koło torch z PyPI do **nowego**
+katalogu i sprawdzi SHA-256 przed rozpakowaniem. Adres i SHA-256 koła dla nowej wersji
+wypisuje `python3 -B tools/libtorch_fetch.py WERSJA --windows`. Zachowaj katalog po instalacji.
 
 ```powershell
 $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
@@ -40,7 +41,7 @@ $sdk = Join-Path $HOME 'rbtorch-sdk'
 Get-Command cl,nmake,ruby,gem
 ruby -v
 gem build rbtorch_ai.gemspec
-gem install --local --no-document .\rbtorch_ai-2.0.0.gem
+gem install --local --no-document .\rbtorch_ai-2.2.0.gem
 ```
 
 W kolejnych sesjach ustaw ścieżki do już rozpakowanych plików. Gem dodaje
@@ -50,7 +51,7 @@ Wskazuj tylko zaufany katalog z bibliotekami.
 ```powershell
 $sdk = Join-Path $HOME 'rbtorch-sdk'
 $env:Path = "$sdk\ruby-3.4.11-x64-mswin64_140\bin;$env:Path"
-$env:LIBTORCH = Join-Path $sdk 'libtorch'
+$env:LIBTORCH = Join-Path $sdk 'torch'
 ruby -rrbtorch_ai -e 'puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
@@ -109,46 +110,42 @@ ruby -v
 ```
 
 Sprawdź, czy architektura to `x86_64`, a wersja MRI Ruby to co najmniej 3.1.
-Dla WSL pobierz **linuksową** wersję LibTorch 2.8.0 CPU z nagłówkami
+Dla WSL użyj **linuksowej** wersji LibTorch 2.15.0 CPU z nagłówkami
 [PyTorch C++ API](https://docs.pytorch.org/cppdocs/) i bibliotekami współdzielonymi.
+Złóż ją jak w [BUILDING_LINUX.md](BUILDING_LINUX.md#2-zainstaluj-libtorch), krok 2,
+po pobraniu źródeł z kroku 3 (skrypt tools/libtorch_fetch.py jest w repozytorium):
 
 ```bash
-prefix="$HOME/.local/opt/pytorch-2.8.0-cpu"
-mkdir -p "$prefix"
-curl --fail --location --retry 3 \
-  'https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.8.0%2Bcpu.zip' \
-  -o "$prefix/libtorch.zip"
-unzip -q "$prefix/libtorch.zip" -d "$prefix"
-export LIBTORCH="$prefix/libtorch"
+python3 -B tools/libtorch_fetch.py 2.15.0 "$HOME/.local/opt/libtorch"
+export LIBTORCH="$HOME/.local/opt/libtorch/libtorch-2.15.0-cpu"
 ls "$LIBTORCH/include/ATen/ATen.h" "$LIBTORCH/lib/"{libtorch,libtorch_cpu,libc10}.so
 ```
 
-Oczekuj czterech plików. Zachowaj katalog LibTorch po instalacji. W nowej sesji
-przed budową ustaw `export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorch"`.
+Oczekuj czterech plików. Zachowaj katalog LibTorch po instalacji i ustawiaj `LIBTORCH`
+w każdej nowej sesji przed budową.
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 2.0.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
-W przeciwnym razie pobierz je z gałęzi zawierającej wersję 2.0.0.
+Jeśli masz już źródła 2.2.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
+W przeciwnym razie pobierz je z gałęzi main.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 cd RbTorch_AI
-git fetch origin feature/1.3-c10
-git switch --detach FETCH_HEAD
+git switch main
 ```
 
 Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompiluje C++.
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-2.0.0.gem
+gem install --local --user-install --no-document rbtorch_ai-2.2.0.gem
 ```
 
 ## 4. Sprawdź działanie
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 2.0.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 2.2.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Jeśli Ruby nie znajduje gema, sprawdź `which ruby gem`

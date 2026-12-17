@@ -80,7 +80,6 @@ VALUE guard_value(VALUE self, VALUE source, VALUE number) {
         auto line = integer(number);
         if (holds<Int>(self)) {
             const auto& x = Int::get(self);
-            if (op == rb_intern("expect_size")) return truth(x.expect_size(file, line));
             return optional_int(x.guard_int(file, line));
         }
         if (holds<Bool>(self)) return guarded_bool(Bool::get(self), op, file, line);
@@ -94,7 +93,6 @@ VALUE guard_value(VALUE self, VALUE source, VALUE number) {
             auto convert = [&] { return DBL2NUM(n.guard_float(file, line)); };
             return protect(convert);
         }
-        if (op == rb_intern("expect_size")) return truth(n.expect_size(file, line));
         return guarded_bool(n, op, file, line);
     });
 }
@@ -153,7 +151,7 @@ void register_sym_operations() {
                           "statically_known_true", "expect_true"})
             rb_define_method(k, name, RUBY_METHOD_FUNC(guard_value), 2);
     for (auto k : {node_class, sym_int})
-        for (auto name : {"guard_int", "expect_size"}) rb_define_method(k, name, RUBY_METHOD_FUNC(guard_value), 2);
+        for (auto name : {"guard_int"}) rb_define_method(k, name, RUBY_METHOD_FUNC(guard_value), 2);
     for (auto k : {node_class, sym_float})
         rb_define_method(k, "guard_float", RUBY_METHOD_FUNC(guard_value), 2);
     for (auto name : {"int_", "bool_", "maybe_as_int", "_graph_repr", "ceil", "floor", "neg", "sym_not",

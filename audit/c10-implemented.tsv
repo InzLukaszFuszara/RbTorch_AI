@@ -398,26 +398,6 @@ bd0d4cfa9c5fd7f5fd5c	c10::intrusive_ptr::reset	void () noexcept	RbTorchAI::C10::
 54568d40b51f3fb94199	c10::intrusive_ptr::weak_use_count	uint32_t () const noexcept	RbTorchAI::C10::IntrusivePtr#weak_use_count	native	IValue cell; owning token, move via true
 0f3fc27d915a587ff0cf	c10::intrusive_ptr::~intrusive_ptr<T, NullType>	void () noexcept	RbTorchAI::C10::IntrusivePtr#close	native	IValue cell; owning token, move via true
 99480ccdb8317c82b166	c10::less_than_lowest	bool (const T &)	RbTorchAI::C10.less_than_lowest	native	conversions.cpp
-2efdbb9a3a90e81679fd	c10::less_than_lowest	bool (const T &, std::false_type, std::false_type)	RbTorchAI::C10.less_than_lowest	native	conversions.cpp
-ce86265d3088b32b6726	c10::less_than_lowest	bool (const T &, std::false_type, std::true_type)	RbTorchAI::C10.less_than_lowest	native	conversions.cpp
-7b5111a6512788013480	c10::less_than_lowest	bool (const T &, std::true_type, std::false_type)	RbTorchAI::C10.less_than_lowest	native	conversions.cpp
-82eac218c531857599ed	c10::less_than_lowest	bool (const T &, std::true_type, std::true_type)	RbTorchAI::C10.less_than_lowest	native	conversions.cpp
-cf765d0d24a796fd0fb7	c10::llvm::SignExtend32	int32_t (uint32_t)	RbTorchAI::C10::LLVM.sign_extend32	adapter	ownership.rb; template width as argument
-d55872f7c686492fef94	c10::llvm::SignExtend64	int64_t (uint64_t)	RbTorchAI::C10::LLVM.sign_extend64	adapter	ownership.rb; template width as argument
-c8fb1985872426c70445	c10::llvm::alignAddr	uintptr_t (const void *, size_t)	RbTorchAI::C10::LLVM.align_addr	adapter	ownership.rb; template width as argument
-61ce7eb8bb4b688af64a	c10::llvm::alignTo	uint64_t (uint64_t)	RbTorchAI::C10::LLVM.align_to	adapter	ownership.rb; template width as argument
-7c57375e159049663245	c10::llvm::alignmentAdjustment	size_t (const void *, size_t)	RbTorchAI::C10::LLVM.alignment_adjustment	adapter	ownership.rb; template width as argument
-a140000f81ba7b6063d3	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM.is_int	adapter	ownership.rb; template width as argument
-03e1b2dc822bb990dfe2	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM.is_int	adapter	ownership.rb; template width as argument
-f225ac8e3ddcfc4ce2e7	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM.is_int	adapter	ownership.rb; template width as argument
-258779c262f1d55b2040	c10::llvm::isInt	bool (int64_t)	RbTorchAI::C10::LLVM.is_int	adapter	ownership.rb; template width as argument
-70a09355d69a0d068a4e	c10::llvm::isShiftedInt	bool (int64_t)	RbTorchAI::C10::LLVM.is_shifted_int	adapter	ownership.rb; template width as argument
-32e42cee769b2da49785	c10::llvm::isShiftedUInt	bool (uint64_t)	RbTorchAI::C10::LLVM.is_shifted_uint	adapter	ownership.rb; template width as argument
-e9c8bbcdf76e98a2a2f0	c10::llvm::isUInt	bool (uint64_t)	RbTorchAI::C10::LLVM.is_uint	adapter	ownership.rb; template width as argument
-750c34266a87b89607f2	c10::llvm::isUInt	bool (uint64_t)	RbTorchAI::C10::LLVM.is_uint	adapter	ownership.rb; template width as argument
-76b57c92fc19fb6cc375	c10::llvm::isUInt	bool (uint64_t)	RbTorchAI::C10::LLVM.is_uint	adapter	ownership.rb; template width as argument
-d3d10d41ddd1c184be46	c10::llvm::isUInt	std::enable_if_t<(N < 64), bool> (uint64_t)	RbTorchAI::C10::LLVM.is_uint	adapter	ownership.rb; template width as argument
-f07395f29267bae06ed6	c10::llvm::isUInt	std::enable_if_t<N >= 64, bool> (uint64_t)	RbTorchAI::C10::LLVM.is_uint	adapter	ownership.rb; template width as argument
 d22c94459dce3b0b0e9d	c10::make_intrusive	intrusive_ptr<TTarget, NullType> (Args &&...)	RbTorchAI::C10.make_intrusive	adapter	IValue cell; owning token, move via true
 12b07f84c807f07e6502	c10::once_flag::once_flag	void () noexcept	RbTorchAI::C10::OnceFlag.new	adapter	synchronization.rb
 9d95cc097f9ba2778689	c10::once_flag::test_once	bool ()	RbTorchAI::C10::OnceFlag#test_once	adapter	synchronization.rb
@@ -427,11 +407,7 @@ d22c94459dce3b0b0e9d	c10::make_intrusive	intrusive_ptr<TTarget, NullType> (Args 
 a8082a221bcba89a0b92	c10::operator!=	bool (const SingletonOrSharedTypePtr<T> &, const SingletonTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	adapter	ownership.rb
 692c47c259c264fa6263	c10::operator!=	bool (const SingletonOrSharedTypePtr<T> &, const std::shared_ptr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	adapter	ownership.rb
 49803acc0ca43ac6dfee	c10::operator!=	bool (const SingletonTypePtr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	adapter	ownership.rb
-75c4fedef22653ab2cb0	c10::operator!=	bool (const intrusive_ptr<TTarget1, NullType1> &, const intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::IntrusivePtr#!=	adapter	IValue cell; owning token, move via true
-24c9605463019ed79298	c10::operator!=	bool (const intrusive_ptr<TTarget1, NullType1> &, std::nullptr_t) noexcept	RbTorchAI::C10::IntrusivePtr#!=	adapter	IValue cell; owning token, move via true
 959b2822fc5ea7b24b52	c10::operator!=	bool (const std::shared_ptr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	adapter	ownership.rb
-aa82e1fdedbec3502d4f	c10::operator!=	bool (const weak_intrusive_ptr<TTarget1, NullType1> &, const weak_intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr#!=	adapter	IValue cell; owning token, move via true
-8be65d1016a826cc467c	c10::operator!=	bool (std::nullptr_t, const intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::IntrusivePtr#!=	adapter	IValue cell; owning token, move via true
 5ac932fe706f118551e0	c10::operator*=	float &(float &, const BFloat16 &)	RbTorchAI::C10.mul!	native	float& as single-element Array
 725949649888623861cb	c10::operator*=	float &(float &, const Float8_e4m3fn &)	RbTorchAI::C10.mul!	native	float& as single-element Array
 b1306777629701443c65	c10::operator*=	float &(float &, const Float8_e4m3fnuz &)	RbTorchAI::C10.mul!	native	float& as single-element Array
@@ -456,8 +432,6 @@ b47facdec2139c55da39	c10::operator/=	float &(float &, const Float8_e4m3fnuz &)	R
 102a95b89b5f1beb3f4b	c10::operator/=	float &(float &, const Float8_e5m2 &)	RbTorchAI::C10.div!	native	float& as single-element Array
 d5f6b88da601b2e5acc0	c10::operator/=	float &(float &, const Float8_e5m2fnuz &)	RbTorchAI::C10.div!	native	float& as single-element Array
 c1623bead568b5e35ead	c10::operator/=	float &(float &, const Half &)	RbTorchAI::C10.div!	native	float& as single-element Array
-01328a79735c6af426ce	c10::operator<	bool (const intrusive_ptr<TTarget1, NullType1> &, const intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::IntrusivePtr#<	adapter	IValue cell; owning token, move via true
-2ea30c2a8fa3ab93a8cb	c10::operator<	bool (const weak_intrusive_ptr<TTarget1, NullType1> &, const weak_intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr#<	adapter	IValue cell; owning token, move via true
 79ff9fd47ad2e6c14369	c10::operator==	bool (SingletonTypePtr<T>, SingletonTypePtr<U>)	RbTorchAI::C10::SingletonTypePtr#==	adapter	ownership.rb
 42293211577bc8bd172d	c10::operator==	bool (const SingletonOrSharedTypePtr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	adapter	ownership.rb
 34e2224b8a4920d213a7	c10::operator==	bool (const SingletonOrSharedTypePtr<T> &, const SingletonTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	adapter	ownership.rb
@@ -467,7 +441,6 @@ ac0bea4939328f6a62b0	c10::operator==	bool (const intrusive_ptr<TTarget1, NullTyp
 d9b67695eb52a05316b4	c10::operator==	bool (const intrusive_ptr<TTarget1, NullType1> &, std::nullptr_t) noexcept	RbTorchAI::C10::IntrusivePtr#==	adapter	IValue cell; owning token, move via true
 ca0c8a2bc6ebcd274265	c10::operator==	bool (const std::shared_ptr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	adapter	ownership.rb
 91daf02f2e42676d91ab	c10::operator==	bool (const weak_intrusive_ptr<TTarget1, NullType1> &, const weak_intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr#==	adapter	IValue cell; owning token, move via true
-3761c7018f015b2b91ef	c10::operator==	bool (std::nullptr_t, const intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::IntrusivePtr#==	adapter	IValue cell; owning token, move via true
 a730c9f011128426b89e	c10::overflows	std::enable_if_t<is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp
 9df5e2b57f8751b62d37	c10::overflows	std::enable_if_t<std::is_floating_point_v<From>, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp
 c87cd19c2a3f353ec98e	c10::overflows	std::enable_if_t<std::is_integral_v<From> && !std::is_same_v<From, bool>, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp

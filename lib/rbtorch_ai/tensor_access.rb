@@ -109,13 +109,6 @@ module RbTorchAI
     # Czy tensor jest liściem grafu autograd?
 
     ##
-    # :method: has_names
-    # :call-seq:
-    #   tensor.has_names
-    #
-    # Czy wymiary mają nazwy?
-
-    ##
     # :method: set_requires_grad
     # :call-seq:
     #   tensor.set_requires_grad(enabled)

@@ -271,7 +271,6 @@ module RbTorchAI
   #
   #   all.out(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   all.dims_out(Tensor self, int[]? dim=None, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   all.dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   all.all_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
@@ -279,7 +278,6 @@ module RbTorchAI
   #
   #   all.out(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   all.dims_out(Tensor self, int[]? dim=None, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   all.dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   all.all_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
@@ -332,7 +330,6 @@ module RbTorchAI
   #
   #   any.out(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   any.dims_out(Tensor self, int[]? dim=None, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   any.dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   any.all_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
@@ -340,7 +337,6 @@ module RbTorchAI
   #
   #   any.out(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   any.dims_out(Tensor self, int[]? dim=None, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   any.dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   any.all_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
@@ -948,13 +944,11 @@ module RbTorchAI
   # :singleton-method: cat_out
   #
   #   cat.out(Tensor[] tensors, int dim=0, *, Tensor(a!) out) -> Tensor(a!)
-  #   cat.names_out(Tensor[] tensors, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: cat_outf
   #
   #   cat.out(Tensor[] tensors, int dim=0, *, Tensor(a!) out) -> Tensor(a!)
-  #   cat.names_out(Tensor[] tensors, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: cauchy_out
@@ -1045,16 +1039,6 @@ module RbTorchAI
   # :singleton-method: cholesky_inverse_outf
   #
   #   cholesky_inverse.out(Tensor self, bool upper=False, *, Tensor(a!) out) -> Tensor(a!)
-
-  ##
-  # :singleton-method: cholesky_out
-  #
-  #   cholesky.out(Tensor self, bool upper=False, *, Tensor(a!) out) -> Tensor(a!)
-
-  ##
-  # :singleton-method: cholesky_outf
-  #
-  #   cholesky.out(Tensor self, bool upper=False, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: cholesky_solve_out
@@ -1202,25 +1186,21 @@ module RbTorchAI
   # :singleton-method: concat_out
   #
   #   concat.out(Tensor[] tensors, int dim=0, *, Tensor(a!) out) -> Tensor(a!)
-  #   concat.names_out(Tensor[] tensors, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: concat_outf
   #
   #   concat.out(Tensor[] tensors, int dim=0, *, Tensor(a!) out) -> Tensor(a!)
-  #   concat.names_out(Tensor[] tensors, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: concatenate_out
   #
   #   concatenate.out(Tensor[] tensors, int dim=0, *, Tensor(a!) out) -> Tensor(a!)
-  #   concatenate.names_out(Tensor[] tensors, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: concatenate_outf
   #
   #   concatenate.out(Tensor[] tensors, int dim=0, *, Tensor(a!) out) -> Tensor(a!)
-  #   concatenate.names_out(Tensor[] tensors, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: conj_physical_
@@ -1610,49 +1590,41 @@ module RbTorchAI
   # :singleton-method: cummax_out
   #
   #   cummax.out(Tensor self, int dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   cummax.dimname_out(Tensor self, Dimname dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: cummax_outf
   #
   #   cummax.out(Tensor self, int dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   cummax.dimname_out(Tensor self, Dimname dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: cummin_out
   #
   #   cummin.out(Tensor self, int dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   cummin.dimname_out(Tensor self, Dimname dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: cummin_outf
   #
   #   cummin.out(Tensor self, int dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   cummin.dimname_out(Tensor self, Dimname dim, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: cumprod_out
   #
   #   cumprod.out(Tensor self, int dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   cumprod.dimname_out(Tensor self, Dimname dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: cumprod_outf
   #
   #   cumprod.out(Tensor self, int dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   cumprod.dimname_out(Tensor self, Dimname dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: cumsum_out
   #
   #   cumsum.out(Tensor self, int dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   cumsum.dimname_out(Tensor self, Dimname dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: cumsum_outf
   #
   #   cumsum.out(Tensor self, int dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   cumsum.dimname_out(Tensor self, Dimname dim, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: deg2rad_
@@ -1933,13 +1905,11 @@ module RbTorchAI
   # :singleton-method: empty_out
   #
   #   empty.out(SymInt[] size, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
-  #   empty.names_out(int[] size, *, Dimname[]? names, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: empty_outf
   #
   #   empty.out(SymInt[] size, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
-  #   empty.names_out(int[] size, *, Dimname[]? names, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: empty_permuted_out
@@ -2777,13 +2747,11 @@ module RbTorchAI
   # :singleton-method: full_out
   #
   #   full.out(SymInt[] size, Scalar fill_value, *, Tensor(a!) out) -> Tensor(a!)
-  #   full.names_out(int[] size, Scalar fill_value, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: full_outf
   #
   #   full.out(SymInt[] size, Scalar fill_value, *, Tensor(a!) out) -> Tensor(a!)
-  #   full.names_out(int[] size, Scalar fill_value, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: full_symint_out
@@ -2799,13 +2767,11 @@ module RbTorchAI
   # :singleton-method: gather_out
   #
   #   gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
-  #   gather.dimname_out(Tensor self, Dimname dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: gather_outf
   #
   #   gather.out(Tensor self, int dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
-  #   gather.dimname_out(Tensor self, Dimname dim, Tensor index, *, bool sparse_grad=False, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: gcd_
@@ -3326,13 +3292,11 @@ module RbTorchAI
   # :singleton-method: index_select_out
   #
   #   index_select.out(Tensor self, int dim, Tensor index, *, Tensor(a!) out) -> Tensor(a!)
-  #   index_select.dimname_out(Tensor self, Dimname dim, Tensor index, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: index_select_outf
   #
   #   index_select.out(Tensor self, int dim, Tensor index, *, Tensor(a!) out) -> Tensor(a!)
-  #   index_select.dimname_out(Tensor self, Dimname dim, Tensor index, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: indices_copy_out
@@ -3456,25 +3420,21 @@ module RbTorchAI
   # :singleton-method: kthvalue_out
   #
   #   kthvalue.values(Tensor self, SymInt k, int dim=-1, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   kthvalue.dimname_out(Tensor self, SymInt k, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: kthvalue_outf
   #
   #   kthvalue.values(Tensor self, SymInt k, int dim=-1, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   kthvalue.dimname_out(Tensor self, SymInt k, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: kthvalue_symint_out
   #
   #   kthvalue.values(Tensor self, SymInt k, int dim=-1, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   kthvalue.dimname_out(Tensor self, SymInt k, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: kthvalue_symint_outf
   #
   #   kthvalue.values(Tensor self, SymInt k, int dim=-1, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   kthvalue.dimname_out(Tensor self, SymInt k, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: lcm_
@@ -4187,13 +4147,11 @@ module RbTorchAI
   # :singleton-method: logcumsumexp_out
   #
   #   logcumsumexp.out(Tensor self, int dim, *, Tensor(a!) out) -> Tensor(a!)
-  #   logcumsumexp.dimname_out(Tensor self, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: logcumsumexp_outf
   #
   #   logcumsumexp.out(Tensor self, int dim, *, Tensor(a!) out) -> Tensor(a!)
-  #   logcumsumexp.dimname_out(Tensor self, Dimname dim, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: logical_and_out
@@ -4280,13 +4238,11 @@ module RbTorchAI
   # :singleton-method: logsumexp_out
   #
   #   logsumexp.out(Tensor self, int[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   logsumexp.names_out(Tensor self, Dimname[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: logsumexp_outf
   #
   #   logsumexp.out(Tensor self, int[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   logsumexp.names_out(Tensor self, Dimname[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: lstm_mps_backward_out
@@ -4396,7 +4352,6 @@ module RbTorchAI
   # :singleton-method: max_out
   #
   #   max.dim_max(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) max, Tensor(b!) max_values) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   max.names_dim_max(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) max, Tensor(b!) max_values) -> (Tensor(a!) values, Tensor(b!) indices)
   #   max.out(Tensor self, Tensor other, *, Tensor(a!) out) -> Tensor(a!)
   #   max.unary_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
@@ -4404,7 +4359,6 @@ module RbTorchAI
   # :singleton-method: max_outf
   #
   #   max.dim_max(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) max, Tensor(b!) max_values) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   max.names_dim_max(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) max, Tensor(b!) max_values) -> (Tensor(a!) values, Tensor(b!) indices)
   #   max.out(Tensor self, Tensor other, *, Tensor(a!) out) -> Tensor(a!)
   #   max.unary_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
@@ -4513,34 +4467,29 @@ module RbTorchAI
   #
   #   mean.dtype_out(Tensor self, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
   #   mean.out(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   mean.names_out(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: mean_outf
   #
   #   mean.dtype_out(Tensor self, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
   #   mean.out(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   mean.names_out(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: median_out
   #
   #   median.dim_values(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   median.names_dim_values(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   median.out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: median_outf
   #
   #   median.dim_values(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   median.names_dim_values(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   median.out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: min_out
   #
   #   min.dim_min(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) min, Tensor(b!) min_indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   min.names_dim_min(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) min, Tensor(b!) min_indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   min.unary_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
   #   min.out(Tensor self, Tensor other, *, Tensor(a!) out) -> Tensor(a!)
 
@@ -4548,7 +4497,6 @@ module RbTorchAI
   # :singleton-method: min_outf
   #
   #   min.dim_min(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) min, Tensor(b!) min_indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   min.names_dim_min(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) min, Tensor(b!) min_indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   min.unary_out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
   #   min.out(Tensor self, Tensor other, *, Tensor(a!) out) -> Tensor(a!)
 
@@ -4873,13 +4821,11 @@ module RbTorchAI
   # :singleton-method: mode_out
   #
   #   mode.values(Tensor self, int dim=-1, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   mode.dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: mode_outf
   #
   #   mode.values(Tensor self, int dim=-1, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   mode.dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: mps_convolution_backward_out
@@ -5092,14 +5038,12 @@ module RbTorchAI
   # :singleton-method: nanmedian_out
   #
   #   nanmedian.dim_values(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   nanmedian.names_dim_values(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   nanmedian.out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: nanmedian_outf
   #
   #   nanmedian.dim_values(Tensor self, int dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   nanmedian.names_dim_values(Tensor self, Dimname dim, bool keepdim=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   nanmedian.out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
@@ -5583,8 +5527,6 @@ module RbTorchAI
   #
   #   norm.dtype_out(Tensor self, Scalar? p, int[1] dim, bool keepdim, *, ScalarType dtype, Tensor(a!) out) -> Tensor(a!)
   #   norm.out(Tensor self, Scalar? p, int[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   norm.names_dtype_out(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim, *, ScalarType dtype, Tensor(a!) out) -> Tensor(a!)
-  #   norm.names_out(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   norm.ScalarOpt_dtype_out(Tensor self, Scalar? p, *, ScalarType dtype, Tensor(a!) out) -> Tensor(a!)
   #   norm.Scalar_out(Tensor self, Scalar p=2, *, Tensor(a!) out) -> Tensor(a!)
 
@@ -5593,8 +5535,6 @@ module RbTorchAI
   #
   #   norm.dtype_out(Tensor self, Scalar? p, int[1] dim, bool keepdim, *, ScalarType dtype, Tensor(a!) out) -> Tensor(a!)
   #   norm.out(Tensor self, Scalar? p, int[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   norm.names_dtype_out(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim, *, ScalarType dtype, Tensor(a!) out) -> Tensor(a!)
-  #   norm.names_out(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   norm.ScalarOpt_dtype_out(Tensor self, Scalar? p, *, ScalarType dtype, Tensor(a!) out) -> Tensor(a!)
   #   norm.Scalar_out(Tensor self, Scalar p=2, *, Tensor(a!) out) -> Tensor(a!)
 
@@ -5664,13 +5604,11 @@ module RbTorchAI
   # :singleton-method: ones_out
   #
   #   ones.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
-  #   ones.names_out(int[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: ones_outf
   #
   #   ones.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
-  #   ones.names_out(int[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: ones_symint_out
@@ -5790,14 +5728,12 @@ module RbTorchAI
   # :singleton-method: prod_out
   #
   #   prod.int_out(Tensor self, int dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   prod.Dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
   #   prod.out(Tensor self, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: prod_outf
   #
   #   prod.int_out(Tensor self, int dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   prod.Dimname_out(Tensor self, Dimname dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
   #   prod.out(Tensor self, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
@@ -5829,16 +5765,6 @@ module RbTorchAI
   # :singleton-method: q_per_channel_zero_points_outf
   #
   #   q_per_channel_zero_points.out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
-
-  ##
-  # :singleton-method: qr_out
-  #
-  #   qr.Q(Tensor self, bool some=True, *, Tensor(a!) Q, Tensor(b!) R) -> (Tensor(a!) Q, Tensor(b!) R)
-
-  ##
-  # :singleton-method: qr_outf
-  #
-  #   qr.Q(Tensor self, bool some=True, *, Tensor(a!) Q, Tensor(b!) R) -> (Tensor(a!) Q, Tensor(b!) R)
 
   ##
   # :singleton-method: quantile_out
@@ -5945,69 +5871,73 @@ module RbTorchAI
   # :singleton-method: rand_like_out
   #
   #   rand_like.out(Tensor self, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   rand_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: rand_like_outf
   #
   #   rand_like.out(Tensor self, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   rand_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: rand_out
   #
   #   rand.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   rand.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   rand.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   rand.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: rand_outf
   #
   #   rand.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   rand.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   rand.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   rand.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: rand_symint_out
   #
   #   rand.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   rand.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   rand.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   rand.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: rand_symint_outf
   #
   #   rand.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   rand.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   rand.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   rand.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randint_like_out
   #
   #   randint_like.out(Tensor self, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
   #   randint_like.Tensor_out(Tensor self, Tensor high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.Tensor_generator_out(Tensor self, Tensor high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
   #   randint_like.low_dtype_out(Tensor self, SymInt low, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randint_like_outf
   #
   #   randint_like.out(Tensor self, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
   #   randint_like.Tensor_out(Tensor self, Tensor high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.Tensor_generator_out(Tensor self, Tensor high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
   #   randint_like.low_dtype_out(Tensor self, SymInt low, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randint_like_symint_out
   #
   #   randint_like.out(Tensor self, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
   #   randint_like.low_dtype_out(Tensor self, SymInt low, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randint_like_symint_outf
   #
   #   randint_like.out(Tensor self, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
   #   randint_like.low_dtype_out(Tensor self, SymInt low, SymInt high, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randint_out
@@ -6045,43 +5975,37 @@ module RbTorchAI
   # :singleton-method: randn_like_out
   #
   #   randn_like.out(Tensor self, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randn_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randn_like_outf
   #
   #   randn_like.out(Tensor self, *, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randn_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randn_out
   #
   #   randn.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   randn.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   randn.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   randn.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randn_outf
   #
   #   randn.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   randn.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   randn.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   randn.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randn_symint_out
   #
   #   randn.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   randn.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   randn.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   randn.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: randn_symint_outf
   #
   #   randn.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
   #   randn.generator_out(SymInt[] size, *, Generator? generator, Tensor(a!) out) -> Tensor(a!)
-  #   randn.names_out(SymInt[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
-  #   randn.generator_with_names_out(SymInt[] size, *, Generator? generator, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: random_out
@@ -7216,16 +7140,12 @@ module RbTorchAI
   #
   #   sort.values(Tensor self, int dim=-1, bool descending=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   sort.values_stable(Tensor self, *, bool? stable, int dim=-1, bool descending=False, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   sort.dimname_values(Tensor self, Dimname dim, bool descending=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   sort.dimname_values_stable(Tensor self, *, bool? stable, Dimname dim, bool descending=False, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: sort_outf
   #
   #   sort.values(Tensor self, int dim=-1, bool descending=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
   #   sort.values_stable(Tensor self, *, bool? stable, int dim=-1, bool descending=False, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   sort.dimname_values(Tensor self, Dimname dim, bool descending=False, *, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
-  #   sort.dimname_values_stable(Tensor self, *, bool? stable, Dimname dim, bool descending=False, Tensor(a!) values, Tensor(b!) indices) -> (Tensor(a!) values, Tensor(b!) indices)
 
   ##
   # :singleton-method: sparse_coo_tensor_out
@@ -7996,16 +7916,12 @@ module RbTorchAI
   #
   #   std.out(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   std.correction_out(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
-  #   std.names_out(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   std.correction_names_out(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: std_outf
   #
   #   std.out(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   std.correction_out(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
-  #   std.names_out(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   std.correction_names_out(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: sub_out
@@ -8033,14 +7949,12 @@ module RbTorchAI
   # :singleton-method: sum_out
   #
   #   sum.IntList_out(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   sum.DimnameList_out(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
   #   sum.out(Tensor self, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: sum_outf
   #
   #   sum.IntList_out(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
-  #   sum.DimnameList_out(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
   #   sum.out(Tensor self, *, ScalarType? dtype=None, Tensor(a!) out) -> Tensor(a!)
 
   ##
@@ -8271,12 +8185,12 @@ module RbTorchAI
   ##
   # :singleton-method: tril_out
   #
-  #   tril.out(Tensor self, int diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+  #   tril.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: tril_outf
   #
-  #   tril.out(Tensor self, int diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+  #   tril.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: triu_indices_out
@@ -8291,12 +8205,12 @@ module RbTorchAI
   ##
   # :singleton-method: triu_out
   #
-  #   triu.out(Tensor self, int diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+  #   triu.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: triu_outf
   #
-  #   triu.out(Tensor self, int diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+  #   triu.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: true_divide_out
@@ -8766,16 +8680,12 @@ module RbTorchAI
   #
   #   var.out(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   var.correction_out(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
-  #   var.names_out(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   var.correction_names_out(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: var_outf
   #
   #   var.out(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
   #   var.correction_out(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
-  #   var.names_out(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False, *, Tensor(a!) out) -> Tensor(a!)
-  #   var.correction_names_out(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: vdot_out
@@ -8898,13 +8808,11 @@ module RbTorchAI
   # :singleton-method: zeros_out
   #
   #   zeros.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
-  #   zeros.names_out(int[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: zeros_outf
   #
   #   zeros.out(SymInt[] size, *, Tensor(a!) out) -> Tensor(a!)
-  #   zeros.names_out(int[] size, *, Dimname[]? names, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: zeros_symint_out
@@ -9041,22 +8949,10 @@ module RbTorchAI
     #   alias(Tensor(a) self) -> Tensor(a)
 
     ##
-    # :method: align_as
-    #
-    #   align_as(Tensor self, Tensor other) -> Tensor
-
-    ##
-    # :method: align_to
-    #
-    #   align_to(Tensor(a) self, Dimname[] names) -> Tensor(a)
-    #   align_to.ellipsis_idx(Tensor(a) self, Dimname[] order, int ellipsis_idx) -> Tensor(a)
-
-    ##
     # :method: all
     #
     #   all.dim(Tensor self, int dim, bool keepdim=False) -> Tensor
     #   all.dims(Tensor self, int[]? dim=None, bool keepdim=False) -> Tensor
-    #   all.dimname(Tensor self, Dimname dim, bool keepdim=False) -> Tensor
     #   all(Tensor self) -> Tensor
 
     ##
@@ -9089,7 +8985,6 @@ module RbTorchAI
     #
     #   any.dim(Tensor self, int dim, bool keepdim=False) -> Tensor
     #   any.dims(Tensor self, int[]? dim=None, bool keepdim=False) -> Tensor
-    #   any.dimname(Tensor self, Dimname dim, bool keepdim=False) -> Tensor
     #   any(Tensor self) -> Tensor
 
     ##
@@ -9177,7 +9072,6 @@ module RbTorchAI
     #
     #   argsort(Tensor self, int dim=-1, bool descending=False) -> Tensor
     #   argsort.stable(Tensor self, *, bool stable, int dim=-1, bool descending=False) -> Tensor
-    #   argsort.dimname(Tensor self, Dimname dim, bool descending=False) -> Tensor
 
     ##
     # :method: argwhere
@@ -9407,11 +9301,6 @@ module RbTorchAI
     #   chalf(Tensor self, *, MemoryFormat? memory_format=None) -> Tensor
 
     ##
-    # :method: cholesky
-    #
-    #   cholesky(Tensor self, bool upper=False) -> Tensor
-
-    ##
     # :method: cholesky_inverse
     #
     #   cholesky_inverse(Tensor self, bool upper=False) -> Tensor
@@ -9566,37 +9455,31 @@ module RbTorchAI
     # :method: cummax
     #
     #   cummax(Tensor self, int dim) -> (Tensor values, Tensor indices)
-    #   cummax.dimname(Tensor self, Dimname dim) -> (Tensor values, Tensor indices)
 
     ##
     # :method: cummin
     #
     #   cummin(Tensor self, int dim) -> (Tensor values, Tensor indices)
-    #   cummin.dimname(Tensor self, Dimname dim) -> (Tensor values, Tensor indices)
 
     ##
     # :method: cumprod
     #
     #   cumprod(Tensor self, int dim, *, ScalarType? dtype=None) -> Tensor
-    #   cumprod.dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
     ##
     # :method: cumprod_
     #
     #   cumprod_(Tensor(a!) self, int dim, *, ScalarType? dtype=None) -> Tensor(a!)
-    #   cumprod_.dimname(Tensor(a!) self, Dimname dim, *, ScalarType? dtype=None) -> Tensor(a!)
 
     ##
     # :method: cumsum
     #
     #   cumsum(Tensor self, int dim, *, ScalarType? dtype=None) -> Tensor
-    #   cumsum.dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
     ##
     # :method: cumsum_
     #
     #   cumsum_(Tensor(a!) self, int dim, *, ScalarType? dtype=None) -> Tensor(a!)
-    #   cumsum_.dimname(Tensor(a!) self, Dimname dim, *, ScalarType? dtype=None) -> Tensor(a!)
 
     ##
     # :method: deg2rad
@@ -9652,7 +9535,6 @@ module RbTorchAI
     # :method: diagonal
     #
     #   diagonal(Tensor(a) self, int offset=0, int dim1=0, int dim2=1) -> Tensor(a)
-    #   diagonal.Dimname(Tensor(a) self, *, Dimname outdim, Dimname dim1, Dimname dim2, int offset=0) -> Tensor(a)
 
     ##
     # :method: diagonal_scatter
@@ -9844,9 +9726,6 @@ module RbTorchAI
     # :method: flatten
     #
     #   flatten.using_ints(Tensor(a) self, int start_dim=0, int end_dim=-1) -> Tensor(a)
-    #   flatten.named_out_dim(Tensor(a) self, int start_dim, int end_dim, Dimname out_dim) -> Tensor(a)
-    #   flatten.using_names(Tensor(a) self, Dimname start_dim, Dimname end_dim, Dimname out_dim) -> Tensor(a)
-    #   flatten.DimnameList(Tensor(a) self, Dimname[] dims, Dimname out_dim) -> Tensor(a)
 
     ##
     # :method: flip
@@ -9938,7 +9817,6 @@ module RbTorchAI
     # :method: gather
     #
     #   gather(Tensor self, int dim, Tensor index, *, bool sparse_grad=False) -> Tensor
-    #   gather.dimname(Tensor self, Dimname dim, Tensor index, *, bool sparse_grad=False) -> Tensor
 
     ##
     # :method: gcd
@@ -10099,7 +9977,6 @@ module RbTorchAI
     # :method: index_add
     #
     #   index_add(Tensor self, int dim, Tensor index, Tensor source, *, Scalar alpha=1) -> Tensor
-    #   index_add.dimname(Tensor self, Dimname dim, Tensor index, Tensor source, *, Scalar alpha=1) -> Tensor
 
     ##
     # :method: index_add_
@@ -10110,29 +9987,23 @@ module RbTorchAI
     # :method: index_copy
     #
     #   index_copy(Tensor self, int dim, Tensor index, Tensor source) -> Tensor
-    #   index_copy.dimname(Tensor self, Dimname dim, Tensor index, Tensor source) -> Tensor
 
     ##
     # :method: index_copy_
     #
     #   index_copy_(Tensor(a!) self, int dim, Tensor index, Tensor source) -> Tensor(a!)
-    #   index_copy_.dimname(Tensor(a!) self, Dimname dim, Tensor index, Tensor source) -> Tensor(a!)
 
     ##
     # :method: index_fill
     #
     #   index_fill.int_Scalar(Tensor self, int dim, Tensor index, Scalar value) -> Tensor
     #   index_fill.int_Tensor(Tensor self, int dim, Tensor index, Tensor value) -> Tensor
-    #   index_fill.Dimname_Scalar(Tensor self, Dimname dim, Tensor index, Scalar value) -> Tensor
-    #   index_fill.Dimname_Tensor(Tensor self, Dimname dim, Tensor index, Tensor value) -> Tensor
 
     ##
     # :method: index_fill_
     #
     #   index_fill_.int_Scalar(Tensor(a!) self, int dim, Tensor index, Scalar value) -> Tensor(a!)
     #   index_fill_.int_Tensor(Tensor(a!) self, int dim, Tensor index, Tensor value) -> Tensor(a!)
-    #   index_fill_.Dimname_Scalar(Tensor(a!) self, Dimname dim, Tensor index, Scalar value) -> Tensor(a!)
-    #   index_fill_.Dimname_Tensor(Tensor(a!) self, Dimname dim, Tensor index, Tensor value) -> Tensor(a!)
 
     ##
     # :method: index_put
@@ -10158,7 +10029,6 @@ module RbTorchAI
     # :method: index_select
     #
     #   index_select(Tensor self, int dim, Tensor index) -> Tensor
-    #   index_select.dimname(Tensor self, Dimname dim, Tensor index) -> Tensor
 
     ##
     # :method: indices
@@ -10259,13 +10129,11 @@ module RbTorchAI
     # :method: kthvalue
     #
     #   kthvalue(Tensor self, SymInt k, int dim=-1, bool keepdim=False) -> (Tensor values, Tensor indices)
-    #   kthvalue.dimname(Tensor self, SymInt k, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
     ##
     # :method: kthvalue_symint
     #
     #   kthvalue(Tensor self, SymInt k, int dim=-1, bool keepdim=False) -> (Tensor values, Tensor indices)
-    #   kthvalue.dimname(Tensor self, SymInt k, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
     ##
     # :method: lcm
@@ -10394,7 +10262,6 @@ module RbTorchAI
     # :method: log_softmax
     #
     #   log_softmax.int(Tensor self, int dim, ScalarType? dtype=None) -> Tensor
-    #   log_softmax.Dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
     ##
     # :method: logaddexp
@@ -10410,7 +10277,6 @@ module RbTorchAI
     # :method: logcumsumexp
     #
     #   logcumsumexp(Tensor self, int dim) -> Tensor
-    #   logcumsumexp.dimname(Tensor self, Dimname dim) -> Tensor
 
     ##
     # :method: logdet
@@ -10471,7 +10337,6 @@ module RbTorchAI
     # :method: logsumexp
     #
     #   logsumexp(Tensor self, int[1] dim, bool keepdim=False) -> Tensor
-    #   logsumexp.names(Tensor self, Dimname[1] dim, bool keepdim=False) -> Tensor
 
     ##
     # :method: lt
@@ -10551,7 +10416,6 @@ module RbTorchAI
     # :method: max
     #
     #   max.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-    #   max.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
     #   max(Tensor self) -> Tensor
     #   max.other(Tensor self, Tensor other) -> Tensor
 
@@ -10565,20 +10429,17 @@ module RbTorchAI
     #
     #   mean(Tensor self, *, ScalarType? dtype=None) -> Tensor
     #   mean.dim(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
-    #   mean.names_dim(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
 
     ##
     # :method: median
     #
     #   median(Tensor self) -> Tensor
     #   median.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-    #   median.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
     ##
     # :method: min
     #
     #   min.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-    #   min.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
     #   min(Tensor self) -> Tensor
     #   min.other(Tensor self, Tensor other) -> Tensor
 
@@ -10596,7 +10457,6 @@ module RbTorchAI
     # :method: mode
     #
     #   mode(Tensor self, int dim=-1, bool keepdim=False) -> (Tensor values, Tensor indices)
-    #   mode.dimname(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
     ##
     # :method: moveaxis
@@ -10684,7 +10544,6 @@ module RbTorchAI
     #
     #   nanmedian(Tensor self) -> Tensor
     #   nanmedian.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-    #   nanmedian.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
     ##
     # :method: nanquantile
@@ -10838,8 +10697,6 @@ module RbTorchAI
     #   norm.Scalar(Tensor self, Scalar p=2) -> Tensor
     #   norm.ScalarOpt_dim_dtype(Tensor self, Scalar? p, int[1] dim, bool keepdim, *, ScalarType dtype) -> Tensor
     #   norm.ScalarOpt_dim(Tensor self, Scalar? p, int[1] dim, bool keepdim=False) -> Tensor
-    #   norm.names_ScalarOpt_dim_dtype(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim, *, ScalarType dtype) -> Tensor
-    #   norm.names_ScalarOpt_dim(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim=False) -> Tensor
 
     ##
     # :method: normal_
@@ -10930,7 +10787,6 @@ module RbTorchAI
     #
     #   prod(Tensor self, *, ScalarType? dtype=None) -> Tensor
     #   prod.dim_int(Tensor self, int dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
-    #   prod.dim_Dimname(Tensor self, Dimname dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
 
     ##
     # :method: put
@@ -10966,11 +10822,6 @@ module RbTorchAI
     # :method: q_zero_point
     #
     #   q_zero_point(Tensor self) -> int
-
-    ##
-    # :method: qr
-    #
-    #   qr(Tensor self, bool some=True) -> (Tensor Q, Tensor R)
 
     ##
     # :method: qscheme
@@ -11021,11 +10872,6 @@ module RbTorchAI
     #   record_stream(Tensor(a!) self, Stream s) -> ()
 
     ##
-    # :method: refine_names
-    #
-    #   refine_names(Tensor(a) self, Dimname[] names) -> Tensor(a)
-
-    ##
     # :method: relu
     #
     #   relu(Tensor self) -> Tensor
@@ -11046,16 +10892,6 @@ module RbTorchAI
     #
     #   remainder_.Scalar(Tensor(a!) self, Scalar other) -> Tensor(a!)
     #   remainder_.Tensor(Tensor(a!) self, Tensor other) -> Tensor(a!)
-
-    ##
-    # :method: rename
-    #
-    #   rename(Tensor(a) self, Dimname[]? names) -> Tensor(a)
-
-    ##
-    # :method: rename_
-    #
-    #   rename_(Tensor(a!) self, Dimname[]? names) -> Tensor(a!)
 
     ##
     # :method: renorm
@@ -11183,8 +11019,6 @@ module RbTorchAI
     #   scatter.value(Tensor self, int dim, Tensor index, Scalar value) -> Tensor
     #   scatter.reduce(Tensor self, int dim, Tensor index, Tensor src, *, str reduce) -> Tensor
     #   scatter.value_reduce(Tensor self, int dim, Tensor index, Scalar value, *, str reduce) -> Tensor
-    #   scatter.dimname_src(Tensor self, Dimname dim, Tensor index, Tensor src) -> Tensor
-    #   scatter.dimname_value(Tensor self, Dimname dim, Tensor index, Scalar value) -> Tensor
 
     ##
     # :method: scatter_
@@ -11198,7 +11032,6 @@ module RbTorchAI
     # :method: scatter_add
     #
     #   scatter_add(Tensor self, int dim, Tensor index, Tensor src) -> Tensor
-    #   scatter_add.dimname(Tensor self, Dimname dim, Tensor index, Tensor src) -> Tensor
 
     ##
     # :method: scatter_add_
@@ -11218,7 +11051,6 @@ module RbTorchAI
     ##
     # :method: select
     #
-    #   select.Dimname(Tensor(a) self, Dimname dim, int index) -> Tensor(a)
     #   select.int(Tensor(a) self, int dim, SymInt index) -> Tensor(a)
 
     ##
@@ -11320,7 +11152,6 @@ module RbTorchAI
     # :method: size
     #
     #   size.int(Tensor self, int dim) -> int
-    #   size.Dimname(Tensor self, Dimname dim) -> int
 
     ##
     # :method: slice
@@ -11366,15 +11197,12 @@ module RbTorchAI
     # :method: softmax
     #
     #   softmax.int(Tensor self, int dim, ScalarType? dtype=None) -> Tensor
-    #   softmax.Dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
     ##
     # :method: sort
     #
     #   sort(Tensor self, int dim=-1, bool descending=False) -> (Tensor values, Tensor indices)
     #   sort.stable(Tensor self, *, bool? stable, int dim=-1, bool descending=False) -> (Tensor values, Tensor indices)
-    #   sort.dimname(Tensor self, Dimname dim, bool descending=False) -> (Tensor values, Tensor indices)
-    #   sort.dimname_stable(Tensor self, *, bool? stable, Dimname dim, bool descending=False) -> (Tensor values, Tensor indices)
 
     ##
     # :method: sparse_dim
@@ -11443,7 +11271,6 @@ module RbTorchAI
     #
     #   squeeze(Tensor(a) self) -> Tensor(a)
     #   squeeze.dim(Tensor(a) self, int dim) -> Tensor(a)
-    #   squeeze.dimname(Tensor(a) self, Dimname dim) -> Tensor(a)
     #   squeeze.dims(Tensor(a) self, int[] dim) -> Tensor(a)
 
     ##
@@ -11452,7 +11279,6 @@ module RbTorchAI
     #   squeeze_(Tensor(a!) self) -> Tensor(a!)
     #   squeeze_.dim(Tensor(a!) self, int dim) -> Tensor(a!)
     #   squeeze_.dims(Tensor(a!) self, int[] dim) -> Tensor(a!)
-    #   squeeze_.dimname(Tensor(a!) self, Dimname dim) -> Tensor(a!)
 
     ##
     # :method: sspaddmm
@@ -11465,8 +11291,6 @@ module RbTorchAI
     #   std(Tensor self, bool unbiased=True) -> Tensor
     #   std.dim(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False) -> Tensor
     #   std.correction(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False) -> Tensor
-    #   std.names_dim(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False) -> Tensor
-    #   std.correction_names(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False) -> Tensor
 
     ##
     # :method: stft
@@ -11478,7 +11302,6 @@ module RbTorchAI
     # :method: stride
     #
     #   stride.int(Tensor self, int dim) -> int
-    #   stride.Dimname(Tensor self, Dimname dim) -> int
 
     ##
     # :method: sub
@@ -11509,7 +11332,6 @@ module RbTorchAI
     #
     #   sum(Tensor self, *, ScalarType? dtype=None) -> Tensor
     #   sum.dim_IntList(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
-    #   sum.dim_DimnameList(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
 
     ##
     # :method: sum_to_size
@@ -11682,7 +11504,6 @@ module RbTorchAI
     # :method: transpose
     #
     #   transpose.int(Tensor(a) self, int dim0, int dim1) -> Tensor(a)
-    #   transpose.Dimname(Tensor(a) self, Dimname dim0, Dimname dim1) -> Tensor(a)
 
     ##
     # :method: transpose_
@@ -11697,22 +11518,22 @@ module RbTorchAI
     ##
     # :method: tril
     #
-    #   tril(Tensor self, int diagonal=0) -> Tensor
+    #   tril(Tensor self, SymInt diagonal=0) -> Tensor
 
     ##
     # :method: tril_
     #
-    #   tril_(Tensor(a!) self, int diagonal=0) -> Tensor(a!)
+    #   tril_(Tensor(a!) self, SymInt diagonal=0) -> Tensor(a!)
 
     ##
     # :method: triu
     #
-    #   triu(Tensor self, int diagonal=0) -> Tensor
+    #   triu(Tensor self, SymInt diagonal=0) -> Tensor
 
     ##
     # :method: triu_
     #
-    #   triu_(Tensor(a!) self, int diagonal=0) -> Tensor(a!)
+    #   triu_(Tensor(a!) self, SymInt diagonal=0) -> Tensor(a!)
 
     ##
     # :method: true_divide
@@ -11745,19 +11566,16 @@ module RbTorchAI
     # :method: unbind
     #
     #   unbind.int(Tensor(a -> *) self, int dim=0) -> Tensor(a)[]
-    #   unbind.Dimname(Tensor(a -> *) self, Dimname dim) -> Tensor(a)[]
 
     ##
     # :method: unflatten
     #
     #   unflatten.int(Tensor(a) self, int dim, SymInt[] sizes) -> Tensor(a)
-    #   unflatten.Dimname(Tensor(a) self, Dimname dim, SymInt[] sizes, Dimname[] names) -> Tensor(a)
 
     ##
     # :method: unflatten_symint
     #
     #   unflatten.int(Tensor(a) self, int dim, SymInt[] sizes) -> Tensor(a)
-    #   unflatten.Dimname(Tensor(a) self, Dimname dim, SymInt[] sizes, Dimname[] names) -> Tensor(a)
 
     ##
     # :method: unfold
@@ -11815,8 +11633,6 @@ module RbTorchAI
     #   var(Tensor self, bool unbiased=True) -> Tensor
     #   var.dim(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False) -> Tensor
     #   var.correction(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False) -> Tensor
-    #   var.names_dim(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False) -> Tensor
-    #   var.correction_names(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False) -> Tensor
 
     ##
     # :method: vdot

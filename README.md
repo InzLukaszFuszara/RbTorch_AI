@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 2.0.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.2.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -13,15 +13,16 @@ Wersja 1.7.0 domyka trening i dane: 565 deklaracji torch::optim i torch::data (1
 Wersja 1.8.0 domyka TorchScript i serializację: 1480 deklaracji torch::jit i torch::serialize (moduły, metody, kompilacja, IR grafów, interpreter, frontend, tracer, pickle, archiwa z plikami dodatkowymi), 28/28 przypadków zgodnych z C++, archiwa C++ czytane w Ruby i odwrotnie ([etap 1.8](ROADMAP.md#18--torchscript-i-serializacja)).
 Wersja 1.9.0 domyka rozszerzenia i konfiguracje sprzętowe: 1254 z 1277 deklaracji (rejestracja operatorów i klas własnych, Stable ABI, c10d, AOTInductor, compiled autograd, CPython, CUDA i XPU) ma ścieżkę Ruby, 15/15 przypadków zgodnych z C++, a [macierz wariantów](audit/hardware-1.9.tsv) zapisuje wynik budowy, instalacji i „brak sprzętu” dla CUDA i XPU ([etap 1.9](ROADMAP.md#19--rozszerzenia-i-konfiguracje-sprzętowe)).
 Wersja 2.0.0 zamyka plan 1.2–2.0: 18726 z 18740 publicznych deklaracji LibTorch 2.8.0 ma ścieżkę Ruby, a [tabela C++ → Ruby](audit/api-2.0.tsv) z [podsumowaniem](audit/api-2.0-summary.tsv) podaje dla każdego ID wiązanie i dowód zachowania. Pełna weryfikacja nie jest zakończona, patrz [znane ograniczenia](#znane-ograniczenia-200) i [CHANGELOG](CHANGELOG.md).
-Dotychczasowe środowisko weryfikacji to Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
-Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
+Wersja 2.2.0 przechodzi na LibTorch 2.15.0 (C++20): usuwa metody API, które LibTorch usunął (m.in. nazwane wymiary `Dimname`), patrz [CHANGELOG](CHANGELOG.md#220) i [plan 2.1–2.6](ROADMAP.md#plan-aktualizacji-do-libtorch-215-2126).
+Środowisko weryfikacji 2.2.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
+Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
 Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-2.0.0.gem
+gem install --local rbtorch_ai-2.2.0.gem
 ```
 
 ```ruby

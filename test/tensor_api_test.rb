@@ -2,6 +2,7 @@
 
 require 'minitest/autorun'
 require 'rbtorch_ai'
+require_relative 'libtorch_changes'
 
 class TensorCoverageTest < Minitest::Test
   Torch = RbTorchAI
@@ -12,14 +13,14 @@ class TensorCoverageTest < Minitest::Test
   def test_module_coverage
     names = ROADMAP.scan(/`RbTorchAI\.(\w+)`/).flatten
     assert_equal 1693, names.uniq.size
-    assert_empty names - Torch.singleton_methods(false).map(&:to_s)
+    assert_empty names - Torch.singleton_methods(false).map(&:to_s) - LibTorchChanges.removed_names('RbTorchAI.')
   end
 
   def test_method_coverage
     names = ROADMAP.scan(/`RbTorchAI::Tensor#(\w+)`/).flatten
     methods = Tensor.instance_methods(false).map(&:to_s)
     assert_equal 561, names.uniq.size
-    assert_empty names + %w[backward grad] - methods
+    assert_empty names + %w[backward grad] - methods - LibTorchChanges.removed_names('RbTorchAI::Tensor#')
     assert_respond_to Tensor, :new
   end
 

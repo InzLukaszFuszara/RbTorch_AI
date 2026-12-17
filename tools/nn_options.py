@@ -25,7 +25,8 @@ USING = re.compile(r"using\s+(\w+Options)\s*=\s*([^;]+);", re.S)
 
 def scope_rows():
     with (ROOT / "audit/scope.tsv").open(encoding="utf-8", newline="") as stream:
-        return [row for row in csv.DictReader(stream, delimiter="\t") if row["stage"] == "1.6"]
+        return [row for row in csv.DictReader(stream, delimiter="\t")
+                if row["stage"] == "1.6" and row["status"] != "removed"]
 
 
 def owner_of(cpp):

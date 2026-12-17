@@ -21,6 +21,14 @@ end
   calls[name].unshift(name)
 end
 
+# Names listed in ROADMAP but absent from this release (removed by LibTorch) are skipped.
+def present(list, table, label)
+  missing = list.reject { |name| table.key?(name) }
+  warn "#{label}: not in this LibTorch: #{missing.join(' ')}" unless missing.empty?
+  list - missing
+end
+names = present(names, calls, 'at::')
+
 File.open('ext/rbtorch_ai/operators.inc', 'w') do |output|
   names.each do |name|
     calls.fetch(name).uniq.each do |key|
@@ -60,6 +68,9 @@ body.scan(method_pattern) do |name, key, arguments|
   tensor_calls[name] << [key, before.count(',')]
 end
 %w[size stride].each { |name| tensor_calls[name].unshift([name, 0]) }
+
+functions = present(functions, calls, 'RbTorchAI.')
+methods = present(methods - manual, tensor_calls, 'RbTorchAI::Tensor#') + (methods & manual)
 
 # The fourth field is the receiver index, or -1 for module functions.
 bindings = functions.to_h { |name| [name, calls.fetch(name).uniq.map { |key| [key, -1] }] }

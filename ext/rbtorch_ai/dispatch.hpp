@@ -219,7 +219,6 @@ struct Overload {
     c10::OperatorHandle op;
     std::vector<ID> keys;
     std::vector<int> positions;
-    std::vector<bool> dimnames;  // str arguments declared as Dimname in the schema
     bool returns_self = false;   // see add_overload
     bool options = false;        // the schema has dtype, layout, device and pin_memory
 };
@@ -231,28 +230,6 @@ thread_local std::string audit_overload;
 VALUE audit_last_overload(VALUE) { return audit_overload.empty() ? Qnil : ruby_string(audit_overload); }
 VALUE audit_reset(VALUE) { audit_overload.clear(); return Qnil; }
 #endif
-
-// The C++ API takes at::Dimname; boxed calls carry the qualified string "dimname::N".
-// Accept RbTorchAI::Dimname objects and plain names, keep qualified strings unchanged.
-VALUE dimname_value(VALUE value) {
-    if (RB_TYPE_P(value, T_ARRAY)) {
-        VALUE result = rb_ary_new_capa(RARRAY_LEN(value));
-        for (long i = 0; i < RARRAY_LEN(value); ++i) rb_ary_push(result, dimname_value(rb_ary_entry(value, i)));
-        return result;
-    }
-    static VALUE dimname_class = rb_path2class("RbTorchAI::Dimname");
-    if (rb_obj_is_kind_of(value, dimname_class)) {
-        auto convert = [&] {
-            return rb_funcall(rb_funcall(value, rb_intern("symbol"), 0), rb_intern("to_qual_string"), 0);
-        };
-        return protect(convert);
-    }
-    if (SYMBOL_P(value)) value = rb_sym2str(value);
-    if (RB_TYPE_P(value, T_STRING) &&
-        std::string_view(RSTRING_PTR(value), RSTRING_LEN(value)).find("::") == std::string_view::npos)
-        return ruby_string("dimname::" + std::string(RSTRING_PTR(value), RSTRING_LEN(value)));
-    return value;
-}
 
 // defaults counts schema arguments filled from their default value, exact the given
 // arguments bound to a type that is not optional. Dispatch prefers the binding candidate
@@ -278,7 +255,6 @@ Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* arg
             if (value != Qundef) --unused;
         }
         if (value != Qundef) {
-            if (candidate.dimnames[i] && !NIL_P(value)) value = dimname_value(value);
             if (arg.name() == "self") self_value = value;
             if (arg.N() && RB_TYPE_P(value, T_ARRAY) &&
                 arg.type()->str().find("bool") != std::string::npos &&
@@ -396,19 +372,9 @@ void add_overload(VALUE mod, int owner, const char* ruby, const char* name, cons
     auto op = c10::Dispatcher::singleton().findSchemaOrThrow(name, overload);
     if (op.schema().name() == "aten::normal" && op.schema().overload_name() != "float_float")
         factory = false;
-    Overload candidate{factory, op, {}, {}, {}};
+    Overload candidate{factory, op, {}, {}};
     const auto& args = op.schema().arguments();
-    static const struct { const char *name, *overload, *arg; } dimname_args[] = {
-#include "dimnames.inc"
-    };
-    for (const auto& arg : args) {
-        bool dimname = false;
-        for (const auto& entry : dimname_args)
-            dimname = dimname || (op.schema().name() == entry.name && op.schema().overload_name() == entry.overload &&
-                                  arg.name() == entry.arg);
-        candidate.dimnames.push_back(dimname);
-    }
-    // LibTorch 2.8.0: the typed at::resize_out and at::resize_as_out return self,
+    // LibTorch 2.8.0 and 2.15.0: the typed at::resize_out and at::resize_as_out return self,
     // while the boxed kernel returns out. Ruby follows the C++ API.
     auto has = [&](const char* name) {
         return std::any_of(args.begin(), args.end(), [&](const auto& arg) { return arg.name() == name; });

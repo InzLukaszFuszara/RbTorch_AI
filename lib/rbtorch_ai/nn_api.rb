@@ -11183,26 +11183,6 @@ module RbTorchAI
       # native: getter: copy of the C++ field; native: setter: one argument, returns self; name= sets too
 
       ##
-      # :method: dimname
-      #
-      #   torch::nn::UnflattenOptions::dimname: auto (const std::string &) -> decltype(*this)
-      #   torch::nn::UnflattenOptions::dimname: auto (std::string &&) -> decltype(*this)
-      #   torch::nn::UnflattenOptions::dimname: const std::string &() const noexcept
-      #   torch::nn::UnflattenOptions::dimname: std::string &() noexcept
-      #
-      # native: getter: copy of the C++ field; native: setter: one argument, returns self; name= sets too
-
-      ##
-      # :method: namedshape
-      #
-      #   torch::nn::UnflattenOptions::namedshape: auto (const namedshape_t &) -> decltype(*this)
-      #   torch::nn::UnflattenOptions::namedshape: auto (namedshape_t &&) -> decltype(*this)
-      #   torch::nn::UnflattenOptions::namedshape: const namedshape_t &() const noexcept
-      #   torch::nn::UnflattenOptions::namedshape: namedshape_t &() noexcept
-      #
-      # native: getter: copy of the C++ field; native: setter: one argument, returns self; name= sets too
-
-      ##
       # :method: sizes
       #
       #   torch::nn::UnflattenOptions::sizes: auto (const std::vector<int64_t> &) -> decltype(*this)

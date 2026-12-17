@@ -7,7 +7,7 @@ ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/ir/scope.cpp	ModuleInstanceInfo, ge
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/runtime/instruction.cpp	toString
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/runtime/interpreter.cpp	InterpreterContinuation::operator()
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/pickle.cpp	VectorReader, StringViewReader
-ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/pickler.cpp	checkHasValidSetGetState
+ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/pickler_helper.cpp	checkHasValidSetGetState (pickler.cpp until v2.8.0)
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/unpickler.cpp	restoreAccurateTypeTags
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Dtype.cpp	THPDtype_init
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Layout.cpp	THPLayout_New, THPLayout_init

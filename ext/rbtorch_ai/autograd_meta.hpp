@@ -195,9 +195,9 @@ VALUE autograd_meta_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 0, 3);
     return run([&] {
         at::TensorImpl* impl = argc && !NIL_P(argv[0]) ? In<at::Tensor>(argv[0]).get().unsafeGetTensorImpl() : nullptr;
-        bool requires = arg_bool(argc, argv, 1, false);
+        bool requires_grad = arg_bool(argc, argv, 1, false);
         ag::Edge edge = argc > 2 && !NIL_P(argv[2]) ? edge_of(argv[2]) : ag::Edge();
-        VALUE result = wrap_shared_as(klass, std::make_shared<ag::AutogradMeta>(impl, requires, edge));
+        VALUE result = wrap_shared_as(klass, std::make_shared<ag::AutogradMeta>(impl, requires_grad, edge));
         if (argc) rb_iv_set(result, "@tensor", argv[0]);
         return result;
     });
@@ -565,7 +565,7 @@ VALUE scatter_new(int argc, VALUE* argv, VALUE klass) {
                 else streams->emplace_back(at::cuda::CUDAStream(at::cuda::CUDAStream::UNCHECKED, In<c10::Stream>(item).get()));
             }
         }
-        auto node = std::shared_ptr<ag::Node>(new ag::Scatter(devices, chunks, dim, streams, arg_bool(argc, argv, 4, false)),
+        auto node = NodePtr(new ag::Scatter(devices, chunks, dim, streams, arg_bool(argc, argv, 4, false)),
                                               ag::deleteNode);
         return wrap_node(node);
     });
@@ -573,7 +573,7 @@ VALUE scatter_new(int argc, VALUE* argv, VALUE klass) {
 VALUE gather_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 1, 2);
     return run([&] {
-        auto node = std::shared_ptr<ag::Node>(new ag::Gather(In<at::Device>(argv[0]).get(), argc > 1 ? In<int64_t>(argv[1]).get() : 0),
+        auto node = NodePtr(new ag::Gather(In<at::Device>(argv[0]).get(), argc > 1 ? In<int64_t>(argv[1]).get() : 0),
                                               ag::deleteNode);
         return wrap_node(node);
     });

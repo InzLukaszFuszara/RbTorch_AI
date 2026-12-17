@@ -1,7 +1,6 @@
 QUERY(allow_tensor_metadata_change);
 QUERY(dim);
 QUERY(dtype_initialized);
-QUERY(has_named_tensor_meta);
 QUERY(has_storage);
 QUERY(has_symbolic_sizes_strides);
 QUERY(is_conj);

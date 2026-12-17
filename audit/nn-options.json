@@ -1338,9 +1338,7 @@
   "aliases": [],
   "fields": [
    "dim",
-   "dimname",
-   "sizes",
-   "namedshape"
+   "sizes"
   ]
  },
  {

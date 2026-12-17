@@ -92,9 +92,6 @@ at::Tensor::addr	at::Tensor (const at::Tensor &, const at::Tensor &, const at::S
 at::Tensor::addr_	at::Tensor &(const at::Tensor &, const at::Tensor &, const at::Scalar &, const at::Scalar &) const	564	aten::addr_		0	RbTorchAI::Tensor#addr_
 at::Tensor::adjoint	at::Tensor () const	856	aten::adjoint		0	RbTorchAI::Tensor#adjoint
 at::Tensor::alias	at::Tensor () const	1341	aten::alias		0	RbTorchAI::Tensor#alias
-at::Tensor::align_as	at::Tensor (const at::Tensor &) const	535	aten::align_as		0	RbTorchAI::Tensor#align_as
-at::Tensor::align_to	at::Tensor (at::DimnameList) const	533	aten::align_to		0	RbTorchAI::Tensor#align_to
-at::Tensor::align_to	at::Tensor (at::DimnameList, int64_t) const	534	aten::align_to	ellipsis_idx	0	RbTorchAI::Tensor#align_to
 at::Tensor::all	at::Tensor () const	1326	aten::all		0	RbTorchAI::Tensor#all
 at::Tensor::all	at::Tensor (at::Dimname, bool) const	569	aten::all	dimname	0	RbTorchAI::Tensor#all
 at::Tensor::all	at::Tensor (at::OptionalIntArrayRef, bool) const	568	aten::all	dims	0	RbTorchAI::Tensor#all
@@ -182,7 +179,6 @@ at::Tensor::ccol_indices	at::Tensor () const	1050	aten::ccol_indices		0	RbTorchA
 at::Tensor::ceil	at::Tensor () const	626	aten::ceil		0	RbTorchAI::Tensor#ceil
 at::Tensor::ceil_	at::Tensor &() const	627	aten::ceil_		0	RbTorchAI::Tensor#ceil_
 at::Tensor::chalf	at::Tensor (::std::optional<at::MemoryFormat>) const	544	aten::chalf		0	RbTorchAI::Tensor#chalf
-at::Tensor::cholesky	at::Tensor (bool) const	1256	aten::cholesky		0	RbTorchAI::Tensor#cholesky
 at::Tensor::cholesky_inverse	at::Tensor (bool) const	1258	aten::cholesky_inverse		0	RbTorchAI::Tensor#cholesky_inverse
 at::Tensor::cholesky_solve	at::Tensor (const at::Tensor &, bool) const	1257	aten::cholesky_solve		0	RbTorchAI::Tensor#cholesky_solve
 at::Tensor::chunk	::std::vector<at::Tensor> (int64_t, int64_t) const	629	aten::chunk		0	RbTorchAI::Tensor#chunk
@@ -598,7 +594,6 @@ at::Tensor::q_per_channel_scales	at::Tensor () const	1070	aten::q_per_channel_sc
 at::Tensor::q_per_channel_zero_points	at::Tensor () const	1071	aten::q_per_channel_zero_points		0	RbTorchAI::Tensor#q_per_channel_zero_points
 at::Tensor::q_scale	double () const	1068	aten::q_scale		0	RbTorchAI::Tensor#q_scale
 at::Tensor::q_zero_point	int64_t () const	1069	aten::q_zero_point		0	RbTorchAI::Tensor#q_zero_point
-at::Tensor::qr	::std::tuple<at::Tensor, at::Tensor> (bool) const	1259	aten::qr		0	RbTorchAI::Tensor#qr
 at::Tensor::qscheme	at::QScheme () const	1074	aten::qscheme		0	RbTorchAI::Tensor#qscheme
 at::Tensor::quantile	at::Tensor (const at::Tensor &, ::std::optional<int64_t>, bool, c10::string_view) const	1312	aten::quantile		0	RbTorchAI::Tensor#quantile
 at::Tensor::quantile	at::Tensor (double, ::std::optional<int64_t>, bool, c10::string_view) const	1313	aten::quantile	scalar	0	RbTorchAI::Tensor#quantile
@@ -611,15 +606,12 @@ at::Tensor::ravel	at::Tensor () const	864	aten::ravel		0	RbTorchAI::Tensor#ravel
 at::Tensor::reciprocal	at::Tensor () const	865	aten::reciprocal		0	RbTorchAI::Tensor#reciprocal
 at::Tensor::reciprocal_	at::Tensor &() const	866	aten::reciprocal_		0	RbTorchAI::Tensor#reciprocal_
 at::Tensor::record_stream	void (at::Stream) const	1344	aten::record_stream		0	RbTorchAI::Tensor#record_stream
-at::Tensor::refine_names	at::Tensor (at::DimnameList) const	536	aten::refine_names		0	RbTorchAI::Tensor#refine_names
 at::Tensor::relu	at::Tensor () const	886	aten::relu		0	RbTorchAI::Tensor#relu
 at::Tensor::relu_	at::Tensor &() const	887	aten::relu_		0	RbTorchAI::Tensor#relu_
 at::Tensor::remainder	at::Tensor (const at::Scalar &) const	1300	aten::remainder	Scalar	0	RbTorchAI::Tensor#remainder
 at::Tensor::remainder	at::Tensor (const at::Tensor &) const	1302	aten::remainder	Tensor	0	RbTorchAI::Tensor#remainder
 at::Tensor::remainder_	at::Tensor &(const at::Scalar &) const	1301	aten::remainder_	Scalar	0	RbTorchAI::Tensor#remainder_
 at::Tensor::remainder_	at::Tensor &(const at::Tensor &) const	1303	aten::remainder_	Tensor	0	RbTorchAI::Tensor#remainder_
-at::Tensor::rename	at::Tensor (::std::optional<at::DimnameList>) const	532	aten::rename		0	RbTorchAI::Tensor#rename
-at::Tensor::rename_	at::Tensor &(::std::optional<at::DimnameList>) const	531	aten::rename_		0	RbTorchAI::Tensor#rename_
 at::Tensor::renorm	at::Tensor (const at::Scalar &, int64_t, const at::Scalar &) const	1328	aten::renorm		0	RbTorchAI::Tensor#renorm
 at::Tensor::renorm_	at::Tensor &(const at::Scalar &, int64_t, const at::Scalar &) const	1329	aten::renorm_		0	RbTorchAI::Tensor#renorm_
 at::Tensor::repeat	at::Tensor (at::IntArrayRef) const	871	aten::repeat		0	RbTorchAI::Tensor#repeat

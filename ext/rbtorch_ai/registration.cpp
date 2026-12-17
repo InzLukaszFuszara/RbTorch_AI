@@ -58,7 +58,6 @@ Function kernel(Registration& owner, VALUE block, VALUE kind, VALUE debug) {
     auto mode = string_arg(kind);
     auto make = [&]() -> Function {
         if (mode == "fallthrough") return Function::makeFallthrough();
-        if (mode == "named_not_supported") return Function::makeNamedNotSupported();
         if (mode == "boxed_kernel") return Function::makeFromBoxedKernel(Owned<c10::BoxedKernel>::get(block));
         TORCH_CHECK(rb_obj_is_proc(block), "Expected a Ruby block");
         auto root = std::make_shared<VALUE>(block);

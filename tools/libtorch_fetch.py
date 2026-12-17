@@ -1,6 +1,11 @@
 """Assemble a CPU LibTorch directory from the torch wheel on PyPI.
 
 Usage: python3 -B tools/libtorch_fetch.py VERSION DEST [--python python3]
+       python3 -B tools/libtorch_fetch.py VERSION --windows
+
+--windows prints the address and SHA-256 of the Windows x64 CPU wheel from the PyPI JSON API for
+tools/windows_dependencies.ps1 (the wheel holds torch/include, torch/lib with the .lib import
+libraries and DLLs, and torch/share, i.e. the layout of the LibTorch archive).
 
 download.pytorch.org is not always reachable, while the Linux wheels on PyPI carry the same headers
 and libraries (C++11 ABI). The wheel's libtorch.so links the CUDA libraries, so DEST/libtorch-<V>-cpu
@@ -10,10 +15,12 @@ DEST/torch-<V>/torch is the unpacked wheel (LIBTORCH for the --enable-cuda and -
 variants). Nothing is built or tested.
 """
 import argparse
+import json
 import re
 import shutil
 import subprocess
 import sys
+import urllib.request
 import zipfile
 from pathlib import Path
 
@@ -84,12 +91,30 @@ def assemble(torch, runtime, out):
         raise SystemExit("Unresolved libraries: " + "; ".join(missing))
 
 
+def windows(version, python_tag="cp312"):
+    """Address and SHA-256 of the Windows x64 wheel (PyPI JSON API)."""
+    with urllib.request.urlopen(f"https://pypi.org/pypi/torch/{version}/json") as response:
+        files = json.load(response)["urls"]
+    name = f"torch-{version}-{python_tag}-{python_tag}-win_amd64.whl"
+    for item in files:
+        if item["filename"] == name:
+            return item["url"], item["digests"]["sha256"]
+    raise SystemExit(f"{name} is not on PyPI")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("version")
-    parser.add_argument("dest", type=Path)
+    parser.add_argument("dest", type=Path, nargs="?")
     parser.add_argument("--python", default=sys.executable)
+    parser.add_argument("--windows", action="store_true")
     args = parser.parse_args()
+    if args.windows:
+        url, sha256 = windows(args.version)
+        print(f"{url}\n{sha256}")
+        return
+    if args.dest is None:
+        parser.error("DEST is required")
     dest = args.dest.resolve()
     (dest / "wheels").mkdir(parents=True, exist_ok=True)
     archive = wheel(args.python, args.version, dest / "wheels")

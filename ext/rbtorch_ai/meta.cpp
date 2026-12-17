@@ -5,7 +5,6 @@
 #include <ATen/ATen.h>
 #include <ATen/TensorIterator.h>
 #include <ATen/TensorMeta.h>
-#include <ATen/NamedTensorUtils.h>
 #include <ATen/core/boxing/impl/make_boxed_from_unboxed_functor.h>
 #include <ATen/core/dispatch/Dispatcher.h>
 #include <array>
@@ -24,23 +23,22 @@ struct Probe final : Base {
     std::array<at::Tensor, kOutputs> outputs;
 
     void store(int64_t index, at::IntArrayRef sizes, at::IntArrayRef strides,
-               at::TensorOptions options, at::DimnameList names) {
+               at::TensorOptions options) {
         TORCH_CHECK(index >= 0 && index < static_cast<int64_t>(kOutputs), "Too many meta outputs");
         // Same rule as create_out in the generated LibTorch registrations.
         outputs[index] = strides.empty() ? at::empty(sizes, options) : at::empty_strided(sizes, strides, options);
-        if (!names.empty()) at::namedinference::propagate_names(outputs[index], names);
     }
     void set_output_strided(int64_t index, at::IntArrayRef sizes, at::IntArrayRef strides,
-                            at::TensorOptions options, at::DimnameList names) override {
-        store(index, sizes, strides, options, names);
+                            at::TensorOptions options) override {
+        store(index, sizes, strides, options);
         if constexpr (std::is_base_of_v<at::TensorIteratorBase, Base>)
-            Base::set_output_raw_strided(index, sizes, strides, options, names);
+            Base::set_output_raw_strided(index, sizes, strides, options);
     }
     void set_output_raw_strided(int64_t index, at::IntArrayRef sizes, at::IntArrayRef strides,
-                                at::TensorOptions options, at::DimnameList names) override {
-        store(index, sizes, strides, options, names);
+                                at::TensorOptions options) override {
+        store(index, sizes, strides, options);
         if constexpr (std::is_base_of_v<at::TensorIteratorBase, Base>)
-            Base::set_output_raw_strided(index, sizes, strides, options, names);
+            Base::set_output_raw_strided(index, sizes, strides, options);
     }
     const at::Tensor& maybe_get_output(int64_t index) override {
         return outputs.at(index);

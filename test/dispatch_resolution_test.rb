@@ -46,16 +46,7 @@ class DispatchResolutionTest < Minitest::Test
     assert_in_delta 720.0, T.prod_out(out, matrix, :float64).item
   end
 
-  # Tensor::sum(DimnameList) with Dimname("A") -> sizes [3]
-  def test_dimname_arguments
-    named = matrix.refine_names(%w[A B])
-    assert_equal [3], named.sum(['A']).sizes
-    assert_equal [3], named.sum([named.names[0]]).sizes
-    assert_equal [3], named.sum(['dimname::A']).sizes
-    assert_equal [3], named.sum([:A]).sizes
-  end
-
-  # at::resize_out returns self (LibTorch 2.8.0), the boxed kernel returns out.
+  # at::resize_out returns self, the boxed kernel returns out.
   def test_resize_out_returns_self
     x = matrix
     out = T.empty([0], dtype: :float64)

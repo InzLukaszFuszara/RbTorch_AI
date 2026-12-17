@@ -5,7 +5,6 @@
 #include <c10/util/Flags.h>
 #include <c10/util/Logging.h>
 #include <c10/util/env.h>
-#include <c10/util/Bitset.h>
 #include <c10/util/TypeIndex.h>
 #include "api.hpp"
 
@@ -121,7 +120,9 @@ VALUE enforce(int n,VALUE* a,VALUE) {
 struct Log {
     std::string file;
     MessageLogger logger;
-    Log(std::string s,int line,int level) : file(std::move(s)),logger(file.c_str(),line,level) {}
+    // LibTorch 2.15: MessageLogger(SourceLocation, severity, exit_on_fatal = true).
+    Log(std::string s,int line,int level)
+        : file(std::move(s)),logger(SourceLocation::current(file.c_str(),"",static_cast<std::uint_least32_t>(line)),level) {}
 };
 VALUE new_log(VALUE k,VALUE file,VALUE line,VALUE level) {
     return checked([&] {
@@ -372,14 +373,6 @@ VALUE fetcher(VALUE,VALUE mode) {
         return Qnil;
     });
 }
-VALUE fatal(VALUE,VALUE file,VALUE line,VALUE message) {
-    return checked([&] {
-        auto n = integer(line);
-        TORCH_CHECK(n>=0 && n<=INT_MAX);
-        LogMessageFatal(text(file).c_str(),static_cast<int>(n),text(message));
-        return Qnil;
-    });
-}
 intrusive_ptr<StorageImpl> standard_storage(StorageImpl::use_byte_size_t tag,SymInt bytes,
         DataPtr data,Allocator* allocator,bool resizable) {
     if (!data) return make_intrusive<StorageImpl>(tag,std::move(bytes),allocator,resizable);
@@ -423,7 +416,6 @@ void register_all(VALUE core) {
     ref_class = klass("RRefInterface");
     F(ref_class,local_ref,3,"new");
     F(core,fetcher,1,"set_stack_trace_fetcher");
-    F(core,fatal,3,"log_message_fatal");
     F(core,set_storage_factory,2,"set_storage_impl_create");
     quant_class = klass("Quantizer");
     blob_class = klass("Blob");
@@ -454,7 +446,6 @@ void register_all(VALUE core) {
     F(core,offsets,0,"offsets_and_masks","initialize_functionality_offsets_and_masks");
     M(GET(SmallVector),resize,1,"resize_for_overwrite","set_size");
     M(GET(SmallVector),Vec::close,0,"close");
-    M(GET(Bitset),Owned<utils::bitset>::close,0,"close");
     F(type_class,index_new,1,"new");
     M(type_class,index_number,0,"to_i");
     F(core,info,1,"get_type_index","get_fully_qualified_type_name","demangle_type");

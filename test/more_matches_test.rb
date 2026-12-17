@@ -7,7 +7,7 @@ require 'rbtorch_ai'
 class MoreMatchesTest < Minitest::Test
   def test_registered_targets
     records = read_rows('c10-more')
-    assert_equal 1000, records.size
+    assert_equal 937, records.size
     assert_equal records.size, records.map(&:first).uniq.size
     records.each do |row|
       id, _, _, path, status = row

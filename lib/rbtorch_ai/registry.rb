@@ -56,11 +56,6 @@ module RbTorchAI
       # Odpowiednik c10::Symbol::caffe2.
 
       ##
-      # :singleton-method: dimname
-      #
-      # Odpowiednik c10::Symbol::dimname.
-
-      ##
       # :method: ns
       #
       # Odpowiednik c10::Symbol::ns.
@@ -134,11 +129,6 @@ module RbTorchAI
       # :method: is_caffe2
       #
       # Odpowiednik c10::Symbol::is_caffe2.
-
-      ##
-      # :method: is_dimname
-      #
-      # Odpowiednik c10::Symbol::is_dimname.
     end
 
     # Zbiory aliasów przed operacją i po niej. Kolejność elementów jest nieokreślona.

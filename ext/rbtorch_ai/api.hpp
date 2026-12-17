@@ -56,7 +56,7 @@ const rb_data_type_t Owned<T>::type = {
     nullptr, nullptr, RUBY_TYPED_FREE_IMMEDIATELY
 };
 
-inline VALUE ruby_string(const std::string& value) {
+inline VALUE ruby_string(std::string_view value) {
     auto convert = [&] { return rb_utf8_str_new(value.data(), value.size()); };
     return protect(convert);
 }

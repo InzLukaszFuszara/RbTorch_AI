@@ -12,8 +12,8 @@ class AtenTypesTest < Minitest::Test
 
   def test_manifest
     entries = rows('aten-implemented-7')
-    assert_equal 325, entries.size
-    assert_equal({ 'native' => 321, 'adapter' => 4 }, entries.map { |row| row[4] }.tally)
+    assert_equal 250, entries.size
+    assert_equal({ 'native' => 246, 'adapter' => 4 }, entries.map { |row| row[4] }.tally)
     earlier = ['', '-2', '-3', '-4', '-5', '-6'].flat_map { |suffix| rows("aten-implemented#{suffix}").map(&:first) }
     assert_empty earlier & entries.map(&:first)
   end
@@ -41,10 +41,6 @@ class AtenTypesTest < Minitest::Test
   end
 
   def test_close_releases_owned_and_borrowed_objects
-    guard = T::NoNamesGuard.new
-    guard.close
-    assert T::NamesMode.is_enabled
-    assert_raises(RuntimeError) { guard.reset }
     registry = T.global_deprecated_type_properties_registry
     registry.close
     assert T.global_deprecated_type_properties_registry.get_deprecated_type_properties('CPU', :float64)
@@ -59,8 +55,10 @@ class AtenTypesTest < Minitest::Test
 
   def test_unexported_symbols_are_reimplemented
     scope = rows('aten-implemented-7').select { |row| row[5].start_with?('symbol not exported') }.map { |row| row[1] }
-    assert_includes scope, 'at::default_names'
-    assert_equal [true, true, true], T.default_names(3).map(&:is_wildcard)
+    assert_includes scope, 'at::assert_no_partial_overlap'
+    tensor = T.ones([4])
+    assert_nil T.assert_no_partial_overlap(tensor, T.ones([4]))
+    assert_raises(RuntimeError) { T.assert_no_partial_overlap(tensor, tensor.narrow(0, 1, 2)) }
   end
 
   def test_release_tensor_impl_owns_reference

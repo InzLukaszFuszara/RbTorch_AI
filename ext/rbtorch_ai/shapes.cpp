@@ -1,6 +1,5 @@
 #include <ATen/core/qualified_name.h>
 #include <c10/core/AutogradState.h>
-#include <c10/util/Bitset.h>
 #include "api.hpp"
 
 namespace rbtorch {
@@ -11,10 +10,9 @@ using Symbol = Owned<ShapeSymbol>;
 using Shape = Owned<SymbolicShape>;
 using Vary = Owned<VaryingShape<int64_t>>;
 using Name = Owned<QualifiedName>;
-using Bits = Owned<utils::bitset>;
 using State = Owned<AutogradState>;
 using Descriptor = Owned<TypePtr>;
-VALUE symbol, shape, varying, qualified, bits, state;
+VALUE symbol, shape, varying, qualified, state;
 
 #define IS(x) (op == rb_intern(#x))
 VALUE flag(bool b) { return b ? Qtrue : Qfalse; }
@@ -99,39 +97,6 @@ VALUE state_write(VALUE self, VALUE value) {
         else if (IS(set_fw_grad_mode)) s.set_fw_grad_mode(v);
         else if (IS(set_multithreading_enabled)) s.set_multithreading_enabled(v);
         else s.set_view_replay_enabled(v);
-        return Qnil;
-    });
-}
-
-VALUE bit_new(int argc, VALUE* argv, VALUE klass) {
-    rb_check_arity(argc, 0, 1);
-    return checked([&] { return argc ? Bits::create(klass, Bits::get(argv[0])) : Bits::create(klass); });
-}
-VALUE bit_width(VALUE) { return SIZET2NUM(utils::bitset::NUM_BITS()); }
-VALUE bit_empty(VALUE self) {
-    return checked([&] { return flag(Bits::get(self).is_entirely_unset()); });
-}
-VALUE bit_access(VALUE self, VALUE arg) {
-    ID op = rb_frame_this_func();
-    if (!IS(get)) rb_check_frozen(self);
-    return checked([&]() -> VALUE {
-        auto& b = Bits::get(self);
-        if (IS(assign)) { b = Bits::get(arg); return self; }
-        auto i = index_of(arg, utils::bitset::NUM_BITS());
-        if (IS(get)) return flag(b.get(i));
-        if (IS(set)) b.set(i);
-        else b.unset(i);
-        return Qnil;
-    });
-}
-VALUE bit_each(VALUE self) {
-    RETURN_ENUMERATOR(self, 0, nullptr);
-    return checked([&] {
-        auto copy = Bits::get(self);
-        copy.for_each_set_bit([](size_t n) {
-            auto yield = [&] { return rb_yield(SIZET2NUM(n)); };
-            protect(yield);
-        });
         return Qnil;
     });
 }
@@ -280,12 +245,6 @@ void register_all(VALUE core) {
             "get_multithreading_enabled", "get_view_replay_enabled");
     METHODS(state, state_write, 1, "set_grad_mode", "set_fw_grad_mode", "set_inference_mode",
             "set_multithreading_enabled", "set_view_replay_enabled");
-    CLASS(bits, "Bitset");
-    FACTORY(bits, bit_new, -1, "new");
-    FACTORY(bits, bit_width, 0, "num_bits");
-    METHODS(bits, bit_empty, 0, "is_entirely_unset");
-    METHODS(bits, bit_access, 1, "get", "assign", "set", "unset");
-    METHODS(bits, bit_each, 0, "for_each_set_bit");
     CLASS(symbol, "ShapeSymbol");
     FACTORY(symbol, symbol_new, 0, "new", "new_symbol");
     FACTORY(symbol, symbol_size, 1, "from_static_size");

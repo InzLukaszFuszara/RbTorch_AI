@@ -103,13 +103,6 @@ module RbTorchAI
     # native: typed C++ call
 
     ##
-    # :singleton-method: delete_node
-    #
-    #   torch::autograd::deleteNode: void (Node *)
-    #
-    # native: Ruby handle released; the node is freed when unused
-
-    ##
     # :singleton-method: extract_vars
     #
     #   torch::autograd::extract_vars: void (std::vector<bool> &, variable_list &, Args &&...)
@@ -1725,13 +1718,6 @@ module RbTorchAI
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 
       ##
-      # :method: pyobj
-      #
-      #   torch::autograd::Node::pyobj: PyObject *() const noexcept
-      #
-      # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
-
-      ##
       # :method: release_variables
       #
       #   torch::autograd::Node::release_variables: void ()
@@ -1763,13 +1749,6 @@ module RbTorchAI
       # :method: set_next_edges
       #
       #   torch::autograd::Node::set_next_edges: void (edge_list &&)
-      #
-      # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
-
-      ##
-      # :method: set_pyobj
-      #
-      #   torch::autograd::Node::set_pyobj: void (PyObject *) noexcept
       #
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 

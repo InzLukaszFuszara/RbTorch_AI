@@ -39,14 +39,6 @@ module RbTorchAI
       # Sprawdza podtyp. Do opcjonalnego napisu dopisuje wyjaśnienie LibTorch.
     end
 
-    # Zbiór bitów o stałej pojemności.
-    class Bitset
-      ##
-      # :method: !=
-      #
-      # Porównuje zawartość obu zbiorów.
-    end
-
     # Statystyki lokalne niezależne od globalnego alokatora.
     module CachingAllocator
       ##

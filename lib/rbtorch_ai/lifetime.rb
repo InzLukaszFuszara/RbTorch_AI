@@ -39,11 +39,6 @@ module RbTorchAI
       # :method: guard_int
       #
       # Odpowiednik c10::SymInt::guard_int.
-
-      ##
-      # :method: expect_size
-      #
-      # Odpowiednik c10::SymInt::expect_size.
     end
 
     # Interfejs c10::SymFloat.
@@ -148,11 +143,6 @@ module RbTorchAI
       # :method: guard_int
       #
       # Odpowiednik c10::SymNodeImpl::guard_int.
-
-      ##
-      # :method: expect_size
-      #
-      # Odpowiednik c10::SymNodeImpl::expect_size.
 
       ##
       # :method: guard_float

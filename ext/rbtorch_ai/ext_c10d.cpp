@@ -420,11 +420,6 @@ void register_types(VALUE c10d) {
         return s ? Owned<SupP>::create(rb_path2class("RbTorchAI::C10d::NCCLPreMulSumSupplement"), s) : Qnil;
     });
     XDEF(reduce_op_class, "close", 0, 0, Owned<OpP>::get(self).reset(); return Qnil;);
-    // makeNCCLPreMulSum<T>(factor): T = double or at::Tensor.
-    XSDEF(c10d, "make_nccl_pre_mul_sum", 1, 1, {
-        if (rb_typeddata_is_kind_of(argv[0], &type_descriptor)) return wrap_reduce_op(c10d::makeNCCLPreMulSum(tensor(argv[0])));
-        return wrap_reduce_op(c10d::makeNCCLPreMulSum(NUM2DBL(rb_to_float(argv[0]))));
-    });
 
     work_class = define_class("C10d::Work");
     rb_gc_register_mark_object(work_class);
@@ -467,9 +462,10 @@ void register_types(VALUE c10d) {
 
     VALUE info = define_class("C10d::WorkInfo");
     using InfoH = Owned<std::shared_ptr<c10d::WorkInfo>>;
-    // WorkInfo(op_type, seq, time_started, time_finished, active_duration): times as Float seconds.
+    // WorkInfo(op_type, seq, time_started, time_finished, active_duration): times as Float seconds
+    // of std::chrono::steady_clock (LibTorch 2.15; system_clock in 2.8).
     XSDEF(info, "new", 5, 5, {
-        using Clock = std::chrono::system_clock;
+        using Clock = std::chrono::steady_clock;
         auto at = [](VALUE v) {
             return Clock::time_point(std::chrono::duration_cast<Clock::duration>(
                 std::chrono::duration<double>(NUM2DBL(rb_to_float(v)))));
@@ -782,8 +778,6 @@ void register_group(VALUE c10d) {
     });
     XSDEF(k, "backend_type_to_string", 1, 1, return rstr(c10d::ProcessGroup::backendTypeToString(backend_type(argv[0]))););
     XSDEF(k, "str_to_backend_type", 1, 1, return backend_type_value(c10d::ProcessGroup::strToBackendType(str(argv[0]))););
-    XDEF(k, "backend_supports_sequence_numbers", 1, 1,
-         return flag(group_ref(self).backendSupportsSequenceNumbers(backend_type(argv[0]))););
     XDEF(k, "get_rank", 0, 0, return INT2NUM(group_ref(self).getRank()););
     XDEF(k, "get_size", 0, 0, return INT2NUM(group_ref(self).getSize()););
     XDEF(k, "get_id", 0, 0, return rint(group_ref(self).getID()););
@@ -839,7 +833,6 @@ void register_group(VALUE c10d) {
         group_ref(self).monitoredBarrier(o, argc == 2 && RTEST(argv[1]));
         return Qnil;
     });
-    XDEF(k, "set_sequence_number_for_group", 0, 0, group_ref(self).setSequenceNumberForGroup(); return Qnil;);
     XDEF(k, "get_sequence_number_for_group", 0, 0, return ULL2NUM(group_ref(self).getSequenceNumberForGroup()););
     XDEF(k, "send", 3, 3, {
         auto t = TS(argv[0]);

@@ -24,8 +24,8 @@ VALUE keys_class, int_class, bool_class;
 VALUE flag(bool v) { return v ? Qtrue : Qfalse; }
 #define IS(x) (op == rb_intern(#x))
 
-VALUE sym(const std::string& text) {
-    auto make = [&] { return ID2SYM(rb_intern(text.c_str())); };
+VALUE sym(std::string_view text) {
+    auto make = [&] { return ID2SYM(rb_intern2(text.data(), static_cast<long>(text.size()))); };
     return protect(make);
 }
 // nil stands for ScalarType::Undefined (results of promoteTypes and toQIntType for bits types).

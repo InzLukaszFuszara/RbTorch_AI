@@ -15,7 +15,7 @@ class AutogradApiTest < Minitest::Test
   def test_manifest_covers_stage
     rows = table('autograd-implemented.tsv')
     assert_equal stage_ids, rows.map(&:first).sort
-    assert_equal({ 'native' => 428, 'adapter' => 3 }, rows.map { |row| row[5] }.tally)
+    assert_equal({ 'native' => 423, 'adapter' => 3 }, rows.map { |row| row[5] }.tally)
     assert_empty table('autograd-open.tsv')
   end
 
@@ -51,7 +51,7 @@ class AutogradApiTest < Minitest::Test
 
   def stage_ids
     rows = File.foreach(File.join(AUDIT, 'scope.tsv'), encoding: 'UTF-8').map { |line| line.split("\t") }
-    rows.select { |row| row[3] == '1.5' }.map(&:first).sort
+    rows.select { |row| row[3] == '1.5' && row[1] != 'removed' }.map(&:first).sort
   end
 
   def table(name)

@@ -1,9 +1,9 @@
-# Budowanie rbtorch_ai 2.0.0 na Linuksie
+# Budowanie rbtorch_ai 2.2.0 na Linuksie
 
-Instrukcja dotyczy Linux x86_64, MRI Ruby od 3.1 i **LibTorch 2.8.0 CPU**.
+Instrukcja dotyczy Linux x86_64, MRI Ruby od 3.1 i **LibTorch 2.15.0 CPU** (plik LIBTORCH_VERSION).
 LibTorch zawiera nagłówki i biblioteki [PyTorch C++ API](https://docs.pytorch.org/cppdocs/).
-Wersja 2.0.0 korzysta ze schematów operatorów z tego konkretnego wydania.
-Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++17 i Make.
+Wersja 2.2.0 korzysta ze schematów operatorów z tego konkretnego wydania.
+Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++20 (GCC 10 lub nowszy) i Make. LibTorch od 2.10 wymaga C++20.
 Python, CUDA i CMake są zbędne w tym wariancie.
 
 ## 1. Przygotuj narzędzia
@@ -46,45 +46,37 @@ Użyj tego samego Ruby do budowy, instalacji i uruchamiania programu.
 
 ## 2. Zainstaluj LibTorch
 
-Pobierz [oficjalne archiwum CPU](https://download.pytorch.org/libtorch/cpu/) z bibliotekami
-współdzielonymi i zależnościami. Wybierz stały katalog bez spacji. Polecenia zakładają
-pierwszą instalację w tym miejscu.
+Skrypt tools/libtorch_fetch.py składa katalog LibTorch CPU z koła torch w PyPI
+(te same nagłówki i biblioteki, ABI C++11). Wymaga Pythona 3 z pip i kompilatora C
+do pustej biblioteki libtorch.so. Wybierz stały katalog bez spacji.
 
 ```bash
-prefix="$HOME/.local/opt/pytorch-2.8.0-cpu"
-mkdir -p "$prefix"
-curl --fail --location --retry 3 \
-  'https://download.pytorch.org/libtorch/cpu/libtorch-shared-with-deps-2.8.0%2Bcpu.zip' \
-  -o "$prefix/libtorch.zip"
-unzip -q "$prefix/libtorch.zip" -d "$prefix"
-export LIBTORCH="$prefix/libtorch"
+python3 -B tools/libtorch_fetch.py 2.15.0 "$HOME/.local/opt/libtorch"
+export LIBTORCH="$HOME/.local/opt/libtorch/libtorch-2.15.0-cpu"
 ls "$LIBTORCH/include/ATen/ATen.h" "$LIBTORCH/lib/"{libtorch,libtorch_cpu,libc10}.so
 ```
 
 Ostatnie polecenie powinno wypisać cztery pliki. Zmienna `LIBTORCH` wskazuje katalog
 zawierający `include` i `lib`. W nowej sesji przed kompilacją ustaw ją ponownie.
-
-```bash
-export LIBTORCH="$HOME/.local/opt/pytorch-2.8.0-cpu/libtorch"
-```
+Zamiast skryptu możesz rozpakować [oficjalne archiwum CPU](https://download.pytorch.org/libtorch/cpu/)
+w wersji 2.15.0 z bibliotekami współdzielonymi; `LIBTORCH` wskazuje wtedy jego katalog `libtorch`.
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli pracujesz już w katalogu źródłowym 2.0.0, pomiń klonowanie. Poniższy przykład
-pobiera źródła z gałęzi wydania 2.0.0.
+Jeśli pracujesz już w katalogu źródłowym 2.2.0, pomiń klonowanie. Poniższy przykład
+pobiera źródła z gałęzi main.
 
 ```bash
 git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
 cd RbTorch_AI
-git fetch origin feature/1.3-c10
-git switch --detach FETCH_HEAD
+git switch main
 ```
 
 W katalogu z `rbtorch_ai.gemspec` wykonaj jako zwykły użytkownik poniższe polecenia.
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-2.0.0.gem
+gem install --local --user-install --no-document rbtorch_ai-2.2.0.gem
 ```
 
 `gem build` pakuje źródła. Dopiero `gem install` uruchamia `extconf.rb`, kompiluje
@@ -95,7 +87,7 @@ instalację z opcją `--force`.
 ## 4. Sprawdź zainstalowaną wersję
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 2.0.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 2.2.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
@@ -107,9 +99,9 @@ Oczekiwany wynik to `6.0`. Opcjonalnie uruchom testy projektu zgodnie z
 |---|---|
 | `key not found: "LIBTORCH"` | Wykonaj `export LIBTORCH=...` w tej samej sesji co `gem install`. |
 | Brak `ruby.h` lub `mkmf` | Zainstaluj nagłówki zgodne z używanym Ruby. Sprawdź `which ruby gem`. |
-| Brak `ATen/ATen.h` | Sprawdź ścieżki z kroku 2. Archiwum zawiera własny katalog `libtorch`. |
+| Brak `ATen/ATen.h` | Sprawdź ścieżki z kroku 2. Oficjalne archiwum zawiera własny katalog `libtorch`. |
 | `libtorch_cpu.so` lub `libc10.so` nie ładuje się | Sprawdź, czy katalog nadal istnieje. Diagnostycznie uruchom test po `export LD_LIBRARY_PATH="$LIBTORCH/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"`. |
-| `undefined symbol` lub brak schematu operatora | Sprawdź wersję 2.8.0, ABI C++11 i ewentualne inne wersje LibTorch w `LD_LIBRARY_PATH`. |
+| `undefined symbol` lub brak schematu operatora | Sprawdź wersję 2.15.0 (extconf.rb ostrzega przy innej), ABI C++11 i ewentualne inne wersje LibTorch w `LD_LIBRARY_PATH`. |
 | `gem install` kończy się błędem kompilacji | Otwórz `gem_make.out` pod ścieżką podaną przez RubyGems i sprawdź pierwszy błąd kompilatora. |
 
 ## Opcjonalne akceleratory
@@ -123,7 +115,7 @@ Przykład instalacji po zbudowaniu gema
 ```bash
 export CUDA_HOME=/usr/local/cuda
 export LD_LIBRARY_PATH="$LIBTORCH/lib:$CUDA_HOME/lib64:${LD_LIBRARY_PATH:-}"
-gem install --local rbtorch_ai-2.0.0.gem -- --enable-cuda
+gem install --local rbtorch_ai-2.2.0.gem -- --enable-cuda
 ruby tools/device_probe.rb cuda
 ```
 
@@ -131,7 +123,7 @@ Dla XPU potrzebujesz LibTorch XPU i środowiska oneAPI z kompilatorem SYCL,
 nagłówkami i biblioteką libsycl widocznymi dla kompilatora rozszerzenia.
 
 ```bash
-gem install --local rbtorch_ai-2.0.0.gem -- --enable-xpu
+gem install --local rbtorch_ai-2.2.0.gem -- --enable-xpu
 ruby tools/device_probe.rb xpu
 ```
 
@@ -144,14 +136,14 @@ native.so i ścieżek do bibliotek. Testy obliczeń wymagają docelowego sprzęt
 
 Dla 21 konwersji PyObject użyj katalogu pakietu torch zamiast osobnej dystrybucji
 LibTorch. Wymagane są python3-config, nagłówki, współdzielona biblioteka CPython
-i odpowiadający im pakiet torch 2.8.0. Przykład dla CPython 3.12 na Linuksie
+i odpowiadający im pakiet torch 2.15.0. Przykład dla CPython 3.12 na Linuksie
 
 ```bash
 export LIBTORCH="$(python3 -c 'import pathlib, torch; print(pathlib.Path(torch.__file__).parent)')"
 export PYTHONHOME="$(python3 -c 'import sys; print(sys.base_prefix)')"
 export PYTHONPATH="$(dirname "$LIBTORCH")${PYTHONPATH:+:$PYTHONPATH}"
 export LD_LIBRARY_PATH="$PYTHONHOME/lib:$LIBTORCH/lib:${LD_LIBRARY_PATH:-}"
-gem install --local rbtorch_ai-2.0.0.gem -- --enable-python
+gem install --local rbtorch_ai-2.2.0.gem -- --enable-python
 LD_PRELOAD=libpython3.12.so ruby -rrbtorch_ai -e 'p RbTorchAI::Stable.int64_to_pyobject(42)'
 ```
 

@@ -127,13 +127,13 @@ void GraphTask::exec_post_processing() {
     }
 }
 
-void GraphTask::set_exception_without_signal(const std::shared_ptr<Node>& fn) {
+void GraphTask::set_exception_without_signal(const c10::intrusive_ptr<Node>& fn) {
     if (!has_error_.exchange(true)) {
         if (AnomalyMode::is_enabled() && fn) fn->metadata()->print_stack(fn->name());
     }
 }
 
-void GraphTask::set_exception(std::exception_ptr eptr, const std::shared_ptr<Node>& fn) {
+void GraphTask::set_exception(std::exception_ptr eptr, const c10::intrusive_ptr<Node>& fn) {
     set_exception_without_signal(fn);
     if (!future_completed_.exchange(true)) future_result_->setError(std::move(eptr));
 }
@@ -466,8 +466,10 @@ VALUE input_buffer_assign(VALUE self, VALUE other) {
         return self;
     });
 }
+// add(pos, var, producer_stream = nil, consumer_stream = nil, fn = nil): LibTorch 2.15.0 passes the
+// consuming node, which it reads only when both streams are given.
 VALUE input_buffer_add(int argc, VALUE* argv, VALUE self) {
-    rb_check_arity(argc, 2, 4);
+    rb_check_arity(argc, 2, 5);
     return run([&] {
         auto& buffer = buffer_of(self);
         auto pos = In<size_t>(argv[0]).get();
@@ -476,7 +478,9 @@ VALUE input_buffer_add(int argc, VALUE* argv, VALUE self) {
         std::optional<c10::Stream> producer, consumer;
         if (argc > 2) producer = In<std::optional<c10::Stream>>(argv[2]).get();
         if (argc > 3) consumer = In<std::optional<c10::Stream>>(argv[3]).get();
-        buffer.add(pos, std::move(value), producer, consumer);
+        ag::Node* fn = argc > 4 && !NIL_P(argv[4]) ? &node_of(argv[4]) : nullptr;
+        TORCH_CHECK(fn || !producer || !consumer, "InputBuffer#add needs the consuming node when both streams are given");
+        buffer.add(pos, std::move(value), producer, consumer, fn);
         return Qnil;
     });
 }
@@ -501,11 +505,13 @@ VALUE input_buffer_variables(VALUE, VALUE value) {
 // InputMetadata.
 ag::InputMetadata& metadata_of(VALUE value) { return object<ag::InputMetadata>(value); }
 VALUE input_metadata_new(int argc, VALUE* argv, VALUE klass) {
-    rb_check_arity(argc, 0, 4);
+    rb_check_arity(argc, 0, 5);
     return run([&] {
         if (argc == 0) return wrap_shared_as(klass, std::make_shared<ag::InputMetadata>());
         if (argc == 1) return wrap_shared_as(klass, std::make_shared<ag::InputMetadata>(In<at::Tensor>(argv[0]).get()));
-        rb_check_arity(argc, 4, 4);
+        rb_check_arity(argc, 4, 5);
+        std::optional<at::ScalarType> grad_dtype;
+        if (argc == 5 && !NIL_P(argv[4])) grad_dtype = In<at::ScalarType>(argv[4]).get();
         ag::MetadataShape shape;
         if (RB_TYPE_P(argv[1], T_ARRAY)) {
             ag::SymIntSmallVec sizes;
@@ -513,7 +519,8 @@ VALUE input_metadata_new(int argc, VALUE* argv, VALUE klass) {
             shape = sizes;
         } else shape = at::Tensor(In<at::Tensor>(argv[1]).get());
         return wrap_shared_as(klass, std::make_shared<ag::InputMetadata>(In<at::TensorOptions>(argv[0]).get(), shape,
-                                                                         In<bool>(argv[2]).get(), In<bool>(argv[3]).get()));
+                                                                         In<bool>(argv[2]).get(), In<bool>(argv[3]).get(),
+                                                                         grad_dtype));
     });
 }
 VALUE input_metadata_read(VALUE self) {

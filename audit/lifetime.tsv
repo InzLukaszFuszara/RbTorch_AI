@@ -6,7 +6,6 @@ ad4711c38386d8d8a8af	c10::SymInt::min_representable_int	RbTorchAI::C10::SymInt.m
 3516fce766806702ba7f	c10::SymInt::clone	RbTorchAI::C10::SymInt#clone
 9301af4191cff5afb671	c10::SymInt::operator SymFloat	RbTorchAI::C10::SymInt#to_sym_float
 59ae685d5f2bca10145b	c10::SymInt::guard_int	RbTorchAI::C10::SymInt#guard_int
-5000c54cc4b3c98c2764	c10::SymInt::expect_size	RbTorchAI::C10::SymInt#expect_size
 9aa4d5566509464d08c1	c10::SymFloat::wrap_node	RbTorchAI::C10::SymFloat#wrap_node
 cd426d2b2d21b0eb1db8	c10::SymFloat::guard_float	RbTorchAI::C10::SymFloat#guard_float
 c1caeefcddf8ba2fd115	c10::SymFloat::toSymNodeImpl	RbTorchAI::C10::SymFloat#to_sym_node_impl
@@ -26,7 +25,6 @@ c16ed7387d374ece14c6	c10::SymBool::guard_or_true	RbTorchAI::C10::SymBool#guard_o
 3ba1a9207571e5430f83	c10::SymNodeImpl::statically_known_true	RbTorchAI::C10::SymNodeImpl#statically_known_true
 b105257026a62033f7f7	c10::SymNodeImpl::expect_true	RbTorchAI::C10::SymNodeImpl#expect_true
 8e089f68a67505882474	c10::SymNodeImpl::guard_int	RbTorchAI::C10::SymNodeImpl#guard_int
-044d64525f2ac810fd96	c10::SymNodeImpl::expect_size	RbTorchAI::C10::SymNodeImpl#expect_size
 4efff601cbdb42a57e3b	c10::SymNodeImpl::guard_float	RbTorchAI::C10::SymNodeImpl#guard_float
 2df32f6b760b4065738f	c10::SymNodeImpl::int_	RbTorchAI::C10::SymNodeImpl#int_
 83b5562fc4468ca14b6a	c10::SymNodeImpl::bool_	RbTorchAI::C10::SymNodeImpl#bool_

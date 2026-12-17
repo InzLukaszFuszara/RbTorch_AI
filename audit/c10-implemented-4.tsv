@@ -12,7 +12,6 @@ ae2996acee80823cfc6b	c10::Dispatcher::callWithDispatchKeySlowPath	Return (const 
 2e1e25b1a7fb39dec8de	c10::InefficientStdFunctionContext::makeDataPtr	DataPtr (void *, std::function<void (void *)>, Device)	RbTorchAI::C10::InefficientStdFunctionContext.make_data_ptr	native	move CPU DataPtr; native deleter only
 e4d32452d23289a21f39	c10::InefficientStdFunctionContext::operator=	InefficientStdFunctionContext &(InefficientStdFunctionContext &&)	RbTorchAI::C10::InefficientStdFunctionContext#assign	native	move CPU DataPtr; native deleter only
 c95ae3215d25ea26cd01	c10::InefficientStdFunctionContext::~InefficientStdFunctionContext	void ()	RbTorchAI::C10::InefficientStdFunctionContext#close	native	move CPU DataPtr; native deleter only
-d92e56ada44f81731a05	c10::LogMessageFatal	void (const char *, int, const T &)	RbTorchAI::C10.log_message_fatal	native	terminates the process; isolated subprocess only
 71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	RbTorchAI::C10::NamedType.new	adapter	ClassType specialization
 bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	adapter	queued events; explicit poll on Ruby thread
 787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	adapter	queued events; explicit poll on Ruby thread
@@ -33,6 +32,5 @@ cbe180ad4ae6a4f0fb75	c10::ambiguous_autogradother_kernel	void (OperatorKernel *,
 bd258dfd5dcd5d0f027d	c10::domain_prefix	const std::string &()	RbTorchAI::C10.domain_prefix	adapter	derived from Symbol.domainString for aten
 e64c7534343fd8219ebe	c10::fallthrough_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	RbTorchAI::C10.fallthrough_kernel	native	diagnostic kernel; raises on direct invocation
 ddcdf12623c6e07fbaec	c10::intrusive_ptr::unsafe_adapt_non_heap_allocated	intrusive_ptr<T, NullType> (TTarget *, uint32_t)	RbTorchAI::C10::IntrusivePtr.unsafe_adapt_non_heap_allocated	native	scoped stack cell; only copied IValue escapes
-9429b88900b0a5fe2387	c10::named_not_supported_kernel	void (OperatorKernel *, const OperatorHandle &, DispatchKeySet, Stack *)	RbTorchAI::C10.named_not_supported_kernel	native	diagnostic kernel; raises on direct invocation
 5b38a5c7abc64d7af86a	c10::standardizeVectorForUnion	void (std::vector<TypePtr> &, std::vector<TypePtr> *)	RbTorchAI::C10.standardize_vector_for_union	adapter	LibTorch 2.8 flatten, unifyTypes and kind ordering; destination array updated
 1787fe7df26f39d1e853	c10::standardizeVectorForUnion	void (std::vector<TypePtr> *)	RbTorchAI::C10.standardize_vector_for_union	adapter	LibTorch 2.8 flatten, unifyTypes and kind ordering; destination array updated

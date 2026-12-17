@@ -56,6 +56,21 @@ def inventory(version=VERSION, profile="cpu"):
     return ROOT / "audit" / f"libtorch-{version}-{profile}.tsv"
 
 
+def removed(changes=("removed",)):
+    """IDs (and qualified name, type pairs) of audit/removed-*.tsv: declarations a newer pinned
+    LibTorch no longer has. Generators that still read the older audit/scope.tsv skip them.
+    Typed C++ bindings also pass "changed": the old signature of a changed ID is gone as well,
+    while a dispatcher binding of the same schema name keeps working."""
+    import csv
+    found = set()
+    for path in sorted((ROOT / "audit").glob("removed-*.tsv")):
+        with path.open(encoding="utf-8", newline="") as stream:
+            for r in csv.DictReader(stream, delimiter="\t"):
+                if r["change"] in changes:
+                    found.update({r["id"], (r["cpp"], r["type"])})
+    return found
+
+
 def source_url(path, version=VERSION):
     """Raw upstream file of a release, for code copied from LibTorch sources."""
     return f"https://raw.githubusercontent.com/pytorch/pytorch/v{version}/{path}"

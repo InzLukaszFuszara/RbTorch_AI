@@ -37,7 +37,7 @@ class AtenVerificationTest < Minitest::Test
     ids = table('aten-verification.tsv').map { |row| row['id'] }
     other = table('aten-verification-other.tsv').map { |row| row['id'] }
     assert_empty ids & other
-    assert_equal 8819, (ids | other).size
-    assert_equal 3638, table('c10-verification.tsv').size
+    assert_equal 8403, (ids | other).size
+    assert_equal 3416, table('c10-verification.tsv').size
   end
 end

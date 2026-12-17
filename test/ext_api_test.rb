@@ -18,7 +18,7 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     implemented = table('ext-implemented.tsv')
     open = table('ext-open.tsv')
     assert_equal stage_ids, (implemented.map(&:first) + open.map(&:first)).sort
-    assert_equal({ 'native' => 1227, 'adapter' => 27 }, implemented.map { |row| row[5] }.tally)
+    assert_equal({ 'native' => 1203, 'adapter' => 27 }, implemented.map { |row| row[5] }.tally)
     assert_equal({ 'xpu' => 14 }, open.map { |row| row[3] }.tally)
     assert(open.all? { |row| row[5].include?('brak sprzętu') })
   end

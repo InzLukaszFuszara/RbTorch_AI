@@ -109,9 +109,9 @@ struct Conv<ag::Edge> {
     static VALUE to(const ag::Edge& v) { return edge_value(v); }
 };
 template <>
-struct Conv<std::shared_ptr<ag::Node>> {
-    static std::shared_ptr<ag::Node> from(VALUE v) { return NIL_P(v) ? nullptr : node_ptr(v); }
-    static VALUE to(const std::shared_ptr<ag::Node>& v) { return wrap_node(v); }
+struct Conv<NodePtr> {
+    static NodePtr from(VALUE v) { return NIL_P(v) ? nullptr : node_ptr(v); }
+    static VALUE to(const NodePtr& v) { return wrap_node(v); }
 };
 template <>
 struct Conv<dyn::TensorArg> {
@@ -255,7 +255,7 @@ DY_KIND(uint32, uint32_t)
 DY_KIND(float, float)
 DY_KIND(device_type, c10::DeviceType)
 DY_KIND(edge, ag::Edge)
-DY_KIND(node, std::shared_ptr<ag::Node>)
+DY_KIND(node, NodePtr)
 DY_KIND(node_call, dyn::NodeCall)
 DY_KIND(tensor_arg, dyn::TensorArg)
 #undef DY_KIND
@@ -537,14 +537,14 @@ struct RubyCompiler final : dyn::PyCompilerInterface {
             return NIL_P(r) ? at::Tensor() : In<at::Tensor>(r).get();
         });
     }
-    void call_accumulate_grad(PyObject* py, const at::Tensor& variable, const at::Tensor& grad, bool post) const override {
-        gvl::callback([&]() -> int {
-            if (!overridden(self, "call_accumulate_grad")) {
-                dyn::PyCompilerInterface::call_accumulate_grad(py, variable, grad, post);
-                return 0;
-            }
-            call_ruby(self, "call_accumulate_grad", {py_value(py), tensor_or_nil(variable), tensor_or_nil(grad), flag(post)});
-            return 0;
+    at::Tensor call_accumulate_grad(PyObject* py, const at::Tensor& variable, const at::Tensor& variable_grad,
+                                    const at::Tensor& grad, bool post) const override {
+        return gvl::callback([&]() -> at::Tensor {
+            if (!overridden(self, "call_accumulate_grad"))
+                return dyn::PyCompilerInterface::call_accumulate_grad(py, variable, variable_grad, grad, post);
+            VALUE r = call_ruby(self, "call_accumulate_grad",
+                                {py_value(py), tensor_or_nil(variable), tensor_or_nil(variable_grad), tensor_or_nil(grad), flag(post)});
+            return NIL_P(r) ? at::Tensor() : In<at::Tensor>(r).get();
         });
     }
 };
@@ -916,11 +916,15 @@ void register_dynamo(VALUE mod) {
         compiled_args(self).add_cpp_single_tensor_pre_hook(tensor_hook(proc), In<size_t>(argv[0]).get());
         return Qnil;
     });
-    DY_DEF(compiled_args_class, "collect_pynode_objs", 2, 3, {
+    // collect_pynode_objs(node, bwd, bwd_state = nil, opaque_objs = []).
+    DY_DEF(compiled_args_class, "collect_pynode_objs", 2, 4, {
         auto obj = safe_py(argv[1]);
         std::optional<c10::SafePyObject> extra;
         if (argc > 2 && !NIL_P(argv[2])) extra.emplace(safe_py(argv[2]));
-        compiled_args(self).collect_pynode_objs(&node_of(argv[0]), std::move(obj), std::move(extra));
+        std::vector<c10::SafePyObject> opaque;
+        if (argc > 3 && !NIL_P(argv[3]))
+            for (long i = 0; i < RARRAY_LEN(argv[3]); ++i) opaque.push_back(safe_py(rb_ary_entry(argv[3], i)));
+        compiled_args(self).collect_pynode_objs(&node_of(argv[0]), std::move(obj), std::move(extra), std::move(opaque));
         return Qnil;
     });
     DY_DEF(compiled_args_class, "set_default_dyn_type", 1, 1, return dyn_type_value(compiled_args(self).set_default_dyn_type(dyn_type(argv[0]))););
@@ -934,8 +938,11 @@ void register_dynamo(VALUE mod) {
            return wrap_borrowed_as(node_call_class, const_cast<dyn::NodeCall&>(swap_saved(self).get_curr_node_call()), self););
     DY_DEF(swap_saved_class, "get_py_compiler", 0, 0, return py_value(swap_saved(self).get_py_compiler()););
     DY_DEF(swap_saved_class, "retrieve_pynode_objs", 1, 1, {
-        auto r = swap_saved(self).retrieve_pynode_objs(&node_of(argv[0]));
-        return rb_assoc_new(ULL2NUM(r.first), r.second ? ULL2NUM(*r.second) : Qnil);
+        // [bwd_idx, bwd_state_idx or nil, opaque indices] since LibTorch 2.15.0.
+        const auto& [bwd, state, opaque] = swap_saved(self).retrieve_pynode_objs(&node_of(argv[0]));
+        VALUE indices = rb_ary_new();
+        for (auto index : opaque) rb_ary_push(indices, ULL2NUM(index));
+        return rb_ary_new_from_args(3, ULL2NUM(bwd), state ? ULL2NUM(*state) : Qnil, indices);
     });
     rb_define_method(swap_saved_class, "close", RUBY_METHOD_FUNC(Owned<SwapHolder>::close), 0);
 
@@ -1068,9 +1075,11 @@ void register_dynamo(VALUE mod) {
                                                                           vars(argv[3]), In<at::Tensor>(argv[4]).get())););
     DY_DEF(py_interface_class, "call_unpack", 3, 3,
            return tensor_or_nil(interface_of(self).call_unpack(py_compiler_arg(argv[0]), optional_index(argc, argv, 1), In<size_t>(argv[2]).get())););
-    DY_DEF(py_interface_class, "call_accumulate_grad", 4, 4, {
-        interface_of(self).call_accumulate_grad(py_compiler_arg(argv[0]), In<at::Tensor>(argv[1]).get(), In<at::Tensor>(argv[2]).get(), RTEST(argv[3]));
-        return Qnil;
+    // call_accumulate_grad(py_compiler, variable, variable_grad, grad, has_post_hooks) -> Tensor (LibTorch 2.15.0).
+    DY_DEF(py_interface_class, "call_accumulate_grad", 5, 5, {
+        return tensor_or_nil(interface_of(self).call_accumulate_grad(py_compiler_arg(argv[0]), In<at::Tensor>(argv[1]).get(),
+                                                                     In<at::Tensor>(argv[2]).get(), In<at::Tensor>(argv[3]).get(),
+                                                                     RTEST(argv[4])));
     });
     rb_define_method(py_interface_class, "close", RUBY_METHOD_FUNC(Owned<InterfaceP>::close), 0);  // ~PyCompilerInterface
 

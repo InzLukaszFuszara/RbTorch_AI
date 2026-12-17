@@ -961,11 +961,8 @@
     using O = torch::nn::UnflattenOptions;
     auto& spec = define<O>("UnflattenOptions", nn);
     CTOR(2, Read<int64_t>::get(v[0]), Read<std::vector<int64_t>>::get(v[1]));
-    CTOR(2, Read<std::string>::get(v[0]), Read<O::namedshape_t>::get(v[1]));
     FIELD(dim);
-    FIELD(dimname);
     FIELD(sizes);
-    FIELD(namedshape);
 }
 {
     using O = torch::nn::UnfoldOptions;

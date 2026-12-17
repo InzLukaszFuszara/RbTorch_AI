@@ -8,8 +8,6 @@ module C10VerifyCases
   CASES = {
     # c10::isIntegralType
     '0f5e1cb6828e91e06bef' => ->(x, y) { C.is_integral_type(x, y) },
-    # c10::isIntegralType
-    '14c5b0eaa146db72be0e' => ->(x) { C.is_integral_type(x) },
     # c10::isFloatingType
     '6f9623d42645dca931b5' => ->(x) { C.is_floating_type(x) },
     # c10::isComplexType
@@ -133,7 +131,6 @@ module C10VerifyCases
   # Dziedziny argumentów w kolejności parametrów.
   DOMAINS = {
     '0f5e1cb6828e91e06bef' => %w[dtype flag],
-    '14c5b0eaa146db72be0e' => %w[dtype],
     '6f9623d42645dca931b5' => %w[dtype],
     '70b307f18f264ed5d7f4' => %w[dtype],
     '4e7b0f3d6533a9c8122d' => %w[dtype],

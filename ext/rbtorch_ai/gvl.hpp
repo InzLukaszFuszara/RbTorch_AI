@@ -39,7 +39,7 @@ using WeakImpl = c10::weak_intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorIm
 struct Entry {
     VALUE value;
     std::optional<WeakImpl> tensor;  // TensorImpl anchor; the weak reference pins its address.
-    std::weak_ptr<torch::autograd::Node> node;
+    std::optional<c10::weak_intrusive_ptr<torch::autograd::Node>> node;  // intrusive since LibTorch 2.15
     const void* tensor_key = nullptr;
     const void* node_key = nullptr;
     bool anchored() const { return tensor_key || node_key; }
@@ -110,7 +110,7 @@ inline void drain() {
 }
 
 inline bool tensor_alive(const Entry& e) { return e.tensor && e.tensor->use_count() > 0; }
-inline bool node_alive(const Entry& e) { return e.node_key && !e.node.expired(); }
+inline bool node_alive(const Entry& e) { return e.node_key && e.node && !e.node->expired(); }
 
 // Strong C++ references followed by the GC: TensorImpl -> grad_fn and the base of a backward
 // view, Node -> next functions, AccumulateGrad -> its variable. References not listed here
@@ -143,7 +143,7 @@ void each_reference(const Target& from, F visit) {
 }
 inline long strong_count(const Target& t) {
     if (t.tensor) return static_cast<long>(t.tensor->use_count());
-    return t.node->weak_from_this().use_count();  // 0: not owned by shared_ptr.
+    return static_cast<long>(c10::raw::intrusive_ptr::use_count(t.node));  // 0: not owned by intrusive_ptr.
 }
 
 // Wrapper marking: entries anchored on everything a Ruby wrapper reaches through C++
@@ -311,7 +311,7 @@ inline VALUE lookup(VALUE key) {
     return found == s.entries.end() ? Qnil : found->second.value;
 }
 // Anchors an entry on a tensor and/or a node (see the top of this file). Requires the GVL.
-inline void anchor(VALUE key, const at::TensorBase* tensor, const std::shared_ptr<torch::autograd::Node>& node) {
+inline void anchor(VALUE key, const at::TensorBase* tensor, const c10::intrusive_ptr<torch::autograd::Node>& node) {
     auto& s = state();
     int64_t k = NUM2LL(key);
     auto found = s.entries.find(k);
@@ -323,7 +323,7 @@ inline void anchor(VALUE key, const at::TensorBase* tensor, const std::shared_pt
         s.by_tensor.emplace(e.tensor_key, k);
     }
     if (node) {
-        e.node = node;
+        e.node.emplace(node);
         e.node_key = node.get();
         s.by_node.emplace(e.node_key, k);
     }
@@ -351,7 +351,7 @@ struct Held {
         if (!NIL_P(key)) release(key);
     }
     VALUE get() const { return NIL_P(key) ? Qnil : lookup(key); }
-    void anchor(const at::TensorBase* tensor, const std::shared_ptr<torch::autograd::Node>& node) const {
+    void anchor(const at::TensorBase* tensor, const c10::intrusive_ptr<torch::autograd::Node>& node) const {
         if (!NIL_P(key)) gvl::anchor(key, tensor, node);
     }
 };

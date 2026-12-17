@@ -9,7 +9,6 @@ e1b642d217688c988f4e	c10::Symbol::attr	RbTorchAI::C10::Symbol.attr
 160a15e2beeb912687e7	c10::Symbol::onnx	RbTorchAI::C10::Symbol.onnx
 580c0761f5efbbda55b2	c10::Symbol::cuda	RbTorchAI::C10::Symbol.cuda
 361707e90b41dbada40f	c10::Symbol::caffe2	RbTorchAI::C10::Symbol.caffe2
-ac3ba1125ebdee913e48	c10::Symbol::dimname	RbTorchAI::C10::Symbol.dimname
 f228c7688fe368582515	c10::Symbol::ns	RbTorchAI::C10::Symbol#ns
 be3290e1e0c7e0d39614	c10::Symbol::operator unsigned int	RbTorchAI::C10::Symbol#to_i
 63017a05db394902fffa	c10::Symbol::domainString	RbTorchAI::C10::Symbol#domain_string
@@ -25,7 +24,6 @@ fbff6b806c65559a52c0	c10::Symbol::is_nvprims	RbTorchAI::C10::Symbol#is_nvprims
 ba808e9058e81489222c	c10::Symbol::is_onnx	RbTorchAI::C10::Symbol#is_onnx
 f9ca2072c41899ddd8f8	c10::Symbol::is_user	RbTorchAI::C10::Symbol#is_user
 41946aa0b594add429ea	c10::Symbol::is_caffe2	RbTorchAI::C10::Symbol#is_caffe2
-3808a6b311785f9f7455	c10::Symbol::is_dimname	RbTorchAI::C10::Symbol#is_dimname
 276b2695cb66085fe9f9	c10::AliasInfo::AliasInfo	RbTorchAI::C10::AliasInfo.new
 793a64fd638450b0ac0e	c10::AliasInfo::AliasInfo	RbTorchAI::C10::AliasInfo.new
 0004e0d35610eb61e50b	c10::AliasInfo::wildcardSet	RbTorchAI::C10::AliasInfo.wildcard_set

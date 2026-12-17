@@ -4,6 +4,7 @@
 #include <ATen/Version.h>
 #include <torch/csrc/stable/tensor.h>
 #include <torch/csrc/inductor/aoti_torch/utils.h>
+#include <torch/headeronly/util/shim_utils.h>
 #include <mutex>
 #include "api.hpp"
 
@@ -24,7 +25,7 @@ VALUE make(VALUE klass, VALUE source) {
         }
         auto value = require_tensor(source);
         AtenTensorHandle handle = nullptr;
-        AOTI_TORCH_ERROR_CODE_CHECK(aoti_torch_assign_tensors_out(
+        TORCH_ERROR_CODE_CHECK(aoti_torch_assign_tensors_out(
             torch::aot_inductor::tensor_pointer_to_tensor_handle(&value), &handle));
         Stable owned(handle);
         auto result = Storage::create(klass, std::move(owned));

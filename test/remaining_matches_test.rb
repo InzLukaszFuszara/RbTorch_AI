@@ -8,14 +8,14 @@ require_relative 'c10_profile'
 class RemainingMatchesTest < Minitest::Test
   def test_disjoint_ids
     ids = rows('remaining').map(&:first)
-    assert_equal 368, ids.size
+    assert_equal 349, ids.size
     assert_equal ids, ids.uniq
     assert_empty ids & (rows('matches') + rows('more')).map(&:first)
   end
 
   def test_final_inventory
     inventory = index_by_id
-    assert_equal 3638, inventory.size
+    assert_equal 3416, inventory.size
     assert(inventory.values.none? { |record| record[2] == '-' || record.last == 'unmapped' })
     rows('remaining').each do |row|
       assert_equal row[1, 4], inventory.fetch(row.first)

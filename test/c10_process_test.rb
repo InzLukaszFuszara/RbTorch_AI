@@ -16,12 +16,6 @@ class C10ProcessTest < Minitest::Test
     assert status.success?, error
   end
 
-  def test_fatal_diagnostic
-    _, error, status = isolated("C.log_message_fatal('isolated.rb', 19, 'fatal probe')")
-    refute status.success?
-    assert_includes error, 'fatal probe'
-  end
-
   def test_unsigned_boundary
     high = 2**63
     scalar = RbTorchAI::Scalar.new(high)

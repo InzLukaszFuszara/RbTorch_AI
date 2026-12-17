@@ -26,14 +26,6 @@ class RemainingBindingsTest < Minitest::Test
     assert_equal [2, 4, 6], C.fmap([1, 2, 3]) { |x| x * 2 }
   end
 
-  def test_bitset_inequality
-    a = C::Bitset.new
-    b = C::Bitset.new
-    refute a != b
-    a.set(3)
-    assert a != b
-  end
-
   def test_subtype
     assert C::IntType.get.is_subtype_of_ext(C::NumberType.get)
     refute C::FloatType.get.is_subtype_of_ext(C::IntType.get, +'')

@@ -2,6 +2,7 @@
 
 require 'minitest/autorun'
 require 'rbtorch_ai'
+require_relative 'libtorch_changes'
 
 class AtenTest < Minitest::Test
   Torch = RbTorchAI
@@ -9,7 +10,7 @@ class AtenTest < Minitest::Test
   def test_roadmap
     names = roadmap_names
     assert_equal 1022, names.uniq.size
-    assert_empty names - Torch.singleton_methods(false).map(&:to_s)
+    assert_empty names - Torch.singleton_methods(false).map(&:to_s) - LibTorchChanges.removed_names('RbTorchAI.')
   end
 
   def roadmap_names

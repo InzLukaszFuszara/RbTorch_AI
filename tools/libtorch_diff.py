@@ -6,7 +6,9 @@ Subcommands (run from the repository root, nothing is built or tested):
       OLD_DIR and NEW_DIR hold tools/scan_profile.py outputs (<profile>.tsv) of both releases,
       made with the same libclang. Rows are matched by Clang identity (USR digest). Unmatched rows
       with the same qualified name are paired by type similarity as `changed`; the rest are `added`
-      or `removed`. A header change of a kept identity is `moved`. The Ruby method and binding of
+      or `removed`. A kept identity with another type (the USR omits the result type) is also
+      `changed`, unless only the spelling differs (noexcept, at:: and c10:: aliases): `respelled`.
+      One with another header only is `moved`. The Ruby method and binding of
       the old identity come from audit/api-2.0.tsv. Writes OUT/declarations.tsv.
 
   operators OLD_LIBTORCH NEW_LIBTORCH OUT
@@ -27,6 +29,19 @@ Subcommands (run from the repository root, nothing is built or tested):
       Compiler errors of `make -k` against the new release, by source file of the extension
       (first error per translation unit hides later ones, so repeat after each fix). Writes
       OUT/build.tsv.
+
+  removed OUT NEW
+      After the switch to NEW: audit/removed-NEW.tsv with the `removed` and `changed` rows of
+      OUT/declarations.tsv (a changed ID is an old signature that NEW no longer declares),
+      keyed by the audit/scope.tsv ID (Clang identity, else qualified name and type). Generators
+      skip these IDs through libtorch.removed() until audit/scope.tsv is rebuilt for NEW.
+
+  prune NEW METHODS
+      After the switch to NEW and a build: METHODS is the output of tools/removed_methods.rb.
+      Drops the rows of the IDs in audit/removed-NEW.tsv (`removed`) from the stage tables in
+      audit/ (not scope.tsv, the inventories, removed-*.tsv, non-public.tsv, api-*.tsv, upgrade/),
+      and the RDoc blocks of the `missing` Ruby methods from lib/rbtorch_ai/*.rb, with classes
+      and modules left empty. Tests and hand-written Ruby code are fixed by hand.
 
   summary OUT
       Counts per stage and change kind from the tables present in OUT (OUT/summary.tsv).
@@ -112,6 +127,15 @@ def ruby_index():
     return by_id, by_signature
 
 
+def spelling(text):
+    """Type text without spellings that differ between releases for the same C++ type."""
+    text = re.sub(r" noexcept(\([^()]*\))?", "", text)
+    text = re.sub(r"decltype\(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::(\w+)>::t\)",
+                  r"c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::\1>", text)
+    text = re.sub(r"(^|[\s(<,])::(?=\w)", r"\1", text).replace("typename ", "").replace("decltype(auto)", "auto")
+    return re.sub(r"\bat::", "c10::", text)
+
+
 def pair(removed, added):
     """Greedy pairing of unmatched identities with the same qualified name, most similar types first."""
     scored = sorted(((difflib.SequenceMatcher(None, o["type"], n["type"]).ratio(), o["identity"], n["identity"])
@@ -159,7 +183,12 @@ def declarations(old_dir, new_dir, out):
         for n in news.values():
             record("added", None, n)
     for identity in sorted(old.keys() & new.keys()):
-        if old[identity]["header"] != new[identity]["header"]:
+        # A Clang USR omits the result type: the same identity can change its return type.
+        if spelling(old[identity]["type"]) != spelling(new[identity]["type"]):
+            record("changed", old[identity], new[identity])
+        elif old[identity]["type"] != new[identity]["type"]:
+            record("respelled", old[identity], new[identity])
+        elif old[identity]["header"] != new[identity]["header"]:
             record("moved", old[identity], new[identity])
     records.sort(key=lambda r: (r[1], r[0], r[5], r[3], r[4]))
     write(out / "declarations.tsv", DECLARATION_FIELDS, records)
@@ -275,12 +304,120 @@ def summary(out):
           [(*key, value) for key, value in sorted(counts.items())])
 
 
+def removed(out, new):
+    scope = {}
+    for r in read(AUDIT / "scope.tsv"):
+        key = r["id"].split(".")[0]
+        scope.setdefault(key, key)
+        scope.setdefault((r["cpp"], r["type"]), key)
+    rows = []
+    for r in read(out / "declarations.tsv"):
+        if r["change"] in ("removed", "changed"):
+            key = scope.get(r["old_id"]) or scope.get((r["cpp"], r["old_type"]))
+            if not key:
+                raise SystemExit(f"{r['cpp']} {r['old_type']}: no audit/scope.tsv ID")
+            rows.append((key, r["change"], r["stage"], r["cpp"], r["old_type"], r["new_type"], r["old_header"],
+                         r["ruby"], r["binding"]))
+    write(AUDIT / f"removed-{new}.tsv", ("id", "change", "stage", "cpp", "type", "new_type", "header", "ruby",
+                                         "binding"), sorted(rows))
+    print(f"removed: {len(rows)} IDs")
+
+
+KEEP_TABLES = ("scope.tsv", "scope-summary.tsv", "non-public.tsv", "sphinx-delta.tsv")
+MARK = "\x00"
+OPENING = re.compile(r"^(\s*)(class|module)\s+([A-Z][\w:]*)")
+
+
+def ruby_path(stack, kind, name):
+    owner = "::".join(stack)
+    return f"{owner}{'#' if kind == 'method' else '.'}{name}"
+
+
+def prune_rdoc(text, missing):
+    """Remove `##` RDoc blocks of missing methods, then the classes and modules that held only them."""
+    lines = text.split("\n")
+    out, stack, i = [], [], 0
+    while i < len(lines):
+        line = lines[i]
+        opening = OPENING.match(line)
+        if opening and not line.rstrip().endswith(" end"):
+            stack.append((len(opening.group(1)), opening.group(3), len(out)))
+        elif stack and line.strip() == "end" and len(line) - len(line.lstrip()) == stack[-1][0]:
+            stack.pop()
+        elif line.strip() == "##" and i + 1 < len(lines):
+            tag = re.match(r"^\s*# :(method|singleton-method): (\S+)", lines[i + 1])
+            end = i + 1
+            while end < len(lines) and lines[end].lstrip().startswith("#"):
+                end += 1
+            names = [part for _, name, _ in stack for part in name.split("::")]
+            if tag and ruby_path(names, tag.group(1), tag.group(2)) in missing:
+                if end < len(lines) and not lines[end].strip():
+                    end += 1
+                if out and not out[-1].strip() and end < len(lines) and lines[end].strip() == "end":
+                    out.pop()
+                for _, _, index in stack:  # containers that may be left empty
+                    out[index] += MARK
+                i = end
+                continue
+        out.append(line)
+        i += 1
+    text = "\n".join(out)
+    empty = re.compile(r"((?:^[ \t]*#[^\n]*\n)*)^([ \t]*)(?:class|module) [^\n]*" + MARK + r"+\n\2end\n(?:[ \t]*\n)?",
+                       re.M)
+    while True:
+        text, count = empty.subn("", text)
+        if not count:
+            return re.sub(r"\n\n([ \t]*end\n)", r"\n\1", text.replace(MARK, "")) if MARK in text or count == 0 \
+                else text
+
+
+def prune(new, methods):
+    removed_rows = [r for r in read(AUDIT / f"removed-{new}.tsv") if r["change"] == "removed"]
+    gone = {r["id"] for r in removed_rows}
+    pairs = {(r["cpp"], r["type"]) for r in removed_rows} | {r["cpp"] for r in removed_rows}
+    missing = {r["ruby"] for r in read(methods) if r["status"] == "missing"}
+    tables = 0
+    for path in sorted(AUDIT.glob("*.tsv")):
+        if path.name in KEEP_TABLES or path.name.startswith(("libtorch-", "removed-", "api-")):
+            continue
+        lines = path.read_text(encoding="utf-8").splitlines(keepends=True)
+        header = lines[0].rstrip("\n").split("\t") if lines else []
+        if "id" not in header and {"cpp", "ruby"} <= set(header):
+            # Tables keyed by name: the row of a removed declaration whose Ruby method is gone.
+            cpp, ruby = header.index("cpp"), header.index("ruby")
+            kind = header.index("type") if "type" in header else None
+
+            def keep(line):
+                cells = line.rstrip("\n").split("\t")
+                key = (cells[cpp], cells[kind]) if kind is not None else cells[cpp]
+                return not (cells[ruby] in missing and key in pairs)
+            kept = lines[:1] + [line for line in lines[1:] if keep(line)]
+        else:
+            kept = [line for line in lines if line.split("\t", 1)[0].split(".")[0] not in gone]
+        if len(kept) != len(lines):
+            path.write_text("".join(kept), encoding="utf-8")
+            tables += 1
+            print(f"{path.relative_to(libtorch.ROOT)}: -{len(lines) - len(kept)} rows")
+    for path in sorted((libtorch.ROOT / "lib" / "rbtorch_ai").glob("*.rb")):
+        text = path.read_text(encoding="utf-8")
+        result = prune_rdoc(text, missing)
+        if result != text:
+            path.write_text(result, encoding="utf-8")
+            print(f"{path.relative_to(libtorch.ROOT)}: RDoc pruned")
+    print(f"prune: {tables} tables, {len(missing)} missing Ruby methods")
+
+
 def main(argv):
     commands = {"declarations": (declarations, 3), "operators": (operators, 3), "symbols": (symbols, 3),
-                "sources": (sources, 3), "build": (build, 2), "summary": (summary, 1)}
+                "sources": (sources, 3), "build": (build, 2), "removed": (removed, 2), "prune": (prune, 2),
+                "summary": (summary, 1)}
     if not argv or argv[0] not in commands or len(argv) - 1 != commands[argv[0]][1]:
         raise SystemExit(__doc__)
     function, _ = commands[argv[0]]
+    if function is removed:
+        return removed(Path(argv[1]), argv[2])
+    if function is prune:
+        return prune(argv[1], Path(argv[2]))
     *args, out = argv[1:]
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)

@@ -5,6 +5,7 @@ audit/aten-overloads.tsv, so C++ overload resolution is fixed by the AST type.
 Argument values come from VARIANTS. A variant gives shapes, dtypes, integers,
 lists, optional values and strings, chosen from the parameter names in the
 LibTorch header. The C++ program and tools/aten_verify.rb build the same inputs
+from libtorch import cxx_standard
 from args.txt and cases.json, so both sides compute on the same data.
 
 Every variant runs in a forked child with a time limit. The program records the
@@ -642,7 +643,7 @@ def generate(folder, include, parts=8):
 
 def compile_all(folder, libtorch, parts=8):
     compiler = os.environ.get("CXX", "c++")
-    flags = ["-std=c++17", "-O0", "-w", f"-I{libtorch}/include", f"-I{libtorch}/include/torch/csrc/api/include"]
+    flags = [f"-std={cxx_standard()}", "-O0", "-w", f"-I{libtorch}/include", f"-I{libtorch}/include/torch/csrc/api/include"]
     names = [f"reference_{n}" for n in range(parts)] + ["reference_main"]
 
     def build(name):

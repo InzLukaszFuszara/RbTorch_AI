@@ -3,7 +3,7 @@
 // Each line holds a case name and the value in Ruby inspect notation; errors are given as
 // [:error, "first non-empty line of the message"]. The output is kept in audit/ext-reference.tsv.
 //
-// Build: c++ -std=c++17 -O1 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
+// Build: c++ -std=c++20 -O1 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
 //   tools/ext_reference.cpp -L$LIBTORCH/lib -Wl,-rpath,$LIBTORCH/lib -ltorch_cpu -lc10 \
 //   -o /tmp/ext_reference && /tmp/ext_reference > audit/ext-reference.tsv
 #include <torch/csrc/distributed/c10d/HashStore.hpp>
