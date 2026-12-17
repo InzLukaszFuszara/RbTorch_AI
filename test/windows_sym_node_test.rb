@@ -7,7 +7,7 @@ class WindowsSymNodeTest < Minitest::Test
   def test_node_lifetime_on_msvc
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
-    gem 'rbtorch_ai', '= 1.8.0'
+    gem 'rbtorch_ai', '= 1.9.0'
     require 'rbtorch_ai'
     box = make_dimension
     GC.start

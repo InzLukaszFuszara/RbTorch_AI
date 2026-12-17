@@ -36,7 +36,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | 1.6.0 — 2539/2539 ID, 316/316 zgodnych z C++ |
 | 1.7 | Optymalizatory, harmonogramy i dane | 1.7.0 — 565/565 ID, 57/57 zgodnych z C++ |
 | 1.8 | TorchScript, serializacja i wymiana modeli | 1.8.0 — 1480/1480 ID, 28/28 zgodnych z C++ |
-| 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | Plan |
+| 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | 1.9.0 — 1254/1277 ID, 15/15 zgodnych z C++; GPU i Windows: brak sprzętu |
 | 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | Cel 100% |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
@@ -4998,15 +4998,44 @@ i odwrotnie. Zgadzają się wyniki, metadane, dodatkowe pliki i obsługa błęd�
 
 ### 1.9 — Rozszerzenia i konfiguracje sprzętowe
 
-- [ ] Zamknąć wszystkie pozostałe publiczne pozycje, w tym rejestrację
+[Manifest 1.9](audit/ext-implemented.tsv) przypisuje ścieżkę Ruby 1254 z 1277 publicznych ID etapu
+(1227 wiązań natywnych i 27 adapterów). [Lista otwartych](audit/ext-open.tsv) ma 23 ID z powodem: 14 funkcji
+c10::xpu bez bibliotek XPU do linkowania i 9 funkcji, których libtorch_cpu/libtorch_python 2.8.0 nie eksportuje.
+[Macierz wariantów](audit/hardware-1.9.tsv) zapisuje wynik budowy, instalacji, ładowania i testów.
+
+- [x] Zamknąć wszystkie pozostałe publiczne pozycje, w tym rejestrację
   operatorów i klas, Stable ABI, integrację z CPythonem, API rozproszone,
   profilowanie i publiczne narzędzia kompilacji wskazane w 1.2.
+  Rejestracja: `Library` z tagami, `RbTorchAI.dispatch`, jądra boxed i `CppFunction.make_from_boxed_kernel`,
+  `Class_` (`def`, `def_static`, `def_property`, `_def_unboxed`, `Arg`, dokumentacja), `selective_class_`,
+  `make_custom_class`, `register_custom_class(_method)`, `get_all_custom_classes_names` (rejestr Ruby, bo mapa
+  LibTorch nie jest eksportowana), `Stable::Tensor`. Różne API C++: `Enumtype`, `ExpandingArray`,
+  `count_tensors`, `Utils::SchemaInfo`, `IMethod`, strażniki `TorchDispatchMode`, `pickle_save`/`pickle_load`,
+  `apply` i `unpack`. c10d (`C10d`): `HashStore`, `FileStore`, `PrefixStore`, `TCPStore`, `ReduceOp`, `Work`,
+  `Backend` z podklasą Ruby, `ProcessGroup`, `GradBucket`, hooki komunikacji (kopie default_comm_hooks.cpp),
+  narzędzia i `Tcputil`. AOTInductor: uchwyty tensorów, konwersje, `ProxyExecutor`,
+  `Inductor::AOTIModelContainerRunnerCpu` uruchamia model .so z torch._inductor. Compiled autograd
+  (`Dynamo::Autograd`): klucze pamięci podręcznej, `NodeCall(s)`, `TensorArg(s)`, `LiftedIValueArg(s)`,
+  `TraceState`, `IValuePacker`, `PyCompilerInterface` z podklasą Ruby i `SwapSavedVariables`. Profilowanie
+  stosów: `Unwind.unwind`, `symbolize`, `library_for`. CPython (`Python`, tylko --enable-python): THP* dla
+  urządzeń, typów, układów, strumieni, generatorów i zmiennych, DynamicTypes, numpy, wyjątki, `PyWarningHandler`,
+  `wrap_pybind_function`, `bind_module`. CUDA (tylko --enable-cuda): `C10::Cuda::CUDACachingAllocator`,
+  `MemPool`, funkcje runtime i `CUDAKernelLaunchRegistry`. Funkcje bez eksportu, które nie zmieniają stanu
+  LibTorch, są skopiowane z v2.8.0 (ext_c10d_hooks.cpp, ext_python_extras.cpp); pozostałe zgłaszają
+  NotImplementedError. [Program C++](tools/ext_reference.cpp) daje 15 przypadków ([wyniki](audit/ext-reference.tsv)),
+  zgodnych 15/15.
 - [ ] Sprawdzić budowę i instalację dla macierzy z 1.2, w tym CUDA i XPU
   na Windows, jeśli LibTorch dostarcza dany wariant. Zweryfikować urządzenia,
   strumienie, synchronizację, transfery i obliczenia na właściwym sprzęcie.
-- [ ] Gdy backend zgłosi brak urządzenia, zakończyć jego testy i zapisać
+  Linux CPU: `gem install --local rbtorch_ai-1.9.0.gem` i test/ext_api_test.rb bez błędów; c10d, runtime
+  AOTInductor i --enable-python przechodzą testy na CPU. --enable-cuda buduje się i ładuje przeciw torch
+  2.8.0+cu128, ale bez sterownika NVIDIA. XPU kompiluje się z nagłówkami SYCL, nie linkuje się bez
+  libtorch_xpu (download.pytorch.org niedostępne). Windows x64 nie był dostępny. Otwarte: obliczenia CUDA i XPU
+  na GPU oraz wszystkie warianty Windows.
+- [x] Gdy backend zgłosi brak urządzenia, zakończyć jego testy i zapisać
   wynik „brak sprzętu”. Pozostawić otwarte tylko niewykonane przypadki
   do sprawdzenia na odpowiednim urządzeniu.
+  CUDA: `device_count` 0 i „Found no NVIDIA driver” zapisane jako brak sprzętu; XPU: 14 ID w ext-open.tsv.
 
 **Warunek odbioru** — każdy wymagany wariant ma wynik instalacji i dowód działania.
 Brak sprzętu, sama rejestracja metody lub udane linkowanie nie potwierdzają obliczeń.

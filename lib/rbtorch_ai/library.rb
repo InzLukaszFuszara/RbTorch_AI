@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+# Rejestracja operatorów i klas własnych (torch::Library, torch::class_).
 module RbTorchAI
   # Konfiguracja jądra materializowanego jako torch::CppFunction przy rejestracji.
   class CppFunction
@@ -39,7 +40,10 @@ module RbTorchAI
     # Domyślnie tworzy jądro z dynamicznym stosem argumentów. CppFunction.new(inna) przenosi
     # konfigurację (konstruktor przenoszący).
     def initialize(kind = :boxed, kernel = nil, &block)
-      return assign(kind) if kind.is_a?(CppFunction)
+      if kind.is_a?(CppFunction)
+        assign(kind)
+        return
+      end
       raise ArgumentError, 'missing kernel' unless block || kernel || NO_KERNEL.include?(kind)
 
       @kind = kind
@@ -126,7 +130,10 @@ module RbTorchAI
     # Wiąże operator z implementacją. impl(nazwa, klucz, funkcja) odpowiada impl(nazwa,
     # torch::dispatch(klucz, funkcja)).
     def impl(name, dispatch = nil, function = nil, verify: false, &block)
-      function, dispatch = dispatch, nil if dispatch.is_a?(CppFunction) || dispatch.is_a?(Proc)
+      if dispatch.is_a?(CppFunction) || dispatch.is_a?(Proc)
+        function = dispatch
+        dispatch = nil
+      end
       function = RbTorchAI.dispatch(dispatch, function, &block) if dispatch
       register(:impl, name, function, verify: verify, &(dispatch ? nil : block))
     end

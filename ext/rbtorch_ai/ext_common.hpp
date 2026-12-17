@@ -1,6 +1,7 @@
 #pragma once
 // Stage 1.9: extensions and hardware configurations. Shared helpers of ext_misc.cpp,
-// ext_library.cpp, ext_c10d.cpp, ext_aoti.cpp, ext_dynamo.cpp, ext_cuda.cpp and ext_python.cpp.
+// ext_c10d.cpp, ext_aoti.cpp, ext_cuda.cpp and ext_python.cpp
+// (compiled autograd is autograd_dynamo.hpp in the autograd translation unit).
 // tools/ext_api.py assigns every declaration ID of stage 1.9 to one Ruby path
 // (audit/ext-implemented.tsv). The conversion helpers of stage 1.8 (jit_common.hpp) are reused.
 #include "jit_common.hpp"
@@ -60,7 +61,6 @@ void register_misc(VALUE mod);
 void register_library(VALUE mod);
 void register_c10d(VALUE mod);
 void register_aoti(VALUE mod);
-void register_dynamo(VALUE mod);
 void register_cuda(VALUE mod);
 void register_python(VALUE mod);
 }  // namespace ext

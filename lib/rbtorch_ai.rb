@@ -44,6 +44,7 @@ require_relative 'rbtorch_ai/frontend'
 require_relative 'rbtorch_ai/tensor_access'
 require_relative 'rbtorch_ai/inputs'
 require_relative 'rbtorch_ai/jit'
+require_relative 'rbtorch_ai/extensions'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #

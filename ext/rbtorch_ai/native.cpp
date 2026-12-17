@@ -173,7 +173,7 @@ extern "C" void Init_native() {
     register_accelerators(mod, core, tensor_class);
     ext::register_misc(mod);
     ext::register_c10d(mod);
-  ext::register_aoti(mod);
+    ext::register_aoti(mod);
     register_c10(mod, core);
     numbers::register_all(core);
     lifetime::register_all(core);
@@ -203,6 +203,8 @@ extern "C" void Init_native() {
     simple::register_all(mod);
     simple::register_rest(mod);
     simple::register_autograd_api(mod);
+    ext::register_cuda(mod);  // needs C10::Allocator (buffers.cpp)
+    ext::register_python(mod);
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);
 }

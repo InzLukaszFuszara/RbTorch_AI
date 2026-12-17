@@ -1480,7 +1480,9 @@ void register_autograd_nodes(VALUE mod) {
     for (auto name : {"autograd_not_implemented_fallback", "autograd_not_implemented_inplace_or_view_fallback",
                       "basic_autograd_not_implemented_fallback"})
         rb_define_singleton_method(ag_module, name, RUBY_METHOD_FUNC(fallback_fn), 0);
-    cpp_function_class = subclass(mod, "CppFunction", rb_cObject);
+    // CppFunction keeps Object's allocator: lib/rbtorch_ai/library.rb builds Ruby kernels with
+    // CppFunction.new, the autograd fallbacks return native handles of the same class.
+    cpp_function_class = rb_define_class_under(mod, "CppFunction", rb_cObject);
     rb_global_variable(&cpp_function_class);
     AG_DEF(cpp_function_class, "close", Owned<std::unique_ptr<torch::CppFunction>>::close, 0);
     VALUE library = rb_const_get(mod, rb_intern("Library"));
