@@ -1,0 +1,70 @@
+change	file	line	message
+error	bridge.hpp	50	cannot convert 'rbtorch::protect<functions::dtype_query(int, VALUE*, VALUE)::<lambda()>::<lambda()> >(functions::dtype_query(int, VALUE*, VALUE)::<lambda()>::<lambda()>&)::<lambda(VALUE)>' to 'VALUE (*)(VALUE)' {aka 'long unsigned int (*)(long unsigned int)'}
+error	buffers.cpp	2	ATen/core/NamedTensor.h: No such file or directory
+error	diagnostics.cpp	13	'makeNamedNotSupported' is not a member of 'c10::BoxedKernel'
+error	diagnostics.cpp	13	'makeNamedNotSupported' is not a member of 'c10::KernelFunction'
+error	ext_aoti.cpp	62	'MaybeOwningAtenTensorHandle' in namespace 'rbtorch::ext::{anonymous}::ai' does not name a type
+error	ext_aoti.cpp	72	'MaybeOwningAtenTensorHandle' is not a member of 'rbtorch::ext::{anonymous}::ai'
+error	ext_aoti.cpp	72	'maybe' was not declared in this scope
+error	ext_aoti.cpp	72	template argument 1 is invalid
+error	ext_aoti.cpp	224	'MaybeOwningAtenTensorHandle' in namespace 'rbtorch::ext::{anonymous}::ai' does not name a type
+error	ext_aoti.cpp	225	'M' was not declared in this scope; did you mean 'c10::attr::M'?
+error	ext_aoti.cpp	225	template argument 1 is invalid
+error	ext_aoti.cpp	226	'M' was not declared in this scope; did you mean 'c10::attr::M'?
+error	ext_aoti.cpp	226	'maybe' was not declared in this scope
+error	ext_aoti.cpp	226	template argument 1 is invalid
+error	ext_aoti.cpp	228	'M' was not declared in this scope; did you mean 'c10::attr::M'?
+error	ext_aoti.cpp	228	template argument 1 is invalid
+error	ext_aoti.cpp	229	'M' was not declared in this scope; did you mean 'c10::attr::M'?
+error	ext_aoti.cpp	229	template argument 1 is invalid
+error	ext_aoti.cpp	234	'maybe' was not declared in this scope
+error	ext_aoti.cpp	235	'maybe' was not declared in this scope
+error	ext_aoti.cpp	238	'MaybeOwningAtenTensorHandle' is not a member of 'rbtorch::ext::{anonymous}::ai'
+error	ext_aoti.cpp	238	no matching function for call to 'define_members<<expression error> >(VALUE&)'
+error	ext_aoti.cpp	238	template argument 1 is invalid
+error	ext_aoti.cpp	396	could not convert 'r' from 'torch::aot_inductor::BorrowedOptionalArrayRef<long int>' to 'bool'
+error	ext_aoti.cpp	401	base operand of '->' has non-pointer type 'torch::aot_inductor::BorrowedOptionalArrayRef<long int>'
+error	ext_c10d.cpp	425	'makeNCCLPreMulSum' is not a member of 'c10d'; did you mean 'makePreMulSum'?
+error	ext_c10d.cpp	426	'makeNCCLPreMulSum' is not a member of 'c10d'; did you mean 'makePreMulSum'?
+error	ext_c10d.cpp	786	'class c10d::ProcessGroup' has no member named 'backendSupportsSequenceNumbers'
+error	ext_c10d.cpp	842	'class c10d::ProcessGroup' has no member named 'setSequenceNumberForGroup'; did you mean 'getSequenceNumberForGroup'?
+error	extras.cpp	55	no matching function for call to 'signum(long unsigned int&, std::true_type)'
+error	extras.cpp	56	no matching function for call to 'is_negative(long unsigned int&, std::true_type)'
+error	frontend.cpp	363	'class at::Tensor' has no member named 'has_names'
+error	functions.cpp	42	invalid initialization of reference of type 'const std::string&' {aka 'const std::__cxx11::basic_string<char>&'} from expression of type 'std::basic_string_view<char>'
+error	functions.cpp	71	invalid initialization of reference of type 'const std::string&' {aka 'const std::__cxx11::basic_string<char>&'} from expression of type 'std::basic_string_view<char>'
+error	gvl.hpp	146	'struct torch::autograd::Node' has no member named 'weak_from_this'
+error	include/c++/13/bits/alloc_traits.h	540	no matching function for call to 'construct_at(std::pair<int, std::shared_ptr<void> (*)(long unsigned int*)>*&, int, rbtorch::layers::bind_options(VALUE)::<lambda(VALUE*)>)'
+error	include/c++/13/bits/stl_construct.h	96	no matching function for call to 'c10d::WorkInfo::WorkInfo(c10d::OpType, long long unsigned int, std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > >, std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > >, std::chrono::duration<float>)'
+error	include/c++/13/bits/stl_construct.h	96	no matching function for call to 'std::pair<int, std::shared_ptr<void> (*)(long unsigned int*)>::pair(int, rbtorch::layers::bind_options(VALUE)::<lambda(VALUE*)>)'
+error	include/c++/13/bits/stl_construct.h	115	no matching function for call to 'construct_at(c10d::WorkInfo*&, c10d::OpType, long long unsigned int, std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > >, std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > >, std::chrono::duration<float>)'
+error	include/c++/13/bits/stl_construct.h	119	no matching function for call to 'c10d::WorkInfo::WorkInfo(c10d::OpType, long long unsigned int, std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > >, std::chrono::time_point<std::chrono::_V2::system_clock, std::chrono::duration<long int, std::ratio<1, 1000000000> > >, std::chrono::duration<float>)'
+error	jit_api.cpp	1163	invalid initialization of reference of type 'const c10::ClassType&' from expression of type 'c10::ClassTypePtr' {aka 'std::shared_ptr<c10::ClassType>'}
+error	meta.cpp	8	ATen/NamedTensorUtils.h: No such file or directory
+error	nn_extras.cpp	66	no matching function for call to 'set_history(at::Tensor&, std::shared_ptr<torch::nn::{anonymous}::ReduceAdd>&)'
+error	nn_extras.cpp	76	no matching function for call to 'set_history(at::Tensor&, std::shared_ptr<torch::nn::{anonymous}::ReduceAdd>&)'
+error	nn_options.cpp	334	template argument 1 is invalid
+error	nn_options.inc	964	'namedshape_t' is not a member of 'O' {aka 'torch::nn::UnflattenOptions'}
+error	nn_options.inc	964	template argument 1 is invalid
+error	nn_options.inc	966	'const O' {aka 'const struct torch::nn::UnflattenOptions'} has no member named 'dimname'
+error	nn_options.inc	966	'struct torch::nn::UnflattenOptions' has no member named 'dimname'
+error	nn_options.inc	968	'const O' {aka 'const struct torch::nn::UnflattenOptions'} has no member named 'namedshape'
+error	nn_options.inc	968	'struct torch::nn::UnflattenOptions' has no member named 'namedshape'
+error	registration.cpp	61	'makeNamedNotSupported' is not a member of 'rbtorch::registration::Function' {aka 'torch::CppFunction'}
+error	registry.cpp	53	'dimname' is not a member of 'rbtorch::schemas::Sym' {aka 'c10::Symbol'}
+error	registry.cpp	70	'struct c10::Symbol' has no member named 'is_dimname'
+error	registry.cpp	610	'named_not_supported_kernel' was not declared in this scope
+error	shapes.cpp	110	'NUM_BITS' is not a member of 'c10::utils::bitset' {aka 'std::bitset<64>'}
+error	shapes.cpp	112	'class std::bitset<64>' has no member named 'is_entirely_unset'
+error	shapes.cpp	120	'NUM_BITS' is not a member of 'c10::utils::bitset' {aka 'std::bitset<64>'}
+error	shapes.cpp	121	'class std::bitset<64>' has no member named 'get'; did you mean 'set'?
+error	shapes.cpp	123	'class std::bitset<64>' has no member named 'unset'; did you mean 'set'?
+error	shapes.cpp	131	'class std::bitset<64>' has no member named 'for_each_set_bit'
+error	simple.cpp	17	ATen/NamedTensorUtils.h: No such file or directory
+error	stable.cpp	27	'AOTI_TORCH_ERROR_CODE_CHECK' was not declared in this scope; did you mean 'TORCH_ERROR_CODE_CHECK'?
+error	support.cpp	124	no matching function for call to 'c10::MessageLogger::MessageLogger(const char*, int&, int&)'
+error	support.cpp	379	'LogMessageFatal' was not declared in this scope
+error	sym_operations.inc	83	'const class c10::SymInt' has no member named 'expect_size'; did you mean 'expect_int'?
+error	sym_operations.inc	97	'class c10::SymNodeImpl' has no member named 'expect_size'; did you mean 'expect_true'?
+error	tensor_impl.inc	4	'struct c10::TensorImpl' has no member named 'has_named_tensor_meta'
+error	value_lifetime.cpp	288	'struct c10::IValue' has no member named 'toDimname'

@@ -1,5 +1,14 @@
 # Zmiany
 
+## Niewydane (2.1)
+
+- Plan przejścia na LibTorch 2.15.0 w etapach 2.1–2.6 ([ROADMAP](ROADMAP.md#plan-aktualizacji-do-libtorch-215-2126)).
+- Wersja LibTorch w jednym pliku [LIBTORCH_VERSION](LIBTORCH_VERSION); extconf.rb wybiera C++17 lub C++20
+  według LibTorch i ostrzega przy innej wersji niż przypięta.
+- Narzędzia aktualizacji: tools/libtorch_fetch.py, tools/libtorch_diff.py, tools/libtorch_upgrade.sh,
+  tools/upstream_copies.tsv; pomiar 2.8.0 → 2.15.0 w [audit/upgrade/2.8.0-2.15.0](audit/upgrade/2.8.0-2.15.0).
+- Gem nadal wymaga LibTorch 2.8.0.
+
 ## 2.0.0
 
 Wydanie zamyka plan 1.2–2.0 dla LibTorch 2.8.0 na decyzję właściciela projektu.

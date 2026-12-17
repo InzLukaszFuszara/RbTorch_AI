@@ -2,6 +2,7 @@
 
 require 'mkmf'
 require 'shellwords'
+require_relative 'libtorch_version'
 
 root = File.realpath(ENV.fetch('LIBTORCH'))
 if RUBY_PLATFORM.match?(/mswin|mingw/)
@@ -15,18 +16,21 @@ if RUBY_PLATFORM.match?(/mswin|mingw/)
     abort e.message
   end
   $INCFLAGS << " #{build.includes}"
-  $CXXFLAGS << " #{WindowsBuild::FLAGS.join(' ')}"
+  $CXXFLAGS << " /std:#{LibTorchVersion.cxx_standard(root)} #{WindowsBuild::FLAGS.join(' ')}"
   $LOCAL_LIBS << " #{build.libraries}"
   create_makefile('rbtorch_ai/native')
   exit
 end
 
 lib = File.join(root, 'lib').shellescape
+found = LibTorchVersion.detect(root)
+pinned = LibTorchVersion.pinned
+warn "LibTorch #{found} differs from the pinned #{pinned} (LIBTORCH_VERSION)" if pinned && found != pinned
 $INCFLAGS << " -isystem #{root.shellescape}/include"
 $INCFLAGS << " -isystem #{root.shellescape}/include/torch/csrc/api/include"
 # torch/csrc/profiler/kineto_shim.h (stage 1.5 profiler) includes <ActivityType.h> of Kineto.
 $INCFLAGS << " -isystem #{root.shellescape}/include/kineto" if File.directory?(File.join(root, 'include/kineto'))
-$CXXFLAGS << ' -std=c++17 -g0'
+$CXXFLAGS << " -std=#{LibTorchVersion.cxx_standard(root)} -g0"
 $LDFLAGS << " -L#{lib} -Wl,-rpath,#{lib}"
 $libs = "-ltorch -ltorch_cpu -lc10 #{$libs}"
 if enable_config('cuda', false)

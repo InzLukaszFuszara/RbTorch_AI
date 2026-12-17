@@ -9,6 +9,8 @@ from pathlib import Path
 
 from clang import cindex as c
 
+import libtorch
+
 if os.getenv("LIBCLANG"):
     c.Config.set_library_file(os.environ["LIBCLANG"])
 
@@ -26,7 +28,7 @@ skip = {c.AccessSpecifier.PRIVATE, c.AccessSpecifier.PROTECTED}
 
 
 def parse():
-    args = ["-std=c++17", "-x", "c++", f"-I{include}", f"-I{frontend}"]
+    args = ["-std=" + libtorch.cxx_standard(include.parent), "-x", "c++", f"-I{include}", f"-I{frontend}"]
     if os.getenv("CLANG_RESOURCE_DIR"):
         args.append("-resource-dir=" + os.environ["CLANG_RESOURCE_DIR"])
     extra = os.environ.get("AUDIT_HEADERS", "").split()
@@ -89,9 +91,7 @@ def candidates():
 
 
 if __name__ == "__main__":
-    version = (frontend / "torch/version.h").read_text()
-    if not re.search(r'"2\.8\.0"', version):
-        raise SystemExit("Expected LibTorch 2.8.0")
+    libtorch.expect(path=include.parent)
     unit = parse()
     rows = sorted(set(declarations(unit.cursor)))
     if not rows:

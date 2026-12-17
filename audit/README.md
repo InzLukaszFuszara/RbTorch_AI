@@ -219,7 +219,7 @@ Nie potwierdzają dostępności urządzeń, linkowania ani zgodności wyników.
 W katalogu repozytorium ustaw LIBTORCH na dystrybucję CPU x86_64 ABI C++11,
 LIBCLANG na bibliotekę LLVM 19 z odpowiadającym pakietem Python clang,
 a w razie potrzeby CLANG_RESOURCE_DIR na wynik clang -print-resource-dir.
-Skaner używa C++17. Zmienne TORCH_PY, TORCH_CUDA i TORCH_XPU wskazują
+Skaner używa standardu C++ wymaganego przez LibTorch (`tools/libtorch.py`: C++17 do 2.9, C++20 od 2.10). Dodatkowe nagłówki profili distributed i cuda są w `PROFILES` w tools/scan_profile.py. Zmienne TORCH_PY, TORCH_CUDA i TORCH_XPU wskazują
 katalogi z include i lib, CUDA_INCLUDE i SYCL_INCLUDE katalogi nagłówków.
 Użyto koła CPU CPython 3.12, LibTorch cu126 i koła XPU z SYCL 2025.1.1.
 
@@ -227,11 +227,9 @@ Użyto koła CPU CPython 3.12, LibTorch cu126 i koła XPU z SYCL 2025.1.1.
 mkdir -p profiles
 python3 tools/scan_profile.py cpu > profiles/cpu.tsv
 python3 tools/scan_profile.py runtime > profiles/runtime.tsv
-AUDIT_HEADERS="torch/csrc/distributed/c10d/HashStore.hpp torch/csrc/distributed/c10d/PrefixStore.hpp torch/csrc/distributed/c10d/comm.hpp torch/csrc/distributed/c10d/default_comm_hooks.hpp" \
-  python3 tools/scan_profile.py distributed > profiles/distributed.tsv
+python3 tools/scan_profile.py distributed > profiles/distributed.tsv
 LIBTORCH="$TORCH_PY" python3 tools/scan_profile.py python > profiles/python.tsv
-LIBTORCH="$TORCH_CUDA" AUDIT_HEADERS="torch/nn/parallel/data_parallel.h c10/cuda/CUDAGuard.h" \
-  python3 tools/scan_profile.py cuda -isystem "$CUDA_INCLUDE" > profiles/cuda.tsv
+LIBTORCH="$TORCH_CUDA" python3 tools/scan_profile.py cuda -isystem "$CUDA_INCLUDE" > profiles/cuda.tsv
 LIBTORCH="$TORCH_XPU" python3 tools/scan_profile.py xpu -isystem "$SYCL_INCLUDE" -isystem "$SYCL_INCLUDE/sycl" > profiles/xpu.tsv
 ```
 
@@ -917,3 +915,32 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 /tmp/training_reference > audit/training-reference.tsv
 ruby -Ilib -Iext test/training_api_test.rb
 ```
+
+## Aktualizacja LibTorch
+
+Wersję LibTorch, do której odnosi się audyt, zawiera plik [LIBTORCH_VERSION](../LIBTORCH_VERSION).
+Narzędzia czytają ją przez tools/libtorch.py, a extconf.rb przez ext/rbtorch_ai/libtorch_version.rb.
+Skan innej wersji wymaga `LIBTORCH_EXPECTED=<wersja>`.
+
+```bash
+# Python z modułem clang; LIBCLANG i CLANG_RESOURCE_DIR jak wyżej
+PYTHON=venv/bin/python NATIVE=build/native.so tools/libtorch_upgrade.sh 2.15.0 ~/.cache/rbtorch-libtorch
+# po kompilacji `make -k` z LIBTORCH=~/.cache/rbtorch-libtorch/libtorch-2.15.0-cpu
+python3 -B tools/libtorch_diff.py build make.log audit/upgrade/2.8.0-2.15.0
+python3 -B tools/libtorch_diff.py summary audit/upgrade/2.8.0-2.15.0
+```
+
+Katalog audit/upgrade/STARA-NOWA:
+
+- `declarations.tsv`: `change` = added, removed, changed (ta sama nazwa kwalifikowana, inny USR,
+  para wybrana według podobieństwa typów) albo moved (ten sam USR, inny nagłówek). Kolumny `ruby`
+  i `binding` pochodzą z [api-2.0.tsv](api-2.0.tsv) dla starego ID. Profile: cpu, runtime, distributed, python.
+- `operators.tsv`: schematy `schema_str` z ATen/ops/*_ops.h, klucz `operator.overload`.
+- `sources.tsv`: pliki LibTorch skopiowane do rozszerzenia ([lista](../tools/upstream_copies.tsv)),
+  porównane między tagami. Diffy zostają w katalogu roboczym.
+- `unresolved.tsv`: symbole LibTorch importowane przez native.so, których nowa wersja nie eksportuje.
+- `build.tsv`: błędy kompilatora z `make -k`, bez powtórzeń.
+- `summary.tsv`: liczby według tabeli, etapu i rodzaju zmiany.
+
+Oba skany muszą pochodzić z tego samego libclang. Skan z LLVM 18 różni się od scope.tsv (LLVM 19)
+w 98 z 18068 ID CPU, dlatego porównujemy dwa świeże skany, a nie scope.tsv ze skanem nowej wersji.

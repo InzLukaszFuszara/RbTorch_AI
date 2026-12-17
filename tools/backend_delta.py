@@ -2,6 +2,8 @@
 import csv
 import sys
 
+import libtorch
+
 
 def inventory(path):
     with open(path) as src:
@@ -15,7 +17,7 @@ def inventory(path):
         return columns, rows
 
 
-columns, cpu = inventory("audit/libtorch-2.8.0-cpu.tsv")
+columns, cpu = inventory(libtorch.inventory())
 _, backend = inventory(sys.argv[1])
 writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
 writer.writerow(["change", *columns])

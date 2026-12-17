@@ -5,6 +5,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import libtorch
+
 from frontend import rows
 
 
@@ -44,7 +46,7 @@ int main(int argc, char** argv) {
     const auto dtype = at::kDouble;
     std::vector<at::Tensor> results;
 ''']
-    for row in rows("libtorch-2.8.0-cpu.tsv"):
+    for row in rows(libtorch.inventory().name):
         if not row["cpp"].startswith(("torch::special::", "torch::fft::")):
             continue
         args = arguments(row)

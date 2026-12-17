@@ -1,5 +1,7 @@
 """Resolve ATen inline calls to dispatcher schemas and exact gem registrations."""
 import csv
+
+import libtorch
 import os
 import re
 from functools import lru_cache
@@ -29,7 +31,7 @@ def registrations():
 def resolve():
     ops = dict(schemas())
     registered = set(registrations())
-    with open("audit/libtorch-2.8.0-cpu.tsv") as src:
+    with open(libtorch.inventory()) as src:
         for row in csv.DictReader(src, delimiter="\t"):
             header, line = row["header"], int(row["line"])
             if not header.startswith("ATen/ops/") or not re.fullmatch(r"at::(?:symint::)?\w+", row["cpp"]):

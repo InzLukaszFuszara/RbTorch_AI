@@ -1,4 +1,4 @@
-"""Reconcile public declaration candidates for LibTorch 2.8.0. No tests are executed."""
+"""Reconcile public declaration candidates for the pinned LibTorch (LIBTORCH_VERSION). No tests are executed."""
 import csv
 import hashlib
 import json
@@ -10,6 +10,7 @@ from collections import defaultdict
 from pathlib import Path
 
 import aten_reference
+import libtorch
 import frontend_reference
 import tensor_reference
 
@@ -105,7 +106,7 @@ def references():
 
 def crosswalk():
     mapping, schemas, restrictions = {}, {}, {}
-    for file in ("libtorch-2.8.0-cpu", "cuda-delta", "xpu-delta", "overloads", "tensor_overloads"):
+    for file in (libtorch.inventory().stem, "cuda-delta", "xpu-delta", "overloads", "tensor_overloads"):
         for r in read(AUDIT / (file + ".tsv")):
             key = (r["cpp"], r["type"], r.get("header", "ATen/core/TensorBody.h"), r["line"])
             method = r.get("ruby", r.get("ruby_candidates"))
@@ -241,7 +242,7 @@ def reclassify():
             if r["cpp"] in NOT_EXPORTED and r["status"] == "internal":
                 writer.writerow([r["id"], r["cpp"], r["type"], r["header"], r["line"],
                                  "declared without TORCH_API/TORCH_PYTHON_API and not in the dynamic symbol table "
-                                 "of LibTorch 2.8.0; " + NOT_EXPORTED[r["cpp"]]])
+                                 f"of LibTorch {libtorch.VERSION}; " + NOT_EXPORTED[r["cpp"]]])
 
 
 if __name__ == "__main__":

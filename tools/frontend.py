@@ -3,6 +3,8 @@ import csv
 from collections import defaultdict
 from pathlib import Path
 
+import libtorch
+
 
 def rows(filename):
     with open("audit/" + filename) as stream:
@@ -34,7 +36,7 @@ def render(tree, level=1):
 
 if __name__ == "__main__":
     types = defaultdict(set)
-    for row in rows("libtorch-2.8.0-cpu.tsv"):
+    for row in rows(libtorch.inventory().name):
         types[row["cpp"]].add(row["type"])
     tree = {}
     code = ["# frozen_string_literal: true", "", "# Wygenerowano przez tools/frontend.py.",
