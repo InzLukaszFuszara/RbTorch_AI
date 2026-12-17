@@ -818,9 +818,23 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 ruby -Ilib -Iext test/nn_api_test.rb
 ```
 
+## Wersja 2.0.0
+
+`python3 -B tools/api_scope.py --reclassify` stosuje regułę `NOT_EXPORTED` do istniejącego [scope.tsv](scope.tsv)
+bez inwentarza Clang: 9 deklaracji bez `TORCH_API`/`TORCH_PYTHON_API`, nieobecnych w `nm -D --defined-only`
+libtorch_python.so i libtorch_cpu.so 2.8.0, ma status internal i podstawę `not-exported`. Skrypt odtwarza
+[scope-summary.tsv](scope-summary.tsv) (18740 publicznych ID, etap 1.9: 1268) i [non-public.tsv](non-public.tsv)
+z uzasadnieniem dla każdego ID. tools/ext_api.py pomija te ID, [ext-open.tsv](ext-open.tsv) ma 14 ID XPU.
+
+`python3 -B tools/final_table.py` łączy scope.tsv, manifesty etapów i tabele weryfikacji w
+[api-2.0.tsv](api-2.0.tsv) (id, etap, profile, C++, typ, Ruby, wiązanie, dowód) oraz
+[api-2.0-summary.tsv](api-2.0-summary.tsv). Dowód `stage-reference` oznacza ID etapu 1.5–1.9 bez tabeli
+dowodu per ID; wiązanie `-` w etapach 1.3–1.4 oznacza brak zapisanego rodzaju w starszych manifestach.
+Skrypt niczego nie uruchamia. Ścieżka Ruby nie jest dowodem zgodności.
+
 ## Wersja 1.9.0
 
-[ext-implemented.tsv](ext-implemented.tsv) z tools/ext_api.py przypisuje ścieżkę Ruby 1254 z 1277 ID etapu 1.9
+[ext-implemented.tsv](ext-implemented.tsv) z tools/ext_api.py przypisuje ścieżkę Ruby 1254 z 1277 ID etapu 1.9 (od 2.0.0: z 1268)
 ze [scope.tsv](scope.tsv): 1227 wiązań natywnych (ext/rbtorch_ai/ext_misc.cpp, ext_c10d.cpp, ext_aoti.cpp,
 ext_cuda.cpp, ext_python.cpp, autograd_dynamo.hpp, custom.cpp, registration.cpp, stable.cpp) i 27 adapterów
 (lib/rbtorch_ai/extensions.rb, kopie v2.8.0 w ext_c10d_hooks.cpp i ext_python_extras.cpp, szablony wariadyczne).

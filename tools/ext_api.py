@@ -161,19 +161,11 @@ ADAPTERS = {
     "c10d::FP16CompressCommHook": "body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported)",
     "c10d::_AllReduceBySumCommHook": "body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported)",
 }
-# Declarations that cannot be executed in this environment (reason stays in ext-open.tsv).
-UNAVAILABLE = {
-    "THPStream_init": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.thp_stream_init raises NotImplementedError",
-    "THPException_init": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.thp_exception_init raises NotImplementedError",
-    "THPGenerator_init": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.thp_generator_init raises NotImplementedError",
-    "THPVariable_initModule": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.thp_variable_init_module raises NotImplementedError",
-    "torch::registerDtypeObject": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.register_dtype_object raises NotImplementedError",
-    "torch::registerLayoutObject": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.register_layout_object raises NotImplementedError",
-    "torch::utils::initializeMemoryFormats": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.initialize_memory_formats raises NotImplementedError",
-    "torch::utils::tensor_from_cuda_array_interface": "not exported by libtorch_python 2.8.0 and initialises or writes LibTorch-internal static state (type objects/tables), so it is not copied; Python.tensor_from_cuda_array_interface raises NotImplementedError",
-    "torch::unwind::stats": "not exported by libtorch_cpu 2.8.0 (no TORCH_API) and reads the library's internal unwind "
-                            "cache: a C++ program cannot link it either; Unwind.stats raises NotImplementedError",
-}
+# 2.0: the nine declarations that LibTorch 2.8.0 does not export (THP*_init, registerDtypeObject,
+# registerLayoutObject, initializeMemoryFormats, tensor_from_cuda_array_interface, unwind::stats) are
+# internal in audit/scope.tsv (tools/api_scope.py NOT_EXPORTED, audit/non-public.tsv), so the manifest
+# skips them. Their Ruby methods still raise NotImplementedError.
+UNAVAILABLE = {}
 XPU_NOTE = ("compiled with RBTORCH_XPU and the SYCL headers (intel-sycl-rt 2026.2.1); not linked: "
             "libc10_xpu/libtorch_xpu are only on download.pytorch.org (blocked) and there is no Intel GPU (brak sprzętu)")
 

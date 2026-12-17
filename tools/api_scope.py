@@ -44,7 +44,25 @@ def stage(name, header):
     return "1.9"
 
 
+# 2.0: declarations of LibTorch 2.8.0 without TORCH_API/TORCH_PYTHON_API that are absent from the
+# dynamic symbol table (nm -D --defined-only libtorch_python.so libtorch_cpu.so). A C++ program cannot
+# link them either, so they are not public API. The full justification is in audit/non-public.tsv.
+NOT_EXPORTED = {
+    "THPException_init": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
+    "THPGenerator_init": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
+    "THPStream_init": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
+    "THPVariable_initModule": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
+    "torch::registerDtypeObject": "fills the internal dtype table during torch._C initialisation (torch/csrc/utils/tensor_dtypes.cpp)",
+    "torch::registerLayoutObject": "fills the internal layout table during torch._C initialisation (torch/csrc/utils/tensor_layouts.cpp)",
+    "torch::utils::initializeMemoryFormats": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
+    "torch::utils::tensor_from_cuda_array_interface": "internal helper of torch.as_tensor/torch.tensor in libtorch_python (torch/csrc/utils/tensor_new.cpp)",
+    "torch::unwind::stats": "debug counters of the library's internal unwind cache, used only by tests of libtorch_cpu",
+}
+
+
 def policy(name, header):
+    if name in NOT_EXPORTED:
+        return "internal", "not-exported"
     if "/detail/" in header or "/impl/" in header:
         return "internal", "implementation-path"
     if name.startswith("at::Tensor::__dispatch_"):
@@ -203,7 +221,34 @@ def summarize(records, output):
             writer.writerow([profile, *counts, len(groups), count("ruby_candidate"), count("evidence") if profile in ("cpu", "union") else 0])
 
 
+def reclassify():
+    """Apply policy() to the existing scope.tsv (no Clang inventory needed) and rewrite the summary."""
+    with (AUDIT / "scope.tsv").open(encoding="utf-8", newline="") as stream:
+        records = list(csv.DictReader(stream, delimiter="\t"))
+    for r in records:
+        if r["status"] == "public" and r["cpp"] in NOT_EXPORTED:
+            r["status"], reason = policy(r["cpp"], r["header"])
+            r["basis"] = r["basis"].replace("accessible-declaration", reason)
+    with (AUDIT / "scope.tsv").open("w") as stream:
+        writer = csv.DictWriter(stream, FIELDS, delimiter="\t", lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(records)
+    summarize(records, AUDIT / "scope-summary.tsv")
+    with (AUDIT / "non-public.tsv").open("w") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(["id", "cpp", "type", "header", "line", "justification"])
+        for r in records:
+            if r["cpp"] in NOT_EXPORTED and r["status"] == "internal":
+                writer.writerow([r["id"], r["cpp"], r["type"], r["header"], r["line"],
+                                 "declared without TORCH_API/TORCH_PYTHON_API and not in the dynamic symbol table "
+                                 "of LibTorch 2.8.0; " + NOT_EXPORTED[r["cpp"]]])
+
+
 if __name__ == "__main__":
+    import sys
+    if sys.argv[1:] == ["--reclassify"]:
+        reclassify()
+        sys.exit()
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("profiles", type=Path)

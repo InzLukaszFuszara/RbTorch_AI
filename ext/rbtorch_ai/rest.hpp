@@ -939,6 +939,8 @@ VALUE generator_new(int argc, VALUE* argv, VALUE klass) {
         return Owned<at::Generator>::create(klass, at::Generator(GeneratorImplPtr(argv[0]).get()));
     });
 }
+#ifndef RBTORCH_PYTHON
+// The --enable-python build defines Generator#set_pyobj in python.cpp (THPGenerator objects).
 VALUE generator_set_pyobj(VALUE self, VALUE value) {
     return run([&] {
         TORCH_CHECK(NIL_P(value), "Python objects are not available in this build; pass nil");
@@ -946,6 +948,7 @@ VALUE generator_set_pyobj(VALUE self, VALUE value) {
         return Qnil;
     });
 }
+#endif
 VALUE mutex_class = Qnil;
 struct GeneratorMutex {
     std::mutex* mutex;
@@ -1203,7 +1206,9 @@ void register_rest(VALUE mod) {
     // Generators.
     RB_DEF(generator, "get", generator_get, -1);
     RB_SDEF(generator, "new", generator_new, -1);
+#ifndef RBTORCH_PYTHON
     RB_DEF(generator, "set_pyobj", generator_set_pyobj, 1);
+#endif
     RB_DEF(generator, "mutex", generator_mutex, 0);
     mutex_class = rb_define_class_under(generator, "Mutex", rb_cObject);
     rb_undef_alloc_func(mutex_class);
