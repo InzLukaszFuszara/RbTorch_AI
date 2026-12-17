@@ -7,6 +7,7 @@
 
 namespace rbtorch {
 namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
+namespace jit { torch::jit::Function& function(VALUE v); }
 c10::IValue nested_argument(VALUE, const c10::TypePtr&);
 namespace descriptors {
 using namespace c10;
@@ -380,10 +381,15 @@ VALUE method_info(VALUE self) {
         return S::create(schema, m.function->getSchema());
     });
 }
+// C10::CompilationUnit is Jit::CompilationUnit, so find_function may return a Jit::Function
+// wrapper (jit_api.cpp) instead of C10::JitFunction. Both keep their owner alive through @function.
+Fn* function_of(VALUE method) {
+    if (rb_typeddata_is_kind_of(method, &F::type)) return F::get(method).function;
+    return &jit::function(method);
+}
 VALUE function_new(VALUE klass, VALUE method) {
     return checked([&] {
-        auto& m = F::get(method);
-        auto type = FunctionType::create(m.function);
+        auto type = FunctionType::create(function_of(method));
         VALUE result = D::create(klass, TypePtr(type));
         rb_iv_set(result, "@function", method);
         return result;
@@ -393,7 +399,7 @@ VALUE function_info(VALUE self) {
     return checked([&] {
         auto t = D::get(self)->expect<FunctionType>();
         auto method = rb_iv_get(self, "@function");
-        TORCH_CHECK(t->function() == F::get(method).function);
+        TORCH_CHECK(t->function() == function_of(method));
         return method;
     });
 }

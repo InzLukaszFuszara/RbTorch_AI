@@ -5,11 +5,11 @@ c3909f24a84e884a337f	public	-	1.9	python	THPDevice_New	PyObject *(const at::Devi
 254b96686ee08dc01a91	public	-	1.9	python	THPDtype_Check	bool (PyObject *)	torch/csrc/Dtype.h	18	0	accessible-declaration	-	-	-	-
 2671aae1d244b1e69bf9	public	-	1.9	python	THPDtype_New	PyObject *(at::ScalarType, const std::string &)	torch/csrc/Dtype.h	28	0	accessible-declaration	-	-	-	-
 08ee5a4204eb51153f40	public	-	1.9	python	THPDtype_init	void (PyObject *)	torch/csrc/Dtype.h	32	0	accessible-declaration	-	-	-	-
-7c70fe2d142fa55b55d3	public	-	1.9	python	THPException_init	bool (PyObject *)	torch/csrc/Exceptions.h	266	0	accessible-declaration	-	-	-	-
+7c70fe2d142fa55b55d3	internal	-	1.9	python	THPException_init	bool (PyObject *)	torch/csrc/Exceptions.h	266	0	not-exported	-	-	-	-
 0f7d44d77ef9a05b4f53	public	-	1.9	python	THPGenerator_NewWithVar	PyObject *(PyTypeObject *, at::Generator)	torch/csrc/Generator.h	31	0	accessible-declaration	-	-	-	-
 31eb43a8afec3c7c7532	public	-	1.9	python	THPGenerator_Unwrap	at::Generator (PyObject *)	torch/csrc/Generator.h	27	0	accessible-declaration	-	-	-	-
 3a9ba9f1ea157951e42c	public	-	1.9	python	THPGenerator_Wrap	PyObject *(const at::Generator &)	torch/csrc/Generator.h	25	0	accessible-declaration	-	-	-	-
-779d8842e9170c683b45	public	-	1.9	python	THPGenerator_init	bool (PyObject *)	torch/csrc/Generator.h	23	0	accessible-declaration	-	-	-	-
+779d8842e9170c683b45	internal	-	1.9	python	THPGenerator_init	bool (PyObject *)	torch/csrc/Generator.h	23	0	not-exported	-	-	-	-
 dd2306a820b4d5e6f696	public	-	1.9	python	THPGenerator_initDefaultGenerator	PyObject *(const at::Generator &)	torch/csrc/Generator.h	16	0	accessible-declaration	-	-	-	-
 ee74371c81ef74058bc3	public	-	1.9	python	THPLayout_Check	bool (PyObject *)	torch/csrc/Layout.h	20	0	accessible-declaration	-	-	-	-
 e11ca026288d443fd023	public	-	1.9	python	THPLayout_New	PyObject *(at::Layout, const std::string &)	torch/csrc/Layout.h	24	0	accessible-declaration	-	-	-	-
@@ -20,7 +20,7 @@ e11ca026288d443fd023	public	-	1.9	python	THPLayout_New	PyObject *(at::Layout, co
 29a95778752ae29b2f40	public	-	1.9	python	THPPythonScalarType_Check	bool (PyObject *)	torch/csrc/Dtype.h	22	0	accessible-declaration	-	-	-	-
 bf11ab7d5dec83557488	public	-	1.9	python	THPStream_Check	bool (PyObject *)	torch/csrc/Stream.h	21	0	accessible-declaration	-	-	-	-
 56067c7532aab7424c68	public	-	1.9	python	THPStream_Wrap	PyObject *(const c10::Stream &)	torch/csrc/Stream.h	25	0	accessible-declaration	-	-	-	-
-7c21bbd90d3614dd7693	public	-	1.9	python	THPStream_init	void (PyObject *)	torch/csrc/Stream.h	19	0	accessible-declaration	-	-	-	-
+7c21bbd90d3614dd7693	internal	-	1.9	python	THPStream_init	void (PyObject *)	torch/csrc/Stream.h	19	0	not-exported	-	-	-	-
 5033c54454799090d94a	public	-	1.9	python	THPUtils_checkBool	bool (PyObject *)	torch/csrc/utils/python_numbers.h	131	0	accessible-declaration	-	-	-	-
 1cd51e475940aa2c7692	public	-	1.9	python	THPUtils_checkDouble	bool (PyObject *)	torch/csrc/utils/python_numbers.h	140	0	accessible-declaration	-	-	-	-
 4c24679eb8cbfe5cd5f6	public	-	1.9	python	THPUtils_checkIndex	bool (PyObject *)	torch/csrc/utils/python_numbers.h	106	0	accessible-declaration	-	-	-	-
@@ -52,7 +52,7 @@ eb228183006833f0eab4	public	-	1.9	python	THPVariable_Unpack	const at::Tensor &(T
 04cea6ece5d64b376978	public	-	1.9	python	THPVariable_UnpackList	torch::autograd::variable_list (PyObject *)	torch/csrc/autograd/python_variable.h	98	0	accessible-declaration	-	-	-	-
 80239156489e5d9a202e	public	-	1.9	python	THPVariable_Wrap	PyObject *(const at::TensorBase &)	torch/csrc/autograd/python_variable.h	40	0	accessible-declaration	-	-	-	-
 7aa50ceb705a7e88ad3d	public	-	1.9	python	THPVariable_WrapList	PyObject *(const torch::autograd::variable_list &)	torch/csrc/autograd/python_variable.h	89	0	accessible-declaration	-	-	-	-
-e38f2236f110f9767734	public	-	1.9	python	THPVariable_initModule	bool (PyObject *)	torch/csrc/autograd/python_variable.h	39	0	accessible-declaration	-	-	-	-
+e38f2236f110f9767734	internal	-	1.9	python	THPVariable_initModule	bool (PyObject *)	torch/csrc/autograd/python_variable.h	39	0	not-exported	-	-	-	-
 2bbdcd34a399dbef4fc2	internal	-	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::AcceleratorHooksInterface::deviceCount	DeviceIndex () const	ATen/detail/AcceleratorHooksInterface.h	47	0	implementation-path	-	-	-	-
 21a15c3062063a293423	internal	-	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::AcceleratorHooksInterface::exchangeDevice	DeviceIndex (DeviceIndex) const	ATen/detail/AcceleratorHooksInterface.h	60	0	implementation-path	-	-	-	-
 0e2c78e22c6c01974e72	internal	-	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::AcceleratorHooksInterface::getCurrentDevice	DeviceIndex () const	ATen/detail/AcceleratorHooksInterface.h	55	0	implementation-path	-	-	-	-
@@ -18659,8 +18659,8 @@ a12f615405407b5a0fe4	public	-	1.4	cpu,windows,cuda,xpu,python,distributed,runtim
 2b4adf5a7e17a8416564	public	-	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::range	at::Tensor (const at::Scalar &, const at::Scalar &, const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	581	0	accessible-declaration	RbTorchAI.range	-	-	-
 e8713c1f5c318ffd6b81	public	-	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::registerCustomClass	void (at::ClassTypePtr)	torch/custom_class_detail.h	220	0	accessible-declaration,elf-name	-	-	-	-
 58c0af98558d9aeb7607	public	-	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::registerCustomClassMethod	void (std::unique_ptr<jit::Function>)	torch/custom_class_detail.h	221	0	accessible-declaration,elf-name	-	-	-	-
-b2f355a6a92ea0d3258e	public	-	1.9	python	torch::registerDtypeObject	void (THPDtype *, at::ScalarType)	torch/csrc/DynamicTypes.h	25	0	accessible-declaration	-	-	-	-
-9132cb49254c451b55f3	public	-	1.9	python	torch::registerLayoutObject	void (THPLayout *, at::Layout)	torch/csrc/DynamicTypes.h	26	0	accessible-declaration	-	-	-	-
+b2f355a6a92ea0d3258e	internal	-	1.9	python	torch::registerDtypeObject	void (THPDtype *, at::ScalarType)	torch/csrc/DynamicTypes.h	25	0	not-exported	-	-	-	-
+9132cb49254c451b55f3	internal	-	1.9	python	torch::registerLayoutObject	void (THPLayout *, at::Layout)	torch/csrc/DynamicTypes.h	26	0	not-exported	-	-	-	-
 c1777ccd19adb5f96f76	public	-	1.8	cpu,windows,cuda,xpu,python,distributed,runtime	torch::save	void (const Value &, SaveToArgs &&...)	torch/csrc/api/include/torch/serialize.h	41	1	accessible-declaration,sphinx-name	RbTorchAI.save	-	-	template-family
 3b069d6bc1b4e8f6ee82	public	-	1.8	cpu,windows,cuda,xpu,python,distributed,runtime	torch::save	void (const std::vector<torch::Tensor> &, SaveToArgs &&...)	torch/csrc/api/include/torch/serialize.h	66	1	accessible-declaration,sphinx-name	RbTorchAI.save	-	-	template-family
 5acb69b605b257563f92	public	-	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::scalar_tensor	at::Tensor (const at::Scalar &, at::TensorOptions)	torch/csrc/autograd/generated/variable_factories.h	437	0	accessible-declaration	RbTorchAI.scalar_tensor	-	-	-
@@ -18908,7 +18908,7 @@ c52c67da2f1d34a558ec	public	-	1.4	cpu,windows,cuda,xpu,python,distributed,runtim
 4fd1da8b951ffbd91852	public	-	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::unpack	ReturnType (Function, Accessor)	torch/csrc/utils/variadic.h	91	1	accessible-declaration	-	-	-	template-family
 36b7ac0858304e237fc0	public	-	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::unpack	ReturnType (Function, Accessor, Indices<Is...>)	torch/csrc/utils/variadic.h	104	1	accessible-declaration	-	-	-	template-family
 c65658d3f78bf27676cf	public	-	1.9	python	torch::unwind::libraryFor	std::optional<std::pair<std::string, uint64_t>> (void *)	torch/csrc/profiler/unwind/unwind.h	32	0	accessible-declaration,elf-name	-	-	-	-
-c70f82afe30a586296d9	public	-	1.9	python	torch::unwind::stats	Stats ()	torch/csrc/profiler/unwind/unwind.h	41	0	accessible-declaration	-	-	-	-
+c70f82afe30a586296d9	internal	-	1.9	python	torch::unwind::stats	Stats ()	torch/csrc/profiler/unwind/unwind.h	41	0	not-exported	-	-	-	-
 aaa5118ea03b15e248e5	public	-	1.9	python	torch::unwind::symbolize	std::vector<Frame> (const std::vector<void *> &, Mode)	torch/csrc/profiler/unwind/unwind.h	27	0	accessible-declaration,elf-name	-	-	-	-
 d10db340aebe25dddea4	public	-	1.9	python	torch::unwind::unwind	std::vector<void *> ()	torch/csrc/profiler/unwind/unwind.h	11	0	accessible-declaration,elf-name	-	-	-	-
 1beb2aaea75fcb5195ce	public	-	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::utils::SchemaInfo::SchemaInfo	void (c10::FunctionSchema)	torch/csrc/utils/schema_info.h	19	0	accessible-declaration	-	-	-	-
@@ -18926,14 +18926,14 @@ c7d055fb2f2e2f4b4760	public	-	1.9	cpu,windows,cuda,xpu,python,distributed,runtim
 8dda16d862c7ad8570b6	public	-	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::utils::SchemaInfo::may_contain_alias	bool (const c10::SchemaArgument &, const c10::SchemaArgument &, bool)	torch/csrc/utils/schema_info.h	55	0	accessible-declaration,elf-name	-	-	-	-
 1a030a55f1f253e12666	public	-	1.9	python	torch::utils::aten_to_numpy_dtype	int (const at::ScalarType)	torch/csrc/utils/tensor_numpy.h	16	0	accessible-declaration	-	-	-	-
 cbb8180123c59cbd3a90	public	-	1.9	python	torch::utils::getTHPMemoryFormat	PyObject *(c10::MemoryFormat)	torch/csrc/utils/tensor_memoryformats.h	12	0	accessible-declaration	-	-	-	-
-5a8b86e75289142db8cb	public	-	1.9	python	torch::utils::initializeMemoryFormats	void ()	torch/csrc/utils/tensor_memoryformats.h	9	0	accessible-declaration	-	-	-	-
+5a8b86e75289142db8cb	internal	-	1.9	python	torch::utils::initializeMemoryFormats	void ()	torch/csrc/utils/tensor_memoryformats.h	9	0	not-exported	-	-	-	-
 83dfcb514926635d6a0e	public	-	1.9	python	torch::utils::is_numpy_available	bool ()	torch/csrc/utils/tensor_numpy.h	19	0	accessible-declaration	-	-	-	-
 e60fca79947569dd9095	public	-	1.9	python	torch::utils::is_numpy_bool	bool (PyObject *)	torch/csrc/utils/tensor_numpy.h	21	0	accessible-declaration	-	-	-	-
 c6a8a3180d9f52ed4953	public	-	1.9	python	torch::utils::is_numpy_dlpack_deleter_bugged	bool ()	torch/csrc/utils/tensor_numpy.h	28	0	accessible-declaration	-	-	-	-
 4687be12e85a0aad4f8f	public	-	1.9	python	torch::utils::is_numpy_int	bool (PyObject *)	torch/csrc/utils/tensor_numpy.h	20	0	accessible-declaration	-	-	-	-
 a218f29d790e8fc31234	public	-	1.9	python	torch::utils::is_numpy_scalar	bool (PyObject *)	torch/csrc/utils/tensor_numpy.h	22	0	accessible-declaration	-	-	-	-
 329c66f0c248951b0f54	public	-	1.9	python	torch::utils::numpy_dtype_to_aten	at::ScalarType (int)	torch/csrc/utils/tensor_numpy.h	17	0	accessible-declaration	-	-	-	-
-0e2c25ab195ef1dc193a	public	-	1.9	python	torch::utils::tensor_from_cuda_array_interface	at::Tensor (PyObject *)	torch/csrc/utils/tensor_numpy.h	25	0	accessible-declaration	-	-	-	-
+0e2c25ab195ef1dc193a	internal	-	1.9	python	torch::utils::tensor_from_cuda_array_interface	at::Tensor (PyObject *)	torch/csrc/utils/tensor_numpy.h	25	0	not-exported	-	-	-	-
 8a33a5aa2a01c92fed4b	public	-	1.9	python	torch::utils::tensor_from_numpy	at::Tensor (PyObject *, bool)	torch/csrc/utils/tensor_numpy.h	12	0	accessible-declaration	-	-	-	-
 76a0e603d9542e4282c6	public	-	1.9	python	torch::utils::tensor_to_numpy	PyObject *(const at::Tensor &, bool)	torch/csrc/utils/tensor_numpy.h	8	0	accessible-declaration	-	-	-	-
 a851837aef2681f03383	public	-	1.9	python	torch::utils::validate_numpy_for_dlpack_deleter_bug	void ()	torch/csrc/utils/tensor_numpy.h	27	0	accessible-declaration	-	-	-	-

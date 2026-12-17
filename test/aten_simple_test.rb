@@ -66,7 +66,12 @@ class AtenSimpleTest < Minitest::Test
   end
 
   def test_errors_and_defaults
-    assert_raises(RuntimeError) { T::Context.version_cudnn }
+    # LIBTORCH z cuDNN (pełne koło torch w wariantach CUDA/Python) zwraca wersję zamiast błędu.
+    if T::Context.has_cudnn
+      assert_kind_of Integer, T::Context.version_cudnn
+    else
+      assert_raises(RuntimeError) { T::Context.version_cudnn }
+    end
     assert_raises(RuntimeError) { T.check_dim_size(X.call, 2, 0, 5) }
     assert_raises(RuntimeError) { T.assert_no_overlap(X.call.tap { |x| @x = x }, @x) }
     assert_nil T.device_of(nil)

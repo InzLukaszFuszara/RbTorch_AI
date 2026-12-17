@@ -36,8 +36,8 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | 1.6.0 — 2539/2539 ID, 316/316 zgodnych z C++ |
 | 1.7 | Optymalizatory, harmonogramy i dane | 1.7.0 — 565/565 ID, 57/57 zgodnych z C++ |
 | 1.8 | TorchScript, serializacja i wymiana modeli | 1.8.0 — 1480/1480 ID, 28/28 zgodnych z C++ |
-| 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | 1.9.0 — 1254/1277 ID, 15/15 zgodnych z C++; GPU i Windows: brak sprzętu |
-| 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | Cel 100% |
+| 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | 1.9.0 — 1254/1268 ID (od 2.0.0: 9 ID internal), 15/15 zgodnych z C++; GPU i Windows: brak sprzętu |
+| 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | 2.0.0 — 18726/18740 ID ze ścieżką Ruby; 100% niepotwierdzone, [znane ograniczenia](#stan-wydania-200) |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5001,6 +5001,8 @@ i odwrotnie. Zgadzają się wyniki, metadane, dodatkowe pliki i obsługa błęd�
 [Manifest 1.9](audit/ext-implemented.tsv) przypisuje ścieżkę Ruby 1254 z 1277 publicznych ID etapu
 (1227 wiązań natywnych i 27 adapterów). [Lista otwartych](audit/ext-open.tsv) ma 23 ID z powodem: 14 funkcji
 c10::xpu bez bibliotek XPU do linkowania i 9 funkcji, których libtorch_cpu/libtorch_python 2.8.0 nie eksportuje.
+W 2.0.0 te 9 deklaracji ma status internal ([uzasadnienie](audit/non-public.tsv)), więc etap liczy 1268 ID,
+a ext-open.tsv zawiera 14 ID XPU.
 [Macierz wariantów](audit/hardware-1.9.tsv) zapisuje wynik budowy, instalacji, ładowania i testów.
 
 - [x] Zamknąć wszystkie pozostałe publiczne pozycje, w tym rejestrację
@@ -5078,3 +5080,28 @@ korzystać z tej samej metody Ruby, ale każde wymaga osobnego dowodu.
 
 Jeżeli publicznej sygnatury nie da się jeszcze odwzorować w Ruby, pozostaje
 ona w mianowniku i blokuje deklarację 100% oraz wydanie 2.0.
+
+#### Stan wydania 2.0.0
+
+Wersję 2.0.0 wydano na decyzję właściciela projektu, mimo że warunki pełnego pokrycia
+powyżej nie są spełnione. Wydanie nie deklaruje 100%. Stan na kodzie 2.0.0:
+
+- Zakres: 9 deklaracji bez `TORCH_API`/`TORCH_PYTHON_API`, nieobecnych w tablicy symboli
+  dynamicznych libtorch_python.so i libtorch_cpu.so 2.8.0 (THP*_init, `registerDtypeObject`,
+  `registerLayoutObject`, `initializeMemoryFormats`, `tensor_from_cuda_array_interface`, `unwind::stats`),
+  ma status internal z podstawą `not-exported` (`python3 -B tools/api_scope.py --reclassify`,
+  [uzasadnienie](audit/non-public.tsv)). Program C++ też nie może ich zlinkować. Mianownik: 18740 ID.
+- [Tabela C++ → Ruby](audit/api-2.0.tsv) (`python3 -B tools/final_table.py`) ma wiersz dla każdego publicznego
+  ID: etap, profile, ścieżkę Ruby, rodzaj wiązania i najsilniejszy zapisany dowód. [Podsumowanie](audit/api-2.0-summary.tsv):
+  18726/18740 ID ma ścieżkę Ruby (9728 natywnych, 933 adaptery, 8065 z etapów 1.3–1.4 bez zapisanego rodzaju).
+- Otwarte ID bez ścieżki: 14 funkcji `c10::xpu` (brak libtorch_xpu i GPU Intel).
+- Dowody per ID: ATen 6043 values, 149 shape, 454 tylko błąd, 716 unavailable (jądro spoza CPU), 1 unsupported;
+  c10 i pozostałe ATen 1444 + 726 untested; etapy 1.5–1.9 (6269 ID) mają tylko przypadki referencyjne etapu
+  (54, 316, 57, 28, 15), bez tabeli dowodu per ID.
+- Sprzęt: brak przebiegów CUDA i XPU na GPU oraz Windows x64 (CPU, CUDA, XPU) dla 2.0.0.
+- Znane ograniczenie: hooki pack/unpack zapisanych tensorów nie są zakotwiczone dla GC.
+- Poprawki 2.0.0: `C10::FunctionType.create` przyjmuje funkcję z `CompilationUnit#find_function`
+  (regresja z 1.8), `Generator#set_pyobj` w wariancie --enable-python przyjmuje obiekt THPGenerator,
+  test `Context.version_cudnn` zależy od `has_cudnn`, RuboCop bez uwag.
+
+Punkty listy powyżej pozostają otwarte, dopóki nie zostaną zamknięte powyższe braki.
