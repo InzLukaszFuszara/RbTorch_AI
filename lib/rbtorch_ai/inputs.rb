@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-# Tworzenie tensorów i obsługa modeli TorchScript.
+# Tworzenie tensorów.
 module RbTorchAI
   # Tworzy tensor ze skalara lub prostokątnej tablicy jednego typu.
   # Dopuszczalne elementy to Integer, Float, Complex i wartości logiczne.
@@ -15,71 +15,6 @@ module RbTorchAI
     # Protokół Ruby dla działań z liczbą po lewej stronie, np. 3 - tensor.
     def coerce(number)
       [Scalar.new(number), self]
-    end
-  end
-
-  # Obsługa archiwów TorchScript.
-  module Jit
-    # Wczytuje zaufany model z pliku lub strumienia binarnego.
-    # Archiwa obcego pochodzenia mogą zawierać niebezpieczny kod.
-    def self.load(source, device: nil, load_debug_files: true)
-      stream = source.respond_to?(:read)
-      data = stream ? source.read : source
-      raise TypeError, 'Expected a path or binary stream' unless data.is_a?(String)
-
-      _load_script(data, device, stream, load_debug_files)
-    end
-
-    # Moduł TorchScript z metodami zdefiniowanymi w jit.cpp.
-    class Module # rubocop:disable Lint/EmptyClass
-      ##
-      # :method: forward
-      # :call-seq:
-      #   forward(*inputs)
-      #
-      # Odpowiednik torch::jit::Module::forward.
-
-      ##
-      # :method: train
-      # :call-seq:
-      #   train(enabled = true)
-      #
-      # Odpowiednik torch::jit::Module::train.
-
-      ##
-      # :method: eval
-      # :call-seq:
-      #   eval()
-      #
-      # Odpowiednik torch::jit::Module::eval.
-
-      ##
-      # :method: is_training
-      # :call-seq:
-      #   is_training()
-      #
-      # Odpowiednik torch::jit::Module::is_training.
-
-      ##
-      # :method: parameters
-      # :call-seq:
-      #   parameters(recurse = true)
-      #
-      # Odpowiednik torch::jit::Module::parameters.
-
-      ##
-      # :method: buffers
-      # :call-seq:
-      #   buffers(recurse = true)
-      #
-      # Odpowiednik torch::jit::Module::buffers.
-
-      ##
-      # :method: save
-      # :call-seq:
-      #   save(path)
-      #
-      # Odpowiednik torch::jit::Module::save.
     end
   end
 

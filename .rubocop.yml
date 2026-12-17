@@ -37,6 +37,7 @@ Lint/EmptyClass:
     - lib/rbtorch_ai/autograd_api.rb
     - lib/rbtorch_ai/nn_api.rb
     - lib/rbtorch_ai/training_api.rb
+    - lib/rbtorch_ai/jit_api.rb
 
 # Zachowaj oryginalne sygnatury ATen w generowanym RDoc.
 Layout/LineLength:
@@ -49,6 +50,7 @@ Layout/LineLength:
     - lib/rbtorch_ai/autograd_api.rb
     - lib/rbtorch_ai/nn_api.rb
     - lib/rbtorch_ai/training_api.rb
+    - lib/rbtorch_ai/jit_api.rb
     - lib/rbtorch_ai/functional.rb
     - lib/rbtorch_ai/tensor.rb
     - lib/rbtorch_ai/layers.rb
@@ -64,7 +66,9 @@ Metrics/ModuleLength:
     - test/autograd_api_cases.rb
     - lib/rbtorch_ai/nn_api.rb
     - lib/rbtorch_ai/training_api.rb
+    - lib/rbtorch_ai/jit_api.rb
     - test/training_api_cases.rb
+    - test/jit_api_cases.rb
 
 # Sygnatury i nazwy parametrów odpowiadają opcjom LibTorch.
 Metrics/ParameterLists:

@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 1.7.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
+Gem `rbtorch_ai` 1.8.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń i rejestrację operatorów.
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -10,6 +10,7 @@ Wersja 1.4.0 przypisuje interfejs Ruby wszystkim 8819 publicznym deklaracjom ATe
 Wersja 1.5.0 domyka autograd: 431 deklaracji torch::autograd (Function, kontekst, węzły, hooki, zapisane tensory, profiler), silnik działa bez GVL ([etap 1.5](ROADMAP.md#15--autograd)).
 Wersja 1.6.0 domyka torch::nn: 2539 deklaracji (139 natywnych klas Options z getterami i setterami, moduły z obiektem opcji, kontenery, functional, init i utils), 316/316 przypadków zgodnych z C++ ([etap 1.6](ROADMAP.md#16--sieci-neuronowe)).
 Wersja 1.7.0 domyka trening i dane: 565 deklaracji torch::optim i torch::data (12 natywnych klas Options i ParamState, widoki stanu optymalizatora, archiwa, harmonogram z Ruby, TensorDataset, Stack, ChunkDataset z wątkami Ruby), 57/57 przypadków zgodnych z C++ ([etap 1.7](ROADMAP.md#17--trening-i-dane)).
+Wersja 1.8.0 domyka TorchScript i serializację: 1480 deklaracji torch::jit i torch::serialize (moduły, metody, kompilacja, IR grafów, interpreter, frontend, tracer, pickle, archiwa z plikami dodatkowymi), 28/28 przypadków zgodnych z C++, archiwa C++ czytane w Ruby i odwrotnie ([etap 1.8](ROADMAP.md#18--torchscript-i-serializacja)).
 Dotychczasowe środowisko weryfikacji to Linux x86_64, MRI 3.3.8, GCC i LibTorch 2.8.0 CPU (ABI C++11).
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++17 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
@@ -18,7 +19,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-1.7.0.gem
+gem install --local rbtorch_ai-1.8.0.gem
 ```
 
 ```ruby
@@ -35,7 +36,7 @@ p indices.sum.item # 4
 
 ## Audyt API 1.0
 
-Wersja 1.7.0 służy do weryfikacji zgodności z LibTorch 2.8.0.
+Wersja 1.8.0 służy do weryfikacji zgodności z LibTorch 2.8.0.
 [Audyt sygnatur](audit/README.md) opisuje zakres sprawdzony i otwarte braki.
 
 ```ruby
@@ -72,15 +73,18 @@ mask = RbTorchAI::Scalar.new(1) & bits
 
 `RbTorchAI::Jit.load` wczytuje **wyłącznie zaufane modele TorchScript**.
 Wczytanie obcego archiwum może prowadzić do wykonania kodu.
-Źródłem może być ścieżka lub binarny strumień z metodą read. Strumień
-jest wczytywany w całości. Model przyjmuje argumenty pozycyjne obsługiwane
-przez konwerter IValue. Wyniki typu tuple są zwracane jako tablice.
-Warianty z ExtraFilesMap i ReadAdapterInterface pozostają poza tym zakresem.
+Źródłem może być ścieżka, binarny strumień z metodą read (wczytywany w całości)
+albo obiekt ReadAdapter z metodami `size` i `read(pos, n, what)`. Hash `extra_files:`
+podaje nazwy plików dodatkowych i po wczytaniu zawiera ich treść. `forward` i `Method#call`
+przyjmują argumenty pozycyjne i nazwane; wyniki typu tuple są zwracane jako tablice.
+`save` zapisuje do ścieżki albo strumienia z metodą write, także z plikami dodatkowymi.
 
 ```ruby
-model = RbTorchAI::Jit.load('model.pt', device: :cpu)
+files = { 'meta.txt' => '' }
+model = RbTorchAI::Jit.load('model.pt', device: :cpu, extra_files: files)
 model.eval
-result = model.forward(x)
+result = model.forward(x, bias: 1.5)
+model.save('copy.pt', extra_files: { 'meta.txt' => files['meta.txt'] })
 ```
 
 

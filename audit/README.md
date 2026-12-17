@@ -818,6 +818,37 @@ c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include
 ruby -Ilib -Iext test/nn_api_test.rb
 ```
 
+## Wersja 1.8.0
+
+[jit-implemented.tsv](jit-implemented.tsv) z tools/jit_api.py przypisuje ścieżkę Ruby wszystkim 1480 ID etapu 1.8
+ze [scope.tsv](scope.tsv): 1434 wiązania natywne (ext/rbtorch_ai/jit_api.cpp, jit_ir.cpp, jit_runtime.cpp,
+jit_frontend.cpp, jit_tracer.cpp) i 46 adapterów. [jit-open.tsv](jit-open.tsv) jest puste, a RDoc ścieżek jest
+w lib/rbtorch_ai/jit_api.rb. tools/jit_methods.rb wypisuje metody załadowanych klas, więc manifest nazywa tylko
+istniejące ścieżki.
+
+- Symbole bez eksportu w libtorch_cpu.so (m.in. restoreAccurateTypeTags, checkHasValidSetGetState, VectorReader,
+  StringViewReader, ClassDef::create z właściwościami, ProfileOp, operator<< dla Code, toString(OpCode),
+  ModuleInstanceInfo, InterpreterContinuation::operator()) są odtworzone w ext/rbtorch_ai/jit_extras.cpp według
+  źródeł v2.8.0; deklaracje bez definicji w LibTorch (Graph::createDifferentiableSubgraph, Pickler::pushEmptyDict,
+  Object(QualifiedName, ...)) dostały treść opisaną w nagłówku. ArgumentStash ma własny stos wątku rozszerzenia,
+  a InterpreterState#get_future przyszłość z run_async (InterpreterStateImpl nie jest eksportowany).
+- Graph#create_python_op i PythonOp#autograd_function wymagają obiektów CPython i istnieją tylko w budowie
+  z --enable-python; pozostałe metody PythonOp wywołują metody wirtualne węzła.
+- [jit-reference.tsv](jit-reference.tsv) to wynik tools/jit_reference.cpp. test/jit_api_test.rb porównuje 28
+  przypadków z test/jit_api_cases.rb: forward z argumentami nazwanymi, metody, parametry, bufory, atrybuty, grafy,
+  schematy, rekordy archiwum zapisanego przez Ruby i C++ (bez losowego serialization_id), archiwa wymiany
+  w test/fixtures/jit (C++→Ruby i Ruby→C++ z plikami dodatkowymi), błędy wczytania i wywołania, kompilację,
+  pickle, śledzenie, freeze i parser schematów.
+
+```sh
+ruby -I<build> -Ilib tools/jit_methods.rb > /tmp/jit-methods.json && python3 -B tools/jit_api.py /tmp/jit-methods.json
+ruby -I<build> -Ilib -rrbtorch_ai -e 'require_relative "test/jit_api_cases"; JitApiCases.write_fixture'
+c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/jit_reference.cpp \
+  -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/jit_reference
+/tmp/jit_reference test/fixtures/jit > audit/jit-reference.tsv
+ruby -Ilib -Iext test/jit_api_test.rb
+```
+
 ## Wersja 1.7.0
 
 [training-implemented.tsv](training-implemented.tsv) z tools/training_api.py przypisuje ścieżkę Ruby wszystkim

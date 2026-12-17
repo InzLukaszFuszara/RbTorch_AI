@@ -235,6 +235,15 @@ VALUE convert(VALUE, VALUE tag, VALUE value, VALUE export_value) {
     rb_raise(rb_eNotImpError, "Build with --enable-python and the matching torch wheel");
 #endif
 }
+#ifdef RBTORCH_PYTHON
+// Used by jit_ir.cpp (PythonOp, Graph#create_python_op); callers hold the GIL via locked().
+PyObject* new_reference(VALUE object) { return Py_NewRef(Owned<Object>::get(object).value); }
+VALUE wrap_reference(PyObject* owned) { return Owned<Object>::create(klass, owned); }
+VALUE locked(const std::function<VALUE()>& body) {
+    Lock lock;
+    return body();
+}
+#endif
 } // namespace python
 
 void register_python_values(VALUE core) {

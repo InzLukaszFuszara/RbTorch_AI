@@ -35,7 +35,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.5 | Autograd i sterowanie wykonaniem | 1.5.0 — 431/431 ID, 54/54 zgodnych z C++ |
 | 1.6 | torch::nn, opcje i funkcje sieci neuronowych | 1.6.0 — 2539/2539 ID, 316/316 zgodnych z C++ |
 | 1.7 | Optymalizatory, harmonogramy i dane | 1.7.0 — 565/565 ID, 57/57 zgodnych z C++ |
-| 1.8 | TorchScript, serializacja i wymiana modeli | Plan |
+| 1.8 | TorchScript, serializacja i wymiana modeli | 1.8.0 — 1480/1480 ID, 28/28 zgodnych z C++ |
 | 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | Plan |
 | 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | Cel 100% |
 
@@ -4962,11 +4962,36 @@ Każdy wariant ładowania danych zwraca oczekiwane partie i zwalnia zasoby.
 
 ### 1.8 — TorchScript i serializacja
 
-- [ ] Uzupełnić [częściowe powiązania](audit/inputs.tsv) dla Jit.load,
+[Manifest 1.8](audit/jit-implemented.tsv) przypisuje ścieżkę Ruby każdemu z 1480 publicznych ID etapu
+(1434 wiązania natywne i 46 adapterów), a [lista otwartych](audit/jit-open.tsv) jest pusta.
+Adaptery to symbole bez eksportu w libtorch_cpu.so odtworzone w ext/rbtorch_ai/jit_extras.cpp według źródeł 2.8.0
+oraz drobne odpowiedniki szablonów (SlotList, SlotIterator, TuplePacker, SourceRangeHasher, ErrorReport#<<).
+
+- [x] Uzupełnić [częściowe powiązania](audit/inputs.tsv) dla Jit.load,
   Module.forward i save. Uwzględnić ExtraFilesMap, ReadAdapterInterface,
   argumenty nazwane, metody, parametry, bufory, grafy i typy wyników.
-- [ ] Rozliczyć osobno torch::save/load, archiwa wejściowe i wyjściowe,
+  `Jit.load(źródło, device:, extra_files:, load_debug_files:, unit:)` czyta ścieżkę, strumień albo obiekt Ruby
+  z `size` i `read(pos, n, what)` (ReadAdapterInterface; wyjątek Ruby z `read` wraca jako ten sam wyjątek).
+  `Module#forward(*args, **kwargs)` i `Method#call` konwertują argumenty według schematu i przekazują argumenty
+  nazwane do LibTorch, które zgłasza błędy schematu. `Module#save(ścieżka_lub_io, extra_files:)`,
+  `_save_for_mobile`, `to(device, dtype:)`, rejestracja parametrów, buforów, atrybutów i podmodułów, `named_*`,
+  `clone`, `deepcopy`, `define`, właściwości i metody. Klasy IR (`Graph`, `Node`, `Value`, `Block`, `Use`, `Scope`,
+  listy węzłów, atrybuty) trzymają `shared_ptr` grafu, a uchwyty usuniętych węzłów zgłaszają błąd zamiast odwołań
+  do zwolnionej pamięci. `CompilationUnit`, `Function`, `GraphFunction`, `BuiltinOpFunction`, `Jit.compile`,
+  `freeze`, `optimize_for_inference`, interpreter (`Stack`, `Code`, `InterpreterState`, `GraphExecutor`,
+  `Operator`, `ArgumentSpec`), frontend (`SourceRange`, `Source`, `Lexer`, `Parser`, widoki drzewa, `SugaredValue`,
+  `Resolver` z wywołaniami Ruby) i `Tracer.trace` z blokiem Ruby.
+- [x] Rozliczyć osobno torch::save/load, archiwa wejściowe i wyjściowe,
   strumienie oraz publiczne narzędzia eksportu i importu obecne w wersji odniesienia.
+  `RbTorchAI.save`/`load` i `Serialize::InputArchive`/`OutputArchive` mają osobne wiersze manifestu;
+  `Jit.pickle`, `pickle_save`, `pickle_load`, `unpickle`, `Pickler`, `Unpickler`, `import_ir_module`,
+  `load_jit_module_from_file`/`stream`, `parse_and_initialize_jit_module` i metadane tensorów są natywne.
+  Graph#create_python_op i PythonOp#autograd_function wymagają CPythona i są dostępne w budowie --enable-python.
+  [Program C++](tools/jit_reference.cpp) daje 28 przypadków ([wyniki](audit/jit-reference.tsv)), zgodnych 28/28:
+  archiwum zapisane w C++ czyta Ruby, a archiwum zapisane w Ruby czyta C++ (wyniki forward, argumenty nazwane,
+  metoda zwracająca krotkę, parametry, plik dodatkowy), a rekordy archiwum zapisanego przez Ruby i C++ są
+  identyczne poza losowym serialization_id. Zgadzają się też grafy, schematy, pickle, kompilacja, śledzenie,
+  freeze oraz komunikaty błędów wczytania i wywołania.
 
 **Warunek odbioru** — zaufane modele i stany zapisane przez C++ można odczytać w Ruby
 i odwrotnie. Zgadzają się wyniki, metadane, dodatkowe pliki i obsługa błędów.
