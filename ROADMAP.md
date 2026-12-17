@@ -5149,8 +5149,9 @@ profile cpu, runtime, distributed i python, ten sam libclang dla obu wersji:
   bez pliku .o ([build.tsv](audit/upgrade/2.8.0-2.15.0/build.tsv)); pierwsze błędy zasłaniają kolejne.
 - native.so 2.0.0 importuje 94 symbole LibTorch, których 2.15.0 nie eksportuje ([unresolved.tsv](audit/upgrade/2.8.0-2.15.0/unresolved.tsv)).
 
+Każdy etap to wersja gema (2.2.0 … 2.6.0), jak w serii 1.x (decyzja właściciela projektu z 17.12.2026).
 Usunięcie API z LibTorch usuwa odpowiadające metody Ruby. To zmiana niezgodna wstecz:
-CHANGELOG wymienia je w wydaniu, które przełącza gem na 2.15.
+CHANGELOG wymienia je w wersji 2.2.0, która przełącza gem na LibTorch 2.15.
 
 ### 2.1 — Narzędzia aktualizacji i pomiar różnic
 
