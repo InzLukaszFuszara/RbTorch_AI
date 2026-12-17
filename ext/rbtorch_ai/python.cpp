@@ -243,6 +243,17 @@ VALUE locked(const std::function<VALUE()>& body) {
     Lock lock;
     return body();
 }
+// SafePyObject of a Ruby PyObject (compiled autograd hooks, packed inputs) and borrowed pointers.
+c10::SafePyObject safe_object(VALUE object) {
+    Lock lock;
+    return c10::SafePyObject(Py_NewRef(Owned<Object>::get(object).value), getPyInterpreter());
+}
+PyObject* borrowed(VALUE object) { return Owned<Object>::get(object).value; }
+VALUE wrap_borrowed(PyObject* object) {
+    if (!object) return Qnil;
+    Lock lock;
+    return Owned<Object>::create(klass, Py_NewRef(object));
+}
 #endif
 } // namespace python
 

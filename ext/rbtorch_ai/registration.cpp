@@ -58,6 +58,8 @@ Function kernel(Registration& owner, VALUE block, VALUE kind, VALUE debug) {
     auto mode = string_arg(kind);
     auto make = [&]() -> Function {
         if (mode == "fallthrough") return Function::makeFallthrough();
+        if (mode == "named_not_supported") return Function::makeNamedNotSupported();
+        if (mode == "boxed_kernel") return Function::makeFromBoxedKernel(Owned<c10::BoxedKernel>::get(block));
         TORCH_CHECK(rb_obj_is_proc(block), "Expected a Ruby block");
         auto root = std::make_shared<VALUE>(block);
         owner.roots.push_back(root);
@@ -116,6 +118,66 @@ VALUE bind(VALUE self, VALUE action, VALUE name, VALUE kind, VALUE block, VALUE 
             else if (op == "impl") lib.impl(schema.c_str(), std::move(fn));
             else lib.fallback(std::move(fn));
         }
+        return self;
+    });
+}
+
+// Tags: Integer values or Symbol names of at::Tag (ATen/core/enum_tag.h).
+std::vector<at::Tag> tags(VALUE list) {
+    static const char* names[] = {"core", "cudagraph_unsafe", "data_dependent_output", "dynamic_output_shape",
+        "flexible_layout", "generated", "inplace_view", "maybe_aliasing_or_mutating", "needs_contiguous_strides",
+        "needs_exact_strides", "needs_fixed_stride_order", "nondeterministic_bitwise", "nondeterministic_seeded",
+        "pointwise", "pt2_compliant_tag", "view_copy"};
+    std::vector<at::Tag> result;
+    if (NIL_P(list)) return result;
+    if (!RB_TYPE_P(list, T_ARRAY)) throw Mismatch{};
+    for (long i = 0; i < RARRAY_LEN(list); ++i) {
+        VALUE v = rb_ary_entry(list, i);
+        if (RB_INTEGER_TYPE_P(v)) {
+            result.push_back(static_cast<at::Tag>(integer(v)));
+            continue;
+        }
+        std::string name = SYMBOL_P(v) ? rb_id2name(SYM2ID(v)) : string_arg(v);
+        bool found = false;
+        for (size_t k = 0; k < sizeof(names) / sizeof(*names); ++k)
+            if (name == names[k]) { result.push_back(static_cast<at::Tag>(k)); found = true; }
+        TORCH_CHECK(found, "Unknown at::Tag: ", name);
+    }
+    return result;
+}
+
+// Stage 1.9: def/impl with tags, _RegisterOrVerify and a dispatch key (torch::dispatch).
+// argv: action, name (String or C10::FunctionSchema), kind, block, debug, dispatch, tags, verify.
+VALUE bind_ext(int argc, VALUE* argv, VALUE self) {
+    rb_check_arity(argc, 8, 8);
+    return checked([&] {
+        auto& owner = Holder::get(self);
+        auto& lib = *owner.lib;
+        auto op = string_arg(argv[0]);
+        auto rv = RTEST(argv[7]) ? torch::_RegisterOrVerify::VERIFY : torch::_RegisterOrVerify::REGISTER;
+        auto tag_list = tags(argv[6]);
+        bool schema_object = !RB_TYPE_P(argv[1], T_STRING);
+        if (op == "def" && NIL_P(argv[2])) {
+            if (schema_object) lib.def(c10::FunctionSchema(Owned<c10::FunctionSchema>::get(argv[1])), tag_list, rv);
+            else lib.def(string_arg(argv[1]).c_str(), tag_list, rv);
+            return self;
+        }
+        auto fn = kernel(owner, argv[3], argv[2], argv[4]);
+        if (!NIL_P(argv[5])) {
+            VALUE key = argv[5];
+            bool device = SYMBOL_P(key) && std::islower(static_cast<unsigned char>(rb_id2name(SYM2ID(key))[0]));
+            if (device) {
+                std::string name = rb_id2name(SYM2ID(key));
+                fn = torch::dispatch(c10::Device(name).type(), std::move(fn));
+            } else {
+                fn = torch::dispatch(c10::parseDispatchKey(SYMBOL_P(key) ? rb_id2name(SYM2ID(key)) : string_arg(key)),
+                                     std::move(fn));
+            }
+        }
+        auto name = schema_object ? c10::toString(Owned<c10::FunctionSchema>::get(argv[1])) : string_arg(argv[1]);
+        if (op == "def") lib.def(name.c_str(), std::move(fn), tag_list);
+        else if (op == "impl") lib.impl(name.c_str(), std::move(fn), rv);
+        else lib.fallback(std::move(fn));
         return self;
     });
 }
@@ -190,6 +252,7 @@ void register_library(VALUE mod) {
     rb_define_alias(klass, "impl_abstract_pystub", "set_python_module");
     rb_define_private_method(klass, "declare_schema", RUBY_METHOD_FUNC(registration::declare), 2);
     rb_define_private_method(klass, "bind_native", RUBY_METHOD_FUNC(registration::bind), 5);
+    rb_define_private_method(klass, "bind_native_ext", RUBY_METHOD_FUNC(registration::bind_ext), -1);
     auto ns = rb_define_module_under(mod, "Stable");
     rb_define_singleton_method(ns, "dispatch_native", RUBY_METHOD_FUNC(registration::dispatch), 3);
     register_custom(mod, klass);
