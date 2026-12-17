@@ -835,6 +835,8 @@ RDoc ścieżek jest w lib/rbtorch_ai/ext_api.rb.
 - [ext-reference.tsv](ext-reference.tsv) to wynik tools/ext_reference.cpp. test/ext_api_test.rb porównuje 15
   przypadków z test/ext_api_cases.rb (enumtype, ExpandingArray, count_tensors, SchemaInfo, pickle, magazyny c10d,
   ReduceOp, narzędzia c10d, uchwyty AOTInductor) i sprawdza adaptery oraz przypadki wariantów CUDA i Python.
+- Graph#create_python_op z 1.8 zgłasza teraz NotImplementedError: Graph::createPythonOp i ConcretePythonOp nie są
+  eksportowane przez libtorch_python 2.8.0, a wywołanie przez leniwe wiązanie kończyło proces.
 - [hardware-1.9.tsv](hardware-1.9.tsv) zapisuje dla każdego wariantu budowę, instalację, ładowanie, testy
   i urządzenie. CUDA i XPU: brak sprzętu; Windows: niewykonane.
 

@@ -161,6 +161,9 @@ def resolve(row, methods):
 PYTHON_BUILD = {"torch::jit::Graph::createPythonOp": f"{J}::Graph#create_python_op",
                 "torch::jit::PythonOp::autogradFunction": f"{J}::PythonOp#autograd_function"}
 PYTHON_NOTE = "only with --enable-python (THPObjectPtr; createPythonOp is defined in libtorch_python)"
+# Since 1.9: libtorch_python 2.8.0 hides createPythonOp (and ConcretePythonOp), so the method raises.
+PYTHON_NOTES = {"torch::jit::Graph::createPythonOp": "only with --enable-python; createPythonOp is not exported by "
+                                                    "libtorch_python 2.8.0, the method raises NotImplementedError"}
 
 
 def manifest(methods):
@@ -172,7 +175,7 @@ def manifest(methods):
         cpp = row["cpp"]
         if cpp in PYTHON_BUILD:
             entries.append({"id": row["id"], "cpp": cpp, "type": row["type"], "profiles": row["profiles"],
-                            "ruby": PYTHON_BUILD[cpp], "binding": "native", "scope": PYTHON_NOTE, "class": klass})
+                            "ruby": PYTHON_BUILD[cpp], "binding": "native", "scope": PYTHON_NOTES.get(cpp, PYTHON_NOTE), "class": klass})
             continue
         owner = cpp.rsplit("::", 1)[0]
         if cpp in ADAPTERS or owner in ADAPTERS:
