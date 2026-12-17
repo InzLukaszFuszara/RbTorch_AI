@@ -115,7 +115,6 @@ e93b0cfe3875b3f3de6e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClas
 3efba921043e17b6156e	c10::IValue::toCapsule	c10::intrusive_ptr<torch::CustomClassHolder> () const &	RbTorchAI::C10::IValue#to_capsule	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 7c65758e11f47f0afd42	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () &&	RbTorchAI::C10::IValue#to_custom_class	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 d4571e933d7c2a98bcfb	c10::IValue::toCustomClass	c10::intrusive_ptr<T> () const &	RbTorchAI::C10::IValue#to_custom_class	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
-fc7fd718146f6acadbbf	c10::IValue::toDimname	at::Dimname () const	RbTorchAI::C10::IValue#to_dimname	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 bfc0dd86a7176d4e11f6	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> () &&	RbTorchAI::C10::IValue#take_future	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 794e90f232489f3e111a	c10::IValue::toModule	torch::jit::Module () const	RbTorchAI::C10::IValue#to_module	native	custom tensor holder; optional move for capsule; device then IdentityMemo for deepcopy
 57f73cac186c5ccf7dca	c10::IValue::toPyObject	PyObject *() const	RbTorchAI::C10::IValue#to_py_object	native	--enable-python
@@ -151,9 +150,6 @@ ab0cabae1ff76adc25e0	c10::MemoryReportingInfoBase::reportOutOfMemory	void (int64
 432b15818cec897ed182	c10::MessageLogger::MessageLogger	void (const char *, int, int)	RbTorchAI::C10::MessageLogger.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
 6d8a42e77b4882f64109	c10::MessageLogger::stream	std::stringstream &()	RbTorchAI::C10::MessageLogger#stream	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
 8fb5fe9afd7c85ea141d	c10::MessageLogger::~MessageLogger	void ()	RbTorchAI::C10::MessageLogger#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
-8aab8da00554a34a6924	c10::NamedTensorMetaInterface::clone	std::unique_ptr<NamedTensorMetaInterface> () const	RbTorchAI::C10::NamedTensorMetaInterface#clone	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
-6fe9a67405ac676a20f3	c10::NamedTensorMetaInterface::slow_dim	int64_t () const	RbTorchAI::C10::NamedTensorMetaInterface#slow_dim	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
-2803afdf6783e66976f3	c10::NamedTensorMetaInterface::~NamedTensorMetaInterface	void () noexcept	RbTorchAI::C10::NamedTensorMetaInterface#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
 e2e26ee1e4cc238254f6	c10::NamedType::name	const std::optional<QualifiedName> &() const	RbTorchAI::C10::Type#qualified_type_name	native	NamedType only
 767b4332accdc2c9f441	c10::Object::compilation_unit	std::shared_ptr<torch::jit::CompilationUnit> ()	RbTorchAI::C10::ObjectValue#compilation_unit	native	caller synchronizes slot and descriptor removal
 46d1cb7f4cf045c7a83a	c10::Object::deepcopy	c10::intrusive_ptr<Object> (IValue::HashIdentityIValueMap &, std::optional<at::Device>) const	RbTorchAI::C10::ObjectValue#deepcopy	native	caller synchronizes slot and descriptor removal
@@ -280,7 +276,6 @@ aa63ff8438e3de0b8e56	c10::TensorImpl::release_storage_and_set_meta_custom_data_p
 f40d8bbae11e4b8657e2	c10::TensorImpl::set_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_device	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 8286630af62c6ce83362	c10::TensorImpl::set_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_custom_layout	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 d3724bb7bde091eaf993	c10::TensorImpl::set_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_custom_sizes_strides	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
-f53e932fd003380b8003	c10::TensorImpl::set_named_tensor_meta	void (std::unique_ptr<c10::NamedTensorMetaInterface>)	RbTorchAI::C10::TensorImpl#set_named_tensor_meta	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 d1cff4dd69ad4164827e	c10::TensorImpl::set_python_custom_device	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_device	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 5f88ad03188e6ad4869f	c10::TensorImpl::set_python_custom_layout	void (bool)	RbTorchAI::C10::TensorImpl#set_python_custom_layout	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
 9bb7cee54d364bc9bdd2	c10::TensorImpl::set_python_custom_sizes_strides	void (SizesStridesPolicy)	RbTorchAI::C10::TensorImpl#set_python_custom_sizes_strides	native	standalone CPU; Python flags disable only; autograd metadata reset only; integer growth percent
@@ -389,7 +384,6 @@ c89a7735f7464949d7d5	c10::tryEvalTypeVariables	TypePtr (const TypePtr &, TypeEnv
 f24afc294d2bd3ecffe7	c10::util::get_type_index	type_index ()	RbTorchAI::C10.get_type_index	native	int64, double, bool, tensor
 a37082bec558af08ef9f	c10::util::get_type_index	type_index ()	RbTorchAI::C10.get_type_index	native	int64, double, bool, tensor
 4cd7be02b41a85a90d1f	c10::util::type_index::type_index	void (uint64_t)	RbTorchAI::C10::TypeIndex.new	native	LibTorch CPU
-f3dc7f54f154622600a7	c10::utils::bitset::~bitset	void ()	RbTorchAI::C10::Bitset#close	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
 7e909484a6bbb390719f	c10::utils::set_env	void (const char *, const char *, bool)	RbTorchAI::C10.set_env	native	LibTorch CPU
 ef4641e2d3b076a3eebb	c10::warnDeprecatedDataPtr	void ()	RbTorchAI::C10.warn_deprecated_data_ptr	native	CPU; allocator unchanged; registry key snapshot; int parser
 8c053459901fc82692a6	c10::weak_intrusive_ptr::_unsafe_get_target	TTarget *() const noexcept	RbTorchAI::C10::WeakIntrusivePtr#_unsafe_get_target	native	address only

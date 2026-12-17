@@ -158,49 +158,6 @@ module RbTorchAI
       # Odpowiednik c10::operator<<.
     end
 
-    # Zbiór bitów o stałej szerokości. Iteracja używa kopii.
-    class Bitset
-      ##
-      # :method: assign
-      #
-      # Odpowiednik c10::utils::bitset::operator=.
-
-      ##
-      # :method: for_each_set_bit
-      #
-      # Odpowiednik c10::utils::bitset::for_each_set_bit.
-
-      ##
-      # :method: get
-      #
-      # Odpowiednik c10::utils::bitset::get.
-
-      ##
-      # :method: is_entirely_unset
-      #
-      # Odpowiednik c10::utils::bitset::is_entirely_unset.
-
-      ##
-      # :method: set
-      #
-      # Odpowiednik c10::utils::bitset::set.
-
-      ##
-      # :method: unset
-      #
-      # Odpowiednik c10::utils::bitset::unset.
-
-      ##
-      # :singleton-method: new
-      #
-      # Odpowiednik c10::utils::bitset::bitset.
-
-      ##
-      # :singleton-method: num_bits
-      #
-      # Odpowiednik c10::utils::bitset::NUM_BITS.
-    end
-
     # Liczba c10::complex<double>. real i imag przyjmują opcjonalną nową wartość.
     class Complex
       ##

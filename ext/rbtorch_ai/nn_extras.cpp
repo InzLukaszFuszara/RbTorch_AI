@@ -8,7 +8,7 @@
 #include <torch/nn/modules/utils.h>
 #include <torch/nn/utils/convert_parameters.h>
 
-// replicate and replicate_grad_edges of torch/nn/parallel/data_parallel.h (LibTorch v2.8.0, BSD-3-Clause),
+// replicate and replicate_grad_edges of torch/nn/parallel/data_parallel.h (LibTorch v2.15.0, BSD-3-Clause),
 // without the CUDA headers that file includes. replicate_grad_edges is the friend template of nn::Module.
 namespace torch::nn {
 namespace {
@@ -44,7 +44,7 @@ struct ReduceAdd : public autograd::Node {
       output.add_(input.to(destination_device_));
     }
 
-    return {output};
+    return {std::move(output)};
   }
 
  private:
@@ -59,22 +59,24 @@ void replicate_grad_edges(
     const std::vector<std::shared_ptr<ModuleType>>& replicas,
     const std::vector<Device>& devices) {
   for (auto& parameter : module->named_parameters(/*recurse=*/false)) {
-    auto grad_fn = std::make_shared<ReduceAdd>((*parameter).device());
+    auto grad_fn = c10::make_intrusive<ReduceAdd>((*parameter).device());
     grad_fn->set_next_edges(autograd::collect_next_edges(*parameter));
 
     for (const auto i : c10::irange(devices.size())) {
       autograd::set_history(replicas[i]->parameters_[parameter.key()], grad_fn);
     }
+    autograd::fire_node_creation_hooks(grad_fn);
   }
 
   for (auto& buffer : module->named_buffers(/*recurse=*/false)) {
     if (buffer.value().requires_grad()) {
-      auto grad_fn = std::make_shared<ReduceAdd>((*buffer).device());
+      auto grad_fn = c10::make_intrusive<ReduceAdd>((*buffer).device());
       grad_fn->set_next_edges(autograd::collect_next_edges(*buffer));
 
       for (const auto i : c10::irange(devices.size())) {
         autograd::set_history(replicas[i]->buffers_[buffer.key()], grad_fn);
       }
+      autograd::fire_node_creation_hooks(grad_fn);
     }
   }
 
@@ -106,7 +108,7 @@ std::vector<std::shared_ptr<ModuleType>> replicate_module(
     replicas.push_back(
         std::dynamic_pointer_cast<ModuleType>(module->clone(device)));
   }
-  // Configure gradient edges to point from replcia parameters to original
+  // Configure gradient edges to point from replica parameters to original
   // module parameters. See [Replicating Modules]
   replicate_grad_edges(module, replicas, devices);
   return replicas;
@@ -120,7 +122,7 @@ namespace rbtorch::layers {
 namespace F = torch::nn::functional;
 
 // torch::nn::functions::CrossMapLRN2d::forward and ::backward are not exported by libtorch_cpu.so:
-// copied from torch/csrc/api/src/nn/modules/_functions.cpp of LibTorch v2.8.0 (BSD-3-Clause).
+// copied from torch/csrc/api/src/nn/modules/_functions.cpp of LibTorch v2.15.0 (BSD-3-Clause).
 using torch::autograd::Variable;
 using torch::autograd::AutogradContext;
 using torch::nn::CrossMapLRN2dOptions;
@@ -230,9 +232,9 @@ torch::autograd::variable_list CrossMapLRN2dFunction::backward(
   double cache_ratio_value = 2 * ctx->saved_data["alpha"].toDouble() *
       ctx->saved_data["beta"].toDouble() /
       static_cast<double>(ctx->saved_data["size"].toInt());
-  int64_t inversePrePad = static_cast<int64_t>(
-      ctx->saved_data["size"].toInt() -
-      (ctx->saved_data["size"].toInt() - 1) / 2);
+  int64_t inversePrePad =
+      (ctx->saved_data["size"].toInt() -
+       (ctx->saved_data["size"].toInt() - 1) / 2);
 
   grad_input.resize_as_(input);
   torch::pow_out(

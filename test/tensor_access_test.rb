@@ -44,7 +44,6 @@ class TensorAccessTest < Minitest::Test
     x = T.zeros([])
     assert_equal(-1, x.get_device)
     assert x.is_same(x.cpu)
-    refute x.has_names
     refute x.is_alias_of(T.zeros([]))
     assert_raises(TypeError) { x.is_same(1) }
   end

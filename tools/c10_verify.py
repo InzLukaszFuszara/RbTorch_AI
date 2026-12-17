@@ -1,4 +1,4 @@
-"""Compare c10 functions over whole enum domains with LibTorch 2.8.0 (stage 1.3).
+"""Compare c10 functions over whole enum domains with the pinned LibTorch (stage 1.3).
 
 Each spec names a declaration (cpp name and inventory type), the domain of its arguments,
 the C++ expression and the Ruby expression. The script writes:
@@ -10,12 +10,14 @@ Run the program once and keep its output in audit/c10-verify-reference.tsv; test
 calls Ruby with every input and compares. tools/verification_evidence.py marks the IDs as reference.
 
     python3 -B tools/c10_verify.py /tmp/c10_verify.cpp
-    c++ -std=c++17 -I"$LIBTORCH/include" /tmp/c10_verify.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \\
+    c++ -std=c++20 -I"$LIBTORCH/include" /tmp/c10_verify.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \\
       -ltorch_cpu -lc10 -o /tmp/c10_verify && /tmp/c10_verify > audit/c10-verify-reference.tsv
 """
 import csv
 import sys
 from pathlib import Path
+
+import libtorch
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
@@ -153,7 +155,7 @@ PRELUDE = r'''#include <c10/core/Backend.h>
 using namespace c10;
 
 // Ruby names of c10 functions: torch names (getDtypeNames), nil for ScalarType::Undefined.
-std::string dtype_name(ScalarType t) { return t == ScalarType::Undefined ? "nil" : getDtypeNames(t).first; }
+std::string dtype_name(ScalarType t) { return t == ScalarType::Undefined ? "nil" : std::string(getDtypeNames(t).first); }
 std::string show(bool v) { return v ? "true" : "false"; }
 std::string show(const std::string& v) { return v; }
 std::string show(const char* v) { return v; }
@@ -221,9 +223,12 @@ def cases(entries):
 
 def main():
     known = ids()
+    gone = libtorch.removed()  # declarations of a newer pinned LibTorch no longer has
     entries = []
     for spec in SPECS:
         key = (spec[0], spec[1])
+        if key in gone:
+            continue
         if key not in known:
             raise KeyError(f"No inventory ID for {key}")
         entries.append((known[key], spec))

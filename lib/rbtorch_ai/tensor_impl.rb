@@ -29,11 +29,6 @@ module RbTorchAI
       # Odpowiednik c10::TensorImpl::dtype_initialized.
 
       ##
-      # :method: has_named_tensor_meta
-      #
-      # Odpowiednik c10::TensorImpl::has_named_tensor_meta.
-
-      ##
       # :method: has_storage
       #
       # Odpowiednik c10::TensorImpl::has_storage.

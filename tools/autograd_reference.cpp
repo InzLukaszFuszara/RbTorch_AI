@@ -2,7 +2,7 @@
 // Each line holds a case name and the value in Ruby inspect notation; errors are given as
 // [:error, "first line of the message"]. The output is kept in audit/autograd-reference.tsv.
 //
-// Build: c++ -std=c++17 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
+// Build: c++ -std=c++20 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
 //   tools/autograd_reference.cpp -L$LIBTORCH/lib -Wl,-rpath,$LIBTORCH/lib -ltorch_cpu -lc10 \
 //   -o /tmp/autograd_reference && /tmp/autograd_reference > audit/autograd-reference.tsv
 #include <ATen/ATen.h>
@@ -435,7 +435,7 @@ int main() {
     add("graph_release", [] {
         auto x = leaf({1, 2});
         auto y = (x.exp() * x).sum();
-        std::weak_ptr<Node> node = y.grad_fn();
+        c10::weak_intrusive_ptr<Node> node(y.grad_fn());  // LibTorch 2.15: intrusive_ptr
         auto mul = y.grad_fn()->next_edge(0).function;
         mul->release_variables();
         auto error = guarded([&] { backward({y}); return nil(); });

@@ -13,8 +13,8 @@ class AtenSimpleTest < Minitest::Test
 
   def test_manifest
     entries = rows('aten-implemented-5')
-    assert_equal 234, entries.size
-    assert_equal({ 'native' => 233, 'adapter' => 1 }, entries.map { |row| row[4] }.tally)
+    assert_equal 215, entries.size
+    assert_equal({ 'native' => 214, 'adapter' => 1 }, entries.map { |row| row[4] }.tally)
     earlier = ['', '-2', '-3', '-4'].flat_map { |suffix| rows("aten-implemented#{suffix}").map(&:first) }
     assert_empty earlier & entries.map(&:first)
   end

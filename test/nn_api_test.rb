@@ -15,7 +15,7 @@ class NnApiTest < Minitest::Test
   def test_manifest_covers_stage
     rows = table('nn-implemented.tsv')
     assert_equal stage_ids, rows.map(&:first).sort
-    assert_equal({ 'native' => 2432, 'adapter' => 107 }, rows.map { |row| row[5] }.tally)
+    assert_equal({ 'native' => 2421, 'adapter' => 107 }, rows.map { |row| row[5] }.tally)
     assert_empty table('nn-open.tsv')
   end
 
@@ -55,7 +55,7 @@ class NnApiTest < Minitest::Test
 
   def stage_ids
     rows = File.foreach(File.join(AUDIT, 'scope.tsv'), encoding: 'UTF-8').map { |line| line.split("\t") }
-    rows.select { |row| row[3] == '1.6' }.map(&:first).sort
+    rows.select { |row| row[3] == '1.6' && row[1] != 'removed' }.map(&:first).sort
   end
 
   def table(name)

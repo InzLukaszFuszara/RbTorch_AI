@@ -13,7 +13,7 @@ c10::ScalarType dtype_arg(VALUE);
 VALUE dtype_name(c10::ScalarType);
 c10::Layout layout_arg(VALUE);
 VALUE layout_name(c10::Layout);
-VALUE sym(const std::string&);
+VALUE sym(std::string_view);
 std::vector<int64_t> values(VALUE,bool);
 }
 namespace dispatching {

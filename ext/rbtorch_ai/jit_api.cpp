@@ -1160,7 +1160,7 @@ void define_unit() {
     JDEF(base, "get_class_type", 0, 0, return wrap_type(SelfH::get(self)->getClassType()););
     JDEF(base, "make_sugared", 1, 1, return wrap_sugared(SelfH::get(self)->makeSugared(value(argv[0]))););
     JDEF(base, "close", 0, 0, return SelfH::close(self););
-    JSDEF(rb_path2class("RbTorchAI::Jit"), "check_has_valid_set_get_state", 1, 1, return flag(tj::checkHasValidSetGetState(class_type(argv[0]))););
+    JSDEF(rb_path2class("RbTorchAI::Jit"), "check_has_valid_set_get_state", 1, 1, return flag(tj::checkHasValidSetGetState(*class_type(argv[0]))););
     JSDEF(rb_path2class("RbTorchAI::Jit"), "ensure_c10_registerer_defined", 0, 0, tj::ensure_c10_registerer_defined(); return Qnil;);
 }
 }  // namespace

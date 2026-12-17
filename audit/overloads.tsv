@@ -1282,7 +1282,6 @@ at::alias	at::Tensor (const at::Tensor &)	ATen/ops/alias.h	27	aten::alias		RbTor
 at::alias_copy	at::Tensor (const at::Tensor &)	ATen/ops/alias_copy.h	27	aten::alias_copy		RbTorchAI.alias_copy
 at::alias_copy_out	at::Tensor &(at::Tensor &, const at::Tensor &)	ATen/ops/alias_copy.h	32	aten::alias_copy	out	RbTorchAI.alias_copy_out
 at::alias_copy_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	ATen/ops/alias_copy.h	36	aten::alias_copy	out	RbTorchAI.alias_copy_outf
-at::align_tensors	::std::vector<at::Tensor> (at::TensorList)	ATen/ops/align_tensors.h	27	aten::align_tensors		RbTorchAI.align_tensors
 at::all	at::Tensor (const at::Tensor &)	ATen/ops/all.h	69	aten::all		RbTorchAI.all
 at::all	at::Tensor (const at::Tensor &, at::Dimname, bool)	ATen/ops/all.h	55	aten::all	dimname	RbTorchAI.all
 at::all	at::Tensor (const at::Tensor &, at::OptionalIntArrayRef, bool)	ATen/ops/all.h	32	aten::all	dims	RbTorchAI.all
@@ -1598,12 +1597,9 @@ at::channel_shuffle_outf	at::Tensor &(const at::Tensor &, int64_t, at::Tensor &)
 at::channel_shuffle_symint	at::Tensor (const at::Tensor &, c10::SymInt)	ATen/ops/channel_shuffle.h	38	aten::channel_shuffle		RbTorchAI.channel_shuffle_symint
 at::channel_shuffle_symint_out	at::Tensor &(at::Tensor &, const at::Tensor &, c10::SymInt)	ATen/ops/channel_shuffle.h	71	aten::channel_shuffle	out	RbTorchAI.channel_shuffle_symint_out
 at::channel_shuffle_symint_outf	at::Tensor &(const at::Tensor &, c10::SymInt, at::Tensor &)	ATen/ops/channel_shuffle.h	82	aten::channel_shuffle	out	RbTorchAI.channel_shuffle_symint_outf
-at::cholesky	at::Tensor (const at::Tensor &, bool)	ATen/ops/cholesky.h	36	aten::cholesky		RbTorchAI.cholesky
 at::cholesky_inverse	at::Tensor (const at::Tensor &, bool)	ATen/ops/cholesky_inverse.h	27	aten::cholesky_inverse		RbTorchAI.cholesky_inverse
 at::cholesky_inverse_out	at::Tensor &(at::Tensor &, const at::Tensor &, bool)	ATen/ops/cholesky_inverse.h	32	aten::cholesky_inverse	out	RbTorchAI.cholesky_inverse_out
 at::cholesky_inverse_outf	at::Tensor &(const at::Tensor &, bool, at::Tensor &)	ATen/ops/cholesky_inverse.h	36	aten::cholesky_inverse	out	RbTorchAI.cholesky_inverse_outf
-at::cholesky_out	at::Tensor &(at::Tensor &, const at::Tensor &, bool)	ATen/ops/cholesky.h	27	aten::cholesky	out	RbTorchAI.cholesky_out
-at::cholesky_outf	at::Tensor &(const at::Tensor &, bool, at::Tensor &)	ATen/ops/cholesky.h	31	aten::cholesky	out	RbTorchAI.cholesky_outf
 at::cholesky_solve	at::Tensor (const at::Tensor &, const at::Tensor &, bool)	ATen/ops/cholesky_solve.h	36	aten::cholesky_solve		RbTorchAI.cholesky_solve
 at::cholesky_solve_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Tensor &, bool)	ATen/ops/cholesky_solve.h	27	aten::cholesky_solve	out	RbTorchAI.cholesky_solve_out
 at::cholesky_solve_outf	at::Tensor &(const at::Tensor &, const at::Tensor &, bool, at::Tensor &)	ATen/ops/cholesky_solve.h	31	aten::cholesky_solve	out	RbTorchAI.cholesky_solve_outf
@@ -3470,9 +3466,6 @@ at::q_per_channel_zero_points_out	at::Tensor &(at::Tensor &, const at::Tensor &)
 at::q_per_channel_zero_points_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	ATen/ops/q_per_channel_zero_points.h	36	aten::q_per_channel_zero_points	out	RbTorchAI.q_per_channel_zero_points_outf
 at::q_scale	double (const at::Tensor &)	ATen/ops/q_scale.h	27	aten::q_scale		RbTorchAI.q_scale
 at::q_zero_point	int64_t (const at::Tensor &)	ATen/ops/q_zero_point.h	27	aten::q_zero_point		RbTorchAI.q_zero_point
-at::qr	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, bool)	ATen/ops/qr.h	36	aten::qr		RbTorchAI.qr
-at::qr_out	::std::tuple<at::Tensor &, at::Tensor &> (at::Tensor &, at::Tensor &, const at::Tensor &, bool)	ATen/ops/qr.h	27	aten::qr	Q	RbTorchAI.qr_out
-at::qr_outf	::std::tuple<at::Tensor &, at::Tensor &> (const at::Tensor &, bool, at::Tensor &, at::Tensor &)	ATen/ops/qr.h	31	aten::qr	Q	RbTorchAI.qr_outf
 at::quantile	at::Tensor (const at::Tensor &, const at::Tensor &, ::std::optional<int64_t>, bool, c10::string_view)	ATen/ops/quantile.h	27	aten::quantile		RbTorchAI.quantile
 at::quantile	at::Tensor (const at::Tensor &, double, ::std::optional<int64_t>, bool, c10::string_view)	ATen/ops/quantile.h	41	aten::quantile	scalar	RbTorchAI.quantile
 at::quantile_out	at::Tensor &(at::Tensor &, const at::Tensor &, const at::Tensor &, ::std::optional<int64_t>, bool, c10::string_view)	ATen/ops/quantile.h	32	aten::quantile	out	RbTorchAI.quantile_out

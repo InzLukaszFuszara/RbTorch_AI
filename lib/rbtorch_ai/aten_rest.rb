@@ -624,30 +624,6 @@ module RbTorchAI
   end
 
   # Ostatnie deklaracje ATen 1.4 (metody instancji).
-  class Dimname
-    ##
-    # :method: !=
-    #
-    #   at::operator!=: bool (const Dimname &, const Dimname &)
-    #
-    # native: operator
-
-    ##
-    # :method: ==
-    #
-    #   at::operator==: bool (const Dimname &, const Dimname &)
-    #
-    # native: operator
-
-    ##
-    # :method: to_s
-    #
-    #   at::operator<<: std::ostream &(std::ostream &, const Dimname &)
-    #
-    # native: operator<< as text
-  end
-
-  # Ostatnie deklaracje ATen 1.4 (metody instancji).
   class DisableRecordFunctionGuard
     ##
     # :method: close
@@ -982,16 +958,6 @@ module RbTorchAI
   end
 
   # Ostatnie deklaracje ATen 1.4 (metody instancji).
-  class NoNamesGuard
-    ##
-    # :method: close
-    #
-    #   at::NoNamesGuard::~NoNamesGuard: void ()
-    #
-    # native: destructor
-  end
-
-  # Ostatnie deklaracje ATen 1.4 (metody instancji).
   class NoTF32Guard
     ##
     # :method: close
@@ -1079,18 +1045,6 @@ module RbTorchAI
 
   # Ostatnie deklaracje ATen 1.4 (metody instancji).
   class RecordFunction
-    ##
-    # :method: before
-    #
-    #   at::RecordFunction::before: void (F, c10::ArrayRef<const c10::IValue>, const std::unordered_map<std::string, IValue> *, int64_t)
-    #   at::RecordFunction::before: void (F, c10::ArrayRef<const c10::IValue>, int64_t)
-    #   at::RecordFunction::before: void (F, const std::unordered_map<std::string, IValue> *, int64_t)
-    #   at::RecordFunction::before: void (F, const std::vector<IValue> *, const std::unordered_map<std::string, IValue> *, int64_t)
-    #   at::RecordFunction::before: void (F, const std::vector<IValue> *, int64_t)
-    #   at::RecordFunction::before: void (schema_ref_t, int64_t)
-    #
-    # native: F as String/Symbol or OperatorHandle; inputs kept by RecordFunction::Inputs
-
     ##
     # :method: close
     #

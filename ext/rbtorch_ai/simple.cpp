@@ -12,9 +12,9 @@
 #include <ATen/TensorIterator.h>
 #include <ATen/core/DeprecatedTypeProperties.h>
 #include <ATen/MemoryOverlap.h>
+#include <ATen/WrapDimUtilsMulti.h>
 #include <ATen/SDPBackend.h>
 #include <ATen/record_function.h>
-#include <ATen/NamedTensorUtils.h>
 #include <array>
 #include <bitset>
 #include <unordered_map>
@@ -328,21 +328,6 @@ struct StorageTh {
     explicit StorageTh(VALUE v) : value(In<c10::Storage>(v).get().unsafeGetStorageImpl()) {}
     void* get() const { return value; }
 };
-// Dimnames are given as String, Symbol or RbTorchAI::Dimname.
-template <>
-struct In<at::Dimname> {
-    at::Dimname value = at::Dimname::wildcard();
-    explicit In(VALUE v) {
-        if (!NIL_P(object_class<at::Dimname>) && rb_obj_is_kind_of(v, object_class<at::Dimname>)) {
-            value = object<at::Dimname>(v);
-            return;
-        }
-        if (!RB_TYPE_P(v, T_STRING) && !SYMBOL_P(v)) throw Mismatch{};
-        auto name = string_arg(SYMBOL_P(v) ? rb_sym2str(v) : v);
-        value = name == "*" ? at::Dimname::wildcard() : at::Dimname::fromSymbol(c10::Symbol::dimname(name));
-    }
-    at::Dimname get() const { return value; }
-};
 
 // Enumerations without ToString use lower-case symbols with C++ order.
 template <class E>
@@ -387,18 +372,6 @@ struct Names<at::RecordScope> {
     static constexpr std::array<const char*, 10> names{
         "function", "backward_function", "torchscript_function", "kernel_function_dtype", "custom_class",
         "build_feature", "lite_interpreter", "user_scope", "static_runtime_op", "static_runtime_model"};
-};
-template <>
-struct Names<at::NamedTensorMeta::HAS_NON_WILDCARD> {
-    static constexpr bool known = true;
-    static constexpr int first = 0;
-    static constexpr std::array<const char*, 1> names{"has_non_wildcard"};
-};
-template <>
-struct Names<at::NameType> {
-    static constexpr bool known = true;
-    static constexpr int first = 0;
-    static constexpr std::array<const char*, 2> names{"basic", "wildcard"};
 };
 template <class E>
 struct Enum {
@@ -638,7 +611,6 @@ struct Out {
     VALUE operator()(at::BFloat16 value) const { return DBL2NUM(static_cast<float>(value)); }
     template <class T>
     VALUE operator()(c10::complex<T> value) const { return unpack(c10::IValue(c10::complex<double>(value))); }
-    VALUE operator()(const at::Dimname& value) const;
     VALUE operator()(c10::TensorImpl* value) const { return wrap_impl(value); }
     VALUE operator()(const ImplHandle& value) const { return wrap_impl(value.get()); }
     VALUE operator()(const c10::intrusive_ptr<c10::TensorImpl>& value) const { return wrap_impl(value.get()); }
@@ -710,7 +682,6 @@ struct Out {
     VALUE operator()(const c10::SmallVector<T, N>& value) const { return (*this)(c10::ArrayRef<T>(value)); }
 };
 
-VALUE Out::operator()(const at::Dimname& value) const { return wrap_owned(value); }
 
 // A borrowed or owned at::Context.
 struct ContextRef {
@@ -733,47 +704,9 @@ VALUE context_new(VALUE klass) {
     });
 }
 
-// Declarations without exported symbols in libtorch_cpu.so 2.8.0, following the LibTorch 2.8.0 sources
-// (NamedTensor.cpp, NamedTensorUtils.cpp, MemoryOverlap.cpp, TensorIterator.cpp).
+// Declarations without exported symbols in libtorch_cpu.so, following the LibTorch sources
+// (MemoryOverlap.cpp, TensorIterator.cpp; named tensor helpers removed with LibTorch 2.15).
 namespace reimpl {
-at::DimnameList default_names(size_t len) {
-    static std::vector<at::Dimname> all_unnamed(at::kMaxNamedTensorDim, at::Dimname::wildcard());
-    TORCH_INTERNAL_ASSERT(len <= at::kMaxNamedTensorDim, "Only tensors with up to ", at::kMaxNamedTensorDim,
-                          " are supported.");
-    return at::DimnameList(&all_unnamed.front(), len);
-}
-void check_names_valid_for(size_t tensor_dim, at::DimnameList names) {
-    TORCH_CHECK(tensor_dim <= at::kMaxNamedTensorDim, "Named tensors only support up to ", at::kMaxNamedTensorDim,
-                " dims: Attempted to create a tensor with dim ", tensor_dim, " with names ", names);
-    TORCH_CHECK(tensor_dim == names.size(), "Number of names (", names.size(), ") and number of dimensions in tensor (",
-                tensor_dim, ") do not match. Attempted to create a tensor with names ", names);
-    for (auto it = names.begin(); it != names.end(); ++it) {
-        if (it->isWildcard()) continue;
-        TORCH_CHECK(std::find(it + 1, names.end(), *it) == names.end(),
-                    "Cannot construct a tensor with duplicate names. Got names: ", names, ".");
-    }
-}
-void check_names_valid_for(const at::TensorBase& tensor, at::DimnameList names) {
-    reimpl::check_names_valid_for(static_cast<size_t>(tensor.dim()), names);
-}
-std::vector<at::Dimname> compute_diagonal_outnames(const at::Tensor& tensor, int64_t dim1, int64_t dim2) {
-    if (!tensor.has_names()) return {};
-    std::vector<at::Dimname> outnames;
-    auto tensor_names = tensor.names();
-    for (const auto d : c10::irange(tensor.dim())) {
-        if (d == dim1 || d == dim2) continue;
-        outnames.push_back(tensor_names[d]);
-    }
-    outnames.push_back(at::Dimname::wildcard());
-    return outnames;
-}
-const at::Tensor& propagate_names_if_present_and_nonempty(const at::Tensor& result,
-                                                           std::optional<at::DimnameList> maybe_names,
-                                                           bool validate_names = true) {
-    auto names = maybe_names.value_or(at::ArrayRef<at::Dimname>{});
-    at::namedinference::propagate_names_if_nonempty(result.unsafeGetTensorImpl(), names, validate_names);
-    return result;
-}
 void assert_no_partial_overlap(c10::TensorImpl* a, c10::TensorImpl* b) {
     TORCH_CHECK(at::get_overlap_status(a, b) != at::MemOverlapStatus::Partial,
                 "unsupported operation: some elements of the input tensor and the written-to tensor refer to a single "
@@ -822,9 +755,6 @@ void before(at::RecordFunction& record, std::string name, int64_t sequence_nr = 
 }
 at::Generator unsafeReleaseGeneratorImpl(at::Generator& generator) {
     return at::Generator(c10::intrusive_ptr<c10::GeneratorImpl>::reclaim(generator.unsafeReleaseGeneratorImpl()));
-}
-std::unique_ptr<at::NamedTensorMeta> clone(const at::NamedTensorMeta& meta) {
-    return std::unique_ptr<at::NamedTensorMeta>(static_cast<at::NamedTensorMeta*>(meta.clone().release()));
 }
 // The released reference is adopted by the returned handle instead of being copied.
 ImplHandle unsafeReleaseTensorImpl(at::Tensor& tensor) {

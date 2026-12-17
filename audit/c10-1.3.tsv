@@ -566,7 +566,6 @@ c10::BoxedKernel::isFallthrough	RbTorchAI::C10::BoxedKernel#is_fallthrough
 c10::BoxedKernel::isValid	RbTorchAI::C10::BoxedKernel#is_valid
 c10::BoxedKernel::makeAmbiguousAutogradOther	RbTorchAI::C10::BoxedKernel.make_ambiguous_autograd_other
 c10::BoxedKernel::makeFallthrough	RbTorchAI::C10::BoxedKernel.make_fallthrough
-c10::BoxedKernel::makeNamedNotSupported	RbTorchAI::C10::BoxedKernel.make_named_not_supported
 c10::DataPtr::DataPtr	RbTorchAI::C10::DataPtr.new
 c10::DataPtr::cast_context	RbTorchAI::C10::DataPtr#cast_context
 c10::DataPtr::clear	RbTorchAI::C10::DataPtr#clear
@@ -667,7 +666,6 @@ c10::KernelFunction::isValidUnboxed	RbTorchAI::C10::KernelFunction#is_valid_unbo
 c10::KernelFunction::makeAmbiguousAutogradOther	RbTorchAI::C10::KernelFunction.make_ambiguous_autograd_other
 c10::KernelFunction::makeFallthrough	RbTorchAI::C10::KernelFunction.make_fallthrough
 c10::KernelFunction::makeFromBoxedKernel	RbTorchAI::C10::KernelFunction.make_from_boxed_kernel
-c10::KernelFunction::makeNamedNotSupported	RbTorchAI::C10::KernelFunction.make_named_not_supported
 c10::KeyStrRepr	RbTorchAI::C10.key_str_repr
 c10::List::List<T>	RbTorchAI::C10::List.new
 c10::List::begin	RbTorchAI::C10::List#begin
@@ -778,7 +776,6 @@ c10::TensorImpl::mutable_data	RbTorchAI::C10::TensorImpl#mutable_float_data
 c10::TensorImpl::mutable_data_dtype_initialized	RbTorchAI::C10::TensorImpl#mutable_data_dtype_initialized
 c10::TensorImpl::mutable_data_ptr_impl	RbTorchAI::C10::TensorImpl#mutable_data_ptr_impl
 c10::TensorImpl::mutable_grad	RbTorchAI::C10::TensorImpl#mutable_grad
-c10::TensorImpl::named_tensor_meta	RbTorchAI::C10::TensorImpl#named_tensor_meta
 c10::TensorImpl::pyobj_slot	RbTorchAI::C10::TensorImpl#pyobj_slot
 c10::TensorImpl::raw_mutable_data	RbTorchAI::C10::TensorImpl#raw_mutable_data
 c10::TensorImpl::remove_autograd_key	RbTorchAI::C10::TensorImpl#remove_autograd_key
@@ -886,7 +883,6 @@ c10::isSparse	RbTorchAI::C10.is_sparse
 c10::isSparseCsr	RbTorchAI::C10.is_sparse_csr
 c10::is_channels_last_strides_2d_s4	RbTorchAI::C10.is_channels_last_strides_2d_s4
 c10::is_channels_last_strides_3d_s5	RbTorchAI::C10.is_channels_last_strides_3d_s5
-c10::is_negative	RbTorchAI::C10.unsigned_negative
 c10::ivalue::TupleTypeFactory::create	RbTorchAI::C10::TypeFactoryBase.create_tuple
 c10::ivalue::TupleTypeFactory::fallback	RbTorchAI::C10::TypeFactoryBase.fallback
 c10::layout_from_backend	RbTorchAI::C10.layout_from_backend
@@ -915,7 +911,6 @@ c10::set_default_dtype	RbTorchAI::C10.set_default_dtype
 c10::sha1::reset	RbTorchAI::C10::Sha1#reset
 c10::sha1::sha1	RbTorchAI::C10::Sha1.new
 c10::sha1::str	RbTorchAI::C10::Sha1#str
-c10::signum	RbTorchAI::C10.unsigned_signum
 c10::str	RbTorchAI::C10.str
 c10::toBackendComponent	RbTorchAI::C10.device_backend_component
 c10::toRuntimePerBackendFunctionalityKey	RbTorchAI::C10.to_runtime_per_backend_functionality_key
@@ -1029,7 +1024,6 @@ c10::IValue::toAwait	RbTorchAI::C10::IValue#take_await
 c10::IValue::toBlob	RbTorchAI::C10::IValue#to_blob
 c10::IValue::toCapsule	RbTorchAI::C10::IValue#to_capsule
 c10::IValue::toCustomClass	RbTorchAI::C10::IValue#to_custom_class
-c10::IValue::toDimname	RbTorchAI::C10::IValue#to_dimname
 c10::IValue::toFuture	RbTorchAI::C10::IValue#take_future
 c10::IValue::toModule	RbTorchAI::C10::IValue#to_module
 c10::IValue::toPyObject	RbTorchAI::C10::IValue#to_py_object
@@ -1060,9 +1054,6 @@ c10::MemoryReportingInfoBase::reportOutOfMemory	RbTorchAI::C10::MemoryReportingI
 c10::MessageLogger::MessageLogger	RbTorchAI::C10::MessageLogger.new
 c10::MessageLogger::stream	RbTorchAI::C10::MessageLogger#stream
 c10::MessageLogger::~MessageLogger	RbTorchAI::C10::MessageLogger#close
-c10::NamedTensorMetaInterface::clone	RbTorchAI::C10::NamedTensorMetaInterface#clone
-c10::NamedTensorMetaInterface::slow_dim	RbTorchAI::C10::NamedTensorMetaInterface#slow_dim
-c10::NamedTensorMetaInterface::~NamedTensorMetaInterface	RbTorchAI::C10::NamedTensorMetaInterface#close
 c10::NamedType::name	RbTorchAI::C10::Type#qualified_type_name
 c10::Object::compilation_unit	RbTorchAI::C10::ObjectValue#compilation_unit
 c10::Object::deepcopy	RbTorchAI::C10::ObjectValue#deepcopy
@@ -1158,7 +1149,6 @@ c10::TensorImpl::set_backend_meta	RbTorchAI::C10::TensorImpl#set_backend_meta
 c10::TensorImpl::set_custom_device	RbTorchAI::C10::TensorImpl#set_custom_device
 c10::TensorImpl::set_custom_layout	RbTorchAI::C10::TensorImpl#set_custom_layout
 c10::TensorImpl::set_custom_sizes_strides	RbTorchAI::C10::TensorImpl#set_custom_sizes_strides
-c10::TensorImpl::set_named_tensor_meta	RbTorchAI::C10::TensorImpl#set_named_tensor_meta
 c10::TensorImpl::set_python_custom_device	RbTorchAI::C10::TensorImpl#set_python_custom_device
 c10::TensorImpl::set_python_custom_layout	RbTorchAI::C10::TensorImpl#set_python_custom_layout
 c10::TensorImpl::set_python_custom_sizes_strides	RbTorchAI::C10::TensorImpl#set_python_custom_sizes_strides
@@ -1245,7 +1235,6 @@ c10::tryEvalTypeVariables	RbTorchAI::C10.try_eval_type_variables
 c10::util::get_fully_qualified_type_name	RbTorchAI::C10.get_fully_qualified_type_name
 c10::util::get_type_index	RbTorchAI::C10.get_type_index
 c10::util::type_index::type_index	RbTorchAI::C10::TypeIndex.new
-c10::utils::bitset::~bitset	RbTorchAI::C10::Bitset#close
 c10::utils::set_env	RbTorchAI::C10.set_env
 c10::warnDeprecatedDataPtr	RbTorchAI::C10.warn_deprecated_data_ptr
 c10::weak_intrusive_ptr::_unsafe_get_target	RbTorchAI::C10::WeakIntrusivePtr#_unsafe_get_target
@@ -1261,7 +1250,6 @@ c10::InefficientStdFunctionContext::InefficientStdFunctionContext	RbTorchAI::C10
 c10::InefficientStdFunctionContext::makeDataPtr	RbTorchAI::C10::InefficientStdFunctionContext.make_data_ptr
 c10::InefficientStdFunctionContext::operator=	RbTorchAI::C10::InefficientStdFunctionContext#assign
 c10::InefficientStdFunctionContext::~InefficientStdFunctionContext	RbTorchAI::C10::InefficientStdFunctionContext#close
-c10::LogMessageFatal	RbTorchAI::C10.log_message_fatal
 c10::NamedType::NamedType	RbTorchAI::C10::NamedType.new
 c10::OpRegistrationListener::onOperatorDeregistered	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered
 c10::OpRegistrationListener::onOperatorRegistered	RbTorchAI::C10::OpRegistrationListener#on_operator_registered
@@ -1280,5 +1268,4 @@ c10::ambiguous_autogradother_kernel	RbTorchAI::C10.ambiguous_autogradother_kerne
 c10::domain_prefix	RbTorchAI::C10.domain_prefix
 c10::fallthrough_kernel	RbTorchAI::C10.fallthrough_kernel
 c10::intrusive_ptr::unsafe_adapt_non_heap_allocated	RbTorchAI::C10::IntrusivePtr.unsafe_adapt_non_heap_allocated
-c10::named_not_supported_kernel	RbTorchAI::C10.named_not_supported_kernel
 c10::standardizeVectorForUnion	RbTorchAI::C10.standardize_vector_for_union

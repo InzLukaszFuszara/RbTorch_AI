@@ -66,7 +66,7 @@ if __name__ == "__main__":
     directory = Path(sys.argv[1]).resolve()
     directory.mkdir(exist_ok=True, parents=True)
     generate(directory)
-    subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17",
+    subprocess.run([os.environ.get("CXX", "c++"), f"-std={libtorch.cxx_standard()}",
                     f"-I{root}/include", f"-I{root}/include/torch/csrc/api/include",
                     str(directory / "reference.cpp"), f"-L{root}/lib", f"-Wl,-rpath,{root}/lib",
                     "-ltorch", "-ltorch_cpu", "-lc10", "-o", str(directory / "reference")], check=True)

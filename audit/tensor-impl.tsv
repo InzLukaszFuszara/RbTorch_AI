@@ -29,7 +29,6 @@ e346f472fb08930b9d50	c10::DispatchKeySet::raw_repr	RbTorchAI::C10::DispatchKeySe
 b7b6cc3cffd31eadd23b	c10::TensorImpl::dim	RbTorchAI::C10::TensorImpl#dim
 a6cc48b9b475861af3fc	c10::TensorImpl::dtype_initialized	RbTorchAI::C10::TensorImpl#dtype_initialized
 525f4cbad5ec34f8dd28	c10::TensorImpl::get_device	RbTorchAI::C10::TensorImpl#get_device
-4af65b81b81e5270b598	c10::TensorImpl::has_named_tensor_meta	RbTorchAI::C10::TensorImpl#has_named_tensor_meta
 90bc5e833e6c37e1a3d1	c10::TensorImpl::has_storage	RbTorchAI::C10::TensorImpl#has_storage
 18663209ed6cb401f775	c10::TensorImpl::has_symbolic_sizes_strides	RbTorchAI::C10::TensorImpl#has_symbolic_sizes_strides
 d3af6a579c7eb3ed80be	c10::TensorImpl::is_conj	RbTorchAI::C10::TensorImpl#is_conj

@@ -14,6 +14,7 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
+import libtorch
 from aten_ops import ROOT, rows
 from aten_ops_reference import signature, split
 
@@ -25,12 +26,10 @@ OWNERS = {
     "at::TensorBase": (1, "RbTorchAI::Tensor", "tensor"),
     "at::Context": (2, "RbTorchAI::Context", "context"),
     "at::accelerator": (4, "RbTorchAI::Accelerator", "module"),
-    "at::namedinference": (5, "RbTorchAI::Namedinference", "module"),
     "at::internal": (6, "RbTorchAI::Internal", "module"),
     "at::sequence_number": (7, "RbTorchAI::SequenceNumber", "module"),
     "at::indexing": (8, "RbTorchAI::Indexing", "module"),
     "at::SavedTensorDefaultHooks": (9, "RbTorchAI::SavedTensorDefaultHooks", "static"),
-    "at::NamesMode": (10, "RbTorchAI::NamesMode", "static"),
 }
 # at:: functions whose Ruby name is taken by torch:: with other semantics
 # (at::tensor(double) returns a 1-D tensor, torch::tensor a 0-D one).
@@ -87,6 +86,10 @@ LATER_OBJECTS = [
 ]
 for number, (cpp, path) in enumerate(LATER_OBJECTS):
     OBJECTS[cpp] = (cpp, path, 25 + 2 * number)
+# Named tensors were removed in LibTorch 2.15 (2.2): the classes keep their slots and are not defined.
+for cpp in ("at::Dimname", "at::NamedTensorMeta", "at::namedinference::TensorName", "at::namedinference::TensorNames",
+            "at::NoNamesGuard"):
+    del OBJECTS[cpp]
 GUARDS = {cpp for cpp, _ in LATER_OBJECTS if cpp.endswith(("Guard", "Mode")) or cpp.startswith("at::AutoDispatch")}
 # Owners whose Ruby objects come from earlier stages: C++ owner -> (Ruby class, receiver expression, slot).
 EXTERNAL = {
@@ -245,9 +248,7 @@ EXISTING = {"RbTorchAI::Generator#graphsafe_get_state", "RbTorchAI::Generator#gr
 RENAMES = {}
 # Absent from the exports of libtorch_cpu.so 2.8.0: wrappers call reimpl:: in simple.cpp, written after the
 # LibTorch sources. Check with nm -D --undefined-only native.so after adding declarations.
-NOT_EXPORTED = {"at::default_names", "at::namedinference::compute_diagonal_outnames",
-                "at::namedinference::propagate_names_if_present_and_nonempty", "at::check_names_valid_for",
-                "at::TensorIteratorBase::apply_perm_and_mul"}
+NOT_EXPORTED = {"at::TensorIteratorBase::apply_perm_and_mul"}
 # Raw-pointer parameters and results whose ownership the wrapper settles; reimpl:: in simple.cpp.
 POINTERS = {"at::unsafeTensorFromTH": "takes a Ruby tensor as th_pointer; retain=false hands over a new reference",
             "at::DeprecatedTypeProperties::unsafeTensorFromTH":
@@ -301,7 +302,7 @@ def declaration(header, line):
 
 def candidates():
     """IDs without an earlier Ruby candidate and outside batches 1-4."""
-    done = {r["id"] for name in EARLIER for r in rows(name)}
+    done = {r["id"] for name in EARLIER for r in rows(name)} | libtorch.removed(("removed", "changed"))
     for info in rows("scope.tsv"):
         if info["stage"] != "1.4" or info["status"] != "public" or info["ruby_candidate"] != "-" \
                 or info["id"] in done:
@@ -440,10 +441,10 @@ OWNER_SETUP = """    VALUE context = rb_define_class_under(mod, "Context", rb_cO
     rb_define_singleton_method(context, "new", RUBY_METHOD_FUNC(context_new), 0);
     VALUE owners[128] = {
         mod, tensor_class, context, context,
-        rb_define_module_under(mod, "Accelerator"), rb_define_module_under(mod, "Namedinference"),
+        rb_define_module_under(mod, "Accelerator"), Qnil,
         rb_define_module_under(mod, "Internal"), rb_define_module_under(mod, "SequenceNumber"),
         rb_define_module_under(mod, "Indexing"), rb_define_module_under(mod, "SavedTensorDefaultHooks"),
-        rb_define_module_under(mod, "NamesMode"), tensor_class, rb_define_module_under(mod, "ATen")};
+        Qnil, tensor_class, rb_define_module_under(mod, "ATen")};
 """
 
 
@@ -460,8 +461,6 @@ def owner_setup():
     lines[-1] = lines[-1].rstrip(",") + "};"
     lines += ["    object_class<const at::OperandInfo> = object_class<at::OperandInfo>;",
               "    object_class<const at::indexing::Slice> = object_class<at::indexing::Slice>;",
-              "    object_class<const at::namedinference::TensorName> = object_class<at::namedinference::TensorName>;",
-              "    object_class<const at::NamedTensorMeta> = object_class<at::NamedTensorMeta>;",
               "    for (const auto& [slot, klass] : classes) owners[slot] = owners[slot + 1] = klass;"]
     for path, _, slot in EXTERNAL.values():
         lines.append(f'    owners[{slot}] = owners[{slot + 1}] = rb_path2class("{path}");')
@@ -484,7 +483,8 @@ def write(entries, wrappers, registrations, docs, headers):
             for name in ("aten-implemented-5.tsv", "aten-implemented-6.tsv", "aten-implemented-7.tsv")}
     batches = {name: [e for e in entries if e["id"] in ids] for name, ids in kept.items()}
     batches["aten-implemented-8.tsv"] = [e for e in entries if not any(e["id"] in ids for ids in kept.values())]
-    if any(len(batches[name]) != len(ids) for name, ids in kept.items()):
+    gone = libtorch.removed(("removed", "changed"))  # signatures the pinned LibTorch no longer has
+    if any(len(batches[name]) != len(ids - gone) for name, ids in kept.items()):
         raise ValueError("An earlier batch lost an ID")
     for filename, items in batches.items():
         with (ROOT / "audit" / filename).open("w", encoding="utf-8", newline="") as stream:

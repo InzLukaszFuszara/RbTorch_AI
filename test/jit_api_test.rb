@@ -20,7 +20,7 @@ class JitApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
   def test_manifest_covers_stage
     rows = table('jit-implemented.tsv')
     assert_equal stage_ids, rows.map(&:first).sort
-    assert_equal({ 'native' => 1434, 'adapter' => 46 }, rows.map { |row| row[5] }.tally)
+    assert_equal({ 'native' => 1433, 'adapter' => 46 }, rows.map { |row| row[5] }.tally)
     assert_empty table('jit-open.tsv')
   end
 

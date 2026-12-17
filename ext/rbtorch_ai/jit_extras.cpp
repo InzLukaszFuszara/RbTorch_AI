@@ -193,9 +193,9 @@ void restoreAccurateTypeTags(const IValue& root, const TypePtr& type_tag) {
     }
 }
 
-// serialization/pickler.cpp
-bool checkHasValidSetGetState(const std::shared_ptr<c10::ClassType>& cls) {
-    auto getstate = cls->findMethod("__getstate__");
+// serialization/pickler_helper.cpp (v2.15.0; pickler.cpp with a shared_ptr argument in v2.8.0)
+bool checkHasValidSetGetState(const c10::ClassType& cls) {
+    auto getstate = cls.findMethod("__getstate__");
     if (getstate == nullptr) return false;
     auto get_schema = getstate->getSchema();
     TORCH_CHECK(get_schema.arguments().size() == 1,
@@ -203,7 +203,7 @@ bool checkHasValidSetGetState(const std::shared_ptr<c10::ClassType>& cls) {
                 " arguments");
     TORCH_CHECK(get_schema.returns().size() == 1, "'__getstate__' must return 1 value, but found ",
                 get_schema.returns().size());
-    auto setstate = cls->findMethod("__setstate__");
+    auto setstate = cls.findMethod("__setstate__");
     if (!setstate) return false;
     auto set_schema = setstate->getSchema();
     TORCH_CHECK(set_schema.arguments().size() == 2,

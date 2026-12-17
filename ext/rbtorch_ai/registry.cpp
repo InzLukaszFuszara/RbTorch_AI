@@ -50,7 +50,7 @@ VALUE symbol_factory(int argc, VALUE* argv, VALUE) {
         if (IS(from_domain_and_unqual_string)) return wrap(Sym::fromDomainAndUnqualString(s, text(argv[1])));
 #define FACTORY(name) if (IS(name)) return wrap(Sym::name(s))
         FACTORY(aten); FACTORY(prim); FACTORY(attr); FACTORY(scope); FACTORY(user);
-        FACTORY(onnx); FACTORY(cuda); FACTORY(caffe2); FACTORY(dimname);
+        FACTORY(onnx); FACTORY(cuda); FACTORY(caffe2);
 #undef FACTORY
         throw Mismatch{};
     });
@@ -67,7 +67,7 @@ VALUE symbol_read(VALUE self) {
         if (IS(to_display_string)) return ruby_string(s.toDisplayString());
 #define PRED(name) if (IS(name)) return flag(s.name())
         PRED(is_aten); PRED(is_attr); PRED(is_cuda); PRED(is_prim); PRED(is_prims);
-        PRED(is_nvprims); PRED(is_onnx); PRED(is_user); PRED(is_caffe2); PRED(is_dimname);
+        PRED(is_nvprims); PRED(is_onnx); PRED(is_user); PRED(is_caffe2);
 #undef PRED
         throw Mismatch{};
     });
@@ -606,8 +606,7 @@ VALUE special_kernel(VALUE,VALUE handle,VALUE keys,VALUE values) {
         auto k = get<DispatchKeySet>(keys);
         auto args = stack(values);
         ID op = rb_frame_this_func();
-        auto fn = IS(fallthrough_kernel) ? fallthrough_kernel :
-            IS(ambiguous_autogradother_kernel) ? ambiguous_autogradother_kernel : named_not_supported_kernel;
+        auto fn = IS(fallthrough_kernel) ? fallthrough_kernel : ambiguous_autogradother_kernel;
         fn(nullptr,h,k,&args);
         return replace(values,args);
     });
@@ -663,13 +662,13 @@ void register_all(VALUE core) {
     GROUP(Subscription,drain,0,"drain");
     GROUP(Subscription,Owned<Subscription>::close,0,"close");
     rb_define_singleton_method(core,"domain_prefix",RUBY_METHOD_FUNC(prefix),0);
-    for (auto name : {"fallthrough_kernel","ambiguous_autogradother_kernel","named_not_supported_kernel"})
+    for (auto name : {"fallthrough_kernel","ambiguous_autogradother_kernel"})
         rb_define_singleton_method(core,name,RUBY_METHOD_FUNC(special_kernel),3);
     STATIC(Sym, symbol_factory, -1, "from_qual_string", "from_domain_and_unqual_string", "aten", "prim", "attr",
-           "scope", "user", "onnx", "cuda", "caffe2", "dimname");
+           "scope", "user", "onnx", "cuda", "caffe2");
     GROUP(Sym, symbol_read, 0, "ns", "to_i", "domain_string", "to_qual_string", "to_unqual_string",
           "to_display_string", "is_aten", "is_attr", "is_cuda", "is_prim", "is_prims", "is_nvprims",
-          "is_onnx", "is_user", "is_caffe2", "is_dimname");
+          "is_onnx", "is_user", "is_caffe2");
     STATIC(Alias, alias_new, 0, "new");
     STATIC(Alias, wildcard, 0, "wildcard_set");
     GROUP(Alias, alias_read, 0, "is_write", "is_wildcard_before", "is_wildcard_after", "before_sets",

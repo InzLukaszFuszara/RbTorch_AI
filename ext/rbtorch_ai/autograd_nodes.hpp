@@ -224,7 +224,7 @@ void mark_node_wrapper(void* ptr) {
 const rb_data_type_t node_wrapper_type = {
     "RbTorchAI::Autograd::Node", {mark_node_wrapper, Owned<Ref<ag::Node>>::release_owned},
     &Owned<Ref<ag::Node>>::type, nullptr, RUBY_TYPED_FREE_IMMEDIATELY};
-VALUE wrap_node(const std::shared_ptr<ag::Node>& node) {
+VALUE wrap_node(const NodePtr& node) {
     if (!node) return Qnil;
     VALUE key = ULL2NUM(reinterpret_cast<uintptr_t>(node.get()));
     VALUE found = rb_funcall(node_wrappers, rb_intern("[]"), 1, key);
@@ -233,13 +233,13 @@ VALUE wrap_node(const std::shared_ptr<ag::Node>& node) {
     auto make = [&] { return TypedData_Wrap_Struct(klass, &node_wrapper_type, nullptr); };
     VALUE result = protect(make);
     auto counter = std::make_shared<gvl::NodeWrapper>(node.get());
-    RTYPEDDATA_DATA(result) = new Ref<ag::Node>{node.get(), node, std::move(counter)};
+    RTYPEDDATA_DATA(result) = new Ref<ag::Node>{node.get(), shared_node(node), std::move(counter)};
     rb_funcall(node_wrappers, rb_intern("[]="), 2, key, result);
     return result;
 }
 VALUE wrap_node_ptr(ag::Node* node) { return node ? wrap_node(node->getptr()) : Qnil; }
 ag::Node& node_of(VALUE value) { return object<ag::Node>(value); }
-std::shared_ptr<ag::Node> node_ptr(VALUE value) {
+NodePtr node_ptr(VALUE value) {
     if (NIL_P(value)) return nullptr;
     return node_of(value).getptr();
 }
@@ -270,11 +270,11 @@ VALUE node_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 0, 2);
     return run([&] {
         bool traceable = RTEST(rb_class_inherited_p(klass, traceable_class));
-        std::shared_ptr<ag::Node> node;
+        NodePtr node;
         auto make = [&](auto* tag) {
             using N = std::remove_pointer_t<decltype(tag)>;
-            if (argc == 2) return std::shared_ptr<ag::Node>(new N(klass, In<uint64_t>(argv[0]).get(), edges(argv[1])), ag::deleteNode);
-            return std::shared_ptr<ag::Node>(new N(klass, argc ? edges(argv[0]) : ag::edge_list()), ag::deleteNode);
+            if (argc == 2) return NodePtr(c10::make_intrusive<N>(klass, In<uint64_t>(argv[0]).get(), edges(argv[1])));
+            return NodePtr(c10::make_intrusive<N>(klass, argc ? edges(argv[0]) : ag::edge_list()));
         };
         node = traceable ? make(static_cast<RubyTraceable*>(nullptr)) : make(static_cast<RubyNode*>(nullptr));
         return wrap_node(node);
@@ -534,16 +534,18 @@ VALUE node_call(VALUE self, VALUE inputs) {
 VALUE node_getptr(VALUE self) { return run([&] { return wrap_node(node_of(self).getptr()); }); }
 VALUE undefined_input_symbol() { return ID2SYM(rb_intern("undefined_input")); }
 VALUE node_add_input_metadata(int argc, VALUE* argv, VALUE self) {
-    rb_check_arity(argc, 1, 4);
+    rb_check_arity(argc, 1, 5);
     return run([&]() -> VALUE {
         auto& node = node_of(self);
         if (argc == 1 && SYMBOL_P(argv[0]) && rb_sym2id(argv[0]) == rb_intern("undefined_input"))
             return UINT2NUM(node.add_input_metadata(ag::Node::undefined_input()));
         if (argc == 1) return UINT2NUM(node.add_input_metadata(In<at::Tensor>(argv[0]).get()));
-        rb_check_arity(argc, 4, 4);
+        rb_check_arity(argc, 4, 5);
         auto options = In<at::TensorOptions>(argv[0]).get();
         List<c10::SymInt> shape(argv[1]);
-        return UINT2NUM(node.add_input_metadata(options, shape.get(), In<bool>(argv[2]).get(), In<bool>(argv[3]).get()));
+        std::optional<at::ScalarType> grad_dtype;
+        if (argc == 5 && !NIL_P(argv[4])) grad_dtype = In<at::ScalarType>(argv[4]).get();
+        return UINT2NUM(node.add_input_metadata(options, shape.get(), In<bool>(argv[2]).get(), In<bool>(argv[3]).get(), grad_dtype));
     });
 }
 VALUE input_metadata_class = Qnil;
@@ -606,8 +608,8 @@ VALUE node_task_should_compute_output(VALUE self, VALUE value) {
 }
 // Gem-level NodeGuard and GraphTaskGuard (see autograd_engine.hpp): LibTorch 2.8.0 keeps its own
 // thread-local in engine.cpp and function.cpp without exported setters.
-thread_local std::shared_ptr<ag::Node>* guarded_node = nullptr;
-std::shared_ptr<ag::Node> current_node() {
+thread_local NodePtr* guarded_node = nullptr;
+NodePtr current_node() {
     if (guarded_node) return *guarded_node;
     return ag::get_current_node();
 }
@@ -621,19 +623,6 @@ VALUE node_assign_parent(VALUE self) {
 }
 VALUE node_metadata(VALUE self) {
     return run([&] { return wrap_borrowed_as(anomaly_metadata_class, *node_of(self).metadata(), self); });
-}
-VALUE node_pyobj(VALUE self) {
-    return run([&]() -> VALUE {
-        auto ptr = node_of(self).pyobj();
-        return ptr ? ULL2NUM(reinterpret_cast<uintptr_t>(ptr)) : Qnil;
-    });
-}
-VALUE node_set_pyobj(VALUE self, VALUE value) {
-    return run([&] {
-        TORCH_CHECK(NIL_P(value), "Node#set_pyobj accepts only nil without the Python build");
-        node_of(self).set_pyobj(nullptr);
-        return Qnil;
-    });
 }
 VALUE node_add_post_hook(int argc, VALUE* argv, VALUE self) {
     VALUE hook = argc ? argv[0] : Qnil;
@@ -907,17 +896,6 @@ VALUE tensor_backward_native(VALUE self, VALUE gradient, VALUE retain, VALUE cre
 // ---------------------------------------------------------------------------------------------
 // Free functions of function.h, custom_function.h and functions/utils.h.
 VALUE get_current_node_fn(VALUE) { return run([&] { return wrap_node(current_node()); }); }
-VALUE delete_node_fn(VALUE, VALUE node) {
-    return run([&] {
-        // Nodes reachable from Ruby are owned by shared_ptr with ag::deleteNode as deleter:
-        // dropping this handle calls deleteNode when it was the last owner.
-        auto& ref = Owned<Ref<ag::Node>>::get(node);
-        TORCH_CHECK(ref.owned, "Borrowed node");
-        rb_funcall(node_wrappers, rb_intern("delete"), 1, ULL2NUM(reinterpret_cast<uintptr_t>(ref.pointer)));
-        Owned<Ref<ag::Node>>::close(node);
-        return Qnil;
-    });
-}
 VALUE create_gradient_edge_fn(VALUE, VALUE tensor, VALUE node) {
     return run([&] {
         ag::create_gradient_edge(In<at::Tensor>(tensor).get(), node_ptr(node));
@@ -1035,9 +1013,10 @@ VALUE to_optional_fn(VALUE, VALUE value) {
     });
 }
 // _wrap_outputs(input_vars, non_differentiable, dirty_inputs, raw_outputs, cdata, jvp_user_function,
-// to_save_if_setup_context, view_as_self_fn): sets are given as tensors, functions as Procs.
+// to_save_if_setup_context, view_as_self_fn, pure_view = false): sets are given as tensors,
+// functions as Procs. The node attached by LibTorch gets the node creation hooks, as in Function::apply.
 VALUE wrap_outputs_private(int argc, VALUE* argv, VALUE) {
-    rb_check_arity(argc, 8, 8);
+    rb_check_arity(argc, 8, 9);
     return engine_run([&] {
         auto inputs = vars(argv[0]);
         auto non_diff = impl_set(argv[1]);
@@ -1063,8 +1042,12 @@ VALUE wrap_outputs_private(int argc, VALUE* argv, VALUE) {
                 return gvl::callback([&] { return at::Tensor(In<at::Tensor>(call_proc(held->get(), {wrap_tensor(x)})).get()); });
             };
         }
+        bool pure_view = argc == 9 && RTEST(argv[8]);
         auto result = gvl::engine([&] {
-            return ag::_wrap_outputs(inputs, non_diff, dirty, outputs, node, jvp, to_save, view);
+            NodePtr attached;
+            auto wrapped = ag::_wrap_outputs(inputs, non_diff, dirty, outputs, node, jvp, to_save, view, pure_view, attached);
+            if (attached) ag::fire_node_creation_hooks(attached);
+            return wrapped;
         });
         return optional_vars_value(result);
     });
@@ -1251,12 +1234,12 @@ VALUE node_guard_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 1, 1);
     VALUE node = argv[0];
     struct Guard {
-        std::shared_ptr<ag::Node> node;
-        std::shared_ptr<ag::Node>* previous;
-        explicit Guard(std::shared_ptr<ag::Node> n) : node(std::move(n)), previous(guarded_node) { guarded_node = &node; }
+        NodePtr node;
+        NodePtr* previous;
+        explicit Guard(NodePtr n) : node(std::move(n)), previous(guarded_node) { guarded_node = &node; }
         ~Guard() { guarded_node = previous; }
     };
-    std::shared_ptr<ag::Node> target;
+    NodePtr target;
     return guarded<Guard>(klass, [&](auto& guard) { guard.emplace(node_ptr(node)); });
 }
 VALUE type_and_size_class;
@@ -1359,8 +1342,6 @@ void register_autograd_nodes(VALUE mod) {
     AG_DEF(node_class, "task_should_compute_output", node_task_should_compute_output, 1);
     AG_DEF(node_class, "assign_parent", node_assign_parent, 0);
     AG_DEF(node_class, "metadata", node_metadata, 0);
-    AG_DEF(node_class, "pyobj", node_pyobj, 0);
-    AG_DEF(node_class, "set_pyobj", node_set_pyobj, 1);
     AG_DEF(node_class, "add_post_hook", node_add_post_hook, -1);
     AG_DEF(node_class, "del_post_hook", node_del_post_hook, 1);
     AG_DEF(node_class, "post_hooks", node_post_hooks, 0);
@@ -1433,7 +1414,6 @@ void register_autograd_nodes(VALUE mod) {
 
     // Free functions.
     AG_SDEF(ag_module, "get_current_node", get_current_node_fn, 0);
-    AG_SDEF(ag_module, "delete_node", delete_node_fn, 1);
     AG_SDEF(ag_module, "create_gradient_edge", create_gradient_edge_fn, 2);
     AG_SDEF(ag_module, "any_variable_requires_grad", any_variable_requires_grad_fn, 1);
     AG_SDEF(ag_module, "collect_next_edges", collect_next_edges_fn, -1);
@@ -1456,11 +1436,11 @@ void register_autograd_nodes(VALUE mod) {
     AG_DEF(extract, "call", extract_call, 1);
     AG_DEF(extract, "is_var", extract_is_var, 0);
     AG_DEF(extract, "list", extract_list, 0);
-    VALUE requires = subclass(ag_module, "ComputeRequiresGrad", rb_cObject);
-    AG_SDEF(requires, "new", requires_grad_new, 0);
-    AG_DEF(requires, "call", requires_grad_call, 1);
-    AG_DEF(requires, "short_circuit", requires_grad_short, 0);
-    AG_DEF(requires, "out", requires_grad_out, 0);
+    VALUE requires_class = subclass(ag_module, "ComputeRequiresGrad", rb_cObject);
+    AG_SDEF(requires_class, "new", requires_grad_new, 0);
+    AG_DEF(requires_class, "call", requires_grad_call, 1);
+    AG_DEF(requires_class, "short_circuit", requires_grad_short, 0);
+    AG_DEF(requires_class, "out", requires_grad_out, 0);
 
     // Modes, forward AD, fallbacks.
     VALUE anomaly = rb_define_module_under(ag_module, "AnomalyMode");

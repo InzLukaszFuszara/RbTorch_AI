@@ -1,13 +1,86 @@
 # Zmiany
 
-## Niewydane (2.1)
+## 2.2.0
 
-- Plan przejścia na LibTorch 2.15.0 w etapach 2.1–2.6 ([ROADMAP](ROADMAP.md#plan-aktualizacji-do-libtorch-215-2126)).
-- Wersja LibTorch w jednym pliku [LIBTORCH_VERSION](LIBTORCH_VERSION); extconf.rb wybiera C++17 lub C++20
-  według LibTorch i ostrzega przy innej wersji niż przypięta.
-- Narzędzia aktualizacji: tools/libtorch_fetch.py, tools/libtorch_diff.py, tools/libtorch_upgrade.sh,
-  tools/upstream_copies.tsv; pomiar 2.8.0 → 2.15.0 w [audit/upgrade/2.8.0-2.15.0](audit/upgrade/2.8.0-2.15.0).
-- Gem nadal wymaga LibTorch 2.8.0.
+Etap 2.2 planu [przejścia na LibTorch 2.15](ROADMAP.md#22--kompilacja-i-ładowanie-z-libtorch-215-cpu).
+Zawiera też narzędzia etapu 2.1 (dotąd niewydane).
+
+### LibTorch 2.15.0
+
+- Gem wymaga LibTorch 2.15.0 ([LIBTORCH_VERSION](LIBTORCH_VERSION)) i kompilatora C++20
+  (extconf.rb wybiera `-std=c++20` albo `/std:c++20` według TorchConfig.cmake).
+- Linux: tools/libtorch_fetch.py składa LibTorch CPU z koła torch w PyPI. Windows:
+  tools/windows_dependencies.ps1 pobiera koło torch 2.15.0 z PyPI (SHA-256 z PyPI) zamiast archiwum
+  z download.pytorch.org; wariant Windows z 2.15.0 nie był jeszcze uruchomiony.
+- Węzły autograd są w LibTorch 2.15 obiektami `c10::intrusive_ptr`: rejestr Proców (gvl.hpp)
+  trzyma `weak_intrusive_ptr`, a interfejs Ruby się nie zmienia.
+- Nowe argumenty opcjonalne: `Node#add_input_metadata` i `InputMetadata.new` (grad_dtype),
+  `InputBuffer#add` (węzeł odbiorcy), `Autograd.wrap_outputs_private` (pure_view; węzeł dostaje
+  hooki tworzenia jak w `Function::apply`), `CompiledNodeArgs#collect_pynode_objs` (obiekty nieprzezroczyste).
+  `PyCompilerInterface#call_accumulate_grad` przyjmuje `variable_grad` i zwraca tensor;
+  `SwapSavedVariables#retrieve_pynode_objs` zwraca trzy pozycje. Klucze `ExperimentalConfig`
+  odpowiadają konstruktorowi 2.15 (bez `profiler_metrics` i `profiler_measure_per_kernel`, nieznany klucz to błąd).
+- Referencje C++ odtworzone na 2.15.0 (nn, autograd, jit, liczby c10, enumy c10). Różnice względem
+  2.8.0 pochodzą z LibTorch: treść komunikatów błędów, nasycanie `Float8_e4m3fn` do ±448 zamiast NaN,
+  nowy typ `bcomplex32`.
+
+### Usunięte metody (niezgodne wstecz)
+
+LibTorch 2.15 usunął 679 deklaracji publicznych z 2.8.0 ([audit/removed-2.15.0.tsv](audit/removed-2.15.0.tsv)),
+m.in. całe API nazwanych wymiarów. 152 metody Ruby straciły wiązanie
+([audit/upgrade/2.8.0-2.15.0/methods.tsv](audit/upgrade/2.8.0-2.15.0/methods.tsv), status `missing`):
+
+  - `RbTorchAI`: `align_tensors`, `check_names_valid_for`, `cholesky`, `cholesky_out`, `cholesky_outf`, `default_names`, `dim_list_to_bitset`, `dimname_to_position`, `dimnames_to_positions`, `has_names`, `internal_set_names_inplace`, `legacy_cat_wrap_dim`, `legacy_cat_wrap_dim_symint`, `maybe_wrap_dim`, `qr`, `qr_out`, `qr_outf`, `report_nyi_dimname_overload`, `unify_from_right`
+  - `RbTorchAI::AotInductor::MaybeOwningAtenTensorHandle`: `#assign`, `#close`, `#data_ptr`, `#get`, `#release`, `#reset`, `#size`, `#sizes`, `#storage_offset`, `#stride`, `#strides`, `#to_handle`, `.new`
+  - `RbTorchAI::Autograd`: `.delete_node`
+  - `RbTorchAI::Autograd::Node`: `#pyobj`, `#set_pyobj`
+  - `RbTorchAI::C10`: `.log_message_fatal`, `.named_not_supported_kernel`, `.unsigned_negative`, `.unsigned_signum`
+  - `RbTorchAI::C10::Bitset`: `#!=`, `#assign`, `#close`, `#for_each_set_bit`, `#get`, `#is_entirely_unset`, `#set`, `#unset`, `.new`, `.num_bits`
+  - `RbTorchAI::C10::BoxedKernel`: `.make_named_not_supported`
+  - `RbTorchAI::C10::IValue`: `#to_dimname`
+  - `RbTorchAI::C10::KernelFunction`: `.make_named_not_supported`
+  - `RbTorchAI::C10::NamedTensorMetaInterface`: `#clone`, `#close`, `#slow_dim`, `.new`
+  - `RbTorchAI::C10::SymInt`: `#expect_size`
+  - `RbTorchAI::C10::SymNodeImpl`: `#expect_size`
+  - `RbTorchAI::C10::Symbol`: `#is_dimname`, `.dimname`
+  - `RbTorchAI::C10::TensorImpl`: `#has_named_tensor_meta`, `#named_tensor_meta`, `#set_named_tensor_meta`
+  - `RbTorchAI::Context`: `#alert_cublas_config_not_deterministic`
+  - `RbTorchAI::C10d`: `.make_nccl_pre_mul_sum`
+  - `RbTorchAI::C10d::ProcessGroup`: `#backend_supports_sequence_numbers`, `#set_sequence_number_for_group`
+  - `RbTorchAI::CppFunction`: `.make_named_not_supported`
+  - `RbTorchAI::Dimname`: `#!=`, `#==`, `#close`, `#is_basic`, `#is_wildcard`, `#matches`, `#symbol`, `#to_s`, `#type`, `#unify`, `.from_symbol`, `.is_valid_name`, `.wildcard`
+  - `RbTorchAI::NamedTensorMeta`: `#check_invariants`, `#clone`, `#close`, `#names`, `#set_names`, `#slow_dim`, `.new`
+  - `RbTorchAI::Namedinference`: `.are_names_equal`, `.broadcast_to_outnames`, `.check_names_for_dot`, `.compute_baddbmm_outnames`, `.compute_bmm_outnames`, `.compute_broadcast_outnames`, `.compute_cat_outnames`, `.compute_cdist_outnames`, `.compute_diagonal_outnames`, `.compute_matmul_outnames`, `.compute_squeeze_outnames`, `.propagate_names`, `.propagate_names_except`, `.propagate_names_for_addmm`, `.propagate_names_for_addmv`, `.propagate_names_for_expand`, `.propagate_names_for_reduction`, `.propagate_names_if_nonempty`, `.propagate_names_if_present_and_nonempty`
+  - `RbTorchAI::Namedinference::TensorName`: `#close`, `#to_dimname`, `#unify`, `.new`
+  - `RbTorchAI::Namedinference::TensorNames`: `#append`, `#check_unique`, `#close`, `#to_dimname_vec`, `#unify_from_right_inplace`, `.new`
+  - `RbTorchAI::NamesMode`: `.is_enabled`, `.set_enabled`
+  - `RbTorchAI::Nn::UnflattenOptions`: `#dimname`, `#dimname=`, `#namedshape`, `#namedshape=`
+  - `RbTorchAI::NoNamesGuard`: `#close`, `#reset`, `.new`
+  - `RbTorchAI::Tensor`: `#align_as`, `#align_to`, `#cholesky`, `#get_named_tensor_meta`, `#has_names`, `#is_variable`, `#names`, `#opt_names`, `#qr`, `#refine_names`, `#rename`, `#rename_`
+  - `RbTorchAI::TensorIterator`: `#get_dim_names`
+
+Pozostałe metody usuniętych ID działają dalej, bo obsługują też inne przeciążenia
+(np. `RbTorchAI.sum` bez `Dimname`) albo te same byty pod nową tożsamością Clang (np. `c10::ArrayRef`).
+
+### Tymczasowo niedostępne (wracają w 2.4)
+
+Typowane wiązania sygnatur, które LibTorch 2.15 zmienił, wrócą z nowymi typami w etapie 2.4:
+`Context#allow_tf32_cudnn`, `#allow_bf16_reduction_cublas`, `#allow_fp16_reduction_cublas`,
+`#set_allow_bf16_reduction_cublas`, `#set_allow_fp16_reduction_cublas`, `#check_sparse_tensor_invariants`,
+`#set_check_sparse_tensor_invariants`, `#get_rocm_fa_preferred_backend`, `Indexing.dispatch_index`,
+`Indexing.dispatch_index_put_`, `Indexing.set_item`, `TensorIterator#set_output_raw_strided`,
+`RecordFunction#before`.
+
+### Narzędzia
+
+- Etap 2.1: LIBTORCH_VERSION, tools/libtorch.py, tools/libtorch_fetch.py, tools/libtorch_diff.py,
+  tools/libtorch_upgrade.sh, tools/upstream_copies.tsv; pomiar 2.8.0 → 2.15.0 w
+  [audit/upgrade/2.8.0-2.15.0](audit/upgrade/2.8.0-2.15.0).
+- `libtorch_diff.py removed` (audit/removed-WERSJA.tsv), `libtorch_diff.py prune` (wiersze tabel audytu
+  i bloki RDoc metod bez wiązania), tools/removed_methods.rb (status metod Ruby usuniętych ID),
+  `libtorch_fetch.py WERSJA --windows` (adres i SHA-256 koła Windows).
+- `api_scope.py --reclassify` nadaje usuniętym ID status `removed`; generatory pomijają je przez
+  `libtorch.removed()`. Programy referencyjne biorą standard C++ z `libtorch.cxx_standard()`.
 
 ## 2.0.0
 

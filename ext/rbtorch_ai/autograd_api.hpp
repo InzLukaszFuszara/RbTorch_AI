@@ -34,6 +34,15 @@ torch::Library& library_ref(VALUE);
 namespace schemas { c10::OperatorHandle resolve(VALUE); }
 namespace simple {
 namespace ag = torch::autograd;
+// LibTorch 2.15: autograd nodes are intrusive_ptr targets (std::shared_ptr until 2.8). A raw node
+// pointer that LibTorch owns can be turned back into an owning pointer with reclaim_copy.
+using NodePtr = c10::intrusive_ptr<ag::Node>;
+inline NodePtr node_owner(ag::Node* node) { return node ? NodePtr::reclaim_copy(node) : NodePtr(); }
+// Ref<T> keeps std::shared_ptr owners; this one holds one intrusive reference of the node.
+inline std::shared_ptr<ag::Node> shared_node(NodePtr node) {
+    auto* raw = node.get();
+    return std::shared_ptr<ag::Node>(raw, [keep = std::move(node)](ag::Node*) mutable { keep.reset(); });
+}
 using ag::variable_list;
 using CompiledArgs = torch::dynamo::autograd::CompiledNodeArgs;
 using SwapSaved = torch::dynamo::autograd::SwapSavedVariables;

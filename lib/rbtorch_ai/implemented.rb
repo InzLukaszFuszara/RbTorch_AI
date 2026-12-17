@@ -365,11 +365,6 @@ module RbTorchAI
     # Odpowiednik c10::LogAPIUsageMetadata.
 
     ##
-    # :singleton-method: log_message_fatal
-    #
-    # Odpowiednik c10::LogMessageFatal. UWAGA! Kończy proces. Używać wyłącznie w osobnym procesie.
-
-    ##
     # :singleton-method: log_py_torch_ddp_usage
     #
     # Odpowiednik c10::LogPyTorchDDPUsage.
@@ -418,11 +413,6 @@ module RbTorchAI
     # :singleton-method: mul!
     #
     # Odpowiednik c10::operator*=.
-
-    ##
-    # :singleton-method: named_not_supported_kernel
-    #
-    # Odpowiednik c10::named_not_supported_kernel.
 
     ##
     # :singleton-method: offsets_and_masks
@@ -598,16 +588,6 @@ module RbTorchAI
     # :singleton-method: unify_type_list
     #
     # Odpowiednik c10::unifyTypeList.
-
-    ##
-    # :singleton-method: unsigned_negative
-    #
-    # Odpowiednik c10::is_negative.
-
-    ##
-    # :singleton-method: unsigned_signum
-    #
-    # Odpowiednik c10::signum.
 
     ##
     # :singleton-method: update_logging_levels_from_flags
@@ -836,14 +816,6 @@ module RbTorchAI
       # Odpowiednik c10::bits8::bits8.
     end
 
-    # Interfejs c10 dla Bitset.
-    class Bitset
-      ##
-      # :method: close
-      #
-      # Odpowiednik c10::utils::bitset::~bitset.
-    end
-
     # Interfejs c10 dla BoxedKernel.
     class BoxedKernel
       ##
@@ -865,11 +837,6 @@ module RbTorchAI
       # :singleton-method: make_fallthrough
       #
       # Odpowiednik c10::BoxedKernel::makeFallthrough.
-
-      ##
-      # :singleton-method: make_named_not_supported
-      #
-      # Odpowiednik c10::BoxedKernel::makeNamedNotSupported.
 
       ##
       # :singleton-method: new
@@ -2016,11 +1983,6 @@ module RbTorchAI
       # Odpowiednik c10::IValue::toCustomClass.
 
       ##
-      # :method: to_dimname
-      #
-      # Odpowiednik c10::IValue::toDimname.
-
-      ##
       # :method: to_enum_holder
       #
       # Odpowiednik c10::IValue::toEnumHolder.
@@ -2333,11 +2295,6 @@ module RbTorchAI
       # Odpowiednik c10::KernelFunction::makeFromBoxedKernel.
 
       ##
-      # :singleton-method: make_named_not_supported
-      #
-      # Odpowiednik c10::KernelFunction::makeNamedNotSupported.
-
-      ##
       # :singleton-method: new
       #
       # Odpowiednik c10::KernelFunction::KernelFunction.
@@ -2403,24 +2360,6 @@ module RbTorchAI
       # :singleton-method: new
       #
       # Odpowiednik c10::MessageLogger::MessageLogger.
-    end
-
-    # Interfejs c10 dla NamedTensorMetaInterface.
-    class NamedTensorMetaInterface
-      ##
-      # :method: clone
-      #
-      # Odpowiednik c10::NamedTensorMetaInterface::clone.
-
-      ##
-      # :method: close
-      #
-      # Odpowiednik c10::NamedTensorMetaInterface::~NamedTensorMetaInterface.
-
-      ##
-      # :method: slow_dim
-      #
-      # Odpowiednik c10::NamedTensorMetaInterface::slow_dim.
     end
 
     # Interfejs c10 dla ObjectValue.
@@ -3436,11 +3375,6 @@ module RbTorchAI
       # Odpowiednik c10::TensorImpl::mutable_grad.
 
       ##
-      # :method: named_tensor_meta
-      #
-      # Odpowiednik c10::TensorImpl::named_tensor_meta.
-
-      ##
       # :method: pyobj_slot
       #
       # Odpowiednik c10::TensorImpl::pyobj_slot.
@@ -3509,11 +3443,6 @@ module RbTorchAI
       # :method: set_custom_sizes_strides
       #
       # Odpowiednik c10::TensorImpl::set_custom_sizes_strides.
-
-      ##
-      # :method: set_named_tensor_meta
-      #
-      # Odpowiednik c10::TensorImpl::set_named_tensor_meta.
 
       ##
       # :method: set_python_custom_device

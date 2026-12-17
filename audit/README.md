@@ -290,7 +290,7 @@ python3 -B tools/c10_types.py
 python3 -B tools/c10_coverage.py
 ```
 
-Program referencyjny wymaga C++17, include z LibTorch oraz torch_cpu i c10.
+Program referencyjny wymaga standardu C++ z tools/libtorch.py (C++20 od LibTorch 2.10), include z LibTorch oraz torch_cpu i c10.
 [numbers-reference.tsv](numbers-reference.tsv) przechowuje 424 wyniki CPU
 w kolejności identyfikator, wartość. Od weryfikacji przeciążeń tabela obejmuje też operandy
 float, uint32_t i uint64_t oraz `float &operator+=(float &, const Half &)` (`RbTorchAI::C10.add!([x], half)`).
@@ -716,7 +716,7 @@ Kolumna overload: 6949 zgodnych schematów, 413 deklaracji bez schematu (`-`), 1
 Przebieg wykrył i naprawił w dispatch.hpp: wybór przeciążenia (najmniej domyślnych argumentów,
 potem najwięcej argumentów bez Optional), rozwinięcie pustego TensorOptions do jawnych None
 (również dla metod Tensor), argumenty Dimname podawane jako nazwa, Symbol lub obiekt
-([dimnames.inc](../ext/rbtorch_ai/dimnames.inc) z tools/aten_dimnames.py) oraz wynik resize_out i resize_as_out,
+(dimnames.inc z tools/aten_dimnames.py, usunięte w 2.2 razem z API nazwanych wymiarów) oraz wynik resize_out i resize_as_out,
 który w C++ jest argumentem self. Reguły opisuje lib/rbtorch_ai/dispatch_rules.rb.
 
 Pozostałe ID mają dowody na poziomie nazw ([aten-verification-other.tsv](aten-verification-other.tsv), 1456 ID 1.4,
@@ -941,6 +941,22 @@ Katalog audit/upgrade/STARA-NOWA:
 - `unresolved.tsv`: symbole LibTorch importowane przez native.so, których nowa wersja nie eksportuje.
 - `build.tsv`: błędy kompilatora z `make -k`, bez powtórzeń.
 - `summary.tsv`: liczby według tabeli, etapu i rodzaju zmiany.
+- `methods.tsv`: metody Ruby usuniętych ID po przejściu na nową wersję
+  (`ruby -I<build>/lib -Ilib tools/removed_methods.rb audit/removed-NOWA.tsv`): `defined`, `inherited`
+  albo `missing` (brak wiązania).
+
+Po przejściu na nową wersję (etap 2.2 dla 2.15.0):
+
+```bash
+python3 -B tools/libtorch_diff.py removed audit/upgrade/2.8.0-2.15.0 2.15.0   # audit/removed-2.15.0.tsv
+python3 -B tools/api_scope.py --reclassify                                     # status removed w scope.tsv
+ruby -I<build>/lib -Ilib tools/removed_methods.rb audit/removed-2.15.0.tsv > audit/upgrade/2.8.0-2.15.0/methods.tsv
+python3 -B tools/libtorch_diff.py prune 2.15.0 audit/upgrade/2.8.0-2.15.0/methods.tsv
+```
+
+`prune` usuwa wiersze usuniętych ID z tabel etapów (bez scope.tsv, inwentarzy, removed-*.tsv
+i api-*.tsv) oraz bloki RDoc metod `missing`. Kod Ruby i testy poprawia się ręcznie;
+test/libtorch_changes.rb pomija w historycznych listach ROADMAP nazwy ze statusem `missing`.
 
 Oba skany muszą pochodzić z tego samego libclang. Skan z LLVM 18 różni się od scope.tsv (LLVM 19)
 w 98 z 18068 ID CPU, dlatego porównujemy dwa świeże skany, a nie scope.tsv ze skanem nowej wersji.

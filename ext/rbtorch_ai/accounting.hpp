@@ -4,7 +4,6 @@
 #include <c10/util/env.h>
 #include <c10/util/error.h>
 #include <c10/util/safe_numerics.h>
-#include <c10/util/Bitset.h>
 #include "api.hpp"
 
 namespace rbtorch::utilities { uint64_t unsigned_word(VALUE); }
@@ -168,11 +167,6 @@ template<class T> void define_stat(VALUE mod, const char* name, std::initializer
     for (auto key : {"reset_peak", "reset_accumulated"}) rb_define_method(klass, key, RUBY_METHOD_FUNC(field<T>), 0);
 }
 
-VALUE different(VALUE self, VALUE other) {
-    using Bits = Owned<c10::utils::bitset>;
-    return checked([&] { return Bits::get(self) != Bits::get(other) ? Qtrue : Qfalse; });
-}
-
 VALUE subtype(int argc, VALUE* argv, VALUE self) {
     rb_check_arity(argc, 1, 2);
     return checked([&] {
@@ -194,7 +188,6 @@ VALUE subtype(int argc, VALUE* argv, VALUE self) {
 
 void register_all(VALUE core) {
     rb_define_method(rb_const_get(core, rb_intern("Type")), "is_subtype_of_ext", RUBY_METHOD_FUNC(subtype), -1);
-    rb_define_method(rb_const_get(core, rb_intern("Bitset")), "!=", RUBY_METHOD_FUNC(different), 1);
     rb_global_variable(&crc_class);
     VALUE mod = rb_define_module_under(core, "CachingAllocator");
     define_stat<Stat>(mod, "Stat", {"current", "peak", "allocated", "freed"});

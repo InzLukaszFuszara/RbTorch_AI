@@ -15,7 +15,6 @@ bdd2816e8ae925ed9b0d	at::Context::getPinnedMemoryAllocator	Allocator *(std::opti
 626b95b639d1f88c80c2	at::Context::isPinnedPtr	bool (const void *, std::optional<c10::DeviceType>)	RbTorchAI::Context#is_pinned_ptr	native	1 optional trailing C++ defaults
 bb9a9b6a822e9bd092dc	at::Context::qEngine	at::QEngine () const	RbTorchAI::Context#q_engine	native	typed C++ call
 e77215d0f818ef32afff	at::Context::sDPPriorityOrder	std::array<at::SDPBackend, at::num_sdp_backends> ()	RbTorchAI::Context#s_dp_priority_order	native	typed C++ call
-028e0076ebdc1d035ec9	at::Context::setFloat32MatmulPrecision	void (Float32MatmulPrecision)	RbTorchAI::Context#set_float32_matmul_precision	native	typed C++ call
 ea57221d8e2f87667d1c	at::Context::setQEngine	void (at::QEngine)	RbTorchAI::Context#set_q_engine	native	typed C++ call
 5ead39eec9503a765fb8	at::Context::setSDPPriorityOrder	void (const std::vector<int64_t> &)	RbTorchAI::Context#set_sdp_priority_order	native	typed C++ call
 9c49ae7c186593506d76	at::Context::supportedQEngines	const std::vector<at::QEngine> &()	RbTorchAI::Context.supported_q_engines	native	typed C++ call
@@ -23,29 +22,11 @@ fcddf7476bda0b7210cd	at::DeprecatedTypeProperties::unsafeStorageFromTH	Storage (
 767a924b752e19a93826	at::DeprecatedTypeProperties::unsafeTensorFromTH	Tensor (void *, bool) const	RbTorchAI::DeprecatedTypeProperties#unsafe_tensor_from_th	native	takes a Ruby tensor as th_pointer; retain=false hands over a new reference
 32d4c32ce56adc62ef7e	at::DeprecatedTypePropertiesRegistry::DeprecatedTypePropertiesRegistry	void ()	RbTorchAI::DeprecatedTypePropertiesRegistry.new	native	typed C++ call
 b95d58305013ef24141d	at::DeprecatedTypePropertiesRegistry::getDeprecatedTypeProperties	DeprecatedTypeProperties &(Backend, ScalarType) const	RbTorchAI::DeprecatedTypePropertiesRegistry#get_deprecated_type_properties	native	typed C++ call
-3b4786ad6f963eda1997	at::Dimname::fromSymbol	Dimname (Symbol)	RbTorchAI::Dimname.from_symbol	native	typed C++ call
-be4adf5bdbf023aa7579	at::Dimname::isBasic	bool () const	RbTorchAI::Dimname#is_basic	native	typed C++ call
-67c2829b1de16e28e183	at::Dimname::isValidName	bool (const std::string &)	RbTorchAI::Dimname.is_valid_name	native	typed C++ call
-54c1cd62e23e6a44f038	at::Dimname::isWildcard	bool () const	RbTorchAI::Dimname#is_wildcard	native	typed C++ call
-cf0d6382afd6c7391fa9	at::Dimname::matches	bool (Dimname) const	RbTorchAI::Dimname#matches	native	typed C++ call
-2c889852f826b75818fe	at::Dimname::symbol	Symbol () const	RbTorchAI::Dimname#symbol	native	typed C++ call
-68f1a26198b89c04cbab	at::Dimname::type	NameType () const	RbTorchAI::Dimname#type	native	typed C++ call
-ee1b4ddc6114dad9df47	at::Dimname::unify	std::optional<Dimname> (Dimname) const	RbTorchAI::Dimname#unify	native	typed C++ call
-0bd0adb2be3eb48670ed	at::Dimname::wildcard	Dimname ()	RbTorchAI::Dimname.wildcard	native	typed C++ call
 f9bc6de3547f0a34855a	at::DisableRecordFunctionGuard::DisableRecordFunctionGuard	void ()	RbTorchAI::DisableRecordFunctionGuard.new	native	typed C++ call
 75bb4c2b9ff2df578655	at::Generator::graphsafe_get_state	Generator () const	RbTorchAI::Generator#graphsafe_get_state	adapter	native method of an earlier stage
 9bde6b103838d6128b3b	at::Generator::graphsafe_set_state	void (const Generator &)	RbTorchAI::Generator#graphsafe_set_state	adapter	native method of an earlier stage
 b3581987e668ec2d5b00	at::Generator::key_set	DispatchKeySet () const	RbTorchAI::Generator#key_set	adapter	native method of an earlier stage
 d0a64d45a54e145feeb1	at::GetGeneratorForPrivateuse1	at::Generator (c10::DeviceIndex)	RbTorchAI.get_generator_for_privateuse1	native	typed C++ call
-85947e6c1c38b02820a8	at::NamedTensorMeta::NamedTensorMeta	void (HAS_NON_WILDCARD, DimnameList)	RbTorchAI::NamedTensorMeta.new	native	typed C++ call
-51b0848defb88a90a49c	at::NamedTensorMeta::NamedTensorMeta	void (HAS_NON_WILDCARD, std::vector<Dimname> &&)	RbTorchAI::NamedTensorMeta.new	native	typed C++ call
-1ccc6444288581050c70	at::NamedTensorMeta::check_invariants	void () const	RbTorchAI::NamedTensorMeta#check_invariants	native	typed C++ call
-cf90b9f055c6b9bd0086	at::NamedTensorMeta::names	DimnameList () const	RbTorchAI::NamedTensorMeta#names	native	typed C++ call
-8062d49b3c09cbaa8cce	at::NamedTensorMeta::set_names	void (HAS_NON_WILDCARD, DimnameList)	RbTorchAI::NamedTensorMeta#set_names	native	typed C++ call
-000e8fcf7b23670278c8	at::NamedTensorMeta::set_names	void (HAS_NON_WILDCARD, std::vector<Dimname> &&)	RbTorchAI::NamedTensorMeta#set_names	native	typed C++ call
-5ef87cd2de8515b29fee	at::NamedTensorMeta::slow_dim	int64_t () const	RbTorchAI::NamedTensorMeta#slow_dim	native	typed C++ call
-cb2bc07a982ce7dfcb29	at::NoNamesGuard::NoNamesGuard	void ()	RbTorchAI::NoNamesGuard.new	native	typed C++ call
-af1f7d11ec2102124e55	at::NoNamesGuard::reset	void ()	RbTorchAI::NoNamesGuard#reset	native	typed C++ call
 44302e4b30027dece9bf	at::NoTF32Guard::NoTF32Guard	void ()	RbTorchAI::NoTF32Guard.new	native	typed C++ call
 627fc7d1b2172dfd9708	at::NoTF32Guard::should_disable_tf32	bool ()	RbTorchAI::NoTF32Guard.should_disable_tf32	native	typed C++ call
 e6dc23410d864b7917d8	at::OperandInfo::OperandInfo	void (OperandInfo &&) noexcept	RbTorchAI::OperandInfo.move	native	typed C++ call
@@ -70,8 +51,6 @@ c3aaf0be5137558eff99	at::ROCmBackwardPassGuard::is_backward_pass	bool ()	RbTorch
 57238b7474d8b55a06cc	at::RecordFunction::RecordFunction	void (StepCallbacks &&)	RbTorchAI::RecordFunction.new	native	typed C++ call
 04a537863fb41192d362	at::RecordFunction::_setAsync	void ()	RbTorchAI::RecordFunction#_set_async	native	typed C++ call
 f91b5e281b4e5e6dad57	at::RecordFunction::_setStaticRuntimeOutVariant	void ()	RbTorchAI::RecordFunction#_set_static_runtime_out_variant	native	typed C++ call
-7e87c55dde8e9b6ee328	at::RecordFunction::before	void (const char *, int64_t)	RbTorchAI::RecordFunction#before	native	the name is interned for the lifetime of the process
-7561c3aafb3be14d7d1c	at::RecordFunction::before	void (std::string, int64_t)	RbTorchAI::RecordFunction#before	native	the name is interned for the lifetime of the process
 a062ebcb676e319e2f35	at::RecordFunction::currentThreadId	uint64_t ()	RbTorchAI::RecordFunction.current_thread_id	native	typed C++ call
 84b947d71e7c653818be	at::RecordFunction::debugHandle	int64_t () const	RbTorchAI::RecordFunction#debug_handle	native	typed C++ call
 7d1dd310f57f4e7c86a5	at::RecordFunction::end	void ()	RbTorchAI::RecordFunction#end	native	typed C++ call
@@ -131,12 +110,8 @@ b33c9673938271e4dfca	at::StringView::StringView	void (std::string)	RbTorchAI::AT
 ec576dc9fbdfdc036e2f	at::TensorArg::TensorArg	void (const Tensor &, const char *, int)	RbTorchAI::TensorArg.new	native	typed C++ call
 2ce46911ed4d0fa6f169	at::TensorBase::expect_contiguous	c10::MaybeOwned<TensorBase> (MemoryFormat) const &	RbTorchAI::Tensor#expect_contiguous	native	1 optional trailing C++ defaults
 e5801bb1ec42d954f769	at::TensorBase::getIntrusivePtr	const c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl> &() const	RbTorchAI::Tensor#get_intrusive_ptr	adapter	native method of an earlier stage
-1d0694edbd19b5d45b7d	at::TensorBase::get_named_tensor_meta	NamedTensorMeta *()	RbTorchAI::Tensor#get_named_tensor_meta	native	typed C++ call
-817532da2e757afd4a66	at::TensorBase::get_named_tensor_meta	const NamedTensorMeta *() const	RbTorchAI::Tensor#get_named_tensor_meta	native	typed C++ call
 530e2530f3de19a74656	at::TensorBase::key_set	DispatchKeySet () const	RbTorchAI::Tensor#key_set	native	typed C++ call
 95b8344eb72f2871b000	at::TensorBase::name	const std::string &() const	RbTorchAI::Tensor#name	native	typed C++ call
-3f3c39f96882c859fd3f	at::TensorBase::names	DimnameList () const	RbTorchAI::Tensor#names	native	typed C++ call
-6cdbccb52b5e92195027	at::TensorBase::opt_names	std::optional<DimnameList> () const	RbTorchAI::Tensor#opt_names	native	typed C++ call
 430fdf510df3dae0c29d	at::TensorBase::quantizer	QuantizerPtr () const	RbTorchAI::Tensor#quantizer	native	typed C++ call
 583e08f2b1fb0055b171	at::TensorBase::suggest_memory_format	at::MemoryFormat (bool) const	RbTorchAI::Tensor#suggest_memory_format	native	1 optional trailing C++ defaults
 492387a608d4da866abc	at::TensorBase::unsafeGetTensorImpl	TensorImpl *() const	RbTorchAI::Tensor#unsafe_get_tensor_impl	native	typed C++ call
@@ -146,13 +121,9 @@ e5801bb1ec42d954f769	at::TensorBase::getIntrusivePtr	const c10::intrusive_ptr<Te
 7f96350d390defa10f10	at::TensorBase::wrap_tensor_impl	TensorBase (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	RbTorchAI::Tensor.wrap_tensor_impl	native	typed C++ call
 93ed45532aae16d868ea	at::TensorGeometryArg::TensorGeometryArg	void (TensorArg)	RbTorchAI::TensorGeometryArg.new	native	typed C++ call
 28257d8222717a5e2d83	at::TensorGeometryArg::TensorGeometryArg	void (TensorGeometry, const char *, int)	RbTorchAI::TensorGeometryArg.new	native	typed C++ call
-500fdb8d0cddf9634fd3	at::TensorIterator::set_output_raw_strided	void (int64_t, IntArrayRef, IntArrayRef, TensorOptions, DimnameList)	RbTorchAI::TensorIterator#set_output_raw_strided	native	typed C++ call
 157d11a84459fe03eb3f	at::TensorIteratorBase::_unsafe_set_arg_data	void (const int64_t, void *)	RbTorchAI::TensorIterator#_unsafe_set_arg_data	native	typed C++ call
 4771194749f10512438f	at::TensorIteratorBase::data_ptr	void *(int64_t) const	RbTorchAI::TensorIterator#data_ptr	native	typed C++ call
 db9f27837c4bfd72c5d2	at::TensorIteratorBase::get_base_ptrs	PtrVector () const	RbTorchAI::TensorIterator#get_base_ptrs	native	typed C++ call
-c34d8f9e51cab4e730f3	at::TensorIteratorBase::get_dim_names	NameVector &()	RbTorchAI::TensorIterator#get_dim_names	native	typed C++ call
-f0c8a75550257ca1afdf	at::TensorIteratorBase::get_dim_names	const NameVector &() const	RbTorchAI::TensorIterator#get_dim_names	native	typed C++ call
-2c1541a09b0c9067625b	at::TensorIteratorBase::set_output_raw_strided	void (int64_t, IntArrayRef, IntArrayRef, TensorOptions, DimnameList)	RbTorchAI::TensorIterator#set_output_raw_strided	native	typed C++ call
 44867ac5a59d92d5dc5a	at::TensorIteratorBase::split	std::unique_ptr<TensorIterator> (int)	RbTorchAI::TensorIterator#split	native	typed C++ call
 f219482a1f8f46cf93e7	at::TensorIteratorBase::unsafe_replace_operand	void (int64_t, void *)	RbTorchAI::TensorIterator#unsafe_replace_operand	native	typed C++ call
 f77c59a4ab37050a7a86	at::TensorIteratorBase::with_32bit_indexing	SplitUntil32Bit () const	RbTorchAI::TensorIterator#with_32bit_indexing	native	typed C++ call
@@ -200,13 +171,7 @@ f84d9252de14169a168f	at::checkSize	void (CheckedFrom, const TensorGeometryArg &,
 77b5358f7437880284f8	at::checkSize	void (CheckedFrom, const TensorGeometryArg &, int64_t, int64_t)	RbTorchAI.check_size	native	typed C++ call
 bbfe43b00238ef9f584d	at::checkSize_symint	void (CheckedFrom, const TensorGeometryArg &, c10::SymIntArrayRef)	RbTorchAI.check_size_symint	native	typed C++ call
 e383f76f4dc46a8211e3	at::checkSize_symint	void (CheckedFrom, const TensorGeometryArg &, int64_t, const c10::SymInt &)	RbTorchAI.check_size_symint	native	typed C++ call
-862660f3e65ac4910f4b	at::check_names_valid_for	void (const TensorBase &, DimnameList)	RbTorchAI.check_names_valid_for	native	symbol not exported; reimplemented after the LibTorch 2.8.0 source
-7242bc2391833f74b52c	at::check_names_valid_for	void (size_t, DimnameList)	RbTorchAI.check_names_valid_for	native	symbol not exported; reimplemented after the LibTorch 2.8.0 source
-5e624bd85beb7c6e795e	at::default_names	DimnameList (size_t)	RbTorchAI.default_names	native	symbol not exported; reimplemented after the LibTorch 2.8.0 source
 f129e471eb29bd2ead3c	at::device_of	std::optional<Device> (ITensorListRef)	RbTorchAI.device_of	native	typed C++ call
-1e43ecbcc24aedf6c30e	at::dim_list_to_bitset	std::bitset<dim_bitset_size> (OptionalIntArrayRef, size_t)	RbTorchAI.dim_list_to_bitset	native	typed C++ call
-f2ce699d6c008ee7c4e6	at::dimname_to_position	int64_t (const Tensor &, Dimname)	RbTorchAI.dimname_to_position	native	typed C++ call
-fbf2d98cc6d353f58a0b	at::dimnames_to_positions	std::vector<int64_t> (const Tensor &, DimnameList)	RbTorchAI.dimnames_to_positions	native	typed C++ call
 16ad1733a56f9651d85a	at::disableCallback	void (CallbackHandle)	RbTorchAI.disable_callback	native	typed C++ call
 b7a1328284357b5f5d4f	at::expand_outplace	std::vector<Tensor> (TensorList)	RbTorchAI.expand_outplace	native	typed C++ call
 321dd02820b3306ddf57	at::functorch::FuncTorchTLSBase::checkSupportsCppAutogradFunction	void () const	RbTorchAI::Functorch::FuncTorchTLSBase#check_supports_cpp_autograd_function	native	typed C++ call
@@ -223,7 +188,6 @@ cea801bbc958fa2c6aa4	at::get_overlap_status	MemOverlapStatus (const c10::TensorI
 4531bb2ce10c5501d51c	at::globalDeprecatedTypePropertiesRegistry	DeprecatedTypePropertiesRegistry &()	RbTorchAI.global_deprecated_type_properties_registry	native	typed C++ call
 ad076407de372b8e363a	at::has_internal_overlap	MemOverlap (c10::TensorImpl *)	RbTorchAI.has_internal_overlap	native	typed C++ call
 18996a4689d6a094f9c2	at::has_internal_overlap	MemOverlap (const TensorBase &)	RbTorchAI.has_internal_overlap	native	typed C++ call
-84287572ca3be9e6c042	at::has_names	bool (const ITensorListRef &)	RbTorchAI.has_names	native	typed C++ call
 5aa087065252c7d7e489	at::indexing::EllipsisIndexType::EllipsisIndexType	void ()	RbTorchAI::Indexing::EllipsisIndexType.new	native	typed C++ call
 3e116a212a94a30103e8	at::indexing::Slice::Slice	void (std::optional<c10::SymInt>, std::optional<c10::SymInt>, std::optional<c10::SymInt>)	RbTorchAI::Indexing::Slice.new	native	3 optional trailing C++ defaults
 1e373a54717858ffbc62	at::indexing::Slice::start	c10::SymInt () const	RbTorchAI::Indexing::Slice#start	native	typed C++ call
@@ -247,11 +211,8 @@ ec173b65833de86b5285	at::indexing::TensorIndex::is_slice	bool () const	RbTorchAI
 f6b78277e23c76eff0f2	at::indexing::TensorIndex::is_tensor	bool () const	RbTorchAI::Indexing::TensorIndex#is_tensor	native	typed C++ call
 b783f5dceb187d48dac1	at::indexing::TensorIndex::slice	const Slice &() const	RbTorchAI::Indexing::TensorIndex#slice	native	typed C++ call
 be9c1fdc01ccd92a621f	at::indexing::TensorIndex::tensor	const Tensor &() const	RbTorchAI::Indexing::TensorIndex#tensor	native	typed C++ call
-00628b97166217a687b6	at::indexing::dispatch_index	Tensor (const Tensor &, std::vector<Tensor> &&)	RbTorchAI::Indexing.dispatch_index	native	typed C++ call
-656d5631d082b6dda228	at::indexing::dispatch_index_put_	Tensor (Tensor &, std::vector<Tensor> &&, const Tensor &)	RbTorchAI::Indexing.dispatch_index_put_	native	typed C++ call
 7d0690a47e80be043aaa	at::indexing::get_item	Tensor (const Tensor &, const ArrayRef<TensorIndex> &, bool)	RbTorchAI::Indexing.get_item	native	1 optional trailing C++ defaults
 5874ad4a8b3af108b65e	at::indexing::scalarToTensor	Tensor (const Scalar &, const TensorOptions &, const at::Device &)	RbTorchAI::Indexing.scalar_to_tensor	native	typed C++ call
-0c49c861c9434a0a88f6	at::indexing::set_item	void (const Tensor &, const ArrayRef<TensorIndex> &, const Tensor &, bool)	RbTorchAI::Indexing.set_item	native	1 optional trailing C++ defaults
 01419648bc21d120bf1e	at::indexing::slicePrefix1sSize	SymIntArrayRef (const SymIntArrayRef &)	RbTorchAI::Indexing.slice_prefix1s_size	native	typed C++ call
 03cafe0ee6fbcca9a397	at::inferExpandGeometry	std::tuple<std::vector<int64_t>, std::vector<int64_t>> (IntArrayRef, IntArrayRef, IntArrayRef)	RbTorchAI.infer_expand_geometry	native	typed C++ call
 ba8fbbb29fe76dc7c95d	at::infer_size_symdimvector	SymDimVector (SymIntArrayRef, SymIntArrayRef)	RbTorchAI.infer_size_symdimvector	native	typed C++ call
@@ -263,48 +224,13 @@ b81a7aaeb5ff6b118df6	at::internal::OpaqueOptionalTensorRef::OpaqueOptionalTensor
 b8beccbb0d83119fdf90	at::internal::OpaqueOptionalTensorRef::get	const OptionalTensorRef *() const	RbTorchAI::Internal::OpaqueOptionalTensorRef#get	native	typed C++ call
 3318ddfa0aeb31fcae0a	at::internal::OpaqueOptionalTensorRef::getTensor	const Tensor &() const	RbTorchAI::Internal::OpaqueOptionalTensorRef#get_tensor	native	typed C++ call
 805cae6d5772aab901d2	at::internal::ThreadIdGuard::ThreadIdGuard	void (int)	RbTorchAI::Internal::ThreadIdGuard.new	native	typed C++ call
-f919220f42606bb0bb04	at::internal_set_names_inplace	const TensorBase &(const TensorBase &, std::optional<DimnameList>)	RbTorchAI.internal_set_names_inplace	native	typed C++ call
-12032ef4cde9d59cb995	at::internal_set_names_inplace	const TensorBase &(const TensorBase &, std::vector<Dimname> &&, bool)	RbTorchAI.internal_set_names_inplace	native	typed C++ call
 4b3edd80d829719381c9	at::is_custom_op	bool (const c10::OperatorName &)	RbTorchAI.is_custom_op	native	typed C++ call
 da864bb7d8d549d84f5a	at::legacyExtractDispatchKey	DispatchKey (const TensorBase &)	RbTorchAI.legacy_extract_dispatch_key	native	typed C++ call
-44f2bd41d3c18f2d9912	at::legacy_cat_wrap_dim	int64_t (int64_t, const std::vector<std::vector<int64_t>> &)	RbTorchAI.legacy_cat_wrap_dim	native	typed C++ call
-565b32e7742d4ba10658	at::legacy_cat_wrap_dim_symint	int64_t (int64_t, const std::vector<std::vector<c10::SymInt>> &)	RbTorchAI.legacy_cat_wrap_dim_symint	native	typed C++ call
 e945f37eca6d4baae86a	at::maybe_data_ptr	void *(const Tensor &)	RbTorchAI.maybe_data_ptr	native	typed C++ call
 175cb109ec4c58f5929c	at::maybe_data_ptr	void *(const TensorArg &)	RbTorchAI.maybe_data_ptr	native	typed C++ call
-b6881e68cf655d88b3c2	at::maybe_wrap_dim	int64_t (int64_t, TensorImpl *)	RbTorchAI.maybe_wrap_dim	native	typed C++ call
-674f9896027e9c7efe1e	at::maybe_wrap_dim	int64_t (int64_t, const std::vector<std::vector<int64_t>> &)	RbTorchAI.maybe_wrap_dim	native	typed C++ call
 d3da52848a1305be5711	at::mt19937_engine::is_valid	bool ()	RbTorchAI::MT19937Engine#is_valid	native	typed C++ call
 93b4325f19a4d1378600	at::mt19937_engine::mt19937_engine	void (uint64_t)	RbTorchAI::MT19937Engine.new	native	1 optional trailing C++ defaults
 fefeea9fecccc79f6a03	at::mt19937_engine::seed	uint64_t () const	RbTorchAI::MT19937Engine#seed	native	typed C++ call
-46045f0c4c3a64a39e18	at::namedinference::TensorName::TensorName	void (ArrayRef<Dimname>, int)	RbTorchAI::Namedinference::TensorName.new	native	typed C++ call
-6da9e1849b128b6e281c	at::namedinference::TensorName::toDimname	Dimname () const	RbTorchAI::Namedinference::TensorName#to_dimname	native	typed C++ call
-9ea74b891c3ca8a6f998	at::namedinference::TensorName::unify	const TensorName &(const TensorName &, const char *) const	RbTorchAI::Namedinference::TensorName#unify	native	typed C++ call
-ff24ec85e4bdcd199edf	at::namedinference::TensorNames::TensorNames	void (ArrayRef<Dimname>)	RbTorchAI::Namedinference::TensorNames.new	native	typed C++ call
-b1f48294ca61255de7e6	at::namedinference::TensorNames::TensorNames	void (ArrayRef<Dimname>, int64_t, int64_t)	RbTorchAI::Namedinference::TensorNames.new	native	typed C++ call
-b9180f94b2e4804bf9ef	at::namedinference::TensorNames::append	void (TensorName)	RbTorchAI::Namedinference::TensorNames#append	native	typed C++ call
-c49093755830b8f98630	at::namedinference::TensorNames::checkUnique	void (const char *) const	RbTorchAI::Namedinference::TensorNames#check_unique	native	typed C++ call
-151f6b8c547a5f6dcd83	at::namedinference::TensorNames::toDimnameVec	std::vector<Dimname> () const	RbTorchAI::Namedinference::TensorNames#to_dimname_vec	native	typed C++ call
-583e59399de06096d242	at::namedinference::TensorNames::unifyFromRightInplace	TensorNames &(const TensorNames &, const char *)	RbTorchAI::Namedinference::TensorNames#unify_from_right_inplace	native	1 optional trailing C++ defaults
-e5581a4f43cbfeabc8c4	at::namedinference::are_names_equal	bool (TensorImpl *, TensorImpl *)	RbTorchAI::Namedinference.are_names_equal	native	typed C++ call
-9f3a5e10e556a119592a	at::namedinference::broadcast_to_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const char *)	RbTorchAI::Namedinference.broadcast_to_outnames	native	typed C++ call
-0f84ec5c7b6d8534fa83	at::namedinference::check_names_for_dot	void (TensorImpl *, TensorImpl *)	RbTorchAI::Namedinference.check_names_for_dot	native	typed C++ call
-c7e6961e88deab2757cf	at::namedinference::compute_baddbmm_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &, const Tensor &)	RbTorchAI::Namedinference.compute_baddbmm_outnames	native	typed C++ call
-ca792efb093ca8dfc8b6	at::namedinference::compute_bmm_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	RbTorchAI::Namedinference.compute_bmm_outnames	native	typed C++ call
-bc0b9886a3bd27a3b0e5	at::namedinference::compute_broadcast_outnames	std::vector<Dimname> (const Tensor &, const Tensor &)	RbTorchAI::Namedinference.compute_broadcast_outnames	native	typed C++ call
-5776e448a17c2aa55a5c	at::namedinference::compute_cdist_outnames	std::vector<Dimname> (const Tensor &, const Tensor &)	RbTorchAI::Namedinference.compute_cdist_outnames	native	typed C++ call
-e7e96595e368f1ecf78f	at::namedinference::compute_diagonal_outnames	std::vector<Dimname> (const Tensor &, int64_t, int64_t)	RbTorchAI::Namedinference.compute_diagonal_outnames	native	symbol not exported; reimplemented after the LibTorch 2.8.0 source
-1e270c12d47f093b87dd	at::namedinference::compute_matmul_outnames	std::vector<Dimname> (const Tensor &, const Tensor &)	RbTorchAI::Namedinference.compute_matmul_outnames	native	typed C++ call
-d2912e5c5c55ee0ad206	at::namedinference::compute_squeeze_outnames	std::vector<Dimname> (const Tensor &)	RbTorchAI::Namedinference.compute_squeeze_outnames	native	typed C++ call
-b14a68fa562a4fbf6689	at::namedinference::propagate_names	TensorImpl *(TensorImpl *, DimnameList, bool)	RbTorchAI::Namedinference.propagate_names	native	1 optional trailing C++ defaults
-999bec9c7225e1a00b68	at::namedinference::propagate_names	const Tensor &(const Tensor &, DimnameList, bool)	RbTorchAI::Namedinference.propagate_names	native	1 optional trailing C++ defaults
-a1133f7fea18210cad87	at::namedinference::propagate_names	void (TensorImpl *, TensorImpl *)	RbTorchAI::Namedinference.propagate_names	native	typed C++ call
-66aacc1ca2dce77d4a32	at::namedinference::propagate_names	void (const TensorBase &, DimnameList, bool)	RbTorchAI::Namedinference.propagate_names	native	1 optional trailing C++ defaults
-7413d04d098283bb8843	at::namedinference::propagate_names_for_addmm	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	RbTorchAI::Namedinference.propagate_names_for_addmm	native	typed C++ call
-a4f675c7891fc37691ad	at::namedinference::propagate_names_for_addmv	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	RbTorchAI::Namedinference.propagate_names_for_addmv	native	typed C++ call
-42a6a0d4a25acbdf2507	at::namedinference::propagate_names_if_nonempty	TensorImpl *(TensorImpl *, DimnameList, bool)	RbTorchAI::Namedinference.propagate_names_if_nonempty	native	1 optional trailing C++ defaults
-4c7f235440aace1d1d63	at::namedinference::propagate_names_if_nonempty	const Tensor &(const Tensor &, DimnameList, bool)	RbTorchAI::Namedinference.propagate_names_if_nonempty	native	1 optional trailing C++ defaults
-9cfa1d3a9aa26307e534	at::namedinference::propagate_names_if_nonempty	void (const TensorBase &, DimnameList, bool)	RbTorchAI::Namedinference.propagate_names_if_nonempty	native	1 optional trailing C++ defaults
-949c446355507b912bd7	at::namedinference::propagate_names_if_present_and_nonempty	const Tensor &(const Tensor &, std::optional<DimnameList>, bool)	RbTorchAI::Namedinference.propagate_names_if_present_and_nonempty	native	symbol not exported; reimplemented after the LibTorch 2.8.0 source
 36f4b3689dc7f45add31	at::reenableCallback	void (CallbackHandle)	RbTorchAI.reenable_callback	native	typed C++ call
 bcea17d3d7315c403f83	at::removeCallback	void (CallbackHandle)	RbTorchAI.remove_callback	native	typed C++ call
 fe72bab13f03b6319ea0	at::should_include_kernel_dtype	bool (const char *, at::ScalarType)	RbTorchAI.should_include_kernel_dtype	native	typed C++ call
@@ -321,6 +247,5 @@ aa4d61198092f977c412	at::tensor	Tensor (int8_t)	RbTorchAI::ATen.tensor	native	ty
 c44469d2e8cddd70332b	at::tensor	Tensor (int8_t, const TensorOptions &)	RbTorchAI::ATen.tensor	native	typed C++ call
 5c8d9cfa5a691f659216	at::tensor	Tensor (uint8_t)	RbTorchAI::ATen.tensor	native	typed C++ call
 94d2444211567637fdeb	at::tensor	Tensor (uint8_t, const TensorOptions &)	RbTorchAI::ATen.tensor	native	typed C++ call
-813a6a653ebfe6890456	at::unify_from_right	std::vector<Dimname> (DimnameList, DimnameList, const char *)	RbTorchAI.unify_from_right	native	1 optional trailing C++ defaults
 e49626d21cf2d25d0194	at::unsafeStorageFromTH	Storage (void *, bool)	RbTorchAI.unsafe_storage_from_th	native	takes a Storage as th_pointer; retain=false hands over a new reference
 c0517f9fdbc09e99881b	at::unsafeTensorFromTH	Tensor (void *, bool)	RbTorchAI.unsafe_tensor_from_th	native	takes a Ruby tensor as th_pointer; retain=false hands over a new reference

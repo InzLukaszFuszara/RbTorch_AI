@@ -52,8 +52,6 @@ VALUE word(VALUE,VALUE v){
         if(IS(bit_cast_double)) return DBL2NUM(c10::bit_cast<double>(n));
         if(IS(load_word)) return ULL2NUM(c10::load<uint64_t>(&n));
         if(IS(load_bytes)) return ULL2NUM(c10::load<uint64_t>(static_cast<const void*>(&n)));
-        if(IS(unsigned_signum)) return INT2NUM(signum(n,std::true_type{}));
-        if(IS(unsigned_negative)) return flag(is_negative(n,std::true_type{}));
         return ULL2NUM(twang_mix64(n));
     });
 }
@@ -198,7 +196,7 @@ void register_all(VALUE core){
 #define F(k,f,n,...) for(auto name:{__VA_ARGS__}) rb_define_singleton_method(k,name,RUBY_METHOD_FUNC(f),n)
 #define M(k,f,n,...) for(auto name:{__VA_ARGS__}) rb_define_method(k,name,RUBY_METHOD_FUNC(f),n)
     F(core,hash_pair,2,"hash_combine","get_hash","hash_value");
-    F(core,word,1,"twang_mix64","simple_get_hash","bit_cast_double","load_word","load_bytes","unsigned_signum","unsigned_negative");
+    F(core,word,1,"twang_mix64","simple_get_hash","bit_cast_double","load_word","load_bytes");
     F(core,strings,1,"print_sequence","key_str_repr","demangle","print_quoted_string","read_complex");
     F(core,join,2,"join");
     F(core,replace,3,"replace_all");

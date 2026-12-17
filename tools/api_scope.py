@@ -223,13 +223,19 @@ def summarize(records, output):
 
 
 def reclassify():
-    """Apply policy() to the existing scope.tsv (no Clang inventory needed) and rewrite the summary."""
+    """Apply policy() and audit/removed-*.tsv to the existing scope.tsv (no Clang inventory needed)
+    and rewrite the summary."""
     with (AUDIT / "scope.tsv").open(encoding="utf-8", newline="") as stream:
         records = list(csv.DictReader(stream, delimiter="\t"))
+    gone = libtorch.removed()
     for r in records:
         if r["status"] == "public" and r["cpp"] in NOT_EXPORTED:
             r["status"], reason = policy(r["cpp"], r["header"])
             r["basis"] = r["basis"].replace("accessible-declaration", reason)
+        # 2.2: declarations the pinned LibTorch no longer has (audit/removed-<version>.tsv).
+        if r["status"] == "public" and (r["id"] in gone or (r["cpp"], r["type"]) in gone):
+            r["status"] = "removed"
+            r["basis"] = r["basis"].replace("accessible-declaration", f"removed-in-{libtorch.VERSION}")
     with (AUDIT / "scope.tsv").open("w") as stream:
         writer = csv.DictWriter(stream, FIELDS, delimiter="\t", lineterminator="\n")
         writer.writeheader()
@@ -242,7 +248,7 @@ def reclassify():
             if r["cpp"] in NOT_EXPORTED and r["status"] == "internal":
                 writer.writerow([r["id"], r["cpp"], r["type"], r["header"], r["line"],
                                  "declared without TORCH_API/TORCH_PYTHON_API and not in the dynamic symbol table "
-                                 f"of LibTorch {libtorch.VERSION}; " + NOT_EXPORTED[r["cpp"]]])
+                                 "of LibTorch 2.8.0 (recheck in 2.3); " + NOT_EXPORTED[r["cpp"]]])
 
 
 if __name__ == "__main__":

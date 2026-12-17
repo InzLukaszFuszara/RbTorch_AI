@@ -11,7 +11,7 @@ class FinalC10Test < Minitest::Test
 
   def test_inventory
     inventory = rows('overloads')
-    assert_equal 3638, inventory.size
+    assert_equal 3416, inventory.size
     assert_equal ['candidate'], inventory.map(&:last).uniq
     check_manifest(inventory)
   end
@@ -19,7 +19,7 @@ class FinalC10Test < Minitest::Test
   def check_manifest(inventory)
     index = inventory.to_h { |row| [row.first, row.values_at(1, 2, 4)] }
     added = rows('implemented-4')
-    assert_equal 37, added.map(&:first).uniq.size
+    assert_equal 35, added.map(&:first).uniq.size
     added.each { |row| check_entry(index, row) }
   end
 

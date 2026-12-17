@@ -20,11 +20,7 @@
 # tak jak w C++: <tt>RbTorchAI.randint(3, [2, 3], TensorOptions.new)</tt> zwraca float32,
 # a bez obiektu obowiązuje wartość domyślna schematu (int64).
 #
-# Argumenty Dimname przyjmują nazwę (<tt>"N"</tt>, <tt>:N</tt>), obiekt RbTorchAI::Dimname
-# albo nazwę kwalifikowaną <tt>"dimname::N"</tt>. Listę argumentów Dimname generuje
-# tools/aten_dimnames.py (ext/rbtorch_ai/dimnames.inc).
-#
 # <tt>resize_out</tt> i <tt>resize_as_out</tt> zwracają +self+, jak typowane API C++
-# LibTorch 2.8.0 (jądro w postaci boxed zwraca +out+).
+# LibTorch (jądro w postaci boxed zwraca +out+).
 module RbTorchAI
 end

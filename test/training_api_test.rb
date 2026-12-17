@@ -101,7 +101,7 @@ class TrainingApiTest < Minitest::Test
 
   def stage_ids
     rows = File.foreach(File.join(AUDIT, 'scope.tsv'), encoding: 'UTF-8').map { |line| line.split("\t") }
-    rows.select { |row| row[3] == '1.7' }.map(&:first).sort
+    rows.select { |row| row[3] == '1.7' && row[1] != 'removed' }.map(&:first).sort
   end
 
   def table(name)

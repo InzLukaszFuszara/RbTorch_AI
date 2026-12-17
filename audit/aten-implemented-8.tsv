@@ -2,13 +2,9 @@ id	cpp	type	ruby	binding	scope
 c5d4b4daee1206ae3ccb	at::Generator::getIntrusivePtr	const c10::intrusive_ptr<c10::GeneratorImpl> &() const	RbTorchAI::Generator#get_intrusive_ptr	native	typed C++ call
 79186d9f5c07d96b09f5	at::Generator::unsafeGetGeneratorImpl	c10::GeneratorImpl *() const	RbTorchAI::Generator#unsafe_get_generator_impl	native	typed C++ call
 282692a1516a3bd772f9	at::Generator::unsafeReleaseGeneratorImpl	c10::GeneratorImpl *()	RbTorchAI::Generator#unsafe_release_generator_impl	native	the released reference is owned by the returned Generator
-522e1b44fadfc59fe1f0	at::NamedTensorMeta::clone	std::unique_ptr<c10::NamedTensorMetaInterface> () const	RbTorchAI::NamedTensorMeta#clone	native	the copy is returned as NamedTensorMeta
 59d3ac2d523d1c56f16f	at::OperandInfo::OperandInfo	void (c10::MaybeOwned<TensorBase> &&)	RbTorchAI::OperandInfo.new	native	typed C++ call
 070cb7fd33f2c4c2a8d5	at::OperandInfo::exchange_tensor	void (c10::MaybeOwned<TensorBase> &&)	RbTorchAI::OperandInfo#exchange_tensor	native	typed C++ call
 e6d8721c686b2dece8f2	at::OperandInfo::tensor	void (c10::MaybeOwned<TensorBase> &&)	RbTorchAI::OperandInfo#tensor	native	typed C++ call
 f3245b8d2341c86bf912	at::Quantizer::equalTo	bool (QuantizerPtr) const	RbTorchAI::C10::Quantizer#equal_to	native	typed C++ call
 300df8e2d2e407936de8	at::checked_dense_tensor_list_unwrap	std::vector<TensorImpl *> (ArrayRef<Tensor>, const char *, int, c10::DeviceType, ScalarType)	RbTorchAI.checked_dense_tensor_list_unwrap	native	typed C++ call
-6fb572f574b177d0aad3	at::legacy_cat_wrap_dim	int64_t (int64_t, const MaterializedITensorListRef &)	RbTorchAI.legacy_cat_wrap_dim	native	typed C++ call
-790a8b56cb00f021b936	at::namedinference::compute_cat_outnames	std::vector<Dimname> (const MaterializedITensorListRef &)	RbTorchAI::Namedinference.compute_cat_outnames	native	typed C++ call
-915cb7a78ce4562cba95	at::namedinference::compute_squeeze_outnames	std::vector<Dimname> (const Tensor &, std::bitset<dim_bitset_size>)	RbTorchAI::Namedinference.compute_squeeze_outnames	native	typed C++ call
 72311edc7ccc2ce4578b	at::new_shm_fd_storage	c10::intrusive_ptr<c10::StorageImpl> (size_t)	RbTorchAI.new_shm_fd_storage	native	typed C++ call

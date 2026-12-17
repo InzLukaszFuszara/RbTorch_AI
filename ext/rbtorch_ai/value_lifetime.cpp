@@ -285,7 +285,6 @@ VALUE more_box(VALUE self) {
         }
         if (IS(dump)) { v.dump(); return Qnil; }
         if (IS(internal_to_pointer)) return ULL2NUM(reinterpret_cast<uintptr_t>(v.internalToPointer()));
-        if (IS(to_dimname)) return ruby_string(v.toDimname().symbol().toUnqualString());
         if (IS(hash_identity)) return SIZET2NUM(Box::HashIdentityIValue{}(v));
         if (IS(hash_alias)) return SIZET2NUM(Box::HashAliasedIValue{}(v));
         if (IS(tuple_hash)) return SIZET2NUM(c10::ivalue::Tuple::hash(v.toTupleRef()));
@@ -423,7 +422,7 @@ void register_all(VALUE core) {
         rb_define_singleton_method(core,name,RUBY_METHOD_FUNC(comparator),1);
     for (auto name : {"collect_any","collect_all"})
         rb_define_singleton_method(core,name,RUBY_METHOD_FUNC(collect),1);
-    M(box_class,more_box,0,"take_future","take_await","dump","internal_to_pointer","to_dimname",
+    M(box_class,more_box,0,"take_future","take_await","dump","internal_to_pointer",
       "hash_identity","hash_alias","tuple_hash","visit","hash_tensor","unsafe_to_tensor_impl");
     M(box_class,compare_box,1,"same_alias","same_identity","fast_equals_for_container");
     M(box_class,set_elements,1,"set_elements");

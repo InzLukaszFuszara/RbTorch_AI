@@ -14,7 +14,7 @@ compares it with the Ruby result.
 * functional_<name>: functions with FuncOptions objects, output and input gradients.
 * other cases: containers, init, utils, serialization and errors.
 
-Build: python3 -B tools/nn_reference.py && c++ -std=c++17 -O1 -I$LIBTORCH/include \\
+Build: python3 -B tools/nn_reference.py && c++ -std=c++20 -O1 -I$LIBTORCH/include \\
   -I$LIBTORCH/include/torch/csrc/api/include tools/nn_reference.cpp -L$LIBTORCH/lib \\
   -Wl,-rpath,$LIBTORCH/lib -ltorch_cpu -lc10 -o /tmp/nn_reference && /tmp/nn_reference > audit/nn-reference.tsv
 """

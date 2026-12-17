@@ -1149,11 +1149,8 @@ void register_rest(VALUE mod) {
     RB_DEF(object_class<at::DeprecatedTypeProperties>, "==", equal_objects<at::DeprecatedTypeProperties>, 1);
     RB_DEF(object_class<at::DeprecatedTypeProperties>, "!=", different_objects<at::DeprecatedTypeProperties>, 1);
     RB_DEF(object_class<at::DeprecatedTypeProperties>, "to_tensor_options", type_options, 0);
-    RB_DEF(object_class<at::Dimname>, "==", equal_objects<at::Dimname>, 1);
-    RB_DEF(object_class<at::Dimname>, "!=", different_objects<at::Dimname>, 1);
     RB_DEF(object_class<at::Range>, "/", range_divide, 1);
     RB_DEF(object_class<at::DeprecatedTypeProperties>, "to_s", streamed_object<at::DeprecatedTypeProperties>, 0);
-    RB_DEF(object_class<at::Dimname>, "to_s", streamed_object<at::Dimname>, 0);
     RB_DEF(object_class<at::Range>, "to_s", range_to_s, 0);
     RB_DEF(object_class<at::TensorGeometryArg>, "to_s", streamed_object<at::TensorGeometryArg>, 0);
     RB_DEF(object_class<at::indexing::Slice>, "to_s", streamed_object<at::indexing::Slice>, 0);

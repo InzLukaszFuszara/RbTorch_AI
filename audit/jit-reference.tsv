@@ -13,7 +13,7 @@ save_records	[["archive/extra/meta.txt", 0, 14695981039346656037]]
 load_cpp_archive	[[1.5, -3.75], [3.0, -2.25], [[2.0, 4.0], 3], [["w", [1.0, -2.0]]], "from C++"]
 cpp_loads_ruby	[[1.5, -3.75], [3.0, -2.25], [[2.0, 4.0], 3], [["w", [1.0, -2.0]]], "from Ruby"]
 load_missing	[:error, "open file failed because of errno 2 on fopen: No such file or directory, file path: /nonexistent/rbtorch_ai_model.pt"]
-load_garbage	[:error, "PytorchStreamReader failed reading zip archive: not a ZIP archive"]
+load_garbage	[:error, "PytorchStreamReader failed reading zip archive: not a ZIP archive. This is an internal miniz error. If you are seeing this error, there is a high likelihood that your checkpoint file is corrupted. This can happen if the checkpoint was not saved properly, was transferred incorrectly, or the file was modified after saving."]
 eval_mode	[false, true]
 compile_mul_add	13
 compile_total	3.75

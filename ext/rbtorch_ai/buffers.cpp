@@ -1,5 +1,4 @@
 // SPDX-License-Identifier: GPL-3.0-only
-#include <ATen/core/NamedTensor.h>
 #include <c10/core/SymbolicShapeMeta.h>
 #include "api.hpp"
 #include <c10/core/CPUAllocator.h>
@@ -274,9 +273,8 @@ VALUE shared(VALUE, VALUE a, VALUE b) {
 #define FACTORY(k, fn, n, ...) for (auto m : {__VA_ARGS__}) rb_define_singleton_method(k, m, RUBY_METHOD_FUNC(fn), n)
 TensorImpl& writable(VALUE);
 using Backend = Owned<intrusive_ptr<c10::BackendMeta>>;
-using Names = Owned<std::unique_ptr<NamedTensorMetaInterface>>;
 using Extra = Owned<std::unique_ptr<ExtraMeta>>;
-VALUE backend_class, names_class, extra_class;
+VALUE backend_class, extra_class;
 std::optional<std::string> message(VALUE v) {
     return NIL_P(v) ? std::nullopt : std::optional<std::string>(string_arg(v));
 }
@@ -289,38 +287,16 @@ VALUE clone_backend(VALUE self) {
         return Backend::create(backend_class,p->clone(p));
     });
 }
-VALUE new_names(VALUE k, VALUE array) {
-    return checked([&] {
-        if (!RB_TYPE_P(array,T_ARRAY) || !RARRAY_LEN(array)) throw Mismatch{};
-        std::vector<at::Dimname> names;
-        for (long i=0; i<RARRAY_LEN(array); ++i) {
-            auto name = string_arg(rb_ary_entry(array,i));
-            TORCH_CHECK(at::Dimname::isValidName(name));
-            auto dim = at::Dimname::fromSymbol(Symbol::dimname(name));
-            TORCH_CHECK(std::find(names.begin(),names.end(),dim)==names.end());
-            names.push_back(dim);
-        }
-        return Names::create(k,std::make_unique<at::NamedTensorMeta>(at::NamedTensorMeta::HasNonWildcard,std::move(names)));
-    });
-}
-VALUE names_info(VALUE self) {
-    return checked([&]() -> VALUE {
-        ID id = rb_frame_this_func();
-        auto& p = Names::get(self);
-        return IS(clone) ? Names::create(names_class,p->clone()) : LL2NUM(p->slow_dim());
-    });
-}
 VALUE new_extra(int n,VALUE* a,VALUE k) {
-    rb_check_arity(n,0,5);
+    rb_check_arity(n,0,4);
     return checked([&] {
         if (!n) return Extra::create(k,std::make_unique<ExtraMeta>());
         if (n==1 && rb_typeddata_is_kind_of(a[0],&Extra::type))
             return Extra::create(k,std::make_unique<ExtraMeta>(*Extra::get(a[0])));
         return Extra::create(k,std::make_unique<ExtraMeta>(
             NIL_P(a[0]) ? nullptr : std::make_unique<SymbolicShapeMeta>(Owned<SymbolicShapeMeta>::get(a[0])),
-            n>1 && !NIL_P(a[1]) ? Names::get(a[1])->clone() : nullptr,
-            n>2 && !NIL_P(a[2]) ? Backend::get(a[2]) : nullptr,
-            n>3 ? message(a[3]) : std::nullopt, n>4 ? message(a[4]) : std::nullopt));
+            n>1 && !NIL_P(a[1]) ? Backend::get(a[1]) : nullptr,
+            n>2 ? message(a[2]) : std::nullopt, n>3 ? message(a[3]) : std::nullopt));
     });
 }
 VALUE clone_extra(VALUE self) {
@@ -364,10 +340,7 @@ VALUE metadata(VALUE self,VALUE value) {
         ID id = rb_frame_this_func();
         auto& t = writable(self);
         if (IS(set_backend_meta)) t.set_backend_meta(NIL_P(value) ? nullptr : Backend::get(value));
-        else if (IS(set_named_tensor_meta)) {
-            TORCH_CHECK(NIL_P(value) || Names::get(value)->slow_dim()==t.dim());
-            t.set_named_tensor_meta(NIL_P(value) ? nullptr : Names::get(value)->clone());
-        } else if (IS(set_autograd_meta)) {
+        else if (IS(set_autograd_meta)) {
             TORCH_CHECK(NIL_P(value));
             t.set_autograd_meta(nullptr);
         } else if (IS(release_storage_and_set_meta_custom_data_ptr_error_msg_))
@@ -581,15 +554,11 @@ void register_all(VALUE core) {
         "release_data_and_set_meta_custom_data_ptr_error_msg_");
     METHODS(storage_impl,Store::close,0,"close");
     CLASS(backend_class,"BackendMeta",rb_cObject);
-    CLASS(names_class,"NamedTensorMetaInterface",rb_cObject);
     CLASS(extra_class,"ExtraMeta",rb_cObject);
-    for (auto p : {&backend_class,&names_class,&extra_class}) rb_global_variable(p);
+    for (auto p : {&backend_class,&extra_class}) rb_global_variable(p);
     FACTORY(backend_class,new_backend,0,"new");
     METHODS(backend_class,clone_backend,0,"clone");
     METHODS(backend_class,Backend::close,0,"close");
-    FACTORY(names_class,new_names,1,"new");
-    METHODS(names_class,names_info,0,"clone","slow_dim");
-    METHODS(names_class,Names::close,0,"close");
     FACTORY(extra_class,new_extra,-1,"new");
     METHODS(extra_class,clone_extra,0,"clone");
     METHODS(extra_class,Extra::close,0,"close");
@@ -597,7 +566,7 @@ void register_all(VALUE core) {
     METHODS(ptr,replace_deleter,2,"compare_exchange_deleter");
     METHODS(ptr,tag_buffer,1,"unsafe_set_device");
     VALUE k = implementation::impl_class;
-    METHODS(k,metadata,1,"set_backend_meta","set_named_tensor_meta","set_autograd_meta","_change_backend_component_keys",
+    METHODS(k,metadata,1,"set_backend_meta","set_autograd_meta","_change_backend_component_keys",
         "release_storage_and_set_meta_custom_data_ptr_error_msg_","set_custom_device","set_custom_layout",
         "set_python_custom_device","set_python_custom_layout","set_custom_sizes_strides","set_python_custom_sizes_strides",
         "set_python_dispatch");
@@ -677,7 +646,6 @@ VALUE tensor_read(VALUE self) {
         if (IS(unsafe_storage)) return Store::create(storage_class, t.unsafe_storage());
         if (IS(get_backend_meta)) return address(t.get_backend_meta());
         if (IS(autograd_meta)) return address(t.autograd_meta());
-        if (IS(named_tensor_meta)) return address(t.named_tensor_meta());
         if (IS(pyobj_slot)) return address(t.pyobj_slot());
         if (IS(grad) || IS(mutable_grad)) {
             const auto& g = IS(grad) ? t.grad() : t.mutable_grad();
@@ -829,7 +797,7 @@ void register_tensor(VALUE k) {
     METHODS(k,generic,-1,"generic_sizes","_generic_sizes","generic_strides","_generic_strides",
             "generic_storage_offset","_generic_storage_offset");
     METHODS(k,tensor_read,0,"dtype","layout","version_counter","bump_version","unsafe_storage","grad","mutable_grad",
-            "sizes_and_strides","get_backend_meta","autograd_meta","named_tensor_meta","pyobj_slot","data","mutable_data","mutable_float_data",
+            "sizes_and_strides","get_backend_meta","autograd_meta","pyobj_slot","data","mutable_data","mutable_float_data",
             "free_memory","release_resources","remove_autograd_key","set_storage_access_should_throw","data_ptr_impl","data_dtype_initialized",
             "mutable_data_ptr_impl","mutable_data_dtype_initialized");
     METHODS(k,tensor_write,1,"has_compatible_shallow_copy_type","set_requires_grad","set_allow_tensor_metadata_change",

@@ -10,7 +10,6 @@ template<class K> VALUE kernel(VALUE k){
     return checked([&]{
         ID id=rb_frame_this_func();
         if(IS(make_fallthrough)) return Owned<K>::create(k,K::makeFallthrough());
-        if(IS(make_named_not_supported)) return Owned<K>::create(k,K::makeNamedNotSupported());
         if(IS(make_ambiguous_autograd_other)) return Owned<K>::create(k,K::makeAmbiguousAutogradOther());
         return Owned<K>::create(k);
     });
@@ -139,8 +138,8 @@ void register_all(VALUE core){
     trace_class=klass("Backtrace");
     rb_global_variable(&trace_class);
     rb_global_variable(&accelerator);
-    F(boxed,kernel<BoxedKernel>,0,"new","make_fallthrough","make_named_not_supported","make_ambiguous_autograd_other");
-    F(fn,kernel<KernelFunction>,0,"new","make_fallthrough","make_named_not_supported","make_ambiguous_autograd_other");
+    F(boxed,kernel<BoxedKernel>,0,"new","make_fallthrough","make_ambiguous_autograd_other");
+    F(fn,kernel<KernelFunction>,0,"new","make_fallthrough","make_ambiguous_autograd_other");
     M(boxed,inspect<BoxedKernel>,0,"is_valid","is_fallthrough");
     M(fn,inspect<KernelFunction>,0,"is_valid","is_fallthrough","is_valid_unboxed","is_valid_sym_unboxed","dump_state");
     F(fn,from_box,1,"make_from_boxed_kernel");

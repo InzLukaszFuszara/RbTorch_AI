@@ -4,10 +4,10 @@ from c10_coverage import AUDIT, rows
 
 guards = "guard_bool guard_size_oblivious guard_or_false guard_or_true statically_known_true expect_true"
 methods = {
-    "SymInt": "wrap_node .check_range .min_representable_int as_int_unchecked clone to_sym_float guard_int expect_size",
+    "SymInt": "wrap_node .check_range .min_representable_int as_int_unchecked clone to_sym_float guard_int",
     "SymFloat": "wrap_node guard_float to_sym_node_impl as_float_unchecked",
     "SymBool": "wrap_node as_bool_unchecked " + guards,
-    "SymNodeImpl": guards + """ guard_int expect_size guard_float int_ bool_ maybe_as_int _graph_repr
+    "SymNodeImpl": guards + """ guard_int guard_float int_ bool_ maybe_as_int _graph_repr
         ceil floor neg sym_not clone sym_float wrap_int wrap_bool wrap_float add sub mul truediv
         float_truediv int_truediv pow float_pow pow_by_natural floordiv int_floordiv mod eq ne gt
         lt le ge sym_min sym_max sym_or sym_and sym_ite is_contiguous is_channels_last_contiguous_2d

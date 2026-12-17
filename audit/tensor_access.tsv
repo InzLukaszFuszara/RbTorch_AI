@@ -10,7 +10,6 @@ at::Tensor::set_requires_grad	const Tensor &(bool) const	RbTorchAI::Tensor#set_r
 at::Tensor::tensor_data	at::Tensor () const	RbTorchAI::Tensor#tensor_data
 at::Tensor::variable_data	at::Tensor () const	RbTorchAI::Tensor#variable_data
 at::TensorBase::get_device	DeviceIndex () const	RbTorchAI::Tensor#get_device
-at::TensorBase::has_names	bool () const	RbTorchAI::Tensor#has_names
 at::TensorBase::is_alias_of	bool (const at::TensorBase &) const	RbTorchAI::Tensor#is_alias_of
 at::TensorBase::is_leaf	bool () const	RbTorchAI::Tensor#is_leaf
 at::TensorBase::is_same	bool (const TensorBase &) const noexcept	RbTorchAI::Tensor#is_same

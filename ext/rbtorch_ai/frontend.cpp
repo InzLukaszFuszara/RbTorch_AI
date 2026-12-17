@@ -360,7 +360,6 @@ void bind_tensor(VALUE klass) {
 #undef TENSOR_RESULT
     PROPERTY(is_leaf);
     PROPERTY(retains_grad);
-    PROPERTY(has_names);
     PROPERTY(is_complex);
     PROPERTY(is_floating_point);
     PROPERTY(is_signed);

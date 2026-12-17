@@ -129,12 +129,6 @@ module RbTorchAI
   #   at::checkLayout: void (CheckedFrom, const Tensor &, Layout)
 
   ##
-  # :singleton-method: check_names_valid_for
-  #
-  #   at::check_names_valid_for: void (const TensorBase &, DimnameList)
-  #   at::check_names_valid_for: void (size_t, DimnameList)
-
-  ##
   # :singleton-method: check_numel
   #
   #   at::checkNumel: void (CheckedFrom, const TensorGeometryArg &, int64_t)
@@ -222,31 +216,11 @@ module RbTorchAI
   #   at::CUDA: DeprecatedTypeProperties &(ScalarType)
 
   ##
-  # :singleton-method: default_names
-  #
-  #   at::default_names: DimnameList (size_t)
-
-  ##
   # :singleton-method: device_of
   #
   #   at::device_of: std::optional<Device> (ITensorListRef)
   #   at::device_of: std::optional<Device> (const Tensor &)
   #   at::device_of: std::optional<Device> (const std::optional<Tensor> &)
-
-  ##
-  # :singleton-method: dim_list_to_bitset
-  #
-  #   at::dim_list_to_bitset: std::bitset<dim_bitset_size> (OptionalIntArrayRef, size_t)
-
-  ##
-  # :singleton-method: dimname_to_position
-  #
-  #   at::dimname_to_position: int64_t (const Tensor &, Dimname)
-
-  ##
-  # :singleton-method: dimnames_to_positions
-  #
-  #   at::dimnames_to_positions: std::vector<int64_t> (const Tensor &, DimnameList)
 
   ##
   # :singleton-method: disable_callback
@@ -469,11 +443,6 @@ module RbTorchAI
   #   at::hasMTIA: bool ()
 
   ##
-  # :singleton-method: has_names
-  #
-  #   at::has_names: bool (const ITensorListRef &)
-
-  ##
   # :singleton-method: has_openmp
   #
   #   at::hasOpenMP: bool ()
@@ -544,12 +513,6 @@ module RbTorchAI
   #   at::init_num_threads: void ()
 
   ##
-  # :singleton-method: internal_set_names_inplace
-  #
-  #   at::internal_set_names_inplace: const TensorBase &(const TensorBase &, std::optional<DimnameList>)
-  #   at::internal_set_names_inplace: const TensorBase &(const TensorBase &, std::vector<Dimname> &&, bool)
-
-  ##
   # :singleton-method: intraop_default_num_threads
   #
   #   at::intraop_default_num_threads: int ()
@@ -601,17 +564,6 @@ module RbTorchAI
   #   at::is_signed: bool (const Tensor &)
 
   ##
-  # :singleton-method: legacy_cat_wrap_dim
-  #
-  #   at::legacy_cat_wrap_dim: int64_t (int64_t, const MaterializedITensorListRef &)
-  #   at::legacy_cat_wrap_dim: int64_t (int64_t, const std::vector<std::vector<int64_t>> &)
-
-  ##
-  # :singleton-method: legacy_cat_wrap_dim_symint
-  #
-  #   at::legacy_cat_wrap_dim_symint: int64_t (int64_t, const std::vector<std::vector<c10::SymInt>> &)
-
-  ##
   # :singleton-method: legacy_extract_dispatch_key
   #
   #   at::legacyExtractDispatchKey: DispatchKey (const TensorBase &)
@@ -631,13 +583,6 @@ module RbTorchAI
   #
   #   at::maybe_data_ptr: void *(const Tensor &)
   #   at::maybe_data_ptr: void *(const TensorArg &)
-
-  ##
-  # :singleton-method: maybe_wrap_dim
-  #
-  #   at::maybe_wrap_dim: int64_t (int64_t, TensorImpl *)
-  #   at::maybe_wrap_dim: int64_t (int64_t, TensorList)
-  #   at::maybe_wrap_dim: int64_t (int64_t, const std::vector<std::vector<int64_t>> &)
 
   ##
   # :singleton-method: mps
@@ -668,11 +613,6 @@ module RbTorchAI
   # :singleton-method: remove_callback
   #
   #   at::removeCallback: void (CallbackHandle)
-
-  ##
-  # :singleton-method: report_nyi_dimname_overload
-  #
-  #   at::reportNYIDimnameOverload: void (const char *)
 
   ##
   # :singleton-method: rocm_fa_backend_to_string
@@ -719,11 +659,6 @@ module RbTorchAI
   #
   #   at::sum_to: Tensor (Tensor, const IntArrayRef, bool)
   #   at::sum_to: Tensor (Tensor, const c10::SymIntArrayRef, bool)
-
-  ##
-  # :singleton-method: unify_from_right
-  #
-  #   at::unify_from_right: std::vector<Dimname> (DimnameList, DimnameList, const char *)
 
   ##
   # :singleton-method: unsafe_storage_from_th
@@ -1166,16 +1101,6 @@ module RbTorchAI
     #   at::Context::_SMCarveout_EXPERIMENTAL: std::optional<int32_t> () const
 
     ##
-    # :method: alert_cublas_config_not_deterministic
-    #
-    #   at::Context::alertCuBLASConfigNotDeterministic: void () const
-
-    ##
-    # :method: allow_bf16_reduction_cublas
-    #
-    #   at::Context::allowBF16ReductionCuBLAS: bool () const
-
-    ##
     # :method: allow_fp16_accumulation_cublas
     #
     #   at::Context::allowFP16AccumulationCuBLAS: bool () const
@@ -1191,19 +1116,9 @@ module RbTorchAI
     #   at::Context::allowFP16ReductionCPU: bool () const
 
     ##
-    # :method: allow_fp16_reduction_cublas
-    #
-    #   at::Context::allowFP16ReductionCuBLAS: bool () const
-
-    ##
     # :method: allow_tf32_cublas
     #
     #   at::Context::allowTF32CuBLAS: bool () const
-
-    ##
-    # :method: allow_tf32_cudnn
-    #
-    #   at::Context::allowTF32CuDNN: bool () const
 
     ##
     # :method: allow_tf32_onednn
@@ -1229,11 +1144,6 @@ module RbTorchAI
     # :method: blas_preferred_backend
     #
     #   at::Context::blasPreferredBackend: at::BlasBackend ()
-
-    ##
-    # :method: check_sparse_tensor_invariants
-    #
-    #   at::Context::checkSparseTensorInvariants: bool () const
 
     ##
     # :method: default_generator
@@ -1279,11 +1189,6 @@ module RbTorchAI
     # :method: get_pinned_memory_allocator
     #
     #   at::Context::getPinnedMemoryAllocator: Allocator *(std::optional<c10::DeviceType>)
-
-    ##
-    # :method: get_rocm_fa_preferred_backend
-    #
-    #   at::Context::getROCmFAPreferredBackend: at::ROCmFABackend () const
 
     ##
     # :method: is_default_mobile_cpu_allocator_set
@@ -1346,11 +1251,6 @@ module RbTorchAI
     #   at::Context::sDPPriorityOrder: std::array<at::SDPBackend, at::num_sdp_backends> ()
 
     ##
-    # :method: set_allow_bf16_reduction_cublas
-    #
-    #   at::Context::setAllowBF16ReductionCuBLAS: void (bool)
-
-    ##
     # :method: set_allow_fp16_accumulation_cublas
     #
     #   at::Context::setAllowFP16AccumulationCuBLAS: void (bool)
@@ -1364,11 +1264,6 @@ module RbTorchAI
     # :method: set_allow_fp16_reduction_cpu
     #
     #   at::Context::setAllowFP16ReductionCPU: void (bool)
-
-    ##
-    # :method: set_allow_fp16_reduction_cublas
-    #
-    #   at::Context::setAllowFP16ReductionCuBLAS: void (bool)
 
     ##
     # :method: set_allow_tf32_cublas
@@ -1399,11 +1294,6 @@ module RbTorchAI
     # :method: set_blas_preferred_backend
     #
     #   at::Context::setBlasPreferredBackend: void (at::BlasBackend)
-
-    ##
-    # :method: set_check_sparse_tensor_invariants
-    #
-    #   at::Context::setCheckSparseTensorInvariants: void (bool)
 
     ##
     # :method: set_default_mobile_cpu_allocator
@@ -1438,7 +1328,6 @@ module RbTorchAI
     ##
     # :method: set_float32_matmul_precision
     #
-    #   at::Context::setFloat32MatmulPrecision: void (Float32MatmulPrecision)
     #   at::Context::setFloat32MatmulPrecision: void (const std::string &)
 
     ##
@@ -1681,57 +1570,6 @@ module RbTorchAI
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
-  class Dimname
-    ##
-    # :singleton-method: from_symbol
-    #
-    #   at::Dimname::fromSymbol: Dimname (Symbol)
-
-    ##
-    # :singleton-method: is_valid_name
-    #
-    #   at::Dimname::isValidName: bool (const std::string &)
-
-    ##
-    # :singleton-method: wildcard
-    #
-    #   at::Dimname::wildcard: Dimname ()
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
-  class Dimname
-    ##
-    # :method: is_basic
-    #
-    #   at::Dimname::isBasic: bool () const
-
-    ##
-    # :method: is_wildcard
-    #
-    #   at::Dimname::isWildcard: bool () const
-
-    ##
-    # :method: matches
-    #
-    #   at::Dimname::matches: bool (Dimname) const
-
-    ##
-    # :method: symbol
-    #
-    #   at::Dimname::symbol: Symbol () const
-
-    ##
-    # :method: type
-    #
-    #   at::Dimname::type: NameType () const
-
-    ##
-    # :method: unify
-    #
-    #   at::Dimname::unify: std::optional<Dimname> (Dimname) const
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
   class DisableRecordFunctionGuard
     ##
     # :singleton-method: new
@@ -1795,16 +1633,6 @@ module RbTorchAI
     #   at::indexing::copy_to: void (const Tensor &, const Tensor &)
 
     ##
-    # :singleton-method: dispatch_index
-    #
-    #   at::indexing::dispatch_index: Tensor (const Tensor &, std::vector<Tensor> &&)
-
-    ##
-    # :singleton-method: dispatch_index_put_
-    #
-    #   at::indexing::dispatch_index_put_: Tensor (Tensor &, std::vector<Tensor> &&, const Tensor &)
-
-    ##
     # :singleton-method: get_item
     #
     #   at::indexing::get_item: Tensor (const Tensor &, const ArrayRef<TensorIndex> &, bool)
@@ -1813,11 +1641,6 @@ module RbTorchAI
     # :singleton-method: scalar_to_tensor
     #
     #   at::indexing::scalarToTensor: Tensor (const Scalar &, const TensorOptions &, const at::Device &)
-
-    ##
-    # :singleton-method: set_item
-    #
-    #   at::indexing::set_item: void (const Tensor &, const ArrayRef<TensorIndex> &, const Tensor &, bool)
 
     ##
     # :singleton-method: slice_prefix1s_size
@@ -2014,240 +1837,6 @@ module RbTorchAI
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
-  class NamedTensorMeta
-    ##
-    # :singleton-method: new
-    #
-    #   at::NamedTensorMeta::NamedTensorMeta: void (HAS_NON_WILDCARD, DimnameList)
-    #   at::NamedTensorMeta::NamedTensorMeta: void (HAS_NON_WILDCARD, std::vector<Dimname> &&)
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
-  class NamedTensorMeta
-    ##
-    # :method: check_invariants
-    #
-    #   at::NamedTensorMeta::check_invariants: void () const
-
-    ##
-    # :method: clone
-    #
-    #   at::NamedTensorMeta::clone: std::unique_ptr<c10::NamedTensorMetaInterface> () const
-
-    ##
-    # :method: names
-    #
-    #   at::NamedTensorMeta::names: DimnameList () const
-
-    ##
-    # :method: set_names
-    #
-    #   at::NamedTensorMeta::set_names: void (HAS_NON_WILDCARD, DimnameList)
-    #   at::NamedTensorMeta::set_names: void (HAS_NON_WILDCARD, std::vector<Dimname> &&)
-
-    ##
-    # :method: slow_dim
-    #
-    #   at::NamedTensorMeta::slow_dim: int64_t () const
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
-  module Namedinference
-    ##
-    # :singleton-method: are_names_equal
-    #
-    #   at::namedinference::are_names_equal: bool (TensorImpl *, TensorImpl *)
-
-    ##
-    # :singleton-method: broadcast_to_outnames
-    #
-    #   at::namedinference::broadcast_to_outnames: std::vector<Dimname> (const Tensor &, const Tensor &, const char *)
-
-    ##
-    # :singleton-method: check_names_for_dot
-    #
-    #   at::namedinference::check_names_for_dot: void (TensorImpl *, TensorImpl *)
-
-    ##
-    # :singleton-method: compute_baddbmm_outnames
-    #
-    #   at::namedinference::compute_baddbmm_outnames: std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: compute_bmm_outnames
-    #
-    #   at::namedinference::compute_bmm_outnames: std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: compute_broadcast_outnames
-    #
-    #   at::namedinference::compute_broadcast_outnames: std::vector<Dimname> (const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: compute_cat_outnames
-    #
-    #   at::namedinference::compute_cat_outnames: std::vector<Dimname> (const MaterializedITensorListRef &)
-
-    ##
-    # :singleton-method: compute_cdist_outnames
-    #
-    #   at::namedinference::compute_cdist_outnames: std::vector<Dimname> (const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: compute_diagonal_outnames
-    #
-    #   at::namedinference::compute_diagonal_outnames: std::vector<Dimname> (const Tensor &, int64_t, int64_t)
-
-    ##
-    # :singleton-method: compute_matmul_outnames
-    #
-    #   at::namedinference::compute_matmul_outnames: std::vector<Dimname> (const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: compute_squeeze_outnames
-    #
-    #   at::namedinference::compute_squeeze_outnames: std::vector<Dimname> (const Tensor &)
-    #   at::namedinference::compute_squeeze_outnames: std::vector<Dimname> (const Tensor &, std::bitset<dim_bitset_size>)
-
-    ##
-    # :singleton-method: propagate_names
-    #
-    #   at::namedinference::propagate_names: TensorImpl *(TensorImpl *, DimnameList, bool)
-    #   at::namedinference::propagate_names: const Tensor &(const Tensor &, DimnameList, bool)
-    #   at::namedinference::propagate_names: void (TensorImpl *, TensorImpl *)
-    #   at::namedinference::propagate_names: void (const Tensor &, const Tensor &)
-    #   at::namedinference::propagate_names: void (const TensorBase &, DimnameList, bool)
-    #   at::namedinference::propagate_names: void (const TensorBase &, const TensorBase &)
-
-    ##
-    # :singleton-method: propagate_names_except
-    #
-    #   at::namedinference::propagate_names_except: void (const Tensor &, const Tensor &, IntArrayRef)
-
-    ##
-    # :singleton-method: propagate_names_for_addmm
-    #
-    #   at::namedinference::propagate_names_for_addmm: std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: propagate_names_for_addmv
-    #
-    #   at::namedinference::propagate_names_for_addmv: std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: propagate_names_for_expand
-    #
-    #   at::namedinference::propagate_names_for_expand: void (const Tensor &, const Tensor &)
-
-    ##
-    # :singleton-method: propagate_names_for_reduction
-    #
-    #   at::namedinference::propagate_names_for_reduction: void (const Tensor &, const Tensor &, IntArrayRef, bool)
-
-    ##
-    # :singleton-method: propagate_names_if_nonempty
-    #
-    #   at::namedinference::propagate_names_if_nonempty: TensorImpl *(TensorImpl *, DimnameList, bool)
-    #   at::namedinference::propagate_names_if_nonempty: const Tensor &(const Tensor &, DimnameList, bool)
-    #   at::namedinference::propagate_names_if_nonempty: void (const TensorBase &, DimnameList, bool)
-
-    ##
-    # :singleton-method: propagate_names_if_present_and_nonempty
-    #
-    #   at::namedinference::propagate_names_if_present_and_nonempty: const Tensor &(const Tensor &, std::optional<DimnameList>, bool)
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
-  module Namedinference
-    class TensorName
-      ##
-      # :singleton-method: new
-      #
-      #   at::namedinference::TensorName::TensorName: void (ArrayRef<Dimname>, int)
-    end
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
-  module Namedinference
-    class TensorName
-      ##
-      # :method: to_dimname
-      #
-      #   at::namedinference::TensorName::toDimname: Dimname () const
-
-      ##
-      # :method: unify
-      #
-      #   at::namedinference::TensorName::unify: const TensorName &(const TensorName &, const char *) const
-    end
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
-  module Namedinference
-    class TensorNames
-      ##
-      # :singleton-method: new
-      #
-      #   at::namedinference::TensorNames::TensorNames: void (ArrayRef<Dimname>)
-      #   at::namedinference::TensorNames::TensorNames: void (ArrayRef<Dimname>, int64_t, int64_t)
-    end
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
-  module Namedinference
-    class TensorNames
-      ##
-      # :method: append
-      #
-      #   at::namedinference::TensorNames::append: void (TensorName)
-
-      ##
-      # :method: check_unique
-      #
-      #   at::namedinference::TensorNames::checkUnique: void (const char *) const
-
-      ##
-      # :method: to_dimname_vec
-      #
-      #   at::namedinference::TensorNames::toDimnameVec: std::vector<Dimname> () const
-
-      ##
-      # :method: unify_from_right_inplace
-      #
-      #   at::namedinference::TensorNames::unifyFromRightInplace: TensorNames &(const TensorNames &, const char *)
-    end
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
-  module NamesMode
-    ##
-    # :singleton-method: is_enabled
-    #
-    #   at::NamesMode::is_enabled: bool ()
-
-    ##
-    # :singleton-method: set_enabled
-    #
-    #   at::NamesMode::set_enabled: void (bool)
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
-  class NoNamesGuard
-    ##
-    # :singleton-method: new
-    #
-    #   at::NoNamesGuard::NoNamesGuard: void ()
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
-  class NoNamesGuard
-    ##
-    # :method: reset
-    #
-    #   at::NoNamesGuard::reset: void ()
-  end
-
-  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
   class NoTF32Guard
     ##
     # :singleton-method: new
@@ -2405,12 +1994,6 @@ module RbTorchAI
     # :method: _set_static_runtime_out_variant
     #
     #   at::RecordFunction::_setStaticRuntimeOutVariant: void ()
-
-    ##
-    # :method: before
-    #
-    #   at::RecordFunction::before: void (const char *, int64_t)
-    #   at::RecordFunction::before: void (std::string, int64_t)
 
     ##
     # :method: debug_handle
@@ -2765,20 +2348,9 @@ module RbTorchAI
     #   at::TensorBase::expect_contiguous: c10::MaybeOwned<TensorBase> (MemoryFormat) const &
 
     ##
-    # :method: get_named_tensor_meta
-    #
-    #   at::TensorBase::get_named_tensor_meta: NamedTensorMeta *()
-    #   at::TensorBase::get_named_tensor_meta: const NamedTensorMeta *() const
-
-    ##
     # :method: hip
     #
     #   at::Tensor::hip: Tensor () const
-
-    ##
-    # :method: is_variable
-    #
-    #   at::Tensor::is_variable: bool () const noexcept
 
     ##
     # :method: key_set
@@ -2804,16 +2376,6 @@ module RbTorchAI
     # :method: name
     #
     #   at::TensorBase::name: const std::string &() const
-
-    ##
-    # :method: names
-    #
-    #   at::TensorBase::names: DimnameList () const
-
-    ##
-    # :method: opt_names
-    #
-    #   at::TensorBase::opt_names: std::optional<DimnameList> () const
 
     ##
     # :method: options
@@ -3240,12 +2802,6 @@ module RbTorchAI
     #   at::TensorIteratorBase::get_base_ptrs: PtrVector () const
 
     ##
-    # :method: get_dim_names
-    #
-    #   at::TensorIteratorBase::get_dim_names: NameVector &()
-    #   at::TensorIteratorBase::get_dim_names: const NameVector &() const
-
-    ##
     # :method: get_dim_strides
     #
     #   at::TensorIteratorBase::get_dim_strides: StrideVector (int) const
@@ -3390,12 +2946,6 @@ module RbTorchAI
     # :method: select_all_keeping_dim
     #
     #   at::TensorIteratorBase::select_all_keeping_dim: void (int, IntArrayRef)
-
-    ##
-    # :method: set_output_raw_strided
-    #
-    #   at::TensorIterator::set_output_raw_strided: void (int64_t, IntArrayRef, IntArrayRef, TensorOptions, DimnameList)
-    #   at::TensorIteratorBase::set_output_raw_strided: void (int64_t, IntArrayRef, IntArrayRef, TensorOptions, DimnameList)
 
     ##
     # :method: shape

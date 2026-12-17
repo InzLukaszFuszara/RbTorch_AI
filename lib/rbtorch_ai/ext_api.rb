@@ -375,112 +375,6 @@ module RbTorchAI
 
   module AotInductor
     # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
-    class MaybeOwningAtenTensorHandle
-      ##
-      # :singleton-method: new
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::MaybeOwningAtenTensorHandle: void ()
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::MaybeOwningAtenTensorHandle: void (AtenTensorHandle)
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::MaybeOwningAtenTensorHandle: void (AtenTensorHandle, bool)
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::MaybeOwningAtenTensorHandle: void (MaybeOwningAtenTensorHandle &&)
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::MaybeOwningAtenTensorHandle: void (RAIIAtenTensorHandle &&)
-      #
-      # native: C++ call; CPU build
-    end
-  end
-
-  module AotInductor
-    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
-    class MaybeOwningAtenTensorHandle
-      ##
-      # :method: assign
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::operator=: MaybeOwningAtenTensorHandle &(MaybeOwningAtenTensorHandle &&)
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::operator=: MaybeOwningAtenTensorHandle &(RAIIAtenTensorHandle &&)
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: close
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::~MaybeOwningAtenTensorHandle: void ()
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: data_ptr
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::data_ptr: void *() const
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: get
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::get: AtenTensorHandle () const
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: release
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::release: AtenTensorHandle ()
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: reset
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::reset: void ()
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: size
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::size: int64_t (int64_t)
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: sizes
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::sizes: int64_t *() const
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: storage_offset
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::storage_offset: int64_t ()
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: stride
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::stride: int64_t (int64_t)
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: strides
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::strides: int64_t *() const
-      #
-      # native: C++ call; CPU build
-
-      ##
-      # :method: to_handle
-      #
-      #   torch::aot_inductor::MaybeOwningAtenTensorHandle::operator AtenTensorOpaque *: AtenTensorHandle () const
-      #
-      # native: C++ call; CPU build
-    end
-  end
-
-  module AotInductor
-    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
     class ProxyExecutor
       ##
       # :singleton-method: new
@@ -2498,13 +2392,6 @@ module RbTorchAI
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
     ##
-    # :singleton-method: make_nccl_pre_mul_sum
-    #
-    #   c10d::makeNCCLPreMulSum: ReduceOp (const T &)
-    #
-    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
-
-    ##
     # :singleton-method: new_like_flat
     #
     #   c10d::newLikeFlat: at::Tensor (std::vector<at::Tensor> &)
@@ -3722,13 +3609,6 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
-      # :method: backend_supports_sequence_numbers
-      #
-      #   c10d::ProcessGroup::backendSupportsSequenceNumbers: bool (BackendType)
-      #
-      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
-
-      ##
       # :method: barrier
       #
       #   c10d::ProcessGroup::barrier: c10::intrusive_ptr<Work> (const BarrierOptions &)
@@ -3979,13 +3859,6 @@ module RbTorchAI
       # :method: set_group_name
       #
       #   c10d::ProcessGroup::setGroupName: void (const std::string &)
-      #
-      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
-
-      ##
-      # :method: set_sequence_number_for_group
-      #
-      #   c10d::ProcessGroup::setSequenceNumberForGroup: void ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -4768,13 +4641,6 @@ module RbTorchAI
     #
     #   torch::CppFunction::makeFromUnboxedFunction: CppFunction (FuncPtr *)
     #   torch::CppFunction::makeFromUnboxedFunction: CppFunction (FuncPtr)
-    #
-    # native: C++ call; CPU build
-
-    ##
-    # :singleton-method: make_named_not_supported
-    #
-    #   torch::CppFunction::makeNamedNotSupported: CppFunction ()
     #
     # native: C++ call; CPU build
 

@@ -39,8 +39,8 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.8 | TorchScript, serializacja i wymiana modeli | 1.8.0 — 1480/1480 ID, 28/28 zgodnych z C++ |
 | 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | 1.9.0 — 1254/1268 ID (od 2.0.0: 9 ID internal), 15/15 zgodnych z C++; GPU i Windows: brak sprzętu |
 | 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | 2.0.0 — 18726/18740 ID ze ścieżką Ruby; 100% niepotwierdzone, [znane ograniczenia](#stan-wydania-200) |
-| 2.1 | Narzędzia aktualizacji LibTorch i pomiar 2.8.0 → 2.15.0 | ukończony: 783 dodane, 115 zmienione, 679 usunięte ID |
-| 2.2 | Kompilacja i ładowanie z LibTorch 2.15 CPU (C++20) | 69 błędów kompilacji, 94 symbole bez eksportu |
+| 2.1 | Narzędzia aktualizacji LibTorch i pomiar 2.8.0 → 2.15.0 | ukończony: 783 dodane, 129 zmienione, 679 usunięte ID |
+| 2.2 | Kompilacja i ładowanie z LibTorch 2.15 CPU (C++20) | 2.2.0 — 0 błędów kompilacji, 0 symboli bez eksportu, 152 metody Ruby usunięte, testy CPU przechodzą |
 | 2.3 | Zakres publicznego API 2.15 | planowany |
 | 2.4 | c10 i ATen na 2.15 | planowany |
 | 2.5 | Autograd, torch::nn, trening i TorchScript na 2.15 | planowany |
@@ -5123,22 +5123,27 @@ dowolne dwie wersje, więc wersje 2.9–2.14 nie wnoszą osobnej wartości dla u
 Pomiar 2.8.0 → 2.15.0 ([katalog](audit/upgrade/2.8.0-2.15.0), [podsumowanie](audit/upgrade/2.8.0-2.15.0/summary.tsv)),
 profile cpu, runtime, distributed i python, ten sam libclang dla obu wersji:
 
-| Etap obszaru | Dodane | Zmienione | Usunięte | Przeniesione nagłówki |
-|---|---:|---:|---:|---:|
-| 1.3 c10 | 195 | 29 | 222 | 453 |
-| 1.4 ATen i Tensor | 307 | 48 | 416 | 0 |
-| 1.5 Autograd | 40 | 18 | 5 | 55 |
-| 1.6 torch::nn | 0 | 0 | 11 | 0 |
-| 1.7 Trening i dane | 0 | 0 | 0 | 0 |
-| 1.8 TorchScript | 13 | 1 | 1 | 11 |
-| 1.9 Rozszerzenia | 228 | 19 | 24 | 15 |
-| Razem | 783 | 115 | 679 | 534 |
+| Etap obszaru | Dodane | Zmienione | Usunięte | Przeniesione nagłówki | Tylko zapis typu |
+|---|---:|---:|---:|---:|---:|
+| 1.3 c10 | 195 | 30 | 222 | 451 | 32 |
+| 1.4 ATen i Tensor | 307 | 56 | 416 | 0 | 20 |
+| 1.5 Autograd | 40 | 21 | 5 | 53 | 0 |
+| 1.6 torch::nn | 0 | 0 | 11 | 0 | 3 |
+| 1.7 Trening i dane | 0 | 0 | 0 | 0 | 0 |
+| 1.8 TorchScript | 13 | 1 | 1 | 11 | 2 |
+| 1.9 Rozszerzenia | 228 | 21 | 24 | 14 | 1 |
+| Razem | 783 | 129 | 679 | 529 | 58 |
+
+Od 2.2 „zmienione” obejmuje też ID o tej samej tożsamości Clang z innym typem wyniku (USR go pomija),
+a „tylko zapis typu” (`respelled`) to różnice zapisu bez zmiany typu (noexcept, aliasy `at::`/`c10::`).
+„Usunięte” to deklaracje, których 2.15 nie ma albo których nie osiąga już z nagłówków zbiorczych
+(np. c10/util/llvmMathExtras.h, `at::maybe_wrap_dim` z WrapDimUtils.h).
 
 - Bez zmian zostaje 17857 identyfikatorów Clang. Zachowują wpisy i dowody z 2.0.0, o ile nie zmienił się kod gema.
 - Usunięte: 373 ID API nazwanych wymiarów (named tensors: `Dimname`, `NamedTensorMeta`, `namedinference`,
   `NamesMode`, przeciążenia `Dimname` operatorów, `UnflattenOptions::dimname/namedshape`), 66 `c10::llvm`,
   64 `c10::basic_string_view` (zastąpione przez `std::string_view`), `c10::utils::bitset` (`std::bitset`),
-  uchwyty AOTInductor `MaybeOwningAtenTensorHandle`. Każde usunięte ID ma dziś metodę Ruby.
+  uchwyty AOTInductor `MaybeOwningAtenTensorHandle`. Każde usunięte ID miało w 2.0.0 metodę Ruby.
 - Przeniesione: 444 deklaracje c10/util do torch/headeronly/util (ten sam USR, nowa ścieżka nagłówka).
 - Dyspozytor ATen: 3164 → 3110 schematów; 66 dodanych, 120 usuniętych (głównie przeciążenia Dimname),
   15 zmienionych ([operators.tsv](audit/upgrade/2.8.0-2.15.0/operators.tsv), np. `tril`/`triu` z `SymInt`,
@@ -5170,16 +5175,35 @@ CHANGELOG wymienia je w wersji 2.2.0, która przełącza gem na LibTorch 2.15.
 
 ### 2.2 — Kompilacja i ładowanie z LibTorch 2.15 CPU
 
-- [ ] Usunąć 69 błędów kompilacji z [build.tsv](audit/upgrade/2.8.0-2.15.0/build.tsv). Po każdej poprawce
-  `make -k` i `libtorch_diff.py build` aż do pustej tabeli (m.in. `Node::weak_from_this` w gvl.hpp,
-  uchwyty AOTI w ext_aoti.cpp, `WorkInfo` i `makeNCCLPreMulSum` w ext_c10d.cpp, opcje nn).
-- [ ] Usunąć wiązania 679 usuniętych ID, metody Ruby i testy; zapisać je w audit/removed-2.15.0.tsv
-  (ID, C++, Ruby, powód z declarations.tsv) i w CHANGELOG.
-- [ ] Przenieść 27 zmienionych plików źródłowych według diffów z `libtorch_diff.py sources`;
-  kod z NamedTensor.cpp i NamedTensorUtils.cpp usunąć razem z API nazwanych wymiarów.
-- [ ] `libtorch_diff.py symbols` dla nowego native.so i bibliotek 2.15.0: 0 nierozwiązanych symboli.
-- [ ] Przełączyć LIBTORCH_VERSION na 2.15.0. Zaktualizować BUILDING_LINUX.md, BUILDING_WINDOWS.md
-  i tools/windows_dependencies.ps1 (adresy, SHA-256, C++20). Raz uruchomić testy CPU.
+Gem 2.2.0. Wyniki: `make` z LibTorch 2.15.0 bez błędów, `libtorch_diff.py symbols` bez nierozwiązanych
+symboli, pełny zestaw testów CPU przechodzi raz (96 plików).
+
+- [x] Usunąć 69 błędów kompilacji z [build.tsv](audit/upgrade/2.8.0-2.15.0/build.tsv). Kolejne warstwy błędów
+  (simple.cpp, autograd, AOTI) poprawione do zera. Węzły autograd to `c10::intrusive_ptr<Node>`
+  (`NodePtr` w autograd_api.hpp, `weak_intrusive_ptr` w rejestrze gvl.hpp); `requires` jest słowem kluczowym C++20.
+- [x] Usunąć wiązania usuniętych ID, metody Ruby i testy. Lista ID: [removed-2.15.0.tsv](audit/removed-2.15.0.tsv)
+  (679 `removed`, 129 `changed`). `ruby -I<build>/lib -Ilib tools/removed_methods.rb` zapisuje status metod
+  Ruby ([methods.tsv](audit/upgrade/2.8.0-2.15.0/methods.tsv): 323 nadal związane, 7 dziedziczone, 133 bez wiązania),
+  `libtorch_diff.py prune 2.15.0 methods.tsv` usuwa wiersze tabel audytu i bloki RDoc. CHANGELOG 2.2.0 wymienia
+  152 usunięte metody (w tym adaptery Ruby i metody `close`).
+- [x] Skopiowane pliki źródłowe: kopie potrzebne do budowy CPU przeniesione (nn_extras.cpp z data_parallel.h 2.15,
+  `checkHasValidSetGetState` z pickler_helper.cpp, kod NamedTensor.cpp i NamedTensorUtils.cpp usunięty).
+  Diffy MemoryOverlap.cpp, TensorIterator.cpp, Range.cpp i optim/serialize.cpp nie zmieniają skopiowanych ciał.
+  Pozostałe diffy (engine.cpp, input_buffer.cpp, variable.cpp, kopie jit i CPython) przechodzą do 2.5 i 2.6.
+- [x] `libtorch_diff.py symbols` dla nowego native.so i bibliotek 2.15.0: 0 nierozwiązanych symboli.
+- [x] LIBTORCH_VERSION = 2.15.0. BUILDING_LINUX.md i BUILDING_WINDOWS.md opisują C++20 i tools/libtorch_fetch.py;
+  tools/windows_dependencies.ps1 pobiera koło torch 2.15.0 z PyPI z SHA-256 z PyPI (`libtorch_fetch.py 2.15.0 --windows`),
+  bo download.pytorch.org nie był osiągalny. Budowa Windows z 2.15.0 nie była uruchomiona.
+- [x] Testy CPU raz. Referencje C++ nn, autograd, jit, liczb c10 i enumów c10 odtworzone na 2.15.0; różnice
+  pochodzą z LibTorch (komunikaty błędów, `Float8_e4m3fn` nasyca do ±448, nowy dtype `bcomplex32`).
+
+Do 2.3 i 2.4 zostają:
+- 13 metod typowanych wiązań ID `changed` (np. `Context#allow_tf32_cudnn`, `Indexing.set_item`,
+  `RecordFunction#before`) zniknęło z generatora aten_simple.py i wraca w 2.4 z nowymi typami;
+  test/libtorch_changes.rb pomija je w testach widoczności.
+- 131 metod Ruby, których wszystkie ID usunięto, nadal ma wiązanie (m.in. `C10::LLVM`, `C10::StringView`, składowe `ArrayRef`
+  i `TensorAccessor` dziedziczone w 2.15 z nagłówków torch/headeronly). 2.3 przypisze je do nowych ID albo
+  oznaczy jako spoza zakresu.
 
 ### 2.3 — Zakres publicznego API 2.15
 
@@ -5220,4 +5244,8 @@ CHANGELOG wymienia je w wersji 2.2.0, która przełącza gem na LibTorch 2.15.
 2. Kompilacja `make -k` z `LIBTORCH=<KATALOG>/libtorch-NOWA-cpu`, następnie `libtorch_diff.py build make.log audit/upgrade/STARA-NOWA`.
 3. Poprawki według declarations.tsv (kolumny `change`, `stage`, `ruby`), operators.tsv i diffów skopiowanych źródeł.
 4. `libtorch_diff.py symbols native.so <torch-NOWA>/torch` do zera, zmiana LIBTORCH_VERSION, generatory etapów.
-5. Weryfikacja wyłącznie ID `added` i `changed`; ID bez zmian zachowują dowody.
+5. `libtorch_diff.py removed audit/upgrade/STARA-NOWA NOWA`, `api_scope.py --reclassify` (status `removed`),
+   generatory etapów (pomijają `libtorch.removed()`), budowa, `tools/removed_methods.rb` → methods.tsv,
+   `libtorch_diff.py prune NOWA methods.tsv`; testy pomijają nazwy z methods.tsv przez test/libtorch_changes.rb.
+6. Programy referencyjne C++ na NOWA: różnice to zachowanie LibTorch, zapisz nowe wyniki w audit/.
+7. Weryfikacja wyłącznie ID `added` i `changed`; ID bez zmian zachowują dowody.

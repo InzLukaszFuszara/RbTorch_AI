@@ -35,11 +35,26 @@ pimpl::ExperimentalConfig experimental(VALUE hash) {
         VALUE value = hash_get(hash, key);
         return NIL_P(value) ? std::vector<std::string>{} : strings(value);
     };
-    return pimpl::ExperimentalConfig(list("profiler_metrics"), hash_bool(hash, "profiler_measure_per_kernel"),
-                                     hash_bool(hash, "verbose"), list("performance_events"),
+    // LibTorch 2.15.0 dropped profiler_metrics and profiler_measure_per_kernel; unknown keys are rejected.
+    static const char* keys[] = {"verbose", "performance_events", "enable_cuda_sync_events", "adjust_profiler_step",
+                                 "disable_external_correlation", "profile_all_threads", "capture_overload_names",
+                                 "record_python_gc_info", "expose_kineto_event_metadata", "custom_profiler_config",
+                                 "adjust_timestamps", "trace_only"};
+    VALUE known = rb_ary_new();
+    for (auto key : keys) rb_ary_push(known, ID2SYM(rb_intern(key)));
+    VALUE unknown = rb_funcall(rb_funcall(hash, rb_intern("keys"), 0), rb_intern("-"), 1, known);
+    if (RARRAY_LEN(unknown)) {
+        VALUE text = rb_inspect(unknown);
+        TORCH_CHECK(false, "Unknown ExperimentalConfig keys: ", StringValueCStr(text));
+    }
+    VALUE custom = hash_get(hash, "custom_profiler_config");
+    return pimpl::ExperimentalConfig(hash_bool(hash, "verbose"), list("performance_events"),
                                      hash_bool(hash, "enable_cuda_sync_events"), hash_bool(hash, "adjust_profiler_step"),
                                      hash_bool(hash, "disable_external_correlation"), hash_bool(hash, "profile_all_threads"),
-                                     hash_bool(hash, "capture_overload_names"), hash_bool(hash, "adjust_timestamps"));
+                                     hash_bool(hash, "capture_overload_names"), hash_bool(hash, "record_python_gc_info"),
+                                     hash_bool(hash, "expose_kineto_event_metadata"),
+                                     NIL_P(custom) ? std::string() : std::string(StringValueCStr(custom)),
+                                     hash_bool(hash, "adjust_timestamps"), hash_bool(hash, "trace_only"));
 }
 VALUE config_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 1, 8);

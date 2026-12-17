@@ -6,17 +6,19 @@ at::name -> RbTorchAI.name, at::Tensor::name -> RbTorchAI::Tensor#name,
 at::symint::name -> RbTorchAI::Symint.name. The generator never accepts
 an operator name from Ruby. It writes:
 
-* audit/aten-implemented.tsv, -2 and -3 (500, 500 and 554 IDs),
+* audit/aten-implemented.tsv, -2 and -3 (500, 500 and 554 IDs in 1.4, minus audit/removed-*.tsv),
 * ext/rbtorch_ai/aten_ops.inc (dispatcher allowlist),
 * lib/rbtorch_ai/aten_ops.rb (RDoc with schemas from ATen/ops/*_ops.h).
 
-Run from the repository root with LIBTORCH set to LibTorch 2.8.0.
+Run from the repository root with LIBTORCH set to the pinned LibTorch (LIBTORCH_VERSION).
 """
 import csv
 import os
 import re
 from collections import defaultdict
 from pathlib import Path
+
+import libtorch
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
@@ -76,15 +78,17 @@ def manifest():
         owner, ruby, _ = binding(row, positions)
         entries.append({"id": row["id"], "cpp": row["cpp"], "type": row["type"], "ruby": ruby,
                         "binding": "native", "scope": f"{row['schema']}; {scope(row, owner)}"})
-    if len(entries) != sum(count for _, count in BATCHES):
-        raise ValueError(f"Expected {sum(c for _, c in BATCHES)} dispatcher IDs, found {len(entries)}")
-    start = 0
-    for filename, count in BATCHES:
+    gone = libtorch.removed()
+    if len(entries) + sum(r["id"] in gone for f, _ in BATCHES for r in rows(f)) != sum(c for _, c in BATCHES):
+        raise ValueError(f"Expected {sum(c for _, c in BATCHES)} dispatcher IDs (with removed), found {len(entries)}")
+    # Batches keep their 1.4 membership; IDs removed by a newer LibTorch drop out (audit/removed-*.tsv).
+    by_id = {e["id"]: e for e in entries}
+    for filename, _ in BATCHES:
+        kept = [by_id[r["id"]] for r in rows(filename) if r["id"] not in gone]
         with (AUDIT / filename).open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, entries[0].keys(), delimiter="\t", lineterminator="\n")
             writer.writeheader()
-            writer.writerows(entries[start:start + count])
-        start += count
+            writer.writerows(kept)
     return entries
 
 

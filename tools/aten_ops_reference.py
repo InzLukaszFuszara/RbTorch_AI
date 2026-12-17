@@ -1,6 +1,7 @@
 """Generate LibTorch CPU results for the 1.4 dispatcher bindings.
 
 Every case calls the declaration through a C++ pointer whose type comes
+from libtorch import cxx_standard
 from audit/aten-implemented*.tsv, so the overload is fixed by the AST type.
 Inputs are deterministic float64 tensors and fixed scalar values. The
 program records results and every tensor argument after the call (mutation),
@@ -271,7 +272,7 @@ if __name__ == "__main__":
     directory = Path(sys.argv[1]).resolve()
     directory.mkdir(parents=True, exist_ok=True)
     generate(directory)
-    subprocess.run([os.environ.get("CXX", "c++"), "-std=c++17", "-O0", "-w", f"-I{libtorch}/include",
+    subprocess.run([os.environ.get("CXX", "c++"), f"-std={cxx_standard()}", "-O0", "-w", f"-I{libtorch}/include",
                     str(directory / "reference.cpp"), f"-L{libtorch}/lib", f"-Wl,-rpath,{libtorch}/lib",
                     "-ltorch_cpu", "-lc10", "-o", str(directory / "reference")], check=True)
     with (directory / "expected.jsonl").open("w", encoding="utf-8") as output:

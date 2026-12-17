@@ -173,18 +173,11 @@ module RbTorchAI
   #   alias_copy(Tensor self) -> Tensor
 
   ##
-  # :singleton-method: align_tensors
-  #
-  # at::align_tensors
-  #   align_tensors(Tensor[] tensors) -> Tensor[]
-
-  ##
   # :singleton-method: all
   #
   # at::all
   #   all.dim(Tensor self, int dim, bool keepdim=False) -> Tensor
   #   all.dims(Tensor self, int[]? dim=None, bool keepdim=False) -> Tensor
-  #   all.dimname(Tensor self, Dimname dim, bool keepdim=False) -> Tensor
   #   all(Tensor self) -> Tensor
 
   ##
@@ -229,7 +222,6 @@ module RbTorchAI
   # at::any
   #   any.dim(Tensor self, int dim, bool keepdim=False) -> Tensor
   #   any.dims(Tensor self, int[]? dim=None, bool keepdim=False) -> Tensor
-  #   any.dimname(Tensor self, Dimname dim, bool keepdim=False) -> Tensor
   #   any(Tensor self) -> Tensor
 
   ##
@@ -301,7 +293,6 @@ module RbTorchAI
   # at::argsort
   #   argsort(Tensor self, int dim=-1, bool descending=False) -> Tensor
   #   argsort.stable(Tensor self, *, bool stable, int dim=-1, bool descending=False) -> Tensor
-  #   argsort.dimname(Tensor self, Dimname dim, bool descending=False) -> Tensor
 
   ##
   # :singleton-method: argwhere
@@ -660,7 +651,6 @@ module RbTorchAI
   #
   # at::cat
   #   cat(Tensor[] tensors, int dim=0) -> Tensor
-  #   cat.names(Tensor[] tensors, Dimname dim) -> Tensor
 
   ##
   # :singleton-method: cauchy
@@ -709,12 +699,6 @@ module RbTorchAI
   #
   # at::channel_shuffle_symint
   #   channel_shuffle(Tensor self, SymInt groups) -> Tensor
-
-  ##
-  # :singleton-method: cholesky
-  #
-  # at::cholesky
-  #   cholesky(Tensor self, bool upper=False) -> Tensor
 
   ##
   # :singleton-method: cholesky_inverse
@@ -815,14 +799,12 @@ module RbTorchAI
   #
   # at::concat
   #   concat(Tensor[] tensors, int dim=0) -> Tensor
-  #   concat.names(Tensor[] tensors, Dimname dim) -> Tensor
 
   ##
   # :singleton-method: concatenate
   #
   # at::concatenate
   #   concatenate(Tensor[] tensors, int dim=0) -> Tensor
-  #   concatenate.names(Tensor[] tensors, Dimname dim) -> Tensor
 
   ##
   # :singleton-method: conj_physical
@@ -1180,7 +1162,6 @@ module RbTorchAI
   #
   # at::cummax
   #   cummax(Tensor self, int dim) -> (Tensor values, Tensor indices)
-  #   cummax.dimname(Tensor self, Dimname dim) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: cummaxmin_backward
@@ -1193,14 +1174,12 @@ module RbTorchAI
   #
   # at::cummin
   #   cummin(Tensor self, int dim) -> (Tensor values, Tensor indices)
-  #   cummin.dimname(Tensor self, Dimname dim) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: cumprod
   #
   # at::cumprod
   #   cumprod(Tensor self, int dim, *, ScalarType? dtype=None) -> Tensor
-  #   cumprod.dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
   ##
   # :singleton-method: cumprod_backward
@@ -1213,7 +1192,6 @@ module RbTorchAI
   #
   # at::cumsum
   #   cumsum(Tensor self, int dim, *, ScalarType? dtype=None) -> Tensor
-  #   cumsum.dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
   ##
   # :singleton-method: cumulative_trapezoid
@@ -1276,7 +1254,6 @@ module RbTorchAI
   #
   # at::diagonal
   #   diagonal(Tensor(a) self, int offset=0, int dim1=0, int dim2=1) -> Tensor(a)
-  #   diagonal.Dimname(Tensor(a) self, *, Dimname outdim, Dimname dim1, Dimname dim2, int offset=0) -> Tensor(a)
 
   ##
   # :singleton-method: diagonal_backward
@@ -1441,7 +1418,6 @@ module RbTorchAI
   #
   # at::empty
   # torch::empty przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
-  #   empty.names(int[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   empty.memory_format(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
@@ -1618,12 +1594,14 @@ module RbTorchAI
   #
   # at::fbgemm_linear_fp16_weight
   #   fbgemm_linear_fp16_weight(Tensor input, Tensor packed_weight, Tensor bias) -> Tensor
+  #   fbgemm_linear_fp16_weight.out(Tensor input, Tensor packed_weight, Tensor bias, Tensor(a!) output) -> Tensor
 
   ##
   # :singleton-method: fbgemm_linear_fp16_weight_fp32_activation
   #
   # at::fbgemm_linear_fp16_weight_fp32_activation
-  #   fbgemm_linear_fp16_weight_fp32_activation(Tensor input, Tensor packed_weight, Tensor bias) -> Tensor
+  #   fbgemm_linear_fp16_weight_fp32_activation(Tensor input, Tensor packed_weight, Tensor? bias) -> Tensor
+  #   fbgemm_linear_fp16_weight_fp32_activation.out(Tensor input, Tensor packed_weight, Tensor? bias, Tensor(a!) output) -> Tensor
 
   ##
   # :singleton-method: fbgemm_linear_int8_weight
@@ -1928,9 +1906,6 @@ module RbTorchAI
   #
   # at::flatten
   #   flatten.using_ints(Tensor(a) self, int start_dim=0, int end_dim=-1) -> Tensor(a)
-  #   flatten.named_out_dim(Tensor(a) self, int start_dim, int end_dim, Dimname out_dim) -> Tensor(a)
-  #   flatten.using_names(Tensor(a) self, Dimname start_dim, Dimname end_dim, Dimname out_dim) -> Tensor(a)
-  #   flatten.DimnameList(Tensor(a) self, Dimname[] dims, Dimname out_dim) -> Tensor(a)
 
   ##
   # :singleton-method: flatten_dense_tensors
@@ -2050,7 +2025,6 @@ module RbTorchAI
   #
   # at::full
   # torch::full przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
-  #   full.names(int[] size, Scalar fill_value, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   full(SymInt[] size, Scalar fill_value, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -2078,7 +2052,6 @@ module RbTorchAI
   #
   # at::gather
   #   gather(Tensor self, int dim, Tensor index, *, bool sparse_grad=False) -> Tensor
-  #   gather.dimname(Tensor self, Dimname dim, Tensor index, *, bool sparse_grad=False) -> Tensor
 
   ##
   # :singleton-method: gather_backward
@@ -2412,14 +2385,12 @@ module RbTorchAI
   #
   # at::index_add
   #   index_add(Tensor self, int dim, Tensor index, Tensor source, *, Scalar alpha=1) -> Tensor
-  #   index_add.dimname(Tensor self, Dimname dim, Tensor index, Tensor source, *, Scalar alpha=1) -> Tensor
 
   ##
   # :singleton-method: index_copy
   #
   # at::index_copy
   #   index_copy(Tensor self, int dim, Tensor index, Tensor source) -> Tensor
-  #   index_copy.dimname(Tensor self, Dimname dim, Tensor index, Tensor source) -> Tensor
 
   ##
   # :singleton-method: index_fill
@@ -2427,8 +2398,6 @@ module RbTorchAI
   # at::index_fill
   #   index_fill.int_Scalar(Tensor self, int dim, Tensor index, Scalar value) -> Tensor
   #   index_fill.int_Tensor(Tensor self, int dim, Tensor index, Tensor value) -> Tensor
-  #   index_fill.Dimname_Scalar(Tensor self, Dimname dim, Tensor index, Scalar value) -> Tensor
-  #   index_fill.Dimname_Tensor(Tensor self, Dimname dim, Tensor index, Tensor value) -> Tensor
 
   ##
   # :singleton-method: index_put
@@ -2447,7 +2416,6 @@ module RbTorchAI
   #
   # at::index_select
   #   index_select(Tensor self, int dim, Tensor index) -> Tensor
-  #   index_select.dimname(Tensor self, Dimname dim, Tensor index) -> Tensor
 
   ##
   # :singleton-method: index_select_backward
@@ -2603,14 +2571,12 @@ module RbTorchAI
   #
   # at::kthvalue
   #   kthvalue(Tensor self, SymInt k, int dim=-1, bool keepdim=False) -> (Tensor values, Tensor indices)
-  #   kthvalue.dimname(Tensor self, SymInt k, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: kthvalue_symint
   #
   # at::kthvalue_symint
   #   kthvalue(Tensor self, SymInt k, int dim=-1, bool keepdim=False) -> (Tensor values, Tensor indices)
-  #   kthvalue.dimname(Tensor self, SymInt k, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: l1_loss
@@ -3042,7 +3008,6 @@ module RbTorchAI
   #
   # at::log_softmax
   #   log_softmax.int(Tensor self, int dim, ScalarType? dtype=None) -> Tensor
-  #   log_softmax.Dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
   ##
   # :singleton-method: logaddexp
@@ -3061,7 +3026,6 @@ module RbTorchAI
   #
   # at::logcumsumexp
   #   logcumsumexp(Tensor self, int dim) -> Tensor
-  #   logcumsumexp.dimname(Tensor self, Dimname dim) -> Tensor
 
   ##
   # :singleton-method: logdet
@@ -3120,7 +3084,6 @@ module RbTorchAI
   #
   # at::logsumexp
   #   logsumexp(Tensor self, int[1] dim, bool keepdim=False) -> Tensor
-  #   logsumexp.names(Tensor self, Dimname[1] dim, bool keepdim=False) -> Tensor
 
   ##
   # :singleton-method: lstm
@@ -3238,7 +3201,6 @@ module RbTorchAI
   #
   # at::max
   #   max.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-  #   max.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
   #   max(Tensor self) -> Tensor
   #   max.other(Tensor self, Tensor other) -> Tensor
 
@@ -3332,7 +3294,6 @@ module RbTorchAI
   # at::mean
   #   mean(Tensor self, *, ScalarType? dtype=None) -> Tensor
   #   mean.dim(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
-  #   mean.names_dim(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
 
   ##
   # :singleton-method: median
@@ -3340,7 +3301,6 @@ module RbTorchAI
   # at::median
   #   median(Tensor self) -> Tensor
   #   median.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-  #   median.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: meshgrid
@@ -3354,7 +3314,6 @@ module RbTorchAI
   #
   # at::min
   #   min.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-  #   min.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
   #   min(Tensor self) -> Tensor
   #   min.other(Tensor self, Tensor other) -> Tensor
 
@@ -3580,7 +3539,6 @@ module RbTorchAI
   #
   # at::mode
   #   mode(Tensor self, int dim=-1, bool keepdim=False) -> (Tensor values, Tensor indices)
-  #   mode.dimname(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: moveaxis
@@ -3724,7 +3682,6 @@ module RbTorchAI
   # at::nanmedian
   #   nanmedian(Tensor self) -> Tensor
   #   nanmedian.dim(Tensor self, int dim, bool keepdim=False) -> (Tensor values, Tensor indices)
-  #   nanmedian.names_dim(Tensor self, Dimname dim, bool keepdim=False) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: nanquantile
@@ -4003,8 +3960,6 @@ module RbTorchAI
   #   norm.Scalar(Tensor self, Scalar p=2) -> Tensor
   #   norm.ScalarOpt_dim_dtype(Tensor self, Scalar? p, int[1] dim, bool keepdim, *, ScalarType dtype) -> Tensor
   #   norm.ScalarOpt_dim(Tensor self, Scalar? p, int[1] dim, bool keepdim=False) -> Tensor
-  #   norm.names_ScalarOpt_dim_dtype(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim, *, ScalarType dtype) -> Tensor
-  #   norm.names_ScalarOpt_dim(Tensor self, Scalar? p, Dimname[1] dim, bool keepdim=False) -> Tensor
 
   ##
   # :singleton-method: norm_except_dim
@@ -4060,7 +4015,6 @@ module RbTorchAI
   #
   # at::ones
   # torch::ones przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
-  #   ones.names(int[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   ones(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
@@ -4205,7 +4159,6 @@ module RbTorchAI
   # at::prod
   #   prod(Tensor self, *, ScalarType? dtype=None) -> Tensor
   #   prod.dim_int(Tensor self, int dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
-  #   prod.dim_Dimname(Tensor self, Dimname dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
 
   ##
   # :singleton-method: promote_types
@@ -4248,12 +4201,6 @@ module RbTorchAI
   #
   # at::q_zero_point
   #   q_zero_point(Tensor self) -> int
-
-  ##
-  # :singleton-method: qr
-  #
-  # at::qr
-  #   qr(Tensor self, bool some=True) -> (Tensor Q, Tensor R)
 
   ##
   # :singleton-method: quantile
@@ -4341,8 +4288,6 @@ module RbTorchAI
   #
   # at::rand
   # torch::rand przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
-  #   rand.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
-  #   rand.generator_with_names(SymInt[] size, *, Generator? generator, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand.generator(SymInt[] size, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -4352,14 +4297,13 @@ module RbTorchAI
   # at::rand_like
   # torch::rand_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   rand_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   rand_like.generator(Tensor self, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: rand_symint
   #
   # at::rand_symint
   # torch::rand_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
-  #   rand.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
-  #   rand.generator_with_names(SymInt[] size, *, Generator? generator, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   rand.generator(SymInt[] size, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
@@ -4379,8 +4323,11 @@ module RbTorchAI
   # at::randint_like
   # torch::randint_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randint_like(Tensor self, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.generator(Tensor self, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   randint_like.Tensor(Tensor self, Tensor high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.Tensor_generator(Tensor self, Tensor high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   randint_like.low_dtype(Tensor self, SymInt low, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.low_generator_dtype(Tensor self, SymInt low, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: randint_like_symint
@@ -4388,7 +4335,9 @@ module RbTorchAI
   # at::randint_like_symint
   # torch::randint_like_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randint_like(Tensor self, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.generator(Tensor self, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
   #   randint_like.low_dtype(Tensor self, SymInt low, SymInt high, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.low_generator_dtype(Tensor self, SymInt low, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: randint_symint
@@ -4407,8 +4356,6 @@ module RbTorchAI
   # torch::randn przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randn(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randn.generator(SymInt[] size, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
-  #   randn.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
-  #   randn.generator_with_names(SymInt[] size, *, Generator? generator, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
   # :singleton-method: randn_like
@@ -4416,6 +4363,7 @@ module RbTorchAI
   # at::randn_like
   # torch::randn_like przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randn_like(Tensor self, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randn_like.generator(Tensor self, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
 
   ##
   # :singleton-method: randn_symint
@@ -4424,8 +4372,6 @@ module RbTorchAI
   # torch::randn_symint przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
   #   randn(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   randn.generator(SymInt[] size, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
-  #   randn.names(SymInt[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
-  #   randn.generator_with_names(SymInt[] size, *, Generator? generator, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##
   # :singleton-method: random
@@ -4853,15 +4799,12 @@ module RbTorchAI
   #   scatter.value(Tensor self, int dim, Tensor index, Scalar value) -> Tensor
   #   scatter.reduce(Tensor self, int dim, Tensor index, Tensor src, *, str reduce) -> Tensor
   #   scatter.value_reduce(Tensor self, int dim, Tensor index, Scalar value, *, str reduce) -> Tensor
-  #   scatter.dimname_src(Tensor self, Dimname dim, Tensor index, Tensor src) -> Tensor
-  #   scatter.dimname_value(Tensor self, Dimname dim, Tensor index, Scalar value) -> Tensor
 
   ##
   # :singleton-method: scatter_add
   #
   # at::scatter_add
   #   scatter_add(Tensor self, int dim, Tensor index, Tensor src) -> Tensor
-  #   scatter_add.dimname(Tensor self, Dimname dim, Tensor index, Tensor src) -> Tensor
 
   ##
   # :singleton-method: scatter_reduce
@@ -4886,7 +4829,6 @@ module RbTorchAI
   # :singleton-method: select
   #
   # at::select
-  #   select.Dimname(Tensor(a) self, Dimname dim, int index) -> Tensor(a)
   #   select.int(Tensor(a) self, int dim, SymInt index) -> Tensor(a)
 
   ##
@@ -5017,7 +4959,6 @@ module RbTorchAI
   #
   # at::size
   #   size.int(Tensor self, int dim) -> int
-  #   size.Dimname(Tensor self, Dimname dim) -> int
 
   ##
   # :singleton-method: slice
@@ -5192,7 +5133,6 @@ module RbTorchAI
   #
   # at::softmax
   #   softmax.int(Tensor self, int dim, ScalarType? dtype=None) -> Tensor
-  #   softmax.Dimname(Tensor self, Dimname dim, *, ScalarType? dtype=None) -> Tensor
 
   ##
   # :singleton-method: softplus
@@ -5224,8 +5164,6 @@ module RbTorchAI
   # at::sort
   #   sort(Tensor self, int dim=-1, bool descending=False) -> (Tensor values, Tensor indices)
   #   sort.stable(Tensor self, *, bool? stable, int dim=-1, bool descending=False) -> (Tensor values, Tensor indices)
-  #   sort.dimname(Tensor self, Dimname dim, bool descending=False) -> (Tensor values, Tensor indices)
-  #   sort.dimname_stable(Tensor self, *, bool? stable, Dimname dim, bool descending=False) -> (Tensor values, Tensor indices)
 
   ##
   # :singleton-method: sparse_bsc_tensor
@@ -5728,7 +5666,6 @@ module RbTorchAI
   # at::squeeze
   #   squeeze(Tensor(a) self) -> Tensor(a)
   #   squeeze.dim(Tensor(a) self, int dim) -> Tensor(a)
-  #   squeeze.dimname(Tensor(a) self, Dimname dim) -> Tensor(a)
   #   squeeze.dims(Tensor(a) self, int[] dim) -> Tensor(a)
 
   ##
@@ -5758,8 +5695,6 @@ module RbTorchAI
   #   std(Tensor self, bool unbiased=True) -> Tensor
   #   std.dim(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False) -> Tensor
   #   std.correction(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False) -> Tensor
-  #   std.names_dim(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False) -> Tensor
-  #   std.correction_names(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False) -> Tensor
 
   ##
   # :singleton-method: std_mean
@@ -5768,8 +5703,6 @@ module RbTorchAI
   #   std_mean(Tensor self, bool unbiased=True) -> (Tensor, Tensor)
   #   std_mean.dim(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False) -> (Tensor, Tensor)
   #   std_mean.correction(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False) -> (Tensor, Tensor)
-  #   std_mean.names_dim(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False) -> (Tensor, Tensor)
-  #   std_mean.correction_names(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False) -> (Tensor, Tensor)
 
   ##
   # :singleton-method: stft
@@ -5783,7 +5716,6 @@ module RbTorchAI
   #
   # at::stride
   #   stride.int(Tensor self, int dim) -> int
-  #   stride.Dimname(Tensor self, Dimname dim) -> int
 
   ##
   # :singleton-method: sub
@@ -5805,7 +5737,6 @@ module RbTorchAI
   # at::sum
   #   sum(Tensor self, *, ScalarType? dtype=None) -> Tensor
   #   sum.dim_IntList(Tensor self, int[1]? dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
-  #   sum.dim_DimnameList(Tensor self, Dimname[1] dim, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
 
   ##
   # :singleton-method: svd
@@ -5983,7 +5914,6 @@ module RbTorchAI
   #
   # at::transpose
   #   transpose.int(Tensor(a) self, int dim0, int dim1) -> Tensor(a)
-  #   transpose.Dimname(Tensor(a) self, Dimname dim0, Dimname dim1) -> Tensor(a)
 
   ##
   # :singleton-method: transpose_copy
@@ -6015,7 +5945,7 @@ module RbTorchAI
   # :singleton-method: tril
   #
   # at::tril
-  #   tril(Tensor self, int diagonal=0) -> Tensor
+  #   tril(Tensor self, SymInt diagonal=0) -> Tensor
 
   ##
   # :singleton-method: tril_indices
@@ -6034,7 +5964,7 @@ module RbTorchAI
   # :singleton-method: triu
   #
   # at::triu
-  #   triu(Tensor self, int diagonal=0) -> Tensor
+  #   triu(Tensor self, SymInt diagonal=0) -> Tensor
 
   ##
   # :singleton-method: triu_indices
@@ -6061,7 +5991,6 @@ module RbTorchAI
   #
   # at::unbind
   #   unbind.int(Tensor(a -> *) self, int dim=0) -> Tensor(a)[]
-  #   unbind.Dimname(Tensor(a -> *) self, Dimname dim) -> Tensor(a)[]
 
   ##
   # :singleton-method: unbind_copy
@@ -6074,7 +6003,6 @@ module RbTorchAI
   #
   # at::unflatten
   #   unflatten.int(Tensor(a) self, int dim, SymInt[] sizes) -> Tensor(a)
-  #   unflatten.Dimname(Tensor(a) self, Dimname dim, SymInt[] sizes, Dimname[] names) -> Tensor(a)
 
   ##
   # :singleton-method: unflatten_dense_tensors
@@ -6087,7 +6015,6 @@ module RbTorchAI
   #
   # at::unflatten_symint
   #   unflatten.int(Tensor(a) self, int dim, SymInt[] sizes) -> Tensor(a)
-  #   unflatten.Dimname(Tensor(a) self, Dimname dim, SymInt[] sizes, Dimname[] names) -> Tensor(a)
 
   ##
   # :singleton-method: unfold_backward
@@ -6386,8 +6313,6 @@ module RbTorchAI
   #   var(Tensor self, bool unbiased=True) -> Tensor
   #   var.dim(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False) -> Tensor
   #   var.correction(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False) -> Tensor
-  #   var.names_dim(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False) -> Tensor
-  #   var.correction_names(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False) -> Tensor
 
   ##
   # :singleton-method: var_mean
@@ -6396,8 +6321,6 @@ module RbTorchAI
   #   var_mean(Tensor self, bool unbiased=True) -> (Tensor, Tensor)
   #   var_mean.dim(Tensor self, int[1]? dim, bool unbiased=True, bool keepdim=False) -> (Tensor, Tensor)
   #   var_mean.correction(Tensor self, int[1]? dim=None, *, Scalar? correction=None, bool keepdim=False) -> (Tensor, Tensor)
-  #   var_mean.names_dim(Tensor self, Dimname[1] dim, bool unbiased=True, bool keepdim=False) -> (Tensor, Tensor)
-  #   var_mean.correction_names(Tensor self, Dimname[1] dim, *, Scalar? correction=None, bool keepdim=False) -> (Tensor, Tensor)
 
   ##
   # :singleton-method: vdot
@@ -6484,7 +6407,6 @@ module RbTorchAI
   #
   # at::zeros
   # torch::zeros przyjmuje też requires_grad: true lub false w wariantach z TensorOptions.
-  #   zeros.names(int[] size, *, Dimname[]? names, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
   #   zeros(SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
   ##

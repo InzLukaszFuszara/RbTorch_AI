@@ -4,7 +4,7 @@
 // Fields of the Options and ParamState classes come from ext/rbtorch_ai/optim_fields.inc
 // (tools/optim_options.py), so new fields of the headers are printed without changes here.
 //
-// Build: c++ -std=c++17 -O1 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
+// Build: c++ -std=c++20 -O1 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
 //   tools/training_reference.cpp -L$LIBTORCH/lib -Wl,-rpath,$LIBTORCH/lib -ltorch_cpu -lc10 \
 //   -o /tmp/training_reference && /tmp/training_reference > audit/training-reference.tsv
 #include <ATen/Parallel.h>
