@@ -6,13 +6,15 @@ import sysconfig
 from pathlib import Path
 
 import audit_api as api
+import libtorch
 
 PROFILES = {
     "cpu": [],
     "windows": [],
     "distributed": [
         "torch/csrc/distributed/c10d/" + name + ".hpp"
-        for name in ("ProcessGroup", "FileStore", "TCPStore", "GroupRegistry", "Backend", "Work")
+        for name in ("ProcessGroup", "FileStore", "TCPStore", "GroupRegistry", "Backend", "Work",
+                     "HashStore", "PrefixStore", "comm", "default_comm_hooks")
     ],
     "runtime": ["torch/csrc/autograd/profiler.h", "torch/csrc/profiler/api.h",
                 "torch/csrc/inductor/aoti_runner/model_container_runner_cpu.h", "ATen/Parallel.h",
@@ -20,7 +22,8 @@ PROFILES = {
     "python": ["torch/python.h", "torch/csrc/autograd/python_variable.h", "torch/csrc/Device.h",
                "torch/csrc/Dtype.h", "torch/csrc/Generator.h", "torch/csrc/Layout.h",
                "torch/csrc/MemoryFormat.h", "torch/csrc/DynamicTypes.h"],
-    "cuda": ["ATen/cuda/CUDAContextLight.h", "c10/cuda/CUDAStream.h", "c10/cuda/CUDAFunctions.h"],
+    "cuda": ["ATen/cuda/CUDAContextLight.h", "c10/cuda/CUDAStream.h", "c10/cuda/CUDAFunctions.h",
+             "torch/nn/parallel/data_parallel.h", "c10/cuda/CUDAGuard.h"],
     "xpu": ["c10/xpu/XPUStream.h"],
 }
 ROOTS = {"at", "torch", "c10", "c10d"}
@@ -65,8 +68,7 @@ def visit(cursor, scope=(), template=False):
 
 if __name__ == "__main__":
     profile = sys.argv.pop(1)
-    if '"2.8.0"' not in (api.frontend / "torch/version.h").read_text():
-        raise SystemExit("Expected LibTorch 2.8.0")
+    libtorch.expect(path=api.include.parent)
     if profile == "python":
         sys.argv.append("-I" + sysconfig.get_path("include"))
         api.headers.insert(0, "Python.h")

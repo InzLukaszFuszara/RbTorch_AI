@@ -8,7 +8,7 @@ Gem::Specification.new do |spec|
   spec.summary = 'Ruby bindings for LibTorch'
   spec.homepage = 'https://github.com/InzLukaszFuszara/RbTorch_AI'
   spec.required_ruby_version = '>= 3.1'
-  spec.files = Dir['lib/**/*.rb', 'ext/**/*.{rb,cpp,hpp,inc}', 'README.md', 'LICENSES/*.txt']
+  spec.files = Dir['lib/**/*.rb', 'ext/**/*.{rb,cpp,hpp,inc}', 'README.md', 'LIBTORCH_VERSION', 'LICENSES/*.txt']
   spec.extensions = ['ext/rbtorch_ai/extconf.rb']
   spec.metadata['rubygems_mfa_required'] = 'true'
 end

@@ -3,6 +3,8 @@ import csv
 import re
 from pathlib import Path
 
+import libtorch
+
 from frontend import rows
 from overloads import lines, schemas
 
@@ -35,7 +37,7 @@ def resolve():
     ops = dict(schemas())
     data = Path("ext/rbtorch_ai/tensor.inc").read_text()
     registered = set(re.findall(r'\{"(\w+)", "(aten::\w+)", "(\w*)", (\d+)\}', data))
-    for row in rows("libtorch-2.8.0-cpu.tsv"):
+    for row in rows(libtorch.inventory().name):
         if row["header"] != HEADER or not row["cpp"].startswith("at::Tensor::"):
             continue
         decl = body[int(row["line"]) - 1].strip().removesuffix(";")

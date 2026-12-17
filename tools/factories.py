@@ -1,12 +1,14 @@
 """Generate factory allowlist and signature table from the pinned headers."""
 import csv
+
+import libtorch
 import re
 from pathlib import Path
 
 ext = Path("ext/rbtorch_ai")
 registered = set(re.findall(r'^\{"(\w+)"', (ext / "operators.inc").read_text(), re.M))
 names = set()
-with open("audit/libtorch-2.8.0-cpu.tsv") as src, open("audit/factories.tsv", "w") as dst:
+with open(libtorch.inventory()) as src, open("audit/factories.tsv", "w") as dst:
     writer = csv.writer(dst, delimiter="\t", lineterminator="\n")
     writer.writerow(["cpp", "type", "ruby"])
     for row in csv.DictReader(src, delimiter="\t"):

@@ -1,0 +1,114 @@
+"""Assemble a CPU LibTorch directory from the torch wheel on PyPI.
+
+Usage: python3 -B tools/libtorch_fetch.py VERSION DEST [--python python3]
+
+download.pytorch.org is not always reachable, while the Linux wheels on PyPI carry the same headers
+and libraries (C++11 ABI). The wheel's libtorch.so links the CUDA libraries, so DEST/libtorch-<V>-cpu
+gets symlinks to include/, share/, libc10.so and libtorch_cpu.so, the CUDA runtime and CUPTI from
+their own wheels (libtorch_cpu.so needs them even without a GPU) and an empty stub libtorch.so.
+DEST/torch-<V>/torch is the unpacked wheel (LIBTORCH for the --enable-cuda and --enable-python
+variants). Nothing is built or tested.
+"""
+import argparse
+import re
+import shutil
+import subprocess
+import sys
+import zipfile
+from pathlib import Path
+
+CPU_LIBS = ("libc10.so", "libtorch_cpu.so", "libgomp.so.1", "libgomp.so", "libshm.so")
+RUNTIME = ("cudart", "cupti")
+
+
+def pip(python, *args):
+    subprocess.run([python, "-m", "pip", *args], check=True)
+
+
+def wheel(python, version, dest):
+    found = sorted(dest.glob(f"torch-{version}-*.whl"))
+    if not found:
+        pip(python, "download", "--no-deps", "--only-binary=:all:", "-d", str(dest), f"torch=={version}")
+        found = sorted(dest.glob(f"torch-{version}-*.whl"))
+    return found[0]
+
+
+def unpack(archive, target):
+    if (target / "torch/include").is_dir():
+        return
+    with zipfile.ZipFile(archive) as zf:
+        names = [n for n in zf.namelist() if n.startswith(("torch/include/", "torch/lib/", "torch/share/"))
+                 or n in ("torch/version.py",)]
+        zf.extractall(target, names)
+
+
+def runtime_requirements(archive):
+    """CUDA runtime and CUPTI pins from the wheel metadata (cu12: nvidia-*, cu13+: cuda-toolkit extras)."""
+    with zipfile.ZipFile(archive) as zf:
+        meta = next(n for n in zf.namelist() if n.endswith(".dist-info/METADATA"))
+        lines = [l for l in zf.read(meta).decode().splitlines() if l.startswith("Requires-Dist:")]
+    pins = []
+    for line in lines:
+        spec = line.split(":", 1)[1].split(";")[0].strip()
+        toolkit = re.match(r"cuda-toolkit\[[^\]]*\]\s*(==\S+)", spec)
+        if toolkit:
+            pins.append(f"cuda-toolkit[{','.join(RUNTIME)}]{toolkit[1]}")
+        elif re.match(r"nvidia-cuda-(runtime|cupti)-cu\d+", spec):
+            pins.append(spec.replace(" ", ""))
+    return pins
+
+
+def link(source, target):
+    if target.is_symlink() or target.exists():
+        target.unlink()
+    target.symlink_to(source)
+
+
+def assemble(torch, runtime, out):
+    (out / "lib").mkdir(parents=True, exist_ok=True)
+    for name in ("include", "share"):
+        link(torch / name, out / name)
+    for name in CPU_LIBS:
+        if (torch / "lib" / name).exists():
+            link(torch / "lib" / name, out / "lib" / name)
+    for lib in sorted(runtime.rglob("lib*.so.*")):
+        if re.match(r"lib(cudart|cupti)\.so\.\d+$", lib.name):
+            link(lib.resolve(), out / "lib" / lib.name)
+    stub = out / "lib/libtorch.so"
+    if stub.is_symlink() or stub.exists():
+        stub.unlink()
+    subprocess.run(["cc", "-shared", "-x", "c", "/dev/null", "-o", str(stub)], check=True)
+    missing = subprocess.run(["ldd", str(out / "lib/libtorch_cpu.so")], capture_output=True, text=True).stdout
+    missing = [l.strip() for l in missing.splitlines() if "not found" in l]
+    if missing:
+        raise SystemExit("Unresolved libraries: " + "; ".join(missing))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("version")
+    parser.add_argument("dest", type=Path)
+    parser.add_argument("--python", default=sys.executable)
+    args = parser.parse_args()
+    dest = args.dest.resolve()
+    (dest / "wheels").mkdir(parents=True, exist_ok=True)
+    archive = wheel(args.python, args.version, dest / "wheels")
+    torch_dir = dest / f"torch-{args.version}"
+    unpack(archive, torch_dir)
+    runtime = dest / f"runtime-{args.version}"
+    pins = runtime_requirements(archive)
+    if pins and not runtime.is_dir():
+        pip(args.python, "install", "--quiet", "--target", str(runtime), *pins)
+    out = dest / f"libtorch-{args.version}-cpu"
+    assemble(torch_dir / "torch", runtime, out)
+    sys.path.insert(0, str(Path(__file__).parent))
+    import libtorch
+    found = libtorch.version_of(out)
+    if found != args.version:
+        raise SystemExit(f"Wheel headers report {found}")
+    print(f"LIBTORCH={out}  # {libtorch.cxx_standard(out)}; full wheel: {torch_dir / 'torch'}")
+    shutil.rmtree(torch_dir / "torch/__pycache__", ignore_errors=True)
+
+
+if __name__ == "__main__":
+    main()

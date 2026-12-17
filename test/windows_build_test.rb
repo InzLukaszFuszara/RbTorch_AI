@@ -24,7 +24,7 @@ class WindowsBuildTest < Minitest::Test
     assert_includes build.includes, %(/I"#{@root}/include/torch/csrc/api/include")
     assert_includes build.libraries, %("#{@root}/lib/torch_cpu.lib")
     assert_includes WindowsBuild::FLAGS, '/MD'
-    assert_includes WindowsBuild::FLAGS, '/std:c++17'
+    refute(WindowsBuild::FLAGS.any? { |flag| flag.start_with?('/std:') })
   end
 
   def test_wrong_abi

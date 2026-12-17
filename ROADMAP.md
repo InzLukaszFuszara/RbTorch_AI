@@ -4,6 +4,7 @@
 Wersja 1.0 rozpoczęła [audyt](audit/README.md), a 1.1 dodała natywną kompilację
 na Windows x64. [Plan 1.2–2.0](#plan-pokrycia-api) rozdziela dalsze prace
 i określa, kiedy można potwierdzić pełną zgodność.
+[Plan 2.1–2.6](#plan-aktualizacji-do-libtorch-215-2126) przenosi gem na LibTorch 2.15.0.
 
 ## Kamienie milowe
 
@@ -38,6 +39,12 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 1.8 | TorchScript, serializacja i wymiana modeli | 1.8.0 — 1480/1480 ID, 28/28 zgodnych z C++ |
 | 1.9 | Rozszerzenia, pozostałe API oraz weryfikacja sprzętowa | 1.9.0 — 1254/1268 ID (od 2.0.0: 9 ID internal), 15/15 zgodnych z C++; GPU i Windows: brak sprzętu |
 | 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | 2.0.0 — 18726/18740 ID ze ścieżką Ruby; 100% niepotwierdzone, [znane ograniczenia](#stan-wydania-200) |
+| 2.1 | Narzędzia aktualizacji LibTorch i pomiar 2.8.0 → 2.15.0 | ukończony: 783 dodane, 115 zmienione, 679 usunięte ID |
+| 2.2 | Kompilacja i ładowanie z LibTorch 2.15 CPU (C++20) | 69 błędów kompilacji, 94 symbole bez eksportu |
+| 2.3 | Zakres publicznego API 2.15 | planowany |
+| 2.4 | c10 i ATen na 2.15 | planowany |
+| 2.5 | Autograd, torch::nn, trening i TorchScript na 2.15 | planowany |
+| 2.6 | Rozszerzenia, konfiguracje i wydanie na 2.15 | planowany |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5105,3 +5112,112 @@ powyżej nie są spełnione. Wydanie nie deklaruje 100%. Stan na kodzie 2.0.0:
   test `Context.version_cudnn` zależy od `has_cudnn`, RuboCop bez uwag.
 
 Punkty listy powyżej pozostają otwarte, dopóki nie zostaną zamknięte powyższe braki.
+
+## Plan aktualizacji do LibTorch 2.15 (2.1–2.6)
+
+**Cel serii 2.x: to samo pokrycie publicznego API co w 2.0.0, ale dla LibTorch 2.15.0.**
+LibTorch 2.15.0 ukazał się 28.10.2026 (koła torch na PyPI, CUDA 13.2). Aktualizujemy bezpośrednio
+z 2.8.0, bez wydań pośrednich: [narzędzia z 2.1](#21--narzędzia-aktualizacji-i-pomiar-różnic) porównują
+dowolne dwie wersje, więc wersje 2.9–2.14 nie wnoszą osobnej wartości dla użytkowników gema.
+
+Pomiar 2.8.0 → 2.15.0 ([katalog](audit/upgrade/2.8.0-2.15.0), [podsumowanie](audit/upgrade/2.8.0-2.15.0/summary.tsv)),
+profile cpu, runtime, distributed i python, ten sam libclang dla obu wersji:
+
+| Etap obszaru | Dodane | Zmienione | Usunięte | Przeniesione nagłówki |
+|---|---:|---:|---:|---:|
+| 1.3 c10 | 195 | 29 | 222 | 453 |
+| 1.4 ATen i Tensor | 307 | 48 | 416 | 0 |
+| 1.5 Autograd | 40 | 18 | 5 | 55 |
+| 1.6 torch::nn | 0 | 0 | 11 | 0 |
+| 1.7 Trening i dane | 0 | 0 | 0 | 0 |
+| 1.8 TorchScript | 13 | 1 | 1 | 11 |
+| 1.9 Rozszerzenia | 228 | 19 | 24 | 15 |
+| Razem | 783 | 115 | 679 | 534 |
+
+- Bez zmian zostaje 17857 identyfikatorów Clang. Zachowują wpisy i dowody z 2.0.0, o ile nie zmienił się kod gema.
+- Usunięte: 373 ID API nazwanych wymiarów (named tensors: `Dimname`, `NamedTensorMeta`, `namedinference`,
+  `NamesMode`, przeciążenia `Dimname` operatorów, `UnflattenOptions::dimname/namedshape`), 66 `c10::llvm`,
+  64 `c10::basic_string_view` (zastąpione przez `std::string_view`), `c10::utils::bitset` (`std::bitset`),
+  uchwyty AOTInductor `MaybeOwningAtenTensorHandle`. Każde usunięte ID ma dziś metodę Ruby.
+- Przeniesione: 444 deklaracje c10/util do torch/headeronly/util (ten sam USR, nowa ścieżka nagłówka).
+- Dyspozytor ATen: 3164 → 3110 schematów; 66 dodanych, 120 usuniętych (głównie przeciążenia Dimname),
+  15 zmienionych ([operators.tsv](audit/upgrade/2.8.0-2.15.0/operators.tsv), np. `tril`/`triu` z `SymInt`,
+  `_fused_rms_norm` zwraca parę).
+- Kod skopiowany z LibTorch ([upstream_copies.tsv](tools/upstream_copies.tsv)): 27 z 31 plików źródłowych
+  zmienionych, 2 usunięte (NamedTensor.cpp, NamedTensorUtils.cpp), 2 bez zmian.
+- Kompilacja gema 2.0.0 z nagłówkami 2.15.0 (C++20, `make -k`): 69 błędów w 25 plikach, 29 z 49 jednostek
+  bez pliku .o ([build.tsv](audit/upgrade/2.8.0-2.15.0/build.tsv)); pierwsze błędy zasłaniają kolejne.
+- native.so 2.0.0 importuje 94 symbole LibTorch, których 2.15.0 nie eksportuje ([unresolved.tsv](audit/upgrade/2.8.0-2.15.0/unresolved.tsv)).
+
+Każdy etap to wersja gema (2.2.0 … 2.6.0), jak w serii 1.x (decyzja właściciela projektu z 17.12.2026).
+Usunięcie API z LibTorch usuwa odpowiadające metody Ruby. To zmiana niezgodna wstecz:
+CHANGELOG wymienia je w wersji 2.2.0, która przełącza gem na LibTorch 2.15.
+
+### 2.1 — Narzędzia aktualizacji i pomiar różnic
+
+- [x] Jedno miejsce wersji: [LIBTORCH_VERSION](LIBTORCH_VERSION). Czytają je tools/libtorch.py
+  (sprawdzenie nagłówków, nazwa inwentarza `audit/libtorch-<wersja>-cpu.tsv`, adres źródeł `v<wersja>`)
+  i ext/rbtorch_ai/libtorch_version.rb (extconf.rb ostrzega przy innej wersji LibTorch).
+- [x] Standard C++ wybierany według LibTorch: C++17 do 2.9, C++20 od 2.10 (TorchConfig.cmake `cxx_std_20`),
+  także `/std:` dla MSVC. Skaner Clang używa tego samego standardu.
+- [x] `tools/libtorch_fetch.py WERSJA KATALOG`: LibTorch CPU z koła torch na PyPI (gdy download.pytorch.org
+  jest niedostępny), z bibliotekami CUDA runtime i CUPTI z ich kół oraz pustym libtorch.so.
+- [x] `tools/libtorch_diff.py`: deklaracje (dopasowanie po USR, `changed` dla tej samej nazwy z innym typem),
+  schematy dyspozytora, symbole native.so bez eksportu, zmiany skopiowanych plików źródłowych, błędy kompilacji, podsumowanie.
+- [x] `tools/libtorch_upgrade.sh NOWA` łączy kroki i zapisuje wynik w audit/upgrade/STARA-NOWA. Dodatkowe nagłówki
+  profili distributed i cuda są w tools/scan_profile.py, a nie w poleceniach.
+- [x] Pomiar 2.8.0 → 2.15.0 powyżej. Gem pozostaje przy LibTorch 2.8.0.
+
+### 2.2 — Kompilacja i ładowanie z LibTorch 2.15 CPU
+
+- [ ] Usunąć 69 błędów kompilacji z [build.tsv](audit/upgrade/2.8.0-2.15.0/build.tsv). Po każdej poprawce
+  `make -k` i `libtorch_diff.py build` aż do pustej tabeli (m.in. `Node::weak_from_this` w gvl.hpp,
+  uchwyty AOTI w ext_aoti.cpp, `WorkInfo` i `makeNCCLPreMulSum` w ext_c10d.cpp, opcje nn).
+- [ ] Usunąć wiązania 679 usuniętych ID, metody Ruby i testy; zapisać je w audit/removed-2.15.0.tsv
+  (ID, C++, Ruby, powód z declarations.tsv) i w CHANGELOG.
+- [ ] Przenieść 27 zmienionych plików źródłowych według diffów z `libtorch_diff.py sources`;
+  kod z NamedTensor.cpp i NamedTensorUtils.cpp usunąć razem z API nazwanych wymiarów.
+- [ ] `libtorch_diff.py symbols` dla nowego native.so i bibliotek 2.15.0: 0 nierozwiązanych symboli.
+- [ ] Przełączyć LIBTORCH_VERSION na 2.15.0. Zaktualizować BUILDING_LINUX.md, BUILDING_WINDOWS.md
+  i tools/windows_dependencies.ps1 (adresy, SHA-256, C++20). Raz uruchomić testy CPU.
+
+### 2.3 — Zakres publicznego API 2.15
+
+- [ ] Odtworzyć inwentarz audit/libtorch-2.15.0-cpu.tsv i profile wszystkich konfiguracji, następnie
+  audit/scope.tsv, scope-summary.tsv i sphinx-delta.tsv. Sprawdzić NOT_EXPORTED w tools/api_scope.py przez nm dla 2.15.0.
+- [ ] Przenieść ID bez zmian z 2.0.0 wraz z dowodami. ID `changed` i `added` dostają status otwarty
+  w tabelach etapów (aten-open.tsv, c10-open.tsv, *-open.tsv), aby kolejne etapy liczyły tylko je.
+- [ ] Ustalić nowy mianownik i liczniki per etap w tej sekcji.
+
+### 2.4 — c10 i ATen
+
+- [ ] c10: 195 dodanych i 29 zmienionych ID (generatory c10_* i tools/c10_coverage.py).
+- [ ] ATen: 307 dodanych i 48 zmienionych ID, 66 nowych i 15 zmienionych schematów dyspozytora
+  (tools/aten_ops.py, aten_meta.py, aten_simple.py, aten_coverage.py).
+- [ ] Weryfikacja tylko nowych i zmienionych przeciążeń: tools/aten_samples.py z kołem torch 2.15.0,
+  tools/aten_verify.py i tools/c10_verify.py; reszta zachowuje wyniki 2.0.0.
+
+### 2.5 — Autograd, torch::nn, trening i TorchScript
+
+- [ ] Autograd: 40 dodanych, 18 zmienionych, 5 usuniętych ID; nowe kopie engine.cpp, input_buffer.cpp,
+  cpp_hook.cpp i variable.cpp; kotwiczenie Proców bez `Node::weak_from_this`.
+- [ ] torch::nn: 11 usuniętych ID (nazwane wymiary w `Unflatten`); generatory nn_options.py i nn_api.py.
+- [ ] TorchScript: 13 dodanych, 1 zmienione ID; nowe kopie ciał w jit_extras.cpp.
+- [ ] Powtórzyć referencje C++ etapów 1.5–1.8 (54, 316, 57, 28 przypadków) na 2.15.0.
+
+### 2.6 — Rozszerzenia, konfiguracje i wydanie
+
+- [ ] 1.9: 228 dodanych (m.in. `torch::stable`, `at::accelerator::Graph`, hooki MTIA i XLA),
+  19 zmienionych, 24 usunięte ID (uchwyty AOTI); manifest tools/ext_api.py dla cpu, cuda i python.
+- [ ] Wariant --enable-cuda z kołem torch 2.15.0+cu132 (CUDA 13.2), --enable-python z tym samym kołem,
+  XPU według dostępności bibliotek. Testy urządzeń tylko na sprzęcie.
+- [ ] Końcowa tabela C++ → Ruby dla 2.15.0 (tools/final_table.py), CHANGELOG, wydanie.
+
+### Procedura kolejnej aktualizacji LibTorch
+
+1. `tools/libtorch_upgrade.sh NOWA` (Python z modułem clang, LIBCLANG, opcjonalnie NATIVE=native.so):
+   pobiera obie wersje z PyPI, skanuje profile, zapisuje audit/upgrade/STARA-NOWA.
+2. Kompilacja `make -k` z `LIBTORCH=<KATALOG>/libtorch-NOWA-cpu`, następnie `libtorch_diff.py build make.log audit/upgrade/STARA-NOWA`.
+3. Poprawki według declarations.tsv (kolumny `change`, `stage`, `ruby`), operators.tsv i diffów skopiowanych źródeł.
+4. `libtorch_diff.py symbols native.so <torch-NOWA>/torch` do zera, zmiana LIBTORCH_VERSION, generatory etapów.
+5. Weryfikacja wyłącznie ID `added` i `changed`; ID bez zmian zachowują dowody.
