@@ -1,5 +1,19 @@
 # Zmiany
 
+## Niewydane
+
+### Dodane
+
+- Linux ARM64 (aarch64): budowa, Minitest i tutoriale sprawdzone w CI na Ubuntu 24.04. `tools/libtorch_fetch.py` dołącza
+  biblioteki Arm Compute Library, NVPL i libgfortran, których wymaga LibTorch dla tej architektury.
+- Workflow CI przyjmuje platformę i wersję Ruby.
+
+### Naprawione
+
+- `tools/run_tests.rb` na Ruby 4.0 nie wykonywał żadnego testu, a CI pokazywało sukces. Plik bez wykonanych testów jest teraz błędem.
+- Referencja `module_adaptive_log_softmax` nie zależy od procesora. Konstruktor `AdaptiveLogSoftmaxWithLoss` w LibTorch losuje
+  wagi warstw w kolejności wybranej przez kompilator, więc przy tym samym ziarnie x86_64 i ARM64 dają inne wagi początkowe.
+
 ## 2.10.2
 
 ### Dodane
