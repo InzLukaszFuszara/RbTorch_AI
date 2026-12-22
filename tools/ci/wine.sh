@@ -7,8 +7,9 @@ ruby=ruby-$1-x64-mswin64_140
 repository=$(realpath "$(dirname "$0")/../..")
 msvc=$RUNNER_TEMP/msvc
 
-sudo apt-get update -qq
-sudo apt-get install -y -qq --no-install-recommends wine wine64 msitools ca-certificates
+apt=(sudo apt-get -qq -o Acquire::Retries=5 -o Acquire::http::Timeout=20)
+"${apt[@]}" update
+"${apt[@]}" install -y --no-install-recommends wine wine64 msitools ca-certificates
 
 export WINEPREFIX=$RUNNER_TEMP/wine WINEDEBUG=-all
 # Biblioteki C++ dołączone do kompilatora zamiast niepełnych odpowiedników z Wine.

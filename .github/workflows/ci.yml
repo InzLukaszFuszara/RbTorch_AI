@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ci-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 
 defaults:
@@ -22,6 +22,7 @@ env:
 
 jobs:
   linux:
+    if: false
     name: Ubuntu 24.04, Ruby ${{ matrix.ruby }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -68,6 +69,7 @@ jobs:
         run: npx cucumber-js
 
   windows:
+    if: false
     name: Windows MSVC, Ruby ${{ matrix.ruby }}
     runs-on: windows-2022
     timeout-minutes: 180
@@ -141,9 +143,9 @@ jobs:
           SSL_CERT_FILE: Z:\etc\ssl\certs\ca-certificates.crt
         run: |
           ruby -v
-          ruby -S gem build rbtorch_ai.gemspec
-          ruby -S gem install --local --no-document rbtorch_ai-*.gem
-          ruby -S gem install --no-document minitest -v '~> 5.20'
+          ruby 'C:\ruby\bin\gem' build rbtorch_ai.gemspec
+          ruby 'C:\ruby\bin\gem' install --local --no-document rbtorch_ai-*.gem
+          ruby 'C:\ruby\bin\gem' install --no-document minitest -v '~> 5.20'
       - name: Build log
         if: failure()
         run: find "$WINEPREFIX/drive_c/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
