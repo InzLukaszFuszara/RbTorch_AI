@@ -1,5 +1,14 @@
 # Zmiany
 
+## 2.7.0
+
+Pierwszy etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).
+
+### Dodane
+
+- `require 'rbtorch_ai/numo'` (opcjonalnie, wymaga gema numo-narray-alt): `RbTorchAI.from_numo(narray, dtype:, device:)`
+  i `Tensor#to_numo(dtype:)` kopiują dane bez pośrednich tablic Ruby. `RbTorchAI.tensor` przyjmuje też `Numo::NArray`.
+
 ## 2.6.0
 
 Etap 2.6 planu [przejścia na LibTorch 2.15](ROADMAP.md#26--rozszerzenia-konfiguracje-i-wydanie-wersja-260).

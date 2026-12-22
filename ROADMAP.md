@@ -46,7 +46,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.4 | c10 i ATen na 2.15 | 2.4.0 — c10 3639/3639 i ATen 8668/8668 ID; 125 nowych lub zmienionych ID bez testu |
 | 2.5 | Autograd, torch::nn, trening i TorchScript na 2.15 | 2.5.0 — 467, 2528, 565 i 1492 ID, komplet; referencje C++ zgodne |
 | 2.6 | Rozszerzenia, konfiguracje i wydanie na 2.15 | 2.6.0 — 1525/1540 ID, razem 18884/18899; 15 ID XPU otwarte, GPU i Windows: brak sprzętu |
-| 2.7 | Numo::NArray: konwersja z kopią | planowany |
+| 2.7 | Numo::NArray: konwersja z kopią | 2.7.0 — 13 typów w obie strony, poza licznikiem API PyTorch |
 | 2.8 | Numo::NArray: wspólna pamięć i dane treningowe | planowany |
 | 2.9 | Polars: Series i DataFrame przez Arrow | planowany |
 | 2.10 | Polars w treningu: zbiory i partie z LazyFrame | planowany |
@@ -5337,7 +5337,7 @@ i [polars-df](https://github.com/ankane/ruby-polars) 0.27.1 (stan z 22.12.2026).
 ### Ustalenia wspólne
 
 - **Zakres API.** Konwersje nie należą do PyTorch C++ API. Nie wchodzą do audit/scope.tsv ani do licznika
-  18884/18899. Są wyjątkiem od zasady odwzorowywania wyłącznie PyTorch C++ API; 2.7 dopisuje go do KNOWLEDGE.md.
+  18884/18899. Są wyjątkiem od zasady odwzorowywania wyłącznie PyTorch C++ API, zapisanym w KNOWLEDGE.md.
 - **Zależności opcjonalne.** `require 'rbtorch_ai'` nie wczytuje Numo ani Polars, a gemspec ich nie wymaga.
   Obsługę włącza `require 'rbtorch_ai/numo'` lub `require 'rbtorch_ai/polars'`. Brak gema daje `LoadError`
   z nazwą pakietu do instalacji. numo-narray-alt wymaga Ruby >= 3.2, a polars-df >= 3.3; RbTorch_AI pozostaje przy >= 3.1.
@@ -5363,27 +5363,31 @@ i [polars-df](https://github.com/ankane/ruby-polars) 0.27.1 (stan z 22.12.2026).
 | brak | RObject | String, List, Struct, Decimal, Object | `TypeError` |
 | int64 lub int32 po jawnej zgodzie | brak | Date, Datetime, Duration, Time, Categorical, Enum | etap 2.10 |
 
-### 2.7 — Numo::NArray: konwersja z kopią
+### 2.7 — Numo::NArray: konwersja z kopią (zrobione, wersja 2.7.0)
 
 | Metoda Ruby | Działanie |
 |---|---|
 | `RbTorchAI.from_numo(narray, dtype: nil, device: nil)` | Tensor o kształcie i typie tablicy Numo |
-| `RbTorchAI::Tensor#to_numo` | `Numo::NArray` o kształcie i typie tensora |
+| `RbTorchAI::Tensor#to_numo(dtype: nil)` | `Numo::NArray` o kształcie i typie tensora |
 
-- [ ] Natywna warstwa ext/rbtorch_ai/interop.cpp: tensor z bajtów, kształtu i typu oraz bajty z tensora.
-  Kontrola przepełnienia i rozmiaru bufora przed kopiowaniem. Korzysta z niej także 2.9.
-- [ ] `from_numo` i `to_numo` przez publiczne `to_binary` i `from_binary` Numo, bez kompilowania z nagłówkami Numo.
-  Dzięki temu gem buduje się bez Numo, a kod powinien działać też z pierwotnym numo-narray (do sprawdzenia).
-- [ ] `Numo::Bit` ↔ bool: rozpakowanie i spakowanie bitów, także gdy liczba elementów nie dzieli się przez 8.
-- [ ] Widoki Numo (transpozycja, krok, lista indeksów) i nieciągłe tensory. Tablice puste i zerowymiarowe.
-  Tablice o odwróconej kolejności bajtów zgłaszają błąd albo są zamieniane przed kopią.
-- [ ] `RbTorchAI.tensor(narray)` jako skrót do `from_numo`, gdy obsługa Numo jest wczytana.
-- [ ] Testy: test/numo_test.rb pomijany bez gema; każdy typ z tabeli, wartości graniczne, NaN, nieskończoności, błędy.
-- [ ] Gemfile: grupa opcjonalna z numo-narray-alt i polars-df. KNOWLEDGE.md, README, RDoc i CHANGELOG.
+- [x] Natywna warstwa ext/rbtorch_ai/interop.cpp: tensor z bajtów lub spakowanych bitów i odwrotnie. Rozmiar danych
+  i przepełnienie są sprawdzane przed kopiowaniem. Korzysta z niej także 2.9.
+- [x] `from_numo` i `to_numo` przez publiczne `to_binary` i `from_binary` Numo, bez kompilowania z nagłówkami Numo.
+  Te same testy przechodzą z pierwotnym numo-narray 0.9.2.1.
+- [x] `Numo::Bit` ↔ bool: rozpakowanie i spakowanie bitów, także gdy liczba elementów nie dzieli się przez 8.
+- [x] Widoki Numo (transpozycja, krok, lista indeksów) i nieciągłe tensory. Tablice puste i zerowymiarowe.
+  Tablice o odwróconej kolejności bajtów są zamieniane przed kopią.
+- [x] `RbTorchAI.tensor(narray)` jako skrót do `from_numo`, gdy obsługa Numo jest wczytana.
+- [x] Testy: test/numo_test.rb; bez gema wykonują się tylko testy ładowania. Każdy typ z tabeli, wartości graniczne, NaN,
+  nieskończoności, błędy.
+- [x] Gemfile: opcjonalna grupa `interop` z numo-narray-alt; polars-df dojdzie w 2.9. KNOWLEDGE.md, README, RDoc i CHANGELOG.
 
-**Warunek odbioru** — dla każdego wspólnego typu Tensor → Numo → Tensor i Numo → Tensor → Numo zachowuje kształt,
-typ i bajty. Pomiar dla 10 mln wartości float32 jest zapisany obok czasu drogi przez tablicę Ruby.
-Gem buduje się, instaluje i przechodzi testy ładowania bez Numo.
+Pomiar dla 10 mln wartości float32 (Linux x86_64, 4 rdzenie, najlepszy z 5 przebiegów): `from_numo` 41 ms, `to_numo` 39 ms,
+droga przez tablicę Ruby (`to_a` i `RbTorchAI.tensor`, jeden przebieg) 5,5 s. Każda konwersja kopiuje dane dwa razy:
+przez napis binarny Ruby. Wspólna pamięć z 2.8 usuwa obie kopie.
+
+**Warunek odbioru** — spełniony na Linuksie CPU: dla każdego wspólnego typu konwersja w obie strony zachowuje kształt,
+typ i bajty (dla `Numo::Bit` wartości), a gem zainstalowany z paczki ładuje się bez Numo. Windows i GPU: niesprawdzone.
 
 ### 2.8 — Numo::NArray: wspólna pamięć i dane treningowe
 
