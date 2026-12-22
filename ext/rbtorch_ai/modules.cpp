@@ -11,7 +11,10 @@ void add_layer(std::type_index type, Binding spec) {
 }
 
 const rb_data_type_t module_type = {
-    "RbTorchAI::Nn::Module", {nullptr, [](void* p) { delete static_cast<Ptr*>(p); }},
+    "RbTorchAI::Nn::Module", {mark_module, [](void* p) {
+        forget_object(static_cast<Ptr*>(p));
+        delete static_cast<Ptr*>(p);
+    }},
     nullptr, nullptr, RUBY_TYPED_FREE_IMMEDIATELY
 };
 const rb_data_type_t packed_type = {
@@ -26,7 +29,7 @@ Ptr& reference(VALUE obj) {
 
 Ptr get(VALUE obj) {
     auto ptr = reference(obj);
-    TORCH_CHECK(ptr, "Closed module");
+    TORCH_CHECK(ptr, "Closed or uninitialized module (initialize of a Ruby subclass must call super first)");
     return ptr;
 }
 
@@ -48,6 +51,7 @@ VALUE output(const Packed& seq) {
 
 VALUE output(const Ptr& ptr) {
     if (!ptr) return Qnil;
+    if (VALUE obj = ruby_object(*ptr); !NIL_P(obj)) return obj;
     auto it = classes.find(typeid(*ptr));
     auto klass = it == classes.end() ? base_class : it->second;
     auto make = [&] { return TypedData_Wrap_Struct(klass, &module_type, nullptr); };
@@ -112,17 +116,45 @@ Call arguments(int argc, VALUE* argv) {
     return Call{{argc, argv, kwargs, NIL_P(kwargs) ? 0 : RHASH_SIZE(kwargs)}};
 }
 
-VALUE construct(int argc, VALUE* argv, VALUE klass) {
-    return checked([&] {
-        auto spec = factories.at(klass);
-        if (argc == 1 && spec->from_options && !rb_keyword_given_p()) {
-            try {
-                return output(spec->from_options(argv[0]));
-            } catch (const Mismatch&) {
-            }
+bool native_class(VALUE klass) {
+    return factories.count(klass);
+}
+
+static Ptr build(const Binding& spec, int argc, VALUE* argv) {
+    if (argc == 1 && spec.from_options && !rb_keyword_given_p()) {
+        try {
+            return spec.from_options(argv[0]);
+        } catch (const Mismatch&) {
         }
-        auto args = arguments(argc, argv);
-        return output(spec->create(args));
+    }
+    auto args = arguments(argc, argv);
+    return spec.create(args);
+}
+
+// A Ruby subclass gets an empty handle, which initialize below fills through super.
+VALUE construct(int argc, VALUE* argv, VALUE klass) {
+    if (native_class(klass)) return checked([&] { return output(build(*factories.at(klass), argc, argv)); });
+
+    VALUE obj = TypedData_Wrap_Struct(klass, &module_type, nullptr);
+    RTYPEDDATA_DATA(obj) = new Ptr();
+    rb_obj_call_init_kw(obj, argc, argv, rb_keyword_given_p() ? RB_PASS_KEYWORDS : RB_NO_KEYWORDS);
+    return checked([&] { get(obj); return obj; });
+}
+
+VALUE initialize_module(int argc, VALUE* argv, VALUE self) {
+    VALUE klass = rb_obj_class(self);
+    while (!native_class(klass)) klass = rb_class_superclass(klass);
+    return checked([&] {
+        auto& ptr = reference(self);
+        TORCH_CHECK(!ptr, "Module is already initialized");
+        if (klass == base_class) {
+            if (argc > 1) throw Mismatch{};
+            ptr = std::make_shared<RubyModule>(argc ? string_arg(argv[0]) : std::string(rb_obj_classname(self)));
+        } else {
+            ptr = build(*factories.at(klass), argc, argv);
+        }
+        remember_object(self, ptr);
+        return Qnil;
     });
 }
 
@@ -138,6 +170,8 @@ VALUE module_options(VALUE self) {
 nn::AnyModule any_module(VALUE obj) {
     if (NIL_P(obj)) return {};
     auto ptr = get(obj);
+    if (auto custom = std::dynamic_pointer_cast<RubyModule>(ptr)) return nn::AnyModule(custom);
+    require_native_forward(*ptr);
     if (auto encoder = std::dynamic_pointer_cast<nn::TransformerEncoderImpl>(ptr)) return nn::AnyModule(encoder);
     if (auto decoder = std::dynamic_pointer_cast<nn::TransformerDecoderImpl>(ptr)) return nn::AnyModule(decoder);
     auto it = bindings.find(typeid(*ptr));
@@ -190,7 +224,12 @@ VALUE inspect_module(int argc, VALUE* argv, VALUE self) {
 VALUE no_args(VALUE self) {
     ID id = rb_frame_this_func();
     return checked([&]() -> VALUE {
-        if (id == rb_intern("close")) { reference(self).reset(); return Qnil; }
+        if (id == rb_intern("close")) {
+            auto& ptr = reference(self);
+            forget_object(&ptr);
+            ptr.reset();
+            return Qnil;
+        }
         auto ptr = get(self);
         if (id == rb_intern("children")) return output(ptr->children());
         if (id == rb_intern("named_children")) return output(ptr->named_children());
@@ -256,6 +295,7 @@ VALUE clone_module(int argc, VALUE* argv, VALUE self) {
     rb_check_arity(argc, 0, 1);
     return checked([&] {
         auto ptr = get(self);
+        require_cloneable(*ptr);
         return output(argc ? ptr->clone(as_device(argv[0])) : ptr->clone());
     });
 }
@@ -409,6 +449,8 @@ Ptr functional_layer(Call& args) {
 }
 
 nn::AnyModule erased(const Ptr& child) {
+    if (auto custom = std::dynamic_pointer_cast<RubyModule>(child)) return nn::AnyModule(custom);
+    require_native_forward(*child);
     auto it = bindings.find(typeid(*child));
     TORCH_CHECK(it != bindings.end() && it->second.erase, "Sequential expects single-input tensor layers");
     return it->second.erase(child);
@@ -664,6 +706,8 @@ void init(VALUE mod) {
     rb_global_variable(&base_class);
     rb_global_variable(&cloneable);
     rb_undef_alloc_func(base_class);
+    init_ruby_modules();
+    rb_define_private_method(base_class, "initialize", RUBY_METHOD_FUNC(initialize_module), -1);
     rb_define_method(cloneable, "reset", RUBY_METHOD_FUNC(reset), 0);
     for (auto name : {"parameters", "named_parameters", "buffers", "named_buffers", "modules",
                       "named_modules", "train", "zero_grad"})

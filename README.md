@@ -5,7 +5,7 @@
 Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie `docs/index.html`:
 po sklonowaniu repozytorium otwórz ten plik w przeglądarce.
 
-Gem `rbtorch_ai` 2.10.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.10.1 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -25,7 +25,8 @@ Wersja 2.7.0 dodaje opcjonalną wymianę danych z [Numo::NArray](#numonarray) ([
 Wersja 2.8.0 dodaje wspólną pamięć z Numo bez kopiowania i zbiór `NumoDataset` ([CHANGELOG](CHANGELOG.md#280)).
 Wersja 2.9.0 dodaje opcjonalną wymianę danych z [Polars](#polars) ([CHANGELOG](CHANGELOG.md#290)).
 Wersja 2.10.0 dodaje zbiory `PolarsDataset` i `PolarsBatches` ([CHANGELOG](CHANGELOG.md#2100)).
-Środowisko weryfikacji 2.10.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
+Wersja 2.10.1 naprawia [podklasy Ruby modułów](#własny-moduł) ([CHANGELOG](CHANGELOG.md#2101)).
+Środowisko weryfikacji 2.10.1 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
 Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
@@ -33,7 +34,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-2.10.0.gem
+gem install --local rbtorch_ai-2.10.1.gem
 ```
 
 ```ruby
@@ -413,6 +414,32 @@ Wczytuj wyłącznie zaufane archiwa. Do ponownej inicjalizacji wag użyj
 operują na kopii listy odwołań. Dostępne są wybrane przeciążenia, m.in.
 sploty transponowane z domyślnym rozmiarem wyjścia i
 `TripletMarginWithDistanceLossImpl` z domyślną funkcją odległości.
+
+### Własny moduł
+
+Od 2.10.1 klasa Ruby może dziedziczyć po `Nn::Module` i zdefiniować `forward`:
+
+```ruby
+require 'rbtorch_ai'
+
+class Residual < RbTorchAI::Nn::Module
+  def initialize(width)
+    super('residual')
+    @linear = register_module('linear', RbTorchAI::Nn::LinearImpl.new(width, width))
+  end
+
+  def forward(input) = input + @linear.forward(input)
+end
+
+model = RbTorchAI::Nn::Sequential.new(Residual.new(3), RbTorchAI::Nn::ReLUImpl.new)
+p model.forward(RbTorchAI.ones([2, 3])).sizes # [2, 3]
+p model[0].class # Residual
+```
+
+`initialize` musi najpierw wywołać `super`, a bez podanej nazwy moduł nosi nazwę klasy. W `Sequential` metoda `forward`
+przyjmuje i zwraca jeden tensor. Można też dziedziczyć po gotowych warstwach, np. `LinearImpl`. Jeśli taka podklasa nadpisuje
+`forward`, wywołuj ją z Ruby, bo `Sequential` ją odrzuci. `clone` podklas Ruby zgłasza błąd: utwórz nowy obiekt i przenieś
+stan przez `save` i `load`. Nadpisane w podklasie `train` i `eval` nie są wywoływane przez moduł nadrzędny.
 
 ## Funkcje sieci neuronowych w 0.5.0
 
