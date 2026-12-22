@@ -48,7 +48,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.6 | Rozszerzenia, konfiguracje i wydanie na 2.15 | 2.6.0 — 1525/1540 ID, razem 18884/18899; 15 ID XPU otwarte, GPU i Windows: brak sprzętu |
 | 2.7 | Numo::NArray: konwersja z kopią | 2.7.0 — 13 typów w obie strony, poza licznikiem API PyTorch |
 | 2.8 | Numo::NArray: wspólna pamięć i dane treningowe | 2.8.0 — współdzielenie w obie strony, `NumoDataset`, 0 błędów pamięci w Valgrind |
-| 2.9 | Polars: Series i DataFrame przez Arrow | planowany |
+| 2.9 | Polars: Series i DataFrame przez Arrow | 2.9.0 — 12 typów w obie strony, braki danych, `Polars::Array`, 0 błędów pamięci w Valgrind |
 | 2.10 | Polars w treningu: zbiory i partie z LazyFrame | planowany |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
@@ -5380,7 +5380,7 @@ i [polars-df](https://github.com/ankane/ruby-polars) 0.27.1 (stan z 22.12.2026).
 - [x] `RbTorchAI.tensor(narray)` jako skrót do `from_numo`, gdy obsługa Numo jest wczytana.
 - [x] Testy: test/numo_test.rb; bez gema wykonują się tylko testy ładowania. Każdy typ z tabeli, wartości graniczne, NaN,
   nieskończoności, błędy.
-- [x] Gemfile: opcjonalna grupa `interop` z numo-narray-alt; polars-df dojdzie w 2.9. KNOWLEDGE.md, README, RDoc i CHANGELOG.
+- [x] Gemfile: opcjonalna grupa `interop` z numo-narray-alt (od 2.9 także polars-df). KNOWLEDGE.md, README, RDoc i CHANGELOG.
 
 Pomiar dla 10 mln wartości float32 (Linux x86_64, 4 rdzenie, najlepszy z 5 przebiegów): `from_numo` 41 ms, `to_numo` 39 ms,
 droga przez tablicę Ruby (`to_a` i `RbTorchAI.tensor`, jeden przebieg) 5,5 s. Każda konwersja kopiuje dane dwa razy:
@@ -5418,35 +5418,42 @@ Utworzenie wspólnego tensora lub tablicy dla 10 mln wartości float32 trwa kilk
 Valgrind nie zgłasza odczytów zwolnionej pamięci w testach czasu życia, a regresja liniowa na `NumoDataset` daje te same
 wagi co na `TensorDataset` przy tym samym ziarnie. Windows: niesprawdzone.
 
-### 2.9 — Polars: Series i DataFrame
+### 2.9 — Polars: Series i DataFrame (zrobione, wersja 2.9.0)
 
 | Metoda Ruby | Działanie |
 |---|---|
-| `RbTorchAI.from_polars(series, dtype: nil, null: :raise, share: false)` | Tensor 1D, a z typu `Array` tensor wielowymiarowy |
-| `RbTorchAI.from_polars(frame, dtype: nil, null: :raise)` | Tensor 2D: wiersze × kolumny |
+| `RbTorchAI.from_polars(series, dtype: nil, device: nil, null: :raise, share: false)` | Tensor 1D, a z typu `Array` tensor wielowymiarowy |
+| `RbTorchAI.from_polars(frame, dtype: nil, device: nil, null: :raise)` | Tensor 2D: wiersze × kolumny |
 | `RbTorchAI::Tensor#to_polars(name: nil, schema: nil)` | `Series` dla 1D, `DataFrame` dla 2D, `Series` typu `Array` dla 3D i więcej |
 
-- [ ] Wymiana przez [Arrow C Stream](https://arrow.apache.org/docs/format/CStreamInterface.html): `arrow_c_stream`
-  w polars-df zwraca obiekt, którego `to_i` jest adresem `ArrowArrayStream`. Struktury ABI zdefiniowane w gemie,
-  bez zależności od Arrow, Rust i Numo. `Series#to_numo` nie nadaje się na drogę pośrednią, bo przechodzi
-  przez tablicę Ruby i zamienia liczby całkowite z brakami na DFloat.
-- [ ] Import `Series`: wiele fragmentów, niezerowe `offset` po `slice`, pusta seria, mapa bitowa braków,
+- [x] Wymiana przez [Arrow C Stream](https://arrow.apache.org/docs/format/CStreamInterface.html): `arrow_c_stream`
+  w polars-df zwraca obiekt, którego `to_i` jest adresem `ArrowArrayStream`. Struktury ABI są zdefiniowane w
+  ext/rbtorch_ai/arrow.cpp, bez zależności od Arrow, Rust i Numo. `Series#to_numo` nie nadaje się na drogę pośrednią,
+  bo przechodzi przez tablicę Ruby i zamienia liczby całkowite z brakami na DFloat.
+- [x] Import `Series`: wiele fragmentów, niezerowe `offset` po `slice`, pusta seria, mapa bitowa braków,
   Boolean spakowany w bitach, `Array` o stałej szerokości, także zagnieżdżony.
-- [ ] Braki danych: `null: :raise` (domyślnie, błąd podaje nazwę kolumny i liczbę braków), `null: :nan`
-  (tylko typy zmiennoprzecinkowe lub z `dtype:`), `null: liczba` (wypełnienie), `null: :mask` (para: wartości i maska bool).
-- [ ] Import `DataFrame`: kolumny leżą w osobnych buforach, więc macierz zawsze powstaje przez jedną kopię.
+- [x] Braki danych: `null: :raise` (domyślnie, błąd podaje nazwę kolumny i liczbę braków), `null: :nan`
+  (tylko typy zmiennoprzecinkowe lub z `dtype:`), `null: wartość` (wypełnienie, bez cichej zmiany typu),
+  `null: :mask` (para: wartości i maska bool, true oznacza obecną wartość).
+- [x] Import `DataFrame`: kolumny leżą w osobnych buforach, więc macierz powstaje przez jedną kopię
+  (przy zmianie typu, brakach lub wielu fragmentach dochodzą kopie pośrednie).
   Różne typy kolumn wymagają `dtype:`; błąd wymienia kolumny i ich typy.
-- [ ] `share: true` tylko dla liczbowej `Series` z jednym fragmentem i bez braków. Dane Polars są niezmienne, a tensor
+- [x] `share: true` tylko dla liczbowej `Series` z jednym fragmentem i bez braków. Dane Polars są niezmienne, a tensor
   nie ma trybu tylko do odczytu, więc RDoc ostrzega przed operacjami w miejscu. Bufor zwalnia `release` z Arrow.
-- [ ] Eksport: obiekt Ruby z `arrow_c_stream`, który przyjmują `Polars::Series.new` i `Polars::DataFrame.new`.
-  Bufor trzyma `at::Tensor` do wywołania `release`, bez API Ruby, bo Polars może zwolnić go w swoim wątku.
-  Strumień nieodebrany przez Polars zwalnia GC.
-- [ ] Błąd w połowie strumienia zwalnia wszystkie pobrane tablice i schemat. Adres strumienia jest używany raz.
-- [ ] Testy: test/polars_test.rb pomijany bez gema; każdy typ z tabeli, wszystkie tryby `null:`, fragmenty,
-  `slice`, wycieki po wielu konwersjach.
+- [x] Eksport: obiekt z `arrow_c_stream`, który przyjmują `Polars::Series.new` i `Polars::DataFrame.new`.
+  Bufor trzyma `at::Tensor` do wywołania `release`, bez API Ruby. Strumień nieodebrany przez Polars zwalnia GC.
+  Dane, na których Polars kończy się wyjątkiem `fatal` (np. zerowy wymiar wewnętrzny), są odrzucane wcześniej.
+- [x] Błąd w połowie strumienia zwalnia pobrane tablice i schemat. Strumień jest odczytywany raz.
+- [x] Testy: test/polars_test.rb; bez gema wykonuje się tylko test ładowania. Każdy typ z tabeli, wszystkie tryby
+  `null:`, fragmenty, `slice`, wątki, wycieki po wielu konwersjach.
 
-**Warunek odbioru** — `Series` i `DataFrame` bez braków wracają z tensora z tymi samymi wartościami, typami i nazwami
-kolumn podanymi w `schema:`. Pomiar 10 mln wartości float32 jest zapisany w porównaniu z drogą przez `to_a`.
+Pomiar dla 10 mln wartości float32 (Linux x86_64, 4 rdzenie, najlepszy z 5 przebiegów): `Series` → Tensor 5,4 ms, Tensor →
+`Series` 4,2 ms, `DataFrame` 1 mln × 10 → Tensor 8,5 ms, Tensor → `DataFrame` 22,4 ms. Droga przez `to_a` i
+`RbTorchAI.tensor` trwa 5,0 s.
+
+**Warunek odbioru** — spełniony na Linuksie CPU z polars-df 0.27.1: `Series` i `DataFrame` bez braków wracają z tensora
+z tymi samymi wartościami, typami i nazwami podanymi w `name:` lub `schema:`. Valgrind nie zgłasza błędów pamięci w testach
+czasu życia. Windows i GPU: niesprawdzone.
 
 ### 2.10 — Polars w treningu
 

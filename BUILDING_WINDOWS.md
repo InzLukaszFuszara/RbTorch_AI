@@ -1,6 +1,6 @@
-# Budowanie rbtorch_ai 2.8.0 na Windows x64
+# Budowanie rbtorch_ai 2.9.0 na Windows x64
 
-Natywną konfigurację CPU zweryfikowano na Windows Server 2022 z LibTorch 2.8.0.
+Natywną konfigurację CPU zweryfikowano na Windows Server 2022 z LibTorch 2.9.0.
 [Wynik CI](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/49186215433)
 dla 1.1.0.pre.1 obejmuje budowę, instalację i 6 asercji poza katalogiem źródeł.
 Wariant z LibTorch 2.15.0 i C++20 nie był jeszcze uruchomiony na Windows.
@@ -41,7 +41,7 @@ $sdk = Join-Path $HOME 'rbtorch-sdk'
 Get-Command cl,nmake,ruby,gem
 ruby -v
 gem build rbtorch_ai.gemspec
-gem install --local --no-document .\rbtorch_ai-2.8.0.gem
+gem install --local --no-document .\rbtorch_ai-2.9.0.gem
 ```
 
 W kolejnych sesjach ustaw ścieżki do już rozpakowanych plików. Gem dodaje
@@ -126,7 +126,7 @@ w każdej nowej sesji przed budową.
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 2.8.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
+Jeśli masz już źródła 2.9.0 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
 W przeciwnym razie pobierz je z gałęzi main.
 
 ```bash
@@ -139,13 +139,13 @@ Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompilu
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-2.8.0.gem
+gem install --local --user-install --no-document rbtorch_ai-2.9.0.gem
 ```
 
 ## 4. Sprawdź działanie
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 2.8.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 2.9.0"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Jeśli Ruby nie znajduje gema, sprawdź `which ruby gem`
