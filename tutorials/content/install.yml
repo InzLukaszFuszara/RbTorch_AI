@@ -1,12 +1,12 @@
 intro:
   pl: |
-    Tutoriale działają na Linuksie x86_64 z LibTorch dla CPU. Potrzebujesz Ruby 3.1 lub nowszego z nagłówkami
+    Tutoriale działają na Linuksie x86_64 i ARM64 z LibTorch dla CPU. Potrzebujesz Ruby 3.1 lub nowszego z nagłówkami
     (dla Polars 3.3), kompilatora C++20, `make`, `git` i Pythona 3 z `pip` do pobrania LibTorch. Na Ubuntu 24.04:
     `sudo apt install build-essential ruby-full ruby-dev git python3-pip`. Na Windows użyj WSL 2.
 
     Wszystkie polecenia wykonaj w jednym oknie terminala.
   en: |
-    The tutorials run on Linux x86_64 with LibTorch for CPU. You need Ruby 3.1 or newer with headers (3.3 for Polars),
+    The tutorials run on Linux x86_64 and ARM64 with LibTorch for CPU. You need Ruby 3.1 or newer with headers (3.3 for Polars),
     a C++20 compiler, `make`, `git`, and Python 3 with `pip` to download LibTorch. On Ubuntu 24.04:
     `sudo apt install build-essential ruby-full ruby-dev git python3-pip`. On Windows use WSL 2.
 

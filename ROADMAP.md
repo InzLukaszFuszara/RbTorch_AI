@@ -5509,3 +5509,10 @@ po 1024) maksimum w każdych kolejnych 10 mln wierszy pozostaje poniżej 1 GB i 
 - [x] CI: Minitest i Cucumber na pięciu wersjach Ruby, na Ubuntu 24.04, Windows i Linuksie z MSVC w Wine.
 - [ ] Numo i Polars na Windows: gotowe pakiety polars-df są tylko dla Ruby z MinGW.
 - [ ] CUDA na Windows oraz obliczenia na GPU: brak sprzętu.
+
+## Linux ARM64
+
+- [x] CI: budowa, Minitest i Cucumber na Ubuntu 24.04 ARM64.
+- [x] Referencja torch::nn niezależna od kolejności losowania wag w konstruktorze LibTorch.
+- [ ] macOS na Apple Silicon: niesprawdzone.
+- [ ] Windows ARM64: PyPI nie ma dla niego pakietu torch 2.15.0.

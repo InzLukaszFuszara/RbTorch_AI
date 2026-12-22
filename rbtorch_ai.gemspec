@@ -13,8 +13,8 @@ Gem::Specification.new do |spec|
     Tutorials in English and Polish: https://inzlukaszfuszara.github.io/RbTorch_AI/
 
     Ruby: CRuby 3.1, 3.2, 3.3, 3.4 and 4.0.
-    Platforms: Linux x86_64 and Windows x64 (x64-mswin64, MSVC). RubyInstaller (MinGW) is not supported.
-    Other architectures, including ARM64 and macOS, are not tested.
+    Platforms: Linux x86_64, Linux ARM64 (aarch64) and Windows x64 (x64-mswin64, MSVC).
+    RubyInstaller (MinGW) is not supported. macOS and Windows on ARM64 are not tested.
     CUDA and XPU builds are optional and have not been tested on GPU hardware.
 
     The native extension is compiled during installation and needs LibTorch 2.15.0 and a C++20 compiler.
@@ -25,7 +25,7 @@ Gem::Specification.new do |spec|
   spec.extensions = ['ext/rbtorch_ai/extconf.rb']
   spec.requirements = [
     'LibTorch 2.15.0, with its directory in the LIBTORCH environment variable',
-    'Linux x86_64 with make and a C++20 compiler, or Windows x64 with Visual Studio 2022 (MSVC v143)'
+    'Linux x86_64 or ARM64 with make and a C++20 compiler, or Windows x64 with Visual Studio 2022 (MSVC v143)'
   ]
   spec.metadata = {
     'documentation_uri' => 'https://inzlukaszfuszara.github.io/RbTorch_AI/',

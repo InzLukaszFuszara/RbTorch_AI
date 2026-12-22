@@ -1,6 +1,6 @@
 # Budowanie rbtorch_ai 2.10.2 na Linuksie
 
-Instrukcja dotyczy Linux x86_64, MRI Ruby od 3.1 i **LibTorch 2.15.0 CPU** (plik LIBTORCH_VERSION).
+Instrukcja dotyczy Linux x86_64 i ARM64 (aarch64), MRI Ruby od 3.1 i **LibTorch 2.15.0 CPU** (plik LIBTORCH_VERSION).
 LibTorch zawiera nagłówki i biblioteki [PyTorch C++ API](https://docs.pytorch.org/cppdocs/).
 Wersja 2.10.2 korzysta ze schematów operatorów z tego konkretnego wydania.
 Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++20 (GCC 10 lub nowszy) i Make. LibTorch od 2.10 wymaga C++20.
@@ -41,7 +41,7 @@ gem --version
 g++ --version
 ```
 
-Sprawdź, czy architektura to `x86_64` i czy Ruby ma wersję co najmniej 3.1.
+Sprawdź, czy architektura to `x86_64` lub `aarch64` i czy Ruby ma wersję co najmniej 3.1.
 Użyj tego samego Ruby do budowy, instalacji i uruchamiania programu.
 
 ## 2. Zainstaluj LibTorch
@@ -58,7 +58,7 @@ ls "$LIBTORCH/include/ATen/ATen.h" "$LIBTORCH/lib/"{libtorch,libtorch_cpu,libc10
 
 Ostatnie polecenie powinno wypisać cztery pliki. Zmienna `LIBTORCH` wskazuje katalog
 zawierający `include` i `lib`. W nowej sesji przed kompilacją ustaw ją ponownie.
-Zamiast skryptu możesz rozpakować [oficjalne archiwum CPU](https://download.pytorch.org/libtorch/cpu/)
+Na x86_64 zamiast skryptu możesz rozpakować [oficjalne archiwum CPU](https://download.pytorch.org/libtorch/cpu/)
 w wersji 2.15.0 z bibliotekami współdzielonymi; `LIBTORCH` wskazuje wtedy jego katalog `libtorch`.
 
 ## 3. Zbuduj i zainstaluj gem
