@@ -7,17 +7,8 @@ ruby=ruby-$1-x64-mswin64_140
 repository=$(realpath "$(dirname "$0")/../..")
 msvc=$RUNNER_TEMP/msvc
 
-# Krok, który zawiesi się na sieci lub w Wine, jest przerywany i ponawiany.
-retry() {
-  local limit=$1 attempt
-  shift
-  for attempt in 1 2 3; do
-    echo "[$(date +%T)] $*" >&2
-    if timeout -k 10 "$limit" "$@"; then return; fi
-  done
-  return 1
-}
-apt=(retry 180 sudo apt-get -qq -o Acquire::Retries=5 -o Acquire::http::Timeout=20)
+retry() { "$repository/tools/ci/retry.sh" "$@"; }
+apt=(sudo "$repository/tools/ci/retry.sh" 180 apt-get -qq -o Acquire::Retries=5 -o Acquire::http::Timeout=20)
 "${apt[@]}" update
 "${apt[@]}" install -y --no-install-recommends wine wine64 msitools ca-certificates
 
