@@ -1,5 +1,33 @@
 # Zmiany
 
+## 2.3.0
+
+Etap 2.3 planu [przejścia na LibTorch 2.15](ROADMAP.md#23--zakres-publicznego-api-215). Kod rozszerzenia
+i interfejs Ruby się nie zmieniają; zmienia się zakres audytu.
+
+### Zakres API LibTorch 2.15.0
+
+- [audit/scope.tsv](audit/scope.tsv) opisuje LibTorch 2.15.0: 18 899 publicznych ID (2.8.0: 18 740).
+  ID bez zmian zachowują wiązania i dowody z 2.0.0; 999 ID dodanych lub zmienionych w 2.15 oraz
+  `THPStream_init` (od 2.15 eksportowane) są w tabelach otwartych etapów (c10-open.tsv, aten-open.tsv,
+  autograd-open.tsv, jit-open.tsv, ext-open.tsv) i wracają w etapach 2.4–2.6.
+- Pomiar różnic obejmuje wszystkie profile (cuda, xpu i windows też): 898 dodanych, 145 zmienionych,
+  704 usunięte ID. [removed-2.15.0.tsv](audit/removed-2.15.0.tsv) ma teraz także 25 ID tylko CUDA; ich metody
+  w wariancie `--enable-cuda` sprawdzi etap 2.6.
+- Profil windows 2.15.0 jest wyprowadzony z profilu cpu (`tools/libtorch_diff.py windows`) do czasu
+  uruchomienia workflow api-inventory.yml na Windows.
+- Nowe kroki narzędzi: `tools/api_scope.py … --upgrade`, `tools/libtorch_diff.py windows` i `rescope`
+  ([audit/README.md](audit/README.md#aktualizacja-libtorch)).
+
+### Przestarzałe
+
+94 metody Ruby wiążą deklaracje, które LibTorch 2.15 nadal dostarcza, ale poza nagłówkami zakresu
+([unscoped.tsv](audit/upgrade/2.8.0-2.15.0/unscoped.tsv)): `RbTorchAI::C10::LLVM` (47 metod),
+`RbTorchAI::C10::StringView` (31), `RbTorchAI::TensorAccessor` i `RbTorchAI::GenericPackedTensorAccessor` (13),
+`RbTorchAI.maybe_wrap_dims`, `RbTorchAI.maybe_wrap_dims_n`, `RbTorchAI.wrap_all_dims`. Działają jak w 2.2.0,
+ale nie należą już do mierzonego zakresu. 9 kolejnych (`C10::ArrayRef`, `C10d::NCCLPreMulSumSupplement.new`)
+zostanie przypisanych do nowych ID w 2.4 i 2.6.
+
 ## 2.2.0
 
 Etap 2.2 planu [przejścia na LibTorch 2.15](ROADMAP.md#22--kompilacja-i-ładowanie-z-libtorch-215-cpu).

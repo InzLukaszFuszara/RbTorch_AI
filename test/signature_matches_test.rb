@@ -8,7 +8,7 @@ require_relative 'c10_profile'
 class SignatureMatchesTest < Minitest::Test
   def test_registered_targets
     records = read_rows('c10-matches')
-    assert_equal 874, records.size
+    assert_equal 865, records.size
     assert_equal records.size, records.map(&:first).uniq.size
     records.each do |row|
       id, _, _, path, status = row

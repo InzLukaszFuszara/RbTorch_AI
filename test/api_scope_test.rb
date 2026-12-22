@@ -16,7 +16,7 @@ class ApiScopeTest < Minitest::Test
 
   def test_identity
     assert_equal RECORDS.size, RECORDS.map { |row| row['id'] }.uniq.size
-    assert_equal %w[duplicate internal public removed], RECORDS.map { |row| row['status'] }.uniq.sort
+    assert_equal %w[duplicate internal public], RECORDS.map { |row| row['status'] }.uniq.sort
   end
 
   def test_duplicate_links

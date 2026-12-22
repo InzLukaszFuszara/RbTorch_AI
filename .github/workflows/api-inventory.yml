@@ -33,6 +33,8 @@ jobs:
           Get-FileHash windows.tsv
       - uses: actions/upload-artifact@v4
         with:
-          name: windows-2.8.0
+          # Profil windows dla LIBTORCH_VERSION; zastępuje profil wyprowadzony przez
+          # tools/libtorch_diff.py windows (ROADMAP.md, 2.3).
+          name: windows-inventory
           path: windows.tsv
           if-no-files-found: error

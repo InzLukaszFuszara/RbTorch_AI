@@ -19,9 +19,11 @@ class JitApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
 
   def test_manifest_covers_stage
     rows = table('jit-implemented.tsv')
-    assert_equal stage_ids, rows.map(&:first).sort
-    assert_equal({ 'native' => 1433, 'adapter' => 46 }, rows.map { |row| row[5] }.tally)
-    assert_empty table('jit-open.tsv')
+    open = table('jit-open.tsv')
+    assert_equal stage_ids, (rows + open).map(&:first).sort
+    assert_equal({ 'native' => 1433, 'adapter' => 45 }, rows.map { |row| row[5] }.tally)
+    # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 czekają na etap 2.5.
+    assert_equal 14, open.size
   end
 
   def test_every_path_is_visible

@@ -8,8 +8,8 @@ class ImplementedTest < Minitest::Test
   def test_all_entries
     inventory = index_by_id
     added = rows('implemented')
-    assert_equal 473, added.length
-    assert_equal 473, added.map(&:first).uniq.size
+    assert_equal 465, added.length
+    assert_equal 465, added.map(&:first).uniq.size
     added.each do |row|
       id, cpp, sig, path = row
       assert_equal [cpp, sig, path, 'candidate'], inventory.fetch(id)

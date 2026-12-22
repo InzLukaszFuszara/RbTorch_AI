@@ -258,9 +258,7 @@ beefa0d30d913b1a829f	c10::WeakIValue::operator=	WeakIValue &(const WeakIValue &)
 088175361e744b86a742	c10::WeakIValue::swap	void (WeakIValue &) noexcept	RbTorchAI::C10::WeakIValue#swap	candidate	Po wygaśnięciu lock zwraca IValue zawierające None.
 848b03ae7322e66f4b11	c10::WeakIValue::use_count	size_t () const noexcept	RbTorchAI::C10::WeakIValue#use_count	candidate	Po wygaśnięciu lock zwraca IValue zawierające None.
 eaf587b820410b0cdedd	c10::WeakIValue::weak_use_count	size_t () const noexcept	RbTorchAI::C10::WeakIValue#weak_use_count	candidate	Po wygaśnięciu lock zwraca IValue zawierające None.
-f1b9cb8fd175ee8e454b	c10::basic_string_view::basic_string_view<CharT>	void () noexcept	RbTorchAI::C10::StringView.new	candidate	Widok bajtowy z własną kopią danych. Brak wyniku wyszukiwania daje nil.
-15638ee571d92421fe23	c10::basic_string_view::operator basic_string<type-parameter-0-0, char_traits<type-parameter-0-0>, allocator<type-parameter-0-0>>	::std::basic_string<CharT> () const	RbTorchAI::C10::StringView#to_s	candidate	Widok bajtowy z własną kopią danych. Brak wyniku wyszukiwania daje nil.
-f29aec8f4df23c92e24a	c10::basic_string_view::substr	basic_string_view<CharT> (size_type, size_type) const	RbTorchAI::C10::StringView#substr	candidate	Widok bajtowy z własną kopią danych. Brak wyniku wyszukiwania daje nil.
+15638ee571d92421fe23	c10::basic_string_view::operator basic_string<type-parameter-0-0, char_traits<type-parameter-0-0>, allocator<type-parameter-0-0>>	std::basic_string<CharT> () const	RbTorchAI::C10::StringView#to_s	candidate	Widok bajtowy z własną kopią danych. Brak wyniku wyszukiwania daje nil.
 6148cadff839bdbc2064	c10::complex::complex	void ()	RbTorchAI::C10::Complex.new	candidate	Liczba c10::complex<double>. real i imag przyjmują opcjonalną nową wartość.
 3419096d45a5e4716a95	c10::complex::complex<T>	void ()	RbTorchAI::C10::Complex.new	candidate	Liczba c10::complex<double>. real i imag przyjmują opcjonalną nową wartość.
 3f5cde8243da80d391f3	c10::complex::complex<T>	void (const T &, const T &)	RbTorchAI::C10::Complex.new	candidate	Liczba c10::complex<double>. real i imag przyjmują opcjonalną nową wartość.
@@ -285,7 +283,6 @@ dbdc0ae3be2dab1f0216	c10::complex::real	T () const	RbTorchAI::C10::Complex#real	
 7b2c8ccbce9d9d901584	c10::operator!=	bool (const Argument &, const Argument &)	RbTorchAI::C10::Argument#!=	candidate	value comparison
 f20351179acedd394bf8	c10::operator!=	bool (const Dict<Key_, Value_> &, const Dict<Key_, Value_> &)	RbTorchAI::C10::Dict#!=	candidate	value comparison
 12e23112c0df3c02c4b7	c10::operator!=	bool (const FunctionSchema &, const FunctionSchema &)	RbTorchAI::C10::FunctionSchema#!=	candidate	value comparison
-0997a0b837e1e62c7f89	c10::operator!=	bool (const List<T> &, const List<T> &)	RbTorchAI::C10::List#!=	candidate	value comparison
 78936ab4e414bc1ae90a	c10::operator!=	bool (const OperatorName &, const OperatorName &)	RbTorchAI::C10::OperatorName#!=	candidate	value comparison
 01bf29755a5e107a2c83	c10::operator!=	bool (const SymInt &, float)	RbTorchAI::C10::SymInt#!=	candidate	Ruby Integer/Float; signed int64 or double
 1749a5e877a486fe2c4a	c10::operator!=	bool (const SymInt &, uint32_t)	RbTorchAI::C10::SymInt#!=	candidate	Ruby Integer/Float; signed int64 or double
@@ -432,7 +429,6 @@ e954f193f4d520dca745	c10::operator<<	std::ostream &(std::ostream &, const Varyin
 4fb819d2c1dc0e7f64da	c10::operator<=	bool (float, const SymInt &)	RbTorchAI::C10::SymInt#<=	candidate	Ruby Integer/Float; signed int64 or double
 d2c225fa3b7a567bb045	c10::operator<=	bool (uint32_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	candidate	Ruby Integer/Float; signed int64 or double
 53354f1bf79942de5f3a	c10::operator<=	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	candidate	Ruby Integer/Float; signed int64 or double
-ee2ee8111c74c2d2c661	c10::operator==	bool (Symbol, Symbol)	RbTorchAI::C10::Symbol#==	candidate	value comparison
 38cdead816478e2caf54	c10::operator==	bool (const AliasInfo &, const AliasInfo &)	RbTorchAI::C10::AliasInfo#==	candidate	value comparison
 b3c93212776fd2713dde	c10::operator==	bool (const Argument &, const Argument &)	RbTorchAI::C10::Argument#==	candidate	value comparison
 a653f842e44b27632b62	c10::operator==	bool (const Dict<Key_, Value_> &, const Dict<Key_, Value_> &)	RbTorchAI::C10::Dict#==	candidate	value comparison
@@ -779,8 +775,6 @@ bfc0dd86a7176d4e11f6	c10::IValue::toFuture	c10::intrusive_ptr<ivalue::Future> ()
 c87b98be0ef8eaf8b8d1	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () &&	RbTorchAI::C10::IValue#to_object	candidate	IValue cell; owning token, move via true
 44f78b658e092780fb34	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () const &	RbTorchAI::C10::IValue#to_object	candidate	IValue cell; owning token, move via true
 e5b468bf49d7ae2fd14a	c10::IValue::toObjectRef	ivalue::Object &() const	RbTorchAI::C10::IValue#to_object_ref	candidate	descriptors.cpp
-97b0020b41508eab4678	c10::IValue::toOptional	std::optional<T> ()	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
-06067a75d189ef1aa4df	c10::IValue::toOptional	std::optional<T> () const	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
 57f73cac186c5ccf7dca	c10::IValue::toPyObject	PyObject *() const	RbTorchAI::C10::IValue#to_py_object	candidate	--enable-python
 c79158075231c7b04545	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () &&	RbTorchAI::C10::IValue#to_py_object_holder	candidate	--enable-python
 1dba10663cf776cd1510	c10::IValue::toPyObjectHolder	c10::intrusive_ptr<ivalue::PyObjectHolder> () const &	RbTorchAI::C10::IValue#to_py_object_holder	candidate	--enable-python
@@ -847,7 +841,6 @@ d0540387439cef50b482	c10::Dispatcher::getPyStub	std::optional<std::pair<const ch
 04798c22c79904dfb71a	c10::Dispatcher::realSingleton	Dispatcher &()	RbTorchAI::C10::Dispatcher.real_singleton	candidate	IValue stack
 4e19f7f5ebcdda595ddc	c10::Dispatcher::redispatch	Return (const TypedOperatorHandle<Return (Args...)> &, DispatchKeySet, Args...) const	RbTorchAI::C10::Dispatcher#redispatch	candidate	IValue stack
 9aa6c2919d5146edaf4d	c10::Dispatcher::redispatchBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::C10::Dispatcher#redispatch_boxed	candidate	IValue stack
-a085f50bdcdfa47feaab	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	candidate	explicit registration handle; default tags
 957125f230bcdac49e81	c10::Dispatcher::registerFallback	RegistrationHandleRAII (DispatchKey, KernelFunction, std::string)	RbTorchAI::C10::Dispatcher#register_fallback	candidate	torch::Library
 cbef0d2a477fa504c717	c10::Dispatcher::registerImpl	RegistrationHandleRAII (OperatorName, std::optional<DispatchKey>, KernelFunction, std::optional<impl::CppSignature>, std::unique_ptr<FunctionSchema>, std::string)	RbTorchAI::C10::Dispatcher#register_impl	candidate	torch::Library
 db7943dd5b2ae71fb374	c10::Dispatcher::registerLibrary	RegistrationHandleRAII (std::string, std::string)	RbTorchAI::C10::Dispatcher#register_library	candidate	explicit registration handle; default tags
@@ -862,9 +855,7 @@ b97396211403561ae949	c10::Dispatcher::waitForImpl	void (const OperatorName &, st
 1d8a8d3a27848ea76e02	c10::OperatorHandle::callBoxed	void (Stack *) const	RbTorchAI::C10::OperatorHandle#call_boxed	candidate	CPU tensors for explicit dispatch; IValue stacks
 6a488c2065bf3f3ee267	c10::OperatorHandle::callBoxedForDispatchKey	void (DispatchKey, Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_for_dispatch_key	candidate	CPU tensors for explicit dispatch; IValue stacks
 b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	RbTorchAI::C10::OperatorHandle#check_invariants	candidate	CPU tensors for explicit dispatch; IValue stacks
-446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	RbTorchAI::C10::OperatorHandle#get_python_op	candidate	--enable-python; current interpreter; native Python callback
 c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	RbTorchAI::C10::OperatorHandle#get_tags	candidate	CPU tensors for explicit dispatch; IValue stacks
-0702d56f1e9a5d7e84a4	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	candidate	CPU tensors for explicit dispatch; IValue stacks
 c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#!=	candidate	CPU tensors for explicit dispatch; IValue stacks
 8a486356be32dea70d9e	c10::OperatorHandle::operator=	OperatorHandle &(OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle#assign	candidate	CPU tensors for explicit dispatch; IValue stacks
 e237b6943bf18424f754	c10::OperatorHandle::operator=	OperatorHandle &(const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle#assign	candidate	CPU tensors for explicit dispatch; IValue stacks

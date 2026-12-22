@@ -6,11 +6,11 @@ require 'set'
 
 # Manifest trzech partii 1.4 z wywołaniami ATen przez dyspozytor.
 class AtenOpsTest < Minitest::Test
-  BATCHES = { 'aten-implemented' => 500, 'aten-implemented-2' => 500, 'aten-implemented-3' => 552 }.freeze
+  BATCHES = { 'aten-implemented' => 492, 'aten-implemented-2' => 499, 'aten-implemented-3' => 551 }.freeze
 
   def test_batches_are_disjoint
     ids = BATCHES.keys.flat_map { |name| rows(name).map(&:first) }
-    assert_equal 1552, ids.size
+    assert_equal 1542, ids.size
     assert_equal ids.size, ids.uniq.size
     BATCHES.each { |name, count| assert_equal count, rows(name).size, name }
   end

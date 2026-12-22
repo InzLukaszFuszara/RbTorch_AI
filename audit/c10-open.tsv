@@ -1,1 +1,255 @@
 id	cpp	type	ruby	remaining
+ff1690b89639e358f794	c10::<deduction guide for ArrayRef>	auto (const Container &) -> ArrayRef<std::remove_pointer_t<decltype(std::declval<Container>().data())>>	-	added in LibTorch 2.15.0
+d485d3e8f4193d7b7ad8	c10::<deduction guide for ArrayRef>	auto (const T &) -> ArrayRef<T>	-	added in LibTorch 2.15.0
+cf32841a343fdfb3fa70	c10::<deduction guide for ArrayRef>	auto (const T (&)[N]) -> ArrayRef<T>	-	added in LibTorch 2.15.0
+9497f0fab6820c75f22b	c10::<deduction guide for ArrayRef>	auto (const T *, const T *) -> ArrayRef<T>	-	added in LibTorch 2.15.0
+8b6f9bb0954da66137a8	c10::<deduction guide for ArrayRef>	auto (const T *, size_t) -> ArrayRef<T>	-	added in LibTorch 2.15.0
+e9763ba2d2adf1cad91f	c10::<deduction guide for ArrayRef>	auto (const std::array<T, N> &) -> ArrayRef<T>	-	added in LibTorch 2.15.0
+6b0230d160b7eaa004ab	c10::<deduction guide for ArrayRef>	auto (const std::initializer_list<T> &) -> ArrayRef<T>	-	added in LibTorch 2.15.0
+043b5586b4a690786669	c10::<deduction guide for ArrayRef>	auto (const std::vector<T, A> &) -> ArrayRef<T>	-	added in LibTorch 2.15.0
+97366800686eeb938dd2	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, std::string)	RbTorchAI::C10::AcceleratorError.new	changed in LibTorch 2.15.0, was ca0fbaa693dc1c93fd11
+5c2852252c05bc44a345	c10::AutogradState::get_grad_layout_enforcement_enabled	bool () const	-	added in LibTorch 2.15.0
+e0efb1a83942550085e6	c10::AutogradState::get_graph_exec_group	const std::optional<SafePyObject> &() const	-	added in LibTorch 2.15.0
+e025830d7704f96fd070	c10::AutogradState::set_grad_layout_enforcement_enabled	void (bool)	-	added in LibTorch 2.15.0
+1d7b0e400ea8e0eaeca8	c10::AutogradState::set_graph_exec_group	void (const std::optional<SafePyObject> &)	-	added in LibTorch 2.15.0
+80654e4374b39a79cbe6	c10::BufferError::BufferError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+6a813e83489671331666	c10::CachingAllocator::AcceleratorAllocatorConfig::callDeviceConfigParserHook	void (const std::string &)	-	added in LibTorch 2.15.0
+eaa456b3d0915cb47c74	c10::CachingAllocator::AcceleratorAllocatorConfig::garbage_collection_threshold	double ()	-	added in LibTorch 2.15.0
+e1044870fbd584fd303c	c10::CachingAllocator::AcceleratorAllocatorConfig::getConfigParserHook	std::function<void (const std::string &)> &()	-	added in LibTorch 2.15.0
+96ff351f724bbede053a	c10::CachingAllocator::AcceleratorAllocatorConfig::getKeys	const std::unordered_set<std::string> &()	-	added in LibTorch 2.15.0
+b4f871ea632f4514620a	c10::CachingAllocator::AcceleratorAllocatorConfig::getMutableKeys	std::unordered_set<std::string> &()	-	added in LibTorch 2.15.0
+65411e8359f241b7f923	c10::CachingAllocator::AcceleratorAllocatorConfig::instance	AcceleratorAllocatorConfig &()	-	added in LibTorch 2.15.0
+3e18169f6f9e00ebe3b1	c10::CachingAllocator::AcceleratorAllocatorConfig::large_segment_size	size_t ()	-	added in LibTorch 2.15.0
+9f2be19d762f961bb03d	c10::CachingAllocator::AcceleratorAllocatorConfig::last_allocator_settings	std::string ()	-	added in LibTorch 2.15.0
+b45dac3698d9817a0955	c10::CachingAllocator::AcceleratorAllocatorConfig::max_non_split_rounding_size	size_t ()	-	added in LibTorch 2.15.0
+b74bb46ea379727e042b	c10::CachingAllocator::AcceleratorAllocatorConfig::max_split_size	size_t ()	-	added in LibTorch 2.15.0
+a1cafa2a264593995582	c10::CachingAllocator::AcceleratorAllocatorConfig::parseArgs	void (const std::string &)	-	added in LibTorch 2.15.0
+7ebd12929b898a1e30eb	c10::CachingAllocator::AcceleratorAllocatorConfig::pinned_max_cached_size	size_t ()	-	added in LibTorch 2.15.0
+22e5ab99f9516f527d43	c10::CachingAllocator::AcceleratorAllocatorConfig::pinned_max_round_threshold	size_t ()	-	added in LibTorch 2.15.0
+5ad9158369b7eb5da05d	c10::CachingAllocator::AcceleratorAllocatorConfig::pinned_use_background_threads	bool ()	-	added in LibTorch 2.15.0
+f0d9fe3c60fafa432e26	c10::CachingAllocator::AcceleratorAllocatorConfig::registerDeviceConfigParserHook	void (std::function<void (const std::string &)> &&, const std::unordered_set<std::string> &)	-	added in LibTorch 2.15.0
+f77fd149e561c9452e66	c10::CachingAllocator::AcceleratorAllocatorConfig::roundup_power2_divisions	const std::vector<size_t> &()	-	added in LibTorch 2.15.0
+de2a239ae6189ca84561	c10::CachingAllocator::AcceleratorAllocatorConfig::roundup_power2_divisions	size_t (size_t)	-	added in LibTorch 2.15.0
+e3c55bbfe5c0ead44528	c10::CachingAllocator::AcceleratorAllocatorConfig::use_expandable_segments	bool ()	-	added in LibTorch 2.15.0
+413f9b9d45ea3300a037	c10::CachingAllocator::AcceleratorAllocatorConfig::~AcceleratorAllocatorConfig	void ()	-	added in LibTorch 2.15.0
+99df2a6ddafc2b2b368f	c10::CachingAllocator::ConfigTokenizer::ConfigTokenizer	void (const std::string &)	-	added in LibTorch 2.15.0
+93b2739d2ae2c9c8bb92	c10::CachingAllocator::ConfigTokenizer::checkToken	bool (size_t, const std::string &) const	-	added in LibTorch 2.15.0
+c3e9f567955da2e10c69	c10::CachingAllocator::ConfigTokenizer::operator[]	const std::string &(size_t) const	-	added in LibTorch 2.15.0
+9273edaa0ba09e61f29c	c10::CachingAllocator::ConfigTokenizer::size	size_t () const	-	added in LibTorch 2.15.0
+e2d822e69f68fe697a98	c10::CachingAllocator::ConfigTokenizer::skipKey	size_t (size_t) const	-	added in LibTorch 2.15.0
+517425d4a1a1f449e7d6	c10::CachingAllocator::ConfigTokenizer::toBool	bool (size_t) const	-	added in LibTorch 2.15.0
+c5a96fa2b782692c082c	c10::CachingAllocator::ConfigTokenizer::toDouble	double (size_t) const	-	added in LibTorch 2.15.0
+105839b8b70d32dd85c5	c10::CachingAllocator::ConfigTokenizer::toSizeT	size_t (size_t) const	-	added in LibTorch 2.15.0
+2d5067fd84b177b51233	c10::CachingAllocator::DeviceConfigParserHookRegistry::DeviceConfigParserHookRegistry	void (std::function<void (const std::string &)> &&, const std::unordered_set<std::string> &)	-	added in LibTorch 2.15.0
+21aec3b7a3e75b37a9df	c10::CachingAllocator::getAllocatorSettings	std::string ()	-	added in LibTorch 2.15.0
+f1ae73a45f2ef4b05f36	c10::CachingAllocator::setAllocatorSettings	void (const std::string &)	-	added in LibTorch 2.15.0
+b35b8f2716ebe05c6ed7	c10::CachingDeviceAllocator::AnnotationEntry::AnnotationEntry	void (c10::DeviceIndex, approx_time_t)	-	added in LibTorch 2.15.0
+31fe87f7107cc38a6def	c10::CachingDeviceAllocator::AnnotationEntry::recordUserMetadata	void (const std::string &, std::string)	-	added in LibTorch 2.15.0
+7a462495d9a2f92e95b3	c10::CachingDeviceAllocator::TraceEntry::TraceEntry	void (Action, c10::DeviceIndex, size_t, size_t, void *, MempoolId_t, approx_time_t, std::shared_ptr<GatheredContext>, std::string, std::string)	-	added in LibTorch 2.15.0
+6b353544a61f6342e909	c10::CachingDeviceAllocator::parseTraceEntryAction	TraceEntry::Action (std::string_view)	-	added in LibTorch 2.15.0
+b5d845f1eafc7965500b	c10::CheckNotNull	T &(const char *, int, const char *, T &, bool)	RbTorchAI::C10.check_not_null	changed in LibTorch 2.15.0, was e19920ea1f5571ccf027
+465fed3e8c2ba822c41c	c10::CheckNotNull	T *(const char *, int, const char *, T *, bool)	RbTorchAI::C10.check_not_null	changed in LibTorch 2.15.0, was b79b86fee75a31e9ad04
+9a85586943ef4987d285	c10::CheckNotNullCommon	T &(const char *, int, const char *, T &, bool)	RbTorchAI::C10.check_not_null_common	changed in LibTorch 2.15.0, was 156c7c632e8b6f5aee84
+22b3dee08cae8c4527be	c10::DebugInfoGuard::DebugInfoGuard	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::DebugInfoGuard.new	changed in LibTorch 2.15.0, was f55b21250e339ba32b87
+c4b0ad17e4719a4f080d	c10::DebugInfoKind::DebugInfoKind	void ()	-	added in LibTorch 2.15.0
+a75935c8b8695e4d49df	c10::DebugInfoKind::DebugInfoKind	void (value_type)	-	added in LibTorch 2.15.0
+b5ea4b22992e5b0d7fc5	c10::DebugInfoKind::operator!=	bool (const DebugInfoKind) const	-	added in LibTorch 2.15.0
+d4aae20e7e202d19807a	c10::DebugInfoKind::operator<	bool (const DebugInfoKind) const	-	added in LibTorch 2.15.0
+53bc11113cd026b513ac	c10::DebugInfoKind::operator==	bool (const DebugInfoKind) const	-	added in LibTorch 2.15.0
+2786dbdfab86ea7448ed	c10::DeviceAllocator::DeviceAllocator	void ()	-	added in LibTorch 2.15.0
+b62dd8d52399e26c39d9	c10::DeviceAllocator::emptyCache	void (MempoolId_t)	-	added in LibTorch 2.15.0
+260ab6fc1ef218dbeee9	c10::DeviceAllocator::getDeviceStats	CachingDeviceAllocator::DeviceStats (c10::DeviceIndex)	-	added in LibTorch 2.15.0
+7a5b765f5a91a795fd78	c10::DeviceAllocator::getMemoryInfo	std::pair<size_t, size_t> (c10::DeviceIndex)	-	added in LibTorch 2.15.0
+5a43c32b32d3a01c135c	c10::DeviceAllocator::initialized	bool ()	-	added in LibTorch 2.15.0
+501ba83189d022f6b843	c10::DeviceAllocator::recordStream	void (const DataPtr &, c10::Stream)	-	added in LibTorch 2.15.0
+bad3652c9a2453622d3d	c10::DeviceAllocator::resetAccumulatedStats	void (c10::DeviceIndex)	-	added in LibTorch 2.15.0
+1d01d8cefafd84511c08	c10::DeviceAllocator::resetPeakStats	void (c10::DeviceIndex)	-	added in LibTorch 2.15.0
+f20a98c3a52b6121e530	c10::DeviceAllocator::~DeviceAllocator	void () noexcept	-	added in LibTorch 2.15.0
+ee4463f7d11896ed035a	c10::DeviceCapability::DeviceCapability	void ()	-	added in LibTorch 2.15.0
+9c7d170f291852580a44	c10::DeviceCapability::forEachSupportedScalarType	void (F &&) const	-	added in LibTorch 2.15.0
+d19c64c9aff8fd0013ac	c10::DispatchKeyExtractor::dispatchArgIndicesReverse	const c10::utils::bitset &() const	-	added in LibTorch 2.15.0
+8f0abdf79ff125743966	c10::DispatchKeyExtractor::getDispatchKeySetFromRawDispatchKeySet	DispatchKeySet (DispatchKeySet, DispatchKeySet) const	-	added in LibTorch 2.15.0
+004a857f87b57808e418	c10::Dispatcher::hasBackendFallbackForDispatchKey	bool (DispatchKey) const	RbTorchAI::C10::Dispatcher#has_backend_fallback_for_dispatch_key	changed in LibTorch 2.15.0, was 5bd2e80b6be0f1b37057
+c3e5b7a361b3c6612c05	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	changed in LibTorch 2.15.0, was a085f50bdcdfa47feaab
+69477fc5d4e85b867fad	c10::DistBackendError::DistBackendError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+76cfe639254394f8f4a9	c10::DistError::DistError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+13d193b7d104ff50076f	c10::DistNetworkError::DistNetworkError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+c2a85c3ec33b4b1d9cae	c10::DistQueueEmptyError::DistQueueEmptyError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+19c3bed67028e0aecb6b	c10::DistStoreError::DistStoreError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+ed707fc8c27802a9a3c0	c10::DynamicTypeTrait::getBaseType	std::enable_if_t<isBaseType, T> ()	-	added in LibTorch 2.15.0
+2bd764a975d9ea7184a5	c10::DynamicTypeTrait::tagValue	c10::DynamicType::Tag ()	-	added in LibTorch 2.15.0
+78de1b8b82b0ebe22dc2	c10::EnforceFiniteError::EnforceFiniteError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+ff9f099cd83d14465781	c10::ErrorAlwaysShowCppStacktrace::ErrorAlwaysShowCppStacktrace	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+40ec3237d9925c9d5e88	c10::ErrorAlwaysShowCppStacktrace::what_without_backtrace	const char *() const noexcept	-	added in LibTorch 2.15.0
+897d3dadee305c855150	c10::ExtraMeta::ExtraMeta	void (std::unique_ptr<c10::SymbolicShapeMeta>, intrusive_ptr<c10::BackendMeta>, std::optional<std::string>, std::optional<std::string>)	RbTorchAI::C10::ExtraMeta.new	changed in LibTorch 2.15.0, was d4fc28892dee21ee34b2
+885ba46062dd1dce878e	c10::FakeTensorMode::FakeTensorMode	void (std::shared_ptr<c10::SafePyObject>, std::shared_ptr<c10::SafePyObject>)	-	added in LibTorch 2.15.0
+6ab3c5a840f41b9ac6f1	c10::FakeTensorMode::clear_constant	void (c10::TensorImpl *) noexcept	-	added in LibTorch 2.15.0
+5e09c3b97b26c2f4dcaf	c10::FakeTensorMode::clear_non_cpu_constants	void ()	-	added in LibTorch 2.15.0
+d305b0017887f6d682b7	c10::FakeTensorMode::get_constant	const c10::intrusive_ptr<c10::TensorImpl> &(c10::TensorImpl *) const	-	added in LibTorch 2.15.0
+b2df175adc63cd06e685	c10::FakeTensorMode::invalidate_constant_aliases	void (c10::StorageImpl *)	-	added in LibTorch 2.15.0
+df6a63819988f7b126d7	c10::FakeTensorMode::set_constant	void (c10::TensorImpl *, c10::intrusive_ptr<c10::TensorImpl>)	-	added in LibTorch 2.15.0
+ed377ca68408c103edfb	c10::Float8_e4m3fn::isinf	bool () const	-	added in LibTorch 2.15.0
+7525fd26072e1cccd43b	c10::Float8_e4m3fnuz::isinf	bool () const	-	added in LibTorch 2.15.0
+e2c28fe2baf8ddd1c49c	c10::GeneratorImpl::philox_state	void (uint64_t, at::Tensor &, at::Tensor &, at::Tensor &)	-	added in LibTorch 2.15.0
+47311243d32004a8e3ee	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void ()	-	added in LibTorch 2.15.0
+e40d92dbd8abd705770f	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const Container &)	-	added in LibTorch 2.15.0
+e8eab4a47d9b8231cb70	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const T &)	-	added in LibTorch 2.15.0
+7393a60d0df64164b3bf	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const T (&)[N])	-	added in LibTorch 2.15.0
+608046a30ff9197c9cd2	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const T *, const T *)	-	added in LibTorch 2.15.0
+1cbaa63264747a4a9cc2	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const T *, size_t)	-	added in LibTorch 2.15.0
+96ae1f32e5a35b443db1	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const std::array<T, N> &)	-	added in LibTorch 2.15.0
+8b4d5c6e9e044743db28	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const std::initializer_list<T> &)	-	added in LibTorch 2.15.0
+4d99bce266f469fe343c	c10::HeaderOnlyArrayRef::HeaderOnlyArrayRef<T>	void (const std::vector<T, A> &)	-	added in LibTorch 2.15.0
+3516749ffbe252adaaa0	c10::HeaderOnlyArrayRef::allMatch	bool (const std::function<bool (const T &)> &) const	-	added in LibTorch 2.15.0
+755d01f8eb6975510e3a	c10::HeaderOnlyArrayRef::at	const T &(size_t) const	-	added in LibTorch 2.15.0
+d7b8d8463f327ead9048	c10::HeaderOnlyArrayRef::back	const T &() const	-	added in LibTorch 2.15.0
+29d75d32d918732ad3ee	c10::HeaderOnlyArrayRef::begin	iterator () const	-	added in LibTorch 2.15.0
+25880a55265ad5bb1e7d	c10::HeaderOnlyArrayRef::cbegin	const_iterator () const	-	added in LibTorch 2.15.0
+be687274fe3340ffc867	c10::HeaderOnlyArrayRef::cend	const_iterator () const	-	added in LibTorch 2.15.0
+338cc0d4933465d8a5e8	c10::HeaderOnlyArrayRef::data	const T *() const	-	added in LibTorch 2.15.0
+23368bbd633142e59d65	c10::HeaderOnlyArrayRef::empty	bool () const	-	added in LibTorch 2.15.0
+ae8d640713f5070b87f3	c10::HeaderOnlyArrayRef::end	iterator () const	-	added in LibTorch 2.15.0
+2329cf0b19423b665750	c10::HeaderOnlyArrayRef::equals	bool (HeaderOnlyArrayRef<T>) const	-	added in LibTorch 2.15.0
+23cc5e6e069f353c908f	c10::HeaderOnlyArrayRef::front	const T &() const	-	added in LibTorch 2.15.0
+2697b278478d305e21a7	c10::HeaderOnlyArrayRef::operator=	std::enable_if_t<std::is_same_v<U, T>, HeaderOnlyArrayRef<T>> &(U &&)	-	added in LibTorch 2.15.0
+6421c9c786821dfa3305	c10::HeaderOnlyArrayRef::operator=	std::enable_if_t<std::is_same_v<U, T>, HeaderOnlyArrayRef<T>> &(std::initializer_list<U>)	-	added in LibTorch 2.15.0
+dd8765f83879ec57df08	c10::HeaderOnlyArrayRef::operator[]	const T &(size_t) const	-	added in LibTorch 2.15.0
+7cb43cbcf04bfeeef803	c10::HeaderOnlyArrayRef::rbegin	reverse_iterator () const	-	added in LibTorch 2.15.0
+d409cfecfff2d2ab5fea	c10::HeaderOnlyArrayRef::rend	reverse_iterator () const	-	added in LibTorch 2.15.0
+32186864cdc5c10d4ac5	c10::HeaderOnlyArrayRef::size	size_t () const	-	added in LibTorch 2.15.0
+a57a373fc23d69d67930	c10::HeaderOnlyArrayRef::slice	HeaderOnlyArrayRef<T> (size_t) const	-	added in LibTorch 2.15.0
+ad21154ba2926f794c71	c10::HeaderOnlyArrayRef::slice	HeaderOnlyArrayRef<T> (size_t, size_t) const	-	added in LibTorch 2.15.0
+f989a64b59cf7a18c90b	c10::HeaderOnlyArrayRef::vec	std::vector<T> () const	-	added in LibTorch 2.15.0
+c20a8b678affef2cf086	c10::IValue::IValue	void (const std::tuple<Args...> &)	RbTorchAI::C10::IValue.new	changed in LibTorch 2.15.0, was 6e0b4d2cf14a01525e89
+bb8ec522563cfa51ac32	c10::IValue::IValue	void (std::tuple<Args...> &&)	RbTorchAI::C10::IValue.new	changed in LibTorch 2.15.0, was 4b26943f11c2af59b948
+43d81154ccdedba86db3	c10::IValue::IValue	void (uint64_t)	RbTorchAI::C10::IValue.new	changed in LibTorch 2.15.0, was c3803a635cc67f389d15
+f26eb7cb1556a2c90b7a	c10::IValue::isUnsigned	bool () const	-	added in LibTorch 2.15.0
+c8b517f58552b3c3c67c	c10::IValue::toOptional	std::optional<T> () &&	RbTorchAI::C10::IValue#to_optional	changed in LibTorch 2.15.0, was 97b0020b41508eab4678
+7ccde09f0382c72da3bf	c10::IValue::toOptional	std::optional<T> () const &	RbTorchAI::C10::IValue#to_optional	changed in LibTorch 2.15.0, was 06067a75d189ef1aa4df
+2b4bff3a0b2c398c8252	c10::IValue::toUInt	uint64_t () const	-	added in LibTorch 2.15.0
+eef0369852e2d47ce7ba	c10::IndexError::IndexError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+c00b7fe4b1ddb329f020	c10::KernelFunction::KernelFunction	void (KernelFunction &&) noexcept	-	added in LibTorch 2.15.0
+09bf5110f3bd5b048b2b	c10::KernelFunction::KernelFunction	void (const KernelFunction &)	-	added in LibTorch 2.15.0
+84a1d2dda6ed33c665a2	c10::KernelFunction::boxedKernelFunctor	const KernelFunctor *() const	-	added in LibTorch 2.15.0
+67630ed44f62df018f48	c10::KernelFunction::operator=	KernelFunction &(const KernelFunction &)	-	added in LibTorch 2.15.0
+b828c96ae79a594ed98c	c10::KernelFunction::registerToken	void (std::weak_ptr<KernelToken>) const	-	added in LibTorch 2.15.0
+fc6ec62e8f584ecd0a52	c10::KernelFunction::~KernelFunction	void () noexcept	-	added in LibTorch 2.15.0
+e514d2b1e96266d52c76	c10::KernelToken::invalidate	void ()	-	added in LibTorch 2.15.0
+019a9a388c8b4f1bad58	c10::KernelToken::isValid	bool () const	-	added in LibTorch 2.15.0
+b3d57c60797aef5e984b	c10::LinAlgError::LinAlgError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+73ccb7b10cce54198dc6	c10::MempoolIdHash::operator()	std::size_t (const MempoolId_t &) const noexcept	-	added in LibTorch 2.15.0
+3c508ec8bfebf8dca698	c10::MessageLogger::MessageLogger	void (SourceLocation, int, bool)	RbTorchAI::C10::MessageLogger.new	changed in LibTorch 2.15.0, was 432b15818cec897ed182
+fdc68b54497baaa542ac	c10::NotImplementedError::NotImplementedError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+977b50742032ccae3270	c10::OnnxfiBackendSystemError::OnnxfiBackendSystemError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+1182007bb4fe8cb6330c	c10::OperatorHandle::dispatchKeyExtractor	const DispatchKeyExtractor &() const	-	added in LibTorch 2.15.0
+99fd0e9793f15bcdcc5e	c10::OperatorHandle::getComputedKernelForDispatchKey	SafeKernelFunction (DispatchKey) const	-	added in LibTorch 2.15.0
+47252228ba1c330d20c1	c10::OperatorHandle::getPythonOp	PyObject *(F) const	RbTorchAI::C10::OperatorHandle#get_python_op	changed in LibTorch 2.15.0, was 446442ed54bd370a26e8
+b4f9b8c4d506f7e9adf9	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	changed in LibTorch 2.15.0, was 0702d56f1e9a5d7e84a4
+66e6572c63efb75fadbc	c10::OperatorHandle::lookup	const KernelFunction &(DispatchKeySet) const	-	added in LibTorch 2.15.0
+3339293b6864ad94d099	c10::OutOfMemoryError::OutOfMemoryError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+a97f38738546af9ec1f8	c10::PyHandleCache::ptr_or	PyObject *(F) const	RbTorchAI::C10::PyHandleCache#ptr_or	changed in LibTorch 2.15.0, was 22738c54279e80075ae7
+51efe7e450a8727cff8a	c10::SafeKernelFunction::SafeKernelFunction	void (const KernelFunction *, std::string, std::shared_ptr<OperatorHandle>)	-	added in LibTorch 2.15.0
+9cd6492c5ac414b2e18d	c10::SafeKernelFunction::callBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	-	added in LibTorch 2.15.0
+38d0de1e9f6fe98de5db	c10::SafeKernelFunction::debug	const std::string &() const	-	added in LibTorch 2.15.0
+508259738682924e5ca5	c10::SafeKernelFunction::kernelFunction	const KernelFunction &() const	-	added in LibTorch 2.15.0
+700e81f78e42aa4f5351	c10::SafeKernelFunction::opHandle	const OperatorHandle &() const	-	added in LibTorch 2.15.0
+59ffb10f5e01ad9ef693	c10::Scalar::isUnsigned	bool () const	-	added in LibTorch 2.15.0
+33f1cb029d0849625aed	c10::Scalar::toBComplex32	c10::complex<c10::BFloat16> () const	-	added in LibTorch 2.15.0
+f120d31d46fef9391a99	c10::SourceLocation::current	SourceLocation (const char *, const char *, const std::uint_least32_t) noexcept	-	added in LibTorch 2.15.0
+92916d96fa47c79f1c7c	c10::Storage::Storage	void (use_byte_size_t, SymInt, at::DataPtr, at::Allocator *, bool)	-	added in LibTorch 2.15.0
+4a1d136986e275ea2ed9	c10::Storage::swap_data_ptr	void (Storage &) const	-	added in LibTorch 2.15.0
+9e1bde744f09864d7aa3	c10::StorageImpl::clear_data_ptr_access_error_msg_	void ()	-	added in LibTorch 2.15.0
+033701e1f7a1ac13d692	c10::StorageImpl::clear_materializer	void ()	-	added in LibTorch 2.15.0
+6aa00af828201661b8e2	c10::StorageImpl::decref_pyobject	void () const noexcept	-	added in LibTorch 2.15.0
+ac193ba5698958b599fc	c10::StorageImpl::has_materializer	bool () const	-	added in LibTorch 2.15.0
+da00b29d07a0e0226e83	c10::StorageImpl::incref_pyobject	void () const noexcept	-	added in LibTorch 2.15.0
+b96f3dde566456081288	c10::StorageImpl::set_materializer	void (MaterializeFn)	-	added in LibTorch 2.15.0
+9b68f44de0770e55b9e2	c10::StorageImpl::swap_data_ptr	void (StorageImpl &)	-	added in LibTorch 2.15.0
+5a84f47723969e99436a	c10::StorageImpl::throw_on_immutable_data_ptr	bool () const	-	added in LibTorch 2.15.0
+fb0437bfd33f1c7e7745	c10::StorageImpl::throw_on_mutable_data_ptr	bool () const	-	added in LibTorch 2.15.0
+2a849bf17d28bc5da333	c10::StorageImpl::try_incref_pyobject	bool () const noexcept	-	added in LibTorch 2.15.0
+6a0eab4e9b6e267ef53f	c10::Stream::is_capturing	bool () const	-	added in LibTorch 2.15.0
+7551ebf2e7e23e5816ec	c10::Stream::native_handle	void *() const	-	added in LibTorch 2.15.0
+b014893ace66299eb9bd	c10::SymBool::toSymInt	SymInt () const	-	added in LibTorch 2.15.0
+88fe20033fa86c118d29	c10::SymbolicShapeMeta::has_materialized_sizes	bool () const	-	added in LibTorch 2.15.0
+60c5ccc9bd8f4e7ed4d7	c10::SymbolicShapeMeta::has_materialized_strides	bool () const	-	added in LibTorch 2.15.0
+4fb704d587534ef5a05b	c10::SymbolicShapeMeta::is_contiguous	const SymBool &(at::MemoryFormat) const	-	added in LibTorch 2.15.0
+177ba1cee76f5d6990fc	c10::SymbolicShapeMeta::materialized_sizes	IntArrayRef () const	-	added in LibTorch 2.15.0
+f7ec24e32f656c7ecf0c	c10::SymbolicShapeMeta::materialized_strides	IntArrayRef () const	-	added in LibTorch 2.15.0
+06ed42e41d2be2a56880	c10::SyntaxError::SyntaxError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+3cf458c17643b891b907	c10::TensorImpl::decref_pyobject	void () const noexcept	-	added in LibTorch 2.15.0
+dc82c9863c081c19d046	c10::TensorImpl::fake_device	std::optional<c10::Device> () const	-	added in LibTorch 2.15.0
+e380b73ef7f06bd9a181	c10::TensorImpl::fake_tensor_mode	std::shared_ptr<FakeTensorMode> () const	-	added in LibTorch 2.15.0
+7d1d06ff296cbf576121	c10::TensorImpl::incref_pyobject	void () const noexcept	-	added in LibTorch 2.15.0
+061f142d54816f2037d4	c10::TensorImpl::is_contiguous_default_impl	T (at::MemoryFormat) const	-	added in LibTorch 2.15.0
+919d0e6e95002a14e7c2	c10::TensorImpl::is_fake	bool () const	-	added in LibTorch 2.15.0
+5d2cdafae59c25fc3d7b	c10::TensorImpl::is_non_overlapping_and_dense_or_false	bool () const	-	added in LibTorch 2.15.0
+1318f209f3abf4939cc6	c10::TensorImpl::maybe_get_extra_meta	ExtraMeta *() const	-	added in LibTorch 2.15.0
+08f91ef6aafa3800e4ca	c10::TensorImpl::set_and_normalize_fake_device	void (c10::Device)	-	added in LibTorch 2.15.0
+5bd0bc6c28d9af0ca4a1	c10::TensorImpl::set_fake_device	void (c10::Device)	-	added in LibTorch 2.15.0
+09d432e5a62b2edcef86	c10::TensorImpl::set_fake_tensor_mode	void (std::shared_ptr<FakeTensorMode>)	-	added in LibTorch 2.15.0
+88543e73fbc923fdba58	c10::TensorImpl::sym_is_contiguous	c10::SymBool (at::MemoryFormat) const	-	added in LibTorch 2.15.0
+7191caf7ddce63f9b164	c10::TensorImpl::sym_is_contiguous_default	c10::SymBool (at::MemoryFormat) const	-	added in LibTorch 2.15.0
+98d15585e29432f34c1b	c10::TensorImpl::sym_is_non_overlapping_and_dense	SymBool () const	-	added in LibTorch 2.15.0
+f5bd06408a13cb6219ae	c10::TensorImpl::sym_is_non_overlapping_and_dense_default	SymBool () const	-	added in LibTorch 2.15.0
+2833e5d1a57345a6ef73	c10::TensorImpl::try_incref_pyobject	bool () const noexcept	-	added in LibTorch 2.15.0
+870e4722dd6e290b6349	c10::ThreadLocalDebugInfo::_peek	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._peek	changed in LibTorch 2.15.0, was a37ba999dea93fb32eb3
+f49821094e3b169b582b	c10::ThreadLocalDebugInfo::_pop	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._pop	changed in LibTorch 2.15.0, was 30393438bc5843147e5c
+21565c62d0cab66a8bf4	c10::ThreadLocalDebugInfo::_push	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::ThreadLocalDebugInfo._push	changed in LibTorch 2.15.0, was b436e8034bd529e0bf4c
+1272b6b84c646c1b0036	c10::ThreadLocalDebugInfo::get	DebugInfoBase *(DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo.get	changed in LibTorch 2.15.0, was 0063ce57cea09de6a900
+3ae1ba10ee5a4f44fe67	c10::TransparentStringHash::operator()	size_t (std::string_view) const noexcept	-	added in LibTorch 2.15.0
+38b55e059b8727f17044	c10::TypeError::TypeError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+96cca2012b4a3c3dd313	c10::ValueError::ValueError	void (SourceLocation, std::string)	-	added in LibTorch 2.15.0
+c67f876a098fb0a41b61	c10::add_overflows	bool (T, T, T *)	-	added in LibTorch 2.15.0
+bc235fdc8bba080a7a9f	c10::basic_string_view::basic_string_view<CharT>	void (Base) noexcept	RbTorchAI::C10::StringView.new	changed in LibTorch 2.15.0, was f1b9cb8fd175ee8e454b
+9e11e31c4d1d7e65b18f	c10::basic_string_view::substr	basic_string_view<CharT> (size_type, size_type) const	RbTorchAI::C10::StringView#substr	changed in LibTorch 2.15.0, was f29aec8f4df23c92e24a
+49528629a0d7f0cbc21d	c10::complex::complex	void ()	-	added in LibTorch 2.15.0
+9e5d66cee8bdb8e45d71	c10::complex::complex	void (const BFloat16 &, const BFloat16 &)	-	added in LibTorch 2.15.0
+ce913737556467a374ee	c10::complex::complex	void (const c10::complex<float> &)	-	added in LibTorch 2.15.0
+e6dd270dae0cac07a0dc	c10::complex::imag	BFloat16 () const	-	added in LibTorch 2.15.0
+50a8131a013c33c01c17	c10::complex::operator complex	c10::complex<float> () const	-	added in LibTorch 2.15.0
+3e3e3b2eab14b9c03551	c10::complex::operator*=	complex<BFloat16> &(const complex<BFloat16> &)	-	added in LibTorch 2.15.0
+8a8969e593eafb847619	c10::complex::operator+=	complex<BFloat16> &(const complex<BFloat16> &)	-	added in LibTorch 2.15.0
+87e545a8acf653bfe04f	c10::complex::operator-=	complex<BFloat16> &(const complex<BFloat16> &)	-	added in LibTorch 2.15.0
+b774411761816083d62a	c10::complex::real	BFloat16 () const	-	added in LibTorch 2.15.0
+811a3b76f92c6e48de00	c10::filter	std::vector<T> (std::vector<T> &&, const F &)	-	added in LibTorch 2.15.0
+5a9c960085d3456ac0fa	c10::fmap	auto (std::vector<T> &&, const F &)	-	added in LibTorch 2.15.0
+e85364edb1eabb9d8d08	c10::fmap	std::vector<R> (std::vector<T> &&)	-	added in LibTorch 2.15.0
+563efb596572d8d0dd8e	c10::formatSymIntArrayRefToIntArrayRefError	std::string (SymIntArrayRef, const SymInt &, const char *, int64_t)	-	added in LibTorch 2.15.0
+b8b3eec322d2b3b923b9	c10::generic_to	std::tuple<Args...> (const IValue &, _fake_type<std::tuple<Args...>>)	RbTorchAI::C10.generic_to	changed in LibTorch 2.15.0, was b358a630441029b34708
+d2ceec85ff1017d98c4d	c10::getDeviceAllocator	DeviceAllocator *(const DeviceType &)	-	added in LibTorch 2.15.0
+5e31477df318a1cd3add	c10::getDtypeNames	std::pair<std::string_view, std::string_view> (c10::ScalarType)	RbTorchAI::C10.get_dtype_names	changed in LibTorch 2.15.0, was 5e31477df318a1cd3add
+a8040a823730278d21b8	c10::getScalarTypeAbbr	std::string_view (ScalarType)	-	added in LibTorch 2.15.0
+d3f38faa3e57abe02763	c10::intrusive_ptr::is_uniquely_owned	bool () const noexcept	-	added in LibTorch 2.15.0
+1d2d7f5d6a795d43a68b	c10::make_scope_exit	scope_exit<std::decay_t<Callable>> (Callable &&)	-	added in LibTorch 2.15.0
+d11daa020c0b95f6d792	c10::mul_overflows	bool (T, T, T *)	RbTorchAI::C10.mul_overflows	changed in LibTorch 2.15.0, was e74a1cc2dc3bea629495
+367e9ab10925d4a1fb02	c10::opaqueScalarType	ScalarType (ScalarType)	-	added in LibTorch 2.15.0
+9bba39dd324dee15416b	c10::operator!=	bool (const Float4_e2m1fn_x2 &, const Float4_e2m1fn_x2 &)	RbTorchAI::C10::List#!=	changed in LibTorch 2.15.0, was 0997a0b837e1e62c7f89
+94465a1ba7b756905633	c10::operator<=>	std::strong_ordering (const intrusive_ptr<TTarget1, NullType1> &, const intrusive_ptr<TTarget2, NullType2> &) noexcept	-	added in LibTorch 2.15.0
+f3e5fa7c25fb5eb595e5	c10::operator<=>	std::strong_ordering (const weak_intrusive_ptr<TTarget1, NullType1> &, const weak_intrusive_ptr<TTarget2, NullType2> &) noexcept	-	added in LibTorch 2.15.0
+a3bfe8c52f025391463e	c10::operator==	bool (Symbol, Symbol)	RbTorchAI::C10::Symbol#==	changed in LibTorch 2.15.0, was ee2ee8111c74c2d2c661
+a03c834cc97bc5e1a98a	c10::operator==	bool (const Float4_e2m1fn_x2 &, const Float4_e2m1fn_x2 &)	RbTorchAI::C10::OptionalArrayRef#==	changed in LibTorch 2.15.0, was ab106a0d92f322e68802
+a8c74abd5deaf9b7c499	c10::overflows	std::enable_if_t<torch::headeronly::is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	changed in LibTorch 2.15.0, was a730c9f011128426b89e
+b605187cd4fdd0e46f2c	c10::safe_conv	To (From, const char *)	-	added in LibTorch 2.15.0
+6165d124b7e1fbff70ab	c10::scope_exit::release	void ()	-	added in LibTorch 2.15.0
+7450a6cceb886b56bd5f	c10::scope_exit::scope_exit<Callable>	void (Fp &&)	-	added in LibTorch 2.15.0
+a9884d1e9ffc7f58a88c	c10::scope_exit::scope_exit<Callable>	void (scope_exit<Callable> &&) noexcept	-	added in LibTorch 2.15.0
+eec50d2740aa899a8ef4	c10::scope_exit::~scope_exit<Callable>	void ()	-	added in LibTorch 2.15.0
+24269263d06733fc4d32	c10::static_cast_with_inter_type::apply	c10::BFloat16 (c10::complex<c10::BFloat16>)	-	added in LibTorch 2.15.0
+40bddf7b9321d6637880	c10::static_cast_with_inter_type::apply	c10::BFloat16 (c10::complex<c10::Half>)	-	added in LibTorch 2.15.0
+c8aa30ecb5ecebedc371	c10::static_cast_with_inter_type::apply	c10::Half (c10::complex<c10::BFloat16>)	-	added in LibTorch 2.15.0
+35e859945e2fe145b29c	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::BFloat16)	-	added in LibTorch 2.15.0
+396ccb08c64eb238363a	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::Float8_e4m3fn)	-	added in LibTorch 2.15.0
+ed58e4f04f51984e4efd	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::Float8_e4m3fnuz)	-	added in LibTorch 2.15.0
+fd958ea4a1e507e708b0	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::Float8_e5m2)	-	added in LibTorch 2.15.0
+f51811d60d89415ea99d	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::Float8_e5m2fnuz)	-	added in LibTorch 2.15.0
+61cc89ce94784452b507	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::Float8_e8m0fnu)	-	added in LibTorch 2.15.0
+5de8aadaee9dcb5e41b6	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::Half)	-	added in LibTorch 2.15.0
+f3547bc533fde21db79b	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::complex<c10::Half>)	-	added in LibTorch 2.15.0
+c3c3c6bf849e27886a2a	c10::static_cast_with_inter_type::apply	c10::complex<c10::BFloat16> (c10::complex<double>)	-	added in LibTorch 2.15.0
+4a51a6022f0bacc3c50c	c10::static_cast_with_inter_type::apply	c10::complex<c10::Half> (c10::complex<c10::BFloat16>)	-	added in LibTorch 2.15.0
+d9d40eb7214947cd1543	c10::sym_equals	c10::SymBool (SymIntArrayRef, SymIntArrayRef)	-	added in LibTorch 2.15.0
+e5446e45fc325976a98d	c10::unchecked_cast_to_int	dest_t (src_t)	-	added in LibTorch 2.15.0
+59a912c17972e4a3ebdb	c10::unsafe_wrapping_convert	To (From, const char *)	-	added in LibTorch 2.15.0
+28d5730c4796b82eba91	c10::utils::for_each_set_bit	void (bitset, Func &&)	-	added in LibTorch 2.15.0
+37d97e655118bcad7db0	c10::utils::unset_env	void (const char *)	-	added in LibTorch 2.15.0

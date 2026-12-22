@@ -8,15 +8,15 @@ require_relative 'c10_profile'
 class RemainingMatchesTest < Minitest::Test
   def test_disjoint_ids
     ids = rows('remaining').map(&:first)
-    assert_equal 349, ids.size
+    assert_equal 337, ids.size
     assert_equal ids, ids.uniq
     assert_empty ids & (rows('matches') + rows('more')).map(&:first)
   end
 
   def test_final_inventory
     inventory = index_by_id
-    assert_equal 3416, inventory.size
-    assert(inventory.values.none? { |record| record[2] == '-' || record.last == 'unmapped' })
+    assert_equal 3639, inventory.size
+    assert(inventory.except(*open_ids).values.none? { |record| record[2] == '-' })
     rows('remaining').each do |row|
       assert_equal row[1, 4], inventory.fetch(row.first)
     end
@@ -35,7 +35,16 @@ class RemainingMatchesTest < Minitest::Test
     end
   end
 
+  # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 (audit/c10-open.tsv) czekają na etap 2.4.
+  def test_open_ids_are_unmapped
+    assert_equal open_ids.sort, index_by_id.select { |_, record| record.last == 'unmapped' }.keys.sort
+  end
+
   private
+
+  def open_ids
+    rows('open').map(&:first)
+  end
 
   def index_by_id
     rows('overloads').to_h { |row| [row.first, row.values_at(1, 2, 4, 5)] }

@@ -6,9 +6,17 @@ module C10Profile
 
   def optional?(path)
     return !RbTorchAI::Stable.const_defined?(:PyObject, false) if python_methods.include?(path)
+    # Metody ID zmienionych w nowej wersji LibTorch (audit/c10-open.tsv, kolumna ruby) sprawdza
+    # ponownie etap 2.4; do tego czasu mogą należeć do innego wariantu kompilacji.
+    return true if reopened.include?(path)
 
     path == 'RbTorchAI::C10.free_cuda_memory_callbacks_registry' &&
       ENV['RBTORCH_CUDA'] != '1' && !RbTorchAI::C10.respond_to?(:free_cuda_memory_callbacks_registry)
+  end
+
+  def reopened
+    @reopened ||= File.readlines(File.expand_path('../audit/c10-open.tsv', __dir__), chomp: true, encoding: 'UTF-8')
+                      .drop(1).to_set { |line| line.split("\t")[3] }.freeze
   end
 
   def python_methods

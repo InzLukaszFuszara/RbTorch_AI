@@ -1,5 +1,6 @@
 id	change	stage	cpp	type	new_type	header	ruby	binding
 000e8fcf7b23670278c8	removed	1.4	at::NamedTensorMeta::set_names	void (HAS_NON_WILDCARD, std::vector<Dimname> &&)	-	ATen/core/NamedTensor.h	RbTorchAI::NamedTensorMeta#set_names	native
+0048987e0091a00e5112	removed	1.9	c10::cuda::CUDACachingAllocator::AnnotationEntry::recordUserMetadata	void (const std::string &, std::string)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::AnnotationEntry#record_user_metadata	native
 00628b97166217a687b6	changed	1.4	at::indexing::dispatch_index	Tensor (const Tensor &, std::vector<Tensor> &&)	Tensor (const Tensor &, std::vector<Tensor>)	ATen/TensorIndexing.h	RbTorchAI::Indexing.dispatch_index	native
 0063ce57cea09de6a900	changed	1.3	c10::ThreadLocalDebugInfo::get	DebugInfoBase *(DebugInfoKind)	DebugInfoBase *(DebugInfoKind)	c10/util/ThreadLocalDebugInfo.h	RbTorchAI::C10::ThreadLocalDebugInfo.get	native
 00a3e2b8b59b2e28e24d	removed	1.4	at::qr_outf	::std::tuple<at::Tensor &, at::Tensor &> (const at::Tensor &, bool, at::Tensor &, at::Tensor &)	-	ATen/ops/qr.h	RbTorchAI.qr_outf	-
@@ -22,6 +23,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 06ed7b7cd9c6a7009697	removed	1.4	at::kthvalue_out	::std::tuple<at::Tensor &, at::Tensor &> (at::Tensor &, at::Tensor &, const at::Tensor &, int64_t, at::Dimname, bool)	-	ATen/ops/kthvalue.h	RbTorchAI.kthvalue_out	-
 0702d56f1e9a5d7e84a4	changed	1.3	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	bool (const at::Tag &) const	ATen/core/dispatch/Dispatcher.h	RbTorchAI::C10::OperatorHandle#has_tag	native
 071d5557e98cd6338850	removed	1.4	at::Tensor::log_softmax	at::Tensor (at::Dimname, ::std::optional<at::ScalarType>) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#log_softmax	-
+072e7935bdbf14a2d362	removed	1.9	c10::cuda::MemPool::allocator	CUDACachingAllocator::CUDAAllocator *()	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool#allocator	native
 077e326564f9f5446455	removed	1.6	torch::nn::UnflattenOptions::dimname	const std::string &() const noexcept	-	torch/csrc/api/include/torch/nn/options/linear.h	RbTorchAI::Nn::UnflattenOptions#dimname	native
 078319f4e452500ab009	removed	1.3	c10::llvm::countLeadingOnes	std::size_t (T, ZeroBehavior)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.count_leading_ones	-
 07a156d43382e3000c78	removed	1.4	at::Tensor::var	at::Tensor (at::DimnameList, bool, bool) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#var	-
@@ -67,6 +69,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 14c5b0eaa146db72be0e	removed	1.3	c10::isIntegralType	bool (ScalarType)	-	c10/core/ScalarType.h	RbTorchAI::C10.is_integral_type	-
 151f6b8c547a5f6dcd83	removed	1.4	at::namedinference::TensorNames::toDimnameVec	std::vector<Dimname> () const	-	ATen/TensorNames.h	RbTorchAI::Namedinference::TensorNames#to_dimname_vec	native
 154530be3fe3e0b42d01	removed	1.4	at::GenericPackedTensorAccessorBase::GenericPackedTensorAccessorBase<T, N, PtrTraits, index_t>	void (PtrType, const source_index_t *, const source_index_t *)	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor.new	native
+1556c29afb7f33fc4678	removed	1.3	c10::Allocator::~Allocator	void () noexcept	-	c10/core/Allocator.h	RbTorchAI::C10::Allocator#close	adapter
 156398ee6876b8030f84	removed	1.6	torch::nn::UnflattenImpl::UnflattenImpl	void (std::string, UnflattenOptions::namedshape_t)	-	torch/csrc/api/include/torch/nn/modules/linear.h	RbTorchAI::Nn::UnflattenImpl.new	native
 156c7c632e8b6f5aee84	changed	1.3	c10::CheckNotNullCommon	T &(const char *, int, const char *, T &)	T &(const char *, int, const char *, T &, bool)	c10/util/logging_is_not_google_glog.h	RbTorchAI::C10.check_not_null_common	adapter
 158fdb24bb78e4a28376	removed	1.4	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<T, N, PtrTraits, index_t>	void (PtrType, const source_index_t *, const source_index_t *)	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor.new	native
@@ -95,6 +98,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 1de4ccc032bdb0aecba6	removed	1.4	at::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	ATen/ops/randn.h	RbTorchAI.randn	-
 1e270c12d47f093b87dd	removed	1.4	at::namedinference::compute_matmul_outnames	std::vector<Dimname> (const Tensor &, const Tensor &)	-	ATen/NamedTensorUtils.h	RbTorchAI::Namedinference.compute_matmul_outnames	native
 1e43ecbcc24aedf6c30e	removed	1.4	at::dim_list_to_bitset	std::bitset<dim_bitset_size> (OptionalIntArrayRef, size_t)	-	ATen/WrapDimUtilsMulti.h	RbTorchAI.dim_list_to_bitset	native
+1f88eb88380bc04d4a98	changed	1.9	c10::cuda::CUDACachingAllocator::createOrIncrefPool	void (c10::DeviceIndex, MempoolId_t, CUDAAllocator *)	void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator.create_or_incref_pool	native
 1fdc206f3379bacbadf4	removed	1.4	at::concat_out	at::Tensor &(at::Tensor &, at::TensorList, at::Dimname)	-	ATen/ops/concat.h	RbTorchAI.concat_out	-
 201c95b325e7df3b8dbf	removed	1.4	at::sort_outf	::std::tuple<at::Tensor &, at::Tensor &> (const at::Tensor &, at::Dimname, bool, at::Tensor &, at::Tensor &)	-	ATen/ops/sort.h	RbTorchAI.sort_outf	-
 20320fc41be8a188fe19	removed	1.3	c10::basic_string_view::starts_with	bool (const_pointer) const	-	c10/util/string_view.h	RbTorchAI::C10::StringView#starts_with	-
@@ -115,6 +119,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 259eb3da9b99f58da321	changed	1.4	at::Context::setCheckSparseTensorInvariants	void (bool)	void (std::optional<bool>)	ATen/Context.h	RbTorchAI::Context#set_check_sparse_tensor_invariants	native
 25b18b91249bb22b49a8	removed	1.4	at::sort_outf	::std::tuple<at::Tensor &, at::Tensor &> (const at::Tensor &, ::std::optional<bool>, at::Dimname, bool, at::Tensor &, at::Tensor &)	-	ATen/ops/sort.h	RbTorchAI.sort_outf	-
 25fa877c6f54ea2bc637	removed	1.4	at::symint::randn_out	at::Tensor &(at::Tensor &, at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>)	-	ATen/ops/randn.h	RbTorchAI.randn_out	-
+2610a6eca8d99a6c8143	removed	1.9	c10::cuda::MemPool::operator=	MemPool &(MemPool &&)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool#assign	native
 26fcd02d10d8403aedd2	removed	1.3	c10::is_negative	bool (const T &, std::false_type)	-	c10/util/TypeSafeSignMath.h	RbTorchAI::C10.is_negative	-
 27599e111029acbb18b2	changed	1.4	at::symint::numel	c10::SymInt (const TensorBase &)	c10::SymInt (const TensorBase &)	ATen/core/TensorBase.h	RbTorchAI::Symint.numel	native
 2766f9c8d9122a65a811	removed	1.4	at::symint::randn	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>)	-	ATen/ops/randn.h	RbTorchAI.randn	-
@@ -124,6 +129,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 28f3709b4956122f69ca	removed	1.6	torch::nn::UnflattenOptions::dimname	std::string &() noexcept	-	torch/csrc/api/include/torch/nn/options/linear.h	RbTorchAI::Nn::UnflattenOptions#dimname	native
 2902440931b57a1cef5d	removed	1.4	at::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>)	-	ATen/ops/rand.h	RbTorchAI.rand	-
 29707eef40c57f30e416	removed	1.4	at::std_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::DimnameList, const ::std::optional<at::Scalar> &, bool)	-	ATen/ops/std.h	RbTorchAI.std_out	-
+29725b6d563fde3e5469	removed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::resetAccumulatedStats	void (c10::DeviceIndex)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#reset_accumulated_stats	native
 2a14bb50070fd2b8d79d	removed	1.3	c10::basic_string_view::basic_string_view<CharT>	void (const_pointer)	-	c10/util/string_view.h	RbTorchAI::C10::StringView.new	-
 2a57df2ff19c7ec492c0	removed	1.4	at::transpose	at::Tensor (const at::Tensor &, at::Dimname, at::Dimname)	-	ATen/ops/transpose.h	RbTorchAI.transpose	-
 2a7df1bb0beedf9f3dd0	removed	1.3	c10::is_negative	bool (const T &, std::true_type)	-	c10/util/TypeSafeSignMath.h	RbTorchAI::C10.unsigned_negative	native
@@ -134,6 +140,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 2c77123835ba4a29741a	changed	1.4	at::_scaled_dot_product_attention_math_for_mps	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, double, bool, const ::std::optional<at::Tensor> &, ::std::optional<double>)	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, double, bool, const ::std::optional<at::Tensor> &, ::std::optional<double>, bool)	ATen/ops/_scaled_dot_product_attention_math_for_mps.h	RbTorchAI._scaled_dot_product_attention_math_for_mps	native
 2c889852f826b75818fe	removed	1.4	at::Dimname::symbol	Symbol () const	-	ATen/core/Dimname.h	RbTorchAI::Dimname#symbol	native
 2c92d1467807af90172c	removed	1.4	at::Tensor::index_fill	at::Tensor (at::Dimname, const at::Tensor &, const at::Tensor &) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#index_fill	-
+2cc3742ded670b6d536a	changed	1.9	c10::cuda::CUDACachingAllocator::recordHistory	void (bool, CreateContextFn, size_t, RecordContext, bool)	void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator.record_history	native
 2d086f47399fd520395d	removed	1.3	c10::basic_string_view::find_last_not_of	size_type (const_pointer, size_type) const	-	c10/util/string_view.h	RbTorchAI::C10::StringView#find_last_not_of	-
 2d8575fc43579c8eb117	removed	1.3	c10::llvm::Log2	double (double)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.log2	-
 2da349abe64efbdfb44b	removed	1.4	at::operator==	bool (const Dimname &, const Dimname &)	-	ATen/core/Dimname.h	RbTorchAI::Dimname#==	native
@@ -146,6 +153,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 2f012ecbecf7470eb8a5	removed	1.3	c10::utils::bitset::get	bool (size_t) const noexcept	-	c10/util/Bitset.h	RbTorchAI::C10::Bitset#get	-
 2f24f5523c7bf2c37aa3	removed	1.4	at::Tensor::min	::std::tuple<at::Tensor, at::Tensor> (at::Dimname, bool) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#min	-
 2f44239f12fbfc075d2a	removed	1.4	at::Tensor::align_to	at::Tensor (at::DimnameList, int64_t) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#align_to	-
+3008aeb12f157e1ac7f1	removed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::emptyCache	void (MempoolId_t)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#empty_cache	native
 30393438bc5843147e5c	changed	1.3	c10::ThreadLocalDebugInfo::_pop	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	c10/util/ThreadLocalDebugInfo.h	RbTorchAI::C10::ThreadLocalDebugInfo._pop	native
 306531240a161f318d33	removed	1.3	c10::basic_string_view::compare	int (basic_string_view<CharT>) const noexcept	-	c10/util/string_view.h	RbTorchAI::C10::StringView#compare	-
 3082e548d8417bb17752	removed	1.4	at::cumprod	at::Tensor (const at::Tensor &, at::Dimname, ::std::optional<at::ScalarType>)	-	ATen/ops/cumprod.h	RbTorchAI.cumprod	-
@@ -175,6 +183,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 3823b2fce572e5aaee00	removed	1.4	at::logcumsumexp_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::Dimname)	-	ATen/ops/logcumsumexp.h	RbTorchAI.logcumsumexp_out	-
 38476362339fa83600ce	removed	1.4	at::_sparse_softmax	at::Tensor (const at::Tensor &, at::Dimname, ::std::optional<at::ScalarType>)	-	ATen/ops/_sparse_softmax.h	RbTorchAI._sparse_softmax	native
 386ac7d8e795b1f7a766	removed	1.3	c10::operator==	bool (c10::ArrayRef<T>, c10::ArrayRef<T>)	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#==	-
+395dedff9d5ea8297c6a	removed	1.9	c10::cuda::MemPool::use_count	int ()	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool#use_count	native
 39c7f7644e19cf383d49	removed	1.3	c10::basic_string_view::find_last_not_of	size_type (CharT, size_type) const noexcept	-	c10/util/string_view.h	RbTorchAI::C10::StringView#find_last_not_of	-
 39dcdada6584a99411b9	removed	1.3	c10::ArrayRef::data	const T *() const	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#data	-
 39f7dc72319d2f5564aa	removed	1.3	c10::llvm::isIntN	bool (unsigned int, int64_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.is_int_n	-
@@ -218,6 +227,8 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 47564f96d5f3d6d2168a	removed	1.3	c10::llvm::maskLeadingOnes	T (unsigned int)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.mask_leading_ones	-
 478f02dd725478728ee7	removed	1.3	c10::operator==	bool (const c10::IntArrayRef &, const c10::OptionalIntArrayRef &)	-	c10/util/OptionalArrayRef.h	RbTorchAI::C10::ArrayRef#==	-
 47be8db8b69b18c17fe7	removed	1.4	at::norm	at::Tensor (const at::Tensor &, const ::std::optional<at::Scalar> &, at::DimnameList, bool)	-	ATen/ops/norm.h	RbTorchAI.norm	-
+480d6337024cdb08f0da	changed	1.5	torch::autograd::set_history	void (const at::Tensor &, const std::shared_ptr<Node> &)	void (const at::Tensor &, const c10::intrusive_ptr<Node> &)	torch/csrc/autograd/functions/utils.h	RbTorchAI::Autograd.set_history	native
+48a15c4fc0a35b7c4b85	removed	1.3	c10::raw::weak_intrusive_ptr::incref	void (weak_intrusive_ptr_target *)	-	c10/util/intrusive_ptr.h	RbTorchAI::C10::WeakIntrusivePtr#raw_incref	native
 48cae16cef85bb590dd3	removed	1.3	c10::utils::bitset::operator=	bitset &(const bitset &) noexcept	-	c10/util/Bitset.h	RbTorchAI::C10::Bitset#assign	-
 49408c0062e0f00ffc03	removed	1.4	at::TensorAccessor::operator[]	const TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t) const	-	ATen/core/TensorAccessor.h	RbTorchAI::TensorAccessor#[]	native
 49e93642c81ba8406a24	changed	1.4	at::symint::size	c10::SymInt (const TensorBase &, int64_t)	c10::SymInt (const TensorBase &, int64_t)	ATen/core/TensorBase.h	RbTorchAI::Symint.size	native
@@ -291,8 +302,10 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 5c46fb6bc9fbb6c48576	removed	1.9	c10d::ProcessGroup::backendSupportsSequenceNumbers	bool (BackendType)	-	torch/csrc/distributed/c10d/ProcessGroup.hpp	RbTorchAI::C10d::ProcessGroup#backend_supports_sequence_numbers	native
 5cd9156ab820e6e546b5	removed	1.3	c10::utils::operator!=	bool (bitset, bitset) noexcept	-	c10/util/Bitset.h	RbTorchAI::C10::Bitset#!=	-
 5cfae0c05a2018721f15	removed	1.4	at::rand_symint_outf	at::Tensor &(c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::Tensor &)	-	ATen/ops/rand.h	RbTorchAI.rand_symint_outf	-
+5d12ad05f582ae005fdb	removed	1.7	torch::data::datasets::map	MapDataset<DatasetType, TransformType> (DatasetType, TransformType)	-	torch/csrc/api/include/torch/data/datasets/map.h	RbTorchAI::Data::Datasets.map	adapter
 5d1b05d21cbd1fd7a78f	changed	1.4	at::symint::_cudnn_attention_forward	::std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor, c10::SymInt, c10::SymInt, at::Tensor, at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, int64_t, int64_t, bool, double, bool, bool, ::std::optional<double>)	::std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor, c10::SymInt, c10::SymInt, at::Tensor, at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, int64_t, int64_t, bool, double, bool, bool, ::std::optional<double>, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &)	ATen/ops/_cudnn_attention_forward.h	RbTorchAI::Symint._cudnn_attention_forward	native
 5d7ba93e5b4d22bee821	removed	1.4	at::symint::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	ATen/ops/rand.h	RbTorchAI.rand	-
+5db0b7edc55ee81385f8	changed	1.9	at::cuda::cublas_handle_stream_to_workspace	std::map<std::tuple<void *, void *>, at::DataPtr> &()	WorkspaceMapWithMutex &()	ATen/cuda/CUDAContextLight.h	RbTorchAI::Cuda.cublas_handle_stream_to_workspace	native
 5e31477df318a1cd3add	changed	1.3	c10::getDtypeNames	std::pair<std::string, std::string> (c10::ScalarType)	std::pair<std::string_view, std::string_view> (c10::ScalarType)	c10/core/ScalarType.h	RbTorchAI::C10.get_dtype_names	-
 5e556594268ef3cf2716	removed	1.4	at::Tensor::transpose	at::Tensor (at::Dimname, at::Dimname) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#transpose	-
 5e624bd85beb7c6e795e	removed	1.4	at::default_names	DimnameList (size_t)	-	ATen/core/NamedTensor.h	RbTorchAI.default_names	native
@@ -314,9 +327,11 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 63f34c7bc1e3f592a06d	removed	1.3	c10::utils::bitset::unset	void (size_t) noexcept	-	c10/util/Bitset.h	RbTorchAI::C10::Bitset#unset	-
 644295a4ba773eef4400	removed	1.4	at::Context::alertCuBLASConfigNotDeterministic	void () const	-	ATen/Context.h	RbTorchAI::Context#alert_cublas_config_not_deterministic	native
 649abe28b2eab43672ec	removed	1.4	at::namedinference::propagate_names	void (const Tensor &, const Tensor &)	-	ATen/NamedTensorUtils.h	RbTorchAI::Namedinference.propagate_names	native
+649f5bb9c7329b9ecaf0	changed	1.9	c10::cuda::CUDACachingAllocator::setUseOnOOM	void (c10::DeviceIndex, MempoolId_t)	void (c10::DeviceIndex, MempoolId_t, bool)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_use_on_oom	native
 65653f15302e0c785e46	removed	1.4	at::kthvalue_symint	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, c10::SymInt, at::Dimname, bool)	-	ATen/ops/kthvalue.h	RbTorchAI.kthvalue_symint	-
 656d5631d082b6dda228	changed	1.4	at::indexing::dispatch_index_put_	Tensor (Tensor &, std::vector<Tensor> &&, const Tensor &)	Tensor (Tensor &, std::vector<Tensor>, const Tensor &)	ATen/TensorIndexing.h	RbTorchAI::Indexing.dispatch_index_put_	native
 658f0157289803585070	removed	1.4	at::var_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::DimnameList, const ::std::optional<at::Scalar> &, bool)	-	ATen/ops/var.h	RbTorchAI.var_out	-
+65bcf52e1495cd92b048	removed	1.9	c10::cuda::MemPool::~MemPool	void ()	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool#close	native
 65fc42129b692cf533e6	removed	1.4	at::namedinference::propagate_names_for_reduction	void (const Tensor &, const Tensor &, IntArrayRef, bool)	-	ATen/NamedTensorUtils.h	RbTorchAI::Namedinference.propagate_names_for_reduction	native
 6636fa7bf5266193ecb6	removed	1.3	c10::basic_string_view::operator basic_string_view<type-parameter-0-0, char_traits<type-parameter-0-0>>	::std::basic_string_view<CharT> () const	-	c10/util/string_view.h	RbTorchAI::C10::StringView#to_s	-
 66aacc1ca2dce77d4a32	removed	1.4	at::namedinference::propagate_names	void (const TensorBase &, DimnameList, bool)	-	ATen/NamedTensorUtils.h	RbTorchAI::Namedinference.propagate_names	native
@@ -325,6 +340,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 674f9896027e9c7efe1e	removed	1.4	at::maybe_wrap_dim	int64_t (int64_t, const std::vector<std::vector<int64_t>> &)	-	ATen/WrapDimUtils.h	RbTorchAI.maybe_wrap_dim	native
 677a97513a73cb3bb83f	removed	1.4	at::maybe_wrap_dim	int64_t (int64_t, TensorList)	-	ATen/WrapDimUtils.h	RbTorchAI.maybe_wrap_dim	native
 67c2829b1de16e28e183	removed	1.4	at::Dimname::isValidName	bool (const std::string &)	-	ATen/core/Dimname.h	RbTorchAI::Dimname.is_valid_name	native
+6830b351b45858d8c642	removed	1.9	c10::cuda::MemPool::graph_pool_handle	MempoolId_t (bool)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool.graph_pool_handle	native
 68c3e4cf9132c43a5ac4	removed	1.6	torch::nn::UnflattenOptions::dimname	auto (std::string &&) -> decltype(*this)	-	torch/csrc/api/include/torch/nn/options/linear.h	RbTorchAI::Nn::UnflattenOptions#dimname	native
 68f1a26198b89c04cbab	removed	1.4	at::Dimname::type	NameType () const	-	ATen/core/Dimname.h	RbTorchAI::Dimname#type	native
 69440e172e7ef54a7918	changed	1.9	torch::dynamo::autograd::PyCompilerInterface::call_accumulate_grad	void (PyObject *, const at::Tensor &, const at::Tensor &, bool) const	at::Tensor (PyObject *, const at::Tensor &, const at::Tensor &, const at::Tensor &, bool) const	torch/csrc/dynamo/compiled_autograd.h	RbTorchAI::Dynamo::Autograd::PyCompilerInterface#call_accumulate_grad	native
@@ -339,6 +355,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 6ba0bce0873155eaf558	removed	1.4	at::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>)	-	ATen/ops/randn.h	RbTorchAI.randn	-
 6bae80aab77d7df42221	removed	1.6	torch::nn::UnflattenOptions::namedshape	namedshape_t &() noexcept	-	torch/csrc/api/include/torch/nn/options/linear.h	RbTorchAI::Nn::UnflattenOptions#namedshape	native
 6bdc44fd894e92767a7d	removed	1.3	c10::ArrayRef::empty	bool () const	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#empty	-
+6bdf4da39bfa7c142f0a	removed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::initialized	bool ()	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#initialized	native
 6c498debe54b0c9ef62b	removed	1.4	at::randn_outf	at::Tensor &(at::IntArrayRef, ::std::optional<at::DimnameList>, at::Tensor &)	-	ATen/ops/randn.h	RbTorchAI.randn_outf	-
 6cd63b254f4885278bfd	removed	1.4	at::zeros_outf	at::Tensor &(at::IntArrayRef, ::std::optional<at::DimnameList>, at::Tensor &)	-	ATen/ops/zeros.h	RbTorchAI.zeros_outf	-
 6cdbccb52b5e92195027	removed	1.4	at::TensorBase::opt_names	std::optional<DimnameList> () const	-	ATen/core/TensorBase.h	RbTorchAI::Tensor#opt_names	native
@@ -358,6 +375,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 70e3fb22b45c3b879d72	removed	1.3	c10::basic_string_view::length	size_type () const noexcept	-	c10/util/string_view.h	RbTorchAI::C10::StringView#length	-
 7102d0b7105615bee7fb	changed	1.4	at::Context::getROCmFAPreferredBackend	at::ROCmFABackend () const	at::ROCmFABackend ()	ATen/Context.h	RbTorchAI::Context#get_rocm_fa_preferred_backend	native
 714700be4430b9590085	changed	1.4	at::Context::checkSparseTensorInvariants	bool () const	std::optional<bool> (bool) const	ATen/Context.h	RbTorchAI::Context#check_sparse_tensor_invariants	native
+719dd6446f7a235ea523	removed	1.9	c10::cuda::MemPool::is_symmetric	bool ()	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool#is_symmetric	native
 7242bc2391833f74b52c	removed	1.4	at::check_names_valid_for	void (size_t, DimnameList)	-	ATen/core/NamedTensor.h	RbTorchAI.check_names_valid_for	native
 72dfb7c8977280a6c596	removed	1.3	c10::basic_string_view::find_first_not_of	size_type (const_pointer, size_type) const	-	c10/util/string_view.h	RbTorchAI::C10::StringView#find_first_not_of	-
 73392fbe37295163a8d0	removed	1.4	at::symint::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>)	-	ATen/ops/randn.h	RbTorchAI.randn	-
@@ -393,10 +411,12 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 796668e6370f9e37e5fe	removed	1.3	c10::ArrayRef::allMatch	bool (const std::function<bool (const T &)> &) const	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#all_match	-
 7a2ec31bc3ef1bcb0a74	removed	1.3	c10::utils::bitset::is_entirely_unset	bool () const noexcept	-	c10/util/Bitset.h	RbTorchAI::C10::Bitset#is_entirely_unset	-
 7a93e2b00a0f4beda66d	changed	1.4	at::RecordFunction::before	void (F, const std::unordered_map<std::string, IValue> *, int64_t)	void (FunctionDescriptor, const std::unordered_map<std::string, IValue> *, int64_t)	ATen/record_function.h	RbTorchAI::RecordFunction#before	native
+7ab49c8c8bbb3cad9ede	changed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::setUseOnOOM	void (c10::DeviceIndex, MempoolId_t)	void (c10::DeviceIndex, MempoolId_t, bool)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#set_use_on_oom	native
 7ab9c93dcfd13ba5fe66	removed	1.3	c10::TensorImpl::_generic_strides	ArrayRef<int64_t> (identity<int64_t>)	-	c10/core/TensorImpl.h	RbTorchAI::C10::TensorImpl#_generic_strides	adapter
 7ac1bca2ec56b49bb894	changed	1.5	torch::autograd::GraphTask::set_exception_without_signal	void (const std::shared_ptr<Node> &)	void (const c10::intrusive_ptr<Node> &)	torch/csrc/autograd/graph_task.h	RbTorchAI::Autograd::GraphTask#set_exception_without_signal	native
 7adc497d1d34be5ee8e2	removed	1.4	at::maybe_wrap_dims	void (Container &, int64_t, bool)	-	ATen/WrapDimUtils.h	RbTorchAI.maybe_wrap_dims	native
 7b009e9851a2fbeeac06	removed	1.4	at::Tensor::flatten	at::Tensor (int64_t, int64_t, at::Dimname) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#flatten	-
+7b08959473ab4f71483d	removed	1.9	c10::cuda::MemPool::MemPool	void (CUDACachingAllocator::CUDAAllocator *, bool, bool, bool)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool.new	native
 7b1763ffcfbf12353002	removed	1.4	at::symint::rand	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	ATen/ops/rand.h	RbTorchAI.rand	-
 7b25ef82c707c72544ae	removed	1.4	at::prod	at::Tensor (const at::Tensor &, at::Dimname, bool, ::std::optional<at::ScalarType>)	-	ATen/ops/prod.h	RbTorchAI.prod	-
 7b5111a6512788013480	removed	1.3	c10::less_than_lowest	bool (const T &, std::true_type, std::false_type)	-	c10/util/TypeSafeSignMath.h	RbTorchAI::C10.less_than_lowest	native
@@ -405,6 +425,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 7c640a0fc7ebdc822741	removed	1.4	at::Generator::operator!=	bool (const Generator &) const	-	ATen/core/Generator.h	RbTorchAI::Generator#!=	native
 7c9a9fef365954049b1c	removed	1.4	at::symint::randn	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	ATen/ops/randn.h	RbTorchAI.randn	-
 7d7fb8e1626464808a67	removed	1.4	at::gather_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::Dimname, const at::Tensor &, bool)	-	ATen/ops/gather.h	RbTorchAI.gather_out	-
+7da9b91fee2407bd4ab0	changed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::createOrIncrefPool	void (c10::DeviceIndex, MempoolId_t, CUDAAllocator *)	void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#create_or_incref_pool	native
 7e8485a3f0e4006f57c1	removed	1.4	at::symint::rand_out	at::Tensor &(at::Tensor &, at::IntArrayRef, ::std::optional<at::DimnameList>)	-	ATen/ops/rand.h	RbTorchAI.rand_out	-
 7e87c55dde8e9b6ee328	changed	1.4	at::RecordFunction::before	void (const char *, int64_t)	void (FunctionDescriptor, int64_t)	ATen/record_function.h	RbTorchAI::RecordFunction#before	native
 7f284626e8b68167fdb7	changed	1.4	at::Context::setAllowBF16ReductionCuBLAS	void (bool)	void (bool, bool)	ATen/Context.h	RbTorchAI::Context#set_allow_bf16_reduction_cublas	native
@@ -427,6 +448,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 8355172924184b52526a	removed	1.4	at::sort	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, at::Dimname, bool)	-	ATen/ops/sort.h	RbTorchAI.sort	-
 83e0e0b0f7923bda2404	changed	1.9	torch::dynamo::autograd::SwapSavedVariables::retrieve_pynode_objs	std::pair<size_t, std::optional<size_t>> (Node *) const	std::tuple<size_t, std::optional<size_t>, std::vector<size_t>> (Node *) const	torch/csrc/dynamo/compiled_autograd.h	RbTorchAI::Dynamo::Autograd::SwapSavedVariables#retrieve_pynode_objs	native
 84287572ca3be9e6c042	removed	1.4	at::has_names	bool (const ITensorListRef &)	-	ATen/NamedTensorUtils.h	RbTorchAI.has_names	native
+851f647a0b38de8baae1	changed	1.9	c10::cuda::c10_cuda_check_implementation	void (const int32_t, const char *, const char *, const int, const bool)	void (const int32_t, const char *, const char *, const uint32_t, const bool, CUDAErrorLogCapture *)	c10/cuda/CUDAException.h	RbTorchAI::C10::Cuda.c10_cuda_check_implementation	native
 851f8388cd2d6148a951	removed	1.4	at::ones_outf	at::Tensor &(at::IntArrayRef, ::std::optional<at::DimnameList>, at::Tensor &)	-	ATen/ops/ones.h	RbTorchAI.ones_outf	-
 85947e6c1c38b02820a8	removed	1.4	at::NamedTensorMeta::NamedTensorMeta	void (HAS_NON_WILDCARD, DimnameList)	-	ATen/core/NamedTensor.h	RbTorchAI::NamedTensorMeta.new	native
 86172579c3b9d9c9eb92	removed	1.4	at::norm_outf	at::Tensor &(const at::Tensor &, const ::std::optional<at::Scalar> &, at::DimnameList, bool, at::ScalarType, at::Tensor &)	-	ATen/ops/norm.h	RbTorchAI.norm_outf	-
@@ -444,6 +466,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 88a5e0d6020ae1bbde01	removed	1.4	at::empty	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>, ::std::optional<at::MemoryFormat>)	-	ATen/ops/empty.h	RbTorchAI.empty	-
 88d2faebdfffab80c136	changed	1.4	at::TensorBase::const_data_ptr	const T *() const	const T *() const	ATen/core/TensorBase.h	RbTorchAI::Tensor#const_data_ptr	-
 88eb477dc489743e43b7	removed	1.3	c10::integer_range::end	iterator () const	-	c10/util/irange.h	RbTorchAI::C10::IntegerRange#end	adapter
+899d4dcb3a26c87bbb69	removed	1.4	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor.new	native
 8a669dd78b5be1153334	removed	1.4	at::randn_symint_out	at::Tensor &(at::Tensor &, c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>)	-	ATen/ops/randn.h	RbTorchAI.randn_symint_out	-
 8a6d978d5babbd2ecc5e	removed	1.4	at::TensorAccessorBase::TensorAccessorBase<T, N, PtrTraits, index_t>	void (PtrType, const index_t *, const index_t *)	-	ATen/core/TensorAccessor.h	RbTorchAI::TensorAccessor.new	native
 8aab8da00554a34a6924	removed	1.3	c10::NamedTensorMetaInterface::clone	std::unique_ptr<NamedTensorMetaInterface> () const	-	c10/core/TensorImpl.h	RbTorchAI::C10::NamedTensorMetaInterface#clone	native
@@ -454,6 +477,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 8bebba4fe92b45716f85	removed	1.4	at::GenericPackedTensorAccessor::transpose	GenericPackedTensorAccessor<T, 1, PtrTraits, index_t> (index_t, index_t) const	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor#transpose	native
 8c7c89a63bbe31630dd4	removed	1.4	at::kthvalue	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, int64_t, at::Dimname, bool)	-	ATen/ops/kthvalue.h	RbTorchAI.kthvalue	-
 8c97b772e2d01a7913e8	removed	1.4	at::cholesky_outf	at::Tensor &(const at::Tensor &, bool, at::Tensor &)	-	ATen/ops/cholesky.h	RbTorchAI.cholesky_outf	-
+8c9a308fb871be367907	removed	1.9	c10::cuda::MemPool::device	c10::DeviceIndex ()	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool#device	native
 8cd3ef6ff2ec0e1c7079	removed	1.3	c10::llvm::BitsToFloat	float (uint32_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.bits_to_float	-
 8de8bad3f356914d3b2e	removed	1.3	c10::basic_string_view::ends_with	bool (basic_string_view<CharT>) const noexcept	-	c10/util/string_view.h	RbTorchAI::C10::StringView#ends_with	-
 8e323274a93cee8b68eb	removed	1.4	at::Tensor::std	at::Tensor (at::DimnameList, const ::std::optional<at::Scalar> &, bool) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#std	-
@@ -467,6 +491,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 91f906a81f13ddb39a39	removed	1.3	c10::basic_string_view::remove_suffix	void (size_type)	-	c10/util/string_view.h	RbTorchAI::C10::StringView#remove_suffix	-
 929b2d28e9f335ddbda2	removed	1.3	c10::integer_range::begin	iterator () const	-	c10/util/irange.h	RbTorchAI::C10::IntegerRange#begin	adapter
 92f7484599b4ff5b5d9e	removed	1.3	c10::basic_string_view::starts_with	bool (CharT) const noexcept	-	c10/util/string_view.h	RbTorchAI::C10::StringView#starts_with	-
+93631b14f2245a8dbc75	changed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::snapshot	SnapshotInfo (MempoolId_t)	SnapshotInfo (MempoolId_t, bool)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#snapshot	native
 93c66423a6837fd35bd6	changed	1.4	at::_flash_attention_forward	::std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, int64_t, int64_t, double, bool, bool, ::std::optional<double>, ::std::optional<int64_t>, ::std::optional<int64_t>, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &)	::std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, int64_t, int64_t, double, bool, bool, ::std::optional<double>, ::std::optional<int64_t>, ::std::optional<int64_t>, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, ::std::optional<int64_t>)	ATen/ops/_flash_attention_forward.h	RbTorchAI._flash_attention_forward	native
 93c9f328bb5e209e9b3b	removed	1.4	at::randn_outf	at::Tensor &(at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::Tensor &)	-	ATen/ops/randn.h	RbTorchAI.randn_outf	-
 941f28d5ab5157ea38b7	removed	1.3	c10::KernelFunction::makeNamedNotSupported	KernelFunction ()	-	ATen/core/boxing/KernelFunction.h	RbTorchAI::C10::KernelFunction.make_named_not_supported	native
@@ -483,6 +508,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 96bcb77eaedd9c7cb390	removed	1.4	at::min_out	::std::tuple<at::Tensor &, at::Tensor &> (at::Tensor &, at::Tensor &, const at::Tensor &, at::Dimname, bool)	-	ATen/ops/min.h	RbTorchAI.min_out	-
 96c6193171e0bfac9b2b	changed	1.9	torch::dynamo::autograd::CompiledNodeArgs::collect	void (const std::shared_ptr<Node> &)	void (const c10::intrusive_ptr<Node> &)	torch/csrc/dynamo/compiled_autograd.h	RbTorchAI::Dynamo::Autograd::CompiledNodeArgs#collect	native
 97724b5d3af3fb835bb2	removed	1.4	at::full_outf	at::Tensor &(at::IntArrayRef, const at::Scalar &, ::std::optional<at::DimnameList>, at::Tensor &)	-	ATen/ops/full.h	RbTorchAI.full_outf	-
+9786978930263ab596ba	changed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::recordHistory	void (bool, CreateContextFn, size_t, RecordContext, bool)	void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#record_history	native
 97a7d47c360fc131682b	removed	1.4	at::ones_out	at::Tensor &(at::Tensor &, at::IntArrayRef, ::std::optional<at::DimnameList>)	-	ATen/ops/ones.h	RbTorchAI.ones_out	-
 97b0020b41508eab4678	changed	1.3	c10::IValue::toOptional	std::optional<T> ()	std::optional<T> () &&	ATen/core/ivalue.h	RbTorchAI::C10::IValue#to_optional	adapter
 983b7a99957897c4079c	removed	1.4	at::std	at::Tensor (const at::Tensor &, at::DimnameList, const ::std::optional<at::Scalar> &, bool)	-	ATen/ops/std.h	RbTorchAI.std	-
@@ -504,6 +530,7 @@ id	change	stage	cpp	type	new_type	header	ruby	binding
 9f3a5e10e556a119592a	removed	1.4	at::namedinference::broadcast_to_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const char *)	-	ATen/NamedTensorUtils.h	RbTorchAI::Namedinference.broadcast_to_outnames	native
 9f999d0c79b87468dc0b	removed	1.4	torch::ones	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	torch/csrc/autograd/generated/variable_factories.h	RbTorchAI.ones	-
 a085f50bdcdfa47feaab	changed	1.3	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	ATen/core/dispatch/Dispatcher.h	RbTorchAI::C10::Dispatcher#register_def	native
+a0affcf116edd6e95c27	changed	1.9	c10::cuda::CUDACachingAllocator::attachAllocatorTraceTracker	void (AllocatorTraceTracker)	void (AllocatorTraceTracker)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator.attach_allocator_trace_tracker	native
 a101a1e99a99b3523a62	removed	1.9	c10d::ProcessGroup::setSequenceNumberForGroup	void ()	-	torch/csrc/distributed/c10d/ProcessGroup.hpp	RbTorchAI::C10d::ProcessGroup#set_sequence_number_for_group	native
 a1133f7fea18210cad87	removed	1.4	at::namedinference::propagate_names	void (TensorImpl *, TensorImpl *)	-	ATen/NamedTensorUtils.h	RbTorchAI::Namedinference.propagate_names	native
 a130057566587173e9f5	removed	1.3	c10::basic_string_view::find_last_not_of	size_type (const_pointer, size_type, size_type) const	-	c10/util/string_view.h	RbTorchAI::C10::StringView#find_last_not_of	-
@@ -549,6 +576,7 @@ af1f7d11ec2102124e55	removed	1.4	at::NoNamesGuard::reset	void ()	-	ATen/core/Nam
 af2c2999bc7baa0de687	removed	1.4	at::cummax_outf	::std::tuple<at::Tensor &, at::Tensor &> (const at::Tensor &, at::Dimname, at::Tensor &, at::Tensor &)	-	ATen/ops/cummax.h	RbTorchAI.cummax_outf	-
 af594c8bca59c0844916	removed	1.3	c10::ArrayRef::cbegin	const_iterator () const	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#cbegin	-
 b02f543e9125f9d06778	removed	1.3	c10::basic_string_view::find	size_type (CharT, size_type) const noexcept	-	c10/util/string_view.h	RbTorchAI::C10::StringView#find	-
+b03c4a791e93ab1456de	removed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::resetPeakStats	void (c10::DeviceIndex)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#reset_peak_stats	native
 b06f4c47416584cb22ff	removed	1.3	c10::basic_string_view::back	const_reference () const	-	c10/util/string_view.h	RbTorchAI::C10::StringView#back	-
 b0937e8b8b8919d657b9	removed	1.4	at::prod_outf	at::Tensor &(const at::Tensor &, at::Dimname, bool, ::std::optional<at::ScalarType>, at::Tensor &)	-	ATen/ops/prod.h	RbTorchAI.prod_outf	-
 b0baf73c20f26ea775a2	removed	1.4	at::logcumsumexp	at::Tensor (const at::Tensor &, at::Dimname)	-	ATen/ops/logcumsumexp.h	RbTorchAI.logcumsumexp	-
@@ -604,12 +632,14 @@ c223dac2e991490d1e96	removed	1.4	at::Tensor::var	at::Tensor (at::DimnameList, co
 c2270c61eb3f6e662c4a	removed	1.3	c10::llvm::BitsToDouble	double (uint64_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.bits_to_double	-
 c255dc50ec3d5cba6e74	removed	1.3	c10::llvm::alignTo	uint64_t (uint64_t, uint64_t, uint64_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.align_to	-
 c2db33a8ff6b1dfd9867	removed	1.4	at::operator!=	bool (const Dimname &, const Dimname &)	-	ATen/core/Dimname.h	RbTorchAI::Dimname#!=	native
+c2f49cd352eb39cdd860	changed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::attachAllocatorTraceTracker	void (AllocatorTraceTracker)	void (AllocatorTraceTracker)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#attach_allocator_trace_tracker	native
 c34d8f9e51cab4e730f3	removed	1.4	at::TensorIteratorBase::get_dim_names	NameVector &()	-	ATen/TensorIterator.h	RbTorchAI::TensorIterator#get_dim_names	native
 c36fbf445713c3bdeac0	removed	1.4	at::zeros	at::Tensor (at::IntArrayRef, ::std::optional<at::DimnameList>, at::TensorOptions)	-	ATen/ops/zeros.h	RbTorchAI.zeros	-
 c3803a635cc67f389d15	changed	1.3	c10::IValue::IValue	void (at::Dimname)	void (uint64_t)	ATen/core/ivalue.h	RbTorchAI::C10::IValue.new	-
 c38ab9ca3609e304b736	removed	1.3	c10::utils::bitset::bitset	void (bitset &&) noexcept	-	c10/util/Bitset.h	RbTorchAI::C10::Bitset.new	-
 c49093755830b8f98630	removed	1.4	at::namedinference::TensorNames::checkUnique	void (const char *) const	-	ATen/TensorNames.h	RbTorchAI::Namedinference::TensorNames#check_unique	native
 c4b0dbc0302611a57c12	changed	1.4	at::indexing::handleDimInMultiDimIndexing	Tensor (const Tensor &, const Tensor &, const TensorIndex &, int64_t *, int64_t *, int64_t, std::vector<Tensor> &, bool, const at::Device &, const std::optional<SymIntArrayRef> &)	Tensor (const Tensor &, const Tensor &, const TensorIndex &, int64_t *, int64_t *, int64_t, std::vector<Tensor> &, bool, const at::Device &, const std::optional<SymIntArrayRef> &, bool)	ATen/TensorIndexing.h	RbTorchAI::Indexing.handle_dim_in_multi_dim_indexing	native
+c4b539190ba4e9802306	removed	1.9	c10::cuda::CUDACachingAllocator::AnnotationEntry::AnnotationEntry	void (c10::DeviceIndex, approx_time_t)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::AnnotationEntry.new	native
 c51c67ec4491bf13a82f	removed	1.4	at::TensorAccessorBase::sizes	IntArrayRef () const	-	ATen/core/TensorAccessor.h	RbTorchAI::TensorAccessor#sizes	native
 c57d4150bb4ea93e1499	removed	1.3	c10::llvm::divideCeil	uint64_t (uint64_t, uint64_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.divide_ceil	-
 c5c9b4cdb700b1f4894d	removed	1.4	at::randn_out	at::Tensor &(at::Tensor &, at::IntArrayRef, ::std::optional<at::DimnameList>)	-	ATen/ops/randn.h	RbTorchAI.randn_out	-
@@ -630,7 +660,9 @@ c86896b527c9682cc7e4	removed	1.4	at::cumsum	at::Tensor (const at::Tensor &, at::
 c8a5fc7a4309a2fac7e3	removed	1.9	torch::aot_inductor::MaybeOwningAtenTensorHandle::MaybeOwningAtenTensorHandle	void (MaybeOwningAtenTensorHandle &&)	-	torch/csrc/inductor/aoti_runtime/utils.h	RbTorchAI::AotInductor::MaybeOwningAtenTensorHandle.new	native
 c8fb1985872426c70445	removed	1.3	c10::llvm::alignAddr	uintptr_t (const void *, size_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.align_addr	adapter
 c94a04726a7c97e0db40	changed	1.4	at::symint::_cudnn_attention_forward	::std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor, c10::SymInt, c10::SymInt, at::Tensor, at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, c10::SymInt, c10::SymInt, bool, double, bool, bool, ::std::optional<double>)	::std::tuple<at::Tensor, at::Tensor, at::Tensor, at::Tensor, c10::SymInt, c10::SymInt, at::Tensor, at::Tensor, at::Tensor> (const at::Tensor &, const at::Tensor &, const at::Tensor &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &, c10::SymInt, c10::SymInt, bool, double, bool, bool, ::std::optional<double>, const ::std::optional<at::Tensor> &, const ::std::optional<at::Tensor> &)	ATen/ops/_cudnn_attention_forward.h	RbTorchAI::Symint._cudnn_attention_forward	native
+c9b08230776b96a7f0dd	changed	1.5	torch::autograd::wrap_outputs	variable_list (const variable_list &, tensor_list &&, const function_constructor &)	variable_list (const variable_list &, tensor_list &&, const function_constructor &)	torch/csrc/autograd/functions/utils.h	RbTorchAI::Autograd.wrap_outputs	native
 ca0fbaa693dc1c93fd11	changed	1.3	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, const std::string &)	void (SourceLocation, int32_t, std::string)	c10/util/Exception.h	RbTorchAI::C10::AcceleratorError.new	native
+ca519ebb2b625ce54e9e	removed	1.3	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(std::hash<T>()(o) , type_if_not_enum<T, size_t>())	-	c10/util/hash.h	RbTorchAI::C10.hash_value	native
 ca54e8670e524a0df83a	changed	1.9	torch::dynamo::autograd::CompiledNodeArgs::collect_pynode_objs	void (const Node *, c10::SafePyObject &&, std::optional<c10::SafePyObject> &&)	void (const Node *, c10::SafePyObject &&, std::optional<c10::SafePyObject> &&, std::vector<c10::SafePyObject> &&)	torch/csrc/dynamo/compiled_autograd.h	RbTorchAI::Dynamo::Autograd::CompiledNodeArgs#collect_pynode_objs	native
 ca792efb093ca8dfc8b6	removed	1.4	at::namedinference::compute_bmm_outnames	std::vector<Dimname> (const Tensor &, const Tensor &, const Tensor &)	-	ATen/NamedTensorUtils.h	RbTorchAI::Namedinference.compute_bmm_outnames	native
 cade2d42353aa67550bf	removed	1.4	at::mean	at::Tensor (const at::Tensor &, at::DimnameList, bool, ::std::optional<at::ScalarType>)	-	ATen/ops/mean.h	RbTorchAI.mean	-
@@ -640,6 +672,7 @@ cc1178159937384986a6	removed	1.4	at::Tensor::is_variable	bool () const noexcept	
 cc716093626db57a5e80	removed	1.4	at::TensorAccessorBase::data	PtrType ()	-	ATen/core/TensorAccessor.h	RbTorchAI::TensorAccessor#data	native
 cd448b7e299b0a7563ad	removed	1.4	at::Tensor::mean	at::Tensor (at::DimnameList, bool, ::std::optional<at::ScalarType>) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#mean	-
 cd6c91a1476594ccf7b8	removed	1.4	torch::randn	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	torch/csrc/autograd/generated/variable_factories.h	RbTorchAI.randn	-
+cd91ddc2c5c139365f2b	changed	1.9	c10::cuda::CUDACachingAllocator::snapshot	SnapshotInfo (MempoolId_t)	SnapshotInfo (MempoolId_t, bool)	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator.snapshot	native
 cdc57eee376b8c030826	removed	1.3	c10::utils::bitset::operator=	bitset &(bitset &&) noexcept	-	c10/util/Bitset.h	RbTorchAI::C10::Bitset#assign	-
 cdc85165642b45f98ffd	removed	1.4	at::Tensor::index_copy_	at::Tensor &(at::Dimname, const at::Tensor &, const at::Tensor &) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#index_copy_	-
 cdcebf09c450afe325a0	removed	1.4	at::cholesky	at::Tensor (const at::Tensor &, bool)	-	ATen/ops/cholesky.h	RbTorchAI.cholesky	-
@@ -650,6 +683,7 @@ cf0d6382afd6c7391fa9	removed	1.4	at::Dimname::matches	bool (Dimname) const	-	ATe
 cf765d0d24a796fd0fb7	removed	1.3	c10::llvm::SignExtend32	int32_t (uint32_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.sign_extend32	adapter
 cf90b9f055c6b9bd0086	removed	1.4	at::NamedTensorMeta::names	DimnameList () const	-	ATen/core/NamedTensor.h	RbTorchAI::NamedTensorMeta#names	native
 cfc49fd1ebbd96a7eb3f	removed	1.4	at::cumprod_out	at::Tensor &(at::Tensor &, const at::Tensor &, at::Dimname, ::std::optional<at::ScalarType>)	-	ATen/ops/cumprod.h	RbTorchAI.cumprod_out	-
+d0afeb2bd1c78ae63611	removed	1.4	at::TensorAccessor::TensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	-	ATen/core/TensorAccessor.h	RbTorchAI::TensorAccessor.new	native
 d13d01502b0808c3c96c	removed	1.4	at::logsumexp_outf	at::Tensor &(const at::Tensor &, at::DimnameList, bool, at::Tensor &)	-	ATen/ops/logsumexp.h	RbTorchAI.logsumexp_outf	-
 d21e7c1def527c152eb7	removed	1.4	at::symint::randn_out	at::Tensor &(at::Tensor &, c10::SymIntArrayRef, ::std::optional<at::DimnameList>)	-	ATen/ops/randn.h	RbTorchAI.randn_out	-
 d245299b75b1ef37f364	removed	1.4	at::GenericPackedTensorAccessorBase::size	index_t (index_t) const	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor#size	native
@@ -662,18 +696,21 @@ d50f5b1e0b78ce4f1843	removed	1.4	at::randn	at::Tensor (at::IntArrayRef, ::std::o
 d51c60825cb642944355	removed	1.9	torch::aot_inductor::MaybeOwningAtenTensorHandle::MaybeOwningAtenTensorHandle	void (AtenTensorHandle, bool)	-	torch/csrc/inductor/aoti_runtime/utils.h	RbTorchAI::AotInductor::MaybeOwningAtenTensorHandle.new	native
 d54787e9ac1f8f739f72	removed	1.4	at::symint::randn_outf	at::Tensor &(c10::SymIntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::Tensor &)	-	ATen/ops/randn.h	RbTorchAI.randn_outf	-
 d55872f7c686492fef94	removed	1.3	c10::llvm::SignExtend64	int64_t (uint64_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.sign_extend64	adapter
+d58fb4271dcd428ef996	removed	1.4	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const source_index_t *, const source_index_t *)	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor.new	native
 d59c535f923b13abc732	removed	1.6	torch::nn::UnflattenOptions::namedshape	auto (const namedshape_t &) -> decltype(*this)	-	torch/csrc/api/include/torch/nn/options/linear.h	RbTorchAI::Nn::UnflattenOptions#namedshape	native
 d59cea72d5aa1e4ca053	removed	1.3	c10::ArrayRef::begin	iterator () const	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#begin	-
 d68632018765baed5459	removed	1.4	at::TensorAccessorBase::stride	index_t (index_t) const	-	ATen/core/TensorAccessor.h	RbTorchAI::TensorAccessor#stride	native
 d69d3b3519482c763498	removed	1.4	at::GenericPackedTensorAccessorBase::data	const PtrType () const	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor#data	native
 d6d0176196486d4baf24	removed	1.8	torch::jit::tracer::addInputs	void (Node *, const char *, std::optional<at::DimnameList>)	-	torch/csrc/jit/frontend/tracer.h	RbTorchAI::Jit::Tracer.add_inputs	native
 d6e581ca8f67abdc74c5	removed	1.4	at::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>)	-	ATen/ops/rand.h	RbTorchAI.rand	-
+d7a5d874418255a3d979	removed	1.9	c10::cuda::CUDACachingAllocator::CUDAAllocator::getDeviceStats	c10::CachingDeviceAllocator::DeviceStats (c10::DeviceIndex)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_device_stats	native
 d7c4d884370d16aeecea	removed	1.4	at::Tensor::kthvalue	::std::tuple<at::Tensor, at::Tensor> (int64_t, at::Dimname, bool) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#kthvalue	-
 d80d4d42e38c4da343ee	removed	1.3	c10::TensorImpl::_generic_sizes	ArrayRef<int64_t> (identity<int64_t>)	-	c10/core/TensorImpl.h	RbTorchAI::C10::TensorImpl#_generic_sizes	adapter
 d871dc2847a085e03551	removed	1.3	c10::llvm::maskTrailingZeros	T (unsigned int)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.mask_trailing_zeros	-
 d888986dd89940b6faf6	removed	1.3	c10::operator!=	bool (c10::ArrayRef<T>, const std::vector<T> &)	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#!=	-
 d92e56ada44f81731a05	removed	1.3	c10::LogMessageFatal	void (const char *, int, const T &)	-	c10/util/logging_is_not_google_glog.h	RbTorchAI::C10.log_message_fatal	native
 d93bdef6bfb33f03ec76	removed	1.4	at::RecordFunction::before	void (schema_ref_t, int64_t)	-	ATen/record_function.h	RbTorchAI::RecordFunction#before	native
+d973a9ab8e37a943aa7d	removed	1.9	c10::cuda::MemPool::MemPool	void (MemPool &&)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool.new	native
 d9ffb047bf855daf3706	removed	1.4	at::GenericPackedTensorAccessorBase::GenericPackedTensorAccessorBase<T, N, PtrTraits, index_t>	void (PtrType, const index_t *, const index_t *)	-	ATen/core/TensorAccessor.h	RbTorchAI::GenericPackedTensorAccessor.new	native
 da5dbc5c1dfda13a65d3	changed	1.4	at::MPSHooksRegistry	::c10::Registry<std::string, std::unique_ptr<MPSHooksInterface>, MPSHooksArgs> *()	::c10::Registry<std::string, std::unique_ptr<MPSHooksInterface>> *()	ATen/detail/MPSHooksInterface.h	-	-
 da6fca7b2e6c8f38a9b2	removed	1.3	c10::ArrayRef::operator[]	const T &(size_t) const	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef#[]	-
@@ -719,6 +756,7 @@ e689e9d8b422bf4a81b9	removed	1.3	c10::basic_string_view::data	const_pointer () c
 e6afc39580012c823794	removed	1.4	at::symint::randn	at::Tensor (c10::SymIntArrayRef, ::std::optional<at::DimnameList>, ::std::optional<at::ScalarType>, ::std::optional<at::Layout>, ::std::optional<at::Device>, ::std::optional<bool>)	-	ATen/ops/randn.h	RbTorchAI.randn	-
 e6c2114cac83efba86ce	removed	1.3	c10::llvm::findFirstSet	T (T, ZeroBehavior)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.find_first_set	-
 e6c45d0eb86224845d9d	changed	1.4	at::symint::numel	int64_t (const TensorBase &)	int64_t (const TensorBase &)	ATen/core/TensorBase.h	RbTorchAI::Symint.numel	native
+e6c6571002c5485eca51	changed	1.9	at::cuda::getCurrentCUDABlasHandle	cublasHandle_t ()	cublasHandle_t (bool)	ATen/cuda/CUDAContextLight.h	RbTorchAI::Cuda.get_current_cudablas_handle	native
 e7034dfec8de9bebccf4	removed	1.3	c10::ArrayRef::ArrayRef<T>	void (const T *, const T *)	-	c10/util/ArrayRef.h	RbTorchAI::C10::ArrayRef.from_buffer	adapter
 e73b80ffc6c38e30f91a	removed	1.4	at::_sparse_log_softmax	at::Tensor (const at::Tensor &, at::Dimname, ::std::optional<at::ScalarType>)	-	ATen/ops/_sparse_log_softmax.h	RbTorchAI._sparse_log_softmax	native
 e74a1cc2dc3bea629495	changed	1.3	c10::mul_overflows	bool (int64_t, int64_t, int64_t *)	bool (T, T, T *)	c10/util/safe_numerics.h	RbTorchAI::C10.mul_overflows	-
@@ -728,14 +766,17 @@ e81a2d32d26f8936cb6c	removed	1.4	at::full	at::Tensor (at::IntArrayRef, const at:
 e8cd7f87783e0aa0ce81	removed	1.9	torch::aot_inductor::MaybeOwningAtenTensorHandle::get	AtenTensorHandle () const	-	torch/csrc/inductor/aoti_runtime/utils.h	RbTorchAI::AotInductor::MaybeOwningAtenTensorHandle#get	native
 e91e79a691c55f9e3222	changed	1.9	torch::stable::Tensor::get_device	DeviceIndex () const	int8_t () const	torch/csrc/stable/tensor.h	RbTorchAI::Stable::Tensor#get_device	native
 e924f582bf7c2cbe9aeb	removed	1.3	c10::basic_string_view::front	const_reference () const	-	c10/util/string_view.h	RbTorchAI::C10::StringView#front	-
+e93c38aadd0f8d5ca35b	removed	1.9	c10::cuda::MemPool::id	MempoolId_t ()	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::MemPool#id	native
 e96ea71570630ea08f45	removed	1.3	c10::llvm::NextPowerOf2	uint64_t (uint64_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.next_power_of2	-
 e9c8bbcdf76e98a2a2f0	removed	1.3	c10::llvm::isUInt	bool (uint64_t)	-	c10/util/llvmMathExtras.h	RbTorchAI::C10::LLVM.is_uint	adapter
 e9fde838fc531e275c12	removed	1.3	c10::basic_string_view::basic_string_view<CharT>	void (const ::std::basic_string<CharT> &)	-	c10/util/string_view.h	RbTorchAI::C10::StringView.new	-
 ea37d6c7ea09a842c33a	removed	1.4	at::flatten	at::Tensor (const at::Tensor &, int64_t, int64_t, at::Dimname)	-	ATen/ops/flatten.h	RbTorchAI.flatten	-
 ea453259cc8683ee94d5	removed	1.4	at::rand	at::Tensor (at::IntArrayRef, ::std::optional<at::Generator>, ::std::optional<at::DimnameList>, at::TensorOptions)	-	ATen/ops/rand.h	RbTorchAI.rand	-
 ea46a63171d81e28e7b4	removed	1.4	at::Tensor::std	at::Tensor (at::DimnameList, bool, bool) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#std	-
+ea95831ee0de90afea69	removed	1.9	c10::cuda::CUDACachingAllocator::TraceEntry::TraceEntry	void (Action, c10::DeviceIndex, size_t, size_t, cudaStream_t, MempoolId_t, approx_time_t, std::shared_ptr<GatheredContext>, std::string)	-	c10/cuda/CUDACachingAllocator.h	RbTorchAI::C10::Cuda::CUDACachingAllocator::TraceEntry.new	native
 ec07618b3ab7e4b35bd0	removed	1.4	at::std_mean	::std::tuple<at::Tensor, at::Tensor> (const at::Tensor &, at::DimnameList, bool, bool)	-	ATen/ops/std_mean.h	RbTorchAI.std_mean	-
 ec177d04b3444ebaa064	changed	1.4	at::symint::sizes	c10::SymIntArrayRef (const TensorBase &)	c10::SymIntArrayRef (const TensorBase &)	ATen/core/TensorBase.h	RbTorchAI::Symint.sizes	native
+ec780a6da5b0e13ac747	changed	1.5	torch::autograd::set_history	void (const std::vector<Variable> &, const std::shared_ptr<Node> &)	void (const std::vector<Variable> &, const c10::intrusive_ptr<Node> &)	torch/csrc/autograd/functions/utils.h	RbTorchAI::Autograd.set_history	native
 ec8db8ee33cb344b4dcb	removed	1.4	at::Tensor::stride	int64_t (at::Dimname) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#stride	-
 ecabfe0a141041b2cb55	removed	1.4	at::Tensor::sort	::std::tuple<at::Tensor, at::Tensor> (::std::optional<bool>, at::Dimname, bool) const	-	ATen/core/TensorBody.h	RbTorchAI::Tensor#sort	-
 eccefdb85aad628d80b0	removed	1.6	torch::nn::UnflattenOptions::namedshape	auto (namedshape_t &&) -> decltype(*this)	-	torch/csrc/api/include/torch/nn/options/linear.h	RbTorchAI::Nn::UnflattenOptions#namedshape	native

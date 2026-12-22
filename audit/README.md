@@ -6,7 +6,7 @@ Inwentarz dotyczy Linux x86_64, CPU, C++17 i ABI C++11. Lista z indeksu Sphinx
 
 ## Jak czytać dane
 
-- [Inwentarz Clang AST](libtorch-2.8.0-cpu.tsv) zawiera nazwę kwalifikowaną,
+- [Inwentarz Clang AST](libtorch-2.15.0-cpu.tsv) (dla 2.8.0: [libtorch-2.8.0-cpu.tsv](libtorch-2.8.0-cpu.tsv)) zawiera nazwę kwalifikowaną,
   typ funkcji, nagłówek względem katalogu include, wiersz i kandydatów Ruby.
   Wiersze można filtrować po pliku, zakresie nazw lub przeciążeniu.
 - [Tabela nowych powiązań](bindings.tsv) łączy nazwy PyTorch z klasami,
@@ -67,7 +67,7 @@ export LIBTORCH=/opt/libtorch
 export LIBCLANG=/usr/lib/llvm-19/lib/libclang-19.so.1
 export CLANG_RESOURCE_DIR=/usr/lib/llvm-19/lib/clang/19
 python3 -m pip install clang==19.1.7
-python3 tools/audit_api.py > inventory.tmp && mv inventory.tmp audit/libtorch-2.8.0-cpu.tsv
+python3 tools/audit_api.py > inventory.tmp && mv inventory.tmp audit/libtorch-$(cat LIBTORCH_VERSION)-cpu.tsv
 python3 tools/frontend.py
 python3 tools/factories.py
 ruby tools/generate.rb
@@ -199,11 +199,11 @@ Nie potwierdzają dostępności urządzeń, linkowania ani zgodności wyników.
 * `stage` oznacza etap przeglądu w ROADMAP, `profiles` zawiera profile źródłowe.
   `elf-name` oznacza zgodność nazwy z wybranymi symbolami T/W Linux CPU
   (libtorch, libtorch_cpu, libc10), `sphinx-name` z indeksem dokumentacji.
-  [Różnice](sphinx-delta.tsv) obejmują 218 z 1134 nazw funkcji z
+  [Różnice](sphinx-delta.tsv) obejmują 182 z 1134 nazw funkcji (LibTorch 2.15.0; 218 dla 2.8.0) z
   [objects.inv](https://docs.pytorch.org/cppdocs/objects.inv) gałęzi main
   (SHA-256 661e9b45156558a90da2ec2f7dc0eb13e2869bcf8c3ee1158d8045b9c520b250).
   Dotyczy to m.in. stable, pisowni szablonów i nazw bez kwalifikatorów.
-  Lista main nie ustala zakresu wydania 2.8.
+  Lista main nie ustala zakresu wydania; docs.pytorch.org nie był osiągalny w 2.3, więc indeks się nie zmienił.
 * `ruby_candidate` pochodzi z wcześniejszych mapowań. `schema` podaje operator
   i przeciążenie dyspozytora. `evidence` łączy nazwę i wiersz nagłówka
   po @ z manifestem testu CPU. Nie jest wynikiem nowego testu. Znak -
@@ -221,7 +221,8 @@ LIBCLANG na bibliotekę LLVM 19 z odpowiadającym pakietem Python clang,
 a w razie potrzeby CLANG_RESOURCE_DIR na wynik clang -print-resource-dir.
 Skaner używa standardu C++ wymaganego przez LibTorch (`tools/libtorch.py`: C++17 do 2.9, C++20 od 2.10). Dodatkowe nagłówki profili distributed i cuda są w `PROFILES` w tools/scan_profile.py. Zmienne TORCH_PY, TORCH_CUDA i TORCH_XPU wskazują
 katalogi z include i lib, CUDA_INCLUDE i SYCL_INCLUDE katalogi nagłówków.
-Użyto koła CPU CPython 3.12, LibTorch cu126 i koła XPU z SYCL 2025.1.1.
+Dla 2.8.0 użyto koła CPU CPython 3.12, LibTorch cu126 i koła XPU z SYCL 2025.1.1; dla 2.15.0
+(etap 2.3) koła torch 2.15.0 z PyPI, nagłówków CUDA 13 z kół nvidia-* i SYCL z koła intel-sycl-rt.
 
 ```bash
 mkdir -p profiles
@@ -823,6 +824,7 @@ bez inwentarza Clang: 9 deklaracji bez `TORCH_API`/`TORCH_PYTHON_API`, nieobecny
 libtorch_python.so i libtorch_cpu.so 2.8.0, ma status internal i podstawę `not-exported`. Skrypt odtwarza
 [scope-summary.tsv](scope-summary.tsv) (18740 publicznych ID, etap 1.9: 1268) i [non-public.tsv](non-public.tsv)
 z uzasadnieniem dla każdego ID. tools/ext_api.py pomija te ID, [ext-open.tsv](ext-open.tsv) ma 14 ID XPU.
+W 2.3 (LibTorch 2.15.0) `THPStream_init` jest eksportowane, więc reguła obejmuje 8 deklaracji.
 
 `python3 -B tools/final_table.py` łączy scope.tsv, manifesty etapów i tabele weryfikacji w
 [api-2.0.tsv](api-2.0.tsv) (id, etap, profile, C++, typ, Ruby, wiązanie, dowód) oraz
@@ -934,7 +936,8 @@ Katalog audit/upgrade/STARA-NOWA:
 
 - `declarations.tsv`: `change` = added, removed, changed (ta sama nazwa kwalifikowana, inny USR,
   para wybrana według podobieństwa typów) albo moved (ten sam USR, inny nagłówek). Kolumny `ruby`
-  i `binding` pochodzą z [api-2.0.tsv](api-2.0.tsv) dla starego ID. Profile: cpu, runtime, distributed, python.
+  i `binding` pochodzą z [api-2.0.tsv](api-2.0.tsv) dla starego ID. Od 2.3 wszystkie profile: cpu, runtime,
+  distributed, python, cuda, xpu i windows (profile cuda, xpu i windows starej wersji odtworzone ze scope.tsv).
 - `operators.tsv`: schematy `schema_str` z ATen/ops/*_ops.h, klucz `operator.overload`.
 - `sources.tsv`: pliki LibTorch skopiowane do rozszerzenia ([lista](../tools/upstream_copies.tsv)),
   porównane między tagami. Diffy zostają w katalogu roboczym.
@@ -944,6 +947,7 @@ Katalog audit/upgrade/STARA-NOWA:
 - `methods.tsv`: metody Ruby usuniętych ID po przejściu na nową wersję
   (`ruby -I<build>/lib -Ilib tools/removed_methods.rb audit/removed-NOWA.tsv`): `defined`, `inherited`
   albo `missing` (brak wiązania).
+- `unscoped.tsv`: metody Ruby nadal związane, których żadna tabela ID w audit/ już nie wymienia (`rescope`).
 
 Po przejściu na nową wersję (etap 2.2 dla 2.15.0):
 
@@ -960,3 +964,23 @@ test/libtorch_changes.rb pomija w historycznych listach ROADMAP nazwy ze statuse
 
 Oba skany muszą pochodzić z tego samego libclang. Skan z LLVM 18 różni się od scope.tsv (LLVM 19)
 w 98 z 18068 ID CPU, dlatego porównujemy dwa świeże skany, a nie scope.tsv ze skanem nowej wersji.
+
+Odtworzenie zakresu dla nowej wersji (etap 2.3). Skany LLVM 19 wszystkich profili nowej wersji,
+cuda z nagłówkami CUDA z kół nvidia-* (`-isystem`), xpu z nagłówkami SYCL z koła intel-sycl-rt i pustym
+c10/xpu/impl/xpu_cmake_macros.h w osobnym katalogu `-isystem`. Profil windows bez maszyny Windows
+wyprowadza `libtorch_diff.py windows`; właściwy daje workflow api-inventory.yml (uruchamiany ręcznie).
+
+```bash
+S=scan/2.15.0   # cpu.tsv runtime.tsv distributed.tsv python.tsv cuda.tsv xpu.tsv
+python3 -B tools/libtorch_diff.py windows audit/scope.tsv $S/cpu.tsv > $S/windows.tsv
+python3 -B tools/libtorch_diff.py declarations scan/2.8.0 $S audit/upgrade/2.8.0-2.15.0
+python3 tools/audit_api.py > audit/libtorch-2.15.0-cpu.tsv
+python3 -B tools/api_scope.py $S audit/sphinx-names.txt "$LIBTORCH/lib" --upgrade audit/upgrade/2.8.0-2.15.0
+python3 -B tools/libtorch_diff.py rescope audit/upgrade/2.8.0-2.15.0
+```
+
+`api_scope.py --upgrade` przenosi z poprzedniego scope.tsv kandydata Ruby i dowód każdego ID bez zmian;
+ID `added` i `changed` zaczynają bez nich. ID wyprowadzone z kolidujących USR nie zależą już od numeru
+linii. `rescope` usuwa z tabel ID wiersze ID, których nowy zakres nie ma albo które otwiera, przepisuje typ,
+nagłówek i profile, a każde publiczne ID bez wiązania dopisuje do tabeli otwartej swojego etapu
+(rejestry c10-overloads.tsv i aten-overloads.tsv dostają status `unmapped`). Oba kroki są idempotentne.
