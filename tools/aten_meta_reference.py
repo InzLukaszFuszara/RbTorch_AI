@@ -29,16 +29,16 @@ struct Probe final : Base {
         outputs.at(i) = strides.empty() ? at::empty(sizes, options) : at::empty_strided(sizes, strides, options);
     }
     void set_output_strided(int64_t i, at::IntArrayRef sizes, at::IntArrayRef strides,
-                            at::TensorOptions options, at::DimnameList names) override {
+                            at::TensorOptions options) override {
         store(i, sizes, strides, options);
         if constexpr (std::is_base_of_v<at::TensorIteratorBase, Base>)
-            Base::set_output_raw_strided(i, sizes, strides, options, names);
+            Base::set_output_raw_strided(i, sizes, strides, options);
     }
     void set_output_raw_strided(int64_t i, at::IntArrayRef sizes, at::IntArrayRef strides,
-                                at::TensorOptions options, at::DimnameList names) override {
+                                at::TensorOptions options) override {
         store(i, sizes, strides, options);
         if constexpr (std::is_base_of_v<at::TensorIteratorBase, Base>)
-            Base::set_output_raw_strided(i, sizes, strides, options, names);
+            Base::set_output_raw_strided(i, sizes, strides, options);
     }
     const at::Tensor& maybe_get_output(int64_t i) override { return outputs.at(i); }
     std::vector<at::Tensor> defined() const {

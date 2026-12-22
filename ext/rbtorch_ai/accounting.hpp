@@ -127,11 +127,12 @@ template<class T> VALUE pair_result(bool overflow, T result) {
 
 VALUE arithmetic(int argc, VALUE* argv, VALUE) {
     bool add = rb_frame_this_func() == rb_intern("add_overflows");
-    rb_check_arity(argc, 2, add ? 2 : 3);
+    rb_check_arity(argc, 2, 3);
     return checked([&] {
         if (argc == 3 && boolean(argv[2])) {
             int64_t result = 0;
-            bool overflow = c10::mul_overflows(integer(argv[0]), integer(argv[1]), &result);
+            int64_t a = integer(argv[0]), b = integer(argv[1]);
+            bool overflow = add ? c10::add_overflows(a, b, &result) : c10::mul_overflows(a, b, &result);
             return pair_result(overflow, result);
         }
         uint64_t a = unsigned_word(argv[0]), b = unsigned_word(argv[1]), result = 0;

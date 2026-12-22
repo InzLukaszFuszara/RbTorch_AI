@@ -35,10 +35,17 @@ def rows(name):
         yield from csv.DictReader(stream, delimiter="\t")
 
 
+def resolved(text):
+    """Replace constant aliases of a test file (C = RbTorchAI::C10) by the last name of their path."""
+    for alias, path in re.findall(r"^\s*([A-Z]\w*) = ((?:[A-Z]\w*::)*[A-Z]\w*)$", text, re.M):
+        text = re.sub(rf"(?<!::)\b{alias}(?=[.\[]|::)", path.split("::")[-1], text)
+    return text
+
+
 def corpus():
     reference, tests = [], []
     for path in sorted((ROOT / "test").glob("*.rb")):
-        text = path.read_text(encoding="utf-8")
+        text = resolved(path.read_text(encoding="utf-8"))
         tests.append(text)
         if "REFERENCE" in text or path.name.endswith("_cases.rb"):
             reference.append(text)
@@ -49,8 +56,8 @@ def pattern(ruby):
     """Regular expression of a call of the Ruby path in test code."""
     if "#" in ruby:
         name = ruby.split("#", 1)[1]
-        # C.name and T.name are module functions (test aliases of RbTorchAI::C10 and RbTorchAI).
-        return re.compile(r"(?<!\bC)(?<!\bT)\." + re.escape(name) + r"(?![\w?!=])")
+        # C10.name and RbTorchAI.name are module functions.
+        return re.compile(r"(?<!\bC10)(?<!\bRbTorchAI)(?<!\bC)(?<!\bT)\." + re.escape(name) + r"(?![\w?!=])")
     owner, _, name = ruby.rpartition(".")
     short = owner.split("::")[-1]
     if name == "new":

@@ -1,5 +1,66 @@
 # Zmiany
 
+## 2.4.0
+
+Etap 2.4 planu [przejścia na LibTorch 2.15](ROADMAP.md#24--c10-i-aten). Wszystkie publiczne deklaracje c10
+(3639) i ATen/Tensor (8668) z LibTorch 2.15.0 mają metodę Ruby; tabele c10-open.tsv i aten-open.tsv są puste.
+
+### Dodane
+
+- 66 nowych schematów dyspozytora w `RbTorchAI`, `Tensor` i `Symint`, m.in. `hash_tensor`, `linalg_polar`,
+  `_philox_*`, `_upsample_lanczos2d_aa`, `_scaled_mm_v2`, `_scaled_addmm` oraz fabryki `*_like` z argumentem
+  `generator:`.
+- `RbTorchAI::Accelerator`: pamięć (`empty_cache`, `get_device_stats`, `get_memory_info`…), `get_default_generator`,
+  `get_device_capability` i `Accelerator::Graph`; `GraphImplInterface`, `create_graph_impl`, `has_graph_impl`.
+- `Context`: precyzja backendów (`float32_precision`), jądro cuDNN depthwise, FA3/FA4, Composable Kernel,
+  `get_level_zero`.
+- `Tensor#grad_dtype`, `#set_grad_dtype`, `#sym_is_contiguous`, `#is_contiguous_or_false`, `#typed_const_data_ptr`,
+  `#is_uniquely_owned`, `Generator#philox_state`, `RbTorchAI.set_printoption_sci_mode`.
+- `C10::CachingAllocator::AcceleratorAllocatorConfig` i `ConfigTokenizer` (ustawienia alokatora z hookiem Ruby),
+  `C10::DeviceAllocator`, `C10::CachingDeviceAllocator::TraceEntry` i `AnnotationEntry`, `C10::DeviceCapability`.
+- `C10::KernelToken`, `C10::SafeKernelFunction`, `OperatorHandle#get_computed_kernel_for_dispatch_key`,
+  `#lookup` i `#dispatch_key_extractor`.
+- `C10::FakeTensorMode` i metadane fake tensora w `C10::TensorImpl`; `StorageImpl#set_materializer` z blokiem,
+  który działa raz, przed pierwszym odczytem danych; `swap_data_ptr`.
+- `C10::ComplexBFloat16` i rzutowania `:bcomplex32`, `C10::HeaderOnlyArrayRef` (klasa nadrzędna `ArrayRef`),
+  `C10::ScopeExit`, `C10::DebugInfoKind`, `C10.safe_conv`, `C10.sym_equals`, `IValue.from_unsigned`,
+  `IValue.from_tuple`. Klasy błędów c10 są w `C10::Errors` jako wartości C++, nie jako wyjątki Ruby.
+- 13 metod niedostępnych od 2.2.0 wróciło z typami LibTorch 2.15 ([lista](#220)).
+
+### Zmienione
+
+- `Context#allow_fp16_reduction_cublas` i `#allow_bf16_reduction_cublas` zwracają symbol zamiast true lub false,
+  a ich settery mają drugi argument `allow_splitk`. `#check_sparse_tensor_invariants` może zwrócić nil,
+  `#allow_tf32_cudnn` przyjmuje operację.
+- `C10.add_overflows(a, b, true)` liczy na int64 ze znakiem (dotąd uint64), jak nowy szablon LibTorch.
+- `C10::Cuda::CUDACachingAllocator::TraceEntry` i `AnnotationEntry` to te same klasy co w
+  `C10::CachingDeviceAllocator`.
+
+### Ograniczenia
+
+- Grafy akceleratora i alokatory urządzeń sprawdzono na CPU tylko w zakresie zgłaszanego błędu.
+- Z 191 deklaracji porównanych z programem C++ 47 ma zgodny tylko komunikat błędu: 37 nie ma jądra CPU,
+  a 10 wymaga danych, których program porównawczy nie tworzy.
+- `KernelFunction#boxed_kernel_functor` zna wyłącznie funktory jąder zarejestrowanych z Ruby.
+- Blok `set_materializer` zostaje w pamięci do uruchomienia lub `clear_materializer`, także gdy magazyn zniknie.
+- Wariant `--enable-cuda` nie kompiluje się jeszcze z LibTorch 2.15 (zmienione API alokatora CUDA): etap 2.6.
+
+### Poprawki audytu z 2.3.0
+
+- Kolumna `schema` w audit/scope.tsv 2.3.0 była pusta poza 10 wierszami, więc test „każde przeciążenie
+  dyspozytora ma wynik” niczego nie sprawdzał. Kolumna ma znów 6866 schematów, a test działa na pełnych danych.
+- ID tylko CUDA w removed-2.15.0.tsv jest 35 (19 usuniętych, 16 zmienionych), nie 25.
+- Programy referencyjne ATen (ops, meta, simple, types, verify) używały usuniętych nazwanych wymiarów albo
+  brakowało im importu i nie działały z 2.15; są poprawione i uruchomione.
+
+### Narzędzia
+
+- `libtorch_diff.py rebind`: ID `changed`, których metoda Ruby nadal działa, dostają nowe ID bez zmian w kodzie
+  (100 ze 139 w tym etapie).
+- `aten_verify.py --missing` porównuje z C++ tylko ID bez wyniku i zachowuje pozostałe wiersze;
+  audit/aten-samples-added.json trzyma ręczne dane dla nowych operatorów.
+- tools/c10_additions.py: tabela i RDoc deklaracji c10 z aktualizacji LibTorch.
+
 ## 2.3.0
 
 Etap 2.3 planu [przejścia na LibTorch 2.15](ROADMAP.md#23--zakres-publicznego-api-215). Kod rozszerzenia
@@ -12,7 +73,7 @@ i interfejs Ruby się nie zmieniają; zmienia się zakres audytu.
   `THPStream_init` (od 2.15 eksportowane) są w tabelach otwartych etapów (c10-open.tsv, aten-open.tsv,
   autograd-open.tsv, jit-open.tsv, ext-open.tsv) i wracają w etapach 2.4–2.6.
 - Pomiar różnic obejmuje wszystkie profile (cuda, xpu i windows też): 898 dodanych, 145 zmienionych,
-  704 usunięte ID. [removed-2.15.0.tsv](audit/removed-2.15.0.tsv) ma teraz także 25 ID tylko CUDA; ich metody
+  704 usunięte ID. [removed-2.15.0.tsv](audit/removed-2.15.0.tsv) ma teraz także 35 ID tylko CUDA; ich metody
   w wariancie `--enable-cuda` sprawdzi etap 2.6.
 - Profil windows 2.15.0 jest wyprowadzony z profilu cpu (`tools/libtorch_diff.py windows`) do czasu
   uruchomienia workflow api-inventory.yml na Windows.

@@ -13,7 +13,6 @@ module AtenSimpleCases
     'are_expandable_false' => -> { T.are_expandable([2], [3]) },
     'is_expandable_to' => -> { T.is_expandable_to([3], [2, 3]) },
     'geometry_is_contiguous' => -> { T.geometry_is_contiguous([2, 3], [1, 2]) },
-    'maybe_wrap_dim' => -> { T.maybe_wrap_dim(-1, [X.call]) },
     'numel' => -> { T.numel(X.call) },
     'is_complex' => -> { T.is_complex(X.call) },
     'is_signed' => -> { T.is_signed(X.call) },
@@ -49,7 +48,6 @@ module AtenSimpleCases
     'has_lapack_static' => -> { T::Context.has_lapack },
     'version_after_add' => -> { X.call.tap { |x| x.add_(1) }._version },
     'to_string' => -> { X.call.to_string },
-    'saved_hooks_enabled' => -> { T::SavedTensorDefaultHooks.is_enabled },
-    'names_mode' => -> { T::NamesMode.is_enabled }
+    'saved_hooks_enabled' => -> { T::SavedTensorDefaultHooks.is_enabled }
   }.freeze
 end

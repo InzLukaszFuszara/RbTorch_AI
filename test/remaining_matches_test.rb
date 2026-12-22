@@ -8,7 +8,7 @@ require_relative 'c10_profile'
 class RemainingMatchesTest < Minitest::Test
   def test_disjoint_ids
     ids = rows('remaining').map(&:first)
-    assert_equal 337, ids.size
+    assert_equal 348, ids.size
     assert_equal ids, ids.uniq
     assert_empty ids & (rows('matches') + rows('more')).map(&:first)
   end
@@ -16,7 +16,7 @@ class RemainingMatchesTest < Minitest::Test
   def test_final_inventory
     inventory = index_by_id
     assert_equal 3639, inventory.size
-    assert(inventory.except(*open_ids).values.none? { |record| record[2] == '-' })
+    assert(inventory.values.none? { |record| record[2] == '-' })
     rows('remaining').each do |row|
       assert_equal row[1, 4], inventory.fetch(row.first)
     end
@@ -35,19 +35,20 @@ class RemainingMatchesTest < Minitest::Test
     end
   end
 
-  # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 (audit/c10-open.tsv) czekają na etap 2.4.
-  def test_open_ids_are_unmapped
-    assert_equal open_ids.sort, index_by_id.select { |_, record| record.last == 'unmapped' }.keys.sort
+  # 2.4: ID z LibTorch 2.15 mają ścieżki z tools/c10_additions.py.
+  def test_no_open_ids # rubocop:disable Metrics/AbcSize
+    assert_empty rows('open')
+    assert_equal ['candidate'], index_by_id.values.map(&:last).uniq
+    rows('implemented-5').each do |id, cpp, type, ruby|
+      assert_equal [cpp, type], index_by_id.fetch(id).first(2)
+      assert_includes index_by_id.fetch(id)[2].split(' | '), ruby
+    end
   end
 
   private
 
-  def open_ids
-    rows('open').map(&:first)
-  end
-
   def index_by_id
-    rows('overloads').to_h { |row| [row.first, row.values_at(1, 2, 4, 5)] }
+    @index_by_id ||= rows('overloads').to_h { |row| [row.first, row.values_at(1, 2, 4, 5)] }
   end
 
   def rows(name)

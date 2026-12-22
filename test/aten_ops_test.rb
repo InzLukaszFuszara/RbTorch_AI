@@ -4,13 +4,14 @@ require 'minitest/autorun'
 require 'rbtorch_ai'
 require 'set'
 
-# Manifest trzech partii 1.4 z wywołaniami ATen przez dyspozytor.
+# Manifest partii 1.4 i 2.4 z wywołaniami ATen przez dyspozytor.
 class AtenOpsTest < Minitest::Test
-  BATCHES = { 'aten-implemented' => 492, 'aten-implemented-2' => 499, 'aten-implemented-3' => 551 }.freeze
+  BATCHES = { 'aten-implemented' => 500, 'aten-implemented-2' => 500, 'aten-implemented-3' => 552,
+              'aten-implemented-10' => 172 }.freeze
 
   def test_batches_are_disjoint
     ids = BATCHES.keys.flat_map { |name| rows(name).map(&:first) }
-    assert_equal 1542, ids.size
+    assert_equal 1724, ids.size
     assert_equal ids.size, ids.uniq.size
     BATCHES.each { |name, count| assert_equal count, rows(name).size, name }
   end

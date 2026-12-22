@@ -930,3 +930,9 @@ facdd413aa512441252f	c10::unpackSymInt	remove_symint<std::optional<c10::SymInt>>
 a37082bec558af08ef9f	c10::util::get_type_index	type_index ()	RbTorchAI::C10.get_type_index	candidate	native	int64, double, bool, tensor
 f24afc294d2bd3ecffe7	c10::util::get_type_index	type_index ()	RbTorchAI::C10.get_type_index	candidate	native	int64, double, bool, tensor
 4cd7be02b41a85a90d1f	c10::util::type_index::type_index	void (uint64_t)	RbTorchAI::C10::TypeIndex.new	candidate	native	LibTorch CPU
+5e31477df318a1cd3add	c10::getDtypeNames	std::pair<std::string_view, std::string_view> (c10::ScalarType)	RbTorchAI::C10.get_dtype_names	candidate	native	functions.cpp
+97366800686eeb938dd2	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, std::string)	RbTorchAI::C10::AcceleratorError.new	candidate	native	location [function,file,line]; nil caller
+22b3dee08cae8c4527be	c10::DebugInfoGuard::DebugInfoGuard	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::DebugInfoGuard.new	candidate	adapter	test_info / test_info_2
+897d3dadee305c855150	c10::ExtraMeta::ExtraMeta	void (std::unique_ptr<c10::SymbolicShapeMeta>, intrusive_ptr<c10::BackendMeta>, std::optional<std::string>, std::optional<std::string>)	RbTorchAI::C10::ExtraMeta.new	candidate	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+b8b3eec322d2b3b923b9	c10::generic_to	std::tuple<Args...> (const IValue &, _fake_type<std::tuple<Args...>>)	RbTorchAI::C10.generic_to	candidate	adapter	Ruby containers; explicit target type
+a8c74abd5deaf9b7c499	c10::overflows	std::enable_if_t<torch::headeronly::is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	candidate	native	conversions.cpp

@@ -211,9 +211,19 @@ module RbTorchAI
   #   at::CPU: DeprecatedTypeProperties &(ScalarType)
 
   ##
+  # :singleton-method: create_graph_impl
+  #
+  #   at::create_graph_impl: std::unique_ptr<GraphImplInterface> (const c10::DeviceType, const GraphImplArgs &)
+
+  ##
   # :singleton-method: cuda
   #
   #   at::CUDA: DeprecatedTypeProperties &(ScalarType)
+
+  ##
+  # :singleton-method: cudnn_depthwise2str
+  #
+  #   at::cudnn_depthwise2str: std::string (CuDNNDepthwiseKernel)
 
   ##
   # :singleton-method: device_of
@@ -377,9 +387,19 @@ module RbTorchAI
   #   at::hasCUDA: bool ()
 
   ##
+  # :singleton-method: has_eigen_sparse
+  #
+  #   at::hasEigenSparse: bool ()
+
+  ##
   # :singleton-method: has_global_callbacks
   #
   #   at::hasGlobalCallbacks: bool ()
+
+  ##
+  # :singleton-method: has_graph_impl
+  #
+  #   at::has_graph_impl: bool (const c10::DeviceType)
 
   ##
   # :singleton-method: has_hip
@@ -600,6 +620,11 @@ module RbTorchAI
   #   at::numel: int64_t (const Tensor &)
 
   ##
+  # :singleton-method: precision2str
+  #
+  #   at::precision2str: std::string (Float32Precision)
+
+  ##
   # :singleton-method: print
   #
   #   at::print: void (const Tensor &, int64_t)
@@ -630,6 +655,11 @@ module RbTorchAI
   #   at::set_num_threads: void (int)
 
   ##
+  # :singleton-method: set_printoption_sci_mode
+  #
+  #   at::set_printoption_sci_mode: void (bool)
+
+  ##
   # :singleton-method: set_record_function_seed_for_testing
   #
   #   at::set_record_function_seed_for_testing: void (uint32_t)
@@ -653,6 +683,26 @@ module RbTorchAI
   # :singleton-method: storage_copy
   #
   #   at::storage_copy: void (c10::Storage &, const c10::Storage &, bool)
+
+  ##
+  # :singleton-method: str2backend
+  #
+  #   at::str2backend: Float32Backend (const std::string &)
+
+  ##
+  # :singleton-method: str2cudnn_depthwise
+  #
+  #   at::str2cudnn_depthwise: CuDNNDepthwiseKernel (const std::string &)
+
+  ##
+  # :singleton-method: str2op
+  #
+  #   at::str2op: Float32Op (const std::string &)
+
+  ##
+  # :singleton-method: str2precision
+  #
+  #   at::str2precision: Float32Precision (const std::string &)
 
   ##
   # :singleton-method: sum_to
@@ -747,6 +797,16 @@ module RbTorchAI
     #   at::accelerator::deviceCount: c10::DeviceIndex ()
 
     ##
+    # :singleton-method: empty_cache
+    #
+    #   at::accelerator::emptyCache: void ()
+
+    ##
+    # :singleton-method: empty_host_cache
+    #
+    #   at::accelerator::emptyHostCache: void ()
+
+    ##
     # :singleton-method: exchange_device
     #
     #   at::accelerator::exchangeDevice: c10::DeviceIndex (c10::DeviceIndex)
@@ -762,9 +822,29 @@ module RbTorchAI
     #   at::accelerator::getCurrentStream: c10::Stream (c10::DeviceIndex)
 
     ##
+    # :singleton-method: get_default_generator
+    #
+    #   at::accelerator::getDefaultGenerator: const at::Generator &(c10::DeviceIndex)
+
+    ##
+    # :singleton-method: get_device_capability
+    #
+    #   at::accelerator::getDeviceCapability: c10::DeviceCapability (c10::DeviceIndex)
+
+    ##
     # :singleton-method: get_device_index
     #
     #   at::accelerator::getDeviceIndex: c10::DeviceIndex ()
+
+    ##
+    # :singleton-method: get_device_stats
+    #
+    #   at::accelerator::getDeviceStats: at::CachingDeviceAllocator::DeviceStats (c10::DeviceIndex)
+
+    ##
+    # :singleton-method: get_memory_info
+    #
+    #   at::accelerator::getMemoryInfo: std::pair<size_t, size_t> (c10::DeviceIndex)
 
     ##
     # :singleton-method: is_accelerator
@@ -775,6 +855,16 @@ module RbTorchAI
     # :singleton-method: maybe_exchange_device
     #
     #   at::accelerator::maybeExchangeDevice: c10::DeviceIndex (c10::DeviceIndex)
+
+    ##
+    # :singleton-method: reset_accumulated_stats
+    #
+    #   at::accelerator::resetAccumulatedStats: void (c10::DeviceIndex)
+
+    ##
+    # :singleton-method: reset_peak_stats
+    #
+    #   at::accelerator::resetPeakStats: void (c10::DeviceIndex)
 
     ##
     # :singleton-method: set_current_stream
@@ -790,6 +880,61 @@ module RbTorchAI
     # :singleton-method: synchronize_device
     #
     #   at::accelerator::synchronizeDevice: void (c10::DeviceIndex)
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody modułu).
+  module Accelerator
+    class Graph
+      ##
+      # :singleton-method: new
+      #
+      #   at::accelerator::Graph::Graph: void (bool)
+    end
+  end
+
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  module Accelerator
+    class Graph
+      ##
+      # :method: capture_begin
+      #
+      #   at::accelerator::Graph::capture_begin: void (MempoolId_t, GraphCaptureMode)
+
+      ##
+      # :method: capture_end
+      #
+      #   at::accelerator::Graph::capture_end: void ()
+
+      ##
+      # :method: debug_dump
+      #
+      #   at::accelerator::Graph::debug_dump: void (const std::string &)
+
+      ##
+      # :method: enable_debug_mode
+      #
+      #   at::accelerator::Graph::enable_debug_mode: void ()
+
+      ##
+      # :method: instantiate
+      #
+      #   at::accelerator::Graph::instantiate: void ()
+
+      ##
+      # :method: pool
+      #
+      #   at::accelerator::Graph::pool: MempoolId_t () const
+
+      ##
+      # :method: replay
+      #
+      #   at::accelerator::Graph::replay: void ()
+
+      ##
+      # :method: reset
+      #
+      #   at::accelerator::Graph::reset: void ()
+    end
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
@@ -958,6 +1103,26 @@ module RbTorchAI
     #   at::Context::alertNotDeterministic: void (const std::string_view &)
 
     ##
+    # :singleton-method: ck_gemm_supported
+    #
+    #   at::Context::ckGemmSupported: bool ()
+
+    ##
+    # :singleton-method: ck_sdpa_supported
+    #
+    #   at::Context::ckSDPASupported: bool ()
+
+    ##
+    # :singleton-method: has_ckgemm
+    #
+    #   at::Context::hasCKGEMM: bool ()
+
+    ##
+    # :singleton-method: has_cksdpa
+    #
+    #   at::Context::hasCKSDPA: bool ()
+
+    ##
     # :singleton-method: has_cublas_lt
     #
     #   at::Context::hasCuBLASLt: bool ()
@@ -981,6 +1146,11 @@ module RbTorchAI
     # :singleton-method: has_cusolver
     #
     #   at::Context::hasCuSOLVER: bool ()
+
+    ##
+    # :singleton-method: has_eigen_sparse
+    #
+    #   at::Context::hasEigenSparse: bool ()
 
     ##
     # :singleton-method: has_hip
@@ -1086,6 +1256,16 @@ module RbTorchAI
     # :singleton-method: version_cudnn
     #
     #   at::Context::versionCuDNN: long ()
+
+    ##
+    # :singleton-method: version_cudnn_frontend
+    #
+    #   at::Context::versionCuDNNFrontend: long ()
+
+    ##
+    # :singleton-method: version_runtime_cudnn
+    #
+    #   at::Context::versionRuntimeCuDNN: long ()
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody instancji).
@@ -1099,6 +1279,11 @@ module RbTorchAI
     # :method: _sm_carveout_experimental
     #
     #   at::Context::_SMCarveout_EXPERIMENTAL: std::optional<int32_t> () const
+
+    ##
+    # :method: allow_bf16_reduction_cublas
+    #
+    #   at::Context::allowBF16ReductionCuBLAS: CuBLASReductionOption () const
 
     ##
     # :method: allow_fp16_accumulation_cublas
@@ -1116,9 +1301,24 @@ module RbTorchAI
     #   at::Context::allowFP16ReductionCPU: bool () const
 
     ##
+    # :method: allow_fp16_reduction_cublas
+    #
+    #   at::Context::allowFP16ReductionCuBLAS: CuBLASReductionOption () const
+
+    ##
+    # :method: allow_native_aot
+    #
+    #   at::Context::allowNativeAot: bool () const
+
+    ##
     # :method: allow_tf32_cublas
     #
     #   at::Context::allowTF32CuBLAS: bool () const
+
+    ##
+    # :method: allow_tf32_cudnn
+    #
+    #   at::Context::allowTF32CuDNN: bool (std::optional<Float32Op>) const
 
     ##
     # :method: allow_tf32_onednn
@@ -1141,9 +1341,24 @@ module RbTorchAI
     #   at::Context::benchmarkLimitCuDNN: int () const
 
     ##
+    # :method: blas_default_backend
+    #
+    #   at::Context::blasDefaultBackend: at::BlasBackend ()
+
+    ##
     # :method: blas_preferred_backend
     #
     #   at::Context::blasPreferredBackend: at::BlasBackend ()
+
+    ##
+    # :method: check_sparse_tensor_invariants
+    #
+    #   at::Context::checkSparseTensorInvariants: std::optional<bool> (bool) const
+
+    ##
+    # :method: cudnn_depthwise_kernel
+    #
+    #   at::Context::cudnnDepthwiseKernel: CuDNNDepthwiseKernel () const
 
     ##
     # :method: default_generator
@@ -1181,6 +1396,11 @@ module RbTorchAI
     #   at::Context::float32MatmulPrecision: Float32MatmulPrecision () const
 
     ##
+    # :method: float32_precision
+    #
+    #   at::Context::float32Precision: Float32Precision (Float32Backend, Float32Op) const
+
+    ##
     # :method: get_device_from_ptr
     #
     #   at::Context::getDeviceFromPtr: Device (void *, c10::DeviceType)
@@ -1189,6 +1409,16 @@ module RbTorchAI
     # :method: get_pinned_memory_allocator
     #
     #   at::Context::getPinnedMemoryAllocator: Allocator *(std::optional<c10::DeviceType>)
+
+    ##
+    # :method: get_rocm_fa_preferred_backend
+    #
+    #   at::Context::getROCmFAPreferredBackend: at::ROCmFABackend ()
+
+    ##
+    # :method: immediate_miopen
+    #
+    #   at::Context::immediateMiopen: bool () const
 
     ##
     # :method: is_default_mobile_cpu_allocator_set
@@ -1236,6 +1466,21 @@ module RbTorchAI
     #   at::Context::linalgPreferredBackend: at::LinalgBackend () const
 
     ##
+    # :method: mask_unconditional_native_aot
+    #
+    #   at::Context::maskUnconditionalNativeAot: bool () const
+
+    ##
+    # :method: override_stale_capture_stream
+    #
+    #   at::Context::overrideStaleCaptureStream: bool () const
+
+    ##
+    # :method: prefer_cublaslt_grouped_gemm
+    #
+    #   at::Context::preferCublasltGroupedGemm: bool () const
+
+    ##
     # :method: q_engine
     #
     #   at::Context::qEngine: at::QEngine () const
@@ -1246,9 +1491,19 @@ module RbTorchAI
     #   at::Context::releaseWeightsWhenPrepacking: bool () const
 
     ##
+    # :method: rocm_allow_group_gemm_ck
+    #
+    #   at::Context::rocmAllowGroupGemmCk: bool () const
+
+    ##
     # :method: s_dp_priority_order
     #
     #   at::Context::sDPPriorityOrder: std::array<at::SDPBackend, at::num_sdp_backends> ()
+
+    ##
+    # :method: set_allow_bf16_reduction_cublas
+    #
+    #   at::Context::setAllowBF16ReductionCuBLAS: void (bool, bool)
 
     ##
     # :method: set_allow_fp16_accumulation_cublas
@@ -1264,6 +1519,16 @@ module RbTorchAI
     # :method: set_allow_fp16_reduction_cpu
     #
     #   at::Context::setAllowFP16ReductionCPU: void (bool)
+
+    ##
+    # :method: set_allow_fp16_reduction_cublas
+    #
+    #   at::Context::setAllowFP16ReductionCuBLAS: void (bool, bool)
+
+    ##
+    # :method: set_allow_native_aot
+    #
+    #   at::Context::setAllowNativeAot: void (bool)
 
     ##
     # :method: set_allow_tf32_cublas
@@ -1294,6 +1559,16 @@ module RbTorchAI
     # :method: set_blas_preferred_backend
     #
     #   at::Context::setBlasPreferredBackend: void (at::BlasBackend)
+
+    ##
+    # :method: set_check_sparse_tensor_invariants
+    #
+    #   at::Context::setCheckSparseTensorInvariants: void (std::optional<bool>)
+
+    ##
+    # :method: set_cudnn_depthwise_kernel
+    #
+    #   at::Context::setCuDNNDepthwiseKernel: void (CuDNNDepthwiseKernel)
 
     ##
     # :method: set_default_mobile_cpu_allocator
@@ -1331,9 +1606,34 @@ module RbTorchAI
     #   at::Context::setFloat32MatmulPrecision: void (const std::string &)
 
     ##
+    # :method: set_float32_precision
+    #
+    #   at::Context::setFloat32Precision: void (Float32Backend, Float32Op, Float32Precision)
+
+    ##
+    # :method: set_immediate_miopen
+    #
+    #   at::Context::setImmediateMiopen: void (bool)
+
+    ##
     # :method: set_linalg_preferred_backend
     #
     #   at::Context::setLinalgPreferredBackend: void (at::LinalgBackend)
+
+    ##
+    # :method: set_mask_unconditional_native_aot
+    #
+    #   at::Context::setMaskUnconditionalNativeAot: void (bool)
+
+    ##
+    # :method: set_override_stale_capture_stream
+    #
+    #   at::Context::setOverrideStaleCaptureStream: void (bool)
+
+    ##
+    # :method: set_prefer_cublaslt_grouped_gemm
+    #
+    #   at::Context::setPreferCublasltGroupedGemm: void (bool)
 
     ##
     # :method: set_q_engine
@@ -1359,6 +1659,16 @@ module RbTorchAI
     # :method: set_sdp_use_cudnn
     #
     #   at::Context::setSDPUseCuDNN: void (bool)
+
+    ##
+    # :method: set_sdp_use_fa3
+    #
+    #   at::Context::setSDPUseFA3: void (bool)
+
+    ##
+    # :method: set_sdp_use_fa4
+    #
+    #   at::Context::setSDPUseFA4: void (bool)
 
     ##
     # :method: set_sdp_use_flash
@@ -1396,6 +1706,11 @@ module RbTorchAI
     #   at::Context::setUserEnabledNNPACK: void (bool)
 
     ##
+    # :method: set_warn_on_accumulate_grad_stream_mismatch
+    #
+    #   at::Context::setWarnOnAccumulateGradStreamMismatch: void (bool)
+
+    ##
     # :method: unset_default_mobile_cpu_allocator
     #
     #   at::Context::unsetDefaultMobileCPUAllocator: void ()
@@ -1409,6 +1724,16 @@ module RbTorchAI
     # :method: user_enabled_cudnn_sdp
     #
     #   at::Context::userEnabledCuDNNSDP: bool () const
+
+    ##
+    # :method: user_enabled_fa3_sdp
+    #
+    #   at::Context::userEnabledFA3SDP: bool () const
+
+    ##
+    # :method: user_enabled_fa4_sdp
+    #
+    #   at::Context::userEnabledFA4SDP: bool () const
 
     ##
     # :method: user_enabled_flash_sdp
@@ -1439,6 +1764,11 @@ module RbTorchAI
     # :method: user_enabled_overrideable_sdp
     #
     #   at::Context::userEnabledOverrideableSDP: bool () const
+
+    ##
+    # :method: warn_on_accumulate_grad_stream_mismatch
+    #
+    #   at::Context::warnOnAccumulateGradStreamMismatch: bool () const
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
@@ -1615,6 +1945,11 @@ module RbTorchAI
     #   at::Generator::getIntrusivePtr: const c10::intrusive_ptr<c10::GeneratorImpl> &() const
 
     ##
+    # :method: philox_state
+    #
+    #   at::Generator::philox_state: std::tuple<at::Tensor, at::Tensor, at::Tensor> (uint64_t)
+
+    ##
     # :method: unsafe_get_generator_impl
     #
     #   at::Generator::unsafeGetGeneratorImpl: c10::GeneratorImpl *() const
@@ -1625,12 +1960,72 @@ module RbTorchAI
     #   at::Generator::unsafeReleaseGeneratorImpl: c10::GeneratorImpl *()
   end
 
+  # Deklaracje ATen bez schematu dyspozytora (metody instancji).
+  class GraphImplInterface
+    ##
+    # :method: capture_begin
+    #
+    #   at::GraphImplInterface::capture_begin: void (MempoolId_t, GraphCaptureMode)
+
+    ##
+    # :method: capture_end
+    #
+    #   at::GraphImplInterface::capture_end: void ()
+
+    ##
+    # :method: debug_dump
+    #
+    #   at::GraphImplInterface::debug_dump: void (const std::string &)
+
+    ##
+    # :method: enable_debug_mode
+    #
+    #   at::GraphImplInterface::enable_debug_mode: void ()
+
+    ##
+    # :method: instantiate
+    #
+    #   at::GraphImplInterface::instantiate: void ()
+
+    ##
+    # :method: pool
+    #
+    #   at::GraphImplInterface::pool: MempoolId_t () const
+
+    ##
+    # :method: replay
+    #
+    #   at::GraphImplInterface::replay: void ()
+
+    ##
+    # :method: reset
+    #
+    #   at::GraphImplInterface::reset: void ()
+  end
+
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
   module Indexing
     ##
+    # :singleton-method: as_tensor
+    #
+    #   at::indexing::asTensor: Tensor (const Scalar &, const Tensor &)
+    #   at::indexing::asTensor: Tensor (const Tensor &, const Tensor &)
+
+    ##
     # :singleton-method: copy_to
     #
+    #   at::indexing::copy_to: void (const Tensor &, const Scalar &)
     #   at::indexing::copy_to: void (const Tensor &, const Tensor &)
+
+    ##
+    # :singleton-method: dispatch_index
+    #
+    #   at::indexing::dispatch_index: Tensor (const Tensor &, std::vector<Tensor>)
+
+    ##
+    # :singleton-method: dispatch_index_put_
+    #
+    #   at::indexing::dispatch_index_put_: Tensor (Tensor &, std::vector<Tensor>, const Tensor &)
 
     ##
     # :singleton-method: get_item
@@ -1646,6 +2041,16 @@ module RbTorchAI
     # :singleton-method: slice_prefix1s_size
     #
     #   at::indexing::slicePrefix1sSize: SymIntArrayRef (const SymIntArrayRef &)
+
+    ##
+    # :singleton-method: try_dispatch_index_fill_
+    #
+    #   at::indexing::try_dispatch_index_fill_: bool (Tensor &, const std::vector<Tensor> &, const Scalar &)
+
+    ##
+    # :singleton-method: try_dispatch_masked_fill_
+    #
+    #   at::indexing::try_dispatch_masked_fill_: bool (Tensor &, std::vector<Tensor>, const Scalar &)
   end
 
   # Deklaracje ATen bez schematu dyspozytora (metody modułu).
@@ -1842,6 +2247,11 @@ module RbTorchAI
     # :singleton-method: new
     #
     #   at::NoTF32Guard::NoTF32Guard: void ()
+
+    ##
+    # :singleton-method: should_disable_fp32_reduced_precision
+    #
+    #   at::NoTF32Guard::should_disable_fp32_reduced_precision: bool ()
 
     ##
     # :singleton-method: should_disable_tf32
@@ -2348,9 +2758,29 @@ module RbTorchAI
     #   at::TensorBase::expect_contiguous: c10::MaybeOwned<TensorBase> (MemoryFormat) const &
 
     ##
+    # :method: grad_dtype
+    #
+    #   at::TensorBase::grad_dtype: std::optional<ScalarType> () const
+
+    ##
     # :method: hip
     #
     #   at::Tensor::hip: Tensor () const
+
+    ##
+    # :method: is_contiguous_or_false
+    #
+    #   at::TensorBase::is_contiguous_or_false: bool (at::MemoryFormat) const
+
+    ##
+    # :method: is_fake
+    #
+    #   at::TensorBase::is_fake: bool () const
+
+    ##
+    # :method: is_uniquely_owned
+    #
+    #   at::TensorBase::is_uniquely_owned: bool () const noexcept
 
     ##
     # :method: key_set
@@ -2403,6 +2833,11 @@ module RbTorchAI
     #   at::TensorBase::set_data: void (const TensorBase &) const
 
     ##
+    # :method: set_grad_dtype
+    #
+    #   at::TensorBase::set_grad_dtype: void (const std::optional<ScalarType> &) const
+
+    ##
     # :method: share_memory_
     #
     #   at::TensorBase::share_memory_: void ()
@@ -2411,6 +2846,11 @@ module RbTorchAI
     # :method: suggest_memory_format
     #
     #   at::TensorBase::suggest_memory_format: at::MemoryFormat (bool) const
+
+    ##
+    # :method: sym_is_contiguous
+    #
+    #   at::TensorBase::sym_is_contiguous: c10::SymBool (at::MemoryFormat) const
 
     ##
     # :method: to_backend
@@ -2877,6 +3317,11 @@ module RbTorchAI
     #   at::TensorIteratorBase::is_trivial_1d: bool () const
 
     ##
+    # :method: maybe_common_dtype
+    #
+    #   at::TensorIteratorBase::maybe_common_dtype: std::optional<ScalarType> () const
+
+    ##
     # :method: maybe_get_output
     #
     #   at::TensorIterator::maybe_get_output: const Tensor &(int64_t)
@@ -2946,6 +3391,12 @@ module RbTorchAI
     # :method: select_all_keeping_dim
     #
     #   at::TensorIteratorBase::select_all_keeping_dim: void (int, IntArrayRef)
+
+    ##
+    # :method: set_output_raw_strided
+    #
+    #   at::TensorIterator::set_output_raw_strided: void (int64_t, IntArrayRef, IntArrayRef, TensorOptions)
+    #   at::TensorIteratorBase::set_output_raw_strided: void (int64_t, IntArrayRef, IntArrayRef, TensorOptions)
 
     ##
     # :method: shape
@@ -3164,6 +3615,11 @@ module RbTorchAI
 
   # Deklaracje ATen bez schematu dyspozytora (metody instancji).
   class ThreadLocalState
+    ##
+    # :method: get_grad_mode
+    #
+    #   at::ThreadLocalState::get_grad_mode: bool () const
+
     ##
     # :method: set_grad_mode
     #

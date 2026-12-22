@@ -115,6 +115,30 @@ module RbTorchAI
       #   _log_softmax_backward_data(Tensor grad_output, Tensor output, int dim, ScalarType input_dtype) -> Tensor
     end
 
+    # at::meta::structured__scaled_addmm.
+    class StructuredScaledAddmm < Structured
+      ##
+      # :method: meta
+      #
+      #   _scaled_addmm(Tensor self, Tensor mat1, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, int[] contraction_dim=[], *, Scalar beta=1, Scalar alpha=1, bool use_fast_accum=False) -> Tensor
+    end
+
+    # at::meta::structured__scaled_grouped_mm_v2.
+    class StructuredScaledGroupedMmV2 < Structured
+      ##
+      # :method: meta
+      #
+      #   _scaled_grouped_mm_v2(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? offs=None, Tensor? bias=None, ScalarType? out_dtype=None, int[] contraction_dim=[], bool use_fast_accum=False) -> Tensor
+    end
+
+    # at::meta::structured__scaled_mm_v2.
+    class StructuredScaledMmV2 < Structured
+      ##
+      # :method: meta
+      #
+      #   _scaled_mm_v2(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? bias, ScalarType? out_dtype, int[] contraction_dim=[], bool use_fast_accum=False) -> Tensor
+    end
+
     # at::meta::structured__softmax.
     class StructuredSoftmax < Structured
       ##
@@ -161,6 +185,22 @@ module RbTorchAI
       # :method: meta
       #
       #   _upsample_bilinear2d_aa_backward(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+    end
+
+    # at::meta::structured__upsample_lanczos2d_aa.
+    class StructuredUpsampleLanczos2dAa < Structured
+      ##
+      # :method: meta
+      #
+      #   _upsample_lanczos2d_aa(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+    end
+
+    # at::meta::structured__upsample_lanczos2d_aa_backward.
+    class StructuredUpsampleLanczos2dAaBackward < Structured
+      ##
+      # :method: meta
+      #
+      #   _upsample_lanczos2d_aa_backward(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
     end
 
     # at::meta::structured__upsample_nearest_exact1d.
@@ -914,6 +954,14 @@ module RbTorchAI
       #   hardsigmoid_backward(Tensor grad_output, Tensor self) -> Tensor
     end
 
+    # at::meta::structured_hash_tensor.
+    class StructuredHashTensor < Structured
+      ##
+      # :method: meta
+      #
+      #   hash_tensor(Tensor self, int[1] dim=[], *, bool keepdim=False, int mode=0) -> Tensor
+    end
+
     # at::meta::structured_heaviside.
     class StructuredHeaviside < Structured
       ##
@@ -1172,6 +1220,14 @@ module RbTorchAI
       # :method: meta
       #
       #   linalg_lu_solve(Tensor LU, Tensor pivots, Tensor B, *, bool left=True, bool adjoint=False) -> Tensor
+    end
+
+    # at::meta::structured_linalg_polar.
+    class StructuredLinalgPolar < Structured
+      ##
+      # :method: meta
+      #
+      #   linalg_polar(Tensor A) -> (Tensor U, Tensor H)
     end
 
     # at::meta::structured_linalg_qr.
@@ -2117,7 +2173,7 @@ module RbTorchAI
       ##
       # :method: meta
       #
-      #   tril(Tensor self, int diagonal=0) -> Tensor
+      #   tril(Tensor self, SymInt diagonal=0) -> Tensor
     end
 
     # at::meta::structured_triu.
@@ -2125,7 +2181,7 @@ module RbTorchAI
       ##
       # :method: meta
       #
-      #   triu(Tensor self, int diagonal=0) -> Tensor
+      #   triu(Tensor self, SymInt diagonal=0) -> Tensor
     end
 
     # at::meta::structured_trunc.

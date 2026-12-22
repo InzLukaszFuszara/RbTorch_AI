@@ -37,6 +37,8 @@ template<class P> VALUE read(VALUE self) {
     auto id = rb_frame_this_func();
     return checked([&]() -> VALUE {
         auto& p = Owned<P>::get(self);
+        if constexpr (std::is_same_v<P, Strong>)
+            if (OP(is_uniquely_owned)) return p.is_uniquely_owned() ? Qtrue : Qfalse;
         if (OP(use_count)) return UINT2NUM(p.use_count());
         if (OP(weak_use_count)) return UINT2NUM(p.weak_use_count());
         if (OP(release)) {
@@ -87,6 +89,10 @@ template<class P> VALUE compare(VALUE self, VALUE rhs) {
         if (!rb_typeddata_is_kind_of(rhs, &Owned<P>::type) && id == rb_intern("==")) return Qfalse;
         auto& b = Owned<P>::get(rhs);
         if (OP(swap)) { a.swap(b); return Qnil; }
+        if (id == rb_intern("<=>")) {
+            auto order = a <=> b;
+            return INT2FIX(order < 0 ? -1 : order > 0 ? 1 : 0);
+        }
         if (id == rb_intern("<")) return a < b ? Qtrue : Qfalse;
         return a == b ? Qtrue : Qfalse;
     });
@@ -146,7 +152,7 @@ template<class P> void pointer(VALUE klass) {
         rb_define_singleton_method(klass, k, RUBY_METHOD_FUNC(reclaim<P>), 1);
     rb_define_method(klass, "assign", RUBY_METHOD_FUNC(assign<P>), -1);
     rb_define_method(klass, "close", RUBY_METHOD_FUNC(Owned<P>::close), 0);
-    for (auto k : {"swap", "==", "<"}) rb_define_method(klass, k, RUBY_METHOD_FUNC(compare<P>), 1);
+    for (auto k : {"swap", "==", "<", "<=>"}) rb_define_method(klass, k, RUBY_METHOD_FUNC(compare<P>), 1);
     for (auto k : {"release", "use_count", "weak_use_count"})
         rb_define_method(klass, k, RUBY_METHOD_FUNC(read<P>), 0);
 }
@@ -155,6 +161,7 @@ using Debug = Owned<std::shared_ptr<DebugInfoBase>>;
 using State = Owned<std::shared_ptr<ThreadLocalDebugInfo>>;
 VALUE debug_class;
 DebugInfoKind kind(VALUE value) {
+    if (rb_typeddata_is_kind_of(value, &Owned<DebugInfoKind>::type)) return Owned<DebugInfoKind>::get(value);
     auto name = string_arg(value);
     if (name == "test_info") return DebugInfoKind::TEST_INFO;
     if (name == "test_info_2") return DebugInfoKind::TEST_INFO_2;
@@ -279,7 +286,7 @@ void register_all(VALUE core) {
         rb_define_singleton_method(strong,k,RUBY_METHOD_FUNC(transfer_ptr),1);
     pointer<Strong>(strong);
     pointer<Weak>(weak);
-    for (auto k : {"unique", "defined", "to_bool", "reset", "get", "deref"})
+    for (auto k : {"unique", "is_uniquely_owned", "defined", "to_bool", "reset", "get", "deref"})
         rb_define_method(strong, k, RUBY_METHOD_FUNC(read<Strong>), 0);
     for (auto k : {"lock"})
         rb_define_method(weak, k, RUBY_METHOD_FUNC(read<Weak>), 0);

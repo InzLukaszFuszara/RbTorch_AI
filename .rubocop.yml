@@ -17,6 +17,7 @@ Style/GlobalVars:
 # Metody klasy Tensor są zdefiniowane w C++.
 Lint/EmptyClass:
   Exclude:
+    - lib/rbtorch_ai/c10_additions.rb
     - lib/rbtorch_ai/numbers.rb
     - lib/rbtorch_ai/value_types.rb
     - lib/rbtorch_ai/lifetime.rb
@@ -43,6 +44,7 @@ Lint/EmptyClass:
 # Zachowaj oryginalne sygnatury ATen w generowanym RDoc.
 Layout/LineLength:
   Exclude:
+    - lib/rbtorch_ai/c10_additions.rb
     - lib/rbtorch_ai/aten.rb
     - lib/rbtorch_ai/aten_ops.rb
     - lib/rbtorch_ai/meta.rb
@@ -60,6 +62,7 @@ Layout/LineLength:
 # Wygenerowane deklaracje RDoc dla klas z LibTorch.
 Metrics/ModuleLength:
   Exclude:
+    - lib/rbtorch_ai/c10_additions.rb
     - lib/rbtorch_ai/implemented.rb
     - lib/rbtorch_ai/meta.rb
     - lib/rbtorch_ai/frontend.rb

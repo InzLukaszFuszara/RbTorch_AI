@@ -36,9 +36,8 @@ module AtenVerify
       return empty(spec) if spec['t'] == 'e'
       return explicit(spec) if spec['t'] == 'v'
 
-      shape, mod, k, names = spec.values_at('shape', 'mod', 'k', 'names')
-      t = build(spec['t'], shape, mod, k)
-      names ? t.refine_names(names) : t
+      shape, mod, k = spec.values_at('shape', 'mod', 'k')
+      build(spec['t'], shape, mod, k)
     end
 
     def empty(spec)
@@ -91,7 +90,7 @@ module AtenVerify
 
   # Converts argument specs of cases.json to Ruby values.
   module Arguments
-    PLAIN = %w[int double bool ints doubles bools string dimname dimnames device].freeze
+    PLAIN = %w[int double bool ints doubles bools string device].freeze
     SYMBOLS = %w[dtype layout memory_format].freeze
     BUILDERS = {
       'tensor' => ->(item) { Recipes.recipe(item) },
@@ -187,8 +186,7 @@ module AtenVerify
     end
 
     def resolved(tensor)
-      plain = tensor.has_names ? tensor.rename(nil) : tensor
-      plain.is_complex ? T.view_as_real(plain.resolve_conj.resolve_neg) : plain.resolve_neg
+      tensor.is_complex ? T.view_as_real(tensor.resolve_conj.resolve_neg) : tensor.resolve_neg
     end
 
     def relation(tensor, seen)
@@ -211,7 +209,7 @@ module AtenVerify
     def tensor(value, with_values, seen)
       return nil if value.nil? || !value.defined
 
-      data = layout(value).merge('conj' => value.is_conj, 'neg' => value.is_neg, 'names' => value.has_names)
+      data = layout(value).merge('conj' => value.is_conj, 'neg' => value.is_neg)
       data.merge!(relation(value, seen)) if seen
       data['values'] = with_values ? values(value) : nil
       data
@@ -235,6 +233,7 @@ module AtenVerify
     end
 
     def other(value)
+      return value.guard_bool(__FILE__, __LINE__) if value.is_a?(T::C10::SymBool)
       return value if [Integer, TrueClass, FalseClass, NilClass].any? { |type| value.is_a?(type) }
 
       value.respond_to?(:to_i) ? value.to_i : value.to_s

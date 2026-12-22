@@ -21,7 +21,9 @@
 #include <unordered_set>
 #include <mutex>
 #include <ruby.h>
+#include <ATen/DeviceAccelerator.h>
 #include "api.hpp"
+#include "device_values.hpp"
 
 namespace rbtorch {
 extern VALUE tensor_class, options_class, storage_class;
@@ -373,6 +375,42 @@ struct Names<at::RecordScope> {
         "function", "backward_function", "torchscript_function", "kernel_function_dtype", "custom_class",
         "build_feature", "lite_interpreter", "user_scope", "static_runtime_op", "static_runtime_model"};
 };
+template <>
+struct Names<at::CuBLASReductionOption> {
+    static constexpr bool known = true;
+    static constexpr int first = 0;
+    static constexpr std::array<const char*, 3> names{"allow_reduced_precision_with_split_k", "disallow_reduced_precision_allow_split_k", "disallow_reduced_precision_disallow_split_k"};
+};
+template <>
+struct Names<at::Float32Backend> {
+    static constexpr bool known = true;
+    static constexpr int first = 0;
+    static constexpr std::array<const char*, 3> names{"generic", "cuda", "mkldnn"};
+};
+template <>
+struct Names<at::Float32Op> {
+    static constexpr bool known = true;
+    static constexpr int first = 0;
+    static constexpr std::array<const char*, 4> names{"all", "conv", "rnn", "matmul"};
+};
+template <>
+struct Names<at::Float32Precision> {
+    static constexpr bool known = true;
+    static constexpr int first = 0;
+    static constexpr std::array<const char*, 6> names{"none", "ieee", "tf32", "bf16", "default", "bf16x9"};
+};
+template <>
+struct Names<at::CuDNNDepthwiseKernel> {
+    static constexpr bool known = true;
+    static constexpr int first = 0;
+    static constexpr std::array<const char*, 3> names{"auto", "cudnn", "native"};
+};
+template <>
+struct Names<at::GraphCaptureMode> {
+    static constexpr bool known = true;
+    static constexpr int first = 0;
+    static constexpr std::array<const char*, 4> names{"default", "global", "thread_local", "relaxed"};
+};
 template <class E>
 struct Enum {
     E value;
@@ -385,6 +423,30 @@ struct Enum {
         throw Mismatch{};
     }
     E get() const { return value; }
+};
+template <class E>
+struct OptionalEnum {
+    std::optional<E> value;
+    explicit OptionalEnum(VALUE v) {
+        if (!NIL_P(v)) value = Enum<E>(v).get();
+    }
+    std::optional<E> get() const { return value; }
+};
+// MempoolId_t as [Integer, Integer]; GraphImplArgs as { keep_graph: bool }.
+struct PoolId {
+    at::MempoolId_t value;
+    explicit PoolId(VALUE v) : value(device_values::pool_id(v)) {}
+    at::MempoolId_t get() const { return value; }
+};
+struct GraphArgs {
+    at::GraphImplArgs value;
+    explicit GraphArgs(VALUE v) {
+        if (!RB_TYPE_P(v, T_HASH) || RHASH_SIZE(v) > 1) throw Mismatch{};
+        VALUE keep = rb_hash_lookup2(v, ID2SYM(rb_intern("keep_graph")), Qundef);
+        if (keep == Qundef ? RHASH_SIZE(v) != 0 : keep != Qtrue && keep != Qfalse) throw Mismatch{};
+        value.keep_graph = keep == Qtrue;
+    }
+    const at::GraphImplArgs& get() const { return value; }
 };
 struct Scopes {
     std::unordered_set<at::RecordScope, std::hash<at::RecordScope>> value;
@@ -642,6 +704,19 @@ struct Out {
     VALUE operator()(c10::DispatchKeySet value) const {
         return Owned<c10::DispatchKeySet>::create(rb_path2class("RbTorchAI::C10::DispatchKeySet"), value);
     }
+    VALUE operator()(const c10::SymBool& value) const {
+        return Owned<c10::SymBool>::create(rb_path2class("RbTorchAI::C10::SymBool"), value);
+    }
+    VALUE operator()(const c10::DeviceCapability& value) const {
+        return Owned<c10::DeviceCapability>::create(rb_path2class("RbTorchAI::C10::DeviceCapability"), value);
+    }
+    VALUE operator()(const c10::CachingDeviceAllocator::DeviceStats& value) const {
+        return device_values::stats_value(value);
+    }
+    template <class A, class B>
+    VALUE operator()(const std::pair<A, B>& value) const {
+        return rb_assoc_new((*this)(value.first), (*this)(value.second));
+    }
     VALUE operator()(c10::Symbol value) const {
         return Owned<c10::Symbol>::create(rb_path2class("RbTorchAI::C10::Symbol"), value);
     }
@@ -707,6 +782,10 @@ VALUE context_new(VALUE klass) {
 // Declarations without exported symbols in libtorch_cpu.so, following the LibTorch sources
 // (MemoryOverlap.cpp, TensorIterator.cpp; named tensor helpers removed with LibTorch 2.15).
 namespace reimpl {
+// Defined in Context.cpp under USE_ROCM only: calling the declaration would stop the process.
+bool rocmAllowGroupGemmCk() {
+    TORCH_CHECK_NOT_IMPLEMENTED(false, "at::Context::rocmAllowGroupGemmCk requires a ROCm build of LibTorch");
+}
 void assert_no_partial_overlap(c10::TensorImpl* a, c10::TensorImpl* b) {
     TORCH_CHECK(at::get_overlap_status(a, b) != at::MemOverlapStatus::Partial,
                 "unsupported operation: some elements of the input tensor and the written-to tensor refer to a single "
@@ -740,18 +819,12 @@ at::Storage unsafeStorageFromTH(const at::DeprecatedTypeProperties& type, void* 
     if (!retain) c10::raw::intrusive_ptr::incref(static_cast<c10::StorageImpl*>(th_pointer));
     return type.unsafeStorageFromTH(th_pointer, retain);
 }
-// RecordFunction keeps the name pointer of before(const char*): names are interned.
+// RecordFunction keeps a view of the name passed to before: names are interned.
 const char* interned(const char* name) {
     static std::mutex lock;
     static std::unordered_set<std::string> names;
     std::lock_guard<std::mutex> guard(lock);
     return names.insert(name).first->c_str();
-}
-void before(at::RecordFunction& record, const char* name, int64_t sequence_nr = -1) {
-    record.before(interned(name), sequence_nr);
-}
-void before(at::RecordFunction& record, std::string name, int64_t sequence_nr = -1) {
-    record.before(std::move(name), sequence_nr);
 }
 at::Generator unsafeReleaseGeneratorImpl(at::Generator& generator) {
     return at::Generator(c10::intrusive_ptr<c10::GeneratorImpl>::reclaim(generator.unsafeReleaseGeneratorImpl()));

@@ -5,17 +5,19 @@ audit/aten-overloads.tsv, so C++ overload resolution is fixed by the AST type.
 Argument values come from VARIANTS. A variant gives shapes, dtypes, integers,
 lists, optional values and strings, chosen from the parameter names in the
 LibTorch header. The C++ program and tools/aten_verify.rb build the same inputs
-from libtorch import cxx_standard
 from args.txt and cases.json, so both sides compute on the same data.
 
 Every variant runs in a forked child with a time limit. The program records the
 result (dtype, sizes, strides, offset, values, aliasing of arguments), every
 tensor argument after the call, the first line of a c10::Error, or a crash.
-Usage, from the repository root with LIBTORCH set to LibTorch 2.8.0:
+Usage, from the repository root with LIBTORCH set to the pinned version:
 
     python3 -B tools/aten_verify.py "$DIR"           # reference.cpp, cases.json, expected.jsonl
     ruby -Ilib -Iext tools/aten_verify.rb "$DIR"     # actual.jsonl (needs the --enable-audit build)
     python3 -B tools/aten_verify.py --audit "$DIR"   # audit/aten-verification.tsv
+
+After a LibTorch upgrade, --missing limits the run to the IDs without a row in
+aten-verification.tsv and aten-verification-other.tsv. The audit keeps the other rows.
 """
 import csv
 import json
@@ -25,6 +27,8 @@ import subprocess
 import sys
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from libtorch import cxx_standard
 
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
@@ -48,39 +52,36 @@ SIZE = re.compile(r"^(size|sizes|shape|self_sizes|input_size|grad_input_size|out
 VARIANTS = [
     dict(name="matrix", shape=[2, 3], dtype="f64", fill=False, flag=False, int=1, dim=1, mod=2,
          scalar="d:2", kernel=[1], stride=[1], padding=[0], dilation=[1], out_size=[1],
-         weight=[2, 3], bias=[3], names=None, equation="ij,ij->i"),
+         weight=[2, 3], bias=[3], equation="ij,ij->i"),
     dict(name="square", shape=[3, 3], dtype="spd", fill=True, flag=True, int=1, dim=0, mod=3,
          scalar="d:0.5", kernel=[1], stride=[1], padding=[0], dilation=[1], out_size=[2],
-         weight=[3, 3], bias=[3], names=None, equation="ij,jk->ik"),
+         weight=[3, 3], bias=[3], equation="ij,jk->ik"),
     dict(name="vector", shape=[4], dtype="f64", fill=False, flag=False, int=0, dim=0, mod=4,
          scalar="i:2", kernel=[2], stride=[1], padding=[0], dilation=[1], out_size=[2],
-         weight=[4], bias=[4], names=None, equation="i,i->"),
+         weight=[4], bias=[4], equation="i,i->"),
     dict(name="image", shape=[1, 2, 4, 4], dtype="f64", fill=True, flag=False, int=1, dim=1, mod=2,
          scalar="d:1", kernel=[2, 2], stride=[1, 1], padding=[0, 0], dilation=[1, 1], out_size=[2, 2],
-         weight=[2, 2, 2, 2], bias=[2], names=None, equation="abcd,abcd->ab"),
+         weight=[2, 2, 2, 2], bias=[2], equation="abcd,abcd->ab"),
     dict(name="long", shape=[2, 3], dtype="i64", fill=False, flag=False, int=1, dim=1, mod=2,
          scalar="i:2", kernel=[1], stride=[1], padding=[0], dilation=[1], out_size=[1],
-         weight=[2, 3], bias=[3], names=None, equation="ij,ij->i"),
-    dict(name="named", shape=[2, 3], dtype="f64", fill=True, flag=False, int=1, dim=1, mod=2,
-         scalar="d:2", kernel=[1], stride=[1], padding=[0], dilation=[1], out_size=[1],
-         weight=[2, 3], bias=[3], names=["A", "B"], equation="ij,ij->i"),
+         weight=[2, 3], bias=[3], equation="ij,ij->i"),
     dict(name="signal", shape=[1, 2, 4], dtype="f64", fill=True, flag=False, int=1, dim=1, mod=2,
          scalar="d:1", kernel=[2], stride=[1], padding=[0], dilation=[1], out_size=[2],
-         weight=[2, 2, 2], bias=[2], names=None, equation="abc,abc->ab", spatial=1),
+         weight=[2, 2, 2], bias=[2], equation="abc,abc->ab", spatial=1),
     dict(name="volume", shape=[1, 2, 4, 4, 4], dtype="f64", fill=True, flag=False, int=1, dim=1, mod=2,
          scalar="d:1", kernel=[2, 2, 2], stride=[1, 1, 1], padding=[0, 0, 0], dilation=[1, 1, 1],
-         out_size=[2, 2, 2], weight=[2, 2, 2, 2, 2], bias=[2], names=None, equation="abcde,abcde->ab", spatial=3),
+         out_size=[2, 2, 2], weight=[2, 2, 2, 2, 2], bias=[2], equation="abcde,abcde->ab", spatial=3),
 ]
 VARIANTS += [
     dict(name="batch", shape=[2, 2, 2], dtype="f64", fill=False, flag=False, int=1, dim=1, mod=2,
          scalar="d:2", kernel=[1], stride=[1], padding=[0], dilation=[1], out_size=[1],
-         weight=[2, 2, 2], bias=[2], names=None, equation="bij,bjk->bik"),
+         weight=[2, 2, 2], bias=[2], equation="bij,bjk->bik"),
     dict(name="complex", shape=[2, 3], dtype="c128", fill=False, flag=False, int=1, dim=1, mod=2,
          scalar="d:2", kernel=[1], stride=[1], padding=[0], dilation=[1], out_size=[1],
-         weight=[2, 3], bias=[3], names=None, equation="ij,ij->i"),
+         weight=[2, 3], bias=[3], equation="ij,ij->i"),
     dict(name="scalar", shape=[], dtype="f64", fill=False, flag=False, int=0, dim=0, mod=1,
          scalar="d:2", kernel=[1], stride=[1], padding=[0], dilation=[1], out_size=[1],
-         weight=[], bias=[], names=None, equation=",->"),
+         weight=[], bias=[], equation=",->"),
 ]
 VARIANTS[3]["spatial"] = 2
 # Class indices of loss targets.
@@ -103,13 +104,13 @@ UNQUALIFIED = {"Tensor": "at::Tensor", "Scalar": "at::Scalar", "IntArrayRef": "a
                "TensorList": "at::TensorList", "ScalarType": "at::ScalarType", "MemoryFormat": "at::MemoryFormat",
                "TensorOptions": "at::TensorOptions", "OptionalIntArrayRef": "at::OptionalIntArrayRef",
                "SymIntArrayRef": "c10::SymIntArrayRef", "TensorBase": "at::TensorBase", "Layout": "at::Layout",
-               "Device": "at::Device", "Generator": "at::Generator", "DimnameList": "at::DimnameList"}
+               "Device": "at::Device", "Generator": "at::Generator"}
 
 
 def handles(cpp):
     """Assignment and reference counts depend on the handles each harness keeps (own tests)."""
     name = cpp.rsplit("::", 1)[1]
-    return TYPED.match(cpp) is not None and (name.startswith("operator") or name.endswith("use_count"))
+    return TYPED.match(cpp) is not None and (name.startswith("operator") or name.endswith(("use_count", "is_uniquely_owned")))
 
 
 def normalize(ctype):
@@ -197,7 +198,7 @@ def declaration(include, row, scope):
 
 
 def tensor(variant, k, role, name=""):
-    """Token list of a tensor recipe: kind shape modulo names k."""
+    """Token list of a tensor recipe: kind shape modulo k."""
     shape = variant["shape"]
     kind = {"f64": "f", "spd": "s", "i64": "l", "c128": "c"}[variant["dtype"]]
     mod = variant["mod"]
@@ -211,8 +212,7 @@ def tensor(variant, k, role, name=""):
         shape = variant["bias"]
     if kind == "s" and shape != [3, 3]:
         kind = "f"
-    names = variant["names"] if variant["names"] and len(shape) == len(variant["names"]) else None
-    return {"t": kind, "shape": shape, "mod": mod, "k": k, "names": names}
+    return {"t": kind, "shape": shape, "mod": mod, "k": k}
 
 
 def out_tensor(variant, name):
@@ -318,10 +318,6 @@ def value(ctype, name, variant, k, outs, op=""):
         if name == "equation":
             return {"string": variant["equation"]}
         return {"string": STRINGS.get(name, "none")}
-    if base == "at::Dimname":
-        return {"dimname": "A"}
-    if base == "at::DimnameList":
-        return {"dimnames": ["A", "B"][:len(variant["shape"])]}
     if base == "at::TensorOptions":
         if not fill:
             return {"options": None}
@@ -339,6 +335,7 @@ def value(ctype, name, variant, k, outs, op=""):
 
 
 SAMPLES = AUDIT / "aten-samples.json"
+ADDED_SAMPLES = AUDIT / "aten-samples-added.json"  # written by hand for operators added in an upgrade
 SAMPLE_VARIANTS = 2  # extra variants per ID taken from tools/aten_samples.py
 SAMPLE_BASE = 100  # variant numbers of the samples, after the synthetic VARIANTS
 OUT_NAMES = re.compile(r"^(out\d*|result\d*|grad_input|grad_weight|grad_bias|values|indices|output|"
@@ -351,6 +348,7 @@ def load_samples(path=SAMPLES):
     if not path.exists():
         return {}
     data = json.loads(path.read_text(encoding="utf-8"))
+    data.update(json.loads(ADDED_SAMPLES.read_text(encoding="utf-8")))
     return {name: entries for name, entries in data.items() if entries}
 
 
@@ -457,7 +455,13 @@ def add_samples(case, outs, samples, by_name):
             break
 
 
-def cases(include):
+def unverified():
+    """IDs of the current scope that no earlier run has compared."""
+    known = {r["id"] for name in ("aten-verification.tsv", "aten-verification-other.tsv") for r in rows(name)}
+    return {r["id"] for r in rows("aten-overloads.tsv")} - known
+
+
+def cases(include, only=None):
     texts = schemas(include)
     samples = load_samples()
     by_name = {}
@@ -467,6 +471,8 @@ def cases(include):
     receivers = {(r["cpp"], r["type"]): int(r["receiver"]) for r in rows("tensor_overloads.tsv")}
     for row in rows("aten-overloads.tsv"):
         entry = scope[row["id"]]
+        if only is not None and row["id"] not in only:
+            continue
         if entry["schema"] == "-" and not TYPED.match(row["cpp"]):
             continue
         result, types, tail = signature(row["type"])
@@ -488,13 +494,10 @@ def cases(include):
             raise ValueError(f"Parameter names do not match {row['id']}")
         method = row["cpp"].startswith(("at::Tensor::", "at::TensorBase::"))
         receiver = receivers.get((row["cpp"], row["type"]), 0) if method else -1
-        named = any("Dimname" in t for t in types)
         short = row["cpp"].rsplit("::", 1)[1]
         spatial = SPATIAL.search(short)
         variants = []
         for index, variant in enumerate(VARIANTS):
-            if variant["names"] and not named:
-                continue
             if variant.get("spatial") in (1, 3) and (not spatial or int(spatial.group(1)) != variant["spatial"]):
                 continue
             args = [value(t, n, variant, i + 1, outs, short) for i, (t, (n, _)) in enumerate(zip(types, params))]
@@ -530,8 +533,8 @@ BUILDERS = {
     "const at::ITensorListRef &": "tensor_list", "int64_t": "int_arg", "c10::SymInt": "symint_arg",
     "at::IntArrayRef": "int_list", "c10::SymIntArrayRef": "symint_list", "bool": "bool_arg",
     "double": "double_arg", "const at::Scalar &": "scalar_arg", "at::ScalarType": "dtype_arg",
-    "at::Layout": "layout_arg", "at::Device": "device_arg", "c10::string_view": "string_arg",
-    "at::Dimname": "dimname_arg", "at::DimnameList": "dimname_list", "at::TensorOptions": "options_arg",
+    "at::MemoryFormat": "memory_format_arg", "at::Layout": "layout_arg", "at::Device": "device_arg", "c10::string_view": "string_arg",
+    "at::TensorOptions": "options_arg",
     "const at::TensorOptions &": "options_arg",
     "at::Storage": "storage_arg", "at::DeviceIndex": "device_index_arg",
     "at::ArrayRef<at::Scalar>": "scalar_list", "const c10::List< ::std::optional<at::Tensor>> &": "optional_tensors",
@@ -545,7 +548,7 @@ BUILDERS = {
     "::std::optional<c10::string_view>": "opt<std::string, string_arg>",
     "::std::optional<c10::SymInt>": "opt<c10::SymInt, symint_arg>",
     "const ::std::optional<at::Scalar> &": "opt<at::Scalar, scalar_arg>",
-    "::std::optional<at::DimnameList>": "opt_dimnames", "::std::optional<at::ArrayRef<double>>": "opt_doubles",
+    "::std::optional<at::ArrayRef<double>>": "opt_doubles",
     "at::OptionalIntArrayRef": "opt_int_list", "at::OptionalSymIntArrayRef": "opt_symint_list",
 }
 
@@ -575,8 +578,6 @@ def tokens(spec):
         return ["+", item["s"], repr(item["v"])]
     if key == "scalars":
         return [str(len(item))] + [tok for s in item for tok in (s["s"], repr(s["v"]))]
-    if key == "dimnames":
-        return ["+", str(len(item))] + item
     if key == "options":
         return [item or "-"]
     if key == "generator":
@@ -590,8 +591,7 @@ def tensor_tokens(item):
     if item["t"] == "v":
         return ["v", item["dtype"], ",".join(map(str, item["shape"])) or "_", str(len(item["values"]))] + \
             [repr(float(v)) if not isinstance(v, str) else v for v in item["values"]]
-    names = ",".join(item["names"]) if item["names"] else "-"
-    return [item["t"], ",".join(map(str, item["shape"])) or "_", str(item["mod"]), str(item["k"]), names]
+    return [item["t"], ",".join(map(str, item["shape"])) or "_", str(item["mod"]), str(item["k"])]
 
 
 def write_args(folder, entries):
@@ -604,8 +604,8 @@ def write_args(folder, entries):
                 stream.write(" ".join(toks) + "\n")
 
 
-def generate(folder, include, parts=8):
-    entries = [c for c in cases(include)]
+def generate(folder, include, parts=8, only=None):
+    entries = [c for c in cases(include, only)]
     prelude = (Path(__file__).with_name("aten_verify.hpp")).read_text(encoding="utf-8")
     sources = [[prelude] for _ in range(parts)]
     table = []
@@ -683,7 +683,7 @@ if __name__ == "__main__":
     libtorch = Path(os.environ["LIBTORCH"]).resolve()
     directory = Path(sys.argv[1]).resolve()
     directory.mkdir(parents=True, exist_ok=True)
-    generate(directory, libtorch / "include")
+    generate(directory, libtorch / "include", only=unverified() if "--missing" in sys.argv else None)
     if "--no-build" not in sys.argv:
         compile_all(directory, libtorch)
         run(directory)

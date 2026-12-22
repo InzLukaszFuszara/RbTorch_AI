@@ -42,7 +42,7 @@ template<class T>
 VALUE read(VALUE obj) {
     return checked([&]() -> VALUE {
         const auto value = Owned<T>::get(obj);
-        if constexpr (std::is_same_v<T, Float8_e5m2> || std::is_same_v<T, Float8_e5m2fnuz>)
+        if constexpr (sizeof(T) == 1 && !std::is_same_v<T, Float8_e8m0fnu>)
             if (rb_frame_this_func() == rb_intern("isinf")) return value.isinf() ? Qtrue : Qfalse;
         if constexpr (sizeof(T) == 1)
             if (rb_frame_this_func() == rb_intern("isnan")) return value.isnan() ? Qtrue : Qfalse;
@@ -133,7 +133,7 @@ void bind(VALUE core, const char* name) {
     rb_define_singleton_method(k, "from_bits", RUBY_METHOD_FUNC(bits_tag), 0);
     rb_define_method(k, "to_float", RUBY_METHOD_FUNC(read<T>), 0);
     if constexpr (sizeof(T) == 1) rb_define_method(k, "isnan", RUBY_METHOD_FUNC(read<T>), 0);
-    if constexpr (std::is_same_v<T, Float8_e5m2> || std::is_same_v<T, Float8_e5m2fnuz>)
+    if constexpr (sizeof(T) == 1 && !std::is_same_v<T, Float8_e8m0fnu>)
         rb_define_method(k, "isinf", RUBY_METHOD_FUNC(read<T>), 0);
     if constexpr (!std::is_same_v<T, Float8_e8m0fnu>) {
         for (auto op : {"add!", "sub!", "mul!", "div!"})

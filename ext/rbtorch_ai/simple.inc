@@ -22,12 +22,14 @@
 #include <ATen/ThreadLocalState.h>
 #include <ATen/Utils.h>
 #include <ATen/Version.h>
+#include <ATen/accelerator/Graph.h>
 #include <ATen/core/ATenOpList.h>
 #include <ATen/core/DeprecatedTypeProperties.h>
 #include <ATen/core/DeprecatedTypePropertiesRegistry.h>
 #include <ATen/core/Formatting.h>
 #include <ATen/core/Generator.h>
 #include <ATen/core/GeneratorForPrivateuseone.h>
+#include <ATen/core/GraphImplInterface.h>
 #include <ATen/core/LegacyTypeDispatch.h>
 #include <ATen/core/MT19937RNGEngine.h>
 #include <ATen/core/QuantizerBase.h>
@@ -229,123 +231,195 @@ VALUE w25(VALUE self, int argc, VALUE* argv) {
 VALUE w26(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).allowFP16AccumulationCuBLAS()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowBF16ReductionCuBLAS()); }
     }
     throw Mismatch{};
 }
 VALUE w27(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).allowFP16BF16ReductionMathSDP()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowFP16AccumulationCuBLAS()); }
     }
     throw Mismatch{};
 }
 VALUE w28(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).allowFP16ReductionCPU()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowFP16BF16ReductionMathSDP()); }
     }
     throw Mismatch{};
 }
 VALUE w29(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).allowTF32CuBLAS()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowFP16ReductionCPU()); }
     }
     throw Mismatch{};
 }
 VALUE w30(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).allowTF32OneDNN()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowFP16ReductionCuBLAS()); }
     }
     throw Mismatch{};
 }
 VALUE w31(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).areVmapFallbackWarningsEnabled()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowNativeAot()); }
     }
     throw Mismatch{};
 }
 VALUE w32(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).benchmarkCuDNN()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowTF32CuBLAS()); }
     }
     throw Mismatch{};
 }
 VALUE w33(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).benchmarkLimitCuDNN()); }
+    case 1: { OptionalEnum<at::Float32Op> a0(argv[0]); return Out{self, argc, argv}(context(self).allowTF32CuDNN(a0.get())); }
+    case 0: { return Out{self, argc, argv}(context(self).allowTF32CuDNN()); }
     }
     throw Mismatch{};
 }
 VALUE w34(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).blasPreferredBackend()); }
+    case 0: { return Out{self, argc, argv}(context(self).allowTF32OneDNN()); }
     }
     throw Mismatch{};
 }
 VALUE w35(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<at::Device> a0(argv[0]); return Out{self, argc, argv}(context(self).defaultGenerator(a0.get())); }
+    case 0: { return Out{self, argc, argv}(context(self).areVmapFallbackWarningsEnabled()); }
     }
     throw Mismatch{};
 }
 VALUE w36(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).deterministicAlgorithms()); }
+    case 0: { return Out{self, argc, argv}(context(self).benchmarkCuDNN()); }
     }
     throw Mismatch{};
 }
 VALUE w37(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).deterministicAlgorithmsWarnOnly()); }
+    case 0: { return Out{self, argc, argv}(context(self).benchmarkLimitCuDNN()); }
     }
     throw Mismatch{};
 }
 VALUE w38(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).deterministicCuDNN()); }
+    case 0: { return Out{self, argc, argv}(context(self).blasDefaultBackend()); }
     }
     throw Mismatch{};
 }
 VALUE w39(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).deterministicFillUninitializedMemory()); }
+    case 0: { return Out{self, argc, argv}(context(self).blasPreferredBackend()); }
     }
     throw Mismatch{};
 }
 VALUE w40(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).deterministicMkldnn()); }
+    case 1: { In<bool> a0(argv[0]); return Out{self, argc, argv}(context(self).checkSparseTensorInvariants(a0.get())); }
+    case 0: { return Out{self, argc, argv}(context(self).checkSparseTensorInvariants()); }
     }
     throw Mismatch{};
 }
 VALUE w41(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).float32MatmulPrecision()); }
+    case 0: { return Out{self, argc, argv}(at::Context::ckGemmSupported()); }
     }
     throw Mismatch{};
 }
 VALUE w42(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { Address a0(argv[0]); In<at::DeviceType> a1(argv[1]); return Out{self, argc, argv}(context(self).getDeviceFromPtr(a0.get(), a1.get())); }
+    case 0: { return Out{self, argc, argv}(at::Context::ckSDPASupported()); }
     }
     throw Mismatch{};
 }
 VALUE w43(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).cudnnDepthwiseKernel()); }
+    }
+    throw Mismatch{};
+}
+VALUE w44(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::Device> a0(argv[0]); return Out{self, argc, argv}(context(self).defaultGenerator(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w45(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).deterministicAlgorithms()); }
+    }
+    throw Mismatch{};
+}
+VALUE w46(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).deterministicAlgorithmsWarnOnly()); }
+    }
+    throw Mismatch{};
+}
+VALUE w47(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).deterministicCuDNN()); }
+    }
+    throw Mismatch{};
+}
+VALUE w48(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).deterministicFillUninitializedMemory()); }
+    }
+    throw Mismatch{};
+}
+VALUE w49(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).deterministicMkldnn()); }
+    }
+    throw Mismatch{};
+}
+VALUE w50(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).float32MatmulPrecision()); }
+    }
+    throw Mismatch{};
+}
+VALUE w51(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { Enum<at::Float32Backend> a0(argv[0]); Enum<at::Float32Op> a1(argv[1]); return Out{self, argc, argv}(context(self).float32Precision(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w52(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { Address a0(argv[0]); In<at::DeviceType> a1(argv[1]); return Out{self, argc, argv}(context(self).getDeviceFromPtr(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w53(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<std::optional<at::DeviceType>> a0(argv[0]); return Out{self, argc, argv}(context(self).getPinnedMemoryAllocator(a0.get())); }
@@ -353,161 +427,196 @@ VALUE w43(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w44(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasCUDA()); }
-    }
-    throw Mismatch{};
-}
-VALUE w45(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasCUDART()); }
-    }
-    throw Mismatch{};
-}
-VALUE w46(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasCuBLASLt()); }
-    }
-    throw Mismatch{};
-}
-VALUE w47(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasCuDNN()); }
-    }
-    throw Mismatch{};
-}
-VALUE w48(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasCuSOLVER()); }
-    }
-    throw Mismatch{};
-}
-VALUE w49(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasHIP()); }
-    }
-    throw Mismatch{};
-}
-VALUE w50(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasHPU()); }
-    }
-    throw Mismatch{};
-}
-VALUE w51(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasIPU()); }
-    }
-    throw Mismatch{};
-}
-VALUE w52(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasKleidiAI()); }
-    }
-    throw Mismatch{};
-}
-VALUE w53(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasLAPACK()); }
-    }
-    throw Mismatch{};
-}
 VALUE w54(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasLazy()); }
+    case 0: { return Out{self, argc, argv}(context(self).getROCmFAPreferredBackend()); }
     }
     throw Mismatch{};
 }
 VALUE w55(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasMAGMA()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasCKGEMM()); }
     }
     throw Mismatch{};
 }
 VALUE w56(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasMAIA()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasCKSDPA()); }
     }
     throw Mismatch{};
 }
 VALUE w57(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasMKL()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasCUDA()); }
     }
     throw Mismatch{};
 }
 VALUE w58(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasMKLDNN()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasCUDART()); }
     }
     throw Mismatch{};
 }
 VALUE w59(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasMPS()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasCuBLASLt()); }
     }
     throw Mismatch{};
 }
 VALUE w60(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasMTIA()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasCuDNN()); }
     }
     throw Mismatch{};
 }
 VALUE w61(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasOpenMP()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasCuSOLVER()); }
     }
     throw Mismatch{};
 }
 VALUE w62(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasROCM()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasEigenSparse()); }
     }
     throw Mismatch{};
 }
 VALUE w63(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasXLA()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasHIP()); }
     }
     throw Mismatch{};
 }
 VALUE w64(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::hasXPU()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasHPU()); }
     }
     throw Mismatch{};
 }
 VALUE w65(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).isDefaultMobileCPUAllocatorSet()); }
+    case 0: { return Out{self, argc, argv}(at::Context::hasIPU()); }
     }
     throw Mismatch{};
 }
 VALUE w66(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasKleidiAI()); }
+    }
+    throw Mismatch{};
+}
+VALUE w67(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasLAPACK()); }
+    }
+    throw Mismatch{};
+}
+VALUE w68(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasLazy()); }
+    }
+    throw Mismatch{};
+}
+VALUE w69(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasMAGMA()); }
+    }
+    throw Mismatch{};
+}
+VALUE w70(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasMAIA()); }
+    }
+    throw Mismatch{};
+}
+VALUE w71(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasMKL()); }
+    }
+    throw Mismatch{};
+}
+VALUE w72(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasMKLDNN()); }
+    }
+    throw Mismatch{};
+}
+VALUE w73(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasMPS()); }
+    }
+    throw Mismatch{};
+}
+VALUE w74(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasMTIA()); }
+    }
+    throw Mismatch{};
+}
+VALUE w75(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasOpenMP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w76(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasROCM()); }
+    }
+    throw Mismatch{};
+}
+VALUE w77(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasXLA()); }
+    }
+    throw Mismatch{};
+}
+VALUE w78(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::hasXPU()); }
+    }
+    throw Mismatch{};
+}
+VALUE w79(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).immediateMiopen()); }
+    }
+    throw Mismatch{};
+}
+VALUE w80(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).isDefaultMobileCPUAllocatorSet()); }
+    }
+    throw Mismatch{};
+}
+VALUE w81(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Address a0(argv[0]); In<std::optional<at::DeviceType>> a1(argv[1]); return Out{self, argc, argv}(context(self).isPinnedPtr(a0.get(), a1.get())); }
@@ -515,392 +624,548 @@ VALUE w66(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w67(VALUE self, int argc, VALUE* argv) {
+VALUE w82(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::Context::isXNNPACKAvailable()); }
     }
     throw Mismatch{};
 }
-VALUE w68(VALUE self, int argc, VALUE* argv) {
+VALUE w83(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { context(self).lazyInitCUDA(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w69(VALUE self, int argc, VALUE* argv) {
+VALUE w84(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::DeviceType> a0(argv[0]); context(self).lazyInitDevice(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w70(VALUE self, int argc, VALUE* argv) {
+VALUE w85(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { context(self).lazyInitHIP(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w71(VALUE self, int argc, VALUE* argv) {
+VALUE w86(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { context(self).lazyInitMTIA(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w72(VALUE self, int argc, VALUE* argv) {
+VALUE w87(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { context(self).lazyInitPrivateUse1(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w73(VALUE self, int argc, VALUE* argv) {
+VALUE w88(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { context(self).lazyInitXPU(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w74(VALUE self, int argc, VALUE* argv) {
+VALUE w89(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(context(self).linalgPreferredBackend()); }
     }
     throw Mismatch{};
 }
-VALUE w75(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).qEngine()); }
-    }
-    throw Mismatch{};
-}
-VALUE w76(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).releaseWeightsWhenPrepacking()); }
-    }
-    throw Mismatch{};
-}
-VALUE w77(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).sDPPriorityOrder()); }
-    }
-    throw Mismatch{};
-}
-VALUE w78(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setAllowFP16AccumulationCuBLAS(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w79(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setAllowFP16BF16ReductionMathSDP(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w80(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setAllowFP16ReductionCPU(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w81(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setAllowTF32CuBLAS(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w82(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setAllowTF32CuDNN(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w83(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setAllowTF32OneDNN(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w84(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setBenchmarkCuDNN(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w85(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<int> a0(argv[0]); context(self).setBenchmarkLimitCuDNN(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w86(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { BlasIn a0(argv[0]); context(self).setBlasPreferredBackend(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w87(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { context(self).setDefaultMobileCPUAllocator(); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w88(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<bool> a0(argv[0]); In<bool> a1(argv[1]); context(self).setDeterministicAlgorithms(a0.get(), a1.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w89(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setDeterministicCuDNN(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
 VALUE w90(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setDeterministicFillUninitializedMemory(a0.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(context(self).maskUnconditionalNativeAot()); }
     }
     throw Mismatch{};
 }
 VALUE w91(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setDeterministicMkldnn(a0.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(context(self).overrideStaleCaptureStream()); }
     }
     throw Mismatch{};
 }
 VALUE w92(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setDisplayVmapFallbackWarnings(a0.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(context(self).preferCublasltGroupedGemm()); }
     }
     throw Mismatch{};
 }
 VALUE w93(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<std::string> a0(argv[0]); context(self).setFloat32MatmulPrecision(a0.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(context(self).qEngine()); }
     }
     throw Mismatch{};
 }
 VALUE w94(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); return Out{self, argc, argv}(at::Context::setFlushDenormal(a0.get())); }
+    case 0: { return Out{self, argc, argv}(context(self).releaseWeightsWhenPrepacking()); }
     }
     throw Mismatch{};
 }
 VALUE w95(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { LinalgIn a0(argv[0]); context(self).setLinalgPreferredBackend(a0.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(reimpl::rocmAllowGroupGemmCk()); }
     }
     throw Mismatch{};
 }
 VALUE w96(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { Enum<c10::QEngine> a0(argv[0]); context(self).setQEngine(a0.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(context(self).sDPPriorityOrder()); }
     }
     throw Mismatch{};
 }
 VALUE w97(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { RocmIn a0(argv[0]); context(self).setROCmFAPreferredBackend(a0.get()); return Qnil; }
+    case 2: { In<bool> a0(argv[0]); In<bool> a1(argv[1]); context(self).setAllowBF16ReductionCuBLAS(a0.get(), a1.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowBF16ReductionCuBLAS(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w98(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setReleaseWeightsWhenPrepacking(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowFP16AccumulationCuBLAS(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w99(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { Vector<int64_t> a0(argv[0]); context(self).setSDPPriorityOrder(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowFP16BF16ReductionMathSDP(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w100(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseCuDNN(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowFP16ReductionCPU(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w101(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseFlash(a0.get()); return Qnil; }
+    case 2: { In<bool> a0(argv[0]); In<bool> a1(argv[1]); context(self).setAllowFP16ReductionCuBLAS(a0.get(), a1.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowFP16ReductionCuBLAS(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w102(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseMath(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowNativeAot(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w103(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseMemEfficient(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowTF32CuBLAS(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w104(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseOverrideable(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowTF32CuDNN(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w105(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setUserEnabledCuDNN(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setAllowTF32OneDNN(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w106(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setUserEnabledMkldnn(a0.get()); return Qnil; }
+    case 1: { In<bool> a0(argv[0]); context(self).setBenchmarkCuDNN(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w107(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<bool> a0(argv[0]); context(self).setUserEnabledNNPACK(a0.get()); return Qnil; }
+    case 1: { In<int> a0(argv[0]); context(self).setBenchmarkLimitCuDNN(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w108(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::supportedQEngines()); }
+    case 1: { BlasIn a0(argv[0]); context(self).setBlasPreferredBackend(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w109(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { context(self).unsetDefaultMobileCPUAllocator(); return Qnil; }
+    case 1: { In<std::optional<bool>> a0(argv[0]); context(self).setCheckSparseTensorInvariants(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w110(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledCuDNN()); }
+    case 1: { Enum<at::CuDNNDepthwiseKernel> a0(argv[0]); context(self).setCuDNNDepthwiseKernel(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w111(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledCuDNNSDP()); }
+    case 0: { context(self).setDefaultMobileCPUAllocator(); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w112(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledFlashSDP()); }
+    case 2: { In<bool> a0(argv[0]); In<bool> a1(argv[1]); context(self).setDeterministicAlgorithms(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w113(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledMathSDP()); }
+    case 1: { In<bool> a0(argv[0]); context(self).setDeterministicCuDNN(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w114(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledMemEfficientSDP()); }
+    case 1: { In<bool> a0(argv[0]); context(self).setDeterministicFillUninitializedMemory(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w115(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledMkldnn()); }
+    case 1: { In<bool> a0(argv[0]); context(self).setDeterministicMkldnn(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w116(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledNNPACK()); }
+    case 1: { In<bool> a0(argv[0]); context(self).setDisplayVmapFallbackWarnings(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w117(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(context(self).userEnabledOverrideableSDP()); }
+    case 1: { In<std::string> a0(argv[0]); context(self).setFloat32MatmulPrecision(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w118(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::versionCUDART()); }
+    case 3: { Enum<at::Float32Backend> a0(argv[0]); Enum<at::Float32Op> a1(argv[1]); Enum<at::Float32Precision> a2(argv[2]); context(self).setFloat32Precision(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w119(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::Context::versionCuDNN()); }
+    case 1: { In<bool> a0(argv[0]); return Out{self, argc, argv}(at::Context::setFlushDenormal(a0.get())); }
     }
     throw Mismatch{};
 }
 VALUE w120(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { auto h = std::make_shared<std::tuple<BackendIn, In<at::ScalarType>>>(argv[0], argv[1]); return wrap_constructed(std::make_shared<at::DeprecatedTypeProperties>(std::get<0>(*h).get(), std::get<1>(*h).get()), h, argc, argv); }
+    case 1: { In<bool> a0(argv[0]); context(self).setImmediateMiopen(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w121(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).backend()); }
+    case 1: { LinalgIn a0(argv[0]); context(self).setLinalgPreferredBackend(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
 VALUE w122(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setMaskUnconditionalNativeAot(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w123(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setOverrideStaleCaptureStream(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w124(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setPreferCublasltGroupedGemm(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w125(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { Enum<c10::QEngine> a0(argv[0]); context(self).setQEngine(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w126(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { RocmIn a0(argv[0]); context(self).setROCmFAPreferredBackend(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w127(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setReleaseWeightsWhenPrepacking(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w128(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { Vector<int64_t> a0(argv[0]); context(self).setSDPPriorityOrder(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w129(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseCuDNN(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w130(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseFA3(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w131(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseFA4(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w132(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseFlash(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w133(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseMath(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w134(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseMemEfficient(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w135(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setSDPUseOverrideable(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w136(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setUserEnabledCuDNN(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w137(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setUserEnabledMkldnn(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w138(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setUserEnabledNNPACK(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w139(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); context(self).setWarnOnAccumulateGradStreamMismatch(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w140(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::supportedQEngines()); }
+    }
+    throw Mismatch{};
+}
+VALUE w141(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { context(self).unsetDefaultMobileCPUAllocator(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w142(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledCuDNN()); }
+    }
+    throw Mismatch{};
+}
+VALUE w143(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledCuDNNSDP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w144(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledFA3SDP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w145(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledFA4SDP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w146(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledFlashSDP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w147(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledMathSDP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w148(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledMemEfficientSDP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w149(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledMkldnn()); }
+    }
+    throw Mismatch{};
+}
+VALUE w150(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledNNPACK()); }
+    }
+    throw Mismatch{};
+}
+VALUE w151(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).userEnabledOverrideableSDP()); }
+    }
+    throw Mismatch{};
+}
+VALUE w152(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::versionCUDART()); }
+    }
+    throw Mismatch{};
+}
+VALUE w153(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::versionCuDNN()); }
+    }
+    throw Mismatch{};
+}
+VALUE w154(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::versionCuDNNFrontend()); }
+    }
+    throw Mismatch{};
+}
+VALUE w155(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::Context::versionRuntimeCuDNN()); }
+    }
+    throw Mismatch{};
+}
+VALUE w156(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(context(self).warnOnAccumulateGradStreamMismatch()); }
+    }
+    throw Mismatch{};
+}
+VALUE w157(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { auto h = std::make_shared<std::tuple<BackendIn, In<at::ScalarType>>>(argv[0], argv[1]); return wrap_constructed(std::make_shared<at::DeprecatedTypeProperties>(std::get<0>(*h).get(), std::get<1>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w158(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).backend()); }
+    }
+    throw Mismatch{};
+}
+VALUE w159(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); In<bool> a1(argv[1]); In<std::optional<at::Device>> a2(argv[2]); return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).copy(a0.get(), a1.get(), a2.get())); }
@@ -909,70 +1174,70 @@ VALUE w122(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w123(VALUE self, int argc, VALUE* argv) {
+VALUE w160(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_borrowed<at::DeprecatedTypeProperties>(object<at::DeprecatedTypeProperties>(self).cpu(), self); }
     }
     throw Mismatch{};
 }
-VALUE w124(VALUE self, int argc, VALUE* argv) {
+VALUE w161(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_borrowed<at::DeprecatedTypeProperties>(object<at::DeprecatedTypeProperties>(self).cuda(), self); }
     }
     throw Mismatch{};
 }
-VALUE w125(VALUE self, int argc, VALUE* argv) {
+VALUE w162(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).device_type()); }
     }
     throw Mismatch{};
 }
-VALUE w126(VALUE self, int argc, VALUE* argv) {
+VALUE w163(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_borrowed<at::DeprecatedTypeProperties>(object<at::DeprecatedTypeProperties>(self).hip(), self); }
     }
     throw Mismatch{};
 }
-VALUE w127(VALUE self, int argc, VALUE* argv) {
+VALUE w164(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).id()); }
     }
     throw Mismatch{};
 }
-VALUE w128(VALUE self, int argc, VALUE* argv) {
+VALUE w165(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).is_cuda()); }
     }
     throw Mismatch{};
 }
-VALUE w129(VALUE self, int argc, VALUE* argv) {
+VALUE w166(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).is_sparse()); }
     }
     throw Mismatch{};
 }
-VALUE w130(VALUE self, int argc, VALUE* argv) {
+VALUE w167(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).is_sparse_csr()); }
     }
     throw Mismatch{};
 }
-VALUE w131(VALUE self, int argc, VALUE* argv) {
+VALUE w168(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).layout()); }
     }
     throw Mismatch{};
 }
-VALUE w132(VALUE self, int argc, VALUE* argv) {
+VALUE w169(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int16_t> a0(argv[0]); return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).options(a0.get())); }
@@ -980,385 +1245,456 @@ VALUE w132(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w133(VALUE self, int argc, VALUE* argv) {
+VALUE w170(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<std::optional<at::Device>> a0(argv[0]); return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).options(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w134(VALUE self, int argc, VALUE* argv) {
+VALUE w171(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_borrowed<at::DeprecatedTypeProperties>(object<at::DeprecatedTypeProperties>(self).privateUser1(), self); }
     }
     throw Mismatch{};
 }
-VALUE w135(VALUE self, int argc, VALUE* argv) {
+VALUE w172(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).scalarType()); }
     }
     throw Mismatch{};
 }
-VALUE w136(VALUE self, int argc, VALUE* argv) {
+VALUE w173(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { BackendIn a0(argv[0]); return wrap_borrowed<at::DeprecatedTypeProperties>(object<at::DeprecatedTypeProperties>(self).toBackend(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w137(VALUE self, int argc, VALUE* argv) {
+VALUE w174(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::ScalarType> a0(argv[0]); return wrap_borrowed<at::DeprecatedTypeProperties>(object<at::DeprecatedTypeProperties>(self).toScalarType(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w138(VALUE self, int argc, VALUE* argv) {
+VALUE w175(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).toString()); }
     }
     throw Mismatch{};
 }
-VALUE w139(VALUE self, int argc, VALUE* argv) {
+VALUE w176(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::DeprecatedTypeProperties>(self).typeMeta()); }
     }
     throw Mismatch{};
 }
-VALUE w140(VALUE self, int argc, VALUE* argv) {
+VALUE w177(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { StorageTh a0(argv[0]); In<bool> a1(argv[1]); return Out{self, argc, argv}(reimpl::unsafeStorageFromTH(object<at::DeprecatedTypeProperties>(self), a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w141(VALUE self, int argc, VALUE* argv) {
+VALUE w178(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { TensorTh a0(argv[0]); In<bool> a1(argv[1]); return Out{self, argc, argv}(reimpl::unsafeTensorFromTH(object<at::DeprecatedTypeProperties>(self), a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w142(VALUE self, int argc, VALUE* argv) {
+VALUE w179(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::DeprecatedTypePropertiesRegistry>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w143(VALUE self, int argc, VALUE* argv) {
+VALUE w180(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { BackendIn a0(argv[0]); In<at::ScalarType> a1(argv[1]); return wrap_borrowed<at::DeprecatedTypeProperties>(object<at::DeprecatedTypePropertiesRegistry>(self).getDeprecatedTypeProperties(a0.get(), a1.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w144(VALUE self, int argc, VALUE* argv) {
+VALUE w181(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::DisableRecordFunctionGuard>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w145(VALUE self, int argc, VALUE* argv) {
+VALUE w182(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(Owned<at::Generator>::get(self).getIntrusivePtr()); }
     }
     throw Mismatch{};
 }
-VALUE w149(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(Owned<at::Generator>::get(self).unsafeGetGeneratorImpl()); }
-    }
-    throw Mismatch{};
-}
-VALUE w150(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(reimpl::unsafeReleaseGeneratorImpl(Owned<at::Generator>::get(self))); }
-    }
-    throw Mismatch{};
-}
-VALUE w151(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::GetGeneratorForPrivateuse1(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w152(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<at::ScalarType> a0(argv[0]); return wrap_borrowed<at::DeprecatedTypeProperties>(at::HIP(a0.get()), self); }
-    }
-    throw Mismatch{};
-}
-VALUE w153(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { LinalgIn a0(argv[0]); return Out{self, argc, argv}(at::LinalgBackendToString(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w154(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<at::ScalarType> a0(argv[0]); return wrap_borrowed<at::DeprecatedTypeProperties>(at::MPS(a0.get()), self); }
-    }
-    throw Mismatch{};
-}
-VALUE w155(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return wrap_constructed(std::make_shared<at::NoTF32Guard>(), nullptr, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w156(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::NoTF32Guard::should_disable_tf32()); }
-    }
-    throw Mismatch{};
-}
-VALUE w157(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return wrap_constructed(std::make_shared<at::OperandInfo>(), nullptr, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w158(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::OperandInfo>>>(argv[0]); return wrap_constructed(std::make_shared<at::OperandInfo>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w159(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<OwnedBase>>(argv[0]); return wrap_constructed(std::make_shared<at::OperandInfo>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w160(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<Obj<at::OperandInfo>>>(argv[0]); return wrap_constructed(std::make_shared<at::OperandInfo>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w161(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { OwnedBase a0(argv[0]); object<at::OperandInfo>(self).exchange_tensor(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w162(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).is_device_defined()); }
-    }
-    throw Mismatch{};
-}
-VALUE w163(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).is_type_defined()); }
-    }
-    throw Mismatch{};
-}
-VALUE w164(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).options()); }
-    }
-    throw Mismatch{};
-}
-VALUE w165(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).original_tensor()); }
-    }
-    throw Mismatch{};
-}
-VALUE w166(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).original_tensor_base()); }
-    }
-    throw Mismatch{};
-}
-VALUE w167(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { object<at::OperandInfo>(self).restore_original_tensor(); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w168(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).tensor()); }
-    }
-    throw Mismatch{};
-}
-VALUE w169(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { OwnedBase a0(argv[0]); object<at::OperandInfo>(self).tensor(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w170(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).tensor_base()); }
-    }
-    throw Mismatch{};
-}
-VALUE w171(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { object<at::OperandInfo>(self).validate(); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w172(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return wrap_constructed(std::make_shared<at::OptionalTensorRef>(), nullptr, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w173(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::OptionalTensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::OptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w174(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<Obj<at::OptionalTensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::OptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w175(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<In<at::Tensor>>>(argv[0]); return wrap_constructed(std::make_shared<at::OptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w176(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OptionalTensorRef>(self).getTensorRef()); }
-    }
-    throw Mismatch{};
-}
-VALUE w177(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::OptionalTensorRef>(self).has_value()); }
-    }
-    throw Mismatch{};
-}
-VALUE w178(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).dequantize(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w179(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).dequantize_out(a0.get(), a1.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w180(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<c10::intrusive_ptr<at::Quantizer>> a0(argv[0]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).equalTo(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w181(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).intrusive_from_this()); }
-    }
-    throw Mismatch{};
-}
-VALUE w182(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).qscheme()); }
-    }
-    throw Mismatch{};
-}
-VALUE w183(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).quantize(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w184(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).scalar_type()); }
-    }
-    throw Mismatch{};
-}
-VALUE w185(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return wrap_constructed(std::make_shared<at::ROCmBackwardPassGuard>(), nullptr, argc, argv); }
-    }
-    throw Mismatch{};
-}
 VALUE w186(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(at::ROCmBackwardPassGuard::is_backward_pass()); }
+    case 1: { In<uint64_t> a0(argv[0]); return Out{self, argc, argv}(Owned<at::Generator>::get(self).philox_state(a0.get())); }
     }
     throw Mismatch{};
 }
 VALUE w187(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { RocmIn a0(argv[0]); return Out{self, argc, argv}(at::ROCmFABackendToString(a0.get())); }
+    case 0: { return Out{self, argc, argv}(Owned<at::Generator>::get(self).unsafeGetGeneratorImpl()); }
     }
     throw Mismatch{};
 }
 VALUE w188(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { auto h = std::make_shared<std::tuple<In<int64_t>, In<int64_t>>>(argv[0], argv[1]); return wrap_constructed(std::make_shared<at::Range>(std::get<0>(*h).get(), std::get<1>(*h).get()), h, argc, argv); }
+    case 0: { return Out{self, argc, argv}(reimpl::unsafeReleaseGeneratorImpl(Owned<at::Generator>::get(self))); }
     }
     throw Mismatch{};
 }
 VALUE w189(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::Range>(self).size()); }
+    case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::GetGeneratorForPrivateuse1(a0.get())); }
     }
     throw Mismatch{};
 }
 VALUE w190(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { PoolId a0(argv[0]); Enum<at::GraphCaptureMode> a1(argv[1]); object<at::GraphImplInterface>(self).capture_begin(a0.get(), a1.get()); return Qnil; }
+    case 1: { PoolId a0(argv[0]); object<at::GraphImplInterface>(self).capture_begin(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w191(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::GraphImplInterface>(self).capture_end(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w192(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<std::string> a0(argv[0]); object<at::GraphImplInterface>(self).debug_dump(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w193(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::GraphImplInterface>(self).enable_debug_mode(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w194(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::GraphImplInterface>(self).instantiate(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w195(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::GraphImplInterface>(self).pool()); }
+    }
+    throw Mismatch{};
+}
+VALUE w196(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::GraphImplInterface>(self).replay(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w197(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::GraphImplInterface>(self).reset(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w198(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::ScalarType> a0(argv[0]); return wrap_borrowed<at::DeprecatedTypeProperties>(at::HIP(a0.get()), self); }
+    }
+    throw Mismatch{};
+}
+VALUE w199(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { LinalgIn a0(argv[0]); return Out{self, argc, argv}(at::LinalgBackendToString(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w200(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::ScalarType> a0(argv[0]); return wrap_borrowed<at::DeprecatedTypeProperties>(at::MPS(a0.get()), self); }
+    }
+    throw Mismatch{};
+}
+VALUE w201(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return wrap_constructed(std::make_shared<at::NoTF32Guard>(), nullptr, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w202(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::NoTF32Guard::should_disable_fp32_reduced_precision()); }
+    }
+    throw Mismatch{};
+}
+VALUE w203(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::NoTF32Guard::should_disable_tf32()); }
+    }
+    throw Mismatch{};
+}
+VALUE w204(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return wrap_constructed(std::make_shared<at::OperandInfo>(), nullptr, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w205(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::OperandInfo>>>(argv[0]); return wrap_constructed(std::make_shared<at::OperandInfo>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w206(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<OwnedBase>>(argv[0]); return wrap_constructed(std::make_shared<at::OperandInfo>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w207(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<Obj<at::OperandInfo>>>(argv[0]); return wrap_constructed(std::make_shared<at::OperandInfo>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w208(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { OwnedBase a0(argv[0]); object<at::OperandInfo>(self).exchange_tensor(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w209(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).is_device_defined()); }
+    }
+    throw Mismatch{};
+}
+VALUE w210(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).is_type_defined()); }
+    }
+    throw Mismatch{};
+}
+VALUE w211(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).options()); }
+    }
+    throw Mismatch{};
+}
+VALUE w212(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).original_tensor()); }
+    }
+    throw Mismatch{};
+}
+VALUE w213(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).original_tensor_base()); }
+    }
+    throw Mismatch{};
+}
+VALUE w214(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::OperandInfo>(self).restore_original_tensor(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w215(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).tensor()); }
+    }
+    throw Mismatch{};
+}
+VALUE w216(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { OwnedBase a0(argv[0]); object<at::OperandInfo>(self).tensor(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w217(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OperandInfo>(self).tensor_base()); }
+    }
+    throw Mismatch{};
+}
+VALUE w218(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::OperandInfo>(self).validate(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w219(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return wrap_constructed(std::make_shared<at::OptionalTensorRef>(), nullptr, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w220(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::OptionalTensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::OptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w221(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<Obj<at::OptionalTensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::OptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w222(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<In<at::Tensor>>>(argv[0]); return wrap_constructed(std::make_shared<at::OptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w223(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OptionalTensorRef>(self).getTensorRef()); }
+    }
+    throw Mismatch{};
+}
+VALUE w224(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::OptionalTensorRef>(self).has_value()); }
+    }
+    throw Mismatch{};
+}
+VALUE w225(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).dequantize(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w226(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).dequantize_out(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w227(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<c10::intrusive_ptr<at::Quantizer>> a0(argv[0]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).equalTo(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w228(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).intrusive_from_this()); }
+    }
+    throw Mismatch{};
+}
+VALUE w229(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).qscheme()); }
+    }
+    throw Mismatch{};
+}
+VALUE w230(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).quantize(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w231(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}((*Owned<c10::intrusive_ptr<at::Quantizer>>::get(self)).scalar_type()); }
+    }
+    throw Mismatch{};
+}
+VALUE w232(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return wrap_constructed(std::make_shared<at::ROCmBackwardPassGuard>(), nullptr, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w233(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::ROCmBackwardPassGuard::is_backward_pass()); }
+    }
+    throw Mismatch{};
+}
+VALUE w234(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { RocmIn a0(argv[0]); return Out{self, argc, argv}(at::ROCmFABackendToString(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w235(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { auto h = std::make_shared<std::tuple<In<int64_t>, In<int64_t>>>(argv[0], argv[1]); return wrap_constructed(std::make_shared<at::Range>(std::get<0>(*h).get(), std::get<1>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w236(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::Range>(self).size()); }
+    }
+    throw Mismatch{};
+}
+VALUE w237(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Enum<at::RecordScope>>>(argv[0]); return wrap_constructed(std::make_shared<at::RecordFunction>(std::get<0>(*h).get()), h, argc, argv); }
@@ -1366,301 +1702,301 @@ VALUE w190(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w191(VALUE self, int argc, VALUE* argv) {
+VALUE w238(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Copy<at::StepCallbacks>>>(argv[0]); return wrap_constructed(std::make_shared<at::RecordFunction>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w192(VALUE self, int argc, VALUE* argv) {
+VALUE w239(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { object<at::RecordFunction>(self)._setAsync(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w193(VALUE self, int argc, VALUE* argv) {
+VALUE w240(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { object<at::RecordFunction>(self)._setStaticRuntimeOutVariant(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w194(VALUE self, int argc, VALUE* argv) {
+VALUE w241(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::RecordFunction::currentThreadId()); }
     }
     throw Mismatch{};
 }
-VALUE w195(VALUE self, int argc, VALUE* argv) {
+VALUE w242(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).debugHandle()); }
     }
     throw Mismatch{};
 }
-VALUE w196(VALUE self, int argc, VALUE* argv) {
+VALUE w243(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { object<at::RecordFunction>(self).end(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w197(VALUE self, int argc, VALUE* argv) {
+VALUE w244(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).forwardThreadId()); }
     }
     throw Mismatch{};
 }
-VALUE w198(VALUE self, int argc, VALUE* argv) {
+VALUE w245(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::RecordFunction::getDefaultNodeId()); }
     }
     throw Mismatch{};
 }
-VALUE w199(VALUE self, int argc, VALUE* argv) {
+VALUE w246(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).handle()); }
     }
     throw Mismatch{};
 }
-VALUE w200(VALUE self, int argc, VALUE* argv) {
+VALUE w247(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).inputs()); }
     }
     throw Mismatch{};
 }
-VALUE w201(VALUE self, int argc, VALUE* argv) {
+VALUE w248(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { object<at::RecordFunction>(self).invalidateInputs(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w202(VALUE self, int argc, VALUE* argv) {
+VALUE w249(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).isActive()); }
     }
     throw Mismatch{};
 }
-VALUE w203(VALUE self, int argc, VALUE* argv) {
+VALUE w250(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).isAsync()); }
     }
     throw Mismatch{};
 }
-VALUE w204(VALUE self, int argc, VALUE* argv) {
+VALUE w251(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).isNcclMeta()); }
     }
     throw Mismatch{};
 }
-VALUE w205(VALUE self, int argc, VALUE* argv) {
+VALUE w252(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).isStaticRuntimeOutVariant()); }
     }
     throw Mismatch{};
 }
-VALUE w206(VALUE self, int argc, VALUE* argv) {
+VALUE w253(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).kwinputs()); }
     }
     throw Mismatch{};
 }
-VALUE w207(VALUE self, int argc, VALUE* argv) {
+VALUE w254(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).name()); }
     }
     throw Mismatch{};
 }
-VALUE w208(VALUE self, int argc, VALUE* argv) {
+VALUE w255(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).needsInputs()); }
     }
     throw Mismatch{};
 }
-VALUE w209(VALUE self, int argc, VALUE* argv) {
+VALUE w256(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).needsOutputs()); }
     }
     throw Mismatch{};
 }
-VALUE w210(VALUE self, int argc, VALUE* argv) {
+VALUE w257(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).num_inputs()); }
     }
     throw Mismatch{};
 }
-VALUE w211(VALUE self, int argc, VALUE* argv) {
+VALUE w258(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).num_outputs()); }
     }
     throw Mismatch{};
 }
-VALUE w212(VALUE self, int argc, VALUE* argv) {
+VALUE w259(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).outputs()); }
     }
     throw Mismatch{};
 }
-VALUE w213(VALUE self, int argc, VALUE* argv) {
+VALUE w260(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).overload_name()); }
     }
     throw Mismatch{};
 }
-VALUE w214(VALUE self, int argc, VALUE* argv) {
+VALUE w261(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).scope()); }
     }
     throw Mismatch{};
 }
-VALUE w215(VALUE self, int argc, VALUE* argv) {
+VALUE w262(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).seqNr()); }
     }
     throw Mismatch{};
 }
-VALUE w216(VALUE self, int argc, VALUE* argv) {
+VALUE w263(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); object<at::RecordFunction>(self).setDebugHandle(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w217(VALUE self, int argc, VALUE* argv) {
+VALUE w264(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); at::RecordFunction::setDefaultNodeId(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w218(VALUE self, int argc, VALUE* argv) {
+VALUE w265(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<uint64_t> a0(argv[0]); object<at::RecordFunction>(self).setForwardThreadId(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w219(VALUE self, int argc, VALUE* argv) {
+VALUE w266(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<RecordFunctionHandle> a0(argv[0]); object<at::RecordFunction>(self).setHandle(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w220(VALUE self, int argc, VALUE* argv) {
+VALUE w267(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { List<c10::IValue> a0(argv[0]); object<at::RecordFunction>(self).setOutputs(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w221(VALUE self, int argc, VALUE* argv) {
+VALUE w268(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Vector<c10::IValue> a0(argv[0]); object<at::RecordFunction>(self).setOutputs(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w222(VALUE self, int argc, VALUE* argv) {
+VALUE w269(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunction>(self).threadId()); }
     }
     throw Mismatch{};
 }
-VALUE w223(VALUE self, int argc, VALUE* argv) {
+VALUE w270(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Enum<at::RecordScope> a0(argv[0]); return Out{self, argc, argv}(object<at::RecordFunctionCallback>(self).checkScope(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w224(VALUE self, int argc, VALUE* argv) {
+VALUE w271(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::RecordFunctionCallback>(object<at::RecordFunctionCallback>(self).needsIds(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w225(VALUE self, int argc, VALUE* argv) {
+VALUE w272(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunctionCallback>(self).needsIds()); }
     }
     throw Mismatch{};
 }
-VALUE w226(VALUE self, int argc, VALUE* argv) {
+VALUE w273(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::RecordFunctionCallback>(object<at::RecordFunctionCallback>(self).needsInputs(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w227(VALUE self, int argc, VALUE* argv) {
+VALUE w274(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunctionCallback>(self).needsInputs()); }
     }
     throw Mismatch{};
 }
-VALUE w228(VALUE self, int argc, VALUE* argv) {
+VALUE w275(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::RecordFunctionCallback>(object<at::RecordFunctionCallback>(self).needsOutputs(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w229(VALUE self, int argc, VALUE* argv) {
+VALUE w276(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunctionCallback>(self).needsOutputs()); }
     }
     throw Mismatch{};
 }
-VALUE w230(VALUE self, int argc, VALUE* argv) {
+VALUE w277(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<double> a0(argv[0]); return wrap_borrowed<at::RecordFunctionCallback>(object<at::RecordFunctionCallback>(self).samplingProb(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w231(VALUE self, int argc, VALUE* argv) {
+VALUE w278(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::RecordFunctionCallback>(self).samplingProb()); }
     }
     throw Mismatch{};
 }
-VALUE w232(VALUE self, int argc, VALUE* argv) {
+VALUE w279(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Scopes a0(argv[0]); return wrap_borrowed<at::RecordFunctionCallback>(object<at::RecordFunctionCallback>(self).scopes(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w233(VALUE self, int argc, VALUE* argv) {
+VALUE w280(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<bool>>>(argv[0]); return wrap_constructed(std::make_shared<at::RecordFunctionGuard>(std::get<0>(*h).get()), h, argc, argv); }
@@ -1668,7 +2004,7 @@ VALUE w233(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w234(VALUE self, int argc, VALUE* argv) {
+VALUE w281(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<std::string> a0(argv[0]); In<bool> a1(argv[1]); at::SavedTensorDefaultHooks::disable(a0.get(), a1.get()); return Qnil; }
@@ -1676,168 +2012,168 @@ VALUE w234(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w235(VALUE self, int argc, VALUE* argv) {
+VALUE w282(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::SavedTensorDefaultHooks::enable(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w236(VALUE self, int argc, VALUE* argv) {
+VALUE w283(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::SavedTensorDefaultHooks::get_disabled_error_message()); }
     }
     throw Mismatch{};
 }
-VALUE w237(VALUE self, int argc, VALUE* argv) {
+VALUE w284(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::SavedTensorDefaultHooks::is_enabled()); }
     }
     throw Mismatch{};
 }
-VALUE w238(VALUE self, int argc, VALUE* argv) {
+VALUE w285(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::SavedTensorDefaultHooks::lazy_initialize(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w239(VALUE self, int argc, VALUE* argv) {
+VALUE w286(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return Out{self, argc, argv}(at::SavedTensorDefaultHooks::set_tracing(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w240(VALUE self, int argc, VALUE* argv) {
+VALUE w287(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Obj<at::TensorIterator>>>(argv[0]); return wrap_constructed(std::make_shared<at::SplitUntil32Bit>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w241(VALUE self, int argc, VALUE* argv) {
+VALUE w288(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_kept<at::SplitUntil32Bit::iterator>(object<at::SplitUntil32Bit>(self).begin(), self); }
     }
     throw Mismatch{};
 }
-VALUE w242(VALUE self, int argc, VALUE* argv) {
+VALUE w289(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_kept<at::SplitUntil32Bit::iterator>(object<at::SplitUntil32Bit>(self).end(), self); }
     }
     throw Mismatch{};
 }
-VALUE w243(VALUE self, int argc, VALUE* argv) {
+VALUE w290(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::SplitUntil32Bit::iterator>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w244(VALUE self, int argc, VALUE* argv) {
+VALUE w291(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Obj<at::TensorIterator>>>(argv[0]); return wrap_constructed(std::make_shared<at::SplitUntil32Bit::iterator>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w245(VALUE self, int argc, VALUE* argv) {
+VALUE w292(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::SplitUntil32Bit::iterator>>>(argv[0]); return wrap_constructed(std::make_shared<at::SplitUntil32Bit::iterator>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w246(VALUE self, int argc, VALUE* argv) {
+VALUE w293(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::StepCallbacks>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w247(VALUE self, int argc, VALUE* argv) {
+VALUE w294(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { auto h = std::make_shared<std::tuple<In<uint64_t>, Enum<at::RecordScope>>>(argv[0], argv[1]); return wrap_constructed(std::make_shared<at::StepCallbacks>(std::get<0>(*h).get(), std::get<1>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w248(VALUE self, int argc, VALUE* argv) {
+VALUE w295(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::StepCallbacks>(self).empty()); }
     }
     throw Mismatch{};
 }
-VALUE w249(VALUE self, int argc, VALUE* argv) {
+VALUE w296(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::StringView>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w250(VALUE self, int argc, VALUE* argv) {
+VALUE w297(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Text>>(argv[0]); return wrap_constructed(std::make_shared<at::StringView>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w251(VALUE self, int argc, VALUE* argv) {
+VALUE w298(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<std::string>>>(argv[0]); return wrap_constructed(std::make_shared<at::StringView>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w252(VALUE self, int argc, VALUE* argv) {
+VALUE w299(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::StringView>(self).str()); }
     }
     throw Mismatch{};
 }
-VALUE w253(VALUE self, int argc, VALUE* argv) {
+VALUE w300(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 4: { List<at::Tensor> a0(argv[0]); In<std::optional<at::Tensor>> a1(argv[1]); In<std::optional<bool>> a2(argv[2]); In<bool> a3(argv[3]); In<at::Tensor>(self).get()._backward(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w254(VALUE self, int argc, VALUE* argv) {
+VALUE w301(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<uint64_t> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get()._fw_grad(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w255(VALUE self, int argc, VALUE* argv) {
+VALUE w302(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); In<uint64_t> a1(argv[1]); In<bool> a2(argv[2]); In<at::Tensor>(self).get()._set_fw_grad(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w256(VALUE self, int argc, VALUE* argv) {
+VALUE w303(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().cuda()); }
     }
     throw Mismatch{};
 }
-VALUE w257(VALUE self, int argc, VALUE* argv) {
+VALUE w304(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().data()); }
     }
     throw Mismatch{};
 }
-VALUE w258(VALUE self, int argc, VALUE* argv) {
+VALUE w305(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::MemoryFormat> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get().expect_contiguous(a0.get())); }
@@ -1845,154 +2181,154 @@ VALUE w258(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w260(VALUE self, int argc, VALUE* argv) {
+VALUE w307(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().hip()); }
     }
     throw Mismatch{};
 }
-VALUE w261(VALUE self, int argc, VALUE* argv) {
+VALUE w308(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().meta()); }
     }
     throw Mismatch{};
 }
-VALUE w262(VALUE self, int argc, VALUE* argv) {
+VALUE w309(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().metal()); }
     }
     throw Mismatch{};
 }
-VALUE w263(VALUE self, int argc, VALUE* argv) {
+VALUE w310(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().mutable_grad()); }
     }
     throw Mismatch{};
 }
-VALUE w264(VALUE self, int argc, VALUE* argv) {
+VALUE w311(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { BackendIn a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get().toBackend(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w265(VALUE self, int argc, VALUE* argv) {
+VALUE w312(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::ScalarType> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get().toType(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w266(VALUE self, int argc, VALUE* argv) {
+VALUE w313(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_borrowed<at::DeprecatedTypeProperties>(In<at::Tensor>(self).get().type(), self); }
     }
     throw Mismatch{};
 }
-VALUE w267(VALUE self, int argc, VALUE* argv) {
+VALUE w314(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().ve()); }
     }
     throw Mismatch{};
 }
-VALUE w268(VALUE self, int argc, VALUE* argv) {
+VALUE w315(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().vulkan()); }
     }
     throw Mismatch{};
 }
-VALUE w269(VALUE self, int argc, VALUE* argv) {
+VALUE w316(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { ImplPtr a0(argv[0]); return Out{self, argc, argv}(at::Tensor::wrap_tensor_impl(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w270(VALUE self, int argc, VALUE* argv) {
+VALUE w317(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { auto h = std::make_shared<std::tuple<In<at::Tensor>, Text, In<int>>>(argv[0], argv[1], argv[2]); return wrap_constructed(std::make_shared<at::TensorArg>(std::get<0>(*h).get(), std::get<1>(*h).get(), std::get<2>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w271(VALUE self, int argc, VALUE* argv) {
+VALUE w318(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get()._base()); }
     }
     throw Mismatch{};
 }
-VALUE w272(VALUE self, int argc, VALUE* argv) {
+VALUE w319(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<uint64_t> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get()._fw_grad(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w273(VALUE self, int argc, VALUE* argv) {
+VALUE w320(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get()._is_zerotensor()); }
     }
     throw Mismatch{};
 }
-VALUE w274(VALUE self, int argc, VALUE* argv) {
+VALUE w321(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); In<at::Tensor>(self).get()._set_conj(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w275(VALUE self, int argc, VALUE* argv) {
+VALUE w322(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); In<uint64_t> a1(argv[1]); In<bool> a2(argv[2]); In<at::Tensor>(self).get()._set_fw_grad(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w276(VALUE self, int argc, VALUE* argv) {
+VALUE w323(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); In<at::Tensor>(self).get()._set_neg(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w277(VALUE self, int argc, VALUE* argv) {
+VALUE w324(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); In<at::Tensor>(self).get()._set_zero(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w278(VALUE self, int argc, VALUE* argv) {
+VALUE w325(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get()._version()); }
     }
     throw Mismatch{};
 }
-VALUE w279(VALUE self, int argc, VALUE* argv) {
+VALUE w326(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().data()); }
     }
     throw Mismatch{};
 }
-VALUE w280(VALUE self, int argc, VALUE* argv) {
+VALUE w327(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().dtype()); }
     }
     throw Mismatch{};
 }
-VALUE w281(VALUE self, int argc, VALUE* argv) {
+VALUE w328(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::MemoryFormat> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get().expect_contiguous(a0.get())); }
@@ -2000,63 +2336,99 @@ VALUE w281(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w283(VALUE self, int argc, VALUE* argv) {
+VALUE w330(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().grad_dtype()); }
+    }
+    throw Mismatch{};
+}
+VALUE w331(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::MemoryFormat> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get().is_contiguous_or_false(a0.get())); }
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().is_contiguous_or_false()); }
+    }
+    throw Mismatch{};
+}
+VALUE w332(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().is_fake()); }
+    }
+    throw Mismatch{};
+}
+VALUE w333(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().is_uniquely_owned()); }
+    }
+    throw Mismatch{};
+}
+VALUE w334(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().key_set()); }
     }
     throw Mismatch{};
 }
-VALUE w284(VALUE self, int argc, VALUE* argv) {
+VALUE w335(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().name()); }
     }
     throw Mismatch{};
 }
-VALUE w285(VALUE self, int argc, VALUE* argv) {
+VALUE w336(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().options()); }
     }
     throw Mismatch{};
 }
-VALUE w286(VALUE self, int argc, VALUE* argv) {
+VALUE w337(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { In<at::Tensor>(self).get().print(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w287(VALUE self, int argc, VALUE* argv) {
+VALUE w338(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().quantizer()); }
     }
     throw Mismatch{};
 }
-VALUE w288(VALUE self, int argc, VALUE* argv) {
+VALUE w339(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { In<at::Tensor>(self).get().reset(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w289(VALUE self, int argc, VALUE* argv) {
+VALUE w340(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); In<at::Tensor>(self).get().set_data(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w290(VALUE self, int argc, VALUE* argv) {
+VALUE w341(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<std::optional<at::ScalarType>> a0(argv[0]); In<at::Tensor>(self).get().set_grad_dtype(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w342(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { In<at::Tensor>(self).get().share_memory_(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w291(VALUE self, int argc, VALUE* argv) {
+VALUE w343(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get().suggest_memory_format(a0.get())); }
@@ -2064,490 +2436,505 @@ VALUE w291(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w292(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().toString()); }
-    }
-    throw Mismatch{};
-}
-VALUE w293(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().unsafeGetTensorImpl()); }
-    }
-    throw Mismatch{};
-}
-VALUE w294(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().unsafeReleaseIntrusivePtr()); }
-    }
-    throw Mismatch{};
-}
-VALUE w295(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(reimpl::unsafeReleaseTensorImpl(In<at::Tensor>(self).get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w296(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return wrap_constructed(std::make_shared<at::TensorBase::unsafe_borrow_t>(), nullptr, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w297(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().use_count()); }
-    }
-    throw Mismatch{};
-}
-VALUE w298(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().weak_use_count()); }
-    }
-    throw Mismatch{};
-}
-VALUE w299(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { ImplPtr a0(argv[0]); return Out{self, argc, argv}(at::TensorBase::wrap_tensor_impl(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w300(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return wrap_constructed(std::make_shared<at::TensorGeometry>(), nullptr, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w301(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<List<c10::SymInt>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorGeometry>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w302(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<In<at::Tensor>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorGeometry>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w303(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { auto h = std::make_shared<std::tuple<Vector<c10::SymInt>, Vector<c10::SymInt>, In<c10::SymInt>>>(argv[0], argv[1], argv[2]); return wrap_constructed(std::make_shared<at::TensorGeometry>(std::get<0>(*h).get(), std::get<1>(*h).get(), std::get<2>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w304(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).dim()); }
-    }
-    throw Mismatch{};
-}
-VALUE w305(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).is_contiguous()); }
-    }
-    throw Mismatch{};
-}
-VALUE w306(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).mutable_sizes()); }
-    }
-    throw Mismatch{};
-}
-VALUE w307(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).mutable_storage_offset()); }
-    }
-    throw Mismatch{};
-}
-VALUE w308(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).mutable_strides()); }
-    }
-    throw Mismatch{};
-}
-VALUE w309(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).numel()); }
-    }
-    throw Mismatch{};
-}
-VALUE w310(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { object<at::TensorGeometry>(self).recompute(); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w311(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).size(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w312(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sizes()); }
-    }
-    throw Mismatch{};
-}
-VALUE w313(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).storage_offset()); }
-    }
-    throw Mismatch{};
-}
-VALUE w314(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).stride(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w315(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).strides()); }
-    }
-    throw Mismatch{};
-}
-VALUE w316(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_numel()); }
-    }
-    throw Mismatch{};
-}
-VALUE w317(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_size(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w318(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_sizes()); }
-    }
-    throw Mismatch{};
-}
-VALUE w319(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_storage_offset()); }
-    }
-    throw Mismatch{};
-}
-VALUE w320(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_stride(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w321(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_strides()); }
-    }
-    throw Mismatch{};
-}
-VALUE w322(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<int64_t> a0(argv[0]); In<int64_t> a1(argv[1]); return wrap_owned<at::TensorGeometry>(object<at::TensorGeometry>(self).transpose(a0.get(), a1.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w323(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<Obj<at::TensorArg>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorGeometryArg>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w324(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { auto h = std::make_shared<std::tuple<Obj<at::TensorGeometry>, Text, In<int>>>(argv[0], argv[1], argv[2]); return wrap_constructed(std::make_shared<at::TensorGeometryArg>(std::get<0>(*h).get(), std::get<1>(*h).get(), std::get<2>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w325(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 0: { return wrap_constructed(std::make_shared<at::TensorIterator>(), nullptr, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w326(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { auto h = std::make_shared<std::tuple<Obj<at::TensorIterator>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorIterator>(std::get<0>(*h).get()), h, argc, argv); }
-    }
-    throw Mismatch{};
-}
-VALUE w327(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::binary_float_op(a0.get(), a1.get(), a2.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w328(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::binary_op(a0.get(), a1.get(), a2.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w329(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::borrowing_binary_op(a0.get(), a1.get(), a2.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w330(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<at::Tensor> a0(argv[0]); return wrap_owned<at::TensorIterator>(at::TensorIterator::borrowing_nullary_op(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w331(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::comparison_op(a0.get(), a1.get(), a2.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w332(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).maybe_get_output(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w333(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { In<at::Tensor> a0(argv[0]); return wrap_owned<at::TensorIterator>(at::TensorIterator::nullary_op(a0.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w334(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::reduce_op(a0.get(), a1.get(), a2.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w335(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return wrap_owned<at::TensorIterator>(at::TensorIterator::reduce_op(a0.get(), a1.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w336(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return wrap_owned<at::TensorIterator>(at::TensorIterator::unary_float_op(a0.get(), a1.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w337(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return wrap_owned<at::TensorIterator>(at::TensorIterator::unary_op(a0.get(), a1.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w338(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<int64_t> a0(argv[0]); Address a1(argv[1]); object<at::TensorIterator>(self)._unsafe_set_arg_data(a0.get(), a1.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w339(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { In<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); object<at::TensorIterator>(self)._unsafe_set_arg_strides(a0.get(), a1.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w340(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 2: { List<int64_t> a0(argv[0]); In<int> a1(argv[1]); return Out{self, argc, argv}(reimpl::apply_perm_and_mul(object<at::TensorIterator>(self), a0.get(), a1.get())); }
-    }
-    throw Mismatch{};
-}
-VALUE w341(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 1: { Obj<at::TensorIteratorConfig> a0(argv[0]); object<at::TensorIterator>(self).build(a0.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w342(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_binary_float_op(a0.get(), a1.get(), a2.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
-VALUE w343(VALUE self, int argc, VALUE* argv) {
-    using namespace at;
-    switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_binary_op(a0.get(), a1.get(), a2.get()); return Qnil; }
-    }
-    throw Mismatch{};
-}
 VALUE w344(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_binary_float_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    case 1: { In<at::MemoryFormat> a0(argv[0]); return Out{self, argc, argv}(In<at::Tensor>(self).get().sym_is_contiguous(a0.get())); }
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().sym_is_contiguous()); }
     }
     throw Mismatch{};
 }
 VALUE w345(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_binary_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().toString()); }
     }
     throw Mismatch{};
 }
 VALUE w346(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_comparison_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().unsafeGetTensorImpl()); }
     }
     throw Mismatch{};
 }
 VALUE w347(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_except_last_argument_comparison_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().unsafeReleaseIntrusivePtr()); }
     }
     throw Mismatch{};
 }
 VALUE w348(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_borrowing_unary_float_op(a0.get(), a1.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(reimpl::unsafeReleaseTensorImpl(In<at::Tensor>(self).get())); }
     }
     throw Mismatch{};
 }
 VALUE w349(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_borrowing_unary_force_boolean_op(a0.get(), a1.get()); return Qnil; }
+    case 0: { return wrap_constructed(std::make_shared<at::TensorBase::unsafe_borrow_t>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
 VALUE w350(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_borrowing_unary_op(a0.get(), a1.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().use_count()); }
     }
     throw Mismatch{};
 }
 VALUE w351(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_comparison_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    case 0: { return Out{self, argc, argv}(In<at::Tensor>(self).get().weak_use_count()); }
     }
     throw Mismatch{};
 }
 VALUE w352(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_output_borrowing_argument_owning_unary_op(a0.get(), a1.get()); return Qnil; }
+    case 1: { ImplPtr a0(argv[0]); return Out{self, argc, argv}(at::TensorBase::wrap_tensor_impl(a0.get())); }
     }
     throw Mismatch{};
 }
 VALUE w353(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 4: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); In<at::Tensor> a3(argv[3]); object<at::TensorIterator>(self).build_ternary_op(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
+    case 0: { return wrap_constructed(std::make_shared<at::TensorGeometry>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
 VALUE w354(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_unary_float_op(a0.get(), a1.get()); return Qnil; }
+    case 1: { auto h = std::make_shared<std::tuple<List<c10::SymInt>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorGeometry>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
 VALUE w355(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_unary_op(a0.get(), a1.get()); return Qnil; }
+    case 1: { auto h = std::make_shared<std::tuple<In<at::Tensor>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorGeometry>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
 VALUE w356(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).can_use_32bit_indexing()); }
+    case 3: { auto h = std::make_shared<std::tuple<Vector<c10::SymInt>, Vector<c10::SymInt>, In<c10::SymInt>>>(argv[0], argv[1], argv[2]); return wrap_constructed(std::make_shared<at::TensorGeometry>(std::get<0>(*h).get(), std::get<1>(*h).get(), std::get<2>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
 VALUE w357(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { object<at::TensorIterator>(self).cast_outputs(); return Qnil; }
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).dim()); }
     }
     throw Mismatch{};
 }
 VALUE w358(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).common_dtype()); }
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).is_contiguous()); }
     }
     throw Mismatch{};
 }
 VALUE w359(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).compatible_stride(a0.get())); }
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).mutable_sizes()); }
     }
     throw Mismatch{};
 }
 VALUE w360(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
-    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).data_ptr(a0.get())); }
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).mutable_storage_offset()); }
     }
     throw Mismatch{};
 }
 VALUE w361(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).mutable_strides()); }
+    }
+    throw Mismatch{};
+}
+VALUE w362(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).numel()); }
+    }
+    throw Mismatch{};
+}
+VALUE w363(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::TensorGeometry>(self).recompute(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w364(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).size(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w365(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sizes()); }
+    }
+    throw Mismatch{};
+}
+VALUE w366(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).storage_offset()); }
+    }
+    throw Mismatch{};
+}
+VALUE w367(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).stride(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w368(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).strides()); }
+    }
+    throw Mismatch{};
+}
+VALUE w369(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_numel()); }
+    }
+    throw Mismatch{};
+}
+VALUE w370(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_size(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w371(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_sizes()); }
+    }
+    throw Mismatch{};
+}
+VALUE w372(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_storage_offset()); }
+    }
+    throw Mismatch{};
+}
+VALUE w373(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_stride(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w374(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorGeometry>(self).sym_strides()); }
+    }
+    throw Mismatch{};
+}
+VALUE w375(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<int64_t> a0(argv[0]); In<int64_t> a1(argv[1]); return wrap_owned<at::TensorGeometry>(object<at::TensorGeometry>(self).transpose(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w376(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<Obj<at::TensorArg>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorGeometryArg>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w377(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { auto h = std::make_shared<std::tuple<Obj<at::TensorGeometry>, Text, In<int>>>(argv[0], argv[1], argv[2]); return wrap_constructed(std::make_shared<at::TensorGeometryArg>(std::get<0>(*h).get(), std::get<1>(*h).get(), std::get<2>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w378(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return wrap_constructed(std::make_shared<at::TensorIterator>(), nullptr, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w379(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<Obj<at::TensorIterator>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorIterator>(std::get<0>(*h).get()), h, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w380(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::binary_float_op(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w381(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::binary_op(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w382(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::borrowing_binary_op(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w383(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::Tensor> a0(argv[0]); return wrap_owned<at::TensorIterator>(at::TensorIterator::borrowing_nullary_op(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w384(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::comparison_op(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w385(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).maybe_get_output(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w386(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::Tensor> a0(argv[0]); return wrap_owned<at::TensorIterator>(at::TensorIterator::nullary_op(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w387(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return wrap_owned<at::TensorIterator>(at::TensorIterator::reduce_op(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w388(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return wrap_owned<at::TensorIterator>(at::TensorIterator::reduce_op(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w389(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 4: { In<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); List<int64_t> a2(argv[2]); In<at::TensorOptions> a3(argv[3]); object<at::TensorIterator>(self).set_output_raw_strided(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w390(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return wrap_owned<at::TensorIterator>(at::TensorIterator::unary_float_op(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w391(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return wrap_owned<at::TensorIterator>(at::TensorIterator::unary_op(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w392(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<int64_t> a0(argv[0]); Address a1(argv[1]); object<at::TensorIterator>(self)._unsafe_set_arg_data(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w393(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); object<at::TensorIterator>(self)._unsafe_set_arg_strides(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w394(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { List<int64_t> a0(argv[0]); In<int> a1(argv[1]); return Out{self, argc, argv}(reimpl::apply_perm_and_mul(object<at::TensorIterator>(self), a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w395(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { Obj<at::TensorIteratorConfig> a0(argv[0]); object<at::TensorIterator>(self).build(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w396(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_binary_float_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w397(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_binary_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w398(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_binary_float_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w399(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_binary_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w400(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_comparison_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w401(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_borrowing_except_last_argument_comparison_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w402(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_borrowing_unary_float_op(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w403(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_borrowing_unary_force_boolean_op(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w404(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_borrowing_unary_op(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w405(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); object<at::TensorIterator>(self).build_comparison_op(a0.get(), a1.get(), a2.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w406(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_output_borrowing_argument_owning_unary_op(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w407(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 4: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); In<at::Tensor> a3(argv[3]); object<at::TensorIterator>(self).build_ternary_op(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w408(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_unary_float_op(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w409(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); object<at::TensorIterator>(self).build_unary_op(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w410(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).can_use_32bit_indexing()); }
+    }
+    throw Mismatch{};
+}
+VALUE w411(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::TensorIterator>(self).cast_outputs(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w412(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).common_dtype()); }
+    }
+    throw Mismatch{};
+}
+VALUE w413(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).compatible_stride(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w414(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).data_ptr(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w415(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).device(a0.get())); }
@@ -2555,7 +2942,7 @@ VALUE w361(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w362(VALUE self, int argc, VALUE* argv) {
+VALUE w416(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).device_type(a0.get())); }
@@ -2563,7 +2950,7 @@ VALUE w362(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w363(VALUE self, int argc, VALUE* argv) {
+VALUE w417(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).dtype(a0.get())); }
@@ -2571,56 +2958,56 @@ VALUE w363(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w364(VALUE self, int argc, VALUE* argv) {
+VALUE w418(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).element_size(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w365(VALUE self, int argc, VALUE* argv) {
+VALUE w419(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).get_base_ptrs()); }
     }
     throw Mismatch{};
 }
-VALUE w366(VALUE self, int argc, VALUE* argv) {
+VALUE w420(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).get_dim_strides(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w367(VALUE self, int argc, VALUE* argv) {
+VALUE w421(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).get_dim_to_split()); }
     }
     throw Mismatch{};
 }
-VALUE w368(VALUE self, int argc, VALUE* argv) {
+VALUE w422(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).get_inner_strides()); }
     }
     throw Mismatch{};
 }
-VALUE w369(VALUE self, int argc, VALUE* argv) {
+VALUE w423(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).get_strides()); }
     }
     throw Mismatch{};
 }
-VALUE w370(VALUE self, int argc, VALUE* argv) {
+VALUE w424(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).has_contiguous_first_dim()); }
     }
     throw Mismatch{};
 }
-VALUE w371(VALUE self, int argc, VALUE* argv) {
+VALUE w425(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).input(a0.get())); }
@@ -2628,7 +3015,7 @@ VALUE w371(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w372(VALUE self, int argc, VALUE* argv) {
+VALUE w426(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).input_base(a0.get())); }
@@ -2636,7 +3023,7 @@ VALUE w372(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w373(VALUE self, int argc, VALUE* argv) {
+VALUE w427(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).input_dtype(a0.get())); }
@@ -2644,112 +3031,119 @@ VALUE w373(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w374(VALUE self, int argc, VALUE* argv) {
+VALUE w428(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { List<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).invert_perm(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w375(VALUE self, int argc, VALUE* argv) {
+VALUE w429(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).is_contiguous()); }
     }
     throw Mismatch{};
 }
-VALUE w376(VALUE self, int argc, VALUE* argv) {
+VALUE w430(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).is_cpu_scalar(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w377(VALUE self, int argc, VALUE* argv) {
+VALUE w431(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).is_dim_reduced(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w378(VALUE self, int argc, VALUE* argv) {
+VALUE w432(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).is_final_output()); }
     }
     throw Mismatch{};
 }
-VALUE w379(VALUE self, int argc, VALUE* argv) {
+VALUE w433(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).is_scalar(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w380(VALUE self, int argc, VALUE* argv) {
+VALUE w434(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).is_trivial_1d()); }
     }
     throw Mismatch{};
 }
-VALUE w381(VALUE self, int argc, VALUE* argv) {
+VALUE w435(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).maybe_common_dtype()); }
+    }
+    throw Mismatch{};
+}
+VALUE w436(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<int> a0(argv[0]); In<int64_t> a1(argv[1]); In<int64_t> a2(argv[2]); object<at::TensorIterator>(self).narrow(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w382(VALUE self, int argc, VALUE* argv) {
+VALUE w437(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).ndim()); }
     }
     throw Mismatch{};
 }
-VALUE w383(VALUE self, int argc, VALUE* argv) {
+VALUE w438(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).ninputs()); }
     }
     throw Mismatch{};
 }
-VALUE w384(VALUE self, int argc, VALUE* argv) {
+VALUE w439(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).noutputs()); }
     }
     throw Mismatch{};
 }
-VALUE w385(VALUE self, int argc, VALUE* argv) {
+VALUE w440(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).ntensors()); }
     }
     throw Mismatch{};
 }
-VALUE w386(VALUE self, int argc, VALUE* argv) {
+VALUE w441(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).num_output_elements()); }
     }
     throw Mismatch{};
 }
-VALUE w387(VALUE self, int argc, VALUE* argv) {
+VALUE w442(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).num_reduce_dims()); }
     }
     throw Mismatch{};
 }
-VALUE w388(VALUE self, int argc, VALUE* argv) {
+VALUE w443(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).numel()); }
     }
     throw Mismatch{};
 }
-VALUE w389(VALUE self, int argc, VALUE* argv) {
+VALUE w444(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); return wrap_borrowed<at::OperandInfo>(object<at::TensorIterator>(self).operand(a0.get()), self); }
@@ -2757,7 +3151,7 @@ VALUE w389(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w390(VALUE self, int argc, VALUE* argv) {
+VALUE w445(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); return wrap_borrowed<const at::OperandInfo>(object<at::TensorIterator>(self).operand(a0.get()), self); }
@@ -2765,7 +3159,7 @@ VALUE w390(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w391(VALUE self, int argc, VALUE* argv) {
+VALUE w446(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).output(a0.get())); }
@@ -2773,7 +3167,7 @@ VALUE w391(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w392(VALUE self, int argc, VALUE* argv) {
+VALUE w447(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).output_base(a0.get())); }
@@ -2781,231 +3175,238 @@ VALUE w392(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w393(VALUE self, int argc, VALUE* argv) {
+VALUE w448(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); object<at::TensorIterator>(self).remove_operand(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w394(VALUE self, int argc, VALUE* argv) {
+VALUE w449(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<int> a0(argv[0]); List<int64_t> a1(argv[1]); object<at::TensorIterator>(self).select_all_keeping_dim(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w395(VALUE self, int argc, VALUE* argv) {
+VALUE w450(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 4: { In<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); List<int64_t> a2(argv[2]); In<at::TensorOptions> a3(argv[3]); object<at::TensorIterator>(self).set_output_raw_strided(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w451(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).shape()); }
     }
     throw Mismatch{};
 }
-VALUE w396(VALUE self, int argc, VALUE* argv) {
+VALUE w452(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).should_accumulate()); }
     }
     throw Mismatch{};
 }
-VALUE w397(VALUE self, int argc, VALUE* argv) {
+VALUE w453(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); return wrap_unique<at::TensorIterator>(object<at::TensorIterator>(self).split(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w398(VALUE self, int argc, VALUE* argv) {
+VALUE w454(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).strides(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w399(VALUE self, int argc, VALUE* argv) {
+VALUE w455(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w400(VALUE self, int argc, VALUE* argv) {
+VALUE w456(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(object<at::TensorIterator>(self).tensor_base(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w401(VALUE self, int argc, VALUE* argv) {
+VALUE w457(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<int64_t> a0(argv[0]); Address a1(argv[1]); object<at::TensorIterator>(self).unsafe_replace_operand(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w402(VALUE self, int argc, VALUE* argv) {
+VALUE w458(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::TensorIterator>(self).view_offsets()); }
     }
     throw Mismatch{};
 }
-VALUE w403(VALUE self, int argc, VALUE* argv) {
+VALUE w459(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_kept<at::SplitUntil32Bit>(object<at::TensorIterator>(self).with_32bit_indexing(), self); }
     }
     throw Mismatch{};
 }
-VALUE w404(VALUE self, int argc, VALUE* argv) {
+VALUE w460(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::TensorIteratorConfig>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w405(VALUE self, int argc, VALUE* argv) {
+VALUE w461(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::TensorIteratorConfig>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorIteratorConfig>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w406(VALUE self, int argc, VALUE* argv) {
+VALUE w462(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_borrowed_const_input(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w407(VALUE self, int argc, VALUE* argv) {
+VALUE w463(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_borrowed_input(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w408(VALUE self, int argc, VALUE* argv) {
+VALUE w464(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_borrowed_output(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w409(VALUE self, int argc, VALUE* argv) {
+VALUE w465(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_const_input(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w410(VALUE self, int argc, VALUE* argv) {
+VALUE w466(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_input(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w411(VALUE self, int argc, VALUE* argv) {
+VALUE w467(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_output(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w412(VALUE self, int argc, VALUE* argv) {
+VALUE w468(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_owned_const_input(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w413(VALUE self, int argc, VALUE* argv) {
+VALUE w469(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_owned_input(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w414(VALUE self, int argc, VALUE* argv) {
+VALUE w470(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).add_owned_output(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w415(VALUE self, int argc, VALUE* argv) {
+VALUE w471(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).allow_cpu_scalars(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w416(VALUE self, int argc, VALUE* argv) {
+VALUE w472(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_owned<at::TensorIterator>(object<at::TensorIteratorConfig>(self).build()); }
     }
     throw Mismatch{};
 }
-VALUE w417(VALUE self, int argc, VALUE* argv) {
+VALUE w473(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).cast_common_dtype_to_outputs(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w418(VALUE self, int argc, VALUE* argv) {
+VALUE w474(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).check_all_same_device(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w419(VALUE self, int argc, VALUE* argv) {
+VALUE w475(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).check_all_same_dtype(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w420(VALUE self, int argc, VALUE* argv) {
+VALUE w476(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Device> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).declare_static_device(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w421(VALUE self, int argc, VALUE* argv) {
+VALUE w477(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::ScalarType> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).declare_static_dtype(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w422(VALUE self, int argc, VALUE* argv) {
+VALUE w478(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::ScalarType> a0(argv[0]); In<at::Device> a1(argv[1]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).declare_static_dtype_and_device(a0.get(), a1.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w423(VALUE self, int argc, VALUE* argv) {
+VALUE w479(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { List<int64_t> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).declare_static_shape(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w424(VALUE self, int argc, VALUE* argv) {
+VALUE w480(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).declare_static_shape(a0.get(), a1.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w425(VALUE self, int argc, VALUE* argv) {
+VALUE w481(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).enforce_linear_iteration(a0.get()), self); }
@@ -3013,133 +3414,219 @@ VALUE w425(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w426(VALUE self, int argc, VALUE* argv) {
+VALUE w482(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).enforce_safe_casting_to_output(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w427(VALUE self, int argc, VALUE* argv) {
+VALUE w483(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).is_reduction(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w428(VALUE self, int argc, VALUE* argv) {
+VALUE w484(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).promote_inputs_to_common_dtype(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w429(VALUE self, int argc, VALUE* argv) {
+VALUE w485(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).promote_integer_inputs_to_float(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w430(VALUE self, int argc, VALUE* argv) {
+VALUE w486(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).resize_outputs(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w431(VALUE self, int argc, VALUE* argv) {
+VALUE w487(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return wrap_borrowed<at::TensorIteratorConfig>(object<at::TensorIteratorConfig>(self).set_check_mem_overlap(a0.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w432(VALUE self, int argc, VALUE* argv) {
+VALUE w488(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::TensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorRef>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w433(VALUE self, int argc, VALUE* argv) {
+VALUE w489(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<at::Tensor>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorRef>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w434(VALUE self, int argc, VALUE* argv) {
+VALUE w490(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Obj<at::TensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::TensorRef>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w435(VALUE self, int argc, VALUE* argv) {
+VALUE w491(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::ThreadLocalState>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w436(VALUE self, int argc, VALUE* argv) {
+VALUE w492(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::ThreadLocalState>(self).get_grad_mode()); }
+    }
+    throw Mismatch{};
+}
+VALUE w493(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Obj<at::ThreadLocalState> a0(argv[0]); at::ThreadLocalState::setThreadLocalState(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w437(VALUE self, int argc, VALUE* argv) {
+VALUE w494(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); object<at::ThreadLocalState>(self).set_grad_mode(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w438(VALUE self, int argc, VALUE* argv) {
+VALUE w495(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); object<at::ThreadLocalState>(self).set_multithreading_enabled(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w439(VALUE self, int argc, VALUE* argv) {
+VALUE w496(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Obj<at::ThreadLocalState>>>(argv[0]); return wrap_constructed(std::make_shared<at::ThreadLocalStateGuard>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w440(VALUE self, int argc, VALUE* argv) {
+VALUE w497(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); return Out{self, argc, argv}(at::_crash_if_asan(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w441(VALUE self, int argc, VALUE* argv) {
+VALUE w498(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::_is_zerotensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w442(VALUE self, int argc, VALUE* argv) {
+VALUE w499(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { auto h = std::make_shared<std::tuple<In<bool>>>(argv[0]); return wrap_constructed(std::make_shared<at::accelerator::Graph>(std::get<0>(*h).get()), h, argc, argv); }
+    case 0: { return wrap_constructed(std::make_shared<at::accelerator::Graph>(), nullptr, argc, argv); }
+    }
+    throw Mismatch{};
+}
+VALUE w500(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { PoolId a0(argv[0]); Enum<at::GraphCaptureMode> a1(argv[1]); object<at::accelerator::Graph>(self).capture_begin(a0.get(), a1.get()); return Qnil; }
+    case 1: { PoolId a0(argv[0]); object<at::accelerator::Graph>(self).capture_begin(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w501(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::accelerator::Graph>(self).capture_end(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w502(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<std::string> a0(argv[0]); object<at::accelerator::Graph>(self).debug_dump(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w503(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::accelerator::Graph>(self).enable_debug_mode(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w504(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::accelerator::Graph>(self).instantiate(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w505(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(object<at::accelerator::Graph>(self).pool()); }
+    }
+    throw Mismatch{};
+}
+VALUE w506(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::accelerator::Graph>(self).replay(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w507(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { object<at::accelerator::Graph>(self).reset(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w508(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::accelerator::deviceCount()); }
     }
     throw Mismatch{};
 }
-VALUE w443(VALUE self, int argc, VALUE* argv) {
+VALUE w509(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { at::accelerator::emptyCache(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w510(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { at::accelerator::emptyHostCache(); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w511(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::exchangeDevice(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w444(VALUE self, int argc, VALUE* argv) {
+VALUE w512(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::getAccelerator(a0.get())); }
@@ -3147,399 +3634,456 @@ VALUE w444(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w445(VALUE self, int argc, VALUE* argv) {
+VALUE w513(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::getCurrentStream(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w446(VALUE self, int argc, VALUE* argv) {
+VALUE w514(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::getDefaultGenerator(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w515(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::getDeviceCapability(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w516(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::accelerator::getDeviceIndex()); }
     }
     throw Mismatch{};
 }
-VALUE w447(VALUE self, int argc, VALUE* argv) {
+VALUE w517(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::getDeviceStats(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w518(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::getMemoryInfo(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w519(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::DeviceType> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::isAccelerator(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w448(VALUE self, int argc, VALUE* argv) {
+VALUE w520(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::DeviceIndex> a0(argv[0]); return Out{self, argc, argv}(at::accelerator::maybeExchangeDevice(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w449(VALUE self, int argc, VALUE* argv) {
+VALUE w521(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<c10::DeviceIndex> a0(argv[0]); at::accelerator::resetAccumulatedStats(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w522(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<c10::DeviceIndex> a0(argv[0]); at::accelerator::resetPeakStats(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w523(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::Stream> a0(argv[0]); at::accelerator::setCurrentStream(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w450(VALUE self, int argc, VALUE* argv) {
+VALUE w524(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::DeviceIndex> a0(argv[0]); at::accelerator::setDeviceIndex(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w451(VALUE self, int argc, VALUE* argv) {
+VALUE w525(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::DeviceIndex> a0(argv[0]); at::accelerator::synchronizeDevice(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w452(VALUE self, int argc, VALUE* argv) {
+VALUE w526(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Obj<at::RecordFunctionCallback> a0(argv[0]); return Out{self, argc, argv}(at::addGlobalCallback(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w453(VALUE self, int argc, VALUE* argv) {
+VALUE w527(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Obj<at::RecordFunctionCallback> a0(argv[0]); return Out{self, argc, argv}(at::addThreadLocalCallback(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w454(VALUE self, int argc, VALUE* argv) {
+VALUE w528(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::are_expandable(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w455(VALUE self, int argc, VALUE* argv) {
+VALUE w529(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Impl a0(argv[0]); at::assert_no_internal_overlap(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w456(VALUE self, int argc, VALUE* argv) {
+VALUE w530(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); at::assert_no_internal_overlap(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w457(VALUE self, int argc, VALUE* argv) {
+VALUE w531(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Impl a0(argv[0]); Impl a1(argv[1]); at::assert_no_overlap(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w458(VALUE self, int argc, VALUE* argv) {
+VALUE w532(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); at::assert_no_overlap(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w459(VALUE self, int argc, VALUE* argv) {
+VALUE w533(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Impl a0(argv[0]); Impl a1(argv[1]); reimpl::assert_no_partial_overlap(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w460(VALUE self, int argc, VALUE* argv) {
+VALUE w534(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); at::assert_no_partial_overlap(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w461(VALUE self, int argc, VALUE* argv) {
+VALUE w535(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<std::optional<at::Tensor>> a0(argv[0]); return Out{self, argc, argv}(at::borrow_from_optional_tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w462(VALUE self, int argc, VALUE* argv) {
+VALUE w536(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<std::optional<at::TensorBase>> a0(argv[0]); return Out{self, argc, argv}(at::borrow_from_optional_tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w463(VALUE self, int argc, VALUE* argv) {
+VALUE w537(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Objects<at::TensorArg> a1(argv[1]); at::checkAllContiguous(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w464(VALUE self, int argc, VALUE* argv) {
+VALUE w538(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Objects<at::TensorArg> a1(argv[1]); at::checkAllDefined(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w465(VALUE self, int argc, VALUE* argv) {
+VALUE w539(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Objects<at::TensorArg> a1(argv[1]); at::checkAllSameGPU(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w466(VALUE self, int argc, VALUE* argv) {
+VALUE w540(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Objects<at::TensorArg> a1(argv[1]); at::checkAllSameNumel(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w467(VALUE self, int argc, VALUE* argv) {
+VALUE w541(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Objects<at::TensorArg> a1(argv[1]); at::checkAllSameSize(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w468(VALUE self, int argc, VALUE* argv) {
+VALUE w542(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Objects<at::TensorArg> a1(argv[1]); at::checkAllSameType(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w469(VALUE self, int argc, VALUE* argv) {
+VALUE w543(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); List<at::Tensor> a1(argv[1]); BackendIn a2(argv[2]); at::checkBackend(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w470(VALUE self, int argc, VALUE* argv) {
+VALUE w544(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); at::checkContiguous(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w471(VALUE self, int argc, VALUE* argv) {
+VALUE w545(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); Obj<at::TensorArg> a1(argv[1]); at::checkDefined(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w472(VALUE self, int argc, VALUE* argv) {
+VALUE w546(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); List<at::Tensor> a1(argv[1]); In<at::DeviceType> a2(argv[2]); at::checkDeviceType(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w473(VALUE self, int argc, VALUE* argv) {
+VALUE w547(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 5: { Text a0(argv[0]); In<at::Tensor> a1(argv[1]); Text a2(argv[2]); In<int> a3(argv[3]); In<int64_t> a4(argv[4]); at::checkDim(a0.get(), a1.get(), a2.get(), a3.get(), a4.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w474(VALUE self, int argc, VALUE* argv) {
+VALUE w548(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); In<int64_t> a2(argv[2]); at::checkDim(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w475(VALUE self, int argc, VALUE* argv) {
+VALUE w549(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 4: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); In<int64_t> a2(argv[2]); In<int64_t> a3(argv[3]); at::checkDimRange(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w476(VALUE self, int argc, VALUE* argv) {
+VALUE w550(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); List<at::Tensor> a1(argv[1]); In<at::Layout> a2(argv[2]); at::checkLayout(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w477(VALUE self, int argc, VALUE* argv) {
+VALUE w551(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Layout> a2(argv[2]); at::checkLayout(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w478(VALUE self, int argc, VALUE* argv) {
+VALUE w552(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); In<int64_t> a2(argv[2]); at::checkNumel(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w479(VALUE self, int argc, VALUE* argv) {
+VALUE w553(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); Obj<at::TensorGeometryArg> a2(argv[2]); at::checkSameDim(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w480(VALUE self, int argc, VALUE* argv) {
+VALUE w554(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorArg> a1(argv[1]); Obj<at::TensorArg> a2(argv[2]); at::checkSameGPU(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w481(VALUE self, int argc, VALUE* argv) {
+VALUE w555(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorArg> a1(argv[1]); Obj<at::TensorArg> a2(argv[2]); at::checkSameNumel(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w482(VALUE self, int argc, VALUE* argv) {
+VALUE w556(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorArg> a1(argv[1]); Obj<at::TensorArg> a2(argv[2]); at::checkSameSize(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w483(VALUE self, int argc, VALUE* argv) {
+VALUE w557(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorArg> a1(argv[1]); Obj<at::TensorArg> a2(argv[2]); at::checkSameType(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w484(VALUE self, int argc, VALUE* argv) {
+VALUE w558(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorArg> a1(argv[1]); In<at::ScalarType> a2(argv[2]); at::checkScalarType(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w485(VALUE self, int argc, VALUE* argv) {
+VALUE w559(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorArg> a1(argv[1]); List<at::ScalarType> a2(argv[2]); at::checkScalarTypes(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w486(VALUE self, int argc, VALUE* argv) {
+VALUE w560(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); List<int64_t> a2(argv[2]); at::checkSize(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w487(VALUE self, int argc, VALUE* argv) {
+VALUE w561(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 4: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); In<int64_t> a2(argv[2]); In<int64_t> a3(argv[3]); at::checkSize(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w488(VALUE self, int argc, VALUE* argv) {
+VALUE w562(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); List<c10::SymInt> a2(argv[2]); at::checkSize_symint(a0.get(), a1.get(), a2.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w489(VALUE self, int argc, VALUE* argv) {
+VALUE w563(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 4: { Text a0(argv[0]); Obj<at::TensorGeometryArg> a1(argv[1]); In<int64_t> a2(argv[2]); In<c10::SymInt> a3(argv[3]); at::checkSize_symint(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w490(VALUE self, int argc, VALUE* argv) {
+VALUE w564(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 4: { In<at::Tensor> a0(argv[0]); In<int64_t> a1(argv[1]); In<int64_t> a2(argv[2]); In<int64_t> a3(argv[3]); at::check_dim_size(a0.get(), a1.get(), a2.get(), a3.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w491(VALUE self, int argc, VALUE* argv) {
+VALUE w565(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 5: { List<at::Tensor> a0(argv[0]); Text a1(argv[1]); In<int> a2(argv[2]); In<at::DeviceType> a3(argv[3]); In<at::ScalarType> a4(argv[4]); return Out{self, argc, argv}(at::checked_dense_tensor_list_unwrap(a0.get(), a1.get(), a2.get(), a3.get(), a4.get())); }
     }
     throw Mismatch{};
 }
-VALUE w492(VALUE self, int argc, VALUE* argv) {
+VALUE w566(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::clearCallbacks(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w493(VALUE self, int argc, VALUE* argv) {
+VALUE w567(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::clearGlobalCallbacks(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w494(VALUE self, int argc, VALUE* argv) {
+VALUE w568(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::clearThreadLocalCallbacks(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w495(VALUE self, int argc, VALUE* argv) {
+VALUE w569(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::conj(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w496(VALUE self, int argc, VALUE* argv) {
+VALUE w570(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::DeviceType> a0(argv[0]); GraphArgs a1(argv[1]); return wrap_unique<at::GraphImplInterface>(at::create_graph_impl(a0.get(), a1.get())); }
+    case 1: { In<at::DeviceType> a0(argv[0]); return wrap_unique<at::GraphImplInterface>(at::create_graph_impl(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w571(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { Enum<at::CuDNNDepthwiseKernel> a0(argv[0]); return Out{self, argc, argv}(at::cudnn_depthwise2str(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w572(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { List<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::device_of(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w497(VALUE self, int argc, VALUE* argv) {
+VALUE w573(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::device_of(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w498(VALUE self, int argc, VALUE* argv) {
+VALUE w574(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<std::optional<at::Tensor>> a0(argv[0]); return Out{self, argc, argv}(at::device_of(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w499(VALUE self, int argc, VALUE* argv) {
+VALUE w575(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<CallbackHandle> a0(argv[0]); at::disableCallback(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w500(VALUE self, int argc, VALUE* argv) {
+VALUE w576(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<int64_t> a0(argv[0]); In<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::divup(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w501(VALUE self, int argc, VALUE* argv) {
+VALUE w577(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<bool> a0(argv[0]); at::enableRecordFunction(a0.get()); return Qnil; }
@@ -3547,420 +4091,434 @@ VALUE w501(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w502(VALUE self, int argc, VALUE* argv) {
+VALUE w578(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return Out{self, argc, argv}(at::expand_inplace(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w503(VALUE self, int argc, VALUE* argv) {
+VALUE w579(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); Text a2(argv[2]); return Out{self, argc, argv}(at::expand_inplace(a0.get(), a1.get(), a2.get())); }
     }
     throw Mismatch{};
 }
-VALUE w504(VALUE self, int argc, VALUE* argv) {
+VALUE w580(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return Out{self, argc, argv}(at::expand_inplace(a0.get(), a1.get(), a2.get())); }
     }
     throw Mismatch{};
 }
-VALUE w505(VALUE self, int argc, VALUE* argv) {
+VALUE w581(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 4: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); Text a3(argv[3]); return Out{self, argc, argv}(at::expand_inplace(a0.get(), a1.get(), a2.get(), a3.get())); }
     }
     throw Mismatch{};
 }
-VALUE w506(VALUE self, int argc, VALUE* argv) {
+VALUE w582(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return Out{self, argc, argv}(at::expand_outplace(a0.get(), a1.get(), a2.get())); }
     }
     throw Mismatch{};
 }
-VALUE w507(VALUE self, int argc, VALUE* argv) {
+VALUE w583(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 4: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); Text a3(argv[3]); return Out{self, argc, argv}(at::expand_outplace(a0.get(), a1.get(), a2.get(), a3.get())); }
     }
     throw Mismatch{};
 }
-VALUE w508(VALUE self, int argc, VALUE* argv) {
+VALUE w584(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return Out{self, argc, argv}(at::expand_outplace(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w509(VALUE self, int argc, VALUE* argv) {
+VALUE w585(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); Text a2(argv[2]); return Out{self, argc, argv}(at::expand_outplace(a0.get(), a1.get(), a2.get())); }
     }
     throw Mismatch{};
 }
-VALUE w510(VALUE self, int argc, VALUE* argv) {
+VALUE w586(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { List<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::expand_outplace(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w511(VALUE self, int argc, VALUE* argv) {
+VALUE w587(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); List<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::expand_size(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w512(VALUE self, int argc, VALUE* argv) {
+VALUE w588(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); List<int64_t> a1(argv[1]); Text a2(argv[2]); return Out{self, argc, argv}(at::expand_size(a0.get(), a1.get(), a2.get())); }
     }
     throw Mismatch{};
 }
-VALUE w513(VALUE self, int argc, VALUE* argv) {
+VALUE w589(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { object<at::functorch::FuncTorchTLSBase>(self).checkSupportsCppAutogradFunction(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w514(VALUE self, int argc, VALUE* argv) {
+VALUE w590(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { object<at::functorch::FuncTorchTLSBase>(self).checkSupportsInplaceRequiresGrad(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w515(VALUE self, int argc, VALUE* argv) {
+VALUE w591(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { object<at::functorch::FuncTorchTLSBase>(self).checkSupportsRetainGrad(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w516(VALUE self, int argc, VALUE* argv) {
+VALUE w592(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::functorch::FuncTorchTLSBase>(self).checkSupportsSingleLevelAutogradFunction()); }
     }
     throw Mismatch{};
 }
-VALUE w517(VALUE self, int argc, VALUE* argv) {
+VALUE w593(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_unique<at::functorch::FuncTorchTLSBase>(object<at::functorch::FuncTorchTLSBase>(self).deepcopy()); }
     }
     throw Mismatch{};
 }
-VALUE w518(VALUE self, int argc, VALUE* argv) {
+VALUE w594(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::geometry_is_contiguous(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w519(VALUE self, int argc, VALUE* argv) {
+VALUE w595(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::getCPUAllocator()); }
     }
     throw Mismatch{};
 }
-VALUE w520(VALUE self, int argc, VALUE* argv) {
+VALUE w596(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { BackendIn a0(argv[0]); In<at::ScalarType> a1(argv[1]); return wrap_borrowed<at::DeprecatedTypeProperties>(at::getDeprecatedTypeProperties(a0.get(), a1.get()), self); }
     }
     throw Mismatch{};
 }
-VALUE w521(VALUE self, int argc, VALUE* argv) {
+VALUE w597(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::getNumGPUs()); }
     }
     throw Mismatch{};
 }
-VALUE w522(VALUE self, int argc, VALUE* argv) {
+VALUE w598(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Enum<at::RecordScope> a0(argv[0]); return wrap_owned<at::StepCallbacks>(at::getStepCallbacks(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w523(VALUE self, int argc, VALUE* argv) {
+VALUE w599(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Enum<at::RecordScope> a0(argv[0]); return wrap_optional<at::StepCallbacks>(at::getStepCallbacksUnlessEmpty(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w524(VALUE self, int argc, VALUE* argv) {
+VALUE w600(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_cpu_capability()); }
     }
     throw Mismatch{};
 }
-VALUE w525(VALUE self, int argc, VALUE* argv) {
+VALUE w601(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_cxx_flags()); }
     }
     throw Mismatch{};
 }
-VALUE w526(VALUE self, int argc, VALUE* argv) {
+VALUE w602(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::get_device(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w527(VALUE self, int argc, VALUE* argv) {
+VALUE w603(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_mkl_version()); }
     }
     throw Mismatch{};
 }
-VALUE w528(VALUE self, int argc, VALUE* argv) {
+VALUE w604(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_mkldnn_version()); }
     }
     throw Mismatch{};
 }
-VALUE w529(VALUE self, int argc, VALUE* argv) {
+VALUE w605(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_num_interop_threads()); }
     }
     throw Mismatch{};
 }
-VALUE w530(VALUE self, int argc, VALUE* argv) {
+VALUE w606(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_num_threads()); }
     }
     throw Mismatch{};
 }
-VALUE w531(VALUE self, int argc, VALUE* argv) {
+VALUE w607(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_openmp_version()); }
     }
     throw Mismatch{};
 }
-VALUE w532(VALUE self, int argc, VALUE* argv) {
+VALUE w608(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return Out{self, argc, argv}(at::get_overlap_status(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w533(VALUE self, int argc, VALUE* argv) {
+VALUE w609(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Impl a0(argv[0]); Impl a1(argv[1]); return Out{self, argc, argv}(at::get_overlap_status(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w534(VALUE self, int argc, VALUE* argv) {
+VALUE w610(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_parallel_info()); }
     }
     throw Mismatch{};
 }
-VALUE w535(VALUE self, int argc, VALUE* argv) {
+VALUE w611(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::get_tensor_base(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w536(VALUE self, int argc, VALUE* argv) {
+VALUE w612(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::get_thread_num()); }
     }
     throw Mismatch{};
 }
-VALUE w537(VALUE self, int argc, VALUE* argv) {
+VALUE w613(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_context(at::globalContext()); }
     }
     throw Mismatch{};
 }
-VALUE w538(VALUE self, int argc, VALUE* argv) {
+VALUE w614(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_borrowed<at::DeprecatedTypePropertiesRegistry>(at::globalDeprecatedTypePropertiesRegistry(), self); }
     }
     throw Mismatch{};
 }
-VALUE w539(VALUE self, int argc, VALUE* argv) {
+VALUE w615(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasCUDA()); }
     }
     throw Mismatch{};
 }
-VALUE w540(VALUE self, int argc, VALUE* argv) {
+VALUE w616(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasCallbacks()); }
     }
     throw Mismatch{};
 }
-VALUE w541(VALUE self, int argc, VALUE* argv) {
+VALUE w617(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 0: { return Out{self, argc, argv}(at::hasEigenSparse()); }
+    }
+    throw Mismatch{};
+}
+VALUE w618(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasGlobalCallbacks()); }
     }
     throw Mismatch{};
 }
-VALUE w542(VALUE self, int argc, VALUE* argv) {
+VALUE w619(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasHIP()); }
     }
     throw Mismatch{};
 }
-VALUE w543(VALUE self, int argc, VALUE* argv) {
+VALUE w620(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasHPU()); }
     }
     throw Mismatch{};
 }
-VALUE w544(VALUE self, int argc, VALUE* argv) {
+VALUE w621(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasIPU()); }
     }
     throw Mismatch{};
 }
-VALUE w545(VALUE self, int argc, VALUE* argv) {
+VALUE w622(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasKleidiAI()); }
     }
     throw Mismatch{};
 }
-VALUE w546(VALUE self, int argc, VALUE* argv) {
+VALUE w623(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasLAPACK()); }
     }
     throw Mismatch{};
 }
-VALUE w547(VALUE self, int argc, VALUE* argv) {
+VALUE w624(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasMAGMA()); }
     }
     throw Mismatch{};
 }
-VALUE w548(VALUE self, int argc, VALUE* argv) {
+VALUE w625(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasMAIA()); }
     }
     throw Mismatch{};
 }
-VALUE w549(VALUE self, int argc, VALUE* argv) {
+VALUE w626(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasMKL()); }
     }
     throw Mismatch{};
 }
-VALUE w550(VALUE self, int argc, VALUE* argv) {
+VALUE w627(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasMKLDNN()); }
     }
     throw Mismatch{};
 }
-VALUE w551(VALUE self, int argc, VALUE* argv) {
+VALUE w628(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasMPS()); }
     }
     throw Mismatch{};
 }
-VALUE w552(VALUE self, int argc, VALUE* argv) {
+VALUE w629(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasMTIA()); }
     }
     throw Mismatch{};
 }
-VALUE w553(VALUE self, int argc, VALUE* argv) {
+VALUE w630(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasOpenMP()); }
     }
     throw Mismatch{};
 }
-VALUE w554(VALUE self, int argc, VALUE* argv) {
+VALUE w631(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasThreadLocalCallbacks()); }
     }
     throw Mismatch{};
 }
-VALUE w555(VALUE self, int argc, VALUE* argv) {
+VALUE w632(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasXLA()); }
     }
     throw Mismatch{};
 }
-VALUE w556(VALUE self, int argc, VALUE* argv) {
+VALUE w633(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::hasXPU()); }
     }
     throw Mismatch{};
 }
-VALUE w557(VALUE self, int argc, VALUE* argv) {
+VALUE w634(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<at::DeviceType> a0(argv[0]); return Out{self, argc, argv}(at::has_graph_impl(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w635(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Impl a0(argv[0]); return Out{self, argc, argv}(at::has_internal_overlap(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w558(VALUE self, int argc, VALUE* argv) {
+VALUE w636(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::has_internal_overlap(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w559(VALUE self, int argc, VALUE* argv) {
+VALUE w637(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::in_parallel_region()); }
     }
     throw Mismatch{};
 }
-VALUE w560(VALUE self, int argc, VALUE* argv) {
+VALUE w638(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::indexing::EllipsisIndexType>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w561(VALUE self, int argc, VALUE* argv) {
+VALUE w639(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { auto h = std::make_shared<std::tuple<In<std::optional<c10::SymInt>>, In<std::optional<c10::SymInt>>, In<std::optional<c10::SymInt>>>>(argv[0], argv[1], argv[2]); return wrap_constructed(std::make_shared<at::indexing::Slice>(std::get<0>(*h).get(), std::get<1>(*h).get(), std::get<2>(*h).get()), h, argc, argv); }
@@ -3970,161 +4528,196 @@ VALUE w561(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w562(VALUE self, int argc, VALUE* argv) {
+VALUE w640(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::Slice>(self).start()); }
     }
     throw Mismatch{};
 }
-VALUE w563(VALUE self, int argc, VALUE* argv) {
+VALUE w641(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::Slice>(self).step()); }
     }
     throw Mismatch{};
 }
-VALUE w564(VALUE self, int argc, VALUE* argv) {
+VALUE w642(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::Slice>(self).stop()); }
     }
     throw Mismatch{};
 }
-VALUE w565(VALUE self, int argc, VALUE* argv) {
+VALUE w643(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Obj<at::indexing::Slice>>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w566(VALUE self, int argc, VALUE* argv) {
+VALUE w644(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<c10::SymInt>>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w567(VALUE self, int argc, VALUE* argv) {
+VALUE w645(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<at::Tensor>>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w568(VALUE self, int argc, VALUE* argv) {
+VALUE w646(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Obj<at::indexing::EllipsisIndexType>>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w569(VALUE self, int argc, VALUE* argv) {
+VALUE w647(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Text>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w570(VALUE self, int argc, VALUE* argv) {
+VALUE w648(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<int>>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w571(VALUE self, int argc, VALUE* argv) {
+VALUE w649(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<int64_t>>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w572(VALUE self, int argc, VALUE* argv) {
+VALUE w650(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Nothing>>(argv[0]); return wrap_constructed(std::make_shared<at::indexing::TensorIndex>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w573(VALUE self, int argc, VALUE* argv) {
+VALUE w651(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).boolean()); }
     }
     throw Mismatch{};
 }
-VALUE w574(VALUE self, int argc, VALUE* argv) {
+VALUE w652(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).integer()); }
     }
     throw Mismatch{};
 }
-VALUE w575(VALUE self, int argc, VALUE* argv) {
+VALUE w653(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).is_boolean()); }
     }
     throw Mismatch{};
 }
-VALUE w576(VALUE self, int argc, VALUE* argv) {
+VALUE w654(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).is_ellipsis()); }
     }
     throw Mismatch{};
 }
-VALUE w577(VALUE self, int argc, VALUE* argv) {
+VALUE w655(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).is_integer()); }
     }
     throw Mismatch{};
 }
-VALUE w578(VALUE self, int argc, VALUE* argv) {
+VALUE w656(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).is_none()); }
     }
     throw Mismatch{};
 }
-VALUE w579(VALUE self, int argc, VALUE* argv) {
+VALUE w657(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).is_slice()); }
     }
     throw Mismatch{};
 }
-VALUE w580(VALUE self, int argc, VALUE* argv) {
+VALUE w658(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).is_tensor()); }
     }
     throw Mismatch{};
 }
-VALUE w581(VALUE self, int argc, VALUE* argv) {
+VALUE w659(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_borrowed<const at::indexing::Slice>(object<at::indexing::TensorIndex>(self).slice(), self); }
     }
     throw Mismatch{};
 }
-VALUE w582(VALUE self, int argc, VALUE* argv) {
+VALUE w660(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::indexing::TensorIndex>(self).tensor()); }
     }
     throw Mismatch{};
 }
-VALUE w583(VALUE self, int argc, VALUE* argv) {
+VALUE w661(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Scalar> a0(argv[0]); In<at::Tensor> a1(argv[1]); return Out{self, argc, argv}(at::indexing::asTensor(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w662(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); return Out{self, argc, argv}(at::indexing::asTensor(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w663(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); In<at::Scalar> a1(argv[1]); at::indexing::copy_to(a0.get(), a1.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w664(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); In<at::Tensor> a1(argv[1]); at::indexing::copy_to(a0.get(), a1.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w584(VALUE self, int argc, VALUE* argv) {
+VALUE w665(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 2: { In<at::Tensor> a0(argv[0]); Vector<at::Tensor> a1(argv[1]); return Out{self, argc, argv}(at::indexing::dispatch_index(a0.get(), a1.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w666(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); Vector<at::Tensor> a1(argv[1]); In<at::Tensor> a2(argv[2]); return Out{self, argc, argv}(at::indexing::dispatch_index_put_(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w667(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); Objects<at::indexing::TensorIndex> a1(argv[1]); In<bool> a2(argv[2]); return Out{self, argc, argv}(at::indexing::get_item(a0.get(), a1.get(), a2.get())); }
@@ -4132,252 +4725,266 @@ VALUE w584(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w585(VALUE self, int argc, VALUE* argv) {
+VALUE w668(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Scalar> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); In<at::Device> a2(argv[2]); return Out{self, argc, argv}(at::indexing::scalarToTensor(a0.get(), a1.get(), a2.get())); }
     }
     throw Mismatch{};
 }
-VALUE w586(VALUE self, int argc, VALUE* argv) {
+VALUE w669(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { List<c10::SymInt> a0(argv[0]); return Out{self, argc, argv}(at::indexing::slicePrefix1sSize(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w587(VALUE self, int argc, VALUE* argv) {
+VALUE w670(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); Vector<at::Tensor> a1(argv[1]); In<at::Scalar> a2(argv[2]); return Out{self, argc, argv}(at::indexing::try_dispatch_index_fill_(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w671(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 3: { In<at::Tensor> a0(argv[0]); Vector<at::Tensor> a1(argv[1]); In<at::Scalar> a2(argv[2]); return Out{self, argc, argv}(at::indexing::try_dispatch_masked_fill_(a0.get(), a1.get(), a2.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w672(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); List<int64_t> a2(argv[2]); return Out{self, argc, argv}(at::inferExpandGeometry(a0.get(), a1.get(), a2.get())); }
     }
     throw Mismatch{};
 }
-VALUE w588(VALUE self, int argc, VALUE* argv) {
+VALUE w673(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::infer_dense_strides(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w589(VALUE self, int argc, VALUE* argv) {
+VALUE w674(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::infer_size(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w590(VALUE self, int argc, VALUE* argv) {
+VALUE w675(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::infer_size_dimvector(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w591(VALUE self, int argc, VALUE* argv) {
+VALUE w676(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<c10::SymInt> a0(argv[0]); List<c10::SymInt> a1(argv[1]); return Out{self, argc, argv}(at::infer_size_symdimvector(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w592(VALUE self, int argc, VALUE* argv) {
+VALUE w677(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<c10::SymInt> a0(argv[0]); List<c10::SymInt> a1(argv[1]); return Out{self, argc, argv}(at::infer_size_symint(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w593(VALUE self, int argc, VALUE* argv) {
+VALUE w678(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::init(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w594(VALUE self, int argc, VALUE* argv) {
+VALUE w679(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::init_num_threads(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w595(VALUE self, int argc, VALUE* argv) {
+VALUE w680(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_constructed(std::make_shared<at::internal::OpaqueOptionalTensorRef>(), nullptr, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w596(VALUE self, int argc, VALUE* argv) {
+VALUE w681(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<MovedObj<at::internal::OpaqueOptionalTensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::internal::OpaqueOptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w597(VALUE self, int argc, VALUE* argv) {
+VALUE w682(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<Obj<at::internal::OpaqueOptionalTensorRef>>>(argv[0]); return wrap_constructed(std::make_shared<at::internal::OpaqueOptionalTensorRef>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w598(VALUE self, int argc, VALUE* argv) {
+VALUE w683(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_pointer<at::OptionalTensorRef>(object<at::internal::OpaqueOptionalTensorRef>(self).get(), self); }
     }
     throw Mismatch{};
 }
-VALUE w599(VALUE self, int argc, VALUE* argv) {
+VALUE w684(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return wrap_pointer<const at::OptionalTensorRef>(object<at::internal::OpaqueOptionalTensorRef>(self).get(), self); }
     }
     throw Mismatch{};
 }
-VALUE w600(VALUE self, int argc, VALUE* argv) {
+VALUE w685(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::internal::OpaqueOptionalTensorRef>(self).getTensor()); }
     }
     throw Mismatch{};
 }
-VALUE w601(VALUE self, int argc, VALUE* argv) {
+VALUE w686(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<int>>>(argv[0]); return wrap_constructed(std::make_shared<at::internal::ThreadIdGuard>(std::get<0>(*h).get()), h, argc, argv); }
     }
     throw Mismatch{};
 }
-VALUE w602(VALUE self, int argc, VALUE* argv) {
+VALUE w687(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { at::internal::lazy_init_num_threads(); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w603(VALUE self, int argc, VALUE* argv) {
+VALUE w688(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); at::internal::set_thread_num(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w604(VALUE self, int argc, VALUE* argv) {
+VALUE w689(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::intraop_default_num_threads()); }
     }
     throw Mismatch{};
 }
-VALUE w605(VALUE self, int argc, VALUE* argv) {
+VALUE w690(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::isRecordFunctionEnabled()); }
     }
     throw Mismatch{};
 }
-VALUE w606(VALUE self, int argc, VALUE* argv) {
+VALUE w691(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::is_complex(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w607(VALUE self, int argc, VALUE* argv) {
+VALUE w692(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::is_conj(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w608(VALUE self, int argc, VALUE* argv) {
+VALUE w693(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::OperatorName> a0(argv[0]); return Out{self, argc, argv}(at::is_custom_op(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w609(VALUE self, int argc, VALUE* argv) {
+VALUE w694(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); List<int64_t> a1(argv[1]); return Out{self, argc, argv}(at::is_expandable_to(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w610(VALUE self, int argc, VALUE* argv) {
+VALUE w695(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<c10::SymInt> a0(argv[0]); List<c10::SymInt> a1(argv[1]); return Out{self, argc, argv}(at::is_expandable_to(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w611(VALUE self, int argc, VALUE* argv) {
+VALUE w696(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::is_floating_point(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w612(VALUE self, int argc, VALUE* argv) {
+VALUE w697(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::is_inference(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w613(VALUE self, int argc, VALUE* argv) {
+VALUE w698(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::is_neg(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w614(VALUE self, int argc, VALUE* argv) {
+VALUE w699(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::is_signed(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w615(VALUE self, int argc, VALUE* argv) {
+VALUE w700(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::legacyExtractDispatchKey(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w616(VALUE self, int argc, VALUE* argv) {
+VALUE w701(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<uint64_t> a0(argv[0]); at::manual_seed(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w617(VALUE self, int argc, VALUE* argv) {
+VALUE w702(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::maybe_data_ptr(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w618(VALUE self, int argc, VALUE* argv) {
+VALUE w703(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { Obj<at::TensorArg> a0(argv[0]); return Out{self, argc, argv}(at::maybe_data_ptr(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w619(VALUE self, int argc, VALUE* argv) {
+VALUE w704(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::mt19937_engine>(self).is_valid()); }
     }
     throw Mismatch{};
 }
-VALUE w620(VALUE self, int argc, VALUE* argv) {
+VALUE w705(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { auto h = std::make_shared<std::tuple<In<uint64_t>>>(argv[0]); return wrap_constructed(std::make_shared<at::mt19937_engine>(std::get<0>(*h).get()), h, argc, argv); }
@@ -4385,28 +4992,35 @@ VALUE w620(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w621(VALUE self, int argc, VALUE* argv) {
+VALUE w706(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(object<at::mt19937_engine>(self).seed()); }
     }
     throw Mismatch{};
 }
-VALUE w622(VALUE self, int argc, VALUE* argv) {
+VALUE w707(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<size_t> a0(argv[0]); return Out{self, argc, argv}(at::new_shm_fd_storage(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w623(VALUE self, int argc, VALUE* argv) {
+VALUE w708(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); return Out{self, argc, argv}(at::numel(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w624(VALUE self, int argc, VALUE* argv) {
+VALUE w709(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { Enum<at::Float32Precision> a0(argv[0]); return Out{self, argc, argv}(at::precision2str(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w710(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<at::Tensor> a0(argv[0]); In<int64_t> a1(argv[1]); at::print(a0.get(), a1.get()); return Qnil; }
@@ -4414,77 +5028,84 @@ VALUE w624(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w625(VALUE self, int argc, VALUE* argv) {
+VALUE w711(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<CallbackHandle> a0(argv[0]); at::reenableCallback(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w626(VALUE self, int argc, VALUE* argv) {
+VALUE w712(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<CallbackHandle> a0(argv[0]); at::removeCallback(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w627(VALUE self, int argc, VALUE* argv) {
+VALUE w713(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::sequence_number::get_and_increment()); }
     }
     throw Mismatch{};
 }
-VALUE w628(VALUE self, int argc, VALUE* argv) {
+VALUE w714(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::sequence_number::peek()); }
     }
     throw Mismatch{};
 }
-VALUE w629(VALUE self, int argc, VALUE* argv) {
+VALUE w715(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); at::set_num_interop_threads(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w630(VALUE self, int argc, VALUE* argv) {
+VALUE w716(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); at::set_num_threads(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w631(VALUE self, int argc, VALUE* argv) {
+VALUE w717(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<bool> a0(argv[0]); at::set_printoption_sci_mode(a0.get()); return Qnil; }
+    }
+    throw Mismatch{};
+}
+VALUE w718(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<uint32_t> a0(argv[0]); at::set_record_function_seed_for_testing(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w632(VALUE self, int argc, VALUE* argv) {
+VALUE w719(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<at::Tensor> a0(argv[0]); at::share_memory_(a0.get()); return Qnil; }
     }
     throw Mismatch{};
 }
-VALUE w633(VALUE self, int argc, VALUE* argv) {
+VALUE w720(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { Text a0(argv[0]); In<at::ScalarType> a1(argv[1]); return Out{self, argc, argv}(at::should_include_kernel_dtype(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w634(VALUE self, int argc, VALUE* argv) {
+VALUE w721(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 0: { return Out{self, argc, argv}(at::show_config()); }
     }
     throw Mismatch{};
 }
-VALUE w635(VALUE self, int argc, VALUE* argv) {
+VALUE w722(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<c10::Storage> a0(argv[0]); In<c10::Storage> a1(argv[1]); In<bool> a2(argv[2]); at::storage_copy(a0.get(), a1.get(), a2.get()); return Qnil; }
@@ -4492,7 +5113,35 @@ VALUE w635(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w636(VALUE self, int argc, VALUE* argv) {
+VALUE w723(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<std::string> a0(argv[0]); return Out{self, argc, argv}(at::str2backend(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w724(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<std::string> a0(argv[0]); return Out{self, argc, argv}(at::str2cudnn_depthwise(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w725(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<std::string> a0(argv[0]); return Out{self, argc, argv}(at::str2op(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w726(VALUE self, int argc, VALUE* argv) {
+    using namespace at;
+    switch (argc) {
+    case 1: { In<std::string> a0(argv[0]); return Out{self, argc, argv}(at::str2precision(a0.get())); }
+    }
+    throw Mismatch{};
+}
+VALUE w727(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); List<int64_t> a1(argv[1]); In<bool> a2(argv[2]); return Out{self, argc, argv}(at::sum_to(a0.get(), a1.get(), a2.get())); }
@@ -4500,7 +5149,7 @@ VALUE w636(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w637(VALUE self, int argc, VALUE* argv) {
+VALUE w728(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 3: { In<at::Tensor> a0(argv[0]); List<c10::SymInt> a1(argv[1]); In<bool> a2(argv[2]); return Out{self, argc, argv}(at::sum_to(a0.get(), a1.get(), a2.get())); }
@@ -4508,154 +5157,154 @@ VALUE w637(VALUE self, int argc, VALUE* argv) {
     }
     throw Mismatch{};
 }
-VALUE w638(VALUE self, int argc, VALUE* argv) {
+VALUE w729(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { List<int64_t> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w639(VALUE self, int argc, VALUE* argv) {
+VALUE w730(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { List<int64_t> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w640(VALUE self, int argc, VALUE* argv) {
+VALUE w731(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::complex<double>> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w641(VALUE self, int argc, VALUE* argv) {
+VALUE w732(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<c10::complex<double>> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w642(VALUE self, int argc, VALUE* argv) {
+VALUE w733(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<c10::complex<float>> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w643(VALUE self, int argc, VALUE* argv) {
+VALUE w734(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<c10::complex<float>> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w644(VALUE self, int argc, VALUE* argv) {
+VALUE w735(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<double> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w645(VALUE self, int argc, VALUE* argv) {
+VALUE w736(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<double> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w646(VALUE self, int argc, VALUE* argv) {
+VALUE w737(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<float> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w647(VALUE self, int argc, VALUE* argv) {
+VALUE w738(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<float> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w648(VALUE self, int argc, VALUE* argv) {
+VALUE w739(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w649(VALUE self, int argc, VALUE* argv) {
+VALUE w740(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<int> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w650(VALUE self, int argc, VALUE* argv) {
+VALUE w741(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int16_t> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w651(VALUE self, int argc, VALUE* argv) {
+VALUE w742(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<int16_t> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w652(VALUE self, int argc, VALUE* argv) {
+VALUE w743(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int64_t> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w653(VALUE self, int argc, VALUE* argv) {
+VALUE w744(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<int64_t> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w654(VALUE self, int argc, VALUE* argv) {
+VALUE w745(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<int8_t> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w655(VALUE self, int argc, VALUE* argv) {
+VALUE w746(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<int8_t> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w656(VALUE self, int argc, VALUE* argv) {
+VALUE w747(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 1: { In<uint8_t> a0(argv[0]); return Out{self, argc, argv}(at::tensor(a0.get())); }
     }
     throw Mismatch{};
 }
-VALUE w657(VALUE self, int argc, VALUE* argv) {
+VALUE w748(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { In<uint8_t> a0(argv[0]); In<at::TensorOptions> a1(argv[1]); return Out{self, argc, argv}(at::tensor(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w658(VALUE self, int argc, VALUE* argv) {
+VALUE w749(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { StorageTh a0(argv[0]); In<bool> a1(argv[1]); return Out{self, argc, argv}(reimpl::unsafeStorageFromTH(a0.get(), a1.get())); }
     }
     throw Mismatch{};
 }
-VALUE w659(VALUE self, int argc, VALUE* argv) {
+VALUE w750(VALUE self, int argc, VALUE* argv) {
     using namespace at;
     switch (argc) {
     case 2: { TensorTh a0(argv[0]); In<bool> a1(argv[1]); return Out{self, argc, argv}(reimpl::unsafeTensorFromTH(a0.get(), a1.get())); }
@@ -4673,6 +5322,8 @@ constexpr int slot_DeprecatedTypePropertiesRegistry = 55;
 constexpr int slot_DisableRecordFunctionGuard = 39;
 constexpr int slot_EllipsisIndexType = 85;
 constexpr int slot_FuncTorchTLSBase = 91;
+constexpr int slot_Graph = 97;
+constexpr int slot_GraphImplInterface = 95;
 constexpr int slot_Iterator = 73;
 constexpr int slot_MT19937Engine = 75;
 constexpr int slot_NoTF32Guard = 35;
@@ -4747,7 +5398,9 @@ void register_all(VALUE mod) {
         {83, object_class<at::indexing::TensorIndex> = define_object<at::indexing::TensorIndex>(mod, "Indexing::TensorIndex")},
         {85, object_class<at::indexing::EllipsisIndexType> = define_object<at::indexing::EllipsisIndexType>(mod, "Indexing::EllipsisIndexType")},
         {91, object_class<at::functorch::FuncTorchTLSBase> = define_object<at::functorch::FuncTorchTLSBase>(mod, "Functorch::FuncTorchTLSBase")},
-        {93, object_class<at::TensorBase::unsafe_borrow_t> = define_object<at::TensorBase::unsafe_borrow_t>(mod, "Tensor::UnsafeBorrowT")}};
+        {93, object_class<at::TensorBase::unsafe_borrow_t> = define_object<at::TensorBase::unsafe_borrow_t>(mod, "Tensor::UnsafeBorrowT")},
+        {95, object_class<at::GraphImplInterface> = define_object<at::GraphImplInterface>(mod, "GraphImplInterface")},
+        {97, object_class<at::accelerator::Graph> = define_object<at::accelerator::Graph>(mod, "Accelerator::Graph")}};
     object_class<const at::OperandInfo> = object_class<at::OperandInfo>;
     object_class<const at::indexing::Slice> = object_class<at::indexing::Slice>;
     for (const auto& [slot, klass] : classes) owners[slot] = owners[slot + 1] = klass;
@@ -4779,635 +5432,726 @@ void register_all(VALUE mod) {
     define(2, owners[2], "_sm_carveout_experimental", true, entry<2>, w23);
     define(2, owners[2], "_set_sm_carveout_experimental", true, entry<2>, w24);
     define(3, owners[3], "alert_not_deterministic", false, entry<3>, w25);
-    define(2, owners[2], "allow_fp16_accumulation_cublas", true, entry<2>, w26);
-    define(2, owners[2], "allow_fp16_bf16_reduction_math_sdp", true, entry<2>, w27);
-    define(2, owners[2], "allow_fp16_reduction_cpu", true, entry<2>, w28);
-    define(2, owners[2], "allow_tf32_cublas", true, entry<2>, w29);
-    define(2, owners[2], "allow_tf32_onednn", true, entry<2>, w30);
-    define(2, owners[2], "are_vmap_fallback_warnings_enabled", true, entry<2>, w31);
-    define(2, owners[2], "benchmark_cudnn", true, entry<2>, w32);
-    define(2, owners[2], "benchmark_limit_cudnn", true, entry<2>, w33);
-    define(2, owners[2], "blas_preferred_backend", true, entry<2>, w34);
-    define(2, owners[2], "default_generator", true, entry<2>, w35);
-    define(2, owners[2], "deterministic_algorithms", true, entry<2>, w36);
-    define(2, owners[2], "deterministic_algorithms_warn_only", true, entry<2>, w37);
-    define(2, owners[2], "deterministic_cudnn", true, entry<2>, w38);
-    define(2, owners[2], "deterministic_fill_uninitialized_memory", true, entry<2>, w39);
-    define(2, owners[2], "deterministic_mkldnn", true, entry<2>, w40);
-    define(2, owners[2], "float32_matmul_precision", true, entry<2>, w41);
-    define(2, owners[2], "get_device_from_ptr", true, entry<2>, w42);
-    define(2, owners[2], "get_pinned_memory_allocator", true, entry<2>, w43);
-    define(3, owners[3], "has_cuda", false, entry<3>, w44);
-    define(3, owners[3], "has_cudart", false, entry<3>, w45);
-    define(3, owners[3], "has_cublas_lt", false, entry<3>, w46);
-    define(3, owners[3], "has_cudnn", false, entry<3>, w47);
-    define(3, owners[3], "has_cusolver", false, entry<3>, w48);
-    define(3, owners[3], "has_hip", false, entry<3>, w49);
-    define(3, owners[3], "has_hpu", false, entry<3>, w50);
-    define(3, owners[3], "has_ipu", false, entry<3>, w51);
-    define(3, owners[3], "has_kleidiai", false, entry<3>, w52);
-    define(3, owners[3], "has_lapack", false, entry<3>, w53);
-    define(3, owners[3], "has_lazy", false, entry<3>, w54);
-    define(3, owners[3], "has_magma", false, entry<3>, w55);
-    define(3, owners[3], "has_maia", false, entry<3>, w56);
-    define(3, owners[3], "has_mkl", false, entry<3>, w57);
-    define(3, owners[3], "has_mkldnn", false, entry<3>, w58);
-    define(3, owners[3], "has_mps", false, entry<3>, w59);
-    define(3, owners[3], "has_mtia", false, entry<3>, w60);
-    define(3, owners[3], "has_openmp", false, entry<3>, w61);
-    define(3, owners[3], "has_rocm", false, entry<3>, w62);
-    define(3, owners[3], "has_xla", false, entry<3>, w63);
-    define(3, owners[3], "has_xpu", false, entry<3>, w64);
-    define(2, owners[2], "is_default_mobile_cpu_allocator_set", true, entry<2>, w65);
-    define(2, owners[2], "is_pinned_ptr", true, entry<2>, w66);
-    define(3, owners[3], "is_xnnpack_available", false, entry<3>, w67);
-    define(2, owners[2], "lazy_init_cuda", true, entry<2>, w68);
-    define(2, owners[2], "lazy_init_device", true, entry<2>, w69);
-    define(2, owners[2], "lazy_init_hip", true, entry<2>, w70);
-    define(2, owners[2], "lazy_init_mtia", true, entry<2>, w71);
-    define(2, owners[2], "lazy_init_private_use1", true, entry<2>, w72);
-    define(2, owners[2], "lazy_init_xpu", true, entry<2>, w73);
-    define(2, owners[2], "linalg_preferred_backend", true, entry<2>, w74);
-    define(2, owners[2], "q_engine", true, entry<2>, w75);
-    define(2, owners[2], "release_weights_when_prepacking", true, entry<2>, w76);
-    define(2, owners[2], "s_dp_priority_order", true, entry<2>, w77);
-    define(2, owners[2], "set_allow_fp16_accumulation_cublas", true, entry<2>, w78);
-    define(2, owners[2], "set_allow_fp16_bf16_reduction_math_sdp", true, entry<2>, w79);
-    define(2, owners[2], "set_allow_fp16_reduction_cpu", true, entry<2>, w80);
-    define(2, owners[2], "set_allow_tf32_cublas", true, entry<2>, w81);
-    define(2, owners[2], "set_allow_tf32_cudnn", true, entry<2>, w82);
-    define(2, owners[2], "set_allow_tf32_onednn", true, entry<2>, w83);
-    define(2, owners[2], "set_benchmark_cudnn", true, entry<2>, w84);
-    define(2, owners[2], "set_benchmark_limit_cudnn", true, entry<2>, w85);
-    define(2, owners[2], "set_blas_preferred_backend", true, entry<2>, w86);
-    define(2, owners[2], "set_default_mobile_cpu_allocator", true, entry<2>, w87);
-    define(2, owners[2], "set_deterministic_algorithms", true, entry<2>, w88);
-    define(2, owners[2], "set_deterministic_cudnn", true, entry<2>, w89);
-    define(2, owners[2], "set_deterministic_fill_uninitialized_memory", true, entry<2>, w90);
-    define(2, owners[2], "set_deterministic_mkldnn", true, entry<2>, w91);
-    define(2, owners[2], "set_display_vmap_fallback_warnings", true, entry<2>, w92);
-    define(2, owners[2], "set_float32_matmul_precision", true, entry<2>, w93);
-    define(3, owners[3], "set_flush_denormal", false, entry<3>, w94);
-    define(2, owners[2], "set_linalg_preferred_backend", true, entry<2>, w95);
-    define(2, owners[2], "set_q_engine", true, entry<2>, w96);
-    define(2, owners[2], "set_rocm_fa_preferred_backend", true, entry<2>, w97);
-    define(2, owners[2], "set_release_weights_when_prepacking", true, entry<2>, w98);
-    define(2, owners[2], "set_sdp_priority_order", true, entry<2>, w99);
-    define(2, owners[2], "set_sdp_use_cudnn", true, entry<2>, w100);
-    define(2, owners[2], "set_sdp_use_flash", true, entry<2>, w101);
-    define(2, owners[2], "set_sdp_use_math", true, entry<2>, w102);
-    define(2, owners[2], "set_sdp_use_mem_efficient", true, entry<2>, w103);
-    define(2, owners[2], "set_sdp_use_overrideable", true, entry<2>, w104);
-    define(2, owners[2], "set_user_enabled_cudnn", true, entry<2>, w105);
-    define(2, owners[2], "set_user_enabled_mkldnn", true, entry<2>, w106);
-    define(2, owners[2], "set_user_enabled_nnpack", true, entry<2>, w107);
-    define(3, owners[3], "supported_q_engines", false, entry<3>, w108);
-    define(2, owners[2], "unset_default_mobile_cpu_allocator", true, entry<2>, w109);
-    define(2, owners[2], "user_enabled_cudnn", true, entry<2>, w110);
-    define(2, owners[2], "user_enabled_cudnn_sdp", true, entry<2>, w111);
-    define(2, owners[2], "user_enabled_flash_sdp", true, entry<2>, w112);
-    define(2, owners[2], "user_enabled_math_sdp", true, entry<2>, w113);
-    define(2, owners[2], "user_enabled_mem_efficient_sdp", true, entry<2>, w114);
-    define(2, owners[2], "user_enabled_mkldnn", true, entry<2>, w115);
-    define(2, owners[2], "user_enabled_nnpack", true, entry<2>, w116);
-    define(2, owners[2], "user_enabled_overrideable_sdp", true, entry<2>, w117);
-    define(3, owners[3], "version_cudart", false, entry<3>, w118);
-    define(3, owners[3], "version_cudnn", false, entry<3>, w119);
-    define(20, owners[20], "new", false, entry<20>, w120);
-    define(19, owners[19], "backend", true, entry<19>, w121);
-    define(19, owners[19], "copy", true, entry<19>, w122);
-    define(19, owners[19], "cpu", true, entry<19>, w123);
-    define(19, owners[19], "cuda", true, entry<19>, w124);
-    define(19, owners[19], "device_type", true, entry<19>, w125);
-    define(19, owners[19], "hip", true, entry<19>, w126);
-    define(19, owners[19], "id", true, entry<19>, w127);
-    define(19, owners[19], "is_cuda", true, entry<19>, w128);
-    define(19, owners[19], "is_sparse", true, entry<19>, w129);
-    define(19, owners[19], "is_sparse_csr", true, entry<19>, w130);
-    define(19, owners[19], "layout", true, entry<19>, w131);
-    define(19, owners[19], "options", true, entry<19>, w132);
-    define(19, owners[19], "options", true, entry<19>, w133);
-    define(19, owners[19], "private_user1", true, entry<19>, w134);
-    define(19, owners[19], "scalar_type", true, entry<19>, w135);
-    define(19, owners[19], "to_backend", true, entry<19>, w136);
-    define(19, owners[19], "to_scalar_type", true, entry<19>, w137);
-    define(19, owners[19], "to_string", true, entry<19>, w138);
-    define(19, owners[19], "type_meta", true, entry<19>, w139);
-    define(19, owners[19], "unsafe_storage_from_th", true, entry<19>, w140);
-    define(19, owners[19], "unsafe_tensor_from_th", true, entry<19>, w141);
-    define(56, owners[56], "new", false, entry<56>, w142);
-    define(55, owners[55], "get_deprecated_type_properties", true, entry<55>, w143);
-    define(40, owners[40], "new", false, entry<40>, w144);
-    define(100, owners[100], "get_intrusive_ptr", true, entry<100>, w145);
-    define(100, owners[100], "unsafe_get_generator_impl", true, entry<100>, w149);
-    define(100, owners[100], "unsafe_release_generator_impl", true, entry<100>, w150);
-    define(0, owners[0], "get_generator_for_privateuse1", false, entry<0>, w151);
-    define(0, owners[0], "hip", false, entry<0>, w152);
-    define(0, owners[0], "linalg_backend_to_string", false, entry<0>, w153);
-    define(0, owners[0], "mps", false, entry<0>, w154);
-    define(36, owners[36], "new", false, entry<36>, w155);
-    define(36, owners[36], "should_disable_tf32", false, entry<36>, w156);
-    define(24, owners[24], "new", false, entry<24>, w157);
-    define(24, owners[24], "move", false, entry<24>, w158);
-    define(24, owners[24], "new", false, entry<24>, w159);
-    define(24, owners[24], "new", false, entry<24>, w160);
-    define(23, owners[23], "exchange_tensor", true, entry<23>, w161);
-    define(23, owners[23], "is_device_defined", true, entry<23>, w162);
-    define(23, owners[23], "is_type_defined", true, entry<23>, w163);
-    define(23, owners[23], "options", true, entry<23>, w164);
-    define(23, owners[23], "original_tensor", true, entry<23>, w165);
-    define(23, owners[23], "original_tensor_base", true, entry<23>, w166);
-    define(23, owners[23], "restore_original_tensor", true, entry<23>, w167);
-    define(23, owners[23], "tensor", true, entry<23>, w168);
-    define(23, owners[23], "tensor", true, entry<23>, w169);
-    define(23, owners[23], "tensor_base", true, entry<23>, w170);
-    define(23, owners[23], "validate", true, entry<23>, w171);
-    define(68, owners[68], "new", false, entry<68>, w172);
-    define(68, owners[68], "move", false, entry<68>, w173);
-    define(68, owners[68], "new", false, entry<68>, w174);
-    define(68, owners[68], "new", false, entry<68>, w175);
-    define(67, owners[67], "get_tensor_ref", true, entry<67>, w176);
-    define(67, owners[67], "has_value", true, entry<67>, w177);
-    define(102, owners[102], "dequantize", true, entry<102>, w178);
-    define(102, owners[102], "dequantize_out", true, entry<102>, w179);
-    define(102, owners[102], "equal_to", true, entry<102>, w180);
-    define(102, owners[102], "intrusive_from_this", true, entry<102>, w181);
-    define(102, owners[102], "qscheme", true, entry<102>, w182);
-    define(102, owners[102], "quantize", true, entry<102>, w183);
-    define(102, owners[102], "scalar_type", true, entry<102>, w184);
-    define(38, owners[38], "new", false, entry<38>, w185);
-    define(38, owners[38], "is_backward_pass", false, entry<38>, w186);
-    define(0, owners[0], "rocm_fa_backend_to_string", false, entry<0>, w187);
-    define(78, owners[78], "new", false, entry<78>, w188);
-    define(77, owners[77], "size", true, entry<77>, w189);
-    define(52, owners[52], "new", false, entry<52>, w190);
-    define(52, owners[52], "new", false, entry<52>, w191);
-    define(51, owners[51], "_set_async", true, entry<51>, w192);
-    define(51, owners[51], "_set_static_runtime_out_variant", true, entry<51>, w193);
-    define(52, owners[52], "current_thread_id", false, entry<52>, w194);
-    define(51, owners[51], "debug_handle", true, entry<51>, w195);
-    define(51, owners[51], "end", true, entry<51>, w196);
-    define(51, owners[51], "forward_thread_id", true, entry<51>, w197);
-    define(52, owners[52], "get_default_node_id", false, entry<52>, w198);
-    define(51, owners[51], "handle", true, entry<51>, w199);
-    define(51, owners[51], "inputs", true, entry<51>, w200);
-    define(51, owners[51], "invalidate_inputs", true, entry<51>, w201);
-    define(51, owners[51], "is_active", true, entry<51>, w202);
-    define(51, owners[51], "is_async", true, entry<51>, w203);
-    define(51, owners[51], "is_nccl_meta", true, entry<51>, w204);
-    define(51, owners[51], "is_static_runtime_out_variant", true, entry<51>, w205);
-    define(51, owners[51], "kwinputs", true, entry<51>, w206);
-    define(51, owners[51], "name", true, entry<51>, w207);
-    define(51, owners[51], "needs_inputs", true, entry<51>, w208);
-    define(51, owners[51], "needs_outputs", true, entry<51>, w209);
-    define(51, owners[51], "num_inputs", true, entry<51>, w210);
-    define(51, owners[51], "num_outputs", true, entry<51>, w211);
-    define(51, owners[51], "outputs", true, entry<51>, w212);
-    define(51, owners[51], "overload_name", true, entry<51>, w213);
-    define(51, owners[51], "scope", true, entry<51>, w214);
-    define(51, owners[51], "seq_nr", true, entry<51>, w215);
-    define(51, owners[51], "set_debug_handle", true, entry<51>, w216);
-    define(52, owners[52], "set_default_node_id", false, entry<52>, w217);
-    define(51, owners[51], "set_forward_thread_id", true, entry<51>, w218);
-    define(51, owners[51], "set_handle", true, entry<51>, w219);
-    define(51, owners[51], "set_outputs", true, entry<51>, w220);
-    define(51, owners[51], "set_outputs", true, entry<51>, w221);
-    define(51, owners[51], "thread_id", true, entry<51>, w222);
-    define(53, owners[53], "check_scope", true, entry<53>, w223);
-    define(53, owners[53], "needs_ids", true, entry<53>, w224);
-    define(53, owners[53], "needs_ids", true, entry<53>, w225);
-    define(53, owners[53], "needs_inputs", true, entry<53>, w226);
-    define(53, owners[53], "needs_inputs", true, entry<53>, w227);
-    define(53, owners[53], "needs_outputs", true, entry<53>, w228);
-    define(53, owners[53], "needs_outputs", true, entry<53>, w229);
-    define(53, owners[53], "sampling_prob", true, entry<53>, w230);
-    define(53, owners[53], "sampling_prob", true, entry<53>, w231);
-    define(53, owners[53], "scopes", true, entry<53>, w232);
-    define(42, owners[42], "new", false, entry<42>, w233);
-    define(9, owners[9], "disable", false, entry<9>, w234);
-    define(9, owners[9], "enable", false, entry<9>, w235);
-    define(9, owners[9], "get_disabled_error_message", false, entry<9>, w236);
-    define(9, owners[9], "is_enabled", false, entry<9>, w237);
-    define(9, owners[9], "lazy_initialize", false, entry<9>, w238);
-    define(9, owners[9], "set_tracing", false, entry<9>, w239);
-    define(72, owners[72], "new", false, entry<72>, w240);
-    define(71, owners[71], "begin", true, entry<71>, w241);
-    define(71, owners[71], "end", true, entry<71>, w242);
-    define(74, owners[74], "new", false, entry<74>, w243);
-    define(74, owners[74], "new", false, entry<74>, w244);
-    define(74, owners[74], "move", false, entry<74>, w245);
-    define(50, owners[50], "new", false, entry<50>, w246);
-    define(50, owners[50], "new", false, entry<50>, w247);
-    define(49, owners[49], "empty", true, entry<49>, w248);
-    define(80, owners[80], "new", false, entry<80>, w249);
-    define(80, owners[80], "new", false, entry<80>, w250);
-    define(80, owners[80], "new", false, entry<80>, w251);
-    define(79, owners[79], "str", true, entry<79>, w252);
-    define(1, owners[1], "_backward", true, entry<1>, w253);
-    define(1, owners[1], "_fw_grad", true, entry<1>, w254);
-    define(1, owners[1], "_set_fw_grad", true, entry<1>, w255);
-    define(1, owners[1], "cuda", true, entry<1>, w256);
-    define(1, owners[1], "data", true, entry<1>, w257);
-    define(1, owners[1], "expect_contiguous", true, entry<1>, w258);
-    define(1, owners[1], "hip", true, entry<1>, w260);
-    define(1, owners[1], "meta", true, entry<1>, w261);
-    define(1, owners[1], "metal", true, entry<1>, w262);
-    define(1, owners[1], "mutable_grad", true, entry<1>, w263);
-    define(1, owners[1], "to_backend", true, entry<1>, w264);
-    define(1, owners[1], "to_type", true, entry<1>, w265);
-    define(1, owners[1], "type", true, entry<1>, w266);
-    define(1, owners[1], "ve", true, entry<1>, w267);
-    define(1, owners[1], "vulkan", true, entry<1>, w268);
-    define(11, owners[11], "wrap_tensor_impl", false, entry<11>, w269);
-    define(62, owners[62], "new", false, entry<62>, w270);
-    define(1, owners[1], "_base", true, entry<1>, w271);
-    define(1, owners[1], "_fw_grad", true, entry<1>, w272);
-    define(1, owners[1], "_is_zerotensor", true, entry<1>, w273);
-    define(1, owners[1], "_set_conj", true, entry<1>, w274);
-    define(1, owners[1], "_set_fw_grad", true, entry<1>, w275);
-    define(1, owners[1], "_set_neg", true, entry<1>, w276);
-    define(1, owners[1], "_set_zero", true, entry<1>, w277);
-    define(1, owners[1], "_version", true, entry<1>, w278);
-    define(1, owners[1], "data", true, entry<1>, w279);
-    define(1, owners[1], "dtype", true, entry<1>, w280);
-    define(1, owners[1], "expect_contiguous", true, entry<1>, w281);
-    define(1, owners[1], "key_set", true, entry<1>, w283);
-    define(1, owners[1], "name", true, entry<1>, w284);
-    define(1, owners[1], "options", true, entry<1>, w285);
-    define(1, owners[1], "print", true, entry<1>, w286);
-    define(1, owners[1], "quantizer", true, entry<1>, w287);
-    define(1, owners[1], "reset", true, entry<1>, w288);
-    define(1, owners[1], "set_data", true, entry<1>, w289);
-    define(1, owners[1], "share_memory_", true, entry<1>, w290);
-    define(1, owners[1], "suggest_memory_format", true, entry<1>, w291);
-    define(1, owners[1], "to_string", true, entry<1>, w292);
-    define(1, owners[1], "unsafe_get_tensor_impl", true, entry<1>, w293);
-    define(1, owners[1], "unsafe_release_intrusive_ptr", true, entry<1>, w294);
-    define(1, owners[1], "unsafe_release_tensor_impl", true, entry<1>, w295);
-    define(94, owners[94], "new", false, entry<94>, w296);
-    define(1, owners[1], "use_count", true, entry<1>, w297);
-    define(1, owners[1], "weak_use_count", true, entry<1>, w298);
-    define(11, owners[11], "wrap_tensor_impl", false, entry<11>, w299);
-    define(14, owners[14], "new", false, entry<14>, w300);
-    define(14, owners[14], "new", false, entry<14>, w301);
-    define(14, owners[14], "new", false, entry<14>, w302);
-    define(14, owners[14], "new", false, entry<14>, w303);
-    define(13, owners[13], "dim", true, entry<13>, w304);
-    define(13, owners[13], "is_contiguous", true, entry<13>, w305);
-    define(13, owners[13], "mutable_sizes", true, entry<13>, w306);
-    define(13, owners[13], "mutable_storage_offset", true, entry<13>, w307);
-    define(13, owners[13], "mutable_strides", true, entry<13>, w308);
-    define(13, owners[13], "numel", true, entry<13>, w309);
-    define(13, owners[13], "recompute", true, entry<13>, w310);
-    define(13, owners[13], "size", true, entry<13>, w311);
-    define(13, owners[13], "sizes", true, entry<13>, w312);
-    define(13, owners[13], "storage_offset", true, entry<13>, w313);
-    define(13, owners[13], "stride", true, entry<13>, w314);
-    define(13, owners[13], "strides", true, entry<13>, w315);
-    define(13, owners[13], "sym_numel", true, entry<13>, w316);
-    define(13, owners[13], "sym_size", true, entry<13>, w317);
-    define(13, owners[13], "sym_sizes", true, entry<13>, w318);
-    define(13, owners[13], "sym_storage_offset", true, entry<13>, w319);
-    define(13, owners[13], "sym_stride", true, entry<13>, w320);
-    define(13, owners[13], "sym_strides", true, entry<13>, w321);
-    define(13, owners[13], "transpose", true, entry<13>, w322);
-    define(64, owners[64], "new", false, entry<64>, w323);
-    define(64, owners[64], "new", false, entry<64>, w324);
-    define(18, owners[18], "new", false, entry<18>, w325);
-    define(18, owners[18], "new", false, entry<18>, w326);
-    define(18, owners[18], "binary_float_op", false, entry<18>, w327);
-    define(18, owners[18], "binary_op", false, entry<18>, w328);
-    define(18, owners[18], "borrowing_binary_op", false, entry<18>, w329);
-    define(18, owners[18], "borrowing_nullary_op", false, entry<18>, w330);
-    define(18, owners[18], "comparison_op", false, entry<18>, w331);
-    define(17, owners[17], "maybe_get_output", true, entry<17>, w332);
-    define(18, owners[18], "nullary_op", false, entry<18>, w333);
-    define(18, owners[18], "reduce_op", false, entry<18>, w334);
-    define(18, owners[18], "reduce_op", false, entry<18>, w335);
-    define(18, owners[18], "unary_float_op", false, entry<18>, w336);
-    define(18, owners[18], "unary_op", false, entry<18>, w337);
-    define(17, owners[17], "_unsafe_set_arg_data", true, entry<17>, w338);
-    define(17, owners[17], "_unsafe_set_arg_strides", true, entry<17>, w339);
-    define(17, owners[17], "apply_perm_and_mul", true, entry<17>, w340);
-    define(17, owners[17], "build", true, entry<17>, w341);
-    define(17, owners[17], "build_binary_float_op", true, entry<17>, w342);
-    define(17, owners[17], "build_binary_op", true, entry<17>, w343);
-    define(17, owners[17], "build_borrowing_binary_float_op", true, entry<17>, w344);
-    define(17, owners[17], "build_borrowing_binary_op", true, entry<17>, w345);
-    define(17, owners[17], "build_borrowing_comparison_op", true, entry<17>, w346);
-    define(17, owners[17], "build_borrowing_except_last_argument_comparison_op", true, entry<17>, w347);
-    define(17, owners[17], "build_borrowing_unary_float_op", true, entry<17>, w348);
-    define(17, owners[17], "build_borrowing_unary_force_boolean_op", true, entry<17>, w349);
-    define(17, owners[17], "build_borrowing_unary_op", true, entry<17>, w350);
-    define(17, owners[17], "build_comparison_op", true, entry<17>, w351);
-    define(17, owners[17], "build_output_borrowing_argument_owning_unary_op", true, entry<17>, w352);
-    define(17, owners[17], "build_ternary_op", true, entry<17>, w353);
-    define(17, owners[17], "build_unary_float_op", true, entry<17>, w354);
-    define(17, owners[17], "build_unary_op", true, entry<17>, w355);
-    define(17, owners[17], "can_use_32bit_indexing", true, entry<17>, w356);
-    define(17, owners[17], "cast_outputs", true, entry<17>, w357);
-    define(17, owners[17], "common_dtype", true, entry<17>, w358);
-    define(17, owners[17], "compatible_stride", true, entry<17>, w359);
-    define(17, owners[17], "data_ptr", true, entry<17>, w360);
-    define(17, owners[17], "device", true, entry<17>, w361);
-    define(17, owners[17], "device_type", true, entry<17>, w362);
-    define(17, owners[17], "dtype", true, entry<17>, w363);
-    define(17, owners[17], "element_size", true, entry<17>, w364);
-    define(17, owners[17], "get_base_ptrs", true, entry<17>, w365);
-    define(17, owners[17], "get_dim_strides", true, entry<17>, w366);
-    define(17, owners[17], "get_dim_to_split", true, entry<17>, w367);
-    define(17, owners[17], "get_inner_strides", true, entry<17>, w368);
-    define(17, owners[17], "get_strides", true, entry<17>, w369);
-    define(17, owners[17], "has_contiguous_first_dim", true, entry<17>, w370);
-    define(17, owners[17], "input", true, entry<17>, w371);
-    define(17, owners[17], "input_base", true, entry<17>, w372);
-    define(17, owners[17], "input_dtype", true, entry<17>, w373);
-    define(17, owners[17], "invert_perm", true, entry<17>, w374);
-    define(17, owners[17], "is_contiguous", true, entry<17>, w375);
-    define(17, owners[17], "is_cpu_scalar", true, entry<17>, w376);
-    define(17, owners[17], "is_dim_reduced", true, entry<17>, w377);
-    define(17, owners[17], "is_final_output", true, entry<17>, w378);
-    define(17, owners[17], "is_scalar", true, entry<17>, w379);
-    define(17, owners[17], "is_trivial_1d", true, entry<17>, w380);
-    define(17, owners[17], "narrow", true, entry<17>, w381);
-    define(17, owners[17], "ndim", true, entry<17>, w382);
-    define(17, owners[17], "ninputs", true, entry<17>, w383);
-    define(17, owners[17], "noutputs", true, entry<17>, w384);
-    define(17, owners[17], "ntensors", true, entry<17>, w385);
-    define(17, owners[17], "num_output_elements", true, entry<17>, w386);
-    define(17, owners[17], "num_reduce_dims", true, entry<17>, w387);
-    define(17, owners[17], "numel", true, entry<17>, w388);
-    define(17, owners[17], "operand", true, entry<17>, w389);
-    define(17, owners[17], "operand", true, entry<17>, w390);
-    define(17, owners[17], "output", true, entry<17>, w391);
-    define(17, owners[17], "output_base", true, entry<17>, w392);
-    define(17, owners[17], "remove_operand", true, entry<17>, w393);
-    define(17, owners[17], "select_all_keeping_dim", true, entry<17>, w394);
-    define(17, owners[17], "shape", true, entry<17>, w395);
-    define(17, owners[17], "should_accumulate", true, entry<17>, w396);
-    define(17, owners[17], "split", true, entry<17>, w397);
-    define(17, owners[17], "strides", true, entry<17>, w398);
-    define(17, owners[17], "tensor", true, entry<17>, w399);
-    define(17, owners[17], "tensor_base", true, entry<17>, w400);
-    define(17, owners[17], "unsafe_replace_operand", true, entry<17>, w401);
-    define(17, owners[17], "view_offsets", true, entry<17>, w402);
-    define(17, owners[17], "with_32bit_indexing", true, entry<17>, w403);
-    define(16, owners[16], "new", false, entry<16>, w404);
-    define(16, owners[16], "move", false, entry<16>, w405);
-    define(15, owners[15], "add_borrowed_const_input", true, entry<15>, w406);
-    define(15, owners[15], "add_borrowed_input", true, entry<15>, w407);
-    define(15, owners[15], "add_borrowed_output", true, entry<15>, w408);
-    define(15, owners[15], "add_const_input", true, entry<15>, w409);
-    define(15, owners[15], "add_input", true, entry<15>, w410);
-    define(15, owners[15], "add_output", true, entry<15>, w411);
-    define(15, owners[15], "add_owned_const_input", true, entry<15>, w412);
-    define(15, owners[15], "add_owned_input", true, entry<15>, w413);
-    define(15, owners[15], "add_owned_output", true, entry<15>, w414);
-    define(15, owners[15], "allow_cpu_scalars", true, entry<15>, w415);
-    define(15, owners[15], "build", true, entry<15>, w416);
-    define(15, owners[15], "cast_common_dtype_to_outputs", true, entry<15>, w417);
-    define(15, owners[15], "check_all_same_device", true, entry<15>, w418);
-    define(15, owners[15], "check_all_same_dtype", true, entry<15>, w419);
-    define(15, owners[15], "declare_static_device", true, entry<15>, w420);
-    define(15, owners[15], "declare_static_dtype", true, entry<15>, w421);
-    define(15, owners[15], "declare_static_dtype_and_device", true, entry<15>, w422);
-    define(15, owners[15], "declare_static_shape", true, entry<15>, w423);
-    define(15, owners[15], "declare_static_shape", true, entry<15>, w424);
-    define(15, owners[15], "enforce_linear_iteration", true, entry<15>, w425);
-    define(15, owners[15], "enforce_safe_casting_to_output", true, entry<15>, w426);
-    define(15, owners[15], "is_reduction", true, entry<15>, w427);
-    define(15, owners[15], "promote_inputs_to_common_dtype", true, entry<15>, w428);
-    define(15, owners[15], "promote_integer_inputs_to_float", true, entry<15>, w429);
-    define(15, owners[15], "resize_outputs", true, entry<15>, w430);
-    define(15, owners[15], "set_check_mem_overlap", true, entry<15>, w431);
-    define(66, owners[66], "move", false, entry<66>, w432);
-    define(66, owners[66], "new", false, entry<66>, w433);
-    define(66, owners[66], "new", false, entry<66>, w434);
-    define(44, owners[44], "new", false, entry<44>, w435);
-    define(44, owners[44], "set_thread_local_state", false, entry<44>, w436);
-    define(43, owners[43], "set_grad_mode", true, entry<43>, w437);
-    define(43, owners[43], "set_multithreading_enabled", true, entry<43>, w438);
-    define(46, owners[46], "new", false, entry<46>, w439);
-    define(0, owners[0], "_crash_if_asan", false, entry<0>, w440);
-    define(0, owners[0], "_is_zerotensor", false, entry<0>, w441);
-    define(4, owners[4], "device_count", false, entry<4>, w442);
-    define(4, owners[4], "exchange_device", false, entry<4>, w443);
-    define(4, owners[4], "get_accelerator", false, entry<4>, w444);
-    define(4, owners[4], "get_current_stream", false, entry<4>, w445);
-    define(4, owners[4], "get_device_index", false, entry<4>, w446);
-    define(4, owners[4], "is_accelerator", false, entry<4>, w447);
-    define(4, owners[4], "maybe_exchange_device", false, entry<4>, w448);
-    define(4, owners[4], "set_current_stream", false, entry<4>, w449);
-    define(4, owners[4], "set_device_index", false, entry<4>, w450);
-    define(4, owners[4], "synchronize_device", false, entry<4>, w451);
-    define(0, owners[0], "add_global_callback", false, entry<0>, w452);
-    define(0, owners[0], "add_thread_local_callback", false, entry<0>, w453);
-    define(0, owners[0], "are_expandable", false, entry<0>, w454);
-    define(0, owners[0], "assert_no_internal_overlap", false, entry<0>, w455);
-    define(0, owners[0], "assert_no_internal_overlap", false, entry<0>, w456);
-    define(0, owners[0], "assert_no_overlap", false, entry<0>, w457);
-    define(0, owners[0], "assert_no_overlap", false, entry<0>, w458);
-    define(0, owners[0], "assert_no_partial_overlap", false, entry<0>, w459);
-    define(0, owners[0], "assert_no_partial_overlap", false, entry<0>, w460);
-    define(0, owners[0], "borrow_from_optional_tensor", false, entry<0>, w461);
-    define(0, owners[0], "borrow_from_optional_tensor", false, entry<0>, w462);
-    define(0, owners[0], "check_all_contiguous", false, entry<0>, w463);
-    define(0, owners[0], "check_all_defined", false, entry<0>, w464);
-    define(0, owners[0], "check_all_same_gpu", false, entry<0>, w465);
-    define(0, owners[0], "check_all_same_numel", false, entry<0>, w466);
-    define(0, owners[0], "check_all_same_size", false, entry<0>, w467);
-    define(0, owners[0], "check_all_same_type", false, entry<0>, w468);
-    define(0, owners[0], "check_backend", false, entry<0>, w469);
-    define(0, owners[0], "check_contiguous", false, entry<0>, w470);
-    define(0, owners[0], "check_defined", false, entry<0>, w471);
-    define(0, owners[0], "check_device_type", false, entry<0>, w472);
-    define(0, owners[0], "check_dim", false, entry<0>, w473);
-    define(0, owners[0], "check_dim", false, entry<0>, w474);
-    define(0, owners[0], "check_dim_range", false, entry<0>, w475);
-    define(0, owners[0], "check_layout", false, entry<0>, w476);
-    define(0, owners[0], "check_layout", false, entry<0>, w477);
-    define(0, owners[0], "check_numel", false, entry<0>, w478);
-    define(0, owners[0], "check_same_dim", false, entry<0>, w479);
-    define(0, owners[0], "check_same_gpu", false, entry<0>, w480);
-    define(0, owners[0], "check_same_numel", false, entry<0>, w481);
-    define(0, owners[0], "check_same_size", false, entry<0>, w482);
-    define(0, owners[0], "check_same_type", false, entry<0>, w483);
-    define(0, owners[0], "check_scalar_type", false, entry<0>, w484);
-    define(0, owners[0], "check_scalar_types", false, entry<0>, w485);
-    define(0, owners[0], "check_size", false, entry<0>, w486);
-    define(0, owners[0], "check_size", false, entry<0>, w487);
-    define(0, owners[0], "check_size_symint", false, entry<0>, w488);
-    define(0, owners[0], "check_size_symint", false, entry<0>, w489);
-    define(0, owners[0], "check_dim_size", false, entry<0>, w490);
-    define(0, owners[0], "checked_dense_tensor_list_unwrap", false, entry<0>, w491);
-    define(0, owners[0], "clear_callbacks", false, entry<0>, w492);
-    define(0, owners[0], "clear_global_callbacks", false, entry<0>, w493);
-    define(0, owners[0], "clear_thread_local_callbacks", false, entry<0>, w494);
-    define(0, owners[0], "conj", false, entry<0>, w495);
-    define(0, owners[0], "device_of", false, entry<0>, w496);
-    define(0, owners[0], "device_of", false, entry<0>, w497);
-    define(0, owners[0], "device_of", false, entry<0>, w498);
-    define(0, owners[0], "disable_callback", false, entry<0>, w499);
-    define(0, owners[0], "divup", false, entry<0>, w500);
-    define(0, owners[0], "enable_record_function", false, entry<0>, w501);
-    define(0, owners[0], "expand_inplace", false, entry<0>, w502);
-    define(0, owners[0], "expand_inplace", false, entry<0>, w503);
-    define(0, owners[0], "expand_inplace", false, entry<0>, w504);
-    define(0, owners[0], "expand_inplace", false, entry<0>, w505);
-    define(0, owners[0], "expand_outplace", false, entry<0>, w506);
-    define(0, owners[0], "expand_outplace", false, entry<0>, w507);
-    define(0, owners[0], "expand_outplace", false, entry<0>, w508);
-    define(0, owners[0], "expand_outplace", false, entry<0>, w509);
-    define(0, owners[0], "expand_outplace", false, entry<0>, w510);
-    define(0, owners[0], "expand_size", false, entry<0>, w511);
-    define(0, owners[0], "expand_size", false, entry<0>, w512);
-    define(91, owners[91], "check_supports_cpp_autograd_function", true, entry<91>, w513);
-    define(91, owners[91], "check_supports_inplace_requires_grad", true, entry<91>, w514);
-    define(91, owners[91], "check_supports_retain_grad", true, entry<91>, w515);
-    define(91, owners[91], "check_supports_single_level_autograd_function", true, entry<91>, w516);
-    define(91, owners[91], "deepcopy", true, entry<91>, w517);
-    define(0, owners[0], "geometry_is_contiguous", false, entry<0>, w518);
-    define(0, owners[0], "get_cpu_allocator", false, entry<0>, w519);
-    define(0, owners[0], "get_deprecated_type_properties", false, entry<0>, w520);
-    define(0, owners[0], "get_num_gpus", false, entry<0>, w521);
-    define(0, owners[0], "get_step_callbacks", false, entry<0>, w522);
-    define(0, owners[0], "get_step_callbacks_unless_empty", false, entry<0>, w523);
-    define(0, owners[0], "get_cpu_capability", false, entry<0>, w524);
-    define(0, owners[0], "get_cxx_flags", false, entry<0>, w525);
-    define(0, owners[0], "get_device", false, entry<0>, w526);
-    define(0, owners[0], "get_mkl_version", false, entry<0>, w527);
-    define(0, owners[0], "get_mkldnn_version", false, entry<0>, w528);
-    define(0, owners[0], "get_num_interop_threads", false, entry<0>, w529);
-    define(0, owners[0], "get_num_threads", false, entry<0>, w530);
-    define(0, owners[0], "get_openmp_version", false, entry<0>, w531);
-    define(0, owners[0], "get_overlap_status", false, entry<0>, w532);
-    define(0, owners[0], "get_overlap_status", false, entry<0>, w533);
-    define(0, owners[0], "get_parallel_info", false, entry<0>, w534);
-    define(0, owners[0], "get_tensor_base", false, entry<0>, w535);
-    define(0, owners[0], "get_thread_num", false, entry<0>, w536);
-    define(0, owners[0], "global_context", false, entry<0>, w537);
-    define(0, owners[0], "global_deprecated_type_properties_registry", false, entry<0>, w538);
-    define(0, owners[0], "has_cuda", false, entry<0>, w539);
-    define(0, owners[0], "has_callbacks", false, entry<0>, w540);
-    define(0, owners[0], "has_global_callbacks", false, entry<0>, w541);
-    define(0, owners[0], "has_hip", false, entry<0>, w542);
-    define(0, owners[0], "has_hpu", false, entry<0>, w543);
-    define(0, owners[0], "has_ipu", false, entry<0>, w544);
-    define(0, owners[0], "has_kleidiai", false, entry<0>, w545);
-    define(0, owners[0], "has_lapack", false, entry<0>, w546);
-    define(0, owners[0], "has_magma", false, entry<0>, w547);
-    define(0, owners[0], "has_maia", false, entry<0>, w548);
-    define(0, owners[0], "has_mkl", false, entry<0>, w549);
-    define(0, owners[0], "has_mkldnn", false, entry<0>, w550);
-    define(0, owners[0], "has_mps", false, entry<0>, w551);
-    define(0, owners[0], "has_mtia", false, entry<0>, w552);
-    define(0, owners[0], "has_openmp", false, entry<0>, w553);
-    define(0, owners[0], "has_thread_local_callbacks", false, entry<0>, w554);
-    define(0, owners[0], "has_xla", false, entry<0>, w555);
-    define(0, owners[0], "has_xpu", false, entry<0>, w556);
-    define(0, owners[0], "has_internal_overlap", false, entry<0>, w557);
-    define(0, owners[0], "has_internal_overlap", false, entry<0>, w558);
-    define(0, owners[0], "in_parallel_region", false, entry<0>, w559);
-    define(86, owners[86], "new", false, entry<86>, w560);
-    define(82, owners[82], "new", false, entry<82>, w561);
-    define(81, owners[81], "start", true, entry<81>, w562);
-    define(81, owners[81], "step", true, entry<81>, w563);
-    define(81, owners[81], "stop", true, entry<81>, w564);
-    define(84, owners[84], "new", false, entry<84>, w565);
-    define(84, owners[84], "new", false, entry<84>, w566);
-    define(84, owners[84], "new", false, entry<84>, w567);
-    define(84, owners[84], "new", false, entry<84>, w568);
-    define(84, owners[84], "new", false, entry<84>, w569);
-    define(84, owners[84], "new", false, entry<84>, w570);
-    define(84, owners[84], "new", false, entry<84>, w571);
-    define(84, owners[84], "new", false, entry<84>, w572);
-    define(83, owners[83], "boolean", true, entry<83>, w573);
-    define(83, owners[83], "integer", true, entry<83>, w574);
-    define(83, owners[83], "is_boolean", true, entry<83>, w575);
-    define(83, owners[83], "is_ellipsis", true, entry<83>, w576);
-    define(83, owners[83], "is_integer", true, entry<83>, w577);
-    define(83, owners[83], "is_none", true, entry<83>, w578);
-    define(83, owners[83], "is_slice", true, entry<83>, w579);
-    define(83, owners[83], "is_tensor", true, entry<83>, w580);
-    define(83, owners[83], "slice", true, entry<83>, w581);
-    define(83, owners[83], "tensor", true, entry<83>, w582);
-    define(8, owners[8], "copy_to", false, entry<8>, w583);
-    define(8, owners[8], "get_item", false, entry<8>, w584);
-    define(8, owners[8], "scalar_to_tensor", false, entry<8>, w585);
-    define(8, owners[8], "slice_prefix1s_size", false, entry<8>, w586);
-    define(0, owners[0], "infer_expand_geometry", false, entry<0>, w587);
-    define(0, owners[0], "infer_dense_strides", false, entry<0>, w588);
-    define(0, owners[0], "infer_size", false, entry<0>, w589);
-    define(0, owners[0], "infer_size_dimvector", false, entry<0>, w590);
-    define(0, owners[0], "infer_size_symdimvector", false, entry<0>, w591);
-    define(0, owners[0], "infer_size_symint", false, entry<0>, w592);
-    define(0, owners[0], "init", false, entry<0>, w593);
-    define(0, owners[0], "init_num_threads", false, entry<0>, w594);
-    define(70, owners[70], "new", false, entry<70>, w595);
-    define(70, owners[70], "move", false, entry<70>, w596);
-    define(70, owners[70], "new", false, entry<70>, w597);
-    define(69, owners[69], "get", true, entry<69>, w598);
-    define(69, owners[69], "get", true, entry<69>, w599);
-    define(69, owners[69], "get_tensor", true, entry<69>, w600);
-    define(48, owners[48], "new", false, entry<48>, w601);
-    define(6, owners[6], "lazy_init_num_threads", false, entry<6>, w602);
-    define(6, owners[6], "set_thread_num", false, entry<6>, w603);
-    define(0, owners[0], "intraop_default_num_threads", false, entry<0>, w604);
-    define(0, owners[0], "is_record_function_enabled", false, entry<0>, w605);
-    define(0, owners[0], "is_complex", false, entry<0>, w606);
-    define(0, owners[0], "is_conj", false, entry<0>, w607);
-    define(0, owners[0], "is_custom_op", false, entry<0>, w608);
-    define(0, owners[0], "is_expandable_to", false, entry<0>, w609);
-    define(0, owners[0], "is_expandable_to", false, entry<0>, w610);
-    define(0, owners[0], "is_floating_point", false, entry<0>, w611);
-    define(0, owners[0], "is_inference", false, entry<0>, w612);
-    define(0, owners[0], "is_neg", false, entry<0>, w613);
-    define(0, owners[0], "is_signed", false, entry<0>, w614);
-    define(0, owners[0], "legacy_extract_dispatch_key", false, entry<0>, w615);
-    define(0, owners[0], "manual_seed", false, entry<0>, w616);
-    define(0, owners[0], "maybe_data_ptr", false, entry<0>, w617);
-    define(0, owners[0], "maybe_data_ptr", false, entry<0>, w618);
-    define(75, owners[75], "is_valid", true, entry<75>, w619);
-    define(76, owners[76], "new", false, entry<76>, w620);
-    define(75, owners[75], "seed", true, entry<75>, w621);
-    define(0, owners[0], "new_shm_fd_storage", false, entry<0>, w622);
-    define(0, owners[0], "numel", false, entry<0>, w623);
-    define(0, owners[0], "print", false, entry<0>, w624);
-    define(0, owners[0], "reenable_callback", false, entry<0>, w625);
-    define(0, owners[0], "remove_callback", false, entry<0>, w626);
-    define(7, owners[7], "get_and_increment", false, entry<7>, w627);
-    define(7, owners[7], "peek", false, entry<7>, w628);
-    define(0, owners[0], "set_num_interop_threads", false, entry<0>, w629);
-    define(0, owners[0], "set_num_threads", false, entry<0>, w630);
-    define(0, owners[0], "set_record_function_seed_for_testing", false, entry<0>, w631);
-    define(0, owners[0], "share_memory_", false, entry<0>, w632);
-    define(0, owners[0], "should_include_kernel_dtype", false, entry<0>, w633);
-    define(0, owners[0], "show_config", false, entry<0>, w634);
-    define(0, owners[0], "storage_copy", false, entry<0>, w635);
-    define(0, owners[0], "sum_to", false, entry<0>, w636);
-    define(0, owners[0], "sum_to", false, entry<0>, w637);
-    define(12, owners[12], "tensor", false, entry<12>, w638);
-    define(12, owners[12], "tensor", false, entry<12>, w639);
-    define(12, owners[12], "tensor", false, entry<12>, w640);
-    define(12, owners[12], "tensor", false, entry<12>, w641);
-    define(12, owners[12], "tensor", false, entry<12>, w642);
-    define(12, owners[12], "tensor", false, entry<12>, w643);
-    define(12, owners[12], "tensor", false, entry<12>, w644);
-    define(12, owners[12], "tensor", false, entry<12>, w645);
-    define(12, owners[12], "tensor", false, entry<12>, w646);
-    define(12, owners[12], "tensor", false, entry<12>, w647);
-    define(12, owners[12], "tensor", false, entry<12>, w648);
-    define(12, owners[12], "tensor", false, entry<12>, w649);
-    define(12, owners[12], "tensor", false, entry<12>, w650);
-    define(12, owners[12], "tensor", false, entry<12>, w651);
-    define(12, owners[12], "tensor", false, entry<12>, w652);
-    define(12, owners[12], "tensor", false, entry<12>, w653);
-    define(12, owners[12], "tensor", false, entry<12>, w654);
-    define(12, owners[12], "tensor", false, entry<12>, w655);
-    define(12, owners[12], "tensor", false, entry<12>, w656);
-    define(12, owners[12], "tensor", false, entry<12>, w657);
-    define(0, owners[0], "unsafe_storage_from_th", false, entry<0>, w658);
-    define(0, owners[0], "unsafe_tensor_from_th", false, entry<0>, w659);
+    define(2, owners[2], "allow_bf16_reduction_cublas", true, entry<2>, w26);
+    define(2, owners[2], "allow_fp16_accumulation_cublas", true, entry<2>, w27);
+    define(2, owners[2], "allow_fp16_bf16_reduction_math_sdp", true, entry<2>, w28);
+    define(2, owners[2], "allow_fp16_reduction_cpu", true, entry<2>, w29);
+    define(2, owners[2], "allow_fp16_reduction_cublas", true, entry<2>, w30);
+    define(2, owners[2], "allow_native_aot", true, entry<2>, w31);
+    define(2, owners[2], "allow_tf32_cublas", true, entry<2>, w32);
+    define(2, owners[2], "allow_tf32_cudnn", true, entry<2>, w33);
+    define(2, owners[2], "allow_tf32_onednn", true, entry<2>, w34);
+    define(2, owners[2], "are_vmap_fallback_warnings_enabled", true, entry<2>, w35);
+    define(2, owners[2], "benchmark_cudnn", true, entry<2>, w36);
+    define(2, owners[2], "benchmark_limit_cudnn", true, entry<2>, w37);
+    define(2, owners[2], "blas_default_backend", true, entry<2>, w38);
+    define(2, owners[2], "blas_preferred_backend", true, entry<2>, w39);
+    define(2, owners[2], "check_sparse_tensor_invariants", true, entry<2>, w40);
+    define(3, owners[3], "ck_gemm_supported", false, entry<3>, w41);
+    define(3, owners[3], "ck_sdpa_supported", false, entry<3>, w42);
+    define(2, owners[2], "cudnn_depthwise_kernel", true, entry<2>, w43);
+    define(2, owners[2], "default_generator", true, entry<2>, w44);
+    define(2, owners[2], "deterministic_algorithms", true, entry<2>, w45);
+    define(2, owners[2], "deterministic_algorithms_warn_only", true, entry<2>, w46);
+    define(2, owners[2], "deterministic_cudnn", true, entry<2>, w47);
+    define(2, owners[2], "deterministic_fill_uninitialized_memory", true, entry<2>, w48);
+    define(2, owners[2], "deterministic_mkldnn", true, entry<2>, w49);
+    define(2, owners[2], "float32_matmul_precision", true, entry<2>, w50);
+    define(2, owners[2], "float32_precision", true, entry<2>, w51);
+    define(2, owners[2], "get_device_from_ptr", true, entry<2>, w52);
+    define(2, owners[2], "get_pinned_memory_allocator", true, entry<2>, w53);
+    define(2, owners[2], "get_rocm_fa_preferred_backend", true, entry<2>, w54);
+    define(3, owners[3], "has_ckgemm", false, entry<3>, w55);
+    define(3, owners[3], "has_cksdpa", false, entry<3>, w56);
+    define(3, owners[3], "has_cuda", false, entry<3>, w57);
+    define(3, owners[3], "has_cudart", false, entry<3>, w58);
+    define(3, owners[3], "has_cublas_lt", false, entry<3>, w59);
+    define(3, owners[3], "has_cudnn", false, entry<3>, w60);
+    define(3, owners[3], "has_cusolver", false, entry<3>, w61);
+    define(3, owners[3], "has_eigen_sparse", false, entry<3>, w62);
+    define(3, owners[3], "has_hip", false, entry<3>, w63);
+    define(3, owners[3], "has_hpu", false, entry<3>, w64);
+    define(3, owners[3], "has_ipu", false, entry<3>, w65);
+    define(3, owners[3], "has_kleidiai", false, entry<3>, w66);
+    define(3, owners[3], "has_lapack", false, entry<3>, w67);
+    define(3, owners[3], "has_lazy", false, entry<3>, w68);
+    define(3, owners[3], "has_magma", false, entry<3>, w69);
+    define(3, owners[3], "has_maia", false, entry<3>, w70);
+    define(3, owners[3], "has_mkl", false, entry<3>, w71);
+    define(3, owners[3], "has_mkldnn", false, entry<3>, w72);
+    define(3, owners[3], "has_mps", false, entry<3>, w73);
+    define(3, owners[3], "has_mtia", false, entry<3>, w74);
+    define(3, owners[3], "has_openmp", false, entry<3>, w75);
+    define(3, owners[3], "has_rocm", false, entry<3>, w76);
+    define(3, owners[3], "has_xla", false, entry<3>, w77);
+    define(3, owners[3], "has_xpu", false, entry<3>, w78);
+    define(2, owners[2], "immediate_miopen", true, entry<2>, w79);
+    define(2, owners[2], "is_default_mobile_cpu_allocator_set", true, entry<2>, w80);
+    define(2, owners[2], "is_pinned_ptr", true, entry<2>, w81);
+    define(3, owners[3], "is_xnnpack_available", false, entry<3>, w82);
+    define(2, owners[2], "lazy_init_cuda", true, entry<2>, w83);
+    define(2, owners[2], "lazy_init_device", true, entry<2>, w84);
+    define(2, owners[2], "lazy_init_hip", true, entry<2>, w85);
+    define(2, owners[2], "lazy_init_mtia", true, entry<2>, w86);
+    define(2, owners[2], "lazy_init_private_use1", true, entry<2>, w87);
+    define(2, owners[2], "lazy_init_xpu", true, entry<2>, w88);
+    define(2, owners[2], "linalg_preferred_backend", true, entry<2>, w89);
+    define(2, owners[2], "mask_unconditional_native_aot", true, entry<2>, w90);
+    define(2, owners[2], "override_stale_capture_stream", true, entry<2>, w91);
+    define(2, owners[2], "prefer_cublaslt_grouped_gemm", true, entry<2>, w92);
+    define(2, owners[2], "q_engine", true, entry<2>, w93);
+    define(2, owners[2], "release_weights_when_prepacking", true, entry<2>, w94);
+    define(2, owners[2], "rocm_allow_group_gemm_ck", true, entry<2>, w95);
+    define(2, owners[2], "s_dp_priority_order", true, entry<2>, w96);
+    define(2, owners[2], "set_allow_bf16_reduction_cublas", true, entry<2>, w97);
+    define(2, owners[2], "set_allow_fp16_accumulation_cublas", true, entry<2>, w98);
+    define(2, owners[2], "set_allow_fp16_bf16_reduction_math_sdp", true, entry<2>, w99);
+    define(2, owners[2], "set_allow_fp16_reduction_cpu", true, entry<2>, w100);
+    define(2, owners[2], "set_allow_fp16_reduction_cublas", true, entry<2>, w101);
+    define(2, owners[2], "set_allow_native_aot", true, entry<2>, w102);
+    define(2, owners[2], "set_allow_tf32_cublas", true, entry<2>, w103);
+    define(2, owners[2], "set_allow_tf32_cudnn", true, entry<2>, w104);
+    define(2, owners[2], "set_allow_tf32_onednn", true, entry<2>, w105);
+    define(2, owners[2], "set_benchmark_cudnn", true, entry<2>, w106);
+    define(2, owners[2], "set_benchmark_limit_cudnn", true, entry<2>, w107);
+    define(2, owners[2], "set_blas_preferred_backend", true, entry<2>, w108);
+    define(2, owners[2], "set_check_sparse_tensor_invariants", true, entry<2>, w109);
+    define(2, owners[2], "set_cudnn_depthwise_kernel", true, entry<2>, w110);
+    define(2, owners[2], "set_default_mobile_cpu_allocator", true, entry<2>, w111);
+    define(2, owners[2], "set_deterministic_algorithms", true, entry<2>, w112);
+    define(2, owners[2], "set_deterministic_cudnn", true, entry<2>, w113);
+    define(2, owners[2], "set_deterministic_fill_uninitialized_memory", true, entry<2>, w114);
+    define(2, owners[2], "set_deterministic_mkldnn", true, entry<2>, w115);
+    define(2, owners[2], "set_display_vmap_fallback_warnings", true, entry<2>, w116);
+    define(2, owners[2], "set_float32_matmul_precision", true, entry<2>, w117);
+    define(2, owners[2], "set_float32_precision", true, entry<2>, w118);
+    define(3, owners[3], "set_flush_denormal", false, entry<3>, w119);
+    define(2, owners[2], "set_immediate_miopen", true, entry<2>, w120);
+    define(2, owners[2], "set_linalg_preferred_backend", true, entry<2>, w121);
+    define(2, owners[2], "set_mask_unconditional_native_aot", true, entry<2>, w122);
+    define(2, owners[2], "set_override_stale_capture_stream", true, entry<2>, w123);
+    define(2, owners[2], "set_prefer_cublaslt_grouped_gemm", true, entry<2>, w124);
+    define(2, owners[2], "set_q_engine", true, entry<2>, w125);
+    define(2, owners[2], "set_rocm_fa_preferred_backend", true, entry<2>, w126);
+    define(2, owners[2], "set_release_weights_when_prepacking", true, entry<2>, w127);
+    define(2, owners[2], "set_sdp_priority_order", true, entry<2>, w128);
+    define(2, owners[2], "set_sdp_use_cudnn", true, entry<2>, w129);
+    define(2, owners[2], "set_sdp_use_fa3", true, entry<2>, w130);
+    define(2, owners[2], "set_sdp_use_fa4", true, entry<2>, w131);
+    define(2, owners[2], "set_sdp_use_flash", true, entry<2>, w132);
+    define(2, owners[2], "set_sdp_use_math", true, entry<2>, w133);
+    define(2, owners[2], "set_sdp_use_mem_efficient", true, entry<2>, w134);
+    define(2, owners[2], "set_sdp_use_overrideable", true, entry<2>, w135);
+    define(2, owners[2], "set_user_enabled_cudnn", true, entry<2>, w136);
+    define(2, owners[2], "set_user_enabled_mkldnn", true, entry<2>, w137);
+    define(2, owners[2], "set_user_enabled_nnpack", true, entry<2>, w138);
+    define(2, owners[2], "set_warn_on_accumulate_grad_stream_mismatch", true, entry<2>, w139);
+    define(3, owners[3], "supported_q_engines", false, entry<3>, w140);
+    define(2, owners[2], "unset_default_mobile_cpu_allocator", true, entry<2>, w141);
+    define(2, owners[2], "user_enabled_cudnn", true, entry<2>, w142);
+    define(2, owners[2], "user_enabled_cudnn_sdp", true, entry<2>, w143);
+    define(2, owners[2], "user_enabled_fa3_sdp", true, entry<2>, w144);
+    define(2, owners[2], "user_enabled_fa4_sdp", true, entry<2>, w145);
+    define(2, owners[2], "user_enabled_flash_sdp", true, entry<2>, w146);
+    define(2, owners[2], "user_enabled_math_sdp", true, entry<2>, w147);
+    define(2, owners[2], "user_enabled_mem_efficient_sdp", true, entry<2>, w148);
+    define(2, owners[2], "user_enabled_mkldnn", true, entry<2>, w149);
+    define(2, owners[2], "user_enabled_nnpack", true, entry<2>, w150);
+    define(2, owners[2], "user_enabled_overrideable_sdp", true, entry<2>, w151);
+    define(3, owners[3], "version_cudart", false, entry<3>, w152);
+    define(3, owners[3], "version_cudnn", false, entry<3>, w153);
+    define(3, owners[3], "version_cudnn_frontend", false, entry<3>, w154);
+    define(3, owners[3], "version_runtime_cudnn", false, entry<3>, w155);
+    define(2, owners[2], "warn_on_accumulate_grad_stream_mismatch", true, entry<2>, w156);
+    define(20, owners[20], "new", false, entry<20>, w157);
+    define(19, owners[19], "backend", true, entry<19>, w158);
+    define(19, owners[19], "copy", true, entry<19>, w159);
+    define(19, owners[19], "cpu", true, entry<19>, w160);
+    define(19, owners[19], "cuda", true, entry<19>, w161);
+    define(19, owners[19], "device_type", true, entry<19>, w162);
+    define(19, owners[19], "hip", true, entry<19>, w163);
+    define(19, owners[19], "id", true, entry<19>, w164);
+    define(19, owners[19], "is_cuda", true, entry<19>, w165);
+    define(19, owners[19], "is_sparse", true, entry<19>, w166);
+    define(19, owners[19], "is_sparse_csr", true, entry<19>, w167);
+    define(19, owners[19], "layout", true, entry<19>, w168);
+    define(19, owners[19], "options", true, entry<19>, w169);
+    define(19, owners[19], "options", true, entry<19>, w170);
+    define(19, owners[19], "private_user1", true, entry<19>, w171);
+    define(19, owners[19], "scalar_type", true, entry<19>, w172);
+    define(19, owners[19], "to_backend", true, entry<19>, w173);
+    define(19, owners[19], "to_scalar_type", true, entry<19>, w174);
+    define(19, owners[19], "to_string", true, entry<19>, w175);
+    define(19, owners[19], "type_meta", true, entry<19>, w176);
+    define(19, owners[19], "unsafe_storage_from_th", true, entry<19>, w177);
+    define(19, owners[19], "unsafe_tensor_from_th", true, entry<19>, w178);
+    define(56, owners[56], "new", false, entry<56>, w179);
+    define(55, owners[55], "get_deprecated_type_properties", true, entry<55>, w180);
+    define(40, owners[40], "new", false, entry<40>, w181);
+    define(100, owners[100], "get_intrusive_ptr", true, entry<100>, w182);
+    define(100, owners[100], "philox_state", true, entry<100>, w186);
+    define(100, owners[100], "unsafe_get_generator_impl", true, entry<100>, w187);
+    define(100, owners[100], "unsafe_release_generator_impl", true, entry<100>, w188);
+    define(0, owners[0], "get_generator_for_privateuse1", false, entry<0>, w189);
+    define(95, owners[95], "capture_begin", true, entry<95>, w190);
+    define(95, owners[95], "capture_end", true, entry<95>, w191);
+    define(95, owners[95], "debug_dump", true, entry<95>, w192);
+    define(95, owners[95], "enable_debug_mode", true, entry<95>, w193);
+    define(95, owners[95], "instantiate", true, entry<95>, w194);
+    define(95, owners[95], "pool", true, entry<95>, w195);
+    define(95, owners[95], "replay", true, entry<95>, w196);
+    define(95, owners[95], "reset", true, entry<95>, w197);
+    define(0, owners[0], "hip", false, entry<0>, w198);
+    define(0, owners[0], "linalg_backend_to_string", false, entry<0>, w199);
+    define(0, owners[0], "mps", false, entry<0>, w200);
+    define(36, owners[36], "new", false, entry<36>, w201);
+    define(36, owners[36], "should_disable_fp32_reduced_precision", false, entry<36>, w202);
+    define(36, owners[36], "should_disable_tf32", false, entry<36>, w203);
+    define(24, owners[24], "new", false, entry<24>, w204);
+    define(24, owners[24], "move", false, entry<24>, w205);
+    define(24, owners[24], "new", false, entry<24>, w206);
+    define(24, owners[24], "new", false, entry<24>, w207);
+    define(23, owners[23], "exchange_tensor", true, entry<23>, w208);
+    define(23, owners[23], "is_device_defined", true, entry<23>, w209);
+    define(23, owners[23], "is_type_defined", true, entry<23>, w210);
+    define(23, owners[23], "options", true, entry<23>, w211);
+    define(23, owners[23], "original_tensor", true, entry<23>, w212);
+    define(23, owners[23], "original_tensor_base", true, entry<23>, w213);
+    define(23, owners[23], "restore_original_tensor", true, entry<23>, w214);
+    define(23, owners[23], "tensor", true, entry<23>, w215);
+    define(23, owners[23], "tensor", true, entry<23>, w216);
+    define(23, owners[23], "tensor_base", true, entry<23>, w217);
+    define(23, owners[23], "validate", true, entry<23>, w218);
+    define(68, owners[68], "new", false, entry<68>, w219);
+    define(68, owners[68], "move", false, entry<68>, w220);
+    define(68, owners[68], "new", false, entry<68>, w221);
+    define(68, owners[68], "new", false, entry<68>, w222);
+    define(67, owners[67], "get_tensor_ref", true, entry<67>, w223);
+    define(67, owners[67], "has_value", true, entry<67>, w224);
+    define(102, owners[102], "dequantize", true, entry<102>, w225);
+    define(102, owners[102], "dequantize_out", true, entry<102>, w226);
+    define(102, owners[102], "equal_to", true, entry<102>, w227);
+    define(102, owners[102], "intrusive_from_this", true, entry<102>, w228);
+    define(102, owners[102], "qscheme", true, entry<102>, w229);
+    define(102, owners[102], "quantize", true, entry<102>, w230);
+    define(102, owners[102], "scalar_type", true, entry<102>, w231);
+    define(38, owners[38], "new", false, entry<38>, w232);
+    define(38, owners[38], "is_backward_pass", false, entry<38>, w233);
+    define(0, owners[0], "rocm_fa_backend_to_string", false, entry<0>, w234);
+    define(78, owners[78], "new", false, entry<78>, w235);
+    define(77, owners[77], "size", true, entry<77>, w236);
+    define(52, owners[52], "new", false, entry<52>, w237);
+    define(52, owners[52], "new", false, entry<52>, w238);
+    define(51, owners[51], "_set_async", true, entry<51>, w239);
+    define(51, owners[51], "_set_static_runtime_out_variant", true, entry<51>, w240);
+    define(52, owners[52], "current_thread_id", false, entry<52>, w241);
+    define(51, owners[51], "debug_handle", true, entry<51>, w242);
+    define(51, owners[51], "end", true, entry<51>, w243);
+    define(51, owners[51], "forward_thread_id", true, entry<51>, w244);
+    define(52, owners[52], "get_default_node_id", false, entry<52>, w245);
+    define(51, owners[51], "handle", true, entry<51>, w246);
+    define(51, owners[51], "inputs", true, entry<51>, w247);
+    define(51, owners[51], "invalidate_inputs", true, entry<51>, w248);
+    define(51, owners[51], "is_active", true, entry<51>, w249);
+    define(51, owners[51], "is_async", true, entry<51>, w250);
+    define(51, owners[51], "is_nccl_meta", true, entry<51>, w251);
+    define(51, owners[51], "is_static_runtime_out_variant", true, entry<51>, w252);
+    define(51, owners[51], "kwinputs", true, entry<51>, w253);
+    define(51, owners[51], "name", true, entry<51>, w254);
+    define(51, owners[51], "needs_inputs", true, entry<51>, w255);
+    define(51, owners[51], "needs_outputs", true, entry<51>, w256);
+    define(51, owners[51], "num_inputs", true, entry<51>, w257);
+    define(51, owners[51], "num_outputs", true, entry<51>, w258);
+    define(51, owners[51], "outputs", true, entry<51>, w259);
+    define(51, owners[51], "overload_name", true, entry<51>, w260);
+    define(51, owners[51], "scope", true, entry<51>, w261);
+    define(51, owners[51], "seq_nr", true, entry<51>, w262);
+    define(51, owners[51], "set_debug_handle", true, entry<51>, w263);
+    define(52, owners[52], "set_default_node_id", false, entry<52>, w264);
+    define(51, owners[51], "set_forward_thread_id", true, entry<51>, w265);
+    define(51, owners[51], "set_handle", true, entry<51>, w266);
+    define(51, owners[51], "set_outputs", true, entry<51>, w267);
+    define(51, owners[51], "set_outputs", true, entry<51>, w268);
+    define(51, owners[51], "thread_id", true, entry<51>, w269);
+    define(53, owners[53], "check_scope", true, entry<53>, w270);
+    define(53, owners[53], "needs_ids", true, entry<53>, w271);
+    define(53, owners[53], "needs_ids", true, entry<53>, w272);
+    define(53, owners[53], "needs_inputs", true, entry<53>, w273);
+    define(53, owners[53], "needs_inputs", true, entry<53>, w274);
+    define(53, owners[53], "needs_outputs", true, entry<53>, w275);
+    define(53, owners[53], "needs_outputs", true, entry<53>, w276);
+    define(53, owners[53], "sampling_prob", true, entry<53>, w277);
+    define(53, owners[53], "sampling_prob", true, entry<53>, w278);
+    define(53, owners[53], "scopes", true, entry<53>, w279);
+    define(42, owners[42], "new", false, entry<42>, w280);
+    define(9, owners[9], "disable", false, entry<9>, w281);
+    define(9, owners[9], "enable", false, entry<9>, w282);
+    define(9, owners[9], "get_disabled_error_message", false, entry<9>, w283);
+    define(9, owners[9], "is_enabled", false, entry<9>, w284);
+    define(9, owners[9], "lazy_initialize", false, entry<9>, w285);
+    define(9, owners[9], "set_tracing", false, entry<9>, w286);
+    define(72, owners[72], "new", false, entry<72>, w287);
+    define(71, owners[71], "begin", true, entry<71>, w288);
+    define(71, owners[71], "end", true, entry<71>, w289);
+    define(74, owners[74], "new", false, entry<74>, w290);
+    define(74, owners[74], "new", false, entry<74>, w291);
+    define(74, owners[74], "move", false, entry<74>, w292);
+    define(50, owners[50], "new", false, entry<50>, w293);
+    define(50, owners[50], "new", false, entry<50>, w294);
+    define(49, owners[49], "empty", true, entry<49>, w295);
+    define(80, owners[80], "new", false, entry<80>, w296);
+    define(80, owners[80], "new", false, entry<80>, w297);
+    define(80, owners[80], "new", false, entry<80>, w298);
+    define(79, owners[79], "str", true, entry<79>, w299);
+    define(1, owners[1], "_backward", true, entry<1>, w300);
+    define(1, owners[1], "_fw_grad", true, entry<1>, w301);
+    define(1, owners[1], "_set_fw_grad", true, entry<1>, w302);
+    define(1, owners[1], "cuda", true, entry<1>, w303);
+    define(1, owners[1], "data", true, entry<1>, w304);
+    define(1, owners[1], "expect_contiguous", true, entry<1>, w305);
+    define(1, owners[1], "hip", true, entry<1>, w307);
+    define(1, owners[1], "meta", true, entry<1>, w308);
+    define(1, owners[1], "metal", true, entry<1>, w309);
+    define(1, owners[1], "mutable_grad", true, entry<1>, w310);
+    define(1, owners[1], "to_backend", true, entry<1>, w311);
+    define(1, owners[1], "to_type", true, entry<1>, w312);
+    define(1, owners[1], "type", true, entry<1>, w313);
+    define(1, owners[1], "ve", true, entry<1>, w314);
+    define(1, owners[1], "vulkan", true, entry<1>, w315);
+    define(11, owners[11], "wrap_tensor_impl", false, entry<11>, w316);
+    define(62, owners[62], "new", false, entry<62>, w317);
+    define(1, owners[1], "_base", true, entry<1>, w318);
+    define(1, owners[1], "_fw_grad", true, entry<1>, w319);
+    define(1, owners[1], "_is_zerotensor", true, entry<1>, w320);
+    define(1, owners[1], "_set_conj", true, entry<1>, w321);
+    define(1, owners[1], "_set_fw_grad", true, entry<1>, w322);
+    define(1, owners[1], "_set_neg", true, entry<1>, w323);
+    define(1, owners[1], "_set_zero", true, entry<1>, w324);
+    define(1, owners[1], "_version", true, entry<1>, w325);
+    define(1, owners[1], "data", true, entry<1>, w326);
+    define(1, owners[1], "dtype", true, entry<1>, w327);
+    define(1, owners[1], "expect_contiguous", true, entry<1>, w328);
+    define(1, owners[1], "grad_dtype", true, entry<1>, w330);
+    define(1, owners[1], "is_contiguous_or_false", true, entry<1>, w331);
+    define(1, owners[1], "is_fake", true, entry<1>, w332);
+    define(1, owners[1], "is_uniquely_owned", true, entry<1>, w333);
+    define(1, owners[1], "key_set", true, entry<1>, w334);
+    define(1, owners[1], "name", true, entry<1>, w335);
+    define(1, owners[1], "options", true, entry<1>, w336);
+    define(1, owners[1], "print", true, entry<1>, w337);
+    define(1, owners[1], "quantizer", true, entry<1>, w338);
+    define(1, owners[1], "reset", true, entry<1>, w339);
+    define(1, owners[1], "set_data", true, entry<1>, w340);
+    define(1, owners[1], "set_grad_dtype", true, entry<1>, w341);
+    define(1, owners[1], "share_memory_", true, entry<1>, w342);
+    define(1, owners[1], "suggest_memory_format", true, entry<1>, w343);
+    define(1, owners[1], "sym_is_contiguous", true, entry<1>, w344);
+    define(1, owners[1], "to_string", true, entry<1>, w345);
+    define(1, owners[1], "unsafe_get_tensor_impl", true, entry<1>, w346);
+    define(1, owners[1], "unsafe_release_intrusive_ptr", true, entry<1>, w347);
+    define(1, owners[1], "unsafe_release_tensor_impl", true, entry<1>, w348);
+    define(94, owners[94], "new", false, entry<94>, w349);
+    define(1, owners[1], "use_count", true, entry<1>, w350);
+    define(1, owners[1], "weak_use_count", true, entry<1>, w351);
+    define(11, owners[11], "wrap_tensor_impl", false, entry<11>, w352);
+    define(14, owners[14], "new", false, entry<14>, w353);
+    define(14, owners[14], "new", false, entry<14>, w354);
+    define(14, owners[14], "new", false, entry<14>, w355);
+    define(14, owners[14], "new", false, entry<14>, w356);
+    define(13, owners[13], "dim", true, entry<13>, w357);
+    define(13, owners[13], "is_contiguous", true, entry<13>, w358);
+    define(13, owners[13], "mutable_sizes", true, entry<13>, w359);
+    define(13, owners[13], "mutable_storage_offset", true, entry<13>, w360);
+    define(13, owners[13], "mutable_strides", true, entry<13>, w361);
+    define(13, owners[13], "numel", true, entry<13>, w362);
+    define(13, owners[13], "recompute", true, entry<13>, w363);
+    define(13, owners[13], "size", true, entry<13>, w364);
+    define(13, owners[13], "sizes", true, entry<13>, w365);
+    define(13, owners[13], "storage_offset", true, entry<13>, w366);
+    define(13, owners[13], "stride", true, entry<13>, w367);
+    define(13, owners[13], "strides", true, entry<13>, w368);
+    define(13, owners[13], "sym_numel", true, entry<13>, w369);
+    define(13, owners[13], "sym_size", true, entry<13>, w370);
+    define(13, owners[13], "sym_sizes", true, entry<13>, w371);
+    define(13, owners[13], "sym_storage_offset", true, entry<13>, w372);
+    define(13, owners[13], "sym_stride", true, entry<13>, w373);
+    define(13, owners[13], "sym_strides", true, entry<13>, w374);
+    define(13, owners[13], "transpose", true, entry<13>, w375);
+    define(64, owners[64], "new", false, entry<64>, w376);
+    define(64, owners[64], "new", false, entry<64>, w377);
+    define(18, owners[18], "new", false, entry<18>, w378);
+    define(18, owners[18], "new", false, entry<18>, w379);
+    define(18, owners[18], "binary_float_op", false, entry<18>, w380);
+    define(18, owners[18], "binary_op", false, entry<18>, w381);
+    define(18, owners[18], "borrowing_binary_op", false, entry<18>, w382);
+    define(18, owners[18], "borrowing_nullary_op", false, entry<18>, w383);
+    define(18, owners[18], "comparison_op", false, entry<18>, w384);
+    define(17, owners[17], "maybe_get_output", true, entry<17>, w385);
+    define(18, owners[18], "nullary_op", false, entry<18>, w386);
+    define(18, owners[18], "reduce_op", false, entry<18>, w387);
+    define(18, owners[18], "reduce_op", false, entry<18>, w388);
+    define(17, owners[17], "set_output_raw_strided", true, entry<17>, w389);
+    define(18, owners[18], "unary_float_op", false, entry<18>, w390);
+    define(18, owners[18], "unary_op", false, entry<18>, w391);
+    define(17, owners[17], "_unsafe_set_arg_data", true, entry<17>, w392);
+    define(17, owners[17], "_unsafe_set_arg_strides", true, entry<17>, w393);
+    define(17, owners[17], "apply_perm_and_mul", true, entry<17>, w394);
+    define(17, owners[17], "build", true, entry<17>, w395);
+    define(17, owners[17], "build_binary_float_op", true, entry<17>, w396);
+    define(17, owners[17], "build_binary_op", true, entry<17>, w397);
+    define(17, owners[17], "build_borrowing_binary_float_op", true, entry<17>, w398);
+    define(17, owners[17], "build_borrowing_binary_op", true, entry<17>, w399);
+    define(17, owners[17], "build_borrowing_comparison_op", true, entry<17>, w400);
+    define(17, owners[17], "build_borrowing_except_last_argument_comparison_op", true, entry<17>, w401);
+    define(17, owners[17], "build_borrowing_unary_float_op", true, entry<17>, w402);
+    define(17, owners[17], "build_borrowing_unary_force_boolean_op", true, entry<17>, w403);
+    define(17, owners[17], "build_borrowing_unary_op", true, entry<17>, w404);
+    define(17, owners[17], "build_comparison_op", true, entry<17>, w405);
+    define(17, owners[17], "build_output_borrowing_argument_owning_unary_op", true, entry<17>, w406);
+    define(17, owners[17], "build_ternary_op", true, entry<17>, w407);
+    define(17, owners[17], "build_unary_float_op", true, entry<17>, w408);
+    define(17, owners[17], "build_unary_op", true, entry<17>, w409);
+    define(17, owners[17], "can_use_32bit_indexing", true, entry<17>, w410);
+    define(17, owners[17], "cast_outputs", true, entry<17>, w411);
+    define(17, owners[17], "common_dtype", true, entry<17>, w412);
+    define(17, owners[17], "compatible_stride", true, entry<17>, w413);
+    define(17, owners[17], "data_ptr", true, entry<17>, w414);
+    define(17, owners[17], "device", true, entry<17>, w415);
+    define(17, owners[17], "device_type", true, entry<17>, w416);
+    define(17, owners[17], "dtype", true, entry<17>, w417);
+    define(17, owners[17], "element_size", true, entry<17>, w418);
+    define(17, owners[17], "get_base_ptrs", true, entry<17>, w419);
+    define(17, owners[17], "get_dim_strides", true, entry<17>, w420);
+    define(17, owners[17], "get_dim_to_split", true, entry<17>, w421);
+    define(17, owners[17], "get_inner_strides", true, entry<17>, w422);
+    define(17, owners[17], "get_strides", true, entry<17>, w423);
+    define(17, owners[17], "has_contiguous_first_dim", true, entry<17>, w424);
+    define(17, owners[17], "input", true, entry<17>, w425);
+    define(17, owners[17], "input_base", true, entry<17>, w426);
+    define(17, owners[17], "input_dtype", true, entry<17>, w427);
+    define(17, owners[17], "invert_perm", true, entry<17>, w428);
+    define(17, owners[17], "is_contiguous", true, entry<17>, w429);
+    define(17, owners[17], "is_cpu_scalar", true, entry<17>, w430);
+    define(17, owners[17], "is_dim_reduced", true, entry<17>, w431);
+    define(17, owners[17], "is_final_output", true, entry<17>, w432);
+    define(17, owners[17], "is_scalar", true, entry<17>, w433);
+    define(17, owners[17], "is_trivial_1d", true, entry<17>, w434);
+    define(17, owners[17], "maybe_common_dtype", true, entry<17>, w435);
+    define(17, owners[17], "narrow", true, entry<17>, w436);
+    define(17, owners[17], "ndim", true, entry<17>, w437);
+    define(17, owners[17], "ninputs", true, entry<17>, w438);
+    define(17, owners[17], "noutputs", true, entry<17>, w439);
+    define(17, owners[17], "ntensors", true, entry<17>, w440);
+    define(17, owners[17], "num_output_elements", true, entry<17>, w441);
+    define(17, owners[17], "num_reduce_dims", true, entry<17>, w442);
+    define(17, owners[17], "numel", true, entry<17>, w443);
+    define(17, owners[17], "operand", true, entry<17>, w444);
+    define(17, owners[17], "operand", true, entry<17>, w445);
+    define(17, owners[17], "output", true, entry<17>, w446);
+    define(17, owners[17], "output_base", true, entry<17>, w447);
+    define(17, owners[17], "remove_operand", true, entry<17>, w448);
+    define(17, owners[17], "select_all_keeping_dim", true, entry<17>, w449);
+    define(17, owners[17], "set_output_raw_strided", true, entry<17>, w450);
+    define(17, owners[17], "shape", true, entry<17>, w451);
+    define(17, owners[17], "should_accumulate", true, entry<17>, w452);
+    define(17, owners[17], "split", true, entry<17>, w453);
+    define(17, owners[17], "strides", true, entry<17>, w454);
+    define(17, owners[17], "tensor", true, entry<17>, w455);
+    define(17, owners[17], "tensor_base", true, entry<17>, w456);
+    define(17, owners[17], "unsafe_replace_operand", true, entry<17>, w457);
+    define(17, owners[17], "view_offsets", true, entry<17>, w458);
+    define(17, owners[17], "with_32bit_indexing", true, entry<17>, w459);
+    define(16, owners[16], "new", false, entry<16>, w460);
+    define(16, owners[16], "move", false, entry<16>, w461);
+    define(15, owners[15], "add_borrowed_const_input", true, entry<15>, w462);
+    define(15, owners[15], "add_borrowed_input", true, entry<15>, w463);
+    define(15, owners[15], "add_borrowed_output", true, entry<15>, w464);
+    define(15, owners[15], "add_const_input", true, entry<15>, w465);
+    define(15, owners[15], "add_input", true, entry<15>, w466);
+    define(15, owners[15], "add_output", true, entry<15>, w467);
+    define(15, owners[15], "add_owned_const_input", true, entry<15>, w468);
+    define(15, owners[15], "add_owned_input", true, entry<15>, w469);
+    define(15, owners[15], "add_owned_output", true, entry<15>, w470);
+    define(15, owners[15], "allow_cpu_scalars", true, entry<15>, w471);
+    define(15, owners[15], "build", true, entry<15>, w472);
+    define(15, owners[15], "cast_common_dtype_to_outputs", true, entry<15>, w473);
+    define(15, owners[15], "check_all_same_device", true, entry<15>, w474);
+    define(15, owners[15], "check_all_same_dtype", true, entry<15>, w475);
+    define(15, owners[15], "declare_static_device", true, entry<15>, w476);
+    define(15, owners[15], "declare_static_dtype", true, entry<15>, w477);
+    define(15, owners[15], "declare_static_dtype_and_device", true, entry<15>, w478);
+    define(15, owners[15], "declare_static_shape", true, entry<15>, w479);
+    define(15, owners[15], "declare_static_shape", true, entry<15>, w480);
+    define(15, owners[15], "enforce_linear_iteration", true, entry<15>, w481);
+    define(15, owners[15], "enforce_safe_casting_to_output", true, entry<15>, w482);
+    define(15, owners[15], "is_reduction", true, entry<15>, w483);
+    define(15, owners[15], "promote_inputs_to_common_dtype", true, entry<15>, w484);
+    define(15, owners[15], "promote_integer_inputs_to_float", true, entry<15>, w485);
+    define(15, owners[15], "resize_outputs", true, entry<15>, w486);
+    define(15, owners[15], "set_check_mem_overlap", true, entry<15>, w487);
+    define(66, owners[66], "move", false, entry<66>, w488);
+    define(66, owners[66], "new", false, entry<66>, w489);
+    define(66, owners[66], "new", false, entry<66>, w490);
+    define(44, owners[44], "new", false, entry<44>, w491);
+    define(43, owners[43], "get_grad_mode", true, entry<43>, w492);
+    define(44, owners[44], "set_thread_local_state", false, entry<44>, w493);
+    define(43, owners[43], "set_grad_mode", true, entry<43>, w494);
+    define(43, owners[43], "set_multithreading_enabled", true, entry<43>, w495);
+    define(46, owners[46], "new", false, entry<46>, w496);
+    define(0, owners[0], "_crash_if_asan", false, entry<0>, w497);
+    define(0, owners[0], "_is_zerotensor", false, entry<0>, w498);
+    define(98, owners[98], "new", false, entry<98>, w499);
+    define(97, owners[97], "capture_begin", true, entry<97>, w500);
+    define(97, owners[97], "capture_end", true, entry<97>, w501);
+    define(97, owners[97], "debug_dump", true, entry<97>, w502);
+    define(97, owners[97], "enable_debug_mode", true, entry<97>, w503);
+    define(97, owners[97], "instantiate", true, entry<97>, w504);
+    define(97, owners[97], "pool", true, entry<97>, w505);
+    define(97, owners[97], "replay", true, entry<97>, w506);
+    define(97, owners[97], "reset", true, entry<97>, w507);
+    define(4, owners[4], "device_count", false, entry<4>, w508);
+    define(4, owners[4], "empty_cache", false, entry<4>, w509);
+    define(4, owners[4], "empty_host_cache", false, entry<4>, w510);
+    define(4, owners[4], "exchange_device", false, entry<4>, w511);
+    define(4, owners[4], "get_accelerator", false, entry<4>, w512);
+    define(4, owners[4], "get_current_stream", false, entry<4>, w513);
+    define(4, owners[4], "get_default_generator", false, entry<4>, w514);
+    define(4, owners[4], "get_device_capability", false, entry<4>, w515);
+    define(4, owners[4], "get_device_index", false, entry<4>, w516);
+    define(4, owners[4], "get_device_stats", false, entry<4>, w517);
+    define(4, owners[4], "get_memory_info", false, entry<4>, w518);
+    define(4, owners[4], "is_accelerator", false, entry<4>, w519);
+    define(4, owners[4], "maybe_exchange_device", false, entry<4>, w520);
+    define(4, owners[4], "reset_accumulated_stats", false, entry<4>, w521);
+    define(4, owners[4], "reset_peak_stats", false, entry<4>, w522);
+    define(4, owners[4], "set_current_stream", false, entry<4>, w523);
+    define(4, owners[4], "set_device_index", false, entry<4>, w524);
+    define(4, owners[4], "synchronize_device", false, entry<4>, w525);
+    define(0, owners[0], "add_global_callback", false, entry<0>, w526);
+    define(0, owners[0], "add_thread_local_callback", false, entry<0>, w527);
+    define(0, owners[0], "are_expandable", false, entry<0>, w528);
+    define(0, owners[0], "assert_no_internal_overlap", false, entry<0>, w529);
+    define(0, owners[0], "assert_no_internal_overlap", false, entry<0>, w530);
+    define(0, owners[0], "assert_no_overlap", false, entry<0>, w531);
+    define(0, owners[0], "assert_no_overlap", false, entry<0>, w532);
+    define(0, owners[0], "assert_no_partial_overlap", false, entry<0>, w533);
+    define(0, owners[0], "assert_no_partial_overlap", false, entry<0>, w534);
+    define(0, owners[0], "borrow_from_optional_tensor", false, entry<0>, w535);
+    define(0, owners[0], "borrow_from_optional_tensor", false, entry<0>, w536);
+    define(0, owners[0], "check_all_contiguous", false, entry<0>, w537);
+    define(0, owners[0], "check_all_defined", false, entry<0>, w538);
+    define(0, owners[0], "check_all_same_gpu", false, entry<0>, w539);
+    define(0, owners[0], "check_all_same_numel", false, entry<0>, w540);
+    define(0, owners[0], "check_all_same_size", false, entry<0>, w541);
+    define(0, owners[0], "check_all_same_type", false, entry<0>, w542);
+    define(0, owners[0], "check_backend", false, entry<0>, w543);
+    define(0, owners[0], "check_contiguous", false, entry<0>, w544);
+    define(0, owners[0], "check_defined", false, entry<0>, w545);
+    define(0, owners[0], "check_device_type", false, entry<0>, w546);
+    define(0, owners[0], "check_dim", false, entry<0>, w547);
+    define(0, owners[0], "check_dim", false, entry<0>, w548);
+    define(0, owners[0], "check_dim_range", false, entry<0>, w549);
+    define(0, owners[0], "check_layout", false, entry<0>, w550);
+    define(0, owners[0], "check_layout", false, entry<0>, w551);
+    define(0, owners[0], "check_numel", false, entry<0>, w552);
+    define(0, owners[0], "check_same_dim", false, entry<0>, w553);
+    define(0, owners[0], "check_same_gpu", false, entry<0>, w554);
+    define(0, owners[0], "check_same_numel", false, entry<0>, w555);
+    define(0, owners[0], "check_same_size", false, entry<0>, w556);
+    define(0, owners[0], "check_same_type", false, entry<0>, w557);
+    define(0, owners[0], "check_scalar_type", false, entry<0>, w558);
+    define(0, owners[0], "check_scalar_types", false, entry<0>, w559);
+    define(0, owners[0], "check_size", false, entry<0>, w560);
+    define(0, owners[0], "check_size", false, entry<0>, w561);
+    define(0, owners[0], "check_size_symint", false, entry<0>, w562);
+    define(0, owners[0], "check_size_symint", false, entry<0>, w563);
+    define(0, owners[0], "check_dim_size", false, entry<0>, w564);
+    define(0, owners[0], "checked_dense_tensor_list_unwrap", false, entry<0>, w565);
+    define(0, owners[0], "clear_callbacks", false, entry<0>, w566);
+    define(0, owners[0], "clear_global_callbacks", false, entry<0>, w567);
+    define(0, owners[0], "clear_thread_local_callbacks", false, entry<0>, w568);
+    define(0, owners[0], "conj", false, entry<0>, w569);
+    define(0, owners[0], "create_graph_impl", false, entry<0>, w570);
+    define(0, owners[0], "cudnn_depthwise2str", false, entry<0>, w571);
+    define(0, owners[0], "device_of", false, entry<0>, w572);
+    define(0, owners[0], "device_of", false, entry<0>, w573);
+    define(0, owners[0], "device_of", false, entry<0>, w574);
+    define(0, owners[0], "disable_callback", false, entry<0>, w575);
+    define(0, owners[0], "divup", false, entry<0>, w576);
+    define(0, owners[0], "enable_record_function", false, entry<0>, w577);
+    define(0, owners[0], "expand_inplace", false, entry<0>, w578);
+    define(0, owners[0], "expand_inplace", false, entry<0>, w579);
+    define(0, owners[0], "expand_inplace", false, entry<0>, w580);
+    define(0, owners[0], "expand_inplace", false, entry<0>, w581);
+    define(0, owners[0], "expand_outplace", false, entry<0>, w582);
+    define(0, owners[0], "expand_outplace", false, entry<0>, w583);
+    define(0, owners[0], "expand_outplace", false, entry<0>, w584);
+    define(0, owners[0], "expand_outplace", false, entry<0>, w585);
+    define(0, owners[0], "expand_outplace", false, entry<0>, w586);
+    define(0, owners[0], "expand_size", false, entry<0>, w587);
+    define(0, owners[0], "expand_size", false, entry<0>, w588);
+    define(91, owners[91], "check_supports_cpp_autograd_function", true, entry<91>, w589);
+    define(91, owners[91], "check_supports_inplace_requires_grad", true, entry<91>, w590);
+    define(91, owners[91], "check_supports_retain_grad", true, entry<91>, w591);
+    define(91, owners[91], "check_supports_single_level_autograd_function", true, entry<91>, w592);
+    define(91, owners[91], "deepcopy", true, entry<91>, w593);
+    define(0, owners[0], "geometry_is_contiguous", false, entry<0>, w594);
+    define(0, owners[0], "get_cpu_allocator", false, entry<0>, w595);
+    define(0, owners[0], "get_deprecated_type_properties", false, entry<0>, w596);
+    define(0, owners[0], "get_num_gpus", false, entry<0>, w597);
+    define(0, owners[0], "get_step_callbacks", false, entry<0>, w598);
+    define(0, owners[0], "get_step_callbacks_unless_empty", false, entry<0>, w599);
+    define(0, owners[0], "get_cpu_capability", false, entry<0>, w600);
+    define(0, owners[0], "get_cxx_flags", false, entry<0>, w601);
+    define(0, owners[0], "get_device", false, entry<0>, w602);
+    define(0, owners[0], "get_mkl_version", false, entry<0>, w603);
+    define(0, owners[0], "get_mkldnn_version", false, entry<0>, w604);
+    define(0, owners[0], "get_num_interop_threads", false, entry<0>, w605);
+    define(0, owners[0], "get_num_threads", false, entry<0>, w606);
+    define(0, owners[0], "get_openmp_version", false, entry<0>, w607);
+    define(0, owners[0], "get_overlap_status", false, entry<0>, w608);
+    define(0, owners[0], "get_overlap_status", false, entry<0>, w609);
+    define(0, owners[0], "get_parallel_info", false, entry<0>, w610);
+    define(0, owners[0], "get_tensor_base", false, entry<0>, w611);
+    define(0, owners[0], "get_thread_num", false, entry<0>, w612);
+    define(0, owners[0], "global_context", false, entry<0>, w613);
+    define(0, owners[0], "global_deprecated_type_properties_registry", false, entry<0>, w614);
+    define(0, owners[0], "has_cuda", false, entry<0>, w615);
+    define(0, owners[0], "has_callbacks", false, entry<0>, w616);
+    define(0, owners[0], "has_eigen_sparse", false, entry<0>, w617);
+    define(0, owners[0], "has_global_callbacks", false, entry<0>, w618);
+    define(0, owners[0], "has_hip", false, entry<0>, w619);
+    define(0, owners[0], "has_hpu", false, entry<0>, w620);
+    define(0, owners[0], "has_ipu", false, entry<0>, w621);
+    define(0, owners[0], "has_kleidiai", false, entry<0>, w622);
+    define(0, owners[0], "has_lapack", false, entry<0>, w623);
+    define(0, owners[0], "has_magma", false, entry<0>, w624);
+    define(0, owners[0], "has_maia", false, entry<0>, w625);
+    define(0, owners[0], "has_mkl", false, entry<0>, w626);
+    define(0, owners[0], "has_mkldnn", false, entry<0>, w627);
+    define(0, owners[0], "has_mps", false, entry<0>, w628);
+    define(0, owners[0], "has_mtia", false, entry<0>, w629);
+    define(0, owners[0], "has_openmp", false, entry<0>, w630);
+    define(0, owners[0], "has_thread_local_callbacks", false, entry<0>, w631);
+    define(0, owners[0], "has_xla", false, entry<0>, w632);
+    define(0, owners[0], "has_xpu", false, entry<0>, w633);
+    define(0, owners[0], "has_graph_impl", false, entry<0>, w634);
+    define(0, owners[0], "has_internal_overlap", false, entry<0>, w635);
+    define(0, owners[0], "has_internal_overlap", false, entry<0>, w636);
+    define(0, owners[0], "in_parallel_region", false, entry<0>, w637);
+    define(86, owners[86], "new", false, entry<86>, w638);
+    define(82, owners[82], "new", false, entry<82>, w639);
+    define(81, owners[81], "start", true, entry<81>, w640);
+    define(81, owners[81], "step", true, entry<81>, w641);
+    define(81, owners[81], "stop", true, entry<81>, w642);
+    define(84, owners[84], "new", false, entry<84>, w643);
+    define(84, owners[84], "new", false, entry<84>, w644);
+    define(84, owners[84], "new", false, entry<84>, w645);
+    define(84, owners[84], "new", false, entry<84>, w646);
+    define(84, owners[84], "new", false, entry<84>, w647);
+    define(84, owners[84], "new", false, entry<84>, w648);
+    define(84, owners[84], "new", false, entry<84>, w649);
+    define(84, owners[84], "new", false, entry<84>, w650);
+    define(83, owners[83], "boolean", true, entry<83>, w651);
+    define(83, owners[83], "integer", true, entry<83>, w652);
+    define(83, owners[83], "is_boolean", true, entry<83>, w653);
+    define(83, owners[83], "is_ellipsis", true, entry<83>, w654);
+    define(83, owners[83], "is_integer", true, entry<83>, w655);
+    define(83, owners[83], "is_none", true, entry<83>, w656);
+    define(83, owners[83], "is_slice", true, entry<83>, w657);
+    define(83, owners[83], "is_tensor", true, entry<83>, w658);
+    define(83, owners[83], "slice", true, entry<83>, w659);
+    define(83, owners[83], "tensor", true, entry<83>, w660);
+    define(8, owners[8], "as_tensor", false, entry<8>, w661);
+    define(8, owners[8], "as_tensor", false, entry<8>, w662);
+    define(8, owners[8], "copy_to", false, entry<8>, w663);
+    define(8, owners[8], "copy_to", false, entry<8>, w664);
+    define(8, owners[8], "dispatch_index", false, entry<8>, w665);
+    define(8, owners[8], "dispatch_index_put_", false, entry<8>, w666);
+    define(8, owners[8], "get_item", false, entry<8>, w667);
+    define(8, owners[8], "scalar_to_tensor", false, entry<8>, w668);
+    define(8, owners[8], "slice_prefix1s_size", false, entry<8>, w669);
+    define(8, owners[8], "try_dispatch_index_fill_", false, entry<8>, w670);
+    define(8, owners[8], "try_dispatch_masked_fill_", false, entry<8>, w671);
+    define(0, owners[0], "infer_expand_geometry", false, entry<0>, w672);
+    define(0, owners[0], "infer_dense_strides", false, entry<0>, w673);
+    define(0, owners[0], "infer_size", false, entry<0>, w674);
+    define(0, owners[0], "infer_size_dimvector", false, entry<0>, w675);
+    define(0, owners[0], "infer_size_symdimvector", false, entry<0>, w676);
+    define(0, owners[0], "infer_size_symint", false, entry<0>, w677);
+    define(0, owners[0], "init", false, entry<0>, w678);
+    define(0, owners[0], "init_num_threads", false, entry<0>, w679);
+    define(70, owners[70], "new", false, entry<70>, w680);
+    define(70, owners[70], "move", false, entry<70>, w681);
+    define(70, owners[70], "new", false, entry<70>, w682);
+    define(69, owners[69], "get", true, entry<69>, w683);
+    define(69, owners[69], "get", true, entry<69>, w684);
+    define(69, owners[69], "get_tensor", true, entry<69>, w685);
+    define(48, owners[48], "new", false, entry<48>, w686);
+    define(6, owners[6], "lazy_init_num_threads", false, entry<6>, w687);
+    define(6, owners[6], "set_thread_num", false, entry<6>, w688);
+    define(0, owners[0], "intraop_default_num_threads", false, entry<0>, w689);
+    define(0, owners[0], "is_record_function_enabled", false, entry<0>, w690);
+    define(0, owners[0], "is_complex", false, entry<0>, w691);
+    define(0, owners[0], "is_conj", false, entry<0>, w692);
+    define(0, owners[0], "is_custom_op", false, entry<0>, w693);
+    define(0, owners[0], "is_expandable_to", false, entry<0>, w694);
+    define(0, owners[0], "is_expandable_to", false, entry<0>, w695);
+    define(0, owners[0], "is_floating_point", false, entry<0>, w696);
+    define(0, owners[0], "is_inference", false, entry<0>, w697);
+    define(0, owners[0], "is_neg", false, entry<0>, w698);
+    define(0, owners[0], "is_signed", false, entry<0>, w699);
+    define(0, owners[0], "legacy_extract_dispatch_key", false, entry<0>, w700);
+    define(0, owners[0], "manual_seed", false, entry<0>, w701);
+    define(0, owners[0], "maybe_data_ptr", false, entry<0>, w702);
+    define(0, owners[0], "maybe_data_ptr", false, entry<0>, w703);
+    define(75, owners[75], "is_valid", true, entry<75>, w704);
+    define(76, owners[76], "new", false, entry<76>, w705);
+    define(75, owners[75], "seed", true, entry<75>, w706);
+    define(0, owners[0], "new_shm_fd_storage", false, entry<0>, w707);
+    define(0, owners[0], "numel", false, entry<0>, w708);
+    define(0, owners[0], "precision2str", false, entry<0>, w709);
+    define(0, owners[0], "print", false, entry<0>, w710);
+    define(0, owners[0], "reenable_callback", false, entry<0>, w711);
+    define(0, owners[0], "remove_callback", false, entry<0>, w712);
+    define(7, owners[7], "get_and_increment", false, entry<7>, w713);
+    define(7, owners[7], "peek", false, entry<7>, w714);
+    define(0, owners[0], "set_num_interop_threads", false, entry<0>, w715);
+    define(0, owners[0], "set_num_threads", false, entry<0>, w716);
+    define(0, owners[0], "set_printoption_sci_mode", false, entry<0>, w717);
+    define(0, owners[0], "set_record_function_seed_for_testing", false, entry<0>, w718);
+    define(0, owners[0], "share_memory_", false, entry<0>, w719);
+    define(0, owners[0], "should_include_kernel_dtype", false, entry<0>, w720);
+    define(0, owners[0], "show_config", false, entry<0>, w721);
+    define(0, owners[0], "storage_copy", false, entry<0>, w722);
+    define(0, owners[0], "str2backend", false, entry<0>, w723);
+    define(0, owners[0], "str2cudnn_depthwise", false, entry<0>, w724);
+    define(0, owners[0], "str2op", false, entry<0>, w725);
+    define(0, owners[0], "str2precision", false, entry<0>, w726);
+    define(0, owners[0], "sum_to", false, entry<0>, w727);
+    define(0, owners[0], "sum_to", false, entry<0>, w728);
+    define(12, owners[12], "tensor", false, entry<12>, w729);
+    define(12, owners[12], "tensor", false, entry<12>, w730);
+    define(12, owners[12], "tensor", false, entry<12>, w731);
+    define(12, owners[12], "tensor", false, entry<12>, w732);
+    define(12, owners[12], "tensor", false, entry<12>, w733);
+    define(12, owners[12], "tensor", false, entry<12>, w734);
+    define(12, owners[12], "tensor", false, entry<12>, w735);
+    define(12, owners[12], "tensor", false, entry<12>, w736);
+    define(12, owners[12], "tensor", false, entry<12>, w737);
+    define(12, owners[12], "tensor", false, entry<12>, w738);
+    define(12, owners[12], "tensor", false, entry<12>, w739);
+    define(12, owners[12], "tensor", false, entry<12>, w740);
+    define(12, owners[12], "tensor", false, entry<12>, w741);
+    define(12, owners[12], "tensor", false, entry<12>, w742);
+    define(12, owners[12], "tensor", false, entry<12>, w743);
+    define(12, owners[12], "tensor", false, entry<12>, w744);
+    define(12, owners[12], "tensor", false, entry<12>, w745);
+    define(12, owners[12], "tensor", false, entry<12>, w746);
+    define(12, owners[12], "tensor", false, entry<12>, w747);
+    define(12, owners[12], "tensor", false, entry<12>, w748);
+    define(0, owners[0], "unsafe_storage_from_th", false, entry<0>, w749);
+    define(0, owners[0], "unsafe_tensor_from_th", false, entry<0>, w750);
 }
 
 }  // namespace simple

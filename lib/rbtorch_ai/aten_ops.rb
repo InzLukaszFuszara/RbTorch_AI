@@ -59,6 +59,11 @@ module RbTorchAI
   #   stride.int(Tensor self, int dim) -> int
 
   ##
+  # :singleton-method: __dispatch_sym_is_contiguous
+  #
+  #   sym_is_contiguous(Tensor self, MemoryFormat memory_format=contiguous_format) -> SymBool
+
+  ##
   # :singleton-method: __dispatch_sym_numel
   #
   #   sym_numel(Tensor self) -> SymInt
@@ -771,9 +776,29 @@ module RbTorchAI
   #   _ctc_loss.out(Tensor log_probs, Tensor targets, int[] input_lengths, int[] target_lengths, int blank=0, bool zero_infinity=False, *, Tensor(a!) out0, Tensor(b!) out1) -> (Tensor(a!), Tensor(b!))
 
   ##
+  # :singleton-method: _cudnn_attention_backward
+  #
+  #   _cudnn_attention_backward(Tensor grad_out, Tensor query, Tensor key, Tensor value, Tensor out, Tensor logsumexp, Tensor philox_seed, Tensor philox_offset, Tensor attn_bias, Tensor cum_seq_q, Tensor cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, *, float? scale=None) -> (Tensor, Tensor, Tensor)
+
+  ##
+  # :singleton-method: _cudnn_attention_backward_symint
+  #
+  #   _cudnn_attention_backward(Tensor grad_out, Tensor query, Tensor key, Tensor value, Tensor out, Tensor logsumexp, Tensor philox_seed, Tensor philox_offset, Tensor attn_bias, Tensor cum_seq_q, Tensor cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, *, float? scale=None) -> (Tensor, Tensor, Tensor)
+
+  ##
   # :singleton-method: _cudnn_attention_forward
   #
   #   _cudnn_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? attn_bias, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, bool compute_log_sumexp, float dropout_p=0.0, bool is_causal=False, bool return_debug_mask=False, *, float? scale=None, Tensor? seqused_k=None, Tensor? block_table=None) -> (Tensor output, Tensor logsumexp, Tensor cum_seq_q, Tensor cum_seq_k, SymInt max_q, SymInt max_k, Tensor philox_seed, Tensor philox_offset, Tensor debug_attn_mask)
+
+  ##
+  # :singleton-method: _cudnn_attention_forward_no_dropout_inplace
+  #
+  #   _cudnn_attention_forward_no_dropout_inplace(Tensor(a!) out, Tensor query, Tensor key, Tensor value, Tensor cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, bool is_causal=False, *, float? scale=None, Tensor? seqused_k=None, Tensor? block_table=None) -> Tensor logsumexp
+
+  ##
+  # :singleton-method: _cudnn_attention_forward_no_dropout_inplace_symint
+  #
+  #   _cudnn_attention_forward_no_dropout_inplace(Tensor(a!) out, Tensor query, Tensor key, Tensor value, Tensor cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, bool is_causal=False, *, float? scale=None, Tensor? seqused_k=None, Tensor? block_table=None) -> Tensor logsumexp
 
   ##
   # :singleton-method: _cudnn_attention_forward_symint
@@ -1335,11 +1360,23 @@ module RbTorchAI
   # :singleton-method: _flash_attention_forward
   #
   #   _flash_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None, Tensor? block_table=None, int? num_splits=None) -> (Tensor output, Tensor softmax_logsumexp, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
+  #   _flash_attention_forward.quantized(Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, Tensor? q_descale, Tensor? k_descale, Tensor? v_descale, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None) -> (Tensor output, Tensor softmax_logsumexp, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
+
+  ##
+  # :singleton-method: _flash_attention_forward_no_dropout_inplace
+  #
+  #   _flash_attention_forward_no_dropout_inplace(Tensor(a!) out, Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None, Tensor? block_table=None, int? num_splits=None) -> Tensor softmax_logsumexp
+
+  ##
+  # :singleton-method: _flash_attention_forward_no_dropout_inplace_symint
+  #
+  #   _flash_attention_forward_no_dropout_inplace(Tensor(a!) out, Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None, Tensor? block_table=None, int? num_splits=None) -> Tensor softmax_logsumexp
 
   ##
   # :singleton-method: _flash_attention_forward_symint
   #
   #   _flash_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None, Tensor? block_table=None, int? num_splits=None) -> (Tensor output, Tensor softmax_logsumexp, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
+  #   _flash_attention_forward.quantized(Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, Tensor? q_descale, Tensor? k_descale, Tensor? v_descale, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None) -> (Tensor output, Tensor softmax_logsumexp, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
 
   ##
   # :singleton-method: _foobar
@@ -1599,6 +1636,21 @@ module RbTorchAI
   #   _foreach_clamp_min.List_out(Tensor[] self, Tensor[] other, *, Tensor(a!)[] out) -> ()
   #   _foreach_clamp_min.ScalarList_out(Tensor[] self, Scalar[] scalars, *, Tensor(a!)[] out) -> ()
   #   _foreach_clamp_min.Scalar_out(Tensor[] self, Scalar scalar, *, Tensor(a!)[] out) -> ()
+
+  ##
+  # :singleton-method: _foreach_clone
+  #
+  #   _foreach_clone(Tensor[] self, *, MemoryFormat? memory_format=None) -> Tensor[]
+
+  ##
+  # :singleton-method: _foreach_clone_out
+  #
+  #   _foreach_clone.out(Tensor[] self, *, MemoryFormat? memory_format=None, Tensor(a!)[] out) -> ()
+
+  ##
+  # :singleton-method: _foreach_clone_outf
+  #
+  #   _foreach_clone.out(Tensor[] self, *, MemoryFormat? memory_format=None, Tensor(a!)[] out) -> ()
 
   ##
   # :singleton-method: _foreach_copy
@@ -2012,6 +2064,11 @@ module RbTorchAI
   #   _foreach_minimum.Scalar_out(Tensor[] self, Scalar scalar, *, Tensor(a!)[] out) -> ()
 
   ##
+  # :singleton-method: _foreach_mm
+  #
+  #   _foreach_mm(Tensor[] self, Tensor[] mat2) -> Tensor[]
+
+  ##
   # :singleton-method: _foreach_mul
   #
   #   _foreach_mul.List(Tensor[] self, Tensor[] other) -> Tensor[]
@@ -2106,6 +2163,21 @@ module RbTorchAI
   #   _foreach_pow.List_out(Tensor[] self, Tensor[] exponent, *, Tensor(a!)[] out) -> ()
   #   _foreach_pow.ScalarList_out(Tensor[] self, Scalar[] exponent, *, Tensor(a!)[] out) -> ()
   #   _foreach_pow.Scalar_out(Tensor[] self, Scalar exponent, *, Tensor(a!)[] out) -> ()
+
+  ##
+  # :singleton-method: _foreach_powsum
+  #
+  #   _foreach_powsum.Scalar(Tensor[] self, Scalar ord=2, ScalarType? dtype=None) -> Tensor[]
+
+  ##
+  # :singleton-method: _foreach_powsum_out
+  #
+  #   _foreach_powsum.Scalar_out(Tensor[] self, Scalar ord=2, ScalarType? dtype=None, *, Tensor(a!)[] out) -> ()
+
+  ##
+  # :singleton-method: _foreach_powsum_outf
+  #
+  #   _foreach_powsum.Scalar_out(Tensor[] self, Scalar ord=2, ScalarType? dtype=None, *, Tensor(a!)[] out) -> ()
 
   ##
   # :singleton-method: _foreach_reciprocal
@@ -2506,6 +2578,11 @@ module RbTorchAI
   # :singleton-method: _fused_rms_norm
   #
   #   _fused_rms_norm(Tensor input, int[] normalized_shape, Tensor? weight, float? eps) -> (Tensor, Tensor)
+
+  ##
+  # :singleton-method: _fused_rms_norm_backward
+  #
+  #   _fused_rms_norm_backward(Tensor grad_out, Tensor input, int[] normalized_shape, Tensor rstd, Tensor? weight, bool[2] output_mask) -> (Tensor, Tensor)
 
   ##
   # :singleton-method: _fused_sdp_choice
@@ -3500,6 +3577,77 @@ module RbTorchAI
   #   _pdist_forward.out(Tensor self, float p=2, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
+  # :singleton-method: _philox_key_fold_in
+  #
+  #   _philox_key_fold_in(Tensor key, int data) -> Tensor
+  #   _philox_key_fold_in.Tensor(Tensor key, Tensor data) -> Tensor
+
+  ##
+  # :singleton-method: _philox_key_split
+  #
+  #   _philox_key_split(Tensor key, int num_splits) -> Tensor
+
+  ##
+  # :singleton-method: _philox_normal
+  #
+  #   _philox_normal(Tensor self, Tensor key, float mean=0, float std=1) -> Tensor
+
+  ##
+  # :singleton-method: _philox_normal_
+  #
+  #   _philox_normal_(Tensor(a!) self, Tensor key, float mean=0, float std=1) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_normal_out
+  #
+  #   _philox_normal.out(Tensor self, Tensor key, float mean=0, float std=1, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_normal_outf
+  #
+  #   _philox_normal.out(Tensor self, Tensor key, float mean=0, float std=1, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_randint
+  #
+  #   _philox_randint(Tensor self, Tensor key, int? low=None, int? high=None) -> Tensor
+
+  ##
+  # :singleton-method: _philox_randint_
+  #
+  #   _philox_randint_(Tensor(a!) self, Tensor key, int? low=None, int? high=None) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_randint_out
+  #
+  #   _philox_randint.out(Tensor self, Tensor key, int? low=None, int? high=None, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_randint_outf
+  #
+  #   _philox_randint.out(Tensor self, Tensor key, int? low=None, int? high=None, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_uniform
+  #
+  #   _philox_uniform(Tensor self, Tensor key, float low=0, float high=1) -> Tensor
+
+  ##
+  # :singleton-method: _philox_uniform_
+  #
+  #   _philox_uniform_(Tensor(a!) self, Tensor key, float low=0, float high=1) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_uniform_out
+  #
+  #   _philox_uniform.out(Tensor self, Tensor key, float low=0, float high=1, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _philox_uniform_outf
+  #
+  #   _philox_uniform.out(Tensor self, Tensor key, float low=0, float high=1, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
   # :singleton-method: _pin_memory
   #
   #   _pin_memory(Tensor self, Device? device=None) -> Tensor
@@ -3670,6 +3818,26 @@ module RbTorchAI
   #   _saturate_weight_to_fp16(Tensor weight) -> Tensor
 
   ##
+  # :singleton-method: _scaled_addmm
+  #
+  #   _scaled_addmm(Tensor self, Tensor mat1, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, int[] contraction_dim=[], *, Scalar beta=1, Scalar alpha=1, bool use_fast_accum=False) -> Tensor
+
+  ##
+  # :singleton-method: _scaled_addmm_
+  #
+  #   _scaled_addmm_(Tensor(a!) self, Tensor mat1, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, int[] contraction_dim=[], *, Scalar beta=1, Scalar alpha=1, bool use_fast_accum=False) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _scaled_addmm_out
+  #
+  #   _scaled_addmm.out(Tensor self, Tensor mat1, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, int[] contraction_dim=[], *, Scalar beta=1, Scalar alpha=1, bool use_fast_accum=False, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _scaled_addmm_outf
+  #
+  #   _scaled_addmm.out(Tensor self, Tensor mat1, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, int[] contraction_dim=[], *, Scalar beta=1, Scalar alpha=1, bool use_fast_accum=False, Tensor(a!) out) -> Tensor(a!)
+
+  ##
   # :singleton-method: _scaled_dot_product_attention_math
   #
   #   _scaled_dot_product_attention_math(Tensor query, Tensor key, Tensor value, Tensor? attn_mask=None, float dropout_p=0.0, bool is_causal=False, Tensor? dropout_mask=None, *, float? scale=None, bool enable_gqa=False) -> (Tensor, Tensor)
@@ -3708,6 +3876,7 @@ module RbTorchAI
   # :singleton-method: _scaled_dot_product_flash_attention
   #
   #   _scaled_dot_product_flash_attention(Tensor query, Tensor key, Tensor value, float dropout_p=0.0, bool is_causal=False, bool return_debug_mask=False, *, float? scale=None) -> (Tensor output, Tensor logsumexp, Tensor cum_seq_q, Tensor cum_seq_k, SymInt max_q, SymInt max_k, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
+  #   _scaled_dot_product_flash_attention.quantized(Tensor query, Tensor key, Tensor value, Tensor? q_descale, Tensor? k_descale, Tensor? v_descale, float dropout_p=0.0, bool is_causal=False, bool return_debug_mask=False, *, float? scale=None) -> (Tensor output, Tensor logsumexp, Tensor cum_seq_q, Tensor cum_seq_k, SymInt max_q, SymInt max_k, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
 
   ##
   # :singleton-method: _scaled_dot_product_flash_attention_backward
@@ -3750,6 +3919,21 @@ module RbTorchAI
   #   _scaled_grouped_mm(Tensor self, Tensor mat2, Tensor scale_a, Tensor scale_b, Tensor? offs=None, Tensor? bias=None, Tensor? scale_result=None, ScalarType? out_dtype=None, bool use_fast_accum=False) -> Tensor
 
   ##
+  # :singleton-method: _scaled_grouped_mm_v2
+  #
+  #   _scaled_grouped_mm_v2(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? offs=None, Tensor? bias=None, ScalarType? out_dtype=None, int[] contraction_dim=[], bool use_fast_accum=False) -> Tensor
+
+  ##
+  # :singleton-method: _scaled_grouped_mm_v2_out
+  #
+  #   _scaled_grouped_mm_v2.out(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? offs=None, Tensor? bias=None, ScalarType? out_dtype=None, int[] contraction_dim=[], bool use_fast_accum=False, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _scaled_grouped_mm_v2_outf
+  #
+  #   _scaled_grouped_mm_v2.out(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? offs=None, Tensor? bias=None, ScalarType? out_dtype=None, int[] contraction_dim=[], bool use_fast_accum=False, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
   # :singleton-method: _scaled_mm
   #
   #   _scaled_mm(Tensor self, Tensor mat2, Tensor scale_a, Tensor scale_b, Tensor? bias=None, Tensor? scale_result=None, ScalarType? out_dtype=None, bool use_fast_accum=False) -> Tensor
@@ -3763,6 +3947,21 @@ module RbTorchAI
   # :singleton-method: _scaled_mm_outf
   #
   #   _scaled_mm.out(Tensor self, Tensor mat2, Tensor scale_a, Tensor scale_b, Tensor? bias=None, Tensor? scale_result=None, ScalarType? out_dtype=None, bool use_fast_accum=False, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _scaled_mm_v2
+  #
+  #   _scaled_mm_v2(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? bias, ScalarType? out_dtype, int[] contraction_dim=[], bool use_fast_accum=False) -> Tensor
+
+  ##
+  # :singleton-method: _scaled_mm_v2_out
+  #
+  #   _scaled_mm_v2.out(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? bias, ScalarType? out_dtype, int[] contraction_dim=[], bool use_fast_accum=False, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _scaled_mm_v2_outf
+  #
+  #   _scaled_mm_v2.out(Tensor self, Tensor mat2, Tensor[] scale_a, int[] recipe_a, int[] swizzle_a, Tensor[] scale_b, int[] recipe_b, int[] swizzle_b, Tensor? bias, ScalarType? out_dtype, int[] contraction_dim=[], bool use_fast_accum=False, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
   # :singleton-method: _segment_reduce_backward
@@ -4852,6 +5051,68 @@ module RbTorchAI
   #   _upsample_bilinear2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
 
   ##
+  # :singleton-method: _upsample_lanczos2d_aa
+  #
+  #   _upsample_lanczos2d_aa(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+  #   _upsample_lanczos2d_aa.vec(Tensor input, SymInt[]? output_size, bool align_corners, float[]? scale_factors) -> Tensor
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_backward
+  #
+  #   _upsample_lanczos2d_aa_backward(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_backward_out
+  #
+  #   _upsample_lanczos2d_aa_backward.grad_input(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) grad_input) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_backward_outf
+  #
+  #   _upsample_lanczos2d_aa_backward.grad_input(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) grad_input) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_backward_symint
+  #
+  #   _upsample_lanczos2d_aa_backward(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_backward_symint_out
+  #
+  #   _upsample_lanczos2d_aa_backward.grad_input(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) grad_input) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_backward_symint_outf
+  #
+  #   _upsample_lanczos2d_aa_backward.grad_input(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) grad_input) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_out
+  #
+  #   _upsample_lanczos2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_outf
+  #
+  #   _upsample_lanczos2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_symint
+  #
+  #   _upsample_lanczos2d_aa(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+  #   _upsample_lanczos2d_aa.vec(Tensor input, SymInt[]? output_size, bool align_corners, float[]? scale_factors) -> Tensor
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_symint_out
+  #
+  #   _upsample_lanczos2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: _upsample_lanczos2d_aa_symint_outf
+  #
+  #   _upsample_lanczos2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
   # :singleton-method: _upsample_nearest_exact1d
   #
   #   _upsample_nearest_exact1d(Tensor self, SymInt[1] output_size, float? scales=None) -> Tensor
@@ -5049,6 +5310,12 @@ module RbTorchAI
   #   _use_cudnn_rnn_flatten_weight() -> bool
 
   ##
+  # :singleton-method: _use_miopen_ctc_loss
+  #
+  #   _use_miopen_ctc_loss(Tensor log_probs, Tensor targets, int[] input_lengths, int[] target_lengths, int blank) -> bool
+  #   _use_miopen_ctc_loss.Tensor(Tensor log_probs, Tensor targets, Tensor input_lengths, Tensor target_lengths, int blank) -> bool
+
+  ##
   # :singleton-method: _validate_compressed_sparse_indices
   #
   #   _validate_compressed_sparse_indices(bool is_crow, Tensor compressed_idx, Tensor plain_idx, int cdim, int dim, int nnz) -> ()
@@ -5167,6 +5434,182 @@ module RbTorchAI
   # :singleton-method: _wrapped_quantized_linear_prepacked
   #
   #   _wrapped_quantized_linear_prepacked(Tensor input, Tensor input_scale, Tensor input_zero_point, Tensor packed_weight, Tensor output_scale, Tensor output_zero_point, int out_channel) -> Tensor
+
+  ##
+  # :singleton-method: fbgemm_linear_fp16_weight
+  #
+  #   fbgemm_linear_fp16_weight.out(Tensor input, Tensor packed_weight, Tensor bias, Tensor(a!) output) -> Tensor
+
+  ##
+  # :singleton-method: fbgemm_linear_fp16_weight_fp32_activation
+  #
+  #   fbgemm_linear_fp16_weight_fp32_activation(Tensor input, Tensor packed_weight, Tensor? bias) -> Tensor
+  #   fbgemm_linear_fp16_weight_fp32_activation.out(Tensor input, Tensor packed_weight, Tensor? bias, Tensor(a!) output) -> Tensor
+
+  ##
+  # :singleton-method: hash_tensor
+  #
+  #   hash_tensor(Tensor self, int[1] dim=[], *, bool keepdim=False, int mode=0) -> Tensor
+
+  ##
+  # :singleton-method: hash_tensor_out
+  #
+  #   hash_tensor.out(Tensor self, int[1] dim=[], *, bool keepdim=False, int mode=0, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: hash_tensor_outf
+  #
+  #   hash_tensor.out(Tensor self, int[1] dim=[], *, bool keepdim=False, int mode=0, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: linalg__powsum
+  #
+  #   linalg__powsum(Tensor self, Scalar ord=2, int[1]? dim=None, bool keepdim=False, *, ScalarType? dtype=None) -> Tensor
+
+  ##
+  # :singleton-method: linalg_matrix_sqrth
+  #
+  #   linalg_matrix_sqrth(Tensor self) -> Tensor
+
+  ##
+  # :singleton-method: linalg_matrix_sqrth_out
+  #
+  #   linalg_matrix_sqrth.out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: linalg_matrix_sqrth_outf
+  #
+  #   linalg_matrix_sqrth.out(Tensor self, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: linalg_polar
+  #
+  #   linalg_polar(Tensor A) -> (Tensor U, Tensor H)
+
+  ##
+  # :singleton-method: linalg_polar_out
+  #
+  #   linalg_polar.out(Tensor A, *, Tensor(a!) U, Tensor(b!) H) -> (Tensor(a!) U, Tensor(b!) H)
+
+  ##
+  # :singleton-method: linalg_polar_outf
+  #
+  #   linalg_polar.out(Tensor A, *, Tensor(a!) U, Tensor(b!) H) -> (Tensor(a!) U, Tensor(b!) H)
+
+  ##
+  # :singleton-method: miopen_ctc_loss
+  #
+  #   miopen_ctc_loss(Tensor log_probs, Tensor targets, int[] input_lengths, int[] target_lengths, int blank, bool deterministic, bool zero_infinity) -> (Tensor, Tensor)
+  #   miopen_ctc_loss.Tensor(Tensor log_probs, Tensor targets, Tensor input_lengths, Tensor target_lengths, int blank, bool deterministic, bool zero_infinity) -> (Tensor, Tensor)
+
+  ##
+  # :singleton-method: miopen_ctc_loss_out
+  #
+  #   miopen_ctc_loss.out(Tensor log_probs, Tensor targets, int[] input_lengths, int[] target_lengths, int blank, bool deterministic, bool zero_infinity, *, Tensor(a!) out0, Tensor(b!) out1) -> (Tensor(a!), Tensor(b!))
+
+  ##
+  # :singleton-method: miopen_ctc_loss_outf
+  #
+  #   miopen_ctc_loss.out(Tensor log_probs, Tensor targets, int[] input_lengths, int[] target_lengths, int blank, bool deterministic, bool zero_infinity, *, Tensor(a!) out0, Tensor(b!) out1) -> (Tensor(a!), Tensor(b!))
+
+  ##
+  # :singleton-method: rand_like
+  #
+  #   rand_like.generator(Tensor self, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+
+  ##
+  # :singleton-method: rand_like_out
+  #
+  #   rand_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: rand_like_outf
+  #
+  #   rand_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: randint_like
+  #
+  #   randint_like.Tensor_generator(Tensor self, Tensor high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.generator(Tensor self, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.low_generator_dtype(Tensor self, SymInt low, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+
+  ##
+  # :singleton-method: randint_like_out
+  #
+  #   randint_like.Tensor_generator_out(Tensor self, Tensor high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: randint_like_outf
+  #
+  #   randint_like.Tensor_generator_out(Tensor self, Tensor high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: randint_like_symint
+  #
+  #   randint_like.generator(Tensor self, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+  #   randint_like.low_generator_dtype(Tensor self, SymInt low, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+
+  ##
+  # :singleton-method: randint_like_symint_out
+  #
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: randint_like_symint_outf
+  #
+  #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+  #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: randn_like
+  #
+  #   randn_like.generator(Tensor self, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+
+  ##
+  # :singleton-method: randn_like_out
+  #
+  #   randn_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: randn_like_outf
+  #
+  #   randn_like.generator_out(Tensor self, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: tril_symint
+  #
+  #   tril(Tensor self, SymInt diagonal=0) -> Tensor
+
+  ##
+  # :singleton-method: tril_symint_out
+  #
+  #   tril.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: tril_symint_outf
+  #
+  #   tril.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: triu_symint
+  #
+  #   triu(Tensor self, SymInt diagonal=0) -> Tensor
+
+  ##
+  # :singleton-method: triu_symint_out
+  #
+  #   triu.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+
+  ##
+  # :singleton-method: triu_symint_outf
+  #
+  #   triu.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
 
   # Metody instancji ATen dodane w 1.4.
   class Tensor
@@ -5321,6 +5764,21 @@ module RbTorchAI
     #   _nnz(Tensor self) -> int
 
     ##
+    # :method: _philox_normal_
+    #
+    #   _philox_normal_(Tensor(a!) self, Tensor key, float mean=0, float std=1) -> Tensor(a!)
+
+    ##
+    # :method: _philox_randint_
+    #
+    #   _philox_randint_(Tensor(a!) self, Tensor key, int? low=None, int? high=None) -> Tensor(a!)
+
+    ##
+    # :method: _philox_uniform_
+    #
+    #   _philox_uniform_(Tensor(a!) self, Tensor key, float low=0, float high=1) -> Tensor(a!)
+
+    ##
     # :method: _reshape_alias
     #
     #   _reshape_alias(Tensor(a) self, SymInt[] size, SymInt[] stride) -> Tensor(a)
@@ -5370,6 +5828,31 @@ module RbTorchAI
     # :method: _values
     #
     #   _values(Tensor(a) self) -> Tensor(a)
+
+    ##
+    # :method: hash_tensor
+    #
+    #   hash_tensor(Tensor self, int[1] dim=[], *, bool keepdim=False, int mode=0) -> Tensor
+
+    ##
+    # :method: tril__symint
+    #
+    #   tril_(Tensor(a!) self, SymInt diagonal=0) -> Tensor(a!)
+
+    ##
+    # :method: tril_symint
+    #
+    #   tril(Tensor self, SymInt diagonal=0) -> Tensor
+
+    ##
+    # :method: triu__symint
+    #
+    #   triu_(Tensor(a!) self, SymInt diagonal=0) -> Tensor(a!)
+
+    ##
+    # :method: triu_symint
+    #
+    #   triu(Tensor self, SymInt diagonal=0) -> Tensor
   end
 
   # Szablony at::symint dla int64_t i c10::SymInt.
@@ -5451,9 +5934,19 @@ module RbTorchAI
     #   _convolution.out(Tensor input, Tensor weight, Tensor? bias, SymInt[] stride, SymInt[] padding, SymInt[] dilation, bool transposed, SymInt[] output_padding, SymInt groups, bool benchmark, bool deterministic, bool cudnn_enabled, bool allow_tf32, *, Tensor(a!) out) -> Tensor(a!)
 
     ##
+    # :singleton-method: _cudnn_attention_backward
+    #
+    #   _cudnn_attention_backward(Tensor grad_out, Tensor query, Tensor key, Tensor value, Tensor out, Tensor logsumexp, Tensor philox_seed, Tensor philox_offset, Tensor attn_bias, Tensor cum_seq_q, Tensor cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, *, float? scale=None) -> (Tensor, Tensor, Tensor)
+
+    ##
     # :singleton-method: _cudnn_attention_forward
     #
     #   _cudnn_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? attn_bias, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, bool compute_log_sumexp, float dropout_p=0.0, bool is_causal=False, bool return_debug_mask=False, *, float? scale=None, Tensor? seqused_k=None, Tensor? block_table=None) -> (Tensor output, Tensor logsumexp, Tensor cum_seq_q, Tensor cum_seq_k, SymInt max_q, SymInt max_k, Tensor philox_seed, Tensor philox_offset, Tensor debug_attn_mask)
+
+    ##
+    # :singleton-method: _cudnn_attention_forward_no_dropout_inplace
+    #
+    #   _cudnn_attention_forward_no_dropout_inplace(Tensor(a!) out, Tensor query, Tensor key, Tensor value, Tensor cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, bool is_causal=False, *, float? scale=None, Tensor? seqused_k=None, Tensor? block_table=None) -> Tensor logsumexp
 
     ##
     # :singleton-method: _cudnn_rnn
@@ -5619,6 +6112,12 @@ module RbTorchAI
     # :singleton-method: _flash_attention_forward
     #
     #   _flash_attention_forward(Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None, Tensor? block_table=None, int? num_splits=None) -> (Tensor output, Tensor softmax_logsumexp, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
+    #   _flash_attention_forward.quantized(Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, Tensor? q_descale, Tensor? k_descale, Tensor? v_descale, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None) -> (Tensor output, Tensor softmax_logsumexp, Tensor rng_state, Tensor unused, Tensor debug_attn_mask)
+
+    ##
+    # :singleton-method: _flash_attention_forward_no_dropout_inplace
+    #
+    #   _flash_attention_forward_no_dropout_inplace(Tensor(a!) out, Tensor query, Tensor key, Tensor value, Tensor? cum_seq_q, Tensor? cum_seq_k, SymInt max_q, SymInt max_k, float dropout_p, bool is_causal, bool return_debug_mask, *, float? scale=None, SymInt? window_size_left=None, SymInt? window_size_right=None, Tensor? seqused_k=None, Tensor? alibi_slopes=None, Tensor? block_table=None, int? num_splits=None) -> Tensor softmax_logsumexp
 
     ##
     # :singleton-method: _jagged_to_padded_dense_forward
@@ -5900,6 +6399,37 @@ module RbTorchAI
     #   _upsample_bilinear2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
 
     ##
+    # :singleton-method: _upsample_lanczos2d_aa
+    #
+    #   _upsample_lanczos2d_aa(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+    #   _upsample_lanczos2d_aa.vec(Tensor input, SymInt[]? output_size, bool align_corners, float[]? scale_factors) -> Tensor
+
+    ##
+    # :singleton-method: _upsample_lanczos2d_aa_backward
+    #
+    #   _upsample_lanczos2d_aa_backward(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None) -> Tensor
+
+    ##
+    # :singleton-method: _upsample_lanczos2d_aa_backward_out
+    #
+    #   _upsample_lanczos2d_aa_backward.grad_input(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) grad_input) -> Tensor(a!)
+
+    ##
+    # :singleton-method: _upsample_lanczos2d_aa_backward_outf
+    #
+    #   _upsample_lanczos2d_aa_backward.grad_input(Tensor grad_output, SymInt[2] output_size, SymInt[4] input_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) grad_input) -> Tensor(a!)
+
+    ##
+    # :singleton-method: _upsample_lanczos2d_aa_out
+    #
+    #   _upsample_lanczos2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
+
+    ##
+    # :singleton-method: _upsample_lanczos2d_aa_outf
+    #
+    #   _upsample_lanczos2d_aa.out(Tensor self, SymInt[2] output_size, bool align_corners, float? scales_h=None, float? scales_w=None, *, Tensor(a!) out) -> Tensor(a!)
+
+    ##
     # :singleton-method: _upsample_nearest_exact1d
     #
     #   _upsample_nearest_exact1d(Tensor self, SymInt[1] output_size, float? scales=None) -> Tensor
@@ -6023,6 +6553,24 @@ module RbTorchAI
     #   new_zeros(Tensor self, SymInt[] size, *, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None) -> Tensor
 
     ##
+    # :singleton-method: randint_like
+    #
+    #   randint_like.generator(Tensor self, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+    #   randint_like.low_generator_dtype(Tensor self, SymInt low, SymInt high, *, Generator? generator, ScalarType? dtype=None, Layout? layout=None, Device? device=None, bool? pin_memory=None, MemoryFormat? memory_format=None) -> Tensor
+
+    ##
+    # :singleton-method: randint_like_out
+    #
+    #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+    #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+    ##
+    # :singleton-method: randint_like_outf
+    #
+    #   randint_like.generator_out(Tensor self, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+    #   randint_like.low_generator_dtype_out(Tensor self, SymInt low, SymInt high, *, Generator? generator, MemoryFormat? memory_format=None, Tensor(a!) out) -> Tensor(a!)
+
+    ##
     # :singleton-method: repeat
     #
     #   repeat(Tensor self, SymInt[] repeats) -> Tensor
@@ -6047,6 +6595,46 @@ module RbTorchAI
     # :singleton-method: to_padded_tensor
     #
     #   to_padded_tensor(Tensor self, float padding, SymInt[]? output_size=None) -> Tensor
+
+    ##
+    # :singleton-method: tril
+    #
+    #   tril(Tensor self, SymInt diagonal=0) -> Tensor
+
+    ##
+    # :singleton-method: tril_
+    #
+    #   tril_(Tensor(a!) self, SymInt diagonal=0) -> Tensor(a!)
+
+    ##
+    # :singleton-method: tril_out
+    #
+    #   tril.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+
+    ##
+    # :singleton-method: tril_outf
+    #
+    #   tril.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+
+    ##
+    # :singleton-method: triu
+    #
+    #   triu(Tensor self, SymInt diagonal=0) -> Tensor
+
+    ##
+    # :singleton-method: triu_
+    #
+    #   triu_(Tensor(a!) self, SymInt diagonal=0) -> Tensor(a!)
+
+    ##
+    # :singleton-method: triu_out
+    #
+    #   triu.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
+
+    ##
+    # :singleton-method: triu_outf
+    #
+    #   triu.out(Tensor self, SymInt diagonal=0, *, Tensor(a!) out) -> Tensor(a!)
 
     ##
     # :singleton-method: view

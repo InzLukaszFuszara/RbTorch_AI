@@ -864,3 +864,11 @@ d0da357cdfab6f16c178	c10::OperatorHandle::redispatchBoxed	void (DispatchKeySet, 
 837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	candidate	--enable-python; current interpreter; native Python callback
 e1976ec26df079f81147	c10::OperatorHandle::typed	TypedOperatorHandle<FuncType> () const	RbTorchAI::C10::OperatorHandle#typed	candidate	boxed IValue
 4585f0019b92cf0ad251	c10::KernelFunction::KernelFunction	void ()	RbTorchAI::C10::KernelFunction.new	candidate	LibTorch
+bc235fdc8bba080a7a9f	c10::basic_string_view::basic_string_view<CharT>	void (Base) noexcept	RbTorchAI::C10::StringView.new	candidate	Widok bajtowy z własną kopią danych. Brak wyniku wyszukiwania daje nil.
+9e11e31c4d1d7e65b18f	c10::basic_string_view::substr	basic_string_view<CharT> (size_type, size_type) const	RbTorchAI::C10::StringView#substr	candidate	Widok bajtowy z własną kopią danych. Brak wyniku wyszukiwania daje nil.
+9bba39dd324dee15416b	c10::operator!=	bool (const Float4_e2m1fn_x2 &, const Float4_e2m1fn_x2 &)	RbTorchAI::C10::List#!=	candidate	value comparison
+a3bfe8c52f025391463e	c10::operator==	bool (Symbol, Symbol)	RbTorchAI::C10::Symbol#==	candidate	value comparison
+c8b517f58552b3c3c67c	c10::IValue::toOptional	std::optional<T> () &&	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
+7ccde09f0382c72da3bf	c10::IValue::toOptional	std::optional<T> () const &	RbTorchAI::C10::IValue#to_optional	candidate	IValue::TARGETS
+c3e5b7a361b3c6612c05	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	candidate	explicit registration handle; default tags
+b4f9b8c4d506f7e9adf9	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	candidate	CPU tensors for explicit dispatch; IValue stacks

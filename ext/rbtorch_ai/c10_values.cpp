@@ -636,6 +636,7 @@ VALUE scalar_read(VALUE self) {
         if (op == rb_intern("to_float8_e5m2")) return DBL2NUM(static_cast<float>(s.toFloat8_e5m2()));
         if (op == rb_intern("to_float8_e5m2fnuz")) return DBL2NUM(static_cast<float>(s.toFloat8_e5m2fnuz()));
         if (op == rb_intern("to_float8_e8m0fnu")) return DBL2NUM(static_cast<float>(s.toFloat8_e8m0fnu()));
+        if (op == rb_intern("is_unsigned")) return truth(s.isUnsigned());
         if (op == rb_intern("is_sym_int")) return truth(s.isSymInt());
         if (op == rb_intern("to_sym_int")) return Int::create(sym_int, s.toSymInt());
         if (op == rb_intern("is_sym_float")) return truth(s.isSymFloat());
@@ -650,7 +651,7 @@ VALUE scalar_read(VALUE self) {
             throw Mismatch{};
         }
         if (op == rb_intern("to_complex_double") || op == rb_intern("to_complex_float") ||
-            op == rb_intern("to_complex_half")) {
+            op == rb_intern("to_complex_half") || op == rb_intern("to_b_complex32")) {
             auto z = s.toComplexDouble();
             if (op == rb_intern("to_complex_float")) {
                 auto f = s.toComplexFloat();
@@ -659,6 +660,10 @@ VALUE scalar_read(VALUE self) {
             if (op == rb_intern("to_complex_half")) {
                 auto h = s.toComplexHalf();
                 z = c10::complex<double>(float(h.real()), float(h.imag()));
+            }
+            if (op == rb_intern("to_b_complex32")) {
+                auto b = s.toBComplex32();
+                z = c10::complex<double>(float(b.real()), float(b.imag()));
             }
             auto convert = [&] { return rb_complex_new(DBL2NUM(z.real()), DBL2NUM(z.imag())); };
             return protect(convert);
@@ -776,7 +781,7 @@ void register_c10(VALUE, VALUE core) {
                       "to_half", "to_bfloat16", "to_float8_e4m3fn", "to_float8_e4m3fnuz",
                       "to_float8_e5m2", "to_float8_e5m2fnuz", "to_float8_e8m0fnu", "is_sym_int",
                       "to_sym_int", "is_sym_float", "to_sym_float", "is_sym_bool",
-                      "to_sym_bool", "to_complex_float", "to_complex_half", "type",
+                      "to_sym_bool", "to_complex_float", "to_complex_half", "to_b_complex32", "is_unsigned", "type",
                       "is_boolean", "is_complex", "is_symbolic", "to_bool", "to_long", "to_double",
                       "to_complex_double", "conj", "log", "-@"})
         rb_define_method(scalar_class, name, RUBY_METHOD_FUNC(scalar_read), 0);

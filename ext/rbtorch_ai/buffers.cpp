@@ -3,6 +3,8 @@
 #include "api.hpp"
 #include <c10/core/CPUAllocator.h>
 
+extern "C" int ruby_thread_has_gvl_p();
+
 namespace rbtorch {
 extern VALUE storage_class;
 namespace functions {
@@ -187,6 +189,8 @@ VALUE storage_new(int argc, VALUE* argv, VALUE klass) {
         if (argc > i + 2) throw Mismatch{};
         auto a = argc > i && !NIL_P(argv[i]) ? Alloc::get(argv[i]) : GetAllocator(kCPU);
         bool resize = argc > i+1 && boolean(argv[i+1]);
+        if (supplied && rb_typeddata_is_kind_of(argv[0], &Index::type))
+            return Store::create(klass, Storage::use_byte_size_t(), Index::get(argv[0]), Buf::get(argv[1]).take(n), a, resize);
         if (supplied)
             return Store::create(klass, Storage::use_byte_size_t(), n, Buf::get(argv[1]).take(n), a, resize);
         return Store::create(klass, Storage::use_byte_size_t(), SymInt(int64_t(n)), a, resize);
@@ -250,6 +254,46 @@ VALUE storage_write(VALUE self, VALUE value) {
             if (IS(set_data_ptr)) return Buf::create(ptr, s.set_data_ptr(std::move(data)), n);
             s.set_data_ptr_noswap(std::move(data));
         }
+        return Qnil;
+    });
+}
+// Pluggable materialization: MaterializeFn is a plain function, so the blocks are found by StorageImpl.
+VALUE materializers;
+void run_materializer(StorageImpl* impl) {
+    TORCH_CHECK(ruby_thread_has_gvl_p(), "The materializer requires a Ruby thread");
+    VALUE key = address(impl);
+    VALUE block = rb_hash_delete(materializers, key);
+    TORCH_CHECK(!NIL_P(block), "Missing materializer block");
+    impl->clear_materializer();  // the block may read the storage
+    VALUE handle = Store::create(storage_impl, Storage(intrusive_ptr<StorageImpl>::reclaim_copy(impl)));
+    auto run = [&] { return rb_funcall(block, rb_intern("call"), 1, handle); };
+    protect(run);
+}
+VALUE storage_materializer(VALUE self) {
+    auto id = rb_frame_this_func();
+    VALUE block = IS(set_materializer) ? rb_block_proc() : Qnil;
+    return checked([&]() -> VALUE {
+        auto p = store(self).unsafeGetStorageImpl();
+        if (IS(has_materializer)) return flag(p->has_materializer());
+        if (IS(throw_on_immutable_data_ptr)) return flag(p->throw_on_immutable_data_ptr());
+        if (IS(throw_on_mutable_data_ptr)) return flag(p->throw_on_mutable_data_ptr());
+        if (IS(clear_data_ptr_access_error_msg_)) p->clear_data_ptr_access_error_msg_();
+        else if (IS(clear_materializer)) {
+            p->clear_materializer();
+            rb_hash_delete(materializers, address(p));
+        } else {
+            p->set_materializer(run_materializer);
+            rb_hash_aset(materializers, address(p), block);
+        }
+        return Qnil;
+    });
+}
+VALUE storage_swap(VALUE self, VALUE other) {
+    return checked([&] {
+        auto& a = store(self);
+        auto& b = store(other);
+        if (CLASS_OF(self) == storage_impl) a.unsafeGetStorageImpl()->swap_data_ptr(*b.unsafeGetStorageImpl());
+        else a.swap_data_ptr(b);
         return Qnil;
     });
 }
@@ -552,6 +596,12 @@ void register_all(VALUE core) {
         "set_warn_deprecated_on_mutable_data_ptr","throw_data_ptr_access_error");
     METHODS(storage_impl,storage_write,1,"set_resizable","set_allocator","set_received_cuda","unsafe_set_nbytes",
         "release_data_and_set_meta_custom_data_ptr_error_msg_");
+    materializers = rb_hash_new();
+    rb_global_variable(&materializers);
+    METHODS(storage_impl,storage_materializer,0,"set_materializer","clear_materializer","has_materializer",
+        "throw_on_immutable_data_ptr","throw_on_mutable_data_ptr","clear_data_ptr_access_error_msg_");
+    METHODS(storage_impl,storage_swap,1,"swap_data_ptr");
+    METHODS(storage_class,storage_swap,1,"swap_data_ptr");
     METHODS(storage_impl,Store::close,0,"close");
     CLASS(backend_class,"BackendMeta",rb_cObject);
     CLASS(extra_class,"ExtraMeta",rb_cObject);

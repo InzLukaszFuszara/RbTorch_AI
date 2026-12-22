@@ -42,6 +42,7 @@ CLASSES = {
     "at::TensorIteratorConfig": f"{R}::TensorIteratorConfig", "at::TensorMaker": f"{R}::TensorMaker",
     "at::TensorRef": f"{R}::TensorRef", "at::ThreadLocalStateGuard": f"{R}::ThreadLocalStateGuard",
     "at::_GeneratorRegister": f"{R}::GeneratorRegister",
+    "at::GraphImplInterface": f"{R}::GraphImplInterface", "at::accelerator::Graph": f"{R}::Accelerator::Graph",
     "at::functorch::FuncTorchTLSBase": f"{R}::Functorch::FuncTorchTLSBase",
     "at::indexing::TensorIndex": f"{R}::Indexing::TensorIndex",
     "at::internal::OpaqueOptionalTensorRef": f"{R}::Internal::OpaqueOptionalTensorRef",
@@ -67,6 +68,9 @@ FUNCTIONS = {
     "at::get_generator_or_default": (f"{R}.get_generator_or_default", "native",
                                      "T given as RbTorchAI::CPUGeneratorImpl"),
     "at::make_generator": (f"{R}.make_generator", "native", "Impl given as RbTorchAI::CPUGeneratorImpl, seed"),
+    "at::GraphImplRegistry": (f"{R}.graph_impl_registry", "adapter",
+                              "registered keys; objects come from create_graph_impl"),
+    "at::indexing::set_item": (f"{R}::Indexing.set_item", "native", "T is Tensor or Scalar by the Ruby value"),
     "at::functorch::functorchTLSAccessor": (f"{R}::Functorch.functorch_tls_accessor", "native",
                                             "nil when functorch is not active"),
     "at::functorch::getCopyOfFuncTorchTLS": (f"{R}::Functorch.get_copy_of_func_torch_tls", "native",
@@ -172,10 +176,15 @@ def method(row):
     if owner == "at::Tensor" and base == "data":
         return f"{klass}#typed_data_ptr", "native", "T given as dtype"
     if owner == "at::RecordFunction" and base == "before":
-        return f"{klass}#before", "native", "F as String/Symbol or OperatorHandle; inputs kept by RecordFunction::Inputs"
+        return f"{klass}#before", "native", ("FunctionDescriptor as String, Symbol or FunctionSchema; "
+                                              "name interned, inputs kept by RecordFunction::Inputs")
     if owner == "at::TensorIteratorBase" and base in ("for_each", "serial_for_each", "parallel_reduce",
                                                      "foreach_reduced_elt"):
         return f"{klass}#{base}", "native", "block gets byte offsets, strides and sizes; runs serially in Ruby"
+    if owner == "at::TensorBase" and base == "const_data_ptr":
+        return f"{klass}#typed_const_data_ptr", "native", "T given as dtype"
+    if owner == "at::Context" and base == "getLevelZero":
+        return f"{klass}.get_level_zero", "native", "raises without XPU"
     if owner == "at::Context" and base == "getNVRTC":
         return f"{klass}#get_nvrtc", "native", "raises without CUDA"
     if owner == "at::Generator" and base == "pyobj":

@@ -336,3 +336,14 @@ ec49ce11166b56c25c9f	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	vo
 0a065d88b80c7ee33da7	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<From, FromNullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	candidate	native	IValue cell; owning token, move via true
 e37eae3142e4df94568e	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<T, NullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	candidate	native	IValue cell; owning token, move via true
 647b9dc91c9f1265d4ec	c10::weak_intrusive_ptr::~weak_intrusive_ptr<T, NullType>	void () noexcept	RbTorchAI::C10::WeakIntrusivePtr#close	candidate	native	IValue cell; owning token, move via true
+b5d845f1eafc7965500b	c10::CheckNotNull	T &(const char *, int, const char *, T &, bool)	RbTorchAI::C10.check_not_null	candidate	adapter	Ruby containers; explicit target type
+465fed3e8c2ba822c41c	c10::CheckNotNull	T *(const char *, int, const char *, T *, bool)	RbTorchAI::C10.check_not_null	candidate	adapter	Ruby containers; explicit target type
+9a85586943ef4987d285	c10::CheckNotNullCommon	T &(const char *, int, const char *, T &, bool)	RbTorchAI::C10.check_not_null_common	candidate	adapter	Ruby containers; explicit target type
+3c508ec8bfebf8dca698	c10::MessageLogger::MessageLogger	void (SourceLocation, int, bool)	RbTorchAI::C10::MessageLogger.new	candidate	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+a97f38738546af9ec1f8	c10::PyHandleCache::ptr_or	PyObject *(F) const	RbTorchAI::C10::PyHandleCache#ptr_or	candidate	adapter	--enable-python; Ruby retained handle; one interpreter
+870e4722dd6e290b6349	c10::ThreadLocalDebugInfo::_peek	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._peek	candidate	native	test_info / test_info_2
+f49821094e3b169b582b	c10::ThreadLocalDebugInfo::_pop	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._pop	candidate	native	test_info / test_info_2
+21565c62d0cab66a8bf4	c10::ThreadLocalDebugInfo::_push	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::ThreadLocalDebugInfo._push	candidate	native	test_info / test_info_2
+1272b6b84c646c1b0036	c10::ThreadLocalDebugInfo::get	DebugInfoBase *(DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo.get	candidate	native	test_info / test_info_2
+d11daa020c0b95f6d792	c10::mul_overflows	bool (T, T, T *)	RbTorchAI::C10.mul_overflows	candidate	native	accounting.hpp
+a03c834cc97bc5e1a98a	c10::operator==	bool (const Float4_e2m1fn_x2 &, const Float4_e2m1fn_x2 &)	RbTorchAI::C10::OptionalArrayRef#==	candidate	adapter	array views

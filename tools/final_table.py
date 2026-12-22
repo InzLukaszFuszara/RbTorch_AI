@@ -22,8 +22,9 @@ from pathlib import Path
 AUDIT = Path(__file__).resolve().parent.parent / "audit"
 STAGES = ("1.3", "1.4", "1.5", "1.6", "1.7", "1.8", "1.9")
 MANIFESTS = {
-    "1.3": ["c10-implemented.tsv", "c10-implemented-2.tsv", "c10-implemented-3.tsv", "c10-implemented-4.tsv"],
-    "1.4": ["aten-implemented.tsv"] + [f"aten-implemented-{i}.tsv" for i in range(2, 10)],
+    "1.3": ["c10-implemented.tsv", "c10-implemented-2.tsv", "c10-implemented-3.tsv", "c10-implemented-4.tsv",
+            "c10-implemented-5.tsv"],
+    "1.4": ["aten-implemented.tsv"] + [f"aten-implemented-{i}.tsv" for i in range(2, 11)],
     "1.5": ["autograd-implemented.tsv"],
     "1.6": ["nn-implemented.tsv"],
     "1.7": ["training-implemented.tsv"],

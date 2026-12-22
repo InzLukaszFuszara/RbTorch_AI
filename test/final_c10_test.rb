@@ -12,8 +12,8 @@ class FinalC10Test < Minitest::Test
   def test_inventory
     inventory = rows('overloads')
     assert_equal 3639, inventory.size
-    assert_equal({ 'candidate' => 3385, 'unmapped' => 254 }, inventory.map(&:last).tally)
-    check_manifest(inventory.reject { |row| row.last == 'unmapped' })
+    assert_equal({ 'candidate' => 3639 }, inventory.map(&:last).tally)
+    check_manifest(inventory)
   end
 
   def check_manifest(inventory)

@@ -7,6 +7,7 @@ at::symint::name -> RbTorchAI::Symint.name. The generator never accepts
 an operator name from Ruby. It writes:
 
 * audit/aten-implemented.tsv, -2 and -3 (500, 500 and 554 IDs in 1.4, minus audit/removed-*.tsv),
+* audit/aten-implemented-10.tsv (2.4: dispatcher IDs added or changed by a LibTorch upgrade),
 * ext/rbtorch_ai/aten_ops.inc (dispatcher allowlist),
 * lib/rbtorch_ai/aten_ops.rb (RDoc with schemas from ATen/ops/*_ops.h).
 
@@ -23,6 +24,7 @@ import libtorch
 ROOT = Path(__file__).resolve().parents[1]
 AUDIT = ROOT / "audit"
 BATCHES = (("aten-implemented.tsv", 500), ("aten-implemented-2.tsv", 500), ("aten-implemented-3.tsv", 554))
+UPGRADE = "aten-implemented-10.tsv"
 OWNERS = {"module": 0, "tensor": 1, "symint": 2}
 SCHEMA = re.compile(r'struct TORCH_API \w+ \{.*? name = "(.*?)";.*? overload_name = "(.*?)";'
                     r'.*? schema_str = "(.*?)";', re.S)
@@ -78,13 +80,19 @@ def manifest():
         owner, ruby, _ = binding(row, positions)
         entries.append({"id": row["id"], "cpp": row["cpp"], "type": row["type"], "ruby": ruby,
                         "binding": "native", "scope": f"{row['schema']}; {scope(row, owner)}"})
-    gone = libtorch.removed()
-    if len(entries) + sum(r["id"] in gone for f, _ in BATCHES for r in rows(f)) != sum(c for _, c in BATCHES):
-        raise ValueError(f"Expected {sum(c for _, c in BATCHES)} dispatcher IDs (with removed), found {len(entries)}")
-    # Batches keep their 1.4 membership; IDs removed by a newer LibTorch drop out (audit/removed-*.tsv).
+    gone = libtorch.removed(("removed", "changed"))
     by_id = {e["id"]: e for e in entries}
-    for filename, _ in BATCHES:
-        kept = [by_id[r["id"]] for r in rows(filename) if r["id"] not in gone]
+    # Batches keep their 1.4 membership (IDs removed by a newer LibTorch drop out, IDs changed by it
+    # come back under the new ID); every other dispatcher ID goes to the upgrade batch.
+    batches = {filename: [r["id"] for r in rows(filename)] for filename, _ in BATCHES}
+    upgrade = [r["id"] for r in rows(UPGRADE)] if (AUDIT / UPGRADE).is_file() else []
+    listed = {uid for ids in batches.values() for uid in ids} | set(upgrade)
+    unknown = listed - by_id.keys() - gone
+    if unknown:
+        raise ValueError(f"Batch IDs without a dispatcher declaration: {sorted(unknown)[:5]}")
+    batches[UPGRADE] = [uid for uid in upgrade if uid in by_id] + [e["id"] for e in entries if e["id"] not in listed]
+    for filename, ids in batches.items():
+        kept = [by_id[uid] for uid in ids if uid in by_id]
         with (AUDIT / filename).open("w", encoding="utf-8", newline="") as stream:
             writer = csv.DictWriter(stream, entries[0].keys(), delimiter="\t", lineterminator="\n")
             writer.writeheader()

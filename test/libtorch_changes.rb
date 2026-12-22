@@ -12,16 +12,6 @@ module LibTorchChanges
     end.uniq.freeze
   end
 
-  # ID ze zmienioną sygnaturą (audit/removed-*.tsv, change = changed). Typowane wiązanie starej
-  # sygnatury znika do czasu odtworzenia zakresu (ROADMAP.md, etapy 2.3 i 2.4).
-  def self.changed?(id)
-    @changed ||= Dir[File.expand_path('../audit/removed-*.tsv', __dir__)].flat_map do |path|
-      File.readlines(path, chomp: true, encoding: 'UTF-8').map { |line| line.split("\t", 3) }
-          .select { |row| row[1] == 'changed' }.map(&:first)
-    end.to_set.freeze
-    @changed.include?(id)
-  end
-
   # Nazwy metod usuniętych z obiektu Ruby (np. 'RbTorchAI.' albo 'RbTorchAI::Tensor#').
   def self.removed_names(prefix)
     missing.filter_map do |path|

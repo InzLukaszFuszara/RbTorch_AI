@@ -5,10 +5,6 @@ module AtenTypesCases
   T = RbTorchAI
   I = T::Indexing
   X = -> { T.arange(6, dtype: :float64).reshape([2, 3]) }
-  NAMED = lambda do
-    T.ones([2, 3], dtype: :float64).tap { |x| T.internal_set_names_inplace(x, %w[a b]) }
-  end
-  TEXT = ->(names) { names.map { |name| name.symbol.to_unqual_string } }
   STATUS = lambda do |&block|
     block.call
     :ok
@@ -16,10 +12,6 @@ module AtenTypesCases
     :error
   end
   CASES = {
-    'dimname_valid' => -> { [T::Dimname.is_valid_name('abc'), T::Dimname.is_valid_name('1a')] },
-    'dimname_wildcard' => -> { [T::Dimname.wildcard.is_wildcard, T::Dimname.wildcard.type] },
-    'dimname_unify' => -> { TEXT.call([NAMED.call.names[0].unify(T::Dimname.wildcard)]) },
-    'dimname_matches' => -> { NAMED.call.names[0].matches(T::Dimname.wildcard) },
     'range_size' => -> { T::ATen::Range.new(2, 9).size },
     'slice_fields' => -> { I::Slice.new(1, 5, 2).then { |s| [s.start, s.stop, s.step] } },
     'slice_defaults' => -> { I::Slice.new(nil, nil, nil).then { |s| [s.start, s.stop, s.step] } },
@@ -44,21 +36,6 @@ module AtenTypesCases
     'sdp_order' => -> { T.global_context.s_dp_priority_order },
     'infer_size' => -> { T.infer_size_symint([2, 1], [3]) },
     'infer_expand' => -> { T.infer_expand_geometry([3], [1], [2, 3]) },
-    'bitset' => -> { T.dim_list_to_bitset([0, 2], 3).first(4) },
-    'cat_wrap_dim' => -> { T.legacy_cat_wrap_dim(-1, [[2, 3], [2, 3]]) },
-    'wrap_dim_nested' => -> { T.maybe_wrap_dim(-1, [[2, 3], [2, 3]]) },
-    'names' => -> { TEXT.call(NAMED.call.names) },
-    'name_position' => -> { [T.dimname_to_position(NAMED.call, 'b'), T.dimnames_to_positions(NAMED.call, %w[b a])] },
-    'squeeze_names' => -> { TEXT.call(T::Namedinference.compute_squeeze_outnames(NAMED.call)) },
-    'diagonal_names' => -> { TEXT.call(T::Namedinference.compute_diagonal_outnames(NAMED.call, 0, 1)) },
-    'broadcast_names' => -> { TEXT.call(T::Namedinference.compute_broadcast_outnames(NAMED.call, X.call)) },
-    'unify_names' => -> { TEXT.call(T.unify_from_right(%w[a b], ['*', 'b'], 'op')) },
-    'default_names' => -> { T.default_names(2).map(&:is_wildcard) },
-    'names_valid' => lambda {
-      [STATUS.call { T.check_names_valid_for(2, %w[a b]) }, STATUS.call { T.check_names_valid_for(2, %w[a a]) }]
-    },
-    'meta_dim' => -> { NAMED.call.get_named_tensor_meta.slow_dim },
-    'has_names' => -> { [T.has_names([X.call]), T.has_names([NAMED.call])] },
     'engine' => -> { T::MT19937Engine.new(5).then { |e| [e.seed, e.is_valid] } },
     'string_view' => -> { [T::ATen::StringView.new('abc').str, T::ATen::StringView.new.str] },
     'check_dim_range' => lambda {
@@ -81,12 +58,6 @@ module AtenTypesCases
     'device_and_key' => -> { [T.get_device(X.call), T.legacy_extract_dispatch_key(X.call)] },
     'kernel_dtype' => -> { T.should_include_kernel_dtype('add', :float64) },
     'step_callbacks' => -> { T.get_step_callbacks(:function).empty },
-    'names_guard' => lambda {
-      guard = T::NoNamesGuard.new
-      inside = T::NamesMode.is_enabled
-      guard.close
-      [inside, T::NamesMode.is_enabled]
-    },
     'expand_list' => -> { T.expand_outplace([T.ones([3]), T.ones([2, 1])]).map(&:sizes) },
     'sum_to' => -> { T.sum_to(X.call, [3], false).sum.item },
     'scalar_to_tensor' => lambda {
@@ -99,7 +70,6 @@ module AtenTypesCases
       record = T::RecordFunction.new(:user_scope)
       record.before('label', 7)
       [record.name, record.seq_nr, record.scope, record.is_active]
-    },
-    'meta_names' => -> { TEXT.call(T::NamedTensorMeta.new(:has_non_wildcard, %w[p q]).names) }
+    }
   }.freeze
 end

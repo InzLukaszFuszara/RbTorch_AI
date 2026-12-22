@@ -59,6 +59,14 @@ Subcommands (run from the repository root, nothing is built or tested):
       (tools/removed_methods.rb) also writes OUT/unscoped.tsv: Ruby methods still bound whose name no
       ID table of audit/ mentions any more.
 
+  rebind OUT REV [STATUS]
+      After `rescope`: the bindings of `changed` IDs. Without STATUS prints the Ruby paths of the
+      rows that the stage tables had for the old IDs at git revision REV (before `rescope`); pipe them
+      through `ruby -I<build>/lib -Ilib tools/method_status.rb` to get STATUS. With STATUS, every old
+      row whose Ruby paths are all bound in the build (an adapter may be inherited) comes back under
+      the new ID and type; the registries mark the ID `candidate` and the open tables drop it.
+      Behaviour is verified separately (tools/aten_verify.py, tools/c10_verify.py).
+
   summary OUT
       Counts per stage and change kind from the tables present in OUT (OUT/summary.tsv).
 
@@ -539,10 +547,72 @@ def rescope(out):
     print(f"rescope: {tables} tables ({old} -> {new})")
 
 
+REBIND_TABLES = ("c10-matches.tsv", "c10-more.tsv", "c10-remaining.tsv")
+
+
+def rebind(out, rev, status=None):
+    scope = {r["id"]: r for r in read(AUDIT / "scope.tsv")}
+    changed = {r["old_id"]: r["new_id"] for r in read(out / "declarations.tsv")
+               if r["change"] == "changed" and scope.get(r["new_id"], {}).get("status") == "public"}
+    names = sorted(p.name for p in AUDIT.glob("*-implemented*.tsv")) + list(REBIND_TABLES)
+    old = {}
+    for name in names:
+        text = subprocess.run(["git", "show", f"{rev}:audit/{name}"], cwd=libtorch.ROOT, capture_output=True,
+                              text=True, check=True).stdout
+        old[name] = [r for r in csv.DictReader(text.splitlines(), delimiter="\t") if r["id"] in changed]
+    if status is None:
+        for rows in old.values():
+            for r in rows:
+                print("\n".join(r["ruby"].split(" | ")))
+        return
+    bound = {r[0]: r[1] for r in csv.reader(status.open(encoding="utf-8"), delimiter="\t")}
+
+    def ok(r):
+        states = {bound.get(path, "missing") for path in r["ruby"].split(" | ")}
+        return states <= {"defined"} or (r.get("binding") == "adapter" and states <= {"defined", "inherited"})
+
+    rebound = {}
+    for name, rows in old.items():
+        current = read(AUDIT / name)
+        with (AUDIT / name).open(encoding="utf-8") as stream:
+            header = stream.readline().rstrip("\n").split("\t")
+        known = {r["id"] for r in current}
+        added = 0
+        for r in rows:
+            uid = changed[r["id"]]
+            if uid in known or not ok(r):
+                continue
+            new = scope[uid]
+            current.append({**r, "id": uid, **{key: new[key] for key in ("type", "header", "profiles") if key in r}})
+            rebound.setdefault(uid, r["ruby"])
+            known.add(uid)
+            added += 1
+        if added:
+            write(AUDIT / name, header, [[r[key] for key in header] for r in current])
+            print(f"{name}: +{added} rows")
+    for registry in ("c10-overloads.tsv", "aten-overloads.tsv"):
+        rows = read(AUDIT / registry)
+        for r in rows:
+            if r["id"] in rebound and r["status"] == "unmapped":
+                r["ruby_candidates"], r["status"] = rebound[r["id"]], "candidate"
+        write(AUDIT / registry, list(rows[0].keys()), [list(r.values()) for r in rows])
+    for open_table in OPEN_TABLES:
+        rows = read(AUDIT / open_table)
+        with (AUDIT / open_table).open(encoding="utf-8") as stream:
+            header = stream.readline().rstrip("\n").split("\t")
+        kept = [r for r in rows if r["id"] not in rebound]
+        if len(kept) != len(rows):
+            write(AUDIT / open_table, header, [[r[key] for key in header] for r in kept])
+            print(f"{open_table}: -{len(rows) - len(kept)} rows")
+    print(f"rebind: {len(rebound)} of {len(changed)} changed IDs bound again")
+
+
 def main(argv):
     commands = {"declarations": (declarations, 3), "operators": (operators, 3), "symbols": (symbols, 3),
                 "sources": (sources, 3), "build": (build, 2), "removed": (removed, 2), "prune": (prune, 2),
-                "summary": (summary, 1), "windows": (windows, 2), "rescope": (rescope, 1)}
+                "summary": (summary, 1), "windows": (windows, 2), "rescope": (rescope, 1), "rebind": (rebind, 3)}
+    if argv[:1] == ["rebind"] and len(argv) in (3, 4):
+        return rebind(Path(argv[1]), argv[2], Path(argv[3]) if len(argv) == 4 else None)
     if not argv or argv[0] not in commands or len(argv) - 1 != commands[argv[0]][1]:
         raise SystemExit(__doc__)
     function, _ = commands[argv[0]]

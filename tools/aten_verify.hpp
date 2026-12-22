@@ -30,7 +30,6 @@ struct Input {
     std::deque<std::vector<c10::SymInt>> symints;
     std::deque<std::vector<double>> doubles;
     std::deque<std::vector<at::Scalar>> scalars;
-    std::deque<std::vector<at::Dimname>> names;
     const std::string& next() { return tok.at(pos++); }
     bool none() {
         if (tok.at(pos) == "-") { ++pos; return true; }
@@ -62,7 +61,7 @@ static at::ScalarType dtype_named(const std::string& name) {
         {"complex128", at::kComplexDouble}, {"c128", at::kComplexDouble}, {"float32", at::kFloat},
         {"int32", at::kInt}, {"int16", at::kShort}, {"int8", at::kChar}, {"uint8", at::kByte},
         {"bool", at::kBool}, {"complex64", at::kComplexFloat}, {"float16", at::kHalf},
-        {"bfloat16", at::kBFloat16}};
+        {"bfloat16", at::kBFloat16}, {"uint64", at::kUInt64}, {"uint32", at::kUInt32}, {"uint16", at::kUInt16}};
     auto found = table.find(name);
     if (found == table.end()) throw std::runtime_error("dtype " + name);
     return found->second;
@@ -92,7 +91,6 @@ static at::Tensor recipe(Input& in, const std::string& kind) {
     auto shape = shape_text == "_" ? std::vector<int64_t>{} : csv(shape_text);
     int64_t mod = std::stoll(in.next());
     int64_t k = std::stoll(in.next());
-    std::string names = in.next();
     int64_t n = 1;
     for (auto s : shape) n *= s;
     at::Tensor t;
@@ -106,14 +104,6 @@ static at::Tensor recipe(Input& in, const std::string& kind) {
     } else if (kind == "l") t = at::arange(n, at::kLong).add(k).remainder(mod).reshape(shape);
     else if (kind == "b") t = at::arange(n, at::kLong).add(k).remainder(2).eq(0).reshape(shape);
     else throw std::runtime_error("tensor kind " + kind);
-    if (names != "-") {
-        std::vector<at::Dimname> list;
-        std::stringstream stream(names);
-        std::string item;
-        while (std::getline(stream, item, ','))
-            list.push_back(at::Dimname::fromSymbol(at::Symbol::dimname(item)));
-        t = t.refine_names(list);
-    }
     return t;
 }
 
@@ -161,10 +151,6 @@ static at::MemoryFormat memory_format_arg(Input& in) {
 static at::Generator generator_arg(Input& in) {
     return at::make_generator<at::CPUGeneratorImpl>(static_cast<uint64_t>(int_arg(in)));
 }
-static at::Dimname dimname_arg(Input& in) {
-    plus(in);
-    return at::Dimname::fromSymbol(at::Symbol::dimname(in.next()));
-}
 
 static at::Scalar scalar_value(Input& in) {
     auto kind = in.next();
@@ -209,18 +195,6 @@ static std::optional<at::ArrayRef<double>> opt_doubles(Input& in) {
     in.doubles.emplace_back();
     for (int64_t i = 0; i < n; ++i) in.doubles.back().push_back(std::stod(in.next()));
     return at::ArrayRef<double>(in.doubles.back());
-}
-static at::DimnameList dimname_list(Input& in) {
-    plus(in);
-    int64_t n = std::stoll(in.next());
-    in.names.emplace_back();
-    for (int64_t i = 0; i < n; ++i)
-        in.names.back().push_back(at::Dimname::fromSymbol(at::Symbol::dimname(in.next())));
-    return in.names.back();
-}
-static std::optional<at::DimnameList> opt_dimnames(Input& in) {
-    if (in.none()) return std::nullopt;
-    return dimname_list(in);
 }
 template <size_t N>
 static std::array<bool, N> bools(Input& in) {
@@ -271,8 +245,7 @@ static void emit(const at::Tensor& x, bool values, bool relations = true) {
         for (size_t i = 0; i < x.strides().size(); ++i) put(i ? ",%lld" : "%lld", (long long)x.strides()[i]);
         put("],\"offset\":%lld", (long long)x.storage_offset());
     } else put("],\"offset\":null");
-    put(",\"conj\":%s,\"neg\":%s,\"names\":%s", x.is_conj() ? "true" : "false", x.is_neg() ? "true" : "false",
-        x.has_names() ? "true" : "false");
+    put(",\"conj\":%s,\"neg\":%s", x.is_conj() ? "true" : "false", x.is_neg() ? "true" : "false");
     if (relations) relation(x);
     put(",\"values\":");
     // Tensors without readable data (zero tensors, functorch wrappers) record no values.
@@ -280,7 +253,7 @@ static void emit(const at::Tensor& x, bool values, bool relations = true) {
     bool readable = false;
     if (values && x.layout() == at::kStrided && !x.is_quantized() && x.numel() < 4096 && !x.is_meta()) {
         try {
-            auto plain = x.has_names() ? x.rename(std::nullopt) : x;
+            auto plain = x;
             if (plain._is_zerotensor()) plain = at::zeros(plain.sizes(), plain.options());
             auto flat = (plain.is_complex() ? at::view_as_real(plain.resolve_conj().resolve_neg()) : plain.resolve_neg())
                             .to(at::kDouble).contiguous().reshape(-1);
@@ -309,6 +282,7 @@ static void emit(bool v, bool, bool = true) { put(v ? "true" : "false"); }
 static void emit(int64_t v, bool, bool = true) { put("%lld", (long long)v); }
 static void emit(double v, bool, bool = true) { number(v); }
 static void emit(const c10::SymInt& v, bool, bool = true) { put("%lld", (long long)v.expect_int()); }
+static void emit(const c10::SymBool& v, bool, bool = true) { put(v.guard_bool(__FILE__, __LINE__) ? "true" : "false"); }
 static void emit(const at::Scalar& v, bool, bool = true) {
     if (v.isIntegral(false)) put("%lld", (long long)v.toLong());
     else if (v.isBoolean()) put(v.toBool() ? "true" : "false");

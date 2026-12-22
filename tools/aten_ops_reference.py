@@ -1,7 +1,6 @@
 """Generate LibTorch CPU results for the 1.4 dispatcher bindings.
 
 Every case calls the declaration through a C++ pointer whose type comes
-from libtorch import cxx_standard
 from audit/aten-implemented*.tsv, so the overload is fixed by the AST type.
 Inputs are deterministic float64 tensors and fixed scalar values. The
 program records results and every tensor argument after the call (mutation),
@@ -18,6 +17,8 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+
+from libtorch import cxx_standard
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFESTS = ("aten-implemented.tsv", "aten-implemented-2.tsv", "aten-implemented-3.tsv")

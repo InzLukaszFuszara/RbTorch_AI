@@ -235,7 +235,8 @@ void register_values(VALUE mod, VALUE core) {
 #undef DEVICE_TEST
     scalar_class = rb_define_class_under(mod, "Scalar", rb_cObject);
     options_class = rb_define_class_under(mod, "TensorOptions", rb_cObject);
-    array_class = rb_define_class_under(core, "ArrayRef", rb_cObject);
+    array_class = rb_define_class_under(core, "HeaderOnlyArrayRef", rb_cObject);
+    rb_define_class_under(core, "ArrayRef", array_class);
     optional_array_class = rb_define_class_under(core, "OptionalArrayRef", rb_cObject);
     for (auto ptr : {&scalar_class, &options_class, &array_class, &optional_array_class})
         rb_global_variable(ptr);
