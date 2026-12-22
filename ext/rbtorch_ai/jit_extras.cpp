@@ -271,11 +271,13 @@ void InterpreterContinuation::operator()() {
 // the extension defines its own copy and its stash functions. `#define private public` would change
 // the names of LibTorch functions under MSVC.
 namespace {
-template<class Tag, auto Member> struct Expose { friend auto exposed(Tag) { return Member; } };
-struct IntListsTag { friend auto exposed(IntListsTag); };
-struct ValuesTag { friend auto exposed(ValuesTag); };
-template struct Expose<IntListsTag, &tracer::ArgumentStash::intlists>;
-template struct Expose<ValuesTag, &tracer::ArgumentStash::values>;
+using IntLists = std::unordered_map<std::string, tracer::ArgumentStash::IntArrayRefTrace> tracer::ArgumentStash::*;
+using Values = std::unordered_map<std::string, Value*> tracer::ArgumentStash::*;
+struct IntListsTag { friend IntLists exposed(IntListsTag); };
+struct ValuesTag { friend Values exposed(ValuesTag); };
+template<class Tag, class Pointer, Pointer Member> struct Expose { friend Pointer exposed(Tag) { return Member; } };
+template struct Expose<IntListsTag, IntLists, &tracer::ArgumentStash::intlists>;
+template struct Expose<ValuesTag, Values, &tracer::ArgumentStash::values>;
 thread_local tracer::ArgumentStash* own_stash = nullptr;
 tracer::ArgumentStash remember(tracer::ArgumentStash* address) {
     own_stash = address;

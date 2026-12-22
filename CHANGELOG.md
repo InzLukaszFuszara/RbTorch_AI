@@ -1,5 +1,20 @@
 # Zmiany
 
+## 2.10.2
+
+### Dodane
+
+- Workflow [CI](.github/workflows/ci.yml), uruchamiany ręcznie: Ruby 3.1, 3.2, 3.3, 3.4 i 4.0 na Ubuntu 24.04, Windows z MSVC
+  i Linuksie z MSVC w Wine. Każde zadanie buduje i instaluje gem, uruchamia Minitest i scenariusze Cucumber tutoriali.
+- Równoległa budowa na Windows z jom (`$env:MAKE = 'jom'`).
+- `tools/windows_dependencies.ps1 -RubyVersion` wybiera wersję Ruby MSVC.
+
+### Naprawione
+
+- Budowa z LibTorch 2.15.0 (C++20) na Windows x64 z MSVC.
+- Budowa z Ruby 3.1 (makro `memcpy` z nagłówków Ruby).
+- `C10d::HashStore`, `StringCordView::IteratorImpl` i opis `VaryingShape` na Windows, gdzie LibTorch ich nie eksportuje.
+
 ## 2.10.1
 
 ### Naprawione
