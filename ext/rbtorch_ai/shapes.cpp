@@ -2,6 +2,22 @@
 #include <c10/core/AutogradState.h>
 #include "api.hpp"
 
+#ifdef _WIN32
+// LibTorch for Windows does not export this operator (ATen/core/tensor_type.cpp, v2.15.0).
+namespace c10 {
+static std::ostream& operator<<(std::ostream& out, const VaryingShape<int64_t>& vs) {
+    out << '(';
+    if (!vs.size()) return out << "*)";
+    for (size_t i = 0; i < *vs.size(); i++) {
+        if (i > 0) out << ", ";
+        if (auto const& v = vs[i]) out << *v;
+        else out << '*';
+    }
+    return out << ')';
+}
+}
+#endif
+
 namespace rbtorch {
 namespace value_types { VALUE wrap_type(const c10::TypePtr&); }
 namespace shapes {

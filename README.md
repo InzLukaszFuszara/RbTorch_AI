@@ -1,9 +1,9 @@
 # RbTorch_AI
 
-[Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md) · [Tutoriale](tutorials/README.md)
+[Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md) · [Tutoriale](https://inzlukaszfuszara.github.io/RbTorch_AI/)
 
-Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie `docs/index.html`:
-po sklonowaniu repozytorium otwórz ten plik w przeglądarce.
+Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie
+[inzlukaszfuszara.github.io/RbTorch_AI](https://inzlukaszfuszara.github.io/RbTorch_AI/). Bez internetu otwórz w przeglądarce plik docs/index.html z repozytorium.
 
 Gem `rbtorch_ai` 2.10.1 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.

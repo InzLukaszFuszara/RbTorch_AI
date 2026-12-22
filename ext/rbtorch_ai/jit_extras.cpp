@@ -3,11 +3,7 @@
 // v2.15.0 sources named next to each definition; declared-only members get the body
 // that the header describes. See audit/jit-implemented.tsv (scope column).
 #include <ATen/core/jit_type.h>
-// ArgumentStash keeps its thread-local maps private; the extension defines its own copy of
-// ArgumentStash::stash (LibTorch's is hidden), so its stash functions are compiled here.
-#define private public
 #include <torch/csrc/jit/frontend/tracer.h>
-#undef private
 #include <torch/csrc/jit/api/object.h>
 #include <torch/csrc/jit/frontend/tree_views.h>
 #include <torch/csrc/jit/ir/ir.h>
@@ -18,6 +14,7 @@
 #include <torch/csrc/jit/serialization/pickle.h>
 #include <torch/csrc/jit/serialization/pickler.h>
 #include <torch/csrc/jit/serialization/unpickler.h>
+#include <algorithm>
 #include <cstring>
 #include <unordered_set>
 
@@ -270,16 +267,52 @@ void InterpreterContinuation::operator()() {
 
 // frontend/tracer.cpp: the thread-local stash of the extension and the two functions that
 // fill it (the exported LibTorch versions fill LibTorch's hidden stash).
-thread_local tracer::ArgumentStash tracer::ArgumentStash::stash;
+// ArgumentStash keeps its thread-local maps private and LibTorch hides ArgumentStash::stash, so
+// the extension defines its own copy and its stash functions. `#define private public` would change
+// the names of LibTorch functions under MSVC.
+namespace {
+template<class Tag, auto Member> struct Expose { friend auto exposed(Tag) { return Member; } };
+struct IntListsTag { friend auto exposed(IntListsTag); };
+struct ValuesTag { friend auto exposed(ValuesTag); };
+template struct Expose<IntListsTag, &tracer::ArgumentStash::intlists>;
+template struct Expose<ValuesTag, &tracer::ArgumentStash::values>;
+thread_local tracer::ArgumentStash* own_stash = nullptr;
+tracer::ArgumentStash remember(tracer::ArgumentStash* address) {
+    own_stash = address;
+    return {};
+}
+tracer::ArgumentStash& argument_stash() {
+    (void)tracer::ArgumentStash::empty();  // Initializes the thread-local stash.
+    return *own_stash;
+}
+}  // namespace
+thread_local tracer::ArgumentStash tracer::ArgumentStash::stash = remember(&stash);
+#ifdef _WIN32
+// frontend/source_range.cpp: not exported by LibTorch for Windows.
+StringCordView::IteratorImpl& StringCordView::IteratorImpl::operator+=(size_t num) {
+    if (!has_next()) return *this;
+    size_t target_pos = pos_ + num;
+    if (target_pos >= str_->accumulated_sizes_[line_] && (line_ + 1) < str_->accumulated_sizes_.size() &&
+        target_pos < str_->accumulated_sizes_[line_ + 1]) {
+        pos_ = target_pos;
+        return *this;
+    }
+    size_t target_abs_pos = pos() + num;
+    if (target_abs_pos >= size_) return *this = str_->end_impl();
+    auto upper = std::upper_bound(str_->accumulated_sizes_.begin(), str_->accumulated_sizes_.end(), target_abs_pos);
+    if (upper == str_->accumulated_sizes_.end()) return *this = str_->end_impl();
+    size_t line = upper - str_->accumulated_sizes_.begin() - 1;
+    return *this = IteratorImpl(str_, line, target_abs_pos - str_->accumulated_sizes_[line], str_->size() - target_abs_pos);
+}
+#endif
 
 }  // namespace torch::jit
 
 namespace rbtorch::jit {
 using namespace torch::jit;
-using tracer::ArgumentStash;
 void stash_int_array_ref_elem(const std::string& arg_name, size_t size, size_t idx, const at::Tensor& var) {
     if (!tracer::isTracing()) return;
-    auto& list_trace = ArgumentStash::stash.intlists.emplace(arg_name, size).first->second;
+    auto& list_trace = (argument_stash().*exposed(IntListsTag{})).emplace(arg_name, size).first->second;
     TORCH_CHECK(size == list_trace.size() && idx < list_trace.size() && list_trace[idx] == nullptr,
                 "Invalid IntArrayRef stash index");
     Value* ten = tracer::getValueTrace(var);
@@ -295,6 +328,6 @@ void stash_value(const std::string& arg_name, size_t /*idx*/, const at::Tensor& 
     if (type == IntType::get()) ten = g.insert(aten::Int, {ten});
     else if (type == FloatType::get()) ten = g.insert(aten::Float, {ten});
     else if (type == NumberType::get()) ten = g.insert(aten::ScalarImplicit, {ten});
-    ArgumentStash::stash.values.emplace(arg_name, ten);
+    (argument_stash().*exposed(ValuesTag{})).emplace(arg_name, ten);
 }
 }  // namespace rbtorch::jit

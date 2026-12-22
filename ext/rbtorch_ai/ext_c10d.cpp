@@ -5,10 +5,10 @@
 // whose virtual methods call the Ruby methods defined by the subclass. Such an object may be
 // held by LibTorch (ProcessGroup, PrefixStore), so its Ruby object stays alive until the end of
 // the process (as the registrations of torch::class_).
+#include "hash_store.hpp"
 #include <torch/csrc/distributed/c10d/Backend.hpp>
 #include <torch/csrc/distributed/c10d/FileStore.hpp>
 #include <torch/csrc/distributed/c10d/GroupRegistry.hpp>
-#include <torch/csrc/distributed/c10d/HashStore.hpp>
 #include <torch/csrc/distributed/c10d/PrefixStore.hpp>
 #include <torch/csrc/distributed/c10d/ProcessGroup.hpp>
 #include <torch/csrc/distributed/c10d/TCPStore.hpp>

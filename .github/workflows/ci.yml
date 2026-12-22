@@ -110,6 +110,7 @@ jobs:
       - name: Gem tests (Minitest)
         run: ruby tools/run_tests.rb
       - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
         working-directory: tutorials
         run: |
           npm ci
@@ -151,6 +152,7 @@ jobs:
       - name: Gem tests (Minitest)
         run: ruby tools/run_tests.rb
       - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
         working-directory: tutorials
         run: |
           npm ci

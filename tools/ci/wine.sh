@@ -7,7 +7,17 @@ ruby=ruby-$1-x64-mswin64_140
 repository=$(realpath "$(dirname "$0")/../..")
 msvc=$RUNNER_TEMP/msvc
 
-apt=(sudo apt-get -qq -o Acquire::Retries=5 -o Acquire::http::Timeout=20)
+# Krok, który zawiesi się na sieci lub w Wine, jest przerywany i ponawiany.
+retry() {
+  local limit=$1 attempt
+  shift
+  for attempt in 1 2 3; do
+    echo "[$(date +%T)] $*" >&2
+    if timeout -k 10 "$limit" "$@"; then return; fi
+  done
+  return 1
+}
+apt=(retry 180 sudo apt-get -qq -o Acquire::Retries=5 -o Acquire::http::Timeout=20)
 "${apt[@]}" update
 "${apt[@]}" install -y --no-install-recommends wine wine64 msitools ca-certificates
 
@@ -17,31 +27,31 @@ export WINEDLLOVERRIDES='mscoree,mshtml=;ucrtbase,concrt140,msvcp140,msvcp140_1,
 # Wine 9 z Ubuntu kończy pracę błędem, gdy tego katalogu nie ma.
 export XDG_RUNTIME_DIR=$RUNNER_TEMP/run
 mkdir -p -m 700 "$XDG_RUNTIME_DIR"
-wine wineboot --init
+retry 120 wine wineboot --init
 
 git init -q "$RUNNER_TEMP/msvc-wine"
 cd "$RUNNER_TEMP/msvc-wine"
-git fetch -q --depth 1 https://github.com/mstorsjo/msvc-wine 38ecd7f1e1d8a0d247e68e1c35499ae089b4fe02
+retry 60 git fetch -q --depth 1 https://github.com/mstorsjo/msvc-wine 38ecd7f1e1d8a0d247e68e1c35499ae089b4fe02
 git checkout -q FETCH_HEAD
 # Uruchomienie oznacza zgodę na licencję Visual Studio Build Tools.
-python3 vsdownload.py --accept-license --major 17 --architecture x64 --dest "$msvc" > "$RUNNER_TEMP/vsdownload.log"
-./install.sh "$msvc"
+retry 400 python3 vsdownload.py --accept-license --major 17 --architecture x64 --dest "$msvc" > "$RUNNER_TEMP/vsdownload.log"
+retry 200 ./install.sh "$msvc"
 
 mapfile -t wheel < <(python3 -B "$repository/tools/libtorch_fetch.py" "$(cat "$repository/LIBTORCH_VERSION")" --windows)
-curl -fsSLo "$RUNNER_TEMP/torch.zip" "${wheel[0]}"
+retry 180 curl -fsSLo "$RUNNER_TEMP/torch.zip" "${wheel[0]}"
 echo "${wheel[1]}  $RUNNER_TEMP/torch.zip" | sha256sum -c
 drive=$WINEPREFIX/drive_c
 unzip -q "$RUNNER_TEMP/torch.zip" 'torch/include/*' 'torch/lib/*' 'torch/share/*' -d "$drive"
 cd "$RUNNER_TEMP"
 package=https://cache.ruby-lang.org/pub/ruby/binaries/mswin64/$ruby.zip
-curl -fsSLO "$package" -O "$package.sha256"
+retry 180 curl -fsSLO "$package" -O "$package.sha256"
 sha256sum -c "$ruby.zip.sha256"
 unzip -q "$ruby.zip" -d "$drive"
 mv "$drive/$ruby" "$drive/ruby"
 # Ruby szuka tablicy plików w kodzie ucrtbase.dll Microsoftu, więc odpowiednik z Wine nie wystarcza.
 find "$msvc" -ipath '*redist*ucrt*' -name 'ucrtbase.dll'
 cp "$(find "$msvc" -ipath '*redist*ucrt*x64*' -name 'ucrtbase.dll' | sort | tail -1)" "$drive/ruby/bin/"
-curl -fsSLo "$RUNNER_TEMP/jom.zip" https://download.qt.io/official_releases/jom/jom.zip
+retry 180 curl -fsSLo "$RUNNER_TEMP/jom.zip" https://download.qt.io/official_releases/jom/jom.zip
 unzip -q "$RUNNER_TEMP/jom.zip" -d "$drive/jom"
 
 mkdir "$RUNNER_TEMP/bin"
