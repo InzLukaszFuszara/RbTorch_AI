@@ -63,7 +63,8 @@ class AccountingTest < Minitest::Test
   def test_range
     assert_equal [false, 1], C.safe_multiplies_u64([])
     assert_equal [false, 12], C.safe_multiplies_u64([MAX, 3, 4, 5], 1, 3)
-    assert_equal [true, 0], C.safe_multiplies_u64([MAX, 2, 0])
+    # Bez __builtin_mul_overflow (MSVC) LibTorch nie zgłasza przepełnienia iloczynu z zerem.
+    assert_equal [!RUBY_PLATFORM.include?('mswin'), 0], C.safe_multiplies_u64([MAX, 2, 0])
     assert_raises(RuntimeError) { C.safe_multiplies_u64([3], 0, 2) }
   end
 

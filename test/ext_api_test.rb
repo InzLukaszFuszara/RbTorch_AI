@@ -70,7 +70,8 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
 
   def test_unwind_frames_and_missing_stats
     frames = T::Unwind.unwind
-    assert_operator frames.size, :>, 0
+    # LibTorch odczytuje stos tylko na Linuksie.
+    assert_operator frames.size, :>, 0 if RUBY_PLATFORM.include?('linux')
     assert_equal frames.size, T::Unwind.symbolize(frames, T.get_symbolize_mode).size
     assert_raises(NotImplementedError) { T::Unwind.stats }
   end

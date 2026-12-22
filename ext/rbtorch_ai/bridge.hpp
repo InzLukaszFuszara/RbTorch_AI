@@ -38,6 +38,12 @@ VALUE checked(F call) {
     rb_raise(rb_eRuntimeError, "%s", message);
 }
 
+// Key of an ObjectSpace::WeakMap, which compares keys by identity. ULL2NUM would create a new Bignum
+// on Windows, where an address does not fit in a Fixnum. The value is never read as a number.
+inline VALUE address_key(const void* address) {
+    return (reinterpret_cast<VALUE>(address) << 1) | RUBY_FIXNUM_FLAG;
+}
+
 VALUE wrap_tensor(const at::Tensor& value);
 template<class F>
 VALUE wrap(F operation) {

@@ -226,7 +226,7 @@ const rb_data_type_t node_wrapper_type = {
     &Owned<Ref<ag::Node>>::type, nullptr, RUBY_TYPED_FREE_IMMEDIATELY};
 VALUE wrap_node(const NodePtr& node) {
     if (!node) return Qnil;
-    VALUE key = ULL2NUM(reinterpret_cast<uintptr_t>(node.get()));
+    VALUE key = address_key(node.get());
     VALUE found = rb_funcall(node_wrappers, rb_intern("[]"), 1, key);
     if (!NIL_P(found)) return found;
     VALUE klass = node_class_for(node.get());

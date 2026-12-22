@@ -12,10 +12,13 @@ LIMIT = Integer(ENV.fetch('TEST_TIMEOUT', '600'))
 LOADER = "gem 'minitest', '~> 5.20'; load ARGV.shift"
 
 def run(path)
-  Open3.popen2e({ 'OMP_NUM_THREADS' => '1' }, RbConfig.ruby, '-e', LOADER, path) do |input, output, process|
+  Open3.popen2e({ 'OMP_NUM_THREADS' => '1' }, RbConfig.ruby, '-e', LOADER, path, '--verbose') do |input, output, process|
     input.close
     reader = Thread.new { output.read }
-    next [process.value.success?, reader.value] if process.join(LIMIT)
+    if process.join(LIMIT)
+      status = process.value
+      next [status.success?, "#{reader.value}\n#{status.inspect}"]
+    end
 
     Process.kill(:KILL, process.pid)
     [false, "przekroczony limit #{LIMIT} s"]
@@ -44,6 +47,9 @@ puts "#{files.size - failed.size} z #{files.size} plików bez błędów"
 failed_count = failed.size
 until failed.empty?
   path, output = failed.pop
-  puts "\n===== #{File.basename(path)}", output.b.lines.last(80).join
+  # Raport awarii Ruby kończy się długą listą wczytanych plików, więc potrzebny jest też początek.
+  lines = output.b.lines
+  lines = lines.first(60) + ["...\n"] + lines.last(80) if lines.size > 140
+  puts "\n===== #{File.basename(path)}", lines.join
 end
 exit failed_count.zero?

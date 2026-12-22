@@ -124,7 +124,8 @@ step(
     await download.saveAs(saved);
     const parts = [];
     for (const section of await this.page.locator('.step').all()) parts.push(await this.copyCode(section));
-    assert.equal(await readFile(saved, 'utf8'), parts.join('\n'));
+    // Schowek Windows zamienia końce wierszy na CRLF.
+    assert.equal(await readFile(saved, 'utf8'), parts.join('\n').replaceAll('\r\n', '\n'));
     assert.match(download.suggestedFilename(), /^[a-z_]+\.rb$/);
   },
 );

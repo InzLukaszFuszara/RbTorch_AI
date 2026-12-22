@@ -7,6 +7,8 @@ module ReferenceMatch
   FLOAT = /-?\d+\.\d+(?:e[-+]?\d+)?/
 
   def self.same?(expected, actual, absolute: 1e-5)
+    # MSVC podaje nazwy typów z prefiksem struct lub class.
+    actual = actual.gsub(/\b(?:struct|class) /, '') if RUBY_PLATFORM.include?('mswin')
     return true if expected == actual
     return false unless expected.gsub(FLOAT, '?') == actual.gsub(FLOAT, '?')
 
