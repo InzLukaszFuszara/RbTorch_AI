@@ -1,0 +1,89 @@
+id: tensors-and-ruby
+level: basic
+title: { pl: Między tensorem a Ruby, en: Between tensors and Ruby }
+summary:
+  pl: Zamień tensor na tablicę Ruby i z powrotem, bez niepotrzebnych pętli.
+  en: Turn a tensor into a Ruby array and back, without needless loops.
+steps:
+  - title: { pl: Jedna wartość, en: A single value }
+    text:
+      pl: |
+        `item` działa tylko dla tensora z jednym elementem i zwraca `Integer`, `Float`, `true` albo `false`. Typ
+        `:float32` przechowuje około siedmiu cyfr znaczących, dlatego 0,1 wraca z drobną różnicą. Do wyświetlania
+        zaokrąglij wynik.
+      en: |
+        `item` works only for a tensor with one element and returns `Integer`, `Float`, `true` or `false`. The `:float32`
+        type holds about seven significant digits, so 0.1 comes back slightly different. Round the result for display.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      value = Torch.tensor([0.1])
+      p value.item
+      p value.item.round(3)
+    output: |
+      0.10000000149011612
+      0.1
+  - title: { pl: Tablica Ruby, en: A Ruby array }
+    text:
+      pl: |
+        `unbind` daje tablicę tensorów, a `item` zamienia każdy z nich na liczbę. Dla macierzy zrób to najpierw po
+        wierszach, potem po elementach.
+      en: |
+        `unbind` gives an array of tensors, and `item` turns each of them into a number. For a matrix do it first by rows,
+        then by elements.
+    code: |
+      x = Torch.tensor([[1, 2], [3, 4]])
+      p x.unbind.map { |row| row.unbind.map(&:item) }
+    output: |
+      [[1, 2], [3, 4]]
+  - title: { pl: Dane z Ruby, en: Data from Ruby }
+    text:
+      pl: |
+        Zwykłe metody Ruby przygotują dane do tensora. Wszystkie wiersze muszą mieć tę samą długość.
+      en: |
+        Ordinary Ruby methods prepare data for a tensor. All rows must have the same length.
+    code: |
+      text = "5.1,3.5\n4.9,3.0\n6.2,2.9"
+      rows = text.lines.map { |line| line.split(',').map(&:to_f) }
+      data = Torch.tensor(rows)
+      p data.sizes
+      puts data
+    output: |
+      [3, 2]
+       5.1000  3.5000
+       4.9000  3.0000
+       6.2000  2.9000
+      [ CPUFloatType{3,2} ]
+  - title: { pl: Licz w tensorach, en: Compute in tensors }
+    text:
+      pl: |
+        Konwersja element po elemencie jest wolna. Trzymaj dane w tensorze jak najdłużej i zamieniaj na Ruby dopiero
+        wynik. Obie wersje poniżej dają to samo, ale druga wykonuje jedno wywołanie zamiast tysiąca.
+      en: |
+        Converting element by element is slow. Keep data in tensors as long as possible and convert only the result to
+        Ruby. Both versions below give the same answer, but the second makes one call instead of a thousand.
+    code: |
+      numbers = Torch.arange(1000)
+      slow = numbers.unbind.sum(&:item)
+      fast = numbers.sum.item
+      p slow == fast
+      p fast
+    output: |
+      true
+      499500
+exercise:
+  text:
+    pl: Zamień tensor `data` na tablicę hashy z kluczami `:length` i `:width`. Zaokrąglij wartości do jednego miejsca.
+    en: Turn the `data` tensor into an array of hashes with the keys `:length` and `:width`. Round values to one decimal.
+  code: |
+    records = data.unbind.map do |row|
+      length, width = row.unbind.map { |cell| cell.item.round(1) }
+      { length: length, width: width }
+    end
+    puts records.map { |record| "#{record[:length]} x #{record[:width]}" }
+  output: |
+    5.1 x 3.5
+    4.9 x 3.0
+    6.2 x 2.9

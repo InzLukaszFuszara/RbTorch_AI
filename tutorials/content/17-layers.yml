@@ -1,0 +1,99 @@
+id: layers
+level: basic
+title: { pl: Warstwy i sieć, en: Layers and a network }
+summary:
+  pl: Zbuduj sieć z kilku warstw i zajrzyj do jej parametrów.
+  en: Build a network from several layers and look at its parameters.
+steps:
+  - title: { pl: Funkcja aktywacji, en: The activation function }
+    text:
+      pl: |
+        Kilka warstw liniowych jedna po drugiej to wciąż jedna funkcja liniowa. Dopiero nieliniowa aktywacja między nimi
+        pozwala modelować krzywe. Najprostsza to ReLU: zamienia liczby ujemne na zero.
+      en: |
+        Several linear layers in a row are still one linear function. Only a non-linear activation between them lets the
+        network model curves. The simplest one is ReLU: it turns negative numbers into zero.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      x = Torch.tensor([-2.0, 0.0, 3.0])
+      puts NN::ReLUImpl.new.forward(x)
+      puts Torch.sigmoid(x)
+    output: |2
+       0
+       0
+       3
+      [ CPUFloatType{3} ]
+       0.1192
+       0.5000
+       0.9526
+      [ CPUFloatType{3} ]
+  - title: { pl: Połącz warstwy, en: Connect the layers }
+    text:
+      pl: |
+        `Sequential` przekazuje wynik każdej warstwy do następnej. Liczba wyjść warstwy musi być równa liczbie wejść
+        kolejnej: tu 4 → 8 → 3.
+      en: |
+        `Sequential` passes the result of each layer to the next one. The number of outputs of a layer must equal the
+        number of inputs of the following one: here 4 → 8 → 3.
+    code: |
+      model = NN::Sequential.new(
+        NN::LinearImpl.new(4, 8),
+        NN::ReLUImpl.new,
+        NN::LinearImpl.new(8, 3)
+      )
+      batch = Torch.zeros([10, 4])
+      p model.forward(batch).sizes
+    output: |
+      [10, 3]
+  - title: { pl: Policz parametry, en: Count the parameters }
+    text:
+      pl: |
+        Parametry to liczby, które zmienia uczenie. Nazwa zaczyna się od numeru warstwy. Pierwsza warstwa ma 8 · 4 wag
+        i 8 przesunięć, a ostatnia 3 · 8 wag i 3 przesunięcia, razem 67.
+      en: |
+        Parameters are the numbers that training changes. Each name starts with the layer number. The first layer has 8 · 4
+        weights and 8 biases, the last one 3 · 8 weights and 3 biases, 67 in total.
+    code: |
+      model.named_parameters.each { |name, tensor| puts "#{name}: #{tensor.sizes}" }
+      p model.parameters.sum(&:numel)
+    output: |
+      0.weight: [8, 4]
+      0.bias: [8]
+      2.weight: [3, 8]
+      2.bias: [3]
+      67
+  - title: { pl: Ustaw wagi ręcznie, en: Set the weights by hand }
+    text:
+      pl: |
+        Wagi startują od wartości losowych. Moduł `Init` zapisuje w nich wybrane wartości, co przydaje się w testach, bo wynik
+        można wtedy policzyć na kartce: 1 + 2 + 3 + 0,5 = 6,5.
+      en: |
+        Weights start from random values. The `Init` module writes chosen values into them. That is handy in tests, because
+        you can then work out the result on paper: 1 + 2 + 3 + 0.5 = 6.5.
+    code: |
+      layer = NN::LinearImpl.new(3, 1)
+      weight, bias = layer.parameters
+      NN::Init.ones_(weight)
+      NN::Init.constant_(bias, 0.5)
+      p layer.forward(Torch.tensor([[1.0, 2.0, 3.0]])).item
+    output: |
+      6.5
+exercise:
+  text:
+    pl: Zbuduj sieć 2 → 16 → 16 → 1 z ReLU między warstwami i policz jej parametry.
+    en: Build a 2 → 16 → 16 → 1 network with ReLU between the layers and count its parameters.
+  code: |
+    deep = NN::Sequential.new(
+      NN::LinearImpl.new(2, 16),
+      NN::ReLUImpl.new,
+      NN::LinearImpl.new(16, 16),
+      NN::ReLUImpl.new,
+      NN::LinearImpl.new(16, 1)
+    )
+    p deep.parameters.sum(&:numel)
+  output: |
+    337

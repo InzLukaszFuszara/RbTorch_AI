@@ -1,0 +1,140 @@
+id: custom-operator
+level: expert
+title: { pl: Własny operator w LibTorch, en: A custom operator in LibTorch }
+summary:
+  pl: Zarejestruj operator napisany w Ruby i wywołaj go przez dyspozytor.
+  en: Register an operator written in Ruby and call it through the dispatcher.
+steps:
+  - title: { pl: Schemat i implementacja, en: Schema and implementation }
+    text:
+      pl: |
+        Każdy operator LibTorch ma nazwę, schemat argumentów i jądra dla różnych urządzeń. Dyspozytor wybiera właściwe jądro.
+        `Library.new(:def, 'demo')` tworzy przestrzeń nazw, a `def` dodaje do niej operator, którego jądrem jest blok Ruby.
+
+        Zachowaj obiekt biblioteki. Gdy go zamkniesz, operatory znikną.
+      en: |
+        Every LibTorch operator has a name, an argument schema and kernels for different devices. The dispatcher picks the right
+        kernel. `Library.new(:def, 'demo')` creates a namespace, and `def` adds an operator whose kernel is a Ruby block.
+
+        Keep the library object. When you close it, its operators disappear.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      library = Torch::Library.new(:def, 'demo')
+      library.def('scale(Tensor input, float factor=2.0) -> Tensor') { |input, factor| input * factor }
+
+      def call(name, *arguments)
+        result = Torch::Stable.call_dispatcher("demo::#{name}", '', arguments)
+        result.is_a?(Array) ? result.map(&:get) : result.get
+      end
+
+      x = Torch.tensor([1.0, 2.0])
+      puts call('scale', x)
+      puts call('scale', x, 10.0)
+    output: |2
+       2
+       4
+      [ CPUFloatType{2} ]
+       10
+       20
+      [ CPUFloatType{2} ]
+  - title: { pl: Zapytaj o schemat, en: Ask for the schema }
+    text:
+      pl: |
+        Dyspozytor zna Twój operator tak samo jak wbudowane. Możesz odczytać jego schemat, a wywołanie ze złym typem argumentu
+        kończy się wyjątkiem, zanim jądro ruszy.
+      en: |
+        The dispatcher knows your operator just like the built-in ones. You can read its schema, and a call with an argument of
+        the wrong type ends with an exception before the kernel starts.
+    code: |
+      dispatcher = Torch::C10::Dispatcher.singleton
+      puts dispatcher.find_schema_or_throw('demo::scale', '').schema
+      puts dispatcher.find_schema_or_throw('aten::relu', '').schema
+
+      begin
+        call('scale', 'text')
+      rescue StandardError => e
+        puts e.class
+      end
+    output: |
+      demo::scale(Tensor input, float factor=2.) -> Tensor
+      aten::relu(Tensor self) -> Tensor
+      TypeError
+  - title: { pl: Kilka wyników, en: Several results }
+    text:
+      pl: |
+        Schemat może zwracać krotkę. Blok oddaje wtedy tablicę tensorów w tej samej kolejności.
+      en: |
+        A schema can return a tuple. The block then returns an array of tensors in the same order.
+    code: |
+      library.def('center(Tensor input) -> (Tensor, Tensor)') do |input|
+        mean = input.mean
+        [input - mean, mean]
+      end
+
+      centered, mean = call('center', x)
+      puts centered
+      p mean.item
+    output: |
+      -0.5000
+       0.5000
+      [ CPUFloatType{2} ]
+      1.5
+  - title: { pl: Gradient operatora, en: The gradient of the operator }
+    text:
+      pl: |
+        Jądro `scale` składa się z działań, które mają pochodne, więc gradient działa bez dodatkowej pracy. Jądro w Ruby wymaga
+        blokady GVL, dlatego nadaje się do prototypu, a nie do obliczeń wielowątkowych.
+      en: |
+        The `scale` kernel consists of operations that have derivatives, so the gradient works without extra effort. A kernel in
+        Ruby needs the GVL lock, so it suits a prototype rather than multi-threaded computation.
+    code: |
+      w = Torch.tensor([1.0, 2.0], requires_grad: true)
+      call('scale', w, 3.0).sum.backward
+      puts w.grad
+    output: |2
+       3
+       3
+      [ CPUFloatType{2} ]
+  - title: { pl: Osobna implementacja dla urządzenia, en: A separate implementation for a device }
+    text:
+      pl: |
+        Schemat i jądro można rozdzielić. Druga biblioteka, otwarta z rodzajem `:impl` i kluczem `:CPU`, dodaje jądro tylko dla
+        procesora. Wywołanie operatora bez jądra zgłasza błąd.
+      en: |
+        The schema and the kernel can be separated. A second library, opened with the kind `:impl` and the key `:CPU`, adds a
+        kernel for the processor only. Calling an operator without a kernel raises an error.
+    code: |
+      library.def('negate(Tensor input) -> Tensor')
+      begin
+        call('negate', x)
+      rescue RuntimeError
+        puts 'no kernel'
+      end
+
+      cpu = Torch::Library.new(:impl, 'demo', :CPU)
+      cpu.impl('negate') { |input| input.neg }
+      puts call('negate', x)
+    output: |
+      no kernel
+      -1
+      -2
+      [ CPUFloatType{2} ]
+exercise:
+  text:
+    pl: |
+      Dodaj operator `clip(Tensor input, float low, float high) -> Tensor`, który przycina wartości do przedziału.
+      Wywołaj go dla tensora `[-5, 0.5, 5]` z granicami −1 i 1.
+    en: |
+      Add an operator `clip(Tensor input, float low, float high) -> Tensor` that clips values to a range. Call it for the
+      tensor `[-5, 0.5, 5]` with the limits −1 and 1.
+  code: |
+    library.def('clip(Tensor input, float low, float high) -> Tensor') { |input, low, high| input.clamp(low, high) }
+    puts call('clip', Torch.tensor([-5.0, 0.5, 5.0]), -1.0, 1.0)
+  output: |
+    -1.0000
+     0.5000
+     1.0000
+    [ CPUFloatType{3} ]

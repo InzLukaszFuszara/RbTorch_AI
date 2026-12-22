@@ -1,0 +1,149 @@
+id: custom-model
+level: intermediate
+title: { pl: Własny model w klasie Ruby, en: A custom model in a Ruby class }
+summary:
+  pl: Zbuduj blok rezydualny, którego nie da się zapisać jako zwykłego ciągu warstw.
+  en: Build a residual block that cannot be written as a plain sequence of layers.
+steps:
+  - title: { pl: Drzewo modułów, en: The module tree }
+    text:
+      pl: |
+        `Sequential` wystarcza, gdy dane płyną prosto przez warstwy. Do innych układów utwórz zwykłą klasę Ruby, która trzyma
+        obiekt `Module`. Zarejestruj w nim warstwy przez `register_module`, a on zbierze ich parametry i zapisze je do pliku.
+
+        Nie dziedzicz po `Module`: klasy modułów są natywne i nie obsługują podklas Ruby.
+      en: |
+        `Sequential` is enough when data flows straight through the layers. For other layouts create a plain Ruby class that
+        holds a `Module` object. Register layers in it with `register_module`, and it will collect their parameters and save
+        them to a file.
+
+        Do not inherit from `Module`: the module classes are native and do not support Ruby subclasses.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      class ResidualBlock
+        attr_reader :net
+
+        def initialize(width)
+          @net = NN::Module.new('residual')
+          @first = @net.register_module('first', NN::LinearImpl.new(width, width))
+          @second = @net.register_module('second', NN::LinearImpl.new(width, width))
+        end
+
+        def forward(input)
+          input + @second.forward(@first.forward(input).relu)
+        end
+      end
+
+      block = ResidualBlock.new(4)
+      p block.net.named_parameters.keys
+      p block.forward(Torch.ones([2, 4])).sizes
+    output: |
+      ["first.weight", "first.bias", "second.weight", "second.bias"]
+      [2, 4]
+  - title: { pl: Po co skrót, en: Why the shortcut }
+    text:
+      pl: |
+        Blok dodaje swoje wejście do wyniku. Gdy jego ostatnia warstwa ma zerowe wagi, nie zmienia danych. Dzięki temu
+        głęboka sieć zaczyna od prostej funkcji i łatwiej się uczy, a gradient dociera do pierwszych warstw.
+      en: |
+        The block adds its input to the result. When its last layer has zero weights, it leaves the data unchanged. A deep
+        network therefore starts from a simple function and is easier to train, and the gradient reaches the first layers.
+    code: |
+      block.net.children.last.parameters.each { |parameter| NN::Init.zeros_(parameter) }
+      x = Torch.tensor([[1.0, 2.0, 3.0, 4.0]])
+      p Torch.equal(block.forward(x), x)
+    output: |
+      true
+  - title: { pl: Model z bloków, en: A model made of blocks }
+    text:
+      pl: |
+        Większy model rejestruje moduły bloków tak samo jak warstwy. Metoda `forward` to zwykły kod Ruby, więc możesz używać
+        w niej pętli i warunków.
+      en: |
+        A larger model registers the modules of the blocks just like layers. The `forward` method is ordinary Ruby code, so
+        you can use loops and conditions in it.
+    code: |
+      class ResidualNet
+        attr_reader :net
+
+        def initialize(inputs, width, outputs, depth:)
+          @net = NN::Module.new('residual_net')
+          @entry = @net.register_module('entry', NN::LinearImpl.new(inputs, width))
+          @blocks = Array.new(depth) { ResidualBlock.new(width) }
+          @blocks.each_with_index { |block, index| @net.register_module("block#{index}", block.net) }
+          @exit = @net.register_module('exit', NN::LinearImpl.new(width, outputs))
+        end
+
+        def forward(input)
+          hidden = @blocks.reduce(@entry.forward(input)) { |value, block| block.forward(value) }
+          @exit.forward(hidden)
+        end
+      end
+
+      Torch.manual_seed(1)
+      model = ResidualNet.new(1, 16, 1, depth: 3)
+      p model.net.parameters.sum(&:numel)
+    output: |
+      1681
+  - title: { pl: Uczenie i zapis, en: Training and saving }
+    text:
+      pl: |
+        Optymalizator dostaje parametry z `net`. Uczymy model funkcji sinus, a potem przenosimy wagi do nowego obiektu
+        tej samej klasy.
+      en: |
+        The optimizer gets the parameters from `net`. We teach the model the sine function and then transfer the weights to a
+        new object of the same class.
+    code: |
+      inputs = Torch.linspace(-3, 3, 100).unsqueeze(1)
+      targets = inputs.sin
+      optimizer = Torch::Optim::Adam.new(model.net.parameters, lr: 0.01)
+      300.times do
+        optimizer.zero_grad
+        NN::Functional.mse_loss(model.forward(inputs), targets).backward
+        optimizer.step
+      end
+      p NN::Functional.mse_loss(model.forward(inputs), targets).item < 0.01
+
+      model.net.save('residual.pt')
+      copy = ResidualNet.new(1, 16, 1, depth: 3)
+      copy.net.load('residual.pt')
+      p Torch.equal(copy.forward(inputs), model.forward(inputs))
+    output: |
+      true
+      true
+exercise:
+  text:
+    pl: |
+      Napisz klasę `ScaledLinear`: warstwa liniowa 2 → 2, której wynik jest mnożony przez uczony parametr `scale`.
+      Zarejestruj go metodą `register_parameter`, która przyjmuje nazwę i tensor. Wypisz nazwy parametrów.
+    en: |
+      Write a `ScaledLinear` class: a 2 → 2 linear layer whose result is multiplied by a learned parameter `scale`.
+      Register it with `register_parameter`, which takes a name and a tensor. Print the parameter names.
+  code: |
+    class ScaledLinear
+      attr_reader :net
+
+      def initialize
+        @net = NN::Module.new('scaled')
+        @linear = @net.register_module('linear', NN::LinearImpl.new(2, 2))
+        @net.register_parameter('scale', Torch.ones([1]))
+      end
+
+      def forward(input)
+        @linear.forward(input) * @net.named_parameters(false)['scale']
+      end
+    end
+
+    scaled = ScaledLinear.new
+    scaled.forward(Torch.ones([1, 2])).sum.backward
+    puts scaled.net.named_parameters.keys.sort
+    p scaled.net.parameters.none? { |parameter| parameter.grad.nil? }
+  output: |
+    linear.bias
+    linear.weight
+    scale
+    true

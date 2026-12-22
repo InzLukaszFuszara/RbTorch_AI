@@ -1,0 +1,152 @@
+id: second-order
+level: expert
+title: { pl: Optymalizacja drugiego rzędu, en: Second-order optimization }
+summary:
+  pl: "Policz hesjan, napisz metodę Newtona i porównaj ją z LBFGS oraz zwykłym spadkiem gradientu."
+  en: "Compute a Hessian, write Newton's method and compare it with LBFGS and plain gradient descent."
+steps:
+  - title: { pl: Trudna dolina, en: A difficult valley }
+    text:
+      pl: |
+        Funkcja Rosenbrocka ma minimum w punkcie (1, 1), na dnie wąskiej, zakrzywionej doliny. Spadek gradientu szybko trafia na
+        dno, a potem ledwo się porusza. Po 1000 kroków wciąż nie jest u celu.
+      en: |
+        The Rosenbrock function has its minimum at (1, 1), at the bottom of a narrow curved valley. Gradient descent reaches the
+        bottom quickly and then barely moves. After 1000 steps it is still not there.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      def rosenbrock(point)
+        x, y = point.unbind
+        (1 - x).pow(2) + ((y - x.pow(2)).pow(2) * 100)
+      end
+
+      def start
+        Torch.tensor([-1.0, 1.5], dtype: :float64, requires_grad: true)
+      end
+
+      def distance(point)
+        (point.detach - 1).norm.item
+      end
+
+      point = start
+      optimizer = Torch::Optim::SGD.new([point], lr: 0.001)
+      1000.times do
+        optimizer.zero_grad
+        rosenbrock(point).backward
+        optimizer.step
+      end
+      p distance(point) > 0.1
+    output: |
+      true
+  - title: { pl: Hesjan, en: The Hessian }
+    text:
+      pl: |
+        Hesjan to macierz drugich pochodnych: opisuje krzywiznę funkcji. Liczymy gradient z `create_graph: true`, a potem gradient
+        każdego jego elementu. W minimum wynik znamy ze wzoru: 802, −400 i 200.
+      en: |
+        The Hessian is the matrix of second derivatives: it describes the curvature of the function. We compute the gradient with
+        `create_graph: true` and then the gradient of each of its elements. At the minimum we know the result from the formula:
+        802, −400 and 200.
+    code: |
+      def gradient_and_hessian(point)
+        gradient, = Torch::Autograd.grad([rosenbrock(point)], [point], create_graph: true)
+        rows = gradient.unbind.map do |element|
+          Torch::Autograd.grad([element], [point], retain_graph: true).first
+        end
+        [gradient.detach, Torch.stack(rows)]
+      end
+
+      minimum = Torch.tensor([1.0, 1.0], dtype: :float64, requires_grad: true)
+      gradient, hessian = gradient_and_hessian(minimum)
+      p gradient.abs.max.item
+      puts hessian
+    output: |
+      0.0
+       802 -400
+      -400  200
+      [ CPUDoubleType{2,2} ]
+  - title: { pl: Metoda Newtona, en: Newton's method }
+    text:
+      pl: |
+        Metoda Newtona przybliża funkcję parabolą i skacze do jej minimum: krok to rozwiązanie układu H · krok = gradient.
+        Wystarcza kilka kroków zamiast tysięcy. `linalg_solve` rozwiązuje układ bez odwracania macierzy.
+      en: |
+        Newton's method approximates the function with a parabola and jumps to its minimum: the step is the solution of
+        H · step = gradient. A few steps are enough instead of thousands. `linalg_solve` solves the system without inverting the
+        matrix.
+    code: |
+      point = start
+      steps = 0
+      until distance(point) < 1e-6 || steps == 50
+        gradient, hessian = gradient_and_hessian(point)
+        Torch::NoGradGuard.new { point.sub_(Torch.linalg_solve(hessian, gradient)) }
+        steps += 1
+      end
+      p steps < 10
+      p distance(point) < 1e-6
+    output: |
+      true
+      true
+  - title: { pl: LBFGS, en: LBFGS }
+    text:
+      pl: |
+        Hesjan sieci z milionem parametrów miałby bilion liczb. LBFGS odtwarza krzywiznę z kilku ostatnich gradientów. Sam sprawdza
+        funkcję w wielu punktach, dlatego `step` dostaje blok, który zeruje gradienty, liczy stratę i ją zwraca.
+      en: |
+        The Hessian of a network with a million parameters would have a trillion numbers. LBFGS reconstructs the curvature from the
+        last few gradients. It evaluates the function at many points by itself, so `step` takes a block that resets the gradients,
+        computes the loss and returns it.
+    code: |
+      point = start
+      lbfgs = Torch::Optim::LBFGS.new([point], lr: 1.0, max_iter: 100, line_search_fn: 'strong_wolfe')
+      evaluations = 0
+      lbfgs.step do
+        lbfgs.zero_grad
+        evaluations += 1
+        loss = rosenbrock(point)
+        loss.backward
+        loss
+      end
+      p distance(point) < 1e-3
+      p evaluations < 100
+    output: |
+      true
+      true
+  - title: { pl: Kiedy czego używać, en: When to use what }
+    text:
+      pl: |
+        Metoda Newtona nadaje się do kilku parametrów, LBFGS do średnich zadań liczonych na całych danych, a Adam i SGD do sieci
+        uczonych na partiach, bo szum partii psuje oszacowanie krzywizny. Krzywizna mówi też, dlaczego spadek gradientu jest wolny:
+        stosunek największej do najmniejszej wartości własnej hesjanu to tutaj około 2500.
+      en: |
+        Newton's method suits a few parameters, LBFGS medium problems computed on all data, and Adam and SGD networks trained on
+        batches, because batch noise spoils the curvature estimate. Curvature also explains why gradient descent is slow: the ratio
+        of the largest to the smallest eigenvalue of the Hessian is about 2500 here.
+    code: |
+      _, hessian = gradient_and_hessian(minimum)
+      smallest, largest = Torch.linalg_eigvalsh(hessian).unbind.map(&:item)
+      p (largest / smallest).round(-2)
+    output: |
+      2500
+exercise:
+  text:
+    pl: |
+      Dla funkcji kwadratowej metoda Newtona trafia w minimum jednym krokiem. Sprawdź to dla (x − 3)² + 10(y + 2)² ze startem
+      w (0, 0).
+    en: |
+      For a quadratic function Newton's method hits the minimum in one step. Check this for (x − 3)² + 10(y + 2)² starting at
+      (0, 0).
+  code: |
+    q = Torch.zeros([2], dtype: :float64).requires_grad_
+    x, y = q.unbind
+    value = (x - 3).pow(2) + ((y + 2).pow(2) * 10)
+    slope, = Torch::Autograd.grad([value], [q], create_graph: true)
+    curvature = Torch.stack(slope.unbind.map { |item| Torch::Autograd.grad([item], [q], retain_graph: true).first })
+    puts q.detach - Torch.linalg_solve(curvature, slope.detach)
+  output: |2
+     3
+    -2
+    [ CPUDoubleType{2} ]

@@ -1,0 +1,88 @@
+id: matrix-multiplication
+level: basic
+title: { pl: Mnożenie macierzy, en: Matrix multiplication }
+summary:
+  pl: Policz iloczyn skalarny, przekształcenie wektora i iloczyn macierzy.
+  en: Compute a dot product, a vector transformation and a matrix product.
+steps:
+  - title: { pl: Iloczyn skalarny, en: The dot product }
+    text:
+      pl: |
+        `dot` mnoży odpowiadające sobie elementy dwóch wektorów i sumuje wyniki. Tu liczymy wartość koszyka z cen i liczby
+        sztuk.
+      en: |
+        `dot` multiplies matching elements of two vectors and sums the results. Here it computes the value of a basket
+        from prices and quantities.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      prices = Torch.tensor([3.0, 5.0, 10.0])
+      amounts = Torch.tensor([2.0, 1.0, 4.0])
+      p prices.dot(amounts).item
+    output: |
+      51.0
+  - title: { pl: Wiele koszyków naraz, en: Many baskets at once }
+    text:
+      pl: |
+        `matmul` liczy iloczyn skalarny dla każdego wiersza macierzy. Liczba kolumn macierzy musi być równa długości
+        wektora.
+      en: |
+        `matmul` computes the dot product for each row of a matrix. The number of matrix columns must equal the length of
+        the vector.
+    code: |
+      baskets = Torch.tensor([[2.0, 1.0, 4.0], [0.0, 2.0, 1.0]])
+      puts baskets.matmul(prices)
+    output: |2
+       51
+       20
+      [ CPUFloatType{2} ]
+  - title: { pl: Macierz razy macierz, en: A matrix times a matrix }
+    text:
+      pl: |
+        Macierz n × k pomnożona przez k × m daje n × m. Dwie kolumny cen to dwa sklepy, więc wynik podaje koszt każdego
+        koszyka w każdym sklepie. Tak samo działa warstwa sieci neuronowej: mnoży dane przez macierz wag.
+      en: |
+        An n × k matrix multiplied by a k × m one gives n × m. The two price columns are two shops, so the result gives the
+        cost of each basket in each shop. A neural network layer works the same way: it multiplies data by a weight matrix.
+    code: |
+      shops = Torch.tensor([[3.0, 2.0], [5.0, 6.0], [10.0, 9.0]])
+      costs = baskets.matmul(shops)
+      p costs.sizes
+      puts costs
+    output: |
+      [2, 2]
+       51  46
+       20  21
+      [ CPUFloatType{2,2} ]
+  - title: { pl: Niezgodne rozmiary, en: Mismatched sizes }
+    text:
+      pl: |
+        To najczęstszy błąd przy budowie sieci. Komunikat podaje oba kształty: ich środkowe liczby muszą być równe.
+        `2x3` razy `2x3` nie pasuje, ale po transpozycji `2x3` razy `3x2` już tak.
+      en: |
+        This is the most common error when building networks. The message gives both shapes: the inner numbers must be
+        equal. `2x3` times `2x3` does not fit, but after a transpose `2x3` times `3x2` does.
+    code: |
+      begin
+        baskets.matmul(baskets)
+      rescue RuntimeError => e
+        puts e.message.lines.first
+      end
+      puts baskets.matmul(baskets.t)
+    output: |
+      mm: mat1 and mat2 shapes cannot be multiplied (2x3 and 2x3)
+       21   6
+        6   5
+      [ CPUFloatType{2,2} ]
+exercise:
+  text:
+    pl: Dla każdego koszyka podaj numer tańszego sklepu. Użyj macierzy `costs` i metody `argmin`.
+    en: For each basket give the number of the cheaper shop. Use the `costs` matrix and the `argmin` method.
+  code: |
+    puts costs.argmin(1)
+  output: |2
+     1
+     0
+    [ CPULongType{2} ]

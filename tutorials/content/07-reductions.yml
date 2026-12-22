@@ -1,0 +1,92 @@
+id: reductions
+level: basic
+title: { pl: "Sumy, średnie i maksima", en: "Sums, means and maxima" }
+summary:
+  pl: Podsumuj cały tensor albo wybrany wymiar.
+  en: Summarize a whole tensor or a chosen dimension.
+steps:
+  - title: { pl: Podsumowanie całości, en: Summarizing everything }
+    text:
+      pl: |
+        Bez argumentów metody `sum`, `mean`, `max` i `min` biorą pod uwagę wszystkie elementy. Wiersze tej tabeli to
+        uczniowie, a kolumny to wyniki trzech sprawdzianów.
+      en: |
+        Without arguments, `sum`, `mean`, `max` and `min` take all elements into account. The rows of this table are
+        students and the columns are scores of three tests.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      scores = Torch.tensor([[60.0, 75.0, 90.0], [80.0, 70.0, 30.0]])
+      p scores.sum.item
+      p scores.mean.item
+      p scores.max.item
+    output: |
+      405.0
+      67.5
+      90.0
+  - title: { pl: Wybrany wymiar, en: A chosen dimension }
+    text:
+      pl: |
+        Podany w tablicy wymiar znika z wyniku. `mean([1])` uśrednia po kolumnach, więc zostaje jedna średnia na ucznia.
+        `mean([0])` uśrednia po wierszach i daje średnią każdego sprawdzianu.
+      en: |
+        The dimension given in the array disappears from the result. `mean([1])` averages over columns, which leaves one
+        mean per student. `mean([0])` averages over rows and gives the mean of each test.
+    code: |
+      puts scores.mean([1])
+      puts scores.mean([0])
+    output: |2
+       75
+       60
+      [ CPUFloatType{2} ]
+       70.0000
+       72.5000
+       60.0000
+      [ CPUFloatType{3} ]
+  - title: { pl: Zachowaj wymiar, en: Keep the dimension }
+    text:
+      pl: |
+        Z `keepdim: true` wymiar zostaje z rozmiarem 1. Dzięki temu wynik pasuje do pierwotnej tabeli i można
+        odjąć od każdego wiersza jego średnią.
+      en: |
+        With `keepdim: true` the dimension stays with size 1. The result then fits the original table, so you can subtract
+        its mean from every row.
+    code: |
+      puts scores - scores.mean([1], keepdim: true)
+    output: |
+      -15   0  15
+       20  10 -30
+      [ CPUFloatType{2,3} ]
+  - title: { pl: Gdzie jest maksimum, en: Where the maximum is }
+    text:
+      pl: |
+        `max` z numerem wymiaru zwraca dwa tensory: wartości i ich pozycje. Samą pozycję daje `argmax`. W klasyfikacji to
+        numer klasy, którą wybrał model.
+      en: |
+        `max` with a dimension number returns two tensors: values and their positions. `argmax` gives the position alone.
+        In classification it is the number of the class the model has chosen.
+    code: |
+      values, positions = scores.max(1)
+      puts values
+      puts positions
+      puts scores.argmax(1)
+    output: |2
+       90
+       80
+      [ CPUFloatType{2} ]
+       2
+       0
+      [ CPULongType{2} ]
+       2
+       0
+      [ CPULongType{2} ]
+exercise:
+  text:
+    pl: Znajdź numer sprawdzianu, który wypadł najgorzej, czyli ma najniższą średnią.
+    en: Find the number of the test that went worst, that is, the one with the lowest mean.
+  code: |
+    p scores.mean([0]).argmin.item
+  output: |
+    2

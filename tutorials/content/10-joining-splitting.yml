@@ -1,0 +1,86 @@
+id: joining-splitting
+level: basic
+title: { pl: Łączenie i dzielenie, en: Joining and splitting }
+summary:
+  pl: Złóż kilka tensorów w jeden i podziel duży na części.
+  en: Combine several tensors into one and split a large one into parts.
+steps:
+  - title: { pl: Sklejanie, en: Concatenation }
+    text:
+      pl: |
+        `cat` skleja tensory wzdłuż istniejącego wymiaru: 0 dokłada wiersze, 1 dokłada kolumny. Pozostałe wymiary muszą
+        być równe.
+      en: |
+        `cat` joins tensors along an existing dimension: 0 adds rows and 1 adds columns. The other dimensions must be equal.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      a = Torch.tensor([[1, 2], [3, 4]])
+      b = Torch.tensor([[5, 6], [7, 8]])
+      puts Torch.cat([a, b], 0)
+      puts Torch.cat([a, b], 1)
+    output: |2
+       1  2
+       3  4
+       5  6
+       7  8
+      [ CPULongType{4,2} ]
+       1  2  5  6
+       3  4  7  8
+      [ CPULongType{2,4} ]
+  - title: { pl: Układanie w stos, en: Stacking }
+    text:
+      pl: |
+        `stack` tworzy nowy wymiar. Tak z osobnych przykładów powstaje partia danych.
+      en: |
+        `stack` creates a new dimension. This is how separate examples become a batch of data.
+    code: |
+      examples = [Torch.tensor([1.0, 2.0]), Torch.tensor([3.0, 4.0]), Torch.tensor([5.0, 6.0])]
+      batch = Torch.stack(examples)
+      p batch.sizes
+      puts batch
+    output: |
+      [3, 2]
+       1  2
+       3  4
+       5  6
+      [ CPUFloatType{3,2} ]
+  - title: { pl: Dzielenie, en: Splitting }
+    text:
+      pl: |
+        `split` dzieli na części o podanej długości, a ostatnia może być krótsza. Wynik to zwykła tablica Ruby, więc działają
+        na niej `map`, `each` i inne metody.
+      en: |
+        `split` cuts a tensor into parts of the given length, and the last one can be shorter. The result is a plain Ruby
+        array, so `map`, `each` and other methods work on it.
+    code: |
+      parts = Torch.arange(10).split(4)
+      p parts.map(&:numel)
+      puts parts.last
+    output: |
+      [4, 4, 2]
+       8
+       9
+      [ CPULongType{2} ]
+  - title: { pl: Rozkładanie na wiersze, en: Unpacking rows }
+    text:
+      pl: "`unbind` rozkłada tensor na tablicę wierszy. To odwrotność `stack`."
+      en: "`unbind` unpacks a tensor into an array of rows. It is the opposite of `stack`."
+    code: |
+      batch.unbind.each { |row| p row.sum.item }
+    output: |
+      3.0
+      7.0
+      11.0
+exercise:
+  text:
+    pl: Podziel `Torch.arange(6)` na dwie równe części i ułóż je w stos jako dwa wiersze.
+    en: Split `Torch.arange(6)` into two equal parts and stack them as two rows.
+  code: |
+    puts Torch.stack(Torch.arange(6).split(3))
+  output: |2
+     0  1  2
+     3  4  5
+    [ CPULongType{2,3} ]

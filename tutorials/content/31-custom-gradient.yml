@@ -1,0 +1,169 @@
+id: custom-gradient
+level: expert
+title: { pl: Własna funkcja różniczkowalna, en: A custom differentiable function }
+summary:
+  pl: "Zdefiniuj pochodną ręcznie, sprawdź ją numerycznie i przepuść gradient przez zaokrąglanie."
+  en: "Define a derivative by hand, check it numerically, and pass a gradient through rounding."
+steps:
+  - title: { pl: Forward i backward, en: Forward and backward }
+    text:
+      pl: |
+        Podklasa `Autograd::Function` ma dwie metody klasy. `forward` liczy wynik i zapamiętuje w kontekście to, co przyda się
+        później. `backward` dostaje gradient wyniku i zwraca gradient wejścia, po jednym na każde wejście. Obie przyjmują
+        i zwracają tablice. Dla y = x³ pochodna to 3x², a z reguły łańcuchowej mnożymy ją przez przychodzący gradient.
+      en: |
+        A subclass of `Autograd::Function` has two class methods. `forward` computes the result and stores in the context what
+        will be needed later. `backward` gets the gradient of the result and returns the gradient of the input, one for each
+        input. Both take and return arrays. For y = x³ the derivative is 3x², and by the chain rule we multiply it by the
+        incoming gradient.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      class Cube < Torch::Autograd::Function
+        def self.forward(context, inputs)
+          context.save_for_backward(inputs)
+          [inputs.first.pow(3)]
+        end
+
+        def self.backward(context, gradients)
+          x = context.get_saved_variables.first
+          [gradients.first * x.pow(2) * 3]
+        end
+      end
+
+      x = Torch.tensor([1.0, 2.0], requires_grad: true)
+      y = Cube.apply([x]).first
+      y.sum.backward
+      puts x.grad
+    output: |2
+        3
+       12
+      [ CPUFloatType{2} ]
+  - title: { pl: Sprawdź pochodną numerycznie, en: Check the derivative numerically }
+    text:
+      pl: |
+        Pomyłka w `backward` nie zgłasza błędu, tylko psuje uczenie. Dlatego porównaj wynik z ilorazem różnicowym
+        (f(x + h) − f(x − h)) / 2h. Użyj typu `:float64`, bo `:float32` jest na to zbyt mało dokładny.
+      en: |
+        A mistake in `backward` raises no error, it just ruins training. So compare the result with the difference quotient
+        (f(x + h) − f(x − h)) / 2h. Use the `:float64` type because `:float32` is not precise enough for this.
+    code: |
+      def gradient_correct?(input, step: 1e-5, tolerance: 1e-6)
+        tracked = input.clone.requires_grad_
+        exact, = Torch::Autograd.grad([yield(tracked).sum], [tracked])
+        Torch::NoGradGuard.new do
+          (0...input.numel).all? do |index|
+            shift = Torch.zeros_like(input)
+            shift[index].fill_(step)
+            numeric = (yield(input + shift).sum - yield(input - shift).sum).item / (2 * step)
+            (numeric - exact[index].item).abs < tolerance
+          end
+        end
+      end
+
+      points = Torch.tensor([-1.5, 0.5, 2.0], dtype: :float64)
+      p(gradient_correct?(points) { |value| Cube.apply([value]).first })
+    output: |
+      true
+  - title: { pl: Druga pochodna, en: The second derivative }
+    text:
+      pl: |
+        Skoro `backward` używa zwykłych działań na tensorach, sam też jest różniczkowalny. Z `create_graph: true` gradient
+        zostaje częścią grafu i można policzyć jego pochodną: 6x, czyli 18 dla x = 3.
+      en: |
+        Since `backward` uses ordinary tensor operations, it is differentiable too. With `create_graph: true` the gradient stays
+        in the graph and you can compute its derivative: 6x, that is 18 at x = 3.
+    code: |
+      z = Torch.tensor(3.0, requires_grad: true)
+      first, = Torch::Autograd.grad([Cube.apply([z]).first], [z], create_graph: true)
+      second, = Torch::Autograd.grad([first], [z])
+      p first.item
+      p second.item
+    output: |
+      27.0
+      18.0
+  - title: { pl: "Gradient tam, gdzie go nie ma", en: A gradient where there is none }
+    text:
+      pl: |
+        Zaokrąglanie ma pochodną zero, więc sieć z nim niczego się nie nauczy. Sztuczka zwana *straight-through estimator*
+        udaje w `backward`, że zaokrąglenia nie było. Tak uczy się modele kwantyzowane.
+      en: |
+        Rounding has a zero derivative, so a network containing it learns nothing. A trick called the *straight-through
+        estimator* pretends in `backward` that there was no rounding. This is how quantized models are trained.
+    code: |
+      class RoundThrough < Torch::Autograd::Function
+        def self.forward(_context, inputs)
+          [inputs.first.round]
+        end
+
+        def self.backward(_context, gradients)
+          gradients
+        end
+      end
+
+      plain = Torch.tensor([0.4, 1.7], requires_grad: true)
+      plain.round.sum.backward
+      puts plain.grad
+
+      through = Torch.tensor([0.4, 1.7], requires_grad: true)
+      result = RoundThrough.apply([through]).first
+      puts result.detach
+      result.sum.backward
+      puts through.grad
+    output: |2
+       0
+       0
+      [ CPUFloatType{2} ]
+       0
+       2
+      [ CPUFloatType{2} ]
+       1
+       1
+      [ CPUFloatType{2} ]
+  - title: { pl: Podgląd gradientu, en: Inspecting a gradient }
+    text:
+      pl: |
+        `register_hook` wywołuje blok, gdy gradient dociera do tensora. Blok może go podejrzeć lub zwrócić zmieniony, na przykład
+        przycięty do przedziału.
+      en: |
+        `register_hook` calls a block when the gradient reaches a tensor. The block can inspect it or return a changed one, for
+        example clipped to a range.
+    code: |
+      w = Torch.tensor([1.0, 10.0], requires_grad: true)
+      w.register_hook { |gradient| gradient.clamp(-5, 5) }
+      w.pow(2).sum.backward
+      puts w.grad
+    output: |2
+       2
+       5
+      [ CPUFloatType{2} ]
+exercise:
+  text:
+    pl: |
+      Napisz funkcję `LeakyStep`: `forward` zwraca maksimum z x i 0, a `backward` przepuszcza cały gradient dla x > 0 i jedną
+      dziesiątą dla pozostałych. Wypisz gradient w punktach −1 i 1.
+    en: |
+      Write a `LeakyStep` function: `forward` returns the maximum of x and 0, and `backward` passes the full gradient for x > 0
+      and one tenth of it elsewhere. Print the gradient at −1 and 1.
+  code: |
+    class LeakyStep < Torch::Autograd::Function
+      def self.forward(context, inputs)
+        context.save_for_backward(inputs)
+        [inputs.first.clamp_min(0)]
+      end
+
+      def self.backward(context, gradients)
+        x = context.get_saved_variables.first
+        [gradients.first * Torch.where(x > 0, 1.0, 0.1)]
+      end
+    end
+
+    v = Torch.tensor([-1.0, 1.0], requires_grad: true)
+    LeakyStep.apply([v]).first.sum.backward
+    puts v.grad
+  output: |2
+     0.1000
+     1.0000
+    [ CPUFloatType{2} ]

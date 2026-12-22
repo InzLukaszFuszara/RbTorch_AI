@@ -1,0 +1,93 @@
+id: linear-regression
+level: basic
+title: { pl: Regresja liniowa, en: Linear regression }
+summary:
+  pl: Ta sama pętla uczenia, ale z gotową warstwą i optymalizatorem.
+  en: The same training loop, now with a ready-made layer and optimizer.
+steps:
+  - title: { pl: Przygotuj dane, en: Prepare the data }
+    text:
+      pl: |
+        Przewidujemy cenę mieszkania z metrażu i liczby pokoi. Każdy wiersz to jeden przykład, a kolumny to cechy. Cena
+        powstaje ze wzoru 3 · metraż + 0,5 · pokoje + 1 z małym szumem.
+      en: |
+        We predict the price of a flat from its area and number of rooms. Each row is one example and the columns are
+        features. The price comes from 3 · area + 0.5 · rooms + 1 with a little noise.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      Torch.manual_seed(1)
+      features = Torch.rand([200, 2])
+      true_weights = Torch.tensor([[3.0], [0.5]])
+      prices = features.matmul(true_weights) + 1 + (Torch.randn([200, 1]) * 0.01)
+      p features.sizes
+      p prices.sizes
+    output: |
+      [200, 2]
+      [200, 1]
+  - title: { pl: Utwórz model i optymalizator, en: Create the model and optimizer }
+    text:
+      pl: |
+        `LinearImpl.new(2, 1)` to warstwa z dwoma wejściami i jednym wyjściem. Sama tworzy wagi i przesunięcie. Optymalizator
+        `SGD` wykonuje spadek gradientu na przekazanych parametrach.
+      en: |
+        `LinearImpl.new(2, 1)` is a layer with two inputs and one output. It creates its weights and bias by itself. The
+        `SGD` optimizer performs gradient descent on the parameters you give it.
+    code: |
+      model = NN::LinearImpl.new(2, 1)
+      optimizer = Torch::Optim::SGD.new(model.parameters, lr: 0.5)
+      model.named_parameters.each { |name, tensor| puts "#{name}: #{tensor.sizes}" }
+    output: |
+      weight: [1, 2]
+      bias: [1]
+  - title: { pl: Ucz model, en: Train the model }
+    text:
+      pl: |
+        Każdy krok wygląda tak samo: wyzeruj gradienty, policz stratę, wywołaj `backward`, a potem `step`. Tej kolejności
+        użyjesz w każdym kolejnym tutorialu.
+      en: |
+        Every step looks the same: reset gradients, compute the loss, call `backward`, then `step`. You will use this order
+        in every later tutorial.
+    code: |
+      500.times do
+        optimizer.zero_grad
+        loss = NN::Functional.mse_loss(model.forward(features), prices)
+        loss.backward
+        optimizer.step
+      end
+      p NN::Functional.mse_loss(model.forward(features), prices).item < 0.001
+    output: |
+      true
+  - title: { pl: "Sprawdź, czego się nauczył", en: See what it has learned }
+    text:
+      pl: Wagi powinny być bliskie 3 i 0,5, a przesunięcie bliskie 1. Na końcu przewidujemy cenę nowego mieszkania.
+      en: The weights should be close to 3 and 0.5 and the bias close to 1. Finally we predict the price of a new flat.
+    code: |
+      weight, bias = model.parameters
+      p weight.detach.flatten.unbind.map { |value| value.item.round(1) }
+      p bias.item.round(1)
+      flat = Torch.tensor([[0.5, 1.0]])
+      Torch::NoGradGuard.new { p model.forward(flat).item.round(1) }
+    output: |
+      [3.0, 0.5]
+      1.0
+      3.0
+exercise:
+  text:
+    pl: Naucz drugi model tylko 5 krokami i sprawdź, że jego strata jest większa niż pierwszego.
+    en: Train a second model with only 5 steps and check that its loss is greater than the first one's.
+  code: |
+    other = NN::LinearImpl.new(2, 1)
+    other_optimizer = Torch::Optim::SGD.new(other.parameters, lr: 0.5)
+    5.times do
+      other_optimizer.zero_grad
+      NN::Functional.mse_loss(other.forward(features), prices).backward
+      other_optimizer.step
+    end
+    losses = [model, other].map { |net| NN::Functional.mse_loss(net.forward(features), prices).item }
+    p losses.last > losses.first
+  output: |
+    true

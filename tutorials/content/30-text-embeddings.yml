@@ -1,0 +1,117 @@
+id: text-embeddings
+level: intermediate
+title: { pl: Klasyfikacja tekstu, en: Text classification }
+summary:
+  pl: Zamień słowa na wektory i naucz model rozpoznawać pozytywne opinie.
+  en: Turn words into vectors and teach a model to recognize positive reviews.
+steps:
+  - title: { pl: Słownik, en: The vocabulary }
+    text:
+      pl: |
+        Sieć przyjmuje liczby, więc każde słowo dostaje numer. Numer 0 rezerwujemy na wypełnienie krótszych zdań, a 1 na słowa,
+        których nie ma w słowniku.
+      en: |
+        A network takes numbers, so every word gets one. We reserve 0 for padding shorter sentences and 1 for words that are not
+        in the vocabulary.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      REVIEWS = {
+        'great film' => 1, 'great acting and good music' => 1, 'i love this film' => 1, 'good story' => 1,
+        'i love the music' => 1, 'bad film' => 0, 'boring story and bad acting' => 0, 'i hate this film' => 0,
+        'boring music' => 0, 'i hate the story' => 0
+      }.freeze
+      LENGTH = 5
+
+      words = REVIEWS.keys.flat_map(&:split).uniq
+      VOCABULARY = words.each_with_index.to_h { |word, index| [word, index + 2] }.freeze
+      p VOCABULARY.size
+      p VOCABULARY.fetch('great')
+    output: |
+      14
+      2
+  - title: { pl: Zdania jako tensor, en: Sentences as a tensor }
+    text:
+      pl: Każde zdanie zamieniamy na pięć numerów. Krótsze uzupełniamy zerami, by partia była prostokątna.
+      en: We turn every sentence into five numbers. Shorter ones are padded with zeros so that the batch is rectangular.
+    code: |
+      def encode(sentence)
+        ids = sentence.split.first(LENGTH).map { |word| VOCABULARY.fetch(word, 1) }
+        ids + ([0] * (LENGTH - ids.size))
+      end
+
+      p encode('great film')
+      p encode('great unknown film')
+      inputs = Torch.tensor(REVIEWS.keys.map { |sentence| encode(sentence) })
+      labels = Torch.tensor(REVIEWS.values)
+      p inputs.sizes
+    output: |
+      [2, 3, 0, 0, 0]
+      [2, 1, 3, 0, 0]
+      [10, 5]
+  - title: { pl: Wektory słów, en: Word vectors }
+    text:
+      pl: |
+        `EmbeddingImpl` to tabela: numer słowa wybiera wiersz, czyli wektor. Wektory są parametrami, więc zmieniają się w czasie
+        uczenia. Z `padding_idx: 0` wypełnienie ma zawsze wektor zerowy.
+      en: |
+        `EmbeddingImpl` is a table: the word number selects a row, that is, a vector. The vectors are parameters, so they change
+        during training. With `padding_idx: 0` the padding always has a zero vector.
+    code: |
+      Torch.manual_seed(1)
+      embedding = NN::EmbeddingImpl.new(VOCABULARY.size + 2, 8, padding_idx: 0)
+      p embedding.forward(inputs).sizes
+      p embedding.forward(Torch.tensor([0])).abs.sum.item
+    output: |
+      [10, 5, 8]
+      0.0
+  - title: { pl: Ucz model, en: Train the model }
+    text:
+      pl: |
+        Sumujemy wektory słów zdania i na tej podstawie wybieramy klasę. Kolejność słów nie ma tu znaczenia, ale do krótkich opinii
+        to wystarcza.
+      en: |
+        We sum the word vectors of a sentence and choose the class from that. Word order does not matter here, but for short
+        reviews it is enough.
+    code: |
+      classifier = NN::LinearImpl.new(8, 2)
+      score = ->(ids) { classifier.forward(embedding.forward(ids).sum([1])) }
+      optimizer = Torch::Optim::Adam.new(embedding.parameters + classifier.parameters, lr: 0.05)
+      100.times do
+        optimizer.zero_grad
+        NN::Functional.cross_entropy(score.call(inputs), labels).backward
+        optimizer.step
+      end
+      p score.call(inputs).argmax(1).eq(labels).sum.item
+    output: |
+      10
+  - title: { pl: Nowe zdania, en: New sentences }
+    text:
+      pl: Tych zdań nie było w danych, ale model zna znaczenie słów, z których są złożone.
+      en: These sentences were not in the data, but the model knows the meaning of the words they are made of.
+    code: |
+      ['i love this story', 'boring film', 'bad music and boring acting'].each do |sentence|
+        label = score.call(Torch.tensor([encode(sentence)])).argmax(1).item
+        puts "#{sentence}: #{label.positive? ? 'positive' : 'negative'}"
+      end
+    output: |
+      i love this story: positive
+      boring film: negative
+      bad music and boring acting: negative
+exercise:
+  text:
+    pl: |
+      Porównaj znaczenie słów podobieństwem kosinusowym (`NN::Functional.cosine_similarity` na wektorach z wymiarem 1).
+      Sprawdź, że `love` jest bliżej `great` niż `hate`.
+    en: |
+      Compare the meaning of words with cosine similarity (`NN::Functional.cosine_similarity` on vectors, dimension 1).
+      Check that `love` is closer to `great` than to `hate`.
+  code: |
+    vector = ->(word) { embedding.forward(Torch.tensor([VOCABULARY.fetch(word)])) }
+    similarity = ->(a, b) { NN::Functional.cosine_similarity(vector.call(a), vector.call(b), dim: 1).item }
+    p similarity.call('love', 'great') > similarity.call('love', 'hate')
+  output: |
+    true

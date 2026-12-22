@@ -1,0 +1,78 @@
+id: first-tensor
+level: basic
+title: { pl: Pierwszy tensor, en: Your first tensor }
+summary:
+  pl: Utwórz tensor, wypisz go i sprawdź jego kształt oraz typ.
+  en: Create a tensor, print it, and check its shape and type.
+steps:
+  - title: { pl: Wczytaj gem, en: Load the gem }
+    text:
+      pl: |
+        Gem udostępnia moduł `RbTorchAI`. We wszystkich tutorialach nadajemy mu krótszą nazwę `Torch`.
+
+        Tensor to tablica liczb jednego typu, która może mieć dowolną liczbę wymiarów. Metoda `tensor` tworzy go
+        ze zwykłej tablicy Ruby, a `puts` wypisuje wartości oraz typ i rozmiar w nawiasie kwadratowym.
+      en: |
+        The gem provides the `RbTorchAI` module. In all tutorials we give it a shorter name, `Torch`.
+
+        A tensor is an array of numbers of one type, with any number of dimensions. The `tensor` method creates one from
+        a plain Ruby array, and `puts` prints its values followed by the type and size in square brackets.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      x = Torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+      puts x
+    output: |2
+       1  2  3
+       4  5  6
+      [ CPUFloatType{2,3} ]
+  - title: { pl: Sprawdź kształt i typ, en: Check the shape and type }
+    text:
+      pl: |
+        `sizes` podaje rozmiar każdego wymiaru: tu dwa wiersze i trzy kolumny. `dim` to liczba wymiarów, `numel` liczba
+        elementów, a `dtype` typ elementu. Liczby zmiennoprzecinkowe Ruby trafiają do typu `:float32`.
+      en: |
+        `sizes` gives the size of each dimension: two rows and three columns here. `dim` is the number of dimensions,
+        `numel` the number of elements, and `dtype` the element type. Ruby floats are stored as `:float32`.
+    code: |
+      p x.sizes
+      p x.dim
+      p x.numel
+      p x.dtype
+    output: |
+      [2, 3]
+      2
+      6
+      :float32
+  - title: { pl: Wykonaj pierwsze obliczenie, en: Do your first calculation }
+    text:
+      pl: |
+        Działania dotyczą każdego elementu osobno. Wynik `sum` też jest tensorem, tylko bez wymiarów. Liczbę Ruby
+        wyciąga z niego metoda `item`.
+      en: |
+        Operations apply to each element separately. The result of `sum` is also a tensor, just without dimensions.
+        The `item` method extracts a Ruby number from it.
+    code: |
+      puts x * 10
+      total = x.sum
+      p total.sizes
+      p total.item
+    output: |2
+       10  20  30
+       40  50  60
+      [ CPUFloatType{2,3} ]
+      []
+      21.0
+exercise:
+  text:
+    pl: Utwórz tensor z liczbami całkowitymi 1, 2, 3, 4 i wypisz jego typ oraz sumę.
+    en: Create a tensor with the integers 1, 2, 3, 4 and print its type and sum.
+  code: |
+    numbers = Torch.tensor([1, 2, 3, 4])
+    p numbers.dtype
+    p numbers.sum.item
+  output: |
+    :int64
+    10

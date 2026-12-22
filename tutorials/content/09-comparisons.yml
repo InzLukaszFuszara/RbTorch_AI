@@ -1,0 +1,89 @@
+id: comparisons
+level: basic
+title: { pl: Porównania i maski, en: Comparisons and masks }
+summary:
+  pl: Filtruj i zamieniaj wartości na podstawie warunku.
+  en: Filter and replace values based on a condition.
+steps:
+  - title: { pl: Maska logiczna, en: A boolean mask }
+    text:
+      pl: |
+        Porównanie zwraca tensor typu `:bool` o tym samym kształcie, w którym 1 oznacza prawdę. Taki tensor nazywamy
+        maską.
+      en: |
+        A comparison returns a `:bool` tensor of the same shape, where 1 means true. Such a tensor is called a mask.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      temperatures = Torch.tensor([-4.0, 12.0, 25.0, 31.0, 12.0])
+      warm = temperatures > 20
+      puts warm
+    output: |2
+       0
+       0
+       1
+       1
+       0
+      [ CPUBoolType{5} ]
+  - title: { pl: Równość, en: Equality }
+    text:
+      pl: |
+        Do porównania element po elemencie służą `eq` i `ne`. Czy dwa tensory mają te same wartości, sprawdza
+        `Torch.equal`. Nie używaj do tego operatora `==`: jak w zwykłych obiektach Ruby mówi on tylko, czy to ten sam
+        obiekt.
+      en: |
+        Use `eq` and `ne` to compare element by element. `Torch.equal` checks whether two tensors hold the same values.
+        Do not use the `==` operator for that: as with ordinary Ruby objects, it only tells whether both are the same
+        object.
+    code: |
+      p temperatures.eq(12).sum.item
+      copy = temperatures.clone
+      p Torch.equal(temperatures, copy)
+      p temperatures == copy
+    output: |
+      2
+      true
+      false
+  - title: { pl: Filtrowanie, en: Filtering }
+    text:
+      pl: |
+        `masked_select` zostawia elementy, dla których maska jest prawdziwa. Maski łączysz operatorami `&` (oraz),
+        `|` (lub) i `~` (nie). Porównania weź w nawiasy.
+      en: |
+        `masked_select` keeps the elements for which the mask is true. Combine masks with `&` (and), `|` (or) and `~`
+        (not). Put the comparisons in parentheses.
+    code: |
+      puts temperatures.masked_select(warm)
+      mild = (temperatures > 0) & (temperatures < 30)
+      puts temperatures.masked_select(mild)
+    output: |2
+       25
+       31
+      [ CPUFloatType{2} ]
+       12
+       25
+       12
+      [ CPUFloatType{3} ]
+  - title: { pl: Zamiana wartości, en: Replacing values }
+    text:
+      pl: "`where(warunek, a, b)` bierze wartość z `a` tam, gdzie warunek jest spełniony, a w pozostałych miejscach z `b`."
+      en: "`where(condition, a, b)` takes the value from `a` where the condition holds and from `b` elsewhere."
+    code: |
+      puts Torch.where(temperatures < 0, 0.0, temperatures)
+    output: |2
+        0
+       12
+       25
+       31
+       12
+      [ CPUFloatType{5} ]
+exercise:
+  text:
+    pl: Policz średnią temperaturę tylko z ciepłych dni (powyżej 20 stopni).
+    en: Compute the mean temperature of the warm days only (above 20 degrees).
+  code: |
+    p temperatures.masked_select(warm).mean.item
+  output: |
+    28.0

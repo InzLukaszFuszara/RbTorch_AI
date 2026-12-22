@@ -1,0 +1,138 @@
+id: learning-rate
+level: intermediate
+title: { pl: Sterowanie współczynnikiem uczenia, en: Controlling the learning rate }
+summary:
+  pl: Zmniejszaj krok w trakcie uczenia i ustaw inny dla różnych części sieci.
+  en: Lower the step during training and set a different one for different parts of the network.
+steps:
+  - title: { pl: Zmiana co kilka epok, en: A change every few epochs }
+    text:
+      pl: |
+        Na początku uczenia duży krok przyspiesza, pod koniec przeszkadza. `StepLR` mnoży współczynnik przez podaną liczbę co
+        ustaloną liczbę epok. Tu co dwie epoki o połowę.
+
+        Pierwsze wywołanie `scheduler.step` tylko uruchamia licznik, dlatego pierwsza zmiana przychodzi o jedną epokę później
+        niż w Pythonie. Tak działa C++ API, z którego korzysta gem.
+      en: |
+        A large step speeds training up at the start and gets in the way at the end. `StepLR` multiplies the rate by a given
+        number every fixed number of epochs. Here it is halved every two epochs.
+
+        The first call to `scheduler.step` only starts the counter, so the first change comes one epoch later than in Python.
+        This is how the C++ API used by the gem works.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+      Optim = Torch::Optim
+
+      model = NN::LinearImpl.new(2, 1)
+      optimizer = Optim::SGD.new(model.parameters, lr: 0.8)
+      scheduler = Optim::StepLR.new(optimizer, 2, 0.5)
+
+      def rate(optimizer)
+        optimizer.param_groups.first.options.lr
+      end
+
+      6.times do |epoch|
+        puts "#{epoch}: #{rate(optimizer)}"
+        optimizer.step
+        scheduler.step
+      end
+    output: |
+      0: 0.8
+      1: 0.8
+      2: 0.8
+      3: 0.4
+      4: 0.4
+      5: 0.2
+  - title: { pl: Zmiana po zastoju, en: A change after a plateau }
+    text:
+      pl: |
+        `ReduceLROnPlateauScheduler` patrzy na stratę i zmniejsza krok dopiero, gdy przestaje ona spadać. `patience: 1` pozwala
+        na jedną epokę bez poprawy.
+      en: |
+        `ReduceLROnPlateauScheduler` watches the loss and lowers the step only when the loss stops falling. `patience: 1` allows
+        one epoch without improvement.
+    code: |
+      optimizer = Optim::SGD.new(model.parameters, lr: 0.1)
+      plateau = Optim::ReduceLROnPlateauScheduler.new(optimizer, factor: 0.1, patience: 1)
+      [5.0, 4.0, 4.0, 4.0, 3.0].each do |loss|
+        plateau.step(loss)
+        puts "#{loss}: #{rate(optimizer).round(4)}"
+      end
+    output: |
+      5.0: 0.1
+      4.0: 0.1
+      4.0: 0.1
+      4.0: 0.01
+      3.0: 0.01
+  - title: { pl: Własny harmonogram, en: A custom schedule }
+    text:
+      pl: |
+        Dziedzicz po `LRScheduler` i zdefiniuj `get_lrs`, które zwraca współczynnik dla każdej grupy parametrów. Ten harmonogram
+        rozgrzewa uczenie: zwiększa krok liniowo do wartości docelowej.
+      en: |
+        Inherit from `LRScheduler` and define `get_lrs`, which returns the rate for each parameter group. This schedule warms
+        training up: it raises the step linearly to its target value.
+    code: |
+      class Warmup < Optim::LRScheduler
+        def initialize(optimizer, target, steps)
+          super(optimizer)
+          @target = target
+          @steps = steps
+          @done = 0
+        end
+
+        protected
+
+        def get_lrs
+          @done += 1
+          get_current_lrs.map { @target * [@done.fdiv(@steps), 1].min }
+        end
+      end
+
+      optimizer = Optim::SGD.new(model.parameters, lr: 0.0)
+      warmup = Warmup.new(optimizer, 0.4, 4)
+      rates = Array.new(5) do
+        warmup.step
+        rate(optimizer).round(2)
+      end
+      p rates
+    output: |
+      [0.1, 0.2, 0.3, 0.4, 0.4]
+  - title: { pl: Różne kroki dla części sieci, en: Different steps for parts of a network }
+    text:
+      pl: |
+        Gdy dostrajasz gotowy model, stare warstwy zmieniaj ostrożnie, a nową szybciej. Podaj optymalizatorowi grupy parametrów
+        zamiast jednej listy. Warstwę, której nie chcesz zmieniać wcale, zamrozi `requires_grad_(false)`.
+      en: |
+        When you fine-tune an existing model, change its old layers carefully and the new one faster. Give the optimizer
+        parameter groups instead of one list. To freeze a layer completely, use `requires_grad_(false)`.
+    code: |
+      body = NN::LinearImpl.new(4, 8)
+      head = NN::LinearImpl.new(8, 1)
+      groups = [
+        Optim::OptimizerParamGroup.new(body.parameters, Optim::SGDOptions.new(0.001)),
+        Optim::OptimizerParamGroup.new(head.parameters, Optim::SGDOptions.new(0.1))
+      ]
+      tuning = Optim::SGD.new(groups, lr: 0.01)
+      p tuning.param_groups.map { |group| group.options.lr }
+
+      body.parameters.each { |parameter| parameter.requires_grad_(false) }
+      head.forward(body.forward(Torch.ones([1, 4]))).sum.backward
+      p body.parameters.first.grad
+      p head.parameters.first.grad.sizes
+    output: |
+      [0.01, 0.1]
+      nil
+      [1, 8]
+exercise:
+  text:
+    pl: Ustaw ręcznie współczynnik 0,05 we wszystkich grupach optymalizatora `tuning`. Użyj `options.lr =`.
+    en: Set the rate to 0.05 by hand in all groups of the `tuning` optimizer. Use `options.lr =`.
+  code: |
+    tuning.param_groups.each { |group| group.options.lr = 0.05 }
+    p tuning.param_groups.map { |group| group.options.lr }
+  output: |
+    [0.05, 0.05]

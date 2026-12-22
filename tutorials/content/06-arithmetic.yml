@@ -1,0 +1,104 @@
+id: arithmetic
+level: basic
+title: { pl: Działania i rozszerzanie wymiarów, en: Arithmetic and broadcasting }
+summary:
+  pl: Licz na całych tensorach bez pętli, także gdy mają różne kształty.
+  en: Compute on whole tensors without loops, even when their shapes differ.
+steps:
+  - title: { pl: Działania na elementach, en: Element-wise operations }
+    text:
+      pl: |
+        Operatory `+ - * /` działają na parach odpowiadających sobie elementów. Mnożenie `*` nie jest więc mnożeniem
+        macierzy. Do potęgowania służy metoda `pow`.
+      en: |
+        The operators `+ - * /` work on pairs of matching elements, so `*` is not matrix multiplication. Use the `pow`
+        method for powers.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      a = Torch.tensor([1.0, 2.0, 3.0])
+      b = Torch.tensor([10.0, 20.0, 30.0])
+      puts a + b
+      puts a * b
+      puts a.pow(2)
+    output: |2
+       11
+       22
+       33
+      [ CPUFloatType{3} ]
+       10
+       40
+       90
+      [ CPUFloatType{3} ]
+       1
+       4
+       9
+      [ CPUFloatType{3} ]
+  - title: { pl: Tensor i liczba, en: A tensor and a number }
+    text:
+      pl: Liczba działa na każdy element i może stać po obu stronach operatora.
+      en: A number applies to every element and can stand on either side of the operator.
+    code: |
+      puts 1 - a
+      puts b / 10
+    output: |2
+       0
+      -1
+      -2
+      [ CPUFloatType{3} ]
+       1
+       2
+       3
+      [ CPUFloatType{3} ]
+  - title: { pl: Różne kształty, en: Different shapes }
+    text:
+      pl: |
+        Gdy kształty się różnią, brakujące wymiary i wymiary o rozmiarze 1 są powielane. Nazywa się to rozszerzaniem
+        wymiarów (ang. *broadcasting*). Tu ten sam wiersz `bonus` dodaje się do każdego wiersza tabeli.
+      en: |
+        When shapes differ, missing dimensions and dimensions of size 1 are repeated. This is called *broadcasting*. Here
+        the same `bonus` row is added to every row of the table.
+    code: |
+      table = Torch.tensor([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
+      bonus = Torch.tensor([10.0, 20.0, 30.0])
+      puts table + bonus
+      weights = Torch.tensor([[1.0], [100.0]])
+      puts table * weights
+    output: |2
+       11  22  33
+       14  25  36
+      [ CPUFloatType{2,3} ]
+         1    2    3
+       400  500  600
+      [ CPUFloatType{2,3} ]
+  - title: { pl: Gdy kształty nie pasują, en: When shapes do not match }
+    text:
+      pl: |
+        Jeśli rozmiary są różne i żaden nie jest równy 1, dostaniesz wyjątek `RuntimeError`. Pierwszy wiersz komunikatu
+        mówi, które rozmiary się kłócą. Dalej jest tylko miejsce błędu w kodzie C++.
+      en: |
+        If sizes differ and neither is 1, you get a `RuntimeError`. The first line of the message says which sizes are in
+        conflict. The rest only points to a place in the C++ code.
+    code: |
+      begin
+        table + Torch.ones([2])
+      rescue RuntimeError => e
+        puts e.message.lines.first
+      end
+    output: |
+      The size of tensor a (3) must match the size of tensor b (2) at non-singleton dimension 1
+exercise:
+  text:
+    pl: "Przelicz temperatury 0, 20 i 100 °C na stopnie Fahrenheita według wzoru F = C × 1,8 + 32."
+    en: "Convert the temperatures 0, 20 and 100 °C to degrees Fahrenheit using F = C × 1.8 + 32."
+  code: |
+    celsius = Torch.tensor([0.0, 20.0, 100.0])
+    fahrenheit = (celsius * 1.8) + 32
+    puts fahrenheit
+  output: |2
+      32
+      68
+     212
+    [ CPUFloatType{3} ]

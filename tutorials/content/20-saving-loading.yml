@@ -1,0 +1,71 @@
+id: saving-loading
+level: basic
+title: { pl: Zapis i odczyt, en: Saving and loading }
+summary:
+  pl: Zapisz tensor i nauczony model do pliku, a potem ich użyj.
+  en: Save a tensor and a trained model to a file, then use them.
+steps:
+  - title: { pl: Tensor w pliku, en: A tensor in a file }
+    text:
+      pl: |
+        `Torch.save` zapisuje tensor, a `Torch.load` zwraca nowy o tych samych wartościach. Plik powstaje w bieżącym
+        katalogu. Wczytuj tylko pliki, którym ufasz.
+      en: |
+        `Torch.save` writes a tensor, and `Torch.load` returns a new one with the same values. The file is created in the
+        current directory. Load only files you trust.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      x = Torch.tensor([[1.0, 2.0], [3.0, 4.0]])
+      Torch.save(x, 'tensor.pt')
+      restored = Torch.load('tensor.pt')
+      p Torch.equal(x, restored)
+    output: |
+      true
+  - title: { pl: Kilka tensorów, en: Several tensors }
+    text:
+      pl: Tablica tensorów mieści się w jednym pliku. Przy odczycie podaj najpierw pustą tablicę.
+      en: An array of tensors fits in one file. When loading, pass an empty array first.
+    code: |
+      Torch.save([x, x * 2], 'pair.pt')
+      pair = Torch.load([], 'pair.pt')
+      p pair.size
+      p pair.last.sum.item
+    output: |
+      2
+      20.0
+  - title: { pl: Model, en: A model }
+    text:
+      pl: |
+        Plik modelu zawiera parametry, ale nie jego budowę. Dlatego kod, który tworzy sieć, trzymaj w metodzie i użyj jej
+        także przy odczycie. Nowy model ma losowe wagi i daje inne wyniki, dopóki nie wczytasz zapisanych.
+      en: |
+        A model file contains the parameters but not the architecture. Keep the code that builds the network in a method and
+        use it when loading as well. A new model has random weights and gives different results until you load the saved ones.
+    code: |
+      def build_model
+        NN::Sequential.new(NN::LinearImpl.new(2, 8), NN::ReLUImpl.new, NN::LinearImpl.new(8, 1))
+      end
+
+      model = build_model
+      model.save('model.pt')
+
+      copy = build_model
+      p Torch.equal(model.forward(x), copy.forward(x))
+      copy.load('model.pt')
+      p Torch.equal(model.forward(x), copy.forward(x))
+    output: |
+      false
+      true
+exercise:
+  text:
+    pl: Sprawdź, że po wczytaniu wszystkie parametry obu modeli są równe, porównując je parami.
+    en: Check that all parameters of both models are equal after loading by comparing them in pairs.
+  code: |
+    pairs = model.parameters.zip(copy.parameters)
+    p pairs.all? { |left, right| Torch.equal(left, right) }
+  output: |
+    true

@@ -1,0 +1,76 @@
+id: loss-functions
+level: basic
+title: { pl: Funkcje straty, en: Loss functions }
+summary:
+  pl: Dobierz miarę błędu do zadania.
+  en: Match the error measure to the task.
+steps:
+  - title: { pl: Liczba na wyjściu, en: Predicting a number }
+    text:
+      pl: |
+        Przy przewidywaniu liczb używa się `mse_loss` (średni kwadrat błędu) albo `l1_loss` (średnia wartość bezwzględna).
+        Kwadrat mocniej karze duże pomyłki: błąd 4 daje tu 16.
+      en: |
+        For predicting numbers use `mse_loss` (mean squared error) or `l1_loss` (mean absolute error). The square punishes
+        large mistakes harder: an error of 4 becomes 16 here.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      F = Torch::Nn::Functional
+
+      predicted = Torch.tensor([1.0, 2.0, 7.0, 4.0])
+      actual = Torch.tensor([1.0, 2.0, 3.0, 4.0])
+      p F.mse_loss(predicted, actual).item
+      p F.l1_loss(predicted, actual).item
+    output: |
+      4.0
+      1.0
+  - title: { pl: Jedna z wielu klas, en: One of many classes }
+    text:
+      pl: |
+        Klasyfikator zwraca jedną liczbę na klasę, tak zwane logity. `softmax` zamienia je na prawdopodobieństwa, które
+        sumują się do 1. `cross_entropy` przyjmuje jednak same logity i numer właściwej klasy, więc nie wywołuj wcześniej
+        `softmax`.
+      en: |
+        A classifier returns one number per class, called logits. `softmax` turns them into probabilities that sum to 1.
+        `cross_entropy`, however, takes the raw logits and the number of the correct class, so do not call `softmax` first.
+    code: |
+      logits = Torch.tensor([[2.0, 0.0, 0.0]])
+      p F.softmax(logits, 1).flatten.unbind.map { |value| value.item.round(2) }
+      p F.cross_entropy(logits, Torch.tensor([0])).item.round(2)
+      p F.cross_entropy(logits, Torch.tensor([1])).item.round(2)
+    output: |
+      [0.79, 0.11, 0.11]
+      0.24
+      2.24
+  - title: { pl: Tak czy nie, en: Yes or no }
+    text:
+      pl: |
+        Dla dwóch możliwości wystarczy jedno wyjście i `binary_cross_entropy_with_logits`. Dodatnia liczba oznacza „tak”,
+        ujemna „nie”. Etykiety muszą być ułamkowe: 0,0 lub 1,0.
+      en: |
+        For two possibilities one output and `binary_cross_entropy_with_logits` are enough. A positive number means "yes" and
+        a negative one "no". Labels must be floats: 0.0 or 1.0.
+    code: |
+      answers = Torch.tensor([3.0, -3.0])
+      p F.binary_cross_entropy_with_logits(answers, Torch.tensor([1.0, 0.0])).item.round(2)
+      p F.binary_cross_entropy_with_logits(answers, Torch.tensor([0.0, 1.0])).item.round(2)
+    output: |
+      0.05
+      3.05
+exercise:
+  text:
+    pl: |
+      Jaką stratę ma model, który nic nie wie, czyli zwraca same zera dla 10 klas? Sprawdź, że to logarytm naturalny z 10.
+      Taka wartość na początku uczenia jest prawidłowa.
+    en: |
+      What is the loss of a model that knows nothing, that is, returns only zeros for 10 classes? Check that it is the
+      natural logarithm of 10. Such a value at the start of training is correct.
+  code: |
+    loss = F.cross_entropy(Torch.zeros([1, 10]), Torch.tensor([4])).item
+    p loss.round(3)
+    p Math.log(10).round(3)
+  output: |
+    2.303
+    2.303

@@ -1,0 +1,102 @@
+id: gradient-descent
+level: basic
+title: { pl: Spadek gradientu krok po kroku, en: Gradient descent step by step }
+summary:
+  pl: Napisz własną pętlę uczenia, zanim użyjesz gotowej.
+  en: Write your own training loop before using a ready-made one.
+steps:
+  - title: { pl: Znajdź minimum, en: Find a minimum }
+    text:
+      pl: |
+        Funkcja (x − 5)² ma minimum w x = 5. Spadek gradientu szuka go tak: policz gradient i przesuń x w przeciwną
+        stronę. Długością kroku steruje współczynnik uczenia `rate`.
+
+        Zmianę x wykonujemy w bloku `NoGradGuard`, bo nie jest ona częścią funkcji.
+      en: |
+        The function (x − 5)² has its minimum at x = 5. Gradient descent looks for it like this: compute the gradient and
+        move x the opposite way. The learning rate `rate` controls the step length.
+
+        We change x inside a `NoGradGuard` block because that change is not part of the function.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      x = Torch.tensor(0.0, requires_grad: true)
+      rate = 0.1
+
+      5.times do
+        loss = (x - 5).pow(2)
+        loss.backward
+        Torch::NoGradGuard.new { x.sub_(x.grad * rate) }
+        x.grad.zero_
+        puts format('x = %.3f, loss = %.3f', x.item, loss.item)
+      end
+    output: |
+      x = 1.000, loss = 25.000
+      x = 1.800, loss = 16.000
+      x = 2.440, loss = 10.240
+      x = 2.952, loss = 6.554
+      x = 3.362, loss = 4.194
+  - title: { pl: Dopasuj prostą do danych, en: Fit a line to data }
+    text:
+      pl: |
+        Teraz szukamy dwóch liczb: nachylenia `a` i przesunięcia `b`, dla których a·x + b pasuje do danych. Dane powstały
+        ze wzoru 2x + 1, więc wiemy, co powinno wyjść. Strata to średni kwadrat błędu.
+      en: |
+        Now we look for two numbers: the slope `a` and the offset `b` for which a·x + b fits the data. The data come from
+        2x + 1, so we know what to expect. The loss is the mean squared error.
+    code: |
+      inputs = Torch.tensor([0.0, 1.0, 2.0, 3.0])
+      targets = Torch.tensor([1.0, 3.0, 5.0, 7.0])
+      a = Torch.tensor(0.0, requires_grad: true)
+      b = Torch.tensor(0.0, requires_grad: true)
+
+      500.times do
+        loss = ((inputs * a) + b - targets).pow(2).mean
+        loss.backward
+        Torch::NoGradGuard.new do
+          [a, b].each do |parameter|
+            parameter.sub_(parameter.grad * rate)
+            parameter.grad.zero_
+          end
+        end
+      end
+
+      puts format('a = %.2f, b = %.2f', a.item, b.item)
+    output: |
+      a = 2.00, b = 1.00
+  - title: { pl: Za długi krok, en: A step that is too long }
+    text:
+      pl: |
+        Zbyt duży współczynnik uczenia przeskakuje minimum i strata rośnie zamiast maleć. Jeśli zobaczysz to we własnym
+        modelu, zacznij od zmniejszenia współczynnika.
+      en: |
+        A learning rate that is too large jumps over the minimum, and the loss grows instead of shrinking. If you see this
+        in your own model, start by lowering the rate.
+    code: |
+      z = Torch.tensor(0.0, requires_grad: true)
+      losses = Array.new(4) do
+        loss = (z - 5).pow(2)
+        loss.backward
+        Torch::NoGradGuard.new { z.sub_(z.grad * 1.5) }
+        z.grad.zero_
+        loss.item
+      end
+      p losses
+    output: |
+      [25.0, 100.0, 400.0, 1600.0]
+exercise:
+  text:
+    pl: Znajdź w 100 krokach minimum funkcji (x + 2)² + 3, zaczynając od x = 10. Wypisz x zaokrąglone do dwóch miejsc.
+    en: Find the minimum of (x + 2)² + 3 in 100 steps starting from x = 10. Print x rounded to two decimals.
+  code: |
+    v = Torch.tensor(10.0, requires_grad: true)
+    100.times do
+      ((v + 2).pow(2) + 3).backward
+      Torch::NoGradGuard.new { v.sub_(v.grad * 0.1) }
+      v.grad.zero_
+    end
+    p v.item.round(2)
+  output: |
+    -2.0

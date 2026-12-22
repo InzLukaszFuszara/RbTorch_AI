@@ -1,0 +1,117 @@
+id: regularization
+level: intermediate
+title: { pl: Przeuczenie i jak je ograniczyć, en: Overfitting and how to limit it }
+summary:
+  pl: "Rozpoznaj model, który wykuł dane na pamięć, i użyj dropoutu, normalizacji oraz kary za duże wagi."
+  en: "Recognize a model that has memorized its data, and use dropout, normalization and weight decay."
+steps:
+  - title: { pl: Model uczy się na pamięć, en: The model memorizes }
+    text:
+      pl: |
+        Etykiety są tu całkowicie losowe, więc nie ma się czego nauczyć. Duża sieć i tak trafi w każdą z 40 odpowiedzi, które
+        widziała. Na nowych danych będzie zgadywać. Dlatego model oceniamy tylko na danych testowych.
+      en: |
+        The labels here are completely random, so there is nothing to learn. A large network still gets all 40 answers it has
+        seen right. On new data it will be guessing. This is why we judge a model on test data only.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      Torch.manual_seed(1)
+      inputs = Torch.randn([40, 20])
+      labels = Torch.randint(0, 2, [40])
+      model = NN::Sequential.new(NN::LinearImpl.new(20, 128), NN::ReLUImpl.new, NN::LinearImpl.new(128, 2))
+      optimizer = Torch::Optim::Adam.new(model.parameters, lr: 0.01)
+      200.times do
+        optimizer.zero_grad
+        NN::Functional.cross_entropy(model.forward(inputs), labels).backward
+        optimizer.step
+      end
+      p model.forward(inputs).argmax(1).eq(labels).sum.item
+
+      new_inputs = Torch.randn([1000, 20])
+      new_labels = Torch.randint(0, 2, [1000])
+      accuracy = model.forward(new_inputs).argmax(1).eq(new_labels).to(:float32).mean.item
+      p accuracy.between?(0.4, 0.6)
+    output: |
+      40
+      true
+  - title: { pl: Dropout, en: Dropout }
+    text:
+      pl: |
+        W czasie uczenia dropout zeruje losową część wartości, a pozostałe mnoży przez 1 / (1 − p), by średnia się nie
+        zmieniła. Sieć nie może wtedy polegać na pojedynczych neuronach. Po wywołaniu `eval` warstwa przepuszcza dane bez
+        zmian.
+      en: |
+        During training dropout sets a random part of the values to zero and multiplies the rest by 1 / (1 − p) so that the
+        mean does not change. The network then cannot rely on single neurons. After `eval` the layer passes data unchanged.
+    code: |
+      dropout = NN::DropoutImpl.new(p: 0.5)
+      ones = Torch.ones([10_000])
+      noisy = dropout.forward(ones)
+      p noisy.max.item
+      p noisy.mean.item.round(1)
+      dropout.eval
+      p Torch.equal(dropout.forward(ones), ones)
+    output: |
+      2.0
+      1.0
+      true
+  - title: { pl: Normalizacja partii, en: Batch normalization }
+    text:
+      pl: |
+        `BatchNorm1dImpl` sprowadza każdą cechę do średniej 0 i odchylenia 1 w obrębie partii. Uczenie jest wtedy stabilniejsze,
+        nawet gdy cechy mają bardzo różne skale. W trybie `eval` warstwa używa średnich zapamiętanych w czasie uczenia.
+      en: |
+        `BatchNorm1dImpl` brings each feature to mean 0 and deviation 1 within the batch. Training is then more stable even
+        when features have very different scales. In `eval` mode the layer uses averages remembered during training.
+    code: |
+      normalization = NN::BatchNorm1dImpl.new(2)
+      raw = Torch.rand([50, 2]) * Torch.tensor([1.0, 1000.0])
+      normalized = normalization.forward(raw)
+      p normalized.mean([0]).abs.max.item < 0.001
+      p normalization.named_buffers.keys
+    output: |
+      true
+      ["running_mean", "running_var", "num_batches_tracked"]
+  - title: { pl: Tryb uczenia i oceny, en: Training and evaluation modes }
+    text:
+      pl: |
+        `train` i `eval` wywołane na całym modelu zmieniają wszystkie warstwy. Zapomniane `eval` to częsty powód losowych
+        wyników. `weight_decay` w optymalizatorze AdamW dodatkowo zmniejsza wagi w każdym kroku.
+      en: |
+        `train` and `eval` called on the whole model switch all layers. A forgotten `eval` is a common reason for random
+        results. In addition, `weight_decay` in the AdamW optimizer shrinks the weights at every step.
+    code: |
+      network = NN::Sequential.new(
+        NN::LinearImpl.new(20, 64),
+        NN::BatchNorm1dImpl.new(64),
+        NN::ReLUImpl.new,
+        NN::DropoutImpl.new(p: 0.5),
+        NN::LinearImpl.new(64, 2)
+      )
+      decay = Torch::Optim::AdamW.new(network.parameters, lr: 0.01, weight_decay: 0.1)
+      p decay.defaults.weight_decay
+
+      p Torch.equal(network.forward(inputs), network.forward(inputs))
+      network.eval
+      p Torch.equal(network.forward(inputs), network.forward(inputs))
+      network.train
+      p network.is_training
+    output: |
+      0.1
+      false
+      true
+      true
+exercise:
+  text:
+    pl: Sprawdź, że przy `p` równym 0,2 dropout zeruje około 20% z 10 000 jedynek (od 18% do 22%).
+    en: Check that with `p` equal to 0.2 dropout sets about 20% of 10,000 ones to zero (between 18% and 22%).
+  code: |
+    light = NN::DropoutImpl.new(p: 0.2)
+    zeros = light.forward(ones).eq(0).to(:float32).mean.item
+    p zeros.between?(0.18, 0.22)
+  output: |
+    true

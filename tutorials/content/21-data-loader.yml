@@ -1,0 +1,134 @@
+id: data-loader
+level: intermediate
+title: { pl: Własny zbiór danych i partie, en: Custom dataset and batches }
+summary:
+  pl: Opisz dane klasą, a podział na losowe partie zostaw bibliotece.
+  en: Describe your data with a class and leave splitting into random batches to the library.
+steps:
+  - title: { pl: Klasa zbioru, en: The dataset class }
+    text:
+      pl: |
+        Zbiór to klasa z dwiema metodami: `size` podaje liczbę przykładów, a `get` zwraca przykład o danym numerze jako
+        `Example` z polami `data` i `target`. Przykład powstaje dopiero, gdy jest potrzebny, więc dane mogą pochodzić
+        z plików, które nie mieszczą się w pamięci. Tu przykład to liczba i jej kwadrat.
+
+        Moduł `Torch::Data` skracamy do `TorchData`, bo `Data` to klasa wbudowana w Ruby.
+      en: |
+        A dataset is a class with two methods: `size` gives the number of examples, and `get` returns the example with a
+        given number as an `Example` with the fields `data` and `target`. An example is created only when needed, so the data
+        can come from files that do not fit in memory. Here an example is a number and its square.
+
+        We shorten the `Torch::Data` module to `TorchData` because `Data` is a class built into Ruby.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      TorchData = Torch::Data
+
+      class Squares < TorchData::Datasets::Dataset
+        def initialize(count)
+          super()
+          @count = count
+        end
+
+        def size
+          @count
+        end
+
+        def get(index)
+          x = index.fdiv(@count)
+          TorchData::Example.new(Torch.tensor([x]), Torch.tensor([x**2]))
+        end
+      end
+
+      dataset = Squares.new(10)
+      example = dataset.get(5)
+      p example.data.item
+      p example.target.item
+    output: |
+      0.5
+      0.25
+  - title: { pl: Partie po kolei, en: Batches in order }
+    text:
+      pl: |
+        Przekształcenie `Stack` układa przykłady partii w jeden tensor. `SequentialSampler` podaje numery po kolei,
+        a ostatni argument to rozmiar partii. Po partiach przechodzi iterator, który opakowujemy metodą `each_batch`.
+      en: |
+        The `Stack` transform arranges the examples of a batch in one tensor. `SequentialSampler` supplies numbers in order,
+        and the last argument is the batch size. An iterator walks through the batches, and we wrap it in the `each_batch`
+        method.
+    code: |
+      def each_batch(loader)
+        batch = loader.begin
+        until batch == loader.end
+          yield batch.get
+          batch.increment
+        end
+      end
+
+      stacked = dataset.map(TorchData::Transforms::Stack.new)
+      ordered = TorchData.make_data_loader(stacked, TorchData::Samplers::SequentialSampler.new(dataset.size), 4)
+      each_batch(ordered) { |batch| p batch.data.sizes }
+    output: |
+      [4, 1]
+      [4, 1]
+      [2, 1]
+  - title: { pl: Losowa kolejność, en: Random order }
+    text:
+      pl: |
+        Do uczenia lepsza jest losowa kolejność, w każdej epoce inna. Tak działa `make_data_loader` bez podanego samplera.
+        Epoka to jedno przejście przez wszystkie dane, więc suma i tak się zgadza: 0 + 0,1 + … + 0,9 = 4,5.
+      en: |
+        Random order, different in each epoch, is better for training. This is what `make_data_loader` does when you give no
+        sampler. An epoch is one pass through all the data, so the sum still matches: 0 + 0.1 + … + 0.9 = 4.5.
+    code: |
+      Torch.manual_seed(3)
+      loader = TorchData.make_data_loader(stacked, 4)
+      2.times do
+        total = 0
+        each_batch(loader) { |batch| total += batch.data.sum.item }
+        p total.round(2)
+      end
+    output: |
+      4.5
+      4.5
+  - title: { pl: Uczenie na partiach, en: Training on batches }
+    text:
+      pl: |
+        Pętla uczenia ma teraz dwa poziomy: epoki i partie. Model poprawia wagi po każdej partii, a nie raz na epokę,
+        więc na dużych danych uczy się znacznie szybciej.
+      en: |
+        The training loop now has two levels: epochs and batches. The model updates its weights after every batch instead of
+        once per epoch, so it learns much faster on large data.
+    code: |
+      nn = Torch::Nn
+      training_data = Squares.new(200).map(TorchData::Transforms::Stack.new)
+      training_loader = TorchData.make_data_loader(training_data, 20)
+      model = nn::Sequential.new(nn::LinearImpl.new(1, 16), nn::ReLUImpl.new, nn::LinearImpl.new(16, 1))
+      optimizer = Torch::Optim::Adam.new(model.parameters, lr: 0.01)
+
+      50.times do
+        each_batch(training_loader) do |batch|
+          optimizer.zero_grad
+          nn::Functional.mse_loss(model.forward(batch.data), batch.target).backward
+          optimizer.step
+        end
+      end
+      p (model.forward(Torch.tensor([[0.5]])).item - 0.25).abs < 0.05
+    output: |
+      true
+exercise:
+  text:
+    pl: |
+      Utwórz ładowarkę, która pomija niepełną ostatnią partię. Zamiast rozmiaru partii podaj
+      `TorchData::DataLoaderOptions.new(4).drop_last(true)`. Policz partie.
+    en: |
+      Create a loader that skips the incomplete last batch. Instead of the batch size pass
+      `TorchData::DataLoaderOptions.new(4).drop_last(true)`. Count the batches.
+  code: |
+    full_only = TorchData.make_data_loader(stacked, TorchData::DataLoaderOptions.new(4).drop_last(true))
+    count = 0
+    each_batch(full_only) { count += 1 }
+    p count
+  output: |
+    2

@@ -1,0 +1,127 @@
+id: checkpoints
+level: intermediate
+title: { pl: Wznawianie uczenia, en: Resuming training }
+summary:
+  pl: "Zapisz model, stan optymalizatora i numer epoki w jednym pliku i kontynuuj po przerwie."
+  en: "Save the model, optimizer state and epoch number in one file and continue after a break."
+steps:
+  - title: { pl: Uczenie do przerwania, en: Training that gets interrupted }
+    text:
+      pl: |
+        Długie uczenie warto co jakiś czas zapisywać. Same wagi nie wystarczą: Adam pamięta średnie gradientów i bez nich
+        kontynuuje inaczej. Na początek uczymy model przez 5 epok.
+      en: |
+        Long training is worth saving from time to time. Weights alone are not enough: Adam remembers averages of gradients
+        and continues differently without them. We start by training a model for 5 epochs.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+      Archive = Torch::Serialize
+
+      def build
+        model = NN::Sequential.new(NN::LinearImpl.new(1, 8), NN::TanhImpl.new, NN::LinearImpl.new(8, 1))
+        [model, Torch::Optim::Adam.new(model.parameters, lr: 0.05)]
+      end
+
+      def train(model, optimizer, epochs)
+        inputs = Torch.linspace(-1, 1, 50).unsqueeze(1)
+        epochs.times do
+          optimizer.zero_grad
+          NN::Functional.mse_loss(model.forward(inputs), inputs.pow(2)).backward
+          optimizer.step
+        end
+      end
+
+      Torch.manual_seed(1)
+      model, optimizer = build
+      train(model, optimizer, 5)
+  - title: { pl: Zapisz punkt kontrolny, en: Save a checkpoint }
+    text:
+      pl: |
+        `OutputArchive` to plik z nazwanymi wpisami. Model i optymalizator zapisz do osobnych archiwów i włóż je do głównego.
+        Liczby i napisy zapisuje się bezpośrednio.
+      en: |
+        An `OutputArchive` is a file with named entries. Save the model and the optimizer to separate archives and put them in
+        the main one. Numbers and strings are written directly.
+    code: |
+      def save_checkpoint(path, model, optimizer, epoch)
+        archive = Archive::OutputArchive.new
+        { 'model' => model, 'optimizer' => optimizer }.each do |name, object|
+          part = Archive::OutputArchive.new
+          object.save(part)
+          archive.write(name, part)
+        end
+        archive.write('epoch', epoch)
+        archive.save_to(path)
+      end
+
+      save_checkpoint('checkpoint.pt', model, optimizer, 5)
+      p File.exist?('checkpoint.pt')
+    output: |
+      true
+  - title: { pl: Wczytaj i kontynuuj, en: Load and continue }
+    text:
+      pl: |
+        Przy odczycie utwórz model i optymalizator tak samo jak na początku, a potem wczytaj ich stan. Argument `:value` oznacza
+        odczyt zwykłej wartości zamiast tensora.
+      en: |
+        When loading, create the model and the optimizer the same way as at the start and then load their state. The `:value`
+        argument means reading a plain value instead of a tensor.
+    code: |
+      def load_checkpoint(path, model, optimizer)
+        archive = Archive::InputArchive.new.load_from(path)
+        { 'model' => model, 'optimizer' => optimizer }.each do |name, object|
+          part = Archive::InputArchive.new
+          archive.read(name, part)
+          object.load(part)
+        end
+        archive.read('epoch', :value)
+      end
+
+      resumed_model, resumed_optimizer = build
+      p load_checkpoint('checkpoint.pt', resumed_model, resumed_optimizer)
+    output: |
+      5
+  - title: { pl: Sprawdź zgodność, en: Check that it matches }
+    text:
+      pl: |
+        Uczymy oba modele przez kolejne 5 epok. Jeśli zapisaliśmy wszystko, wagi będą takie same, jakby przerwy nie było.
+        Trzeci model dostaje wagi, ale nowy optymalizator, i kończy gdzie indziej.
+      en: |
+        We train both models for another 5 epochs. If everything was saved, the weights are the same as if there had been no
+        break. A third model gets the weights but a new optimizer, and it ends up elsewhere.
+    code: |
+      def same?(left, right)
+        left.parameters.zip(right.parameters).all? { |a, b| Torch.allclose(a, b) }
+      end
+
+      weights_only, fresh_optimizer = build
+      model.save('weights.pt')
+      weights_only.load('weights.pt')
+
+      train(model, optimizer, 5)
+      train(resumed_model, resumed_optimizer, 5)
+      train(weights_only, fresh_optimizer, 5)
+      p same?(model, resumed_model)
+      p same?(model, weights_only)
+    output: |
+      true
+      false
+exercise:
+  text:
+    pl: "Zapisz archiwum z wpisem `note` o treści `best` oraz `loss` równym 0,25. Wczytaj je i wypisz oba wpisy."
+    en: "Save an archive with a `note` entry containing `best` and a `loss` entry equal to 0.25. Load it and print both."
+  code: |
+    archive = Archive::OutputArchive.new
+    archive.write('note', 'best')
+    archive.write('loss', 0.25)
+    archive.save_to('note.pt')
+
+    loaded = Archive::InputArchive.new.load_from('note.pt')
+    puts loaded.read('note', :value)
+    puts loaded.read('loss', :value)
+  output: |
+    best
+    0.25
