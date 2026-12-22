@@ -806,7 +806,7 @@ void define_value() {
     });
     JDEF(use_class, "user", 0, 0, return wrap_node(UseH::get(self).use.user););
     JDEF(use_class, "offset", 0, 0, return ruint(UseH::get(self).use.offset););
-    JDEF(use_class, "==", 1, 1, return flag(rb_typeddata_is_kind_of(argv[0], &UseH::type) && UseH::get(self).use == UseH::get(argv[0]).use););
+    JDEF(use_class, "==", 1, 1, return flag(rb_typeddata_is_kind_of(argv[0], &UseH::type) && UseH::get(self).use.operator==(UseH::get(argv[0]).use)););
 }
 
 void define_block() {

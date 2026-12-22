@@ -568,7 +568,7 @@ void register_types(VALUE c10d) {
     XDEF(reduce_op_class, "op", 0, 0, return symbol(red_ops[static_cast<int>(reduce_op_ref(self).op_)]););
     XDEF(reduce_op_class, "==", 1, 1, {
         auto& op = reduce_op_ref(self);
-        if (rb_typeddata_is_kind_of(argv[0], &Owned<OpP>::type)) return flag(op == reduce_op_ref(argv[0]));
+        if (rb_typeddata_is_kind_of(argv[0], &Owned<OpP>::type)) return flag(op.operator==(reduce_op_ref(argv[0])));
         if (RB_INTEGER_TYPE_P(argv[0])) return flag(op == static_cast<std::uint8_t>(integer(argv[0])));
         return flag(op == red_op(argv[0]));
     });

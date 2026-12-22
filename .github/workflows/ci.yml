@@ -99,17 +99,6 @@ jobs:
           # Równoległe cl.exe nie mogą pisać do jednego pliku PDB.
           $env:_CL_ = '/Z7'
           ruby -v
-          # DIAGNOSTYKA
-          $PWD.Path; New-Item -ItemType Directory "$env:RUNNER_TEMP\diag" | Out-Null
-          Push-Location "$env:RUNNER_TEMP\diag"
-          Copy-Item "$env:GITHUB_WORKSPACE\ext\rbtorch_ai\*" . -Recurse
-          ruby extconf.rb
-          $PSNativeCommandUseErrorActionPreference = $false
-          jom /N archive.obj
-          nmake /N archive.obj
-          jom V=1 arrow.obj custom.obj
-          Get-ChildItem *.obj,*.exe,*.lib
-          Pop-Location
           ruby -S gem build rbtorch_ai.gemspec
           ruby -S gem install --local --no-document (Get-Item rbtorch_ai-*.gem).FullName
           # Paczki Ruby MSVC nie mają certyfikatów CA.
