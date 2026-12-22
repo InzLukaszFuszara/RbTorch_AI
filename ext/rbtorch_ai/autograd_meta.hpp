@@ -564,7 +564,7 @@ VALUE delay_capture(VALUE self) {
         c10::WarningUtils::WarningHandlerGuard guard(&object<DelayHandler>(self));
         return rb_protect(rb_yield, self, &state);
     });
-    if (state) rb_jump_tag(state);
+    if (state) return continue_raise(state);
     return result;
 }
 

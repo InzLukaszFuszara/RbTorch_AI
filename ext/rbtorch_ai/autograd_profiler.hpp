@@ -547,7 +547,7 @@ VALUE record_profile_new(int argc, VALUE* argv, VALUE klass) {
     VALUE text = ruby_string(holder->stream.str());
     rb_protect([](VALUE pair) { return rb_funcall(rb_ary_entry(pair, 0), rb_intern("write"), 1, rb_ary_entry(pair, 1)); },
                rb_assoc_new(target, text), &state);
-    if (state) rb_jump_tag(state);
+    if (state) return continue_raise(state);
     return result;
 }
 VALUE tls_legacy_guard_new(int argc, VALUE* argv, VALUE klass) {

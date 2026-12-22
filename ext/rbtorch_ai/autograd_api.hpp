@@ -228,7 +228,7 @@ VALUE guarded(VALUE klass, Make make) {
         return output;
     });
     RB_GC_GUARD(object);
-    if (state) rb_jump_tag(state);
+    if (state) return continue_raise(state);
     return result;
 }
 VALUE guard_close(VALUE self) {
