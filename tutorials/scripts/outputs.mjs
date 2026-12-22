@@ -18,7 +18,9 @@ async function outputs(codes) {
   const directory = await mkdtemp(join(tmpdir(), 'tutorial-'));
   try {
     await writeFile(join(directory, 'tutorial.rb'), codes.join(`\nputs '${MARKER}'\n`));
-    const { stdout, stderr } = await promisify(execFile)('ruby', ['tutorial.rb'], { cwd: directory });
+    // Programy działają równolegle, więc każdy dostaje jeden wątek obliczeń.
+    const env = { ...process.env, OMP_NUM_THREADS: process.env.OMP_NUM_THREADS ?? '1' };
+    const { stdout, stderr } = await promisify(execFile)('ruby', ['tutorial.rb'], { cwd: directory, env });
     if (stderr) throw new Error(stderr);
     return stdout.split(`${MARKER}\n`);
   } finally {
