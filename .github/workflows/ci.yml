@@ -1,6 +1,12 @@
 name: CI
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: Platform to test
+        type: choice
+        default: all
+        options: [all, linux-x64, linux-arm64, windows, wine]
 
 permissions:
   contents: read
@@ -19,19 +25,19 @@ env:
 
 jobs:
   linux:
-    name: Ubuntu 24.04, Ruby ${{ matrix.ruby }}
-    runs-on: ubuntu-24.04
+    name: Ubuntu 24.04 ${{ matrix.arch }}, Ruby ${{ matrix.ruby }}
+    if: contains(fromJSON('["all", "linux-x64", "linux-arm64"]'), inputs.platform)
+    runs-on: ${{ matrix.arch == 'arm64' && 'ubuntu-24.04-arm' || 'ubuntu-24.04' }}
     timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
+        arch: ${{ fromJSON(inputs.platform == 'all' && '["x64", "arm64"]' || inputs.platform == 'linux-arm64' && '["arm64"]' || '["x64"]') }}
+        ruby: ['3.1', '3.2', '3.3', '3.4', '4.0']
         include:
           # Numo wymaga Ruby 3.2, a Polars 3.3.
           - { ruby: '3.1', missing: numo polars }
           - { ruby: '3.2', missing: polars }
-          - { ruby: '3.3', missing: '' }
-          - { ruby: '3.4', missing: '' }
-          - { ruby: '4.0', missing: '' }
     env:
       MISSING_GEMS: ${{ matrix.missing }}
     steps:
@@ -68,6 +74,7 @@ jobs:
 
   windows:
     name: Windows MSVC, Ruby ${{ matrix.ruby }}
+    if: contains(fromJSON('["all", "windows"]'), inputs.platform)
     runs-on: windows-2022
     timeout-minutes: 180
     strategy:
@@ -117,6 +124,7 @@ jobs:
 
   wine:
     name: Linux/Wine MSVC, Ruby ${{ matrix.ruby }}
+    if: contains(fromJSON('["all", "wine"]'), inputs.platform)
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     strategy:

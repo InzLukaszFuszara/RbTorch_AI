@@ -24,7 +24,9 @@ import urllib.request
 import zipfile
 from pathlib import Path
 
-CPU_LIBS = ("libc10.so", "libtorch_cpu.so", "libgomp.so.1", "libgomp.so", "libshm.so")
+# The aarch64 wheel also carries Arm Compute Library, NVPL and libgfortran, needed by libtorch_cpu.so.
+CPU_LIBS = ("libc10.so", "libtorch_cpu.so", "libgomp.so*", "libshm.so", "libarm_compute*.so", "libnvpl_*.so*",
+            "libgfortran.so*")
 RUNTIME = ("cudart", "cupti")
 
 
@@ -75,9 +77,9 @@ def assemble(torch, runtime, out):
     (out / "lib").mkdir(parents=True, exist_ok=True)
     for name in ("include", "share"):
         link(torch / name, out / name)
-    for name in CPU_LIBS:
-        if (torch / "lib" / name).exists():
-            link(torch / "lib" / name, out / "lib" / name)
+    for pattern in CPU_LIBS:
+        for lib in sorted((torch / "lib").glob(pattern)):
+            link(lib, out / "lib" / lib.name)
     for lib in sorted(runtime.rglob("lib*.so.*")):
         if re.match(r"lib(cudart|cupti)\.so\.\d+$", lib.name):
             link(lib.resolve(), out / "lib" / lib.name)
