@@ -10,6 +10,9 @@
 
 ### Naprawione
 
+- Instrukcje dla Linuksa i WSL (BUILDING_LINUX.md, BUILDING_WINDOWS.md, README): pobranie źródeł jest przed pobraniem LibTorch,
+  a lista pakietów zawiera `python3-pip`. `tools/libtorch_fetch.py` przed pobieraniem sprawdza pip i kompilator C
+  i podaje polecenie, które je instaluje.
 - `tools/run_tests.rb` na Ruby 4.0 nie wykonywał żadnego testu, a CI pokazywało sukces. Plik bez wykonanych testów jest teraz błędem.
 - Referencja `module_adaptive_log_softmax` nie zależy od procesora. Konstruktor `AdaptiveLogSoftmaxWithLoss` w LibTorch losuje
   wagi warstw w kolejności wybranej przez kompilator, więc przy tym samym ziarnie x86_64 i ARM64 dają inne wagi początkowe.

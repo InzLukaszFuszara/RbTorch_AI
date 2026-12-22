@@ -13,6 +13,8 @@ gets symlinks to include/, share/, libc10.so and libtorch_cpu.so, the CUDA runti
 their own wheels (libtorch_cpu.so needs them even without a GPU) and an empty stub libtorch.so.
 DEST/torch-<V>/torch is the unpacked wheel (LIBTORCH for the --enable-cuda and --enable-python
 variants). Nothing is built or tested.
+
+Needs pip for the given Python and a C compiler (cc).
 """
 import argparse
 import json
@@ -32,6 +34,20 @@ RUNTIME = ("cudart", "cupti")
 
 def pip(python, *args):
     subprocess.run([python, "-m", "pip", *args], check=True)
+
+
+def check_tools(python):
+    """Stop before the download when pip or cc is missing."""
+    missing = []
+    if subprocess.run([python, "-m", "pip", "--version"], capture_output=True).returncode:
+        missing.append(("pip", "python3-pip"))
+    if shutil.which("cc") is None:
+        missing.append(("cc (C compiler)", "build-essential"))
+    if missing:
+        names = ", ".join(name for name, _ in missing)
+        packages = " ".join(package for _, package in missing)
+        raise SystemExit(f"Missing tools for {python}: {names}\n"
+                         f"On Ubuntu or Debian run: sudo apt update && sudo apt install -y {packages}")
 
 
 def wheel(python, version, dest):
@@ -117,6 +133,7 @@ def main():
         return
     if args.dest is None:
         parser.error("DEST is required")
+    check_tools(args.python)
     dest = args.dest.resolve()
     (dest / "wheels").mkdir(parents=True, exist_ok=True)
     archive = wheel(args.python, args.version, dest / "wheels")

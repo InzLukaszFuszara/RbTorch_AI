@@ -102,25 +102,34 @@ W kolumnie `VERSION` przy Ubuntu powinna widnieć wartość `2`. Jeśli widnieje
 wykonaj `wsl --set-version Ubuntu-24.04 2`. W razie problemów sprawdź
 [instrukcję Microsoft](https://learn.microsoft.com/pl-pl/windows/wsl/install).
 
-## 2. Zainstaluj narzędzia i LibTorch wewnątrz Ubuntu
+## 2. Zainstaluj narzędzia i pobierz źródła w Ubuntu
 
 Uruchom Ubuntu z menu Start albo przez `wsl -d Ubuntu-24.04` w PowerShell.
-**Od tego miejsca do końca kroku 4 używaj terminala Bash w Ubuntu.**
+**Od tego miejsca do końca kroku 5 używaj terminala Bash w Ubuntu.**
 Polecenie `cd ~` przenosi projekt na linuksowy system plików.
 
 ```bash
 cd ~
 sudo apt update
-sudo apt install -y build-essential ruby-full ruby-dev git curl unzip ca-certificates
+sudo apt install -y build-essential ruby-full ruby-dev python3-pip git curl unzip ca-certificates
 uname -m
 ruby -v
 ```
 
 Sprawdź, czy architektura to `x86_64`, a wersja MRI Ruby to co najmniej 3.1.
+Pobierz źródła z gałęzi main. Jeśli masz już źródła 2.10.2 w Ubuntu, przejdź tylko do ich katalogu.
+
+```bash
+git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
+cd RbTorch_AI
+git switch main
+```
+
+## 3. Zainstaluj LibTorch
+
 Dla WSL użyj **linuksowej** wersji LibTorch 2.15.0 CPU z nagłówkami
 [PyTorch C++ API](https://docs.pytorch.org/cppdocs/) i bibliotekami współdzielonymi.
-Złóż ją jak w [BUILDING_LINUX.md](BUILDING_LINUX.md#2-zainstaluj-libtorch), krok 2,
-po pobraniu źródeł z kroku 3 (skrypt tools/libtorch_fetch.py jest w repozytorium):
+W katalogu z `rbtorch_ai.gemspec` złóż ją skryptem opisanym w [BUILDING_LINUX.md](BUILDING_LINUX.md#3-zainstaluj-libtorch), krok 3:
 
 ```bash
 python3 -B tools/libtorch_fetch.py 2.15.0 "$HOME/.local/opt/libtorch"
@@ -131,25 +140,18 @@ ls "$LIBTORCH/include/ATen/ATen.h" "$LIBTORCH/lib/"{libtorch,libtorch_cpu,libc10
 Oczekuj czterech plików. Zachowaj katalog LibTorch po instalacji i ustawiaj `LIBTORCH`
 w każdej nowej sesji przed budową.
 
-## 3. Zbuduj i zainstaluj gem
+## 4. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 2.10.2 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
-W przeciwnym razie pobierz je z gałęzi main.
-
-```bash
-git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
-cd RbTorch_AI
-git switch main
-```
-
-Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompiluje C++.
+W tym samym katalogu utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Ostatnia komenda kompiluje C++.
+Przy pamięci mniejszej niż 8 GB zmień `-j4` na `-j1`.
 
 ```bash
+export MAKEFLAGS="-j4"
 gem build rbtorch_ai.gemspec
 gem install --local --user-install --no-document rbtorch_ai-2.10.2.gem
 ```
 
-## 4. Sprawdź działanie
+## 5. Sprawdź działanie
 
 ```bash
 ruby -e 'gem "rbtorch_ai", "= 2.10.2"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
