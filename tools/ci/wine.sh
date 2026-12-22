@@ -87,3 +87,11 @@ WINEPATH=$(sed -E 's/(^|;)\\/\1z:\\/g' <<< "$WINEPATH")
   # Wine nie ma GetNumaNodeProcessorMaskEx, której OpenMP używa do przypisania wątków do rdzeni.
   echo 'KMP_AFFINITY=disabled'
 } >> "$GITHUB_ENV"
+
+# Usługi Wine dziedziczą wyjście programu, który je uruchomił, więc ten, kto czyta je do końca, czekałby
+# na ich zamknięcie. Dlatego startują tutaj i działają do końca zadania.
+server=/usr/lib/wine/wineserver
+"$server" -k || true
+"$server" -w
+"$server" -p < /dev/null > /dev/null 2>&1
+retry 120 wine wineboot < /dev/null > /dev/null 2>&1
