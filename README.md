@@ -35,14 +35,12 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji. Na Ubuntu 24.04 (pe
 
 ```sh
 sudo apt update
-sudo apt install -y build-essential ruby-full ruby-dev python3-pip git
-git clone https://github.com/InzLukaszFuszara/RbTorch_AI.git
-cd RbTorch_AI
-python3 -B tools/libtorch_fetch.py 2.15.0 "$HOME/.local/opt/libtorch"
+sudo apt install -y build-essential ruby-full ruby-dev python3-pip curl
+curl -fsSLO https://raw.githubusercontent.com/InzLukaszFuszara/RbTorch_AI/main/tools/libtorch_fetch.py
+python3 -B libtorch_fetch.py 2.15.0 "$HOME/.local/opt/libtorch"
 export LIBTORCH="$HOME/.local/opt/libtorch/libtorch-2.15.0-cpu"
 export MAKEFLAGS="-j4"
-gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-2.10.2.gem
+gem install --user-install --no-document rbtorch_ai
 ```
 
 ```ruby

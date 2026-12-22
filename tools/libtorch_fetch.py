@@ -14,7 +14,8 @@ their own wheels (libtorch_cpu.so needs them even without a GPU) and an empty st
 DEST/torch-<V>/torch is the unpacked wheel (LIBTORCH for the --enable-cuda and --enable-python
 variants). Nothing is built or tested.
 
-Needs pip for the given Python and a C compiler (cc).
+Needs pip for the given Python and a C compiler (cc). The file has no other dependencies: the installation
+guide downloads it alone, without the repository.
 """
 import argparse
 import json
@@ -109,6 +110,17 @@ def assemble(torch, runtime, out):
         raise SystemExit("Unresolved libraries: " + "; ".join(missing))
 
 
+def header_version(include):
+    """MAJOR.MINOR.PATCH from the headers (same files as VERSION_HEADERS in tools/libtorch.py)."""
+    for header in ("torch/headeronly/version.h", "torch/csrc/api/include/torch/version.h"):
+        if (include / header).is_file():
+            text = (include / header).read_text(encoding="utf-8")
+            parts = [re.search(rf"#define TORCH_VERSION_{p}\s+(\d+)", text) for p in ("MAJOR", "MINOR", "PATCH")]
+            if all(parts):
+                return ".".join(m[1] for m in parts)
+    return None
+
+
 def windows(version, python_tag="cp312"):
     """Address and SHA-256 of the Windows x64 wheel (PyPI JSON API)."""
     with urllib.request.urlopen(f"https://pypi.org/pypi/torch/{version}/json") as response:
@@ -145,12 +157,10 @@ def main():
         pip(args.python, "install", "--quiet", "--target", str(runtime), *pins)
     out = dest / f"libtorch-{args.version}-cpu"
     assemble(torch_dir / "torch", runtime, out)
-    sys.path.insert(0, str(Path(__file__).parent))
-    import libtorch
-    found = libtorch.version_of(out)
+    found = header_version(out / "include")
     if found != args.version:
         raise SystemExit(f"Wheel headers report {found}")
-    print(f"LIBTORCH={out}  # {libtorch.cxx_standard(out)}; full wheel: {torch_dir / 'torch'}")
+    print(f"LIBTORCH={out}  # full wheel: {torch_dir / 'torch'}")
     shutil.rmtree(torch_dir / "torch/__pycache__", ignore_errors=True)
 
 
