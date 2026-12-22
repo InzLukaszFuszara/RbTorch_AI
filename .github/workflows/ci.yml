@@ -69,7 +69,6 @@ jobs:
         run: npx cucumber-js
 
   windows:
-    if: false
     name: Windows MSVC, Ruby ${{ matrix.ruby }}
     runs-on: windows-2022
     timeout-minutes: 180
@@ -100,6 +99,16 @@ jobs:
           # Równoległe cl.exe nie mogą pisać do jednego pliku PDB.
           $env:_CL_ = '/Z7'
           ruby -v
+          # DIAGNOSTYKA
+          $PWD.Path; New-Item -ItemType Directory "$env:RUNNER_TEMP\diag" | Out-Null
+          Push-Location "$env:RUNNER_TEMP\diag"
+          ruby "$env:GITHUB_WORKSPACE\ext\rbtorch_ai\extconf.rb"
+          Select-String -Path Makefile -Pattern '^(CXX|CC|CXXFLAGS|CFLAGS|CPPFLAGS|COUTFLAG|INCFLAGS|CSRCFLAG|DEFS|Q|ECHO\S*)\s*=|-c |^\.|^\{|:$' | ForEach-Object { $_.Line }
+          jom /N archive.obj
+          nmake /N archive.obj
+          jom V=1 custom.obj
+          Get-ChildItem *.obj,*.exe,*.lib
+          Pop-Location
           ruby -S gem build rbtorch_ai.gemspec
           ruby -S gem install --local --no-document (Get-Item rbtorch_ai-*.gem).FullName
           # Paczki Ruby MSVC nie mają certyfikatów CA.
@@ -143,9 +152,9 @@ jobs:
           SSL_CERT_FILE: Z:\etc\ssl\certs\ca-certificates.crt
         run: |
           ruby -v
-          ruby 'C:\ruby\bin\gem' build rbtorch_ai.gemspec
-          ruby 'C:\ruby\bin\gem' install --local --no-document rbtorch_ai-*.gem
-          ruby 'C:\ruby\bin\gem' install --no-document minitest -v '~> 5.20'
+          gem build rbtorch_ai.gemspec
+          gem install --local --no-document rbtorch_ai-*.gem
+          gem install --no-document minitest -v '~> 5.20'
       - name: Build log
         if: failure()
         run: find "$WINEPREFIX/drive_c/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;

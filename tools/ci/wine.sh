@@ -49,7 +49,12 @@ cat > "$RUNNER_TEMP/bin/ruby" <<'SCRIPT'
 #!/bin/sh
 exec wine 'C:\ruby\bin\ruby.exe' "$@"
 SCRIPT
-chmod +x "$RUNNER_TEMP/bin/ruby"
+# Skryptów bez rozszerzenia z C:\ruby\bin Ruby w Wine nie otwiera, więc `gem` uruchamia bibliotekę.
+cat > "$RUNNER_TEMP/bin/gem" <<'SCRIPT'
+#!/bin/sh
+exec ruby -e "require 'rubygems/gem_runner'; Gem::GemRunner.new.run(ARGV)" -- "$@"
+SCRIPT
+chmod +x "$RUNNER_TEMP/bin/ruby" "$RUNNER_TEMP/bin/gem"
 echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 
 overrides=$WINEDLLOVERRIDES

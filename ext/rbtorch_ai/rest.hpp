@@ -1301,10 +1301,10 @@ void register_rest(VALUE mod) {
     RB_SDEF(functorch, "get_copy_of_func_torch_tls", functorch_copy, 0);
     RB_SDEF(functorch, "set_func_torch_tls", functorch_set, 1);
     RB_SDEF(indexing, "handle_dim_in_multi_dim_indexing", handle_dim, -1);
-    VALUE interface = define_extra<at::AcceleratorHooksInterface>(mod, "AcceleratorHooksInterface");
-    RB_DEF(interface, "has_primary_context", hooks_has_primary_context, 1);
-    RB_DEF(interface, "is_built", hooks_is_built, 0);
-    RB_DEF(interface, "is_available", hooks_is_available, 0);
+    VALUE hooks_interface = define_extra<at::AcceleratorHooksInterface>(mod, "AcceleratorHooksInterface");
+    RB_DEF(hooks_interface, "has_primary_context", hooks_has_primary_context, 1);
+    RB_DEF(hooks_interface, "is_built", hooks_is_built, 0);
+    RB_DEF(hooks_interface, "is_available", hooks_is_available, 0);
     define_extra<at::cuda::NVRTC>(mod, "Cuda::NVRTC");
     RB_DEF(context_class, "get_accelerator_hooks_interface", hooks_interface, -1);
     RB_DEF(context_class, "get_nvrtc", context_nvrtc, 0);

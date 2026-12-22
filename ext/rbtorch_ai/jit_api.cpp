@@ -1196,7 +1196,7 @@ void register_api(VALUE jit) {
                      &string_reader_class, &pickler_class, &unpickler_class, &writeable_class, &attr_error_class})
         rb_global_variable(k);
     VALUE box = rb_path2class("RbTorchAI::C10::IValue");
-    rb_define_method(box, "to_module", RUBY_METHOD_FUNC(+[](VALUE self) -> VALUE {
+    rb_define_method(box, "to_module", rbtorch::Method0([](VALUE self) -> VALUE {
         return checked([&] {
             auto& v = Owned<c10::IValue>::get(self);
             TORCH_CHECK(v.isModule());

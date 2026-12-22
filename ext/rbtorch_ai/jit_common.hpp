@@ -46,13 +46,13 @@ using Stack = std::vector<c10::IValue>;
 #define JIT_IS(k) (id == rb_intern(#k))
 // Method with arity check before entering C++ (rb_raise must not skip destructors).
 #define JDEF(klass, name, lo, hi, ...)                                                            \
-    rb_define_method(klass, name, RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE self) -> VALUE { \
+    rb_define_method(klass, name, rbtorch::MethodArgs([](int argc, VALUE* argv, VALUE self) -> VALUE { \
         rb_check_arity(argc, lo, hi);                                                             \
         (void)argv; (void)self;                                                                   \
         return checked([&]() -> VALUE { __VA_ARGS__ });                                           \
     }), -1)
 #define JSDEF(klass, name, lo, hi, ...)                                                           \
-    rb_define_singleton_method(klass, name, RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE self) -> VALUE { \
+    rb_define_singleton_method(klass, name, rbtorch::MethodArgs([](int argc, VALUE* argv, VALUE self) -> VALUE { \
         rb_check_arity(argc, lo, hi);                                                             \
         (void)argv; (void)self;                                                                   \
         return checked([&]() -> VALUE { __VA_ARGS__ });                                           \

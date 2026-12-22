@@ -80,7 +80,7 @@ void register_unwind(VALUE mod) {
     });
     // torch::unwind::stats is declared in unwind.h but not exported by libtorch_cpu 2.15.0 (no TORCH_API)
     // and reads the library's internal unwind cache, so it cannot be called or copied faithfully.
-    rb_define_singleton_method(unwind, "stats", RUBY_METHOD_FUNC(+[](VALUE) -> VALUE {
+    rb_define_singleton_method(unwind, "stats", rbtorch::Method0([](VALUE) -> VALUE {
         rb_raise(rb_eNotImpError, "torch::unwind::stats is not exported by libtorch_cpu 2.15.0");
     }), 0);
     XSDEF(mod, "get_cpp_stacktraces_enabled", 0, 0, return flag(torch::get_cpp_stacktraces_enabled()););
@@ -114,7 +114,7 @@ VALUE py(F body) {
 // Declared TORCH_PYTHON_API functions whose definitions libtorch_python 2.15.0 does not export
 // (they initialise or write LibTorch-internal static state, so they are not copied either).
 #define UNAVAILABLE(k, name, cpp)                                                              \
-    rb_define_singleton_method(k, name, RUBY_METHOD_FUNC(+[](int, VALUE*, VALUE) -> VALUE {     \
+    rb_define_singleton_method(k, name, rbtorch::MethodArgs([](int, VALUE*, VALUE) -> VALUE {     \
         rb_raise(rb_eNotImpError, "%s is not exported by libtorch_python 2.15.0", cpp);          \
         return Qnil;                                                                           \
     }), -1)

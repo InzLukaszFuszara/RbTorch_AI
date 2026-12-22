@@ -134,7 +134,7 @@ void register_stable(VALUE mod) {
         rb_define_method(klass, name, RUBY_METHOD_FUNC(stable::metadata), 0);
     for (auto name : {"size","stride"}) rb_define_method(klass, name, RUBY_METHOD_FUNC(stable::dimension), 1);
     // operator=(const Tensor&) copies the shared handle; operator=(Tensor&&) is assign(other, move: true).
-    rb_define_method(klass, "assign", RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE self) -> VALUE {
+    rb_define_method(klass, "assign", rbtorch::MethodArgs([](int argc, VALUE* argv, VALUE self) -> VALUE {
         rb_check_arity(argc, 1, 2);
         bool move = argc == 2 && RTEST(argv[1]);
         VALUE ref = rb_iv_get(argv[0], "@get");

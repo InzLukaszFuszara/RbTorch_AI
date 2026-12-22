@@ -524,7 +524,7 @@ void register_stores(VALUE c10d) {
     // StoreTimeoutGuard(store, timeout): the block runs with the timeout, close restores it.
     VALUE guard = define_class("C10d::StoreTimeoutGuard");
     using GuardH = Owned<c10d::StoreTimeoutGuard>;
-    rb_define_singleton_method(guard, "new", RUBY_METHOD_FUNC(+[](VALUE klass, VALUE store, VALUE timeout) -> VALUE {
+    rb_define_singleton_method(guard, "new", rbtorch::Method2([](VALUE klass, VALUE store, VALUE timeout) -> VALUE {
         VALUE obj = checked([&] { return GuardH::create(klass, store_ref(store), millis(timeout)); });
         rb_iv_set(obj, "@store", store);
         if (!rb_block_given_p()) return obj;
@@ -1625,7 +1625,7 @@ void register_hooks(VALUE c10d) {
     for (auto& b : builtins) {
         VALUE klass = define_class(b.name, cpp);
         rb_ivar_set(klass, rb_intern("@factory"), ULL2NUM(reinterpret_cast<uintptr_t>(b.make)));
-        rb_define_singleton_method(klass, "new", RUBY_METHOD_FUNC(+[](VALUE k, VALUE group) -> VALUE {
+        rb_define_singleton_method(klass, "new", rbtorch::Method1([](VALUE k, VALUE group) -> VALUE {
             return checked([&] {
                 auto make = reinterpret_cast<HookP (*)(const GroupP&)>(NUM2ULL(rb_ivar_get(k, rb_intern("@factory"))));
                 VALUE obj = Owned<HookP>::create(k, make(held<GroupP>(group)));
