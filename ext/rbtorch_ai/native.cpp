@@ -37,6 +37,7 @@ namespace value_types { void register_all(VALUE); }
 namespace implementation { void register_all(VALUE, VALUE); }
 namespace containers { void register_all(VALUE); }
 void register_inputs(VALUE, VALUE);
+void register_interop(VALUE);
 void register_jit(VALUE);
 void register_frontend(VALUE, VALUE, VALUE);
 extern VALUE storage_class;
@@ -200,6 +201,7 @@ extern "C" void Init_native() {
     ext::register_c10_additions(mod, core);
     custom::register_values(core);
     register_inputs(mod, scalar_class);
+    register_interop(mod);
     register_jit(mod);
     checked([&] { register_operators(mod); return Qnil; });
     meta::register_all(mod);
