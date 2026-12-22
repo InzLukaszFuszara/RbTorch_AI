@@ -1,5 +1,16 @@
 # Zmiany
 
+## 2.9.0
+
+Trzeci etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).
+
+### Dodane
+
+- `require 'rbtorch_ai/polars'` (opcjonalnie, wymaga gema polars-df): `RbTorchAI.from_polars` przyjmuje
+  `Polars::Series` i `Polars::DataFrame`, z opcjami `dtype:`, `device:`, `null:` i `share:`.
+- `Tensor#to_polars(name:, schema:)` zwraca `Series` dla 1D, `DataFrame` dla 2D i `Series` typu `Polars::Array`
+  dla większej liczby wymiarów.
+
 ## 2.8.0
 
 Drugi etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).

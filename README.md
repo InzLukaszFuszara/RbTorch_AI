@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 2.8.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.9.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -20,7 +20,8 @@ Wersja 2.5.0 domyka autograd (467 ID) i TorchScript (1492 ID) dla LibTorch 2.15.
 Wersja 2.6.0 kończy przejście na LibTorch 2.15.0: 18884 z 18899 publicznych deklaracji ma ścieżkę Ruby (otwarte: 15 ID XPU), warianty CUDA 13.2 i CPython budują się i ładują, obliczeń na GPU i Windows x64 nie sprawdzono ([CHANGELOG](CHANGELOG.md#260)).
 Wersja 2.7.0 dodaje opcjonalną wymianę danych z [Numo::NArray](#numonarray) ([CHANGELOG](CHANGELOG.md#270)).
 Wersja 2.8.0 dodaje wspólną pamięć z Numo bez kopiowania i zbiór `NumoDataset` ([CHANGELOG](CHANGELOG.md#280)).
-Środowisko weryfikacji 2.8.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
+Wersja 2.9.0 dodaje opcjonalną wymianę danych z [Polars](#polars) ([CHANGELOG](CHANGELOG.md#290)).
+Środowisko weryfikacji 2.9.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
 Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
@@ -28,7 +29,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-2.8.0.gem
+gem install --local rbtorch_ai-2.9.0.gem
 ```
 
 ```ruby
@@ -79,6 +80,28 @@ p dataset.get(1).target.item # 1
 
 Nie wywołuj `free` ani `store_binary` na tablicy, z której korzysta tensor: zwalniają one wspólną pamięć,
 a gem nie może tego wykryć.
+
+## Polars
+
+Zainstaluj [polars-df](https://github.com/ankane/ruby-polars) (Ruby >= 3.3) i wczytaj `rbtorch_ai/polars`.
+
+```ruby
+require 'rbtorch_ai/polars'
+
+frame = Polars::DataFrame.new({ 'a' => [1, 2, nil], 'b' => [0.5, 1.5, 2.5] })
+x = RbTorchAI.from_polars(frame, dtype: :float32, null: 0)
+p x.sizes # [3, 2]
+values, mask = RbTorchAI.from_polars(frame['a'], null: :mask)
+p mask.sum.item # 2
+p (x * 2).to_polars(schema: frame.columns)['b'].to_a # [1.0, 3.0, 5.0]
+p RbTorchAI.arange(3).to_polars(name: 'id').to_a # [0, 1, 2]
+```
+
+`Series` daje tensor 1D (typ `Polars::Array` wielowymiarowy), a `DataFrame` tensor wiersze × kolumny.
+Domyślnie braki danych zgłaszają ArgumentError; `null:` przyjmuje też `:nan`, wartość albo `:mask`.
+Kolumny różnych typów wymagają `dtype:`. Typy bez odpowiednika (tekst, listy, daty, Categorical) zgłaszają TypeError.
+Dane są kopiowane. `from_polars(series, share: true)` pomija kopię dla liczbowej `Series` bez braków i z jednym
+fragmentem; dane Polars są niezmienne, więc nie wykonuj na takim tensorze operacji w miejscu.
 
 ## Znane ograniczenia 2.0.0
 
