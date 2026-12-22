@@ -19,9 +19,7 @@ if RUBY_PLATFORM.match?(/mswin|mingw/)
   $CXXFLAGS << " /std:#{LibTorchVersion.cxx_standard(root)} #{WindowsBuild::FLAGS.join(' ')}"
   $LOCAL_LIBS << " #{build.libraries}"
   create_makefile('rbtorch_ai/native')
-  # jom (parallel NMAKE, MAKE=jom) cannot read the header list of mkmf; a gem build starts from scratch.
-  makefile = File.read('Makefile')
-  File.write('Makefile', makefile.sub('$(OBJS): $(HDRS) $(ruby_headers)', '')) if ENV['MAKE']&.include?('jom')
+  File.write('Makefile', WindowsBuild.jom_makefile(File.read('Makefile'))) if ENV['MAKE']&.include?('jom')
   exit
 end
 
