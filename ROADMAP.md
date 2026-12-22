@@ -5,6 +5,7 @@ Wersja 1.0 rozpoczęła [audyt](audit/README.md), a 1.1 dodała natywną kompila
 na Windows x64. [Plan 1.2–2.0](#plan-pokrycia-api) rozdziela dalsze prace
 i określa, kiedy można potwierdzić pełną zgodność.
 [Plan 2.1–2.6](#plan-aktualizacji-do-libtorch-215-2126) przenosi gem na LibTorch 2.15.0.
+[Plan 2.7–2.10](#plan-zgodności-z-numo-i-polars-27210) dodaje wymianę danych z Numo::NArray i Ruby Polars.
 
 ## Kamienie milowe
 
@@ -45,6 +46,10 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.4 | c10 i ATen na 2.15 | 2.4.0 — c10 3639/3639 i ATen 8668/8668 ID; 125 nowych lub zmienionych ID bez testu |
 | 2.5 | Autograd, torch::nn, trening i TorchScript na 2.15 | 2.5.0 — 467, 2528, 565 i 1492 ID, komplet; referencje C++ zgodne |
 | 2.6 | Rozszerzenia, konfiguracje i wydanie na 2.15 | 2.6.0 — 1525/1540 ID, razem 18884/18899; 15 ID XPU otwarte, GPU i Windows: brak sprzętu |
+| 2.7 | Numo::NArray: konwersja z kopią | planowany |
+| 2.8 | Numo::NArray: wspólna pamięć i dane treningowe | planowany |
+| 2.9 | Polars: Series i DataFrame przez Arrow | planowany |
+| 2.10 | Polars w treningu: zbiory i partie z LazyFrame | planowany |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5315,3 +5320,152 @@ w 2.15 i `THPStream_init` czeka w tabelach otwartych, obok 14 ID XPU bez sprzęt
 8. `libtorch_diff.py rebind` dla zmienionych ID, których metody działają, potem generatory etapów i
    tools/c10_additions.py dla reszty.
 9. Weryfikacja wyłącznie ID `added` i `changed` (`aten_verify.py --missing`); ID bez zmian zachowują dowody.
+
+## Plan zgodności z Numo i Polars (2.7–2.10)
+
+**Cel: przekazywanie danych między `RbTorchAI::Tensor`, `Numo::NArray` i Polars bez pośrednich tablic Ruby.**
+Plan dotyczy gemów [numo-narray-alt](https://github.com/yoshoku/numo-narray-alt) 0.12.1
+i [polars-df](https://github.com/ankane/ruby-polars) 0.27.1 (stan z 22.12.2026). Każdy etap to jedna wersja gema.
+
+| Wersja | Zakres | Zależy od |
+|---|---|---|
+| 2.7 | Wspólna warstwa pamięci i konwersja z kopią: Tensor ↔ `Numo::NArray` | 2.6 |
+| 2.8 | Współdzielenie pamięci z Numo i dane Numo w `RbTorchAI::Data` | 2.7 |
+| 2.9 | Polars: `Series` i `DataFrame` ↔ Tensor przez Arrow C Data Interface | 2.7 |
+| 2.10 | Dane treningowe z Polars: zbiory, partie z `LazyFrame`, przykłady | 2.8, 2.9 |
+
+### Ustalenia wspólne
+
+- **Zakres API.** Konwersje nie należą do PyTorch C++ API. Nie wchodzą do audit/scope.tsv ani do licznika
+  18884/18899. Są wyjątkiem od zasady odwzorowywania wyłącznie PyTorch C++ API; 2.7 dopisuje go do KNOWLEDGE.md.
+- **Zależności opcjonalne.** `require 'rbtorch_ai'` nie wczytuje Numo ani Polars, a gemspec ich nie wymaga.
+  Obsługę włącza `require 'rbtorch_ai/numo'` lub `require 'rbtorch_ai/polars'`. Brak gema daje `LoadError`
+  z nazwą pakietu do instalacji. numo-narray-alt wymaga Ruby >= 3.2, a polars-df >= 3.3; RbTorch_AI pozostaje przy >= 3.1.
+- **Kopia jest domyślna.** Współdzielenie wymaga `share: true` i zgłasza `ArgumentError`, gdy jest niemożliwe.
+  Nigdy nie przechodzi po cichu na kopię.
+- **Typ nie zmienia się po cichu.** Typ bez odpowiednika zgłasza `TypeError` z podpowiedzią, jak go przekonwertować.
+  Zmianę typu włącza `dtype:`.
+- **Urządzenia i autograd.** Eksport przyjmuje gęsty tensor CPU. Dla tensora z GPU błąd wskazuje `cpu`,
+  a dla tensora z `requires_grad` wskazuje `detach`. Widoki sprzężone i zanegowane są rozwijane przed eksportem.
+- **Bez zmian w obcych klasach.** Gem nie dopisuje metod do `Numo::NArray` ani klas `Polars`.
+
+### Typy danych
+
+| Typ Tensor | Numo | Polars | Uwagi |
+|---|---|---|---|
+| float32, float64 | SFloat, DFloat | Float32, Float64 | |
+| int8, int16, int32, int64 | Int8, Int16, Int32, Int64 | te same nazwy | |
+| uint8, uint16, uint32, uint64 | UInt8, UInt16, UInt32, UInt64 | te same nazwy | LibTorch ma mniej operacji dla uint16–uint64 |
+| bool | Bit | Boolean | Numo i Arrow pakują bity, więc zawsze kopia |
+| complex64, complex128 | SComplex, DComplex | brak | Polars: `TypeError` |
+| float16 | brak | Float16 | Numo: wymaga `dtype: :float32` |
+| bfloat16 i typy kwantyzowane | brak | brak | wymagają jawnej konwersji |
+| brak | RObject | String, List, Struct, Decimal, Object | `TypeError` |
+| int64 lub int32 po jawnej zgodzie | brak | Date, Datetime, Duration, Time, Categorical, Enum | etap 2.10 |
+
+### 2.7 — Numo::NArray: konwersja z kopią
+
+| Metoda Ruby | Działanie |
+|---|---|
+| `RbTorchAI.from_numo(narray, dtype: nil, device: nil)` | Tensor o kształcie i typie tablicy Numo |
+| `RbTorchAI::Tensor#to_numo` | `Numo::NArray` o kształcie i typie tensora |
+
+- [ ] Natywna warstwa ext/rbtorch_ai/interop.cpp: tensor z bajtów, kształtu i typu oraz bajty z tensora.
+  Kontrola przepełnienia i rozmiaru bufora przed kopiowaniem. Korzysta z niej także 2.9.
+- [ ] `from_numo` i `to_numo` przez publiczne `to_binary` i `from_binary` Numo, bez kompilowania z nagłówkami Numo.
+  Dzięki temu gem buduje się bez Numo, a kod powinien działać też z pierwotnym numo-narray (do sprawdzenia).
+- [ ] `Numo::Bit` ↔ bool: rozpakowanie i spakowanie bitów, także gdy liczba elementów nie dzieli się przez 8.
+- [ ] Widoki Numo (transpozycja, krok, lista indeksów) i nieciągłe tensory. Tablice puste i zerowymiarowe.
+  Tablice o odwróconej kolejności bajtów zgłaszają błąd albo są zamieniane przed kopią.
+- [ ] `RbTorchAI.tensor(narray)` jako skrót do `from_numo`, gdy obsługa Numo jest wczytana.
+- [ ] Testy: test/numo_test.rb pomijany bez gema; każdy typ z tabeli, wartości graniczne, NaN, nieskończoności, błędy.
+- [ ] Gemfile: grupa opcjonalna z numo-narray-alt i polars-df. KNOWLEDGE.md, README, RDoc i CHANGELOG.
+
+**Warunek odbioru** — dla każdego wspólnego typu Tensor → Numo → Tensor i Numo → Tensor → Numo zachowuje kształt,
+typ i bajty. Pomiar dla 10 mln wartości float32 jest zapisany obok czasu drogi przez tablicę Ruby.
+Gem buduje się, instaluje i przechodzi testy ładowania bez Numo.
+
+### 2.8 — Numo::NArray: wspólna pamięć i dane treningowe
+
+| Metoda Ruby | Działanie |
+|---|---|
+| `RbTorchAI.from_numo(narray, share: true)` | Tensor na pamięci Numo; zapis widać po obu stronach |
+| `RbTorchAI::Tensor#to_numo(share: true)` | Numo czyta pamięć tensora; pierwszy zapis w Numo tworzy kopię |
+
+- [ ] Numo → Tensor: `at::from_blob` na wskaźniku z `nary_get_pointer_for_read_write` i `nary_get_offset`.
+  Funkcje wyszukiwane w czasie działania w załadowanej bibliotece narray, bo gem nie linkuje się z Numo.
+  Tylko tablice ciągłe (`contiguous?`); pozostałe, `Bit` i zamrożone zgłaszają `ArgumentError`.
+- [ ] Tensor trzyma `Numo::NArray` przez `gvl::Held`. Deleter LibTorch może działać w dowolnym wątku,
+  więc tylko kolejkuje zwolnienie.
+- [ ] Tensor → Numo: `from_binary` na zamrożonym napisie wskazującym pamięć tensora. Numo nie jest właścicielem
+  tej pamięci i kopiuje ją przed zapisem. Napis trzeba zamrozić przez `rb_obj_freeze`: `String#freeze` kopiuje
+  krótkie napisy i zrywa współdzielenie. Napis trzyma `Storage` tensora.
+- [ ] Zablokować zmianę rozmiaru współdzielonej pamięci tensora (`set_resizable(false)`), jak `Tensor.numpy()` w PyTorch.
+- [ ] Opisać ograniczenie: `NArray#free` i `store_binary` zwalniają lub podmieniają bufor mimo istniejącego
+  tensora. Gem nie może tego wykryć, więc nie wolno ich wywoływać na współdzielonej tablicy.
+- [ ] `RbTorchAI::Data::Datasets::NumoDataset.new(features, target = nil)`: przykłady dla istniejących samplerów i DataLoader,
+  bez tworzenia tablic Ruby.
+- [ ] Testy czasu życia: GC i `GC.compact` po usunięciu każdej ze stron, widoki, zwolnienie z innego wątku.
+
+**Warunek odbioru** — obie strony mają ten sam adres danych, a żaden test czasu życia nie odczytuje zwolnionej
+pamięci (przebieg z AddressSanitizer lub Valgrind). Model uczy się na `NumoDataset` z tym samym wynikiem
+co na `TensorDataset` przy tym samym ziarnie.
+
+### 2.9 — Polars: Series i DataFrame
+
+| Metoda Ruby | Działanie |
+|---|---|
+| `RbTorchAI.from_polars(series, dtype: nil, null: :raise, share: false)` | Tensor 1D, a z typu `Array` tensor wielowymiarowy |
+| `RbTorchAI.from_polars(frame, dtype: nil, null: :raise)` | Tensor 2D: wiersze × kolumny |
+| `RbTorchAI::Tensor#to_polars(name: nil, schema: nil)` | `Series` dla 1D, `DataFrame` dla 2D, `Series` typu `Array` dla 3D i więcej |
+
+- [ ] Wymiana przez [Arrow C Stream](https://arrow.apache.org/docs/format/CStreamInterface.html): `arrow_c_stream`
+  w polars-df zwraca obiekt, którego `to_i` jest adresem `ArrowArrayStream`. Struktury ABI zdefiniowane w gemie,
+  bez zależności od Arrow, Rust i Numo. `Series#to_numo` nie nadaje się na drogę pośrednią, bo przechodzi
+  przez tablicę Ruby i zamienia liczby całkowite z brakami na DFloat.
+- [ ] Import `Series`: wiele fragmentów, niezerowe `offset` po `slice`, pusta seria, mapa bitowa braków,
+  Boolean spakowany w bitach, `Array` o stałej szerokości, także zagnieżdżony.
+- [ ] Braki danych: `null: :raise` (domyślnie, błąd podaje nazwę kolumny i liczbę braków), `null: :nan`
+  (tylko typy zmiennoprzecinkowe lub z `dtype:`), `null: liczba` (wypełnienie), `null: :mask` (para: wartości i maska bool).
+- [ ] Import `DataFrame`: kolumny leżą w osobnych buforach, więc macierz zawsze powstaje przez jedną kopię.
+  Różne typy kolumn wymagają `dtype:`; błąd wymienia kolumny i ich typy.
+- [ ] `share: true` tylko dla liczbowej `Series` z jednym fragmentem i bez braków. Dane Polars są niezmienne, a tensor
+  nie ma trybu tylko do odczytu, więc RDoc ostrzega przed operacjami w miejscu. Bufor zwalnia `release` z Arrow.
+- [ ] Eksport: obiekt Ruby z `arrow_c_stream`, który przyjmują `Polars::Series.new` i `Polars::DataFrame.new`.
+  Bufor trzyma `at::Tensor` do wywołania `release`, bez API Ruby, bo Polars może zwolnić go w swoim wątku.
+  Strumień nieodebrany przez Polars zwalnia GC.
+- [ ] Błąd w połowie strumienia zwalnia wszystkie pobrane tablice i schemat. Adres strumienia jest używany raz.
+- [ ] Testy: test/polars_test.rb pomijany bez gema; każdy typ z tabeli, wszystkie tryby `null:`, fragmenty,
+  `slice`, wycieki po wielu konwersjach.
+
+**Warunek odbioru** — `Series` i `DataFrame` bez braków wracają z tensora z tymi samymi wartościami, typami i nazwami
+kolumn podanymi w `schema:`. Pomiar 10 mln wartości float32 jest zapisany w porównaniu z drogą przez `to_a`.
+
+### 2.10 — Polars w treningu
+
+| Metoda Ruby | Działanie |
+|---|---|
+| `RbTorchAI::Data::Datasets::PolarsDataset.new(frame, features:, label: nil, dtype: nil)` | Zbiór z `DataFrame`: cechy i etykiety z kolumn |
+| `RbTorchAI::Data::Datasets::PolarsBatches.new(lazy_frame, features:, label: nil, batch_size:)` | Kolejne partie z `LazyFrame` bez wczytania całości |
+| `RbTorchAI.from_polars(frame, as: :hash)` | Hash: nazwa kolumny → tensor 1D; kolumny mogą mieć różne typy |
+
+- [ ] `PolarsDataset`: konwersja raz przy tworzeniu, potem wybór wierszy po stronie LibTorch. Działa z istniejącymi
+  samplerami i DataLoader.
+- [ ] `PolarsBatches` na `LazyFrame#collect_batches` i interfejsie zbiorów stanowych. Partie Polars nie muszą mieć
+  rozmiaru `batch_size`, więc są łączone i dzielone. polars-df oznacza tę metodę jako niestabilną i wolniejszą
+  od natywnych ujść, więc zależność zostaje w jednej klasie.
+- [ ] Kolumny czasu jako int64 po `temporal: :integer`, z jednostką w RDoc. `Categorical` i `Enum` jako kody
+  po `categorical: :codes`, razem ze słownikiem kategorii. Bez tych opcji: `TypeError`.
+- [ ] Przykład od pliku Parquet do wyuczonego modelu i predykcji zapisanych jako kolumna Polars. Przykład z Numo.
+- [ ] Tabela sprawdzonych wersji numo-narray-alt i polars-df w README oraz procedura sprawdzania nowych wydań.
+- [ ] Windows: gotowy pakiet polars-df jest dla `x64-mingw-ucrt`, a natywny wariant RbTorch_AI używa Ruby MSVC
+  (`x64-mswin64`). Sprawdzić kompilację obu gemów na MSVC albo zapisać brak obsługi. WSL 2 działa jak Linux.
+
+**Warunek odbioru** — oba przykłady działają z zainstalowanego gema na Linuksie. `PolarsBatches` podaje każdy wiersz
+dokładnie raz, a zużycie pamięci nie rośnie z liczbą partii.
+
+### Poza planem
+
+- Bezpośrednia wymiana danych na GPU: Numo i polars-df trzymają dane w pamięci CPU. Tensor trafia na GPU przez `device:` lub `to`.
+- Funkcje Numo i Polars wykonywane przez LibTorch oraz tensory jako wyrażenia Polars.
+- red-arrow i inne gemy z Arrow. Warstwa z 2.9 może je obsłużyć później, jeśli udostępnią ten sam strumień.
