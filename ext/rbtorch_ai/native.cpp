@@ -7,7 +7,7 @@
 #include <c10/core/StreamGuard.h>
 #include <torch/nn/functional.h>
 #include <torch/nn/functional/activation.h>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include "api.hpp"
 #include "gvl.hpp"
 

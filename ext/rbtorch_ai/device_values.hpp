@@ -4,7 +4,7 @@
 #include <c10/core/Allocator.h>
 #include <c10/core/CachingDeviceAllocator.h>
 #include "api.hpp"
-#include <ruby.h>
+#include "ruby_headers.hpp"
 
 namespace rbtorch {
 namespace device_values {

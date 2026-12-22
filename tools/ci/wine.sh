@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Przygotowuje na Ubuntu 24.04 (GitHub Actions) Wine z MSVC, LibTorch dla Windows i Ruby x64-mswin64.
-#   tools/ci/wine.sh ruby.tgz
+#   tools/ci/wine.sh 3.4.13
 # Kolejne kroki zadania dostają w PATH polecenie `ruby`, które uruchamia Ruby w Wine.
 set -euo pipefail
-ruby_archive=$(realpath "$1")
+ruby=ruby-$1-x64-mswin64_140
 repository=$(realpath "$(dirname "$0")/../..")
 msvc=$RUNNER_TEMP/msvc
 
@@ -11,8 +11,8 @@ sudo apt-get update -qq
 sudo apt-get install -y -qq --no-install-recommends wine wine64 msitools ca-certificates
 
 export WINEPREFIX=$RUNNER_TEMP/wine WINEDEBUG=-all
-# Biblioteki C++ z katalogu Ruby zamiast niepełnych odpowiedników z Wine.
-export WINEDLLOVERRIDES='mscoree,mshtml=;concrt140,msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,vcruntime140,vcruntime140_1=n,b'
+# Biblioteki C++ dołączone do kompilatora zamiast niepełnych odpowiedników z Wine.
+export WINEDLLOVERRIDES='mscoree,mshtml=;ucrtbase,concrt140,msvcp140,msvcp140_1,msvcp140_2,msvcp140_atomic_wait,vcruntime140,vcruntime140_1=n,b'
 # Wine 9 z Ubuntu kończy pracę błędem, gdy tego katalogu nie ma.
 export XDG_RUNTIME_DIR=$RUNNER_TEMP/run
 mkdir -p -m 700 "$XDG_RUNTIME_DIR"
@@ -31,7 +31,15 @@ curl -fsSLo "$RUNNER_TEMP/torch.zip" "${wheel[0]}"
 echo "${wheel[1]}  $RUNNER_TEMP/torch.zip" | sha256sum -c
 drive=$WINEPREFIX/drive_c
 unzip -q "$RUNNER_TEMP/torch.zip" 'torch/include/*' 'torch/lib/*' 'torch/share/*' -d "$drive"
-tar -xzf "$ruby_archive" -C "$drive"
+cd "$RUNNER_TEMP"
+package=https://cache.ruby-lang.org/pub/ruby/binaries/mswin64/$ruby.zip
+curl -fsSLO "$package" -O "$package.sha256"
+sha256sum -c "$ruby.zip.sha256"
+unzip -q "$ruby.zip" -d "$drive"
+mv "$drive/$ruby" "$drive/ruby"
+# Ruby szuka tablicy plików w kodzie ucrtbase.dll Microsoftu, więc odpowiednik z Wine nie wystarcza.
+find "$msvc" -ipath '*redist*ucrt*' -name 'ucrtbase.dll'
+cp "$(find "$msvc" -ipath '*redist*ucrt*x64*' -name 'ucrtbase.dll' | sort | tail -1)" "$drive/ruby/bin/"
 curl -fsSLo "$RUNNER_TEMP/jom.zip" https://download.qt.io/official_releases/jom/jom.zip
 unzip -q "$RUNNER_TEMP/jom.zip" -d "$drive/jom"
 

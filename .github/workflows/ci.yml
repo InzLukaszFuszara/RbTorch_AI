@@ -71,43 +71,8 @@ jobs:
         working-directory: tutorials
         run: npx cucumber-js
 
-  # Ruby dla obu wariantów MSVC. Gotowe paczki są od 3.4, starsze serie kompilujemy.
-  ruby-mswin:
-    name: Ruby ${{ matrix.ruby }} MSVC
-    runs-on: windows-2022
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - uses: actions/cache@v6
-        id: cache
-        with:
-          path: ruby-mswin
-          key: ruby-mswin-${{ matrix.ruby }}-${{ hashFiles('tools/ci/ruby_mswin.ps1') }}
-      - name: Download or build Ruby
-        if: steps.cache.outputs.cache-hit != 'true'
-        shell: pwsh
-        run: |
-          . .\tools\ci\msvc.ps1
-          .\tools\ci\ruby_mswin.ps1 -Version '${{ matrix.ruby }}' -Destination "$env:RUNNER_TEMP\ruby"
-          New-Item -ItemType Directory ruby-mswin | Out-Null
-          tar -czf ruby-mswin/ruby.tgz -C $env:RUNNER_TEMP ruby
-      - uses: actions/upload-artifact@v7
-        with:
-          name: ruby-mswin-${{ matrix.ruby }}
-          path: ruby-mswin/ruby.tgz
-          compression-level: 0
-          retention-days: 1
-
   windows:
     name: Windows MSVC, Ruby ${{ matrix.ruby }}
-    needs: ruby-mswin
-    if: ${{ !cancelled() }}
     runs-on: windows-2022
     timeout-minutes: 180
     strategy:
@@ -123,20 +88,15 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: actions/download-artifact@v8
-        with:
-          name: ruby-mswin-${{ matrix.ruby }}
-          path: ${{ runner.temp }}
       - name: Build and install the gem
         shell: pwsh
         run: |
           . .\tools\ci\msvc.ps1
-          tar -xzf "$env:RUNNER_TEMP\ruby.tgz" -C $env:RUNNER_TEMP
-          .\tools\windows_dependencies.ps1 -Destination "$env:RUNNER_TEMP\sdk" -LibTorchOnly
+          .\tools\windows_dependencies.ps1 -Destination "$env:RUNNER_TEMP\sdk" -RubyVersion '${{ matrix.ruby }}'
           Invoke-WebRequest https://download.qt.io/official_releases/jom/jom.zip -OutFile "$env:RUNNER_TEMP\jom.zip"
           Expand-Archive "$env:RUNNER_TEMP\jom.zip" "$env:RUNNER_TEMP\jom"
-          $env:Path = "$env:RUNNER_TEMP\ruby\bin;$env:RUNNER_TEMP\jom;$env:Path"
-          Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP\ruby\bin"
+          $env:Path = "$env:RUNNER_TEMP\jom;$env:Path"
+          Add-Content $env:GITHUB_PATH (Split-Path (Get-Command ruby).Source)
           Add-Content $env:GITHUB_ENV "LIBTORCH=$env:LIBTORCH"
           $env:MAKE = 'jom'
           # Równoległe cl.exe nie mogą pisać do jednego pliku PDB.
@@ -144,9 +104,12 @@ jobs:
           ruby -v
           ruby -S gem build rbtorch_ai.gemspec
           ruby -S gem install --local --no-document (Get-Item rbtorch_ai-*.gem).FullName
+          # Paczki Ruby MSVC nie mają certyfikatów CA.
+          $env:SSL_CERT_FILE = (Get-Item 'C:\Program Files\Git\*\etc\ssl\cert.pem')[0].FullName
+          ruby -S gem install --no-document minitest -v '~> 5.20'
       - name: Build log
         if: failure()
-        run: find "$RUNNER_TEMP/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
+        run: find "$RUNNER_TEMP"/sdk/ruby-* \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
       - name: Gem tests (Minitest)
         run: ruby tools/run_tests.rb
       - name: Tutorials (Cucumber)
@@ -159,8 +122,6 @@ jobs:
 
   wine:
     name: Linux/Wine MSVC, Ruby ${{ matrix.ruby }}
-    needs: ruby-mswin
-    if: ${{ !cancelled() }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     strategy:
@@ -176,20 +137,18 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - uses: actions/download-artifact@v8
-        with:
-          name: ruby-mswin-${{ matrix.ruby }}
-          path: ${{ runner.temp }}
       - name: Install Wine, MSVC and Ruby
-        run: tools/ci/wine.sh "$RUNNER_TEMP/ruby.tgz"
+        run: tools/ci/wine.sh '${{ matrix.ruby }}'
       - name: Build and install the gem
         env:
           MAKE: jom
           _CL_: /Z7
+          SSL_CERT_FILE: Z:\etc\ssl\certs\ca-certificates.crt
         run: |
           ruby -v
           ruby -S gem build rbtorch_ai.gemspec
           ruby -S gem install --local --no-document rbtorch_ai-*.gem
+          ruby -S gem install --no-document minitest -v '~> 5.20'
       - name: Build log
         if: failure()
         run: find "$WINEPREFIX/drive_c/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;

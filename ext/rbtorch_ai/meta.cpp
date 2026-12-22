@@ -8,7 +8,7 @@
 #include <ATen/core/boxing/impl/make_boxed_from_unboxed_functor.h>
 #include <ATen/core/dispatch/Dispatcher.h>
 #include <array>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include "api.hpp"
 
 namespace rbtorch {

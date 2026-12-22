@@ -2,7 +2,7 @@
 #include <torch/nn.h>
 #include <torch/serialize/archive.h>
 #include <typeindex>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include "bridge.hpp"
 
 namespace rbtorch {

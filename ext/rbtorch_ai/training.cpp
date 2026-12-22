@@ -7,7 +7,7 @@
 #include <torch/data/transforms/stack.h>
 #include <torch/data/datasets/tensor.h>
 #include <torch/serialize/archive.h>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include <deque>
 #include "bridge.hpp"
 #include "optim_fields.inc"
