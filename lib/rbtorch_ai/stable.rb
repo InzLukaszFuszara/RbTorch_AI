@@ -1,11 +1,10 @@
 # frozen_string_literal: true
 
 module RbTorchAI
-  # Interfejs torch::stable dla LibTorch 2.8. Operacje bez stabilnych nagłówków
+  # Interfejs torch::stable. Klasy Device, Accelerator::DeviceGuard i Accelerator::Stream oraz metadane
+  # tensora są w ext_stable.cpp. Operacje bez stabilnych nagłówków
   # korzystają z ATen, co wymaga ponownej kompilacji przy zmianie ABI.
   module Stable
-    # Urządzenie c10 z indeksem opcjonalnym.
-    Device = C10::Device
     # Blokowy tryb wnioskowania c10.
     InferenceMode = RbTorchAI::InferenceMode
 
@@ -13,16 +12,6 @@ module RbTorchAI
     class Tensor
       # Tensor ATen utrzymujący tę samą pamięć.
       attr_reader :get
-
-      %i[sizes strides scalar_type layout].each do |method|
-        define_method(method) { get.public_send(method) }
-      end
-
-      # Zmienia śledzenie gradientów na oryginalnym tensorze.
-      def set_requires_grad(enabled) # rubocop:disable Naming/AccessorMethodName
-        get.requires_grad_(enabled)
-        self
-      end
     end
 
     # Całkowity SymInt przechowywany bez wskaźnika do węzła symbolicznego.
@@ -69,11 +58,6 @@ module RbTorchAI
 
     # Adaptery c10 dla akceleratorów.
     module Accelerator
-      # Strażnik bieżącego urządzenia w wątku Ruby.
-      DeviceGuard = C10::DeviceGuard
-      # Strumień akceleratora reprezentowany przez c10.
-      Stream = C10::Stream
-
       # Pożyczony uchwyt cuBLAS aktywnego urządzenia.
       def self.get_current_cudablas_handle # rubocop:disable Naming/AccessorMethodName
         Cuda.get_current_cudablas_handle

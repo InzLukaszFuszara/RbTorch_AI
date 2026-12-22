@@ -78,10 +78,10 @@ void register_unwind(VALUE mod) {
         auto lib = torch::unwind::libraryFor(frames[i]);
         return lib ? rb_assoc_new(rstr(lib->first), ULL2NUM(lib->second)) : Qnil;
     });
-    // torch::unwind::stats is declared in unwind.h but not exported by libtorch_cpu 2.8.0 (no TORCH_API)
+    // torch::unwind::stats is declared in unwind.h but not exported by libtorch_cpu 2.15.0 (no TORCH_API)
     // and reads the library's internal unwind cache, so it cannot be called or copied faithfully.
     rb_define_singleton_method(unwind, "stats", RUBY_METHOD_FUNC(+[](VALUE) -> VALUE {
-        rb_raise(rb_eNotImpError, "torch::unwind::stats is not exported by libtorch_cpu 2.8.0");
+        rb_raise(rb_eNotImpError, "torch::unwind::stats is not exported by libtorch_cpu 2.15.0");
     }), 0);
     XSDEF(mod, "get_cpp_stacktraces_enabled", 0, 0, return flag(torch::get_cpp_stacktraces_enabled()););
     XSDEF(mod, "get_symbolize_mode", 0, 0, return mode_value(torch::get_symbolize_mode()););
@@ -111,11 +111,11 @@ VALUE py(F body) {
     });
 }
 #define PYDEF(k, name, lo, hi, ...) XSDEF(k, name, lo, hi, return py([&]() -> VALUE { __VA_ARGS__ }););
-// Declared TORCH_PYTHON_API functions whose definitions libtorch_python 2.8.0 does not export
+// Declared TORCH_PYTHON_API functions whose definitions libtorch_python 2.15.0 does not export
 // (they initialise or write LibTorch-internal static state, so they are not copied either).
 #define UNAVAILABLE(k, name, cpp)                                                              \
     rb_define_singleton_method(k, name, RUBY_METHOD_FUNC(+[](int, VALUE*, VALUE) -> VALUE {     \
-        rb_raise(rb_eNotImpError, "%s is not exported by libtorch_python 2.8.0", cpp);          \
+        rb_raise(rb_eNotImpError, "%s is not exported by libtorch_python 2.15.0", cpp);          \
         return Qnil;                                                                           \
     }), -1)
 // Errors raised by CPython calls are fetched and re-raised as Ruby RuntimeError.
@@ -168,7 +168,14 @@ void register_cpython(VALUE m) {
     PYDEF(m, "thp_memory_format_init", 1, 1, THPMemoryFormat_init(obj(argv[0])); return Qnil;);
     PYDEF(m, "thp_stream_check", 1, 1, return flag(THPStream_Check(obj(argv[0]))););
     PYDEF(m, "thp_stream_wrap", 1, 1, return own(THPStream_Wrap(stream_value(argv[0]))););
-    UNAVAILABLE(m, "thp_stream_init", "THPStream_init");
+    PYDEF(m, "thp_stream_init", 1, 1, checked_py<int>([&] { THPStream_init(obj(argv[0])); return 0; }); return Qnil;);
+    // THPStream_dealloc_common frees the object it gets, so it runs on a new Python stream made here.
+    PYDEF(m, "thp_stream_dealloc_common", 1, 1, {
+        PyObject* stream = THPStream_Wrap(stream_value(argv[0]));
+        TORCH_CHECK(stream && Py_REFCNT(stream) == 1, "Expected a new Python stream");
+        THPStream_dealloc_common(reinterpret_cast<THPStream*>(stream));
+        return Qnil;
+    });
     UNAVAILABLE(m, "thp_exception_init", "THPException_init");
     UNAVAILABLE(m, "thp_generator_init", "THPGenerator_init");
     PYDEF(m, "thp_generator_wrap", 1, 1, return own(THPGenerator_Wrap(generator_arg(argv[0]))););
@@ -214,6 +221,12 @@ void register_cpython(VALUE m) {
     PYDEF(m, "thp_utils_unpack_index", 1, 1, return LL2NUM(checked_py<int64_t>([&] { return THPUtils_unpackIndex(obj(argv[0])); })););
     PYDEF(m, "thp_utils_unpack_int", 1, 1, return INT2NUM(checked_py<int32_t>([&] { return THPUtils_unpackInt(obj(argv[0])); })););
     PYDEF(m, "thp_utils_unpack_long", 1, 1, return LL2NUM(checked_py<int64_t>([&] { return THPUtils_unpackLong(obj(argv[0])); })););
+    // THPUtils_unpackInteger<T>: T is int64_t (default) or uint64_t (:uint64).
+    PYDEF(m, "thp_utils_unpack_integer", 1, 2, {
+        if (argc < 2 || is_symbol(argv[1], "int64")) return LL2NUM(checked_py<int64_t>([&] { return THPUtils_unpackInteger<int64_t>(obj(argv[0])); }));
+        TORCH_CHECK(is_symbol(argv[1], "uint64"), "Expected :int64 or :uint64");
+        return ULL2NUM(checked_py<uint64_t>([&] { return THPUtils_unpackInteger<uint64_t>(obj(argv[0])); }));
+    });
     PYDEF(m, "thp_utils_unpack_uint32", 1, 1, return UINT2NUM(checked_py<uint32_t>([&] { return THPUtils_unpackUInt32(obj(argv[0])); })););
     PYDEF(m, "thp_utils_unpack_uint64", 1, 1, return ULL2NUM(checked_py<uint64_t>([&] { return THPUtils_unpackUInt64(obj(argv[0])); })););
 
@@ -238,7 +251,19 @@ void register_cpython(VALUE m) {
         for (auto& t : list) push(out, t.defined() ? wrap_tensor(t) : Qnil);
         return out;
     });
-    PYDEF(m, "thp_variable_wrap", 1, 1, return own(THPVariable_Wrap(jit::tensor_arg(argv[0]))););
+    // thp_variable_wrap(tensor, type = nil): type is a subclass of torch.Tensor.
+    PYDEF(m, "thp_variable_wrap", 1, 2, {
+        const at::Tensor tensor = jit::tensor_arg(argv[0]);
+        if (argc < 2 || NIL_P(argv[1])) return own(THPVariable_Wrap(tensor));
+        TORCH_CHECK(PyType_Check(obj(argv[1])), "Expected a Python type");
+        auto type = reinterpret_cast<PyTypeObject*>(obj(argv[1]));
+        return own(checked_py<PyObject*>([&] { return THPVariable_Wrap(tensor, type); }));
+    });
+    // THPVariable_Wrap(TensorBase&&): moves a second reference of the tensor; the Ruby handle stays valid.
+    PYDEF(m, "thp_variable_wrap_move", 1, 1, {
+        at::Tensor tensor = jit::tensor_arg(argv[0]);
+        return own(THPVariable_Wrap(at::TensorBase(std::move(tensor))));
+    });
     PYDEF(m, "thp_variable_wrap_list", 1, 1, return own(THPVariable_WrapList(jit::tensors(argv[0]))););
     UNAVAILABLE(m, "thp_variable_init_module", "THPVariable_initModule");
 
@@ -285,7 +310,7 @@ void register_cpython(VALUE m) {
         std::exception_ptr e;
         auto message = str(argv[1]);
         try {
-            if (is_symbol(argv[0], "type_error")) throw torch::TypeError("%s", message.c_str());
+            if (is_symbol(argv[0], "type_error")) throw torch::TypeError(message);
             if (is_symbol(argv[0], "attribute_error")) throw torch::AttributeError(message);
             if (is_symbol(argv[0], "c10_error")) TORCH_CHECK(false, message);
             if (is_symbol(argv[0], "index_error")) TORCH_CHECK_INDEX(false, message);
@@ -297,9 +322,21 @@ void register_cpython(VALUE m) {
         torch::translate_exception_to_python(e);
         return rstr(fetch_error());
     });
+    // throw_python_error(message): sets a Python RuntimeError and throws it from C++ (Ruby RuntimeError).
+    PYDEF(m, "throw_python_error", 1, 1, {
+        auto message = str(argv[0]);
+        checked_py<int>([&]() -> int {
+            PyErr_SetString(PyExc_RuntimeError, message.c_str());
+            torch::throw_python_error();
+        });
+        return Qnil;
+    });
     VALUE error = define_class("Python::PyTorchError");
     using ErrorP = std::shared_ptr<torch::PyTorchError>;
-    XSDEF(error, "type_error", 1, 1, return Owned<ErrorP>::create(self, std::make_shared<torch::TypeError>("%s", str(argv[0]).c_str())););
+    XSDEF(error, "type_error", 0, 1, {
+        if (!argc) return Owned<ErrorP>::create(self, std::make_shared<torch::TypeError>());
+        return Owned<ErrorP>::create(self, std::make_shared<torch::TypeError>(str(argv[0])));
+    });
     // PyTorchError() and PyTorchError(std::string) through the AttributeError subclass (PyTorchError is abstract).
     XSDEF(error, "attribute_error", 0, 1, {
         if (!argc) return Owned<ErrorP>::create(self, std::make_shared<torch::AttributeError>());

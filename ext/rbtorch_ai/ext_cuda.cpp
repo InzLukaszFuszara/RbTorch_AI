@@ -6,6 +6,8 @@
 #include "ext_common.hpp"
 #ifdef RBTORCH_CUDA
 #include <ATen/cuda/CUDAContextLight.h>
+#include <ATen/cuda/MemPool.h>
+#include <c10/cuda/CUDAAllocatorConfig.h>
 #include <c10/cuda/CUDACachingAllocator.h>
 #include <c10/cuda/CUDADeviceAssertionHost.h>
 #include <c10/cuda/CUDAException.h>
@@ -19,6 +21,8 @@
 #include <c10/xpu/XPUFunctions.h>
 #include <c10/xpu/XPUStream.h>
 #endif
+
+#undef ALLOC  // ruby/internal/memory.h; collides with c10::CachingDeviceAllocator::RecordContext::ALLOC
 
 namespace rbtorch {
 c10::Stream stream_value(VALUE);
@@ -40,14 +44,19 @@ c10::DeviceIndex index(VALUE v) { return static_cast<c10::DeviceIndex>(NUM2INT(v
 using device_values::pool_id;
 using device_values::pool_value;
 
-// Memory from raw_alloc: freed by close (raw_delete) unless released earlier.
+// Memory from raw_alloc: freed by close (raw_delete) unless released earlier. Memory returned as
+// c10::DataPtr (allocate_with_address, BLAS workspaces) is freed by its own deleter.
 struct RawAllocation {
+    c10::DataPtr data;
     void* ptr = nullptr;
     cca::CUDAAllocator* owner = nullptr;
     RawAllocation() = default;
     RawAllocation(void* p, cca::CUDAAllocator* a) : ptr(p), owner(a) {}
-    RawAllocation(RawAllocation&& o) noexcept : ptr(o.ptr), owner(o.owner) { o.ptr = nullptr; }
+    explicit RawAllocation(c10::DataPtr d) : data(std::move(d)), ptr(data.get()) {}
+    RawAllocation(RawAllocation&& o) noexcept
+        : data(std::move(o.data)), ptr(std::exchange(o.ptr, nullptr)), owner(o.owner) {}
     RawAllocation& operator=(RawAllocation&& o) noexcept {
+        std::swap(data, o.data);
         std::swap(ptr, o.ptr);
         std::swap(owner, o.owner);
         return *this;
@@ -57,6 +66,8 @@ struct RawAllocation {
     }
 };
 VALUE raw_class, allocator_class, state_class, pool_class, registry_class, mutex_class, ipc_class, warning_class;
+VALUE segment_size_class, context_class, config_class, log_class, graph_class, blas_class;
+VALUE raw_data(c10::DataPtr d) { return Owned<RawAllocation>::create(raw_class, RawAllocation(std::move(d))); }
 // Pointer of a Ruby memory handle: RawAllocation, Tensor (data pointer) or IPC pointer.
 void* pointer(VALUE v) {
     if (rb_typeddata_is_kind_of(v, &Owned<RawAllocation>::type)) {
@@ -72,6 +83,10 @@ cca::CUDAAllocator* allocator(VALUE v) {
     auto* a = Owned<cca::CUDAAllocator*>::get(v);
     TORCH_CHECK(a, "Empty CUDAAllocator");
     return a;
+}
+// Allocators known to Ruby live as long as the process, so the shared pointer does not own them.
+std::shared_ptr<cca::CUDAAllocator> shared_allocator(VALUE v) {
+    return std::shared_ptr<cca::CUDAAllocator>(allocator(v), [](cca::CUDAAllocator*) {});
 }
 VALUE wrap_allocator(cca::CUDAAllocator* a) { return a ? Owned<cca::CUDAAllocator*>::create(allocator_class, a) : Qnil; }
 
@@ -141,7 +156,24 @@ VALUE snapshot_value(const cca::SnapshotInfo& s) {
     VALUE div = array();
     for (auto d : cfg.roundup_power2_divisions) push(div, ULL2NUM(d));
     rb_hash_aset(c, symbol("roundup_power2_divisions"), div);
+    rb_hash_aset(c, symbol("graph_capture_record_stream_reuse"), flag(cfg.graph_capture_record_stream_reuse));
+    rb_hash_aset(c, symbol("max_round_threshold"), ULL2NUM(cfg.max_round_threshold));
+    rb_hash_aset(c, symbol("max_cached_size"), ULL2NUM(cfg.max_cached_size));
     rb_hash_aset(h, symbol("config_metadata"), c);
+    VALUE host = array();
+    for (auto& seg : s.host_segments) {
+        VALUE g = rb_hash_new();
+        rb_hash_aset(g, symbol("address"), ULL2NUM(seg.address));
+        rb_hash_aset(g, symbol("size"), ULL2NUM(seg.size));
+        rb_hash_aset(g, symbol("allocated"), flag(seg.allocated));
+        rb_hash_aset(g, symbol("active"), flag(seg.active));
+        rb_hash_aset(g, symbol("owner_private_pool_id"), pool_value(seg.owner_private_pool_id));
+        push(host, g);
+    }
+    rb_hash_aset(h, symbol("host_segments"), host);
+    VALUE host_traces = array();
+    for (auto& e : s.host_traces) push(host_traces, trace_value(e));
+    rb_hash_aset(h, symbol("host_traces"), host_traces);
     return h;
 }
 cca::RecordContext record_context(VALUE v) {
@@ -158,6 +190,8 @@ std::unordered_set<void*> pointer_set(VALUE v) {
     return out;
 }
 // Ruby observers run later in RbTorchAI.poll_callbacks (allocator events may come from any thread).
+// The four numbers are (device, allocated, total, free) for OutOfMemoryObserver and
+// (device, alloc_size, total_allocated, device_total) for OomRejectionObserver.
 cca::OutOfMemoryObserver oom_observer(VALUE proc) {
     rb_gc_register_mark_object(proc);
     simple::keep_proc(proc);
@@ -239,13 +273,13 @@ void register_allocator(VALUE cuda) {
     });
     BOTH("record_stream", 2, 2, {
         auto t = jit::tensor_arg(argv[0]);
-        A->recordStream(t.storage().data_ptr(), cuda_stream(argv[1]));
+        A->recordStream(t.storage().data_ptr(), stream_value(argv[1]));
         return Qnil;
     });
     BOTH("get_device_stats", 1, 1, return stats_value(A->getDeviceStats(index(argv[0]))););
     BOTH("reset_accumulated_stats", 1, 1, A->resetAccumulatedStats(index(argv[0])); return Qnil;);
     BOTH("reset_peak_stats", 1, 1, A->resetPeakStats(index(argv[0])); return Qnil;);
-    BOTH("snapshot", 0, 1, return snapshot_value(A->snapshot(pool_id(XARG(0, Qnil)))););
+    BOTH("snapshot", 0, 2, return snapshot_value(A->snapshot(pool_id(XARG(0, Qnil)), argc < 2 || RTEST(argv[1]))););
     BOTH("get_checkpoint_state", 2, 2,
          return Owned<std::shared_ptr<cca::AllocatorState>>::create(state_class, A->getCheckpointState(index(argv[0]), pool_id(argv[1]))););
     BOTH("set_checkpoint_pool_state", 2, 2, {
@@ -259,13 +293,42 @@ void register_allocator(VALUE cuda) {
     BOTH("begin_allocate_to_pool", 2, 3, A->beginAllocateToPool(index(argv[0]), pool_id(argv[1]), stream_filter(XARG(2, Qnil))); return Qnil;);
     BOTH("end_allocate_to_pool", 2, 2, A->endAllocateToPool(index(argv[0]), pool_id(argv[1])); return Qnil;);
     BOTH("release_pool", 2, 2, A->releasePool(index(argv[0]), pool_id(argv[1])); return Qnil;);
-    BOTH("create_or_incref_pool", 2, 3, A->createOrIncrefPool(index(argv[0]), pool_id(argv[1]), allocator(XARG(2, Qnil))); return Qnil;);
-    BOTH("set_use_on_oom", 2, 2, A->setUseOnOOM(index(argv[0]), pool_id(argv[1])); return Qnil;);
+    BOTH("create_or_incref_pool", 2, 3, {
+        A->createOrIncrefPool(index(argv[0]), pool_id(argv[1]), argc < 3 || NIL_P(argv[2]) ? nullptr : shared_allocator(argv[2]));
+        return Qnil;
+    });
+    BOTH("set_use_on_oom", 3, 3, A->setUseOnOOM(index(argv[0]), pool_id(argv[1]), RTEST(argv[2])); return Qnil;);
+    BOTH("set_no_split", 2, 2, A->setNoSplit(index(argv[0]), pool_id(argv[1])); return Qnil;);
+    BOTH("mark_capture_begin", 1, 1, A->markCaptureBegin(index(argv[0])); return Qnil;);
+    BOTH("mark_capture_end", 1, 1, A->markCaptureEnd(index(argv[0])); return Qnil;);
+    BOTH("get_memory_info", 1, 1, {
+        auto [free, total] = A->getMemoryInfo(index(argv[0]));
+        return rb_assoc_new(ULL2NUM(free), ULL2NUM(total));
+    });
+    BOTH("get_expandable_segment_sizes", 1, 1, {
+        VALUE out = array();
+        for (auto& s : A->getExpandableSegmentSizes(index(argv[0])))
+            push(out, Owned<cca::StreamSegmentSize>::create(segment_size_class, s));
+        return out;
+    });
+    // allocateWithAddress: the requested address is an Integer hint that is only compared by the allocator.
+    BOTH("allocate_with_address", 2, 2,
+         return raw_data(A->allocateWithAddress(size_arg(argv[0]), reinterpret_cast<void*>(static_cast<uintptr_t>(NUM2ULL(argv[1])))));
+    );
+    BOTH("get_context_for_pointer", 1, 1, {
+        auto context = A->getContextForPointer(pointer(argv[0]));
+        return context ? Owned<std::shared_ptr<c10::GatheredContext>>::create(context_class, std::move(context)) : Qnil;
+    });
+    BOTH("supports_user_metadata", 0, 0, return flag(A->supportsUserMetadata()););
+    BOTH("set_user_metadata", 1, 1, A->setUserMetadata(str(argv[0])); return Qnil;);
+    BOTH("get_user_metadata", 0, 0, return rstr(A->getUserMetadata()););
+    BOTH("annotate_memory", 2, 2, A->annotateMemory(pointer(argv[0]), str(argv[1])); return Qnil;);
     BOTH("get_pool_use_count", 2, 2, return INT2NUM(A->getPoolUseCount(index(argv[0]), pool_id(argv[1]))););
-    // recordHistory: CreateContextFn is a C function pointer; only nil (no stack gathering) is accepted.
-    BOTH("record_history", 4, 5, {
+    // recordHistory: skip_actions are action names; CreateContextFn is a C function pointer, only nil (no stack gathering) is accepted.
+    BOTH("record_history", 4, 6, {
         TORCH_CHECK(NIL_P(argv[1]), "context_recorder must be nil (CreateContextFn needs Python stack gathering)");
-        A->recordHistory(RTEST(argv[0]), nullptr, size_arg(argv[2]), record_context(argv[3]), argc > 4 && RTEST(argv[4]));
+        A->recordHistory(RTEST(argv[0]), nullptr, size_arg(argv[2]), record_context(argv[3]), argc > 4 && RTEST(argv[4]),
+                         argc > 5 ? jit::strings(argv[5]) : std::vector<std::string>{});
         return Qnil;
     });
     BOTH("record_annotation", 1, 1, {
@@ -288,6 +351,7 @@ void register_allocator(VALUE cuda) {
     BOTH("check_pool_live_allocations", 3, 3,
          return flag(A->checkPoolLiveAllocations(index(argv[0]), pool_id(argv[1]), pointer_set(argv[2]))););
     BOTH("attach_out_of_memory_observer", 0, 1, A->attachOutOfMemoryObserver(oom_observer(argc ? argv[0] : rb_block_proc())); return Qnil;);
+    BOTH("attach_oom_rejection_observer", 0, 1, A->attachOomRejectionObserver(oom_observer(argc ? argv[0] : rb_block_proc())); return Qnil;);
     BOTH("attach_allocator_trace_tracker", 0, 1, A->attachAllocatorTraceTracker(trace_tracker(argc ? argv[0] : rb_block_proc())); return Qnil;);
     BOTH("enable_peer_access", 2, 2, A->enablePeerAccess(index(argv[0]), index(argv[1])); return Qnil;);
     BOTH("memcpy_async", 7, 7, {
@@ -309,29 +373,186 @@ void register_allocator(VALUE cuda) {
     VALUE device_allocator = rb_path2class("RbTorchAI::C10::CachingDeviceAllocator");
     for (auto name : {"TraceEntry", "AnnotationEntry"}) rb_define_const(caching, name, rb_const_get(device_allocator, rb_intern(name)));
 
-    // MemPool(allocator = nil, is_user_created = true, use_on_oom = false, symmetric = false) or MemPool(MemPool&&).
-    pool_class = define_class("C10::Cuda::MemPool");
+    // MemPool(allocator = nil, is_user_created = true, use_on_oom = false, no_split = false) or MemPool(MemPool&&).
+    // LibTorch 2.15 moved the class from c10::cuda to at::cuda; Ruby knows it by both names.
+    pool_class = define_class("Cuda::MemPool");
     rb_gc_register_mark_object(pool_class);
-    using PoolP = std::unique_ptr<c10::cuda::MemPool>;
+    rb_define_const(cuda, "MemPool", pool_class);
+    using PoolP = std::unique_ptr<at::cuda::MemPool>;
     XSDEF(pool_class, "new", 0, 4, {
         if (argc == 1 && rb_typeddata_is_kind_of(argv[0], &Owned<PoolP>::type)) {
             auto& other = held<PoolP>(argv[0]);
-            return Owned<PoolP>::create(self, std::make_unique<c10::cuda::MemPool>(std::move(*other)));
+            return Owned<PoolP>::create(self, std::make_unique<at::cuda::MemPool>(std::move(*other)));
         }
-        return Owned<PoolP>::create(self, std::make_unique<c10::cuda::MemPool>(allocator(XARG(0, Qnil)), argc > 1 ? RTEST(argv[1]) : true,
-                                                                               argc > 2 && RTEST(argv[2]), argc > 3 && RTEST(argv[3])));
+        return Owned<PoolP>::create(self, std::make_unique<at::cuda::MemPool>(argc && !NIL_P(argv[0]) ? shared_allocator(argv[0]) : nullptr,
+                                                                              argc > 1 ? RTEST(argv[1]) : true, argc > 2 && RTEST(argv[2]),
+                                                                              argc > 3 && RTEST(argv[3])));
     });
     XDEF(pool_class, "id", 0, 0, return pool_value(held<PoolP>(self)->id()););
-    XDEF(pool_class, "is_symmetric", 0, 0, return flag(held<PoolP>(self)->is_symmetric()););
-    XDEF(pool_class, "allocator", 0, 0, return wrap_allocator(held<PoolP>(self)->allocator()););
     XDEF(pool_class, "use_count", 0, 0, return INT2NUM(held<PoolP>(self)->use_count()););
     XDEF(pool_class, "device", 0, 0, return INT2NUM(held<PoolP>(self)->device()););
     XDEF(pool_class, "assign", 1, 1, *held<PoolP>(self) = std::move(*held<PoolP>(argv[0])); return self;);  // operator=(MemPool&&)
     XDEF(pool_class, "close", 0, 0, return Owned<PoolP>::close(self););
-    XSDEF(pool_class, "graph_pool_handle", 0, 1, return pool_value(c10::cuda::MemPool::graph_pool_handle(argc ? RTEST(argv[0]) : true)););
+    XSDEF(pool_class, "graph_pool_handle", 0, 1, return pool_value(at::cuda::MemPool::graph_pool_handle(argc ? RTEST(argv[0]) : true)););
+
+    // Expandable segments: reserve classes of streams and process-wide gauges.
+    XSDEF(caching, "set_expandable_segment_reserve_class_for_stream", 2, 2,
+          cca::setExpandableSegmentReserveClassForStream(raw_stream(argv[0]), str(argv[1])); return Qnil;);
+    XSDEF(caching, "get_expandable_segment_reserve_class_for_stream", 1, 1,
+          return rstr(cca::getExpandableSegmentReserveClassForStream(raw_stream(argv[0]))););
+    XSDEF(caching, "set_default_expandable_segment_reserve_fraction_for_class", 2, 2,
+          cca::setDefaultExpandableSegmentReserveFractionForClass(str(argv[0]), NUM2DBL(argv[1])); return Qnil;);
+    XSDEF(caching, "get_expandable_segments_reserved_bytes", 0, 0, return ULL2NUM(cca::getExpandableSegmentsReservedBytes()););
+    XSDEF(caching, "get_expandable_segments_count", 0, 0, return ULL2NUM(cca::getExpandableSegmentsCount()););
     (void)cuda;
 }
 #undef BOTH
+
+// CUDAAllocatorConfig: settings parsed from PYTORCH_CUDA_ALLOC_CONF. The deprecated getters stay bound.
+const char* handle_type_names[] = {"unspecified", "posix_fd", "fabric_handle"};
+cca::ExpandableSegmentReserveDecision reserve_decision(VALUE v) {
+    Check_Type(v, T_HASH);
+    cca::ExpandableSegmentReserveDecision d;
+    VALUE bytes = rb_hash_aref(v, symbol("reserve_bytes"));
+    if (!NIL_P(bytes)) d.reserve_bytes = size_arg(bytes);
+    d.class_known = RTEST(rb_hash_aref(v, symbol("class_known")));
+    return d;
+}
+void register_allocator_config() {
+    using Config = cca::CUDAAllocatorConfig;
+    using Spec = cca::ExpandableSegmentReserveSpec;
+    // StreamSegmentSize(stream, is_small_pool, total_size).
+    segment_size_class = define_class("C10::Cuda::CUDACachingAllocator::StreamSegmentSize");
+    rb_gc_register_mark_object(segment_size_class);
+    XSDEF(segment_size_class, "new", 3, 3,
+          return Owned<cca::StreamSegmentSize>::create(self, cca::StreamSegmentSize(raw_stream(argv[0]), RTEST(argv[1]), size_arg(argv[2]))););
+    XDEF(segment_size_class, "stream", 0, 0, return address(Owned<cca::StreamSegmentSize>::get(self).stream););
+    XDEF(segment_size_class, "is_small_pool", 0, 0, return flag(Owned<cca::StreamSegmentSize>::get(self).is_small_pool););
+    XDEF(segment_size_class, "total_size", 0, 0, return ULL2NUM(Owned<cca::StreamSegmentSize>::get(self).total_size););
+    // Allocation context of a live pointer (recorded by record_history).
+    context_class = define_class("C10::Cuda::CUDACachingAllocator::PointerContext");
+    rb_gc_register_mark_object(context_class);
+    XDEF(context_class, "close", 0, 0, return Owned<std::shared_ptr<c10::GatheredContext>>::close(self););
+    // ExpandableSegmentReserveSpec(value, is_fraction = true): a fraction of the device memory or GiB.
+    VALUE spec = define_class("C10::Cuda::CUDACachingAllocator::ExpandableSegmentReserveSpec");
+    XSDEF(spec, "new", 1, 2, return Owned<Spec>::create(self, Spec{argc < 2 || RTEST(argv[1]), NUM2DBL(argv[0])}););
+    XDEF(spec, "value", 0, 0, return DBL2NUM(Owned<Spec>::get(self).value););
+    XDEF(spec, "is_fraction", 0, 0, return flag(Owned<Spec>::get(self).is_fraction););
+    XDEF(spec, "resolve_bytes", 1, 1, return ULL2NUM(Owned<Spec>::get(self).resolveBytes(size_arg(argv[0]))););
+
+    config_class = define_class("C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig");
+    rb_gc_register_mark_object(config_class);
+    XSDEF(config_class, "instance", 0, 0, return Owned<Config*>::create(self, &Config::instance()););
+    XDEF(config_class, "parse_args", 1, 1, Owned<Config*>::get(self)->parseArgs(str(argv[0])); return Qnil;);
+    XSDEF(config_class, "get_keys", 0, 0, {
+        VALUE out = array();
+        for (auto& key : Config::getKeys()) push(out, rstr(key));
+        return out;
+    });
+#pragma GCC diagnostic push
+#pragma GCC diagnostic ignored "-Wdeprecated-declarations"
+#define RBTORCH_CONFIG(name, convert) XSDEF(config_class, #name, 0, 0, return convert(Config::name());)
+    RBTORCH_CONFIG(max_split_size, ULL2NUM);
+    RBTORCH_CONFIG(garbage_collection_threshold, DBL2NUM);
+    RBTORCH_CONFIG(expandable_segments, flag);
+    RBTORCH_CONFIG(release_lock_on_cudamalloc, flag);
+    RBTORCH_CONFIG(graph_capture_record_stream_reuse, flag);
+    RBTORCH_CONFIG(per_process_memory_fraction, DBL2NUM);
+    RBTORCH_CONFIG(throw_on_cudamalloc_oom, flag);
+    RBTORCH_CONFIG(pinned_use_cuda_host_register, flag);
+    RBTORCH_CONFIG(pinned_num_register_threads, ULL2NUM);
+    RBTORCH_CONFIG(pinned_use_background_threads, flag);
+    RBTORCH_CONFIG(pinned_reserve_segment_size_mb, ULL2NUM);
+    RBTORCH_CONFIG(pinned_max_register_threads, ULL2NUM);
+    RBTORCH_CONFIG(pinned_free_catch_all, flag);
+    RBTORCH_CONFIG(max_non_split_rounding_size, ULL2NUM);
+    RBTORCH_CONFIG(last_allocator_settings, rstr);
+#undef RBTORCH_CONFIG
+    // roundup_power2_divisions() lists all divisions, roundup_power2_divisions(size) the one of a size.
+    XSDEF(config_class, "roundup_power2_divisions", 0, 1, {
+        if (argc) return ULL2NUM(Config::roundup_power2_divisions(size_arg(argv[0])));
+        VALUE out = array();
+        for (auto d : Config::roundup_power2_divisions()) push(out, ULL2NUM(d));
+        return out;
+    });
+#pragma GCC diagnostic pop
+    XSDEF(config_class, "expandable_segments_handle_type", 0, 0,
+          return symbol(handle_type_names[static_cast<int>(Config::expandable_segments_handle_type())]););
+    XSDEF(config_class, "set_expandable_segments_handle_type", 1, 1, {
+        int i = 0;
+        while (i < 3 && !is_symbol(argv[0], handle_type_names[i])) ++i;
+        TORCH_CHECK(i < 3, "Expected :unspecified, :posix_fd or :fabric_handle");
+        Config::set_expandable_segments_handle_type(static_cast<cca::Expandable_Segments_Handle_Type>(i));
+        return Qnil;
+    });
+    XSDEF(config_class, "expandable_segments_reserve_decision", 2, 2, {
+        auto d = Config::expandable_segments_reserve_decision(str(argv[0]), size_arg(argv[1]));
+        VALUE h = rb_hash_new();
+        rb_hash_aset(h, symbol("reserve_bytes"), d.reserve_bytes ? ULL2NUM(*d.reserve_bytes) : Qnil);
+        rb_hash_aset(h, symbol("class_known"), flag(d.class_known));
+        return h;
+    });
+    XSDEF(config_class, "clamp_reserve_bytes", 2, 2,
+          return ULL2NUM(Config::clamp_reserve_bytes(reserve_decision(argv[0]), size_arg(argv[1]))););
+    XSDEF(config_class, "set_default_reserve_for_class", 2, 2,
+          Config::set_default_reserve_for_class(str(argv[0]), Owned<Spec>::get(argv[1])); return Qnil;);
+}
+
+// CUDABlasHandleWithWorkspace and the BLAS workspace functions of CUDAContextLight.h.
+struct RetainedProc {
+    VALUE proc;
+};
+void release_retained(void* data) {  // cudaHostFn_t, called from a CUDA thread
+    std::unique_ptr<RetainedProc> retained(static_cast<RetainedProc*>(data));
+    simple::defer(retained->proc, {}, false);
+}
+VALUE workspaces(at::cuda::WorkspaceMapWithMutex& w) {
+    VALUE out = array();
+    std::shared_lock<std::shared_mutex> lock(w.mutex);
+    for (auto& [key, data] : w.map)
+        push(out, rb_ary_new_from_args(4, address(std::get<0>(key)), address(std::get<1>(key)), address(data.first.get()),
+                                       ULL2NUM(data.second)));
+    return out;
+}
+void register_blas(VALUE at_cuda) {
+    using Handle = at::cuda::CUDABlasHandleWithWorkspace;
+    using HandleP = std::unique_ptr<Handle>;
+    blas_class = define_class("Cuda::CUDABlasHandleWithWorkspace");
+    rb_gc_register_mark_object(blas_class);
+    // new(other) moves; new(handle, stream, workspace, restore_default_workspace) takes over the workspace.
+    // handle: another CUDABlasHandleWithWorkspace or nil (getCurrentCUDABlasHandle).
+    XSDEF(blas_class, "new", 1, 4, {
+        if (argc == 1) return Owned<HandleP>::create(self, std::make_unique<Handle>(std::move(*held<HandleP>(argv[0]))));
+        if (argc != 4) throw Mismatch{};
+        cublasHandle_t handle = NIL_P(argv[0]) ? at::cuda::getCurrentCUDABlasHandle() : static_cast<cublasHandle_t>(*held<HandleP>(argv[0]));
+        c10::DataPtr workspace;
+        if (!NIL_P(argv[2])) {
+            auto& raw = Owned<RawAllocation>::get(argv[2]);
+            TORCH_CHECK(raw.ptr && !raw.owner, "Expected a workspace from allocate_cuda_blas_workspace");
+            raw.ptr = nullptr;
+            workspace = std::move(raw.data);
+        }
+        return Owned<HandleP>::create(self, std::make_unique<Handle>(handle, raw_stream(argv[1]), std::move(workspace), RTEST(argv[3])));
+    });
+    XDEF(blas_class, "to_handle", 0, 0, return address(static_cast<cublasHandle_t>(*held<HandleP>(self))););  // operator cublasHandle_t
+    XDEF(blas_class, "close", 0, 0, return Owned<HandleP>::close(self););
+    XSDEF(at_cuda, "get_current_cuda_blas_handle_with_workspace", 0, 0,
+          return Owned<HandleP>::create(blas_class, std::make_unique<Handle>(at::cuda::getCurrentCUDABlasHandleWithWorkspace())););
+    XSDEF(at_cuda, "allocate_cuda_blas_workspace", 1, 1, return raw_data(at::cuda::allocateCUDABlasWorkspace(size_arg(argv[0]))););
+    XSDEF(at_cuda, "clear_cublas_workspaces_for_stream", 1, 1,
+          at::cuda::clearCublasWorkspacesForStream(raw_stream(argv[0])); return Qnil;);
+    XSDEF(at_cuda, "is_cuda_blas_workspace_caching_enabled", 0, 0, return flag(at::cuda::isCUDABlasWorkspaceCachingEnabled()););
+    XSDEF(at_cuda, "get_cuda_blas_lt_workspace", 0, 1,
+          return address(argc ? at::cuda::getCUDABlasLtWorkspace(size_arg(argv[0])) : at::cuda::getCUDABlasLtWorkspace()););
+    XSDEF(at_cuda, "get_cuda_blas_lt_workspace_size", 0, 0, return ULL2NUM(at::cuda::getCUDABlasLtWorkspaceSize()););
+    XSDEF(at_cuda, "set_cuda_blas_lt_workspace_size", 1, 1, at::cuda::setCUDABlasLtWorkspaceSize(size_arg(argv[0])); return Qnil;);
+    XSDEF(at_cuda, "reset_cuda_blas_lt_workspace_size", 0, 0, at::cuda::resetCUDABlasLtWorkspaceSize(); return Qnil;);
+    XSDEF(at_cuda, "set_chosen_workspace_size", 1, 1, at::cuda::setChosenWorkspaceSize(size_arg(argv[0])); return Qnil;);
+    XSDEF(at_cuda, "reset_chosen_workspace_size", 0, 0, at::cuda::resetChosenWorkspaceSize(); return Qnil;);
+    // Entries [handle, stream, workspace, size], read under the lock of the map.
+    XSDEF(at_cuda, "cublas_handle_stream_to_workspace", 0, 0, return workspaces(at::cuda::cublas_handle_stream_to_workspace()););
+    XSDEF(at_cuda, "cublaslt_handle_stream_to_workspace", 0, 0, return workspaces(at::cuda::cublaslt_handle_stream_to_workspace()););
+}
 
 void register_runtime(VALUE cuda) {
     // CUDAFunctions.h / CUDAMiscFunctions.h / CUDAException.h.
@@ -366,14 +587,55 @@ void register_runtime(VALUE cuda) {
         return Qnil;
     });
     XSDEF(cuda, "get_cuda_check_suffix", 0, 0, return rb_str_new_cstr(c10::cuda::get_cuda_check_suffix()););
-    XSDEF(cuda, "c10_cuda_check_implementation", 5, 5, {
-        c10::cuda::c10_cuda_check_implementation(NUM2INT(argv[0]), StringValueCStr(argv[1]), StringValueCStr(argv[2]), NUM2INT(argv[3]),
-                                                RTEST(argv[4]));
+    // CUDAErrorLogCapture: marks the CUDA error log; get_error_log_suffix returns the entries added since.
+    log_class = define_class("C10::Cuda::CUDAErrorLogCapture");
+    rb_gc_register_mark_object(log_class);
+    XSDEF(log_class, "new", 0, 0, return Owned<c10::cuda::CUDAErrorLogCapture>::create(self, c10::cuda::CUDAErrorLogCapture()););
+    XDEF(log_class, "get_error_log_suffix", 0, 0, return rstr(Owned<c10::cuda::CUDAErrorLogCapture>::get(self).get_error_log_suffix()););
+    XSDEF(cuda, "get_cuda_error_help", 1, 1, return rstr(c10::cuda::get_cuda_error_help(static_cast<cudaError_t>(NUM2INT(argv[0])))););
+    XSDEF(cuda, "get_cuda_async_error_suffix", 1, 1,
+          return rb_str_new_cstr(c10::cuda::get_cuda_async_error_suffix(static_cast<cudaError_t>(NUM2INT(argv[0])))););
+    XSDEF(cuda, "c10_cuda_check_implementation", 5, 6, {
+        c10::cuda::c10_cuda_check_implementation(NUM2INT(argv[0]), StringValueCStr(argv[1]), StringValueCStr(argv[2]), NUM2UINT(argv[3]),
+                                                RTEST(argv[4]),
+                                                argc > 5 && !NIL_P(argv[5]) ? &Owned<c10::cuda::CUDAErrorLogCapture>::get(argv[5]) : nullptr);
         return Qnil;
     });
     XSDEF(cuda, "c10_retrieve_device_side_assertion_info", 0, 0, return rstr(c10::cuda::c10_retrieve_device_side_assertion_info()););
     XSDEF(cuda, "current_stream_capture_status_may_init_ctx", 0, 0,
           return symbol(capture_names[static_cast<int>(c10::cuda::currentStreamCaptureStatusMayInitCtx())]););
+    XSDEF(cuda, "capture_status_may_init_ctx", 1, 1,
+          return symbol(capture_names[static_cast<int>(c10::cuda::captureStatusMayInitCtx(raw_stream(argv[0])))]););
+    XSDEF(cuda, "is_stream_capturing_may_init_ctx", 1, 1, return flag(c10::cuda::isStreamCapturingMayInitCtx(raw_stream(argv[0]))););
+    XSDEF(cuda, "current_stream_capture_id_may_init_ctx", 0, 0, {
+        auto id = c10::cuda::currentStreamCaptureIdMayInitCtx();
+        return id ? ULL2NUM(*id) : Qnil;
+    });
+    XSDEF(cuda, "capture_id_may_init_ctx", 1, 1, {
+        auto id = c10::cuda::captureIdMayInitCtx(raw_stream(argv[0]));
+        return id ? ULL2NUM(*id) : Qnil;
+    });
+    // CaptureInfo as a Hash; graph is a CapturedGraph (owned by the capture) or nil.
+    graph_class = define_class("C10::Cuda::CapturedGraph");
+    rb_gc_register_mark_object(graph_class);
+    XDEF(graph_class, "address", 0, 0, return address(Owned<cudaGraph_t>::get(self)););
+    XSDEF(cuda, "capture_info_may_init_ctx", 1, 1, {
+        auto info = c10::cuda::captureInfoMayInitCtx(raw_stream(argv[0]));
+        VALUE h = rb_hash_new();
+        rb_hash_aset(h, symbol("status"), symbol(capture_names[static_cast<int>(info.status)]));
+        rb_hash_aset(h, symbol("id"), ULL2NUM(info.id));
+        rb_hash_aset(h, symbol("graph"), info.graph ? Owned<cudaGraph_t>::create(graph_class, info.graph) : Qnil);
+        return h;
+    });
+    // retainGraphUserObject(graph, data, destroy): the block runs in RbTorchAI.poll_callbacks after the
+    // graph released the object.
+    XSDEF(cuda, "retain_graph_user_object", 1, 2, {
+        VALUE proc = argc > 1 ? argv[1] : rb_block_proc();
+        rb_gc_register_mark_object(proc);
+        simple::keep_proc(proc);
+        c10::cuda::retainGraphUserObject(Owned<cudaGraph_t>::get(argv[0]), std::make_unique<RetainedProc>(RetainedProc{proc}), release_retained);
+        return Qnil;
+    });
     XSDEF(cuda, "capture_status_to_s", 1, 1, {
         int i = 0;
         while (i < 3 && !is_symbol(argv[0], capture_names[i])) ++i;
@@ -470,15 +732,10 @@ void register_runtime(VALUE cuda) {
 
     // at::cuda (CUDAContextLight.h) additions.
     VALUE at_cuda = under("Cuda");
+    register_blas(at_cuda);
     XSDEF(at_cuda, "get_num_gpus", 0, 0, return LL2NUM(at::cuda::getNumGPUs()););
     XSDEF(at_cuda, "get_chosen_workspace_size", 0, 0, return ULL2NUM(at::cuda::getChosenWorkspaceSize()););
     XSDEF(at_cuda, "clear_cublas_workspaces", 0, 0, at::cuda::clearCublasWorkspaces(); return Qnil;);
-    XSDEF(at_cuda, "cublas_handle_stream_to_workspace", 0, 0, {
-        VALUE out = array();
-        for (auto& [key, data] : at::cuda::cublas_handle_stream_to_workspace())
-            push(out, rb_ary_new_from_args(3, address(std::get<0>(key)), address(std::get<1>(key)), address(data.get())));
-        return out;
-    });
     XSDEF(at_cuda, "get_cuda_device_allocator", 0, 0,
           return Owned<c10::Allocator*>::create(rb_path2class("RbTorchAI::C10::Allocator"), at::cuda::getCUDADeviceAllocator()););
 }
@@ -525,6 +782,8 @@ void register_xpu() {
     XSDEF(xpu, "maybe_exchange_device", 1, 1,
           return INT2NUM(c10::xpu::maybe_exchange_device(static_cast<c10::DeviceIndex>(NUM2INT(argv[0])))););
     XSDEF(xpu, "check_device_index", 1, 1, c10::xpu::check_device_index(static_cast<c10::DeviceIndex>(NUM2INT(argv[0]))); return Qnil;);
+    XSDEF(xpu, "device_synchronize", 0, 1,
+          c10::xpu::device_synchronize(argc ? static_cast<c10::DeviceIndex>(NUM2INT(argv[0])) : -1); return Qnil;);
     XSDEF(xpu, "get_raw_device", 1, 1, return address(&c10::xpu::get_raw_device(static_cast<c10::DeviceIndex>(NUM2INT(argv[0])))););
     XSDEF(xpu, "get_device_context", 0, 0, return address(&c10::xpu::get_device_context()););
     XSDEF(xpu, "get_device_idx_from_pointer", 1, 1, return INT2NUM(c10::xpu::get_device_idx_from_pointer(jit::tensor_arg(argv[0]).data_ptr())););
@@ -550,6 +809,7 @@ void register_cuda(VALUE) {
 #ifdef RBTORCH_CUDA
     VALUE cuda = under("C10::Cuda");
     register_allocator(cuda);
+    register_allocator_config();
     register_runtime(cuda);
 #endif
 #ifdef RBTORCH_XPU

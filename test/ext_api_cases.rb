@@ -67,6 +67,23 @@ module ExtApiCases
     'aoti_handle' => lambda {
       handle = A::RAIIAtenTensorHandle.new(A.new_tensor_handle(T.arange(6, dtype: :float32).reshape([2, 3])))
       [handle.sizes, handle.strides]
+    },
+    'store_list_keys' => -> { C::HashStore.new.tap { |s| %w[b a].each { |k| s.set(k, '1') } }.list_keys },
+    'pre_mul_sum' => -> { C.make_pre_mul_sum(0.5).then { |op| [op.to_i, op.supplement.double_factor] } },
+    'complex_view_as_real' => lambda {
+      %i[sum avg product min max band bor bxor].map { |op| C.is_complex_view_as_real_allowed(C::ReduceOp.new(op)) }
+    },
+    'assert_root_rank' => -> { error { C.assert_root_rank(2, 2) } },
+    'group_support' => -> { error { C::ProcessGroup.new(0, 1).supports_window } },
+    'stable_device' => lambda {
+      device = T::Stable::Device.new('cuda:1')
+      cpu = T::Stable::Device.new(:cpu)
+      [device.index, device.is_cuda, cpu.has_index, cpu.index, device == cpu,
+       device.tap { |d| d.set_index(3) }.index]
+    },
+    'stable_tensor' => lambda {
+      tensor = T::Stable::Tensor.new(T.arange(6, dtype: :float32).reshape([2, 3]).select(1, 1))
+      [tensor.sizes, tensor.strides, tensor.storage_offset, tensor.element_size]
     }
   }.freeze
 end

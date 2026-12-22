@@ -6,7 +6,7 @@ Every public declaration of stage 1.9 in audit/scope.tsv gets exactly one Ruby p
 native = the call reaches the C++ object or function of LibTorch (ext/rbtorch_ai/ext_*.cpp,
 autograd_dynamo.hpp, custom.cpp, registration.cpp, stable.cpp, ...); adapter = Ruby or extension
 code with the semantics of the header, used where LibTorch does not export the symbol (copied
-from the v2.8.0 sources) or where a C++ template or form has no Ruby counterpart.
+from the v2.15.0 sources) or where a C++ template or form has no Ruby counterpart.
 
 Paths are resolved against the loaded classes of each build variant: tools/ext_methods.rb prints
 them (JSON). CPU-profile declarations resolve in the CPU build, cuda-profile ones in the
@@ -38,13 +38,15 @@ NAMES = {"enumtype": "Enumtype", "_compute_enum_name": "ComputeEnumName", "utils
          "autograd": "Autograd", "stable": "Stable", "unwind": "Unwind", "python": "Python", "arg": "Arg",
          "tcputil": "Tcputil", "CppCommHookInterface<T>": "CppCommHookInterface",
          "_AllReduceBySumCommHook": "AllReduceBySumCommHook", "_SupplementBase": "SupplementBase",
-         "CUDACachingAllocator": "CUDACachingAllocator"}
+         "CUDACachingAllocator": "CUDACachingAllocator", "csrc": "Csrc", "shim": "Shim", "details": "Details",
+         "accelerator": "Accelerator"}
 OPERATORS = {"operator==": ["=="], "operator!=": ["!="], "operator()": ["call"], "operator=": ["assign"],
              "operator<": ["<"], "operator<<": ["to_s", "capture_status_to_s"], "operator[]": ["[]"],
              "operator*": ["deref"], "operator->": ["get", "deref"]}
 CONVERSIONS = {"operator AtenTensorOpaque *": "to_handle", "operator Stream": "to_stream", "operator CUstream_st *":
                "to_cuda_stream_t", "operator sycl::queue &": "to_sycl__queue_ref",
-               "operator sycl::queue *": "to_sycl__queue_ptr"}
+               "operator sycl::queue *": "to_sycl__queue_ptr", "operator cublasContext *": "to_handle",
+               "operator AtenRecordFunctionOpaque *": "to_handle", "operator C10IValueOpaque *": "to_handle"}
 # Declarations whose Ruby path is not found by the name rules (C++ id -> path); a list picks by type.
 EXPLICIT = {
     "torch::class_::class_": f"{R}::Class_.new",
@@ -134,6 +136,15 @@ EXPLICIT = {
                           ("ExpandingArray", f"{R}::ExpandingArray#to_s")],
     "torch::operator>>": f"{R}::Serialize::InputArchive#>>",
     "torch::operator==": f"{R}::OrderedDict#==",
+    "torch::set_printoption_sci_mode": f"{R}.set_printoption_sci_mode",
+    # torch::headeronly templates that c10 re-exports: the 1.3 bindings of c10::irange and c10::load.
+    "torch::headeronly::irange": f"{R}::C10.irange",
+    "torch::headeronly::integer_range::begin": f"{R}::C10::IntegerRange#begin",
+    "torch::headeronly::integer_range::end": f"{R}::C10::IntegerRange#end",
+    "torch::headeronly::integer_range::integer_range<I, one_sided, >": f"{R}::C10::IntegerRange.new",
+    "torch::headeronly::load": [("const void *", f"{R}::C10.load_bytes"), ("const scalar_t *", f"{R}::C10.load_word")],
+    "THPVariable_Wrap": [("TensorBase &&", f"{PY}.thp_variable_wrap_move"), ("const at::TensorBase &", f"{PY}.thp_variable_wrap")],
+    "torch::throw_python_error": f"{PY}.throw_python_error",
     "torch::wrap_pybind_function": f"{PY}.wrap_pybind_function",
     "torch::wrap_pybind_function_no_gil": f"{PY}.wrap_pybind_function_no_gil",
 }
@@ -145,28 +156,27 @@ ADAPTERS = {
     "torch::unpack": "Ruby: calls function with accessor.call(i) for 0...n or the given indices (lib/rbtorch_ai/extensions.rb; template)",
     "torch::count_tensors": "CountTensors over every argument (variadic template)",
     "torch::count_variables": "CountVariables over every argument (variadic template)",
-    "THPDtype_init": "body of v2.8.0 torch/csrc/Dtype.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "THPLayout_New": "body of v2.8.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "THPLayout_init": "body of v2.8.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "THPMemoryFormat_New": "body of v2.8.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "THPMemoryFormat_init": "body of v2.8.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "THPGenerator_NewWithVar": "body of v2.8.0 torch/csrc/Generator.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "THPUtils_checkIndex": "body of v2.8.0 torch/csrc/utils.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "torch::utils::warn_numpy_not_writeable": "body of v2.8.0 torch/csrc/utils/tensor_numpy.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "torch::utils::validate_numpy_for_dlpack_deleter_bug": "body of v2.8.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "torch::utils::is_numpy_dlpack_deleter_bugged": "body of v2.8.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python)",
-    "torch::PyWarningHandler::InternalHandler::process": "body of v2.8.0 torch/csrc/Exceptions.cpp (vtable key function) copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "THPLayout_New": "body of v2.15.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "THPLayout_init": "body of v2.15.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "THPMemoryFormat_New": "body of v2.15.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "THPMemoryFormat_init": "body of v2.15.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "THPGenerator_NewWithVar": "body of v2.15.0 torch/csrc/Generator.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "THPUtils_checkIndex": "body of v2.15.0 torch/csrc/utils.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "torch::utils::warn_numpy_not_writeable": "body of v2.15.0 torch/csrc/utils/tensor_numpy.cpp copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "torch::utils::validate_numpy_for_dlpack_deleter_bug": "body of v2.15.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "torch::utils::is_numpy_dlpack_deleter_bugged": "body of v2.15.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python)",
+    "torch::PyWarningHandler::InternalHandler::process": "body of v2.15.0 torch/csrc/Exceptions.cpp (vtable key function) copied into ext_python_extras.cpp (not exported by libtorch_python)",
     "c10d::get_thread_isolation_mode": "value last set through set_thread_isolation_mode (getter is not exported)",
-    "c10d::AllReduceCommHook": "body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported)",
-    "c10d::FP16CompressCommHook": "body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported)",
-    "c10d::_AllReduceBySumCommHook": "body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported)",
+    "c10d::AllReduceCommHook": "body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported)",
+    "c10d::FP16CompressCommHook": "body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported)",
+    "c10d::_AllReduceBySumCommHook": "body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported)",
 }
-# 2.0: the nine declarations that LibTorch 2.8.0 does not export (THP*_init, registerDtypeObject,
+# 2.0: the nine declarations that LibTorch does not export (THP*_init, registerDtypeObject,
 # registerLayoutObject, initializeMemoryFormats, tensor_from_cuda_array_interface, unwind::stats) are
 # internal in audit/scope.tsv (tools/api_scope.py NOT_EXPORTED, audit/non-public.tsv), so the manifest
 # skips them. Their Ruby methods still raise NotImplementedError.
 UNAVAILABLE = {}
-XPU_NOTE = ("compiled with RBTORCH_XPU and the SYCL headers (intel-sycl-rt 2026.2.1); not linked: "
+XPU_NOTE = ("compiled with RBTORCH_XPU and the SYCL headers (intel-sycl-rt 2026.3.0); not linked: "
             "libc10_xpu/libtorch_xpu are only on download.pytorch.org (blocked) and there is no Intel GPU (brak sprzętu)")
 
 
@@ -214,7 +224,7 @@ def owner_path(parts, profiles):
     if parts[:2] in (["c10", "cuda"], ["c10", "xpu"]):
         return "::".join([R, "C10", NAMES[parts[1]]] + [NAMES.get(p, p) for p in parts[2:]])
     if parts[:2] == ["at", "cuda"]:
-        return f"{R}::Cuda"
+        return "::".join([f"{R}::Cuda"] + parts[2:])
     if parts[:1] == ["torch"]:
         rest = parts[1:]
         if "python" in profiles.split(",") and "cpu" not in profiles.split(","):
@@ -235,6 +245,10 @@ def ruby_const(part):
 
 def candidates(name, short):
     base = name if name.startswith("operator") else name.split("<")[0]
+    if name.startswith("operator OptionalArrayRef"):
+        return [("to_optional_array_ref", "#")]
+    if name.startswith("operator optional"):
+        return [("to_optional", "#")]
     if name in CONVERSIONS:
         return [(CONVERSIONS[name], "#")]
     if base == short.split("<")[0]:
@@ -300,7 +314,7 @@ def note_for(row, binding_note, build):
     file = {"cpu": "CPU build", "distributed": "CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)",
             "runtime": "CPU build (AOTInductor runtime, model .so from torch._inductor)",
             "cuda": "--enable-cuda build (loaded without GPU: device calls report brak sprzętu)",
-            "python": "--enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)"}[build]
+            "python": "--enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)"}[build]
     return f"{binding_note}; {file}"
 
 

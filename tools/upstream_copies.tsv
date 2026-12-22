@@ -9,12 +9,12 @@ ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/runtime/interpreter.cpp	Interpreter
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/pickle.cpp	VectorReader, StringViewReader
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/pickler_helper.cpp	checkHasValidSetGetState (pickler.cpp until v2.8.0)
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/unpickler.cpp	restoreAccurateTypeTags
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Dtype.cpp	THPDtype_init
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Layout.cpp	THPLayout_New, THPLayout_init
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/MemoryFormat.cpp	THPMemoryFormat_New, THPMemoryFormat_init
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Generator.cpp	THPGenerator_NewWithVar
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/utils.cpp	THPUtils_checkIndex
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/utils/tensor_numpy.cpp	numpy dlpack helpers
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/jit/python/pybind_utils.cpp	_tryToInferTypeImpl
 ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Exceptions.cpp	PyWarningHandler::InternalHandler::process
 ext/rbtorch_ai/ext_c10d_hooks.cpp	torch/csrc/distributed/c10d/default_comm_hooks.cpp	AllReduce/FP16Compress comm hooks
 ext/rbtorch_ai/nn_extras.cpp	torch/csrc/api/include/torch/nn/parallel/data_parallel.h	replicate, replicate_grad_edges

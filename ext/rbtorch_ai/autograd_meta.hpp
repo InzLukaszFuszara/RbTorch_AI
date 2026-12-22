@@ -588,16 +588,14 @@ VALUE scatter_new(int argc, VALUE* argv, VALUE klass) {
                 else streams->emplace_back(at::cuda::CUDAStream(at::cuda::CUDAStream::UNCHECKED, In<c10::Stream>(item).get()));
             }
         }
-        auto node = NodePtr(new ag::Scatter(devices, chunks, dim, streams, arg_bool(argc, argv, 4, false)),
-                                              ag::deleteNode);
+        auto node = NodePtr(c10::make_intrusive<ag::Scatter>(devices, chunks, dim, streams, arg_bool(argc, argv, 4, false)));
         return wrap_node(node);
     });
 }
 VALUE gather_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 1, 2);
     return run([&] {
-        auto node = NodePtr(new ag::Gather(In<at::Device>(argv[0]).get(), argc > 1 ? In<int64_t>(argv[1]).get() : 0),
-                                              ag::deleteNode);
+        auto node = NodePtr(c10::make_intrusive<ag::Gather>(In<at::Device>(argv[0]).get(), argc > 1 ? In<int64_t>(argv[1]).get() : 0));
         return wrap_node(node);
     });
 }

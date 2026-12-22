@@ -31,12 +31,16 @@ class AutogradAdditionsTest < Minitest::Test
     assert_raises(RuntimeError) { A.fire_node_creation_hooks(nil) }
   end
 
-  def test_python_slot_without_interpreter
+  # Bez interpretera każdy licznik zgłasza błąd. W wariancie --enable-python węzeł bez obiektu Pythona
+  # daje false z try_incref_pyobject i błąd z pozostałych.
+  def test_python_slot_without_python_object
     node = T.ones([1]).requires_grad_.mul(2).grad_fn
     assert_operator node.pyobj_slot, :>, 0
-    skip 'Python jest dostępny' if T.respond_to?(:python_initialized?)
-    %i[incref_pyobject decref_pyobject try_incref_pyobject].each do |name|
-      assert_raises(RuntimeError) { node.public_send(name) }
+    %i[incref_pyobject decref_pyobject].each { |name| assert_raises(RuntimeError) { node.public_send(name) } }
+    if T.const_defined?(:Python) && T::Python.respond_to?(:thp_variable_wrap)
+      refute node.try_incref_pyobject
+    else
+      assert_raises(RuntimeError) { node.try_incref_pyobject }
     end
   end
 
