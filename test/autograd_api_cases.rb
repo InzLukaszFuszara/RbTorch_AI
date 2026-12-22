@@ -57,6 +57,20 @@ module AutogradApiCases
     def self.backward(_ctx, grads) = [grads[0].mul(2)]
   end
 
+  # Dodaje gradient do bufora wejścia w miejscu i nie zwraca gradientu.
+  class DirectAdd < A::Function
+    singleton_class.attr_accessor :seen
+
+    def self.forward(_ctx, inputs) = [inputs[0].mul(5)]
+
+    def self.backward(_ctx, grads)
+      buffer = A.get_current_input_grad_buffers(A.get_current_node)[0]
+      self.seen = AutogradApiCases.values(buffer)
+      buffer.add!(grads[0].mul(5))
+      [nil]
+    end
+  end
+
   class ArgMax < A::Function
     def self.forward(ctx, inputs)
       x = inputs[0]
@@ -430,6 +444,71 @@ module AutogradApiCases
       d = y.variable_data
       t = y.tensor_data
       [d.requires_grad, d.is_leaf, t.requires_grad, y.is_view, y._version]
+    },
+    'grad_dtype' => lambda {
+      x = leaf([1.0, 2.0])
+      meta = A::Impl.get_autograd_meta(x)
+      hooks = A::VariableHooks.new
+      seen = [meta.grad_dtype(x), hooks.grad_dtype(x)]
+      meta.set_grad_dtype(:float32, x)
+      x.mul(x).sum.backward
+      seen.push(hooks.grad_dtype(x), x.grad.scalar_type)
+      y = leaf([1.0])
+      hooks.set_grad_dtype(y, nil)
+      seen.push(hooks.grad_dtype(y), guarded { hooks.set_grad_dtype(x.mul(2), :float32) && nil })
+    },
+    'input_metadata_grad_dtype' => lambda {
+      meta = A::InputMetadata.new(T.ones([2], dtype: :float64))
+      before = meta.grad_dtype
+      meta.set_grad_dtype(:float32)
+      single = meta.grad_dtype
+      meta.set_grad_dtype(nil)
+      [before, single, meta.grad_dtype]
+    },
+    'node_creation' => lambda {
+      node = leaf([1.0, 2.0]).mul(3).grad_fn
+      [node.forward_op_name, node.name, node.node_creation_hooks_fired]
+    },
+    'node_release_resources' => lambda {
+      node = leaf([1.0, 2.0]).mul(3).sum.grad_fn
+      before = node.next_edge(0).is_valid
+      node.add_pre_hook(A::FunctionPreHook.new { |grads| grads })
+      node.release_resources
+      [before, node.next_edge(0).is_valid, node.pre_hooks.size]
+    },
+    'input_buffer_direct' => lambda {
+      buffer = A::InputBuffer.new(2)
+      first = plain([1.0, 2.0])
+      buffer.add(0, first)
+      shared = buffer.get_for_direct_accumulation(0, nil, nil)
+      T::NoGradGuard.new { buffer.add(0, plain([10.0, 20.0])) }
+      direct = buffer.get_for_direct_accumulation(0, nil, nil)
+      direct.add!(1)
+      [values(shared), values(buffer[0]), values(buffer.get_for_direct_accumulation(1, nil, nil)), values(first)]
+    },
+    'input_grad_buffers' => lambda {
+      DirectAdd.seen = nil
+      x = leaf([1.0, 2.0])
+      direct = DirectAdd.apply([x])[0]
+      direct.add(x.mul(2)).sum.backward
+      [DirectAdd.seen, values(x.grad)]
+    },
+    'input_grad_buffers_error' => lambda {
+      guarded { A.get_current_input_grad_buffers(leaf([1.0]).mul(2).grad_fn) }
+    },
+    'forward_level' => lambda {
+      before = A::ForwardADLevel.has_any_level
+      level = A::ForwardAD.enter_dual_level
+      inside = A::ForwardADLevel.has_any_level
+      A::ForwardAD.exit_dual_level(level)
+      [before, inside, A::ForwardADLevel.has_any_level]
+    },
+    'saved_raw_data' => lambda {
+      saved = A::SavedVariable.new(plain([1.0, 2.0]), false)
+      raw = values(saved.get_raw_data)
+      stored = nil
+      saved.register_hooks(A::SavedVariableHooks.new(->(t) { stored = t.mul(2) }, -> { stored }))
+      [raw, values(saved.get_raw_data), saved.retrieve_unpack_hook]
     }
   }.freeze
 end

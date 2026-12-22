@@ -1,5 +1,33 @@
 # Zmiany
 
+## 2.5.0
+
+Etap 2.5 planu [przejścia na LibTorch 2.15](ROADMAP.md#25--autograd-torchnn-trening-i-torchscript). Wszystkie
+publiczne deklaracje autogradu (467), torch::nn (2528), treningu (565) i TorchScript (1492) z LibTorch 2.15.0
+mają metodę Ruby; tabele autograd-open.tsv i jit-open.tsv są puste. Żadna metoda nie znika.
+
+### Dodane
+
+- `Autograd::Node`: `forward_op_name`, `release_resources`, `node_creation_hooks_fired`,
+  `set_node_creation_hooks_fired`, `pyobj_slot` oraz liczniki `incref_pyobject`, `decref_pyobject`
+  i `try_incref_pyobject` (bez interpretera Pythona zgłaszają RuntimeError); `Autograd.fire_node_creation_hooks`.
+- `grad_dtype` i `set_grad_dtype` w `InputMetadata`, `AutogradMeta` i `VariableHooks`.
+- `Autograd.get_current_input_grad_buffers`, `Autograd.maybe_override_stale_capture_stream`,
+  `InputBuffer#get_for_direct_accumulation`, `SavedVariable#get_raw_data`, `retrieve_unpack_hook`
+  w `SavedVariable` i `SavedVariableHooks`, `ForwardADLevel.has_any_level`.
+- `Profiler::KinetoEvent`: `flow_id`, `flow_type`, `flow_start`, `external_id`, `is_hidden_event`, `metadata_json`,
+  `typed_metadata`, `python_id`, `python_parent_id`, `python_module_id`, `structured_input_shapes`
+  i `structured_input_strides`. `Profiler.prepare_profiler` przyjmuje filtr aktywności i rozszerzenia.
+- `Jit.pop(stack, %i[int float])` zdejmuje wartości z kontrolą typów; `Jit::GraphExecutor#get_input_independent_plan`,
+  `Jit::Graph#num_nodes`, `Jit.obj_loader_func_with_version`, `Jit::TorchCheckValue`, `Jit::ErrorReport::Calls`.
+
+### Zmienione
+
+- Kopie nieeksportowanego kodu LibTorch (silnik autogradu, `InputBuffer`, treści torch::jit, optim::serialize) odpowiadają
+  źródłom v2.15.0. Silnik sprawdza przechwycone gradienty tak jak `exec_post_processing` z 2.15.
+- Referencje C++ etapów 1.5–1.8 policzone na 2.15.0: 54, 316, 57 i 28 dotychczasowych przypadków bez zmian,
+  doszło 9 przypadków autogradu i 6 TorchScript.
+
 ## 2.4.0
 
 Etap 2.4 planu [przejścia na LibTorch 2.15](ROADMAP.md#24--c10-i-aten). Wszystkie publiczne deklaracje c10

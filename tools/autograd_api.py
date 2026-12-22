@@ -47,18 +47,18 @@ OPERATORS = {"operator()": "call", "operator==": "==", "operator!=": "!=", "oper
 
 # Modules whose members are singleton functions (static members or namespaces).
 STATIC = {"torch::autograd::AnomalyMode", "torch::autograd::ForwardADLevel::get_by_idx",
-          "torch::autograd::ForwardADLevel::get_next_idx", "torch::autograd::ForwardADLevel::release_idx",
+          "torch::autograd::ForwardADLevel::get_next_idx", "torch::autograd::ForwardADLevel::has_any_level", "torch::autograd::ForwardADLevel::release_idx",
           "torch::autograd::ForwardADLevel::try_get_by_idx", "torch::autograd::ForwardGrad::undef_grad",
           "torch::autograd::Function::apply", "torch::autograd::InputBuffer::variables",
           "torch::autograd::profiler::LegacyEvent::fromIValue"}
 
 GIL = "engine runs without the GVL; Ruby callbacks take it back (gvl.hpp)"
-OWN = "LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp"
+OWN = "LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp"
 NOTES = {
     "torch::autograd::GraphTask": OWN + "; current task kept in the binding's thread-local",
     "torch::autograd::GraphTaskGuard": OWN + "; block form restores the previous task",
     "torch::autograd::NodeGuard": "LibTorch symbol not exported: own thread-local current node, read first by get_current_node",
-    "torch::autograd::ChainedViewFunc": "LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp",
+    "torch::autograd::ChainedViewFunc": "LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp",
     "torch::autograd::utils::DelayWarningHandler": OWN,
     "torch::autograd::CppFunctionTensorPreHook": "hooks are Ruby Procs; " + OWN,
     "torch::autograd::CppFunctionSingleTensorPreHook": "hook is a Ruby Proc or block; " + OWN,
@@ -95,6 +95,9 @@ FUNCTION_NOTES = {
     "to_output_type": "T given as :variable or :variable_list",
     "wrap_outputs": "function_constructor is a block returning a Node",
     "_wrap_outputs": "jvp_user_function is a Proc; view_as_self_fn as Proc",
+    "fire_node_creation_hooks": "runs the hooks of the thread that have not run for the node yet",
+    "get_current_input_grad_buffers": "graph task of the engine; nil for a buffer that cannot be updated in place",
+    "maybe_override_stale_capture_stream": OWN,
     "deleteNode": "Ruby handle released; the node is freed when unused",
 }
 
@@ -148,6 +151,12 @@ def method(row):
         return f"{klass}#close", "native", "destructor: " + note
     if owner in ("torch::autograd::Scatter", "torch::autograd::Gather") and name == "apply":
         return f"{klass}#call", "native", "Node#call runs apply; " + note
+    if owner == "torch::autograd::Node" and "pyobj" in name:
+        return f"{klass}#{snake(name)}", "native", "slot address or PyObject counters; the counters need a Python interpreter"
+    if name == "retrieve_unpack_hook":
+        return f"{klass}#{name}", "native", "address of the PyObject, nil without a Python hook"
+    if name in ("structuredInputShapes", "structuredInputStrides"):
+        return f"{klass}#{snake(name)}", "native", "sizes of a tensor or an Array of sizes for a tensor list"
     if name.startswith("operator"):
         return f"{klass}#{OPERATORS[name]}", "native", note
     if owner in STATIC or row["cpp"] in STATIC:

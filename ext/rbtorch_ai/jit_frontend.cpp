@@ -35,6 +35,7 @@ using MatchedH = Owned<MatchedHolder>;
 using TypeParserH = Owned<tj::ScriptTypeParser>;
 using ManglerH = Owned<tj::NameMangler>;
 using CallStackH = Owned<tj::ErrorReport::CallStack>;
+using CallsH = Owned<std::unique_ptr<tj::ErrorReport::Calls>>;
 struct PrettyRef { std::unique_ptr<tj::pretty_tree> pretty; };
 using PrettyH = Owned<PrettyRef>;
 using TrieH = Owned<std::unique_ptr<tj::TokenTrie>>;
@@ -44,7 +45,7 @@ using ListIterH = Owned<ListIter>;
 
 VALUE range_class, source_class, cord_class, cord_iter_class, cord_impl_class, tree_class, compound_class,
     string_class, view_class, token_class, lexer_class, parser_class, sugared_class, resolver_class, named_class,
-    matched_class, type_parser_class, mangler_class, call_stack_class, pretty_class, trie_class, parser_data_class,
+    matched_class, type_parser_class, mangler_class, call_stack_class, calls_class, pretty_class, trie_class, parser_data_class,
     error_class, tagged_class, list_iter_class;
 std::unordered_map<int, VALUE>& view_classes() {
     static std::unordered_map<int, VALUE> map;
@@ -94,6 +95,7 @@ VALUE wrap_sugared(std::shared_ptr<tj::SugaredValue> s) {
     else if (std::dynamic_pointer_cast<tj::ExceptionValue>(s)) name = "ExceptionValue";
     else if (std::dynamic_pointer_cast<tj::SugaredEnumClass>(s)) name = "SugaredEnumClass";
     else if (std::dynamic_pointer_cast<tj::SliceValue>(s)) name = "SliceValue";
+    else if (std::dynamic_pointer_cast<tj::TorchCheckValue>(s)) name = "TorchCheckValue";
     if (!name.empty()) {
         auto found = map.find(name);
         if (found != map.end()) k = found->second;
@@ -829,6 +831,28 @@ void define_lexer(VALUE jit) {
     JSDEF(call_stack_class, "new", 2, 2, return CallStackH::create(self, str(argv[0]), range(argv[1])););
     JSDEF(call_stack_class, "update_pending_range", 1, 1, tj::ErrorReport::CallStack::update_pending_range(range(argv[0])); return Qnil;);
     JDEF(call_stack_class, "close", 0, 0, return CallStackH::close(self););
+    // ErrorReport::Calls: a list of calls, each given as [function name, source range].
+    JSDEF(calls_class, "new", 0, 0, return CallsH::create(self, std::make_unique<tj::ErrorReport::Calls>()););
+    JDEF(calls_class, "push_back", 2, 2, CallsH::get(self)->push_back({str(argv[0]), range(argv[1])}); return Qnil;);
+    JDEF(calls_class, "pop_back", 0, 0, {
+        TORCH_CHECK(!CallsH::get(self)->empty(), "Empty call list");
+        CallsH::get(self)->pop_back();
+        return Qnil;
+    });
+    JDEF(calls_class, "empty", 0, 0, return flag(CallsH::get(self)->empty()););
+    JDEF(calls_class, "update_pending_range", 1, 1, {
+        TORCH_CHECK(!CallsH::get(self)->empty(), "Empty call list");
+        CallsH::get(self)->update_pending_range(range(argv[0]));
+        return Qnil;
+    });
+    JDEF(calls_class, "get_stack", 0, 0, {
+        return list(CallsH::get(self)->get_stack(), [](const tj::Call& call) {
+            VALUE pair = array(2);
+            push(pair, rstr(call.fn_name));
+            push(pair, wrap_range(call.caller_range));
+            return pair;
+        });
+    });
 }
 
 // ---- sugared values, resolvers, named values, schema matching ------------------------------
@@ -908,6 +932,7 @@ void define_sugared(VALUE jit) {
         return wrap_sugared(std::make_shared<tj::MethodValue>(value(argv[0]), str(argv[1])));
     });
     JSDEF(SUG("PrintValue"), "new", 0, 0, return wrap_sugared(std::make_shared<tj::PrintValue>()););
+    JSDEF(SUG("TorchCheckValue"), "new", 0, 0, return wrap_sugared(std::make_shared<tj::TorchCheckValue>()););
     JSDEF(SUG("CastValue"), "new", 2, 2, return wrap_sugared(std::make_shared<tj::CastValue>(type_arg(argv[0]), symbol(argv[1]))););
     JSDEF(SUG("TensorCastValue"), "new", 2, 2, return wrap_sugared(std::make_shared<tj::TensorCastValue>(dtype(argv[0]), named_values(rb_ary_new_from_args(1, argv[1]))[0])););
     JSDEF(SUG("MagicMethod"), "new", 2, 2, return wrap_sugared(std::make_shared<tj::MagicMethod>(str(argv[0]), sugared(argv[1]))););
@@ -1067,7 +1092,8 @@ void register_frontend(VALUE jit) {
     for (const char* name : {"SimpleValue", "BuiltinFunction", "SugaredTupleValue", "BuiltinModule", "ClassValue",
                              "NamedTupleConstructor", "FunctionValue", "ClosureValue", "MethodValue", "PrintValue",
                              "TensorCastValue", "MagicMethod", "SpecialFormValue", "RangeValue", "IterableTree",
-                             "ExceptionMessageValue", "ExceptionValue", "SugaredEnumClass", "SliceValue"})
+                             "ExceptionMessageValue", "ExceptionValue", "SugaredEnumClass", "SliceValue",
+                             "TorchCheckValue"})
         sugared_classes()[name] = define_class(jit, name, sugared_class);
     sugared_classes()["CastValue"] = define_class(jit, "CastValue", sugared_classes()["BuiltinFunction"]);
     sugared_classes()["LegacyTensorConstructor"] = define_class(jit, "LegacyTensorConstructor", sugared_classes()["SpecialFormValue"]);
@@ -1080,10 +1106,11 @@ void register_frontend(VALUE jit) {
     mangler_class = define_class(jit, "NameMangler");
     error_class = rb_define_class_under(jit, "ErrorReport", rb_eRuntimeError);
     call_stack_class = define_class(error_class, "CallStack");
+    calls_class = define_class(error_class, "Calls");
     tagged_class = rb_struct_define_under(jit, "TaggedRange", "bytes", "range", nullptr);
     for (VALUE* k : {&range_class, &source_class, &cord_class, &cord_iter_class, &cord_impl_class, &tree_class, &compound_class,
                      &string_class, &view_class, &token_class, &lexer_class, &parser_class, &sugared_class, &resolver_class,
-                     &named_class, &matched_class, &type_parser_class, &mangler_class, &call_stack_class, &pretty_class,
+                     &named_class, &matched_class, &type_parser_class, &mangler_class, &call_stack_class, &calls_class, &pretty_class,
                      &trie_class, &parser_data_class, &error_class, &tagged_class, &list_iter_class})
         rb_global_variable(k);
     for (auto& [name, k] : sugared_classes()) rb_gc_register_mark_object(k);

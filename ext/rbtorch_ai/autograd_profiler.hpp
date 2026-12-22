@@ -107,6 +107,29 @@ std::unordered_set<at::RecordScope> record_scopes(int argc, VALUE* argv, int ind
     return result;
 }
 
+// prepare_profiler(config, activities, filter = {}, extensions = {}): filter maps an activity to the
+// names of its Kineto activity types, extensions names to values.
+template <class F>
+void each_pair(VALUE hash, F f) {
+    if (!RB_TYPE_P(hash, T_HASH)) throw Mismatch{};
+    VALUE pairs = rb_funcall(hash, rb_intern("to_a"), 0);
+    for (long i = 0; i < RARRAY_LEN(pairs); ++i)
+        f(rb_ary_entry(rb_ary_entry(pairs, i), 0), rb_ary_entry(rb_ary_entry(pairs, i), 1));
+}
+prof::ActivityFilter activity_filter(VALUE hash) {
+    prof::ActivityFilter result;
+    each_pair(hash, [&](VALUE key, VALUE names) {
+        auto list = strings(names);
+        result[*activities(rb_ary_new_from_args(1, key)).begin()] = {list.begin(), list.end()};
+    });
+    return result;
+}
+prof::ProfilerExtensionMap extension_map(VALUE hash) {
+    prof::ProfilerExtensionMap result;
+    each_pair(hash, [&](VALUE key, VALUE value) { result[string_arg(key)] = string_arg(value); });
+    return result;
+}
+
 // Kineto profiler.
 VALUE wrap_result(const std::shared_ptr<pimpl::Result>& value) { return wrap_shared_as(result_class, value); }
 VALUE result_read(VALUE self) {
@@ -149,6 +172,9 @@ VALUE kineto_event_read(VALUE self) {
         EVENT("is_async", isAsync) EVENT("correlation_id", correlationId) EVENT("linked_correlation_id", linkedCorrelationId)
         EVENT("device_resource_id", deviceResourceId) EVENT("backend", backend) EVENT("is_python_function", isPythonFunction)
         EVENT("cuda_elapsed_us", cudaElapsedUs) EVENT("privateuse1_elapsed_us", privateuse1ElapsedUs)
+        EVENT("flow_id", flowId) EVENT("flow_type", flowType) EVENT("flow_start", flowStart) EVENT("external_id", externalId)
+        EVENT("is_hidden_event", isHiddenEvent) EVENT("metadata_json", metadataJson) EVENT("typed_metadata", typedMetadata)
+        EVENT("python_id", pythonId) EVENT("python_parent_id", pythonParentId) EVENT("python_module_id", pythonModuleId)
         EVENT("dtypes", dtypes) EVENT("stack", stack) EVENT("module_hierarchy", moduleHierarchy)
 #undef EVENT
         if (id == rb_intern("shapes")) {
@@ -156,6 +182,22 @@ VALUE kineto_event_read(VALUE self) {
             for (const auto& shape : e.shapes()) rb_ary_push(result, out(shape));
             return result;
         }
+        // A tensor gives its sizes, a tensor list the sizes of every tensor.
+        auto structured = [&](c10::ArrayRef<pimpl::shape> shapes) {
+            VALUE result = rb_ary_new();
+            for (const auto& shape : shapes) {
+                if (auto one = std::get_if<std::vector<int64_t>>(&shape)) {
+                    rb_ary_push(result, out(*one));
+                    continue;
+                }
+                VALUE list = rb_ary_new();
+                for (const auto& item : std::get<std::vector<std::vector<int64_t>>>(shape)) rb_ary_push(list, out(item));
+                rb_ary_push(result, list);
+            }
+            return result;
+        };
+        if (id == rb_intern("structured_input_shapes")) return structured(e.structuredInputShapes());
+        if (id == rb_intern("structured_input_strides")) return structured(e.structuredInputStrides());
         if (id == rb_intern("concrete_inputs")) {
             VALUE result = rb_ary_new();
             for (const auto& value : e.concreteInputs()) rb_ary_push(result, unpack(value));
@@ -257,8 +299,10 @@ VALUE profiler_fn(int argc, VALUE* argv, VALUE) {
             return wrap_profiler_result(gvl::engine([&] { return prof::disableProfiler(); }), true);
         }
         if (id == rb_intern("prepare_profiler")) {
-            rb_check_arity(argc, 2, 2);
-            prof::prepareProfiler(config_of(argv[0]), activities(argv[1]));
+            rb_check_arity(argc, 2, 4);
+            auto filter = argc > 2 ? activity_filter(argv[2]) : prof::ActivityFilter();
+            if (argc > 3) prof::prepareProfiler(config_of(argv[0]), activities(argv[1]), filter, extension_map(argv[3]));
+            else prof::prepareProfiler(config_of(argv[0]), activities(argv[1]), filter);
             return Qnil;
         }
         if (id == rb_intern("toggle_collection_dynamic")) {
@@ -543,7 +587,9 @@ void register_autograd_profiler(VALUE) {
                       "n_bytes", "start_ns", "end_ns", "duration_ns", "is_async", "correlation_id",
                       "linked_correlation_id", "device_resource_id", "backend", "is_python_function", "cuda_elapsed_us",
                       "privateuse1_elapsed_us", "dtypes", "stack", "module_hierarchy", "shapes", "concrete_inputs",
-                      "kwinputs", "get_perf_event_counters", "extra_meta"})
+                      "kwinputs", "get_perf_event_counters", "extra_meta", "flow_id", "flow_type", "flow_start",
+                      "external_id", "is_hidden_event", "metadata_json", "typed_metadata", "python_id",
+                      "python_parent_id", "python_module_id", "structured_input_shapes", "structured_input_strides"})
         rb_define_method(kineto_event_class, name, RUBY_METHOD_FUNC(kineto_event_read), 0);
     profiler_result_class = subclass(profiler_module, "ProfilerResult", rb_cObject);
     rb_global_variable(&profiler_result_class);

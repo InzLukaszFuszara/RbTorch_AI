@@ -6,7 +6,7 @@ require 'tmpdir'
 require 'rbtorch_ai'
 require_relative 'jit_api_cases'
 
-# Etap 1.8: TorchScript i serializacja. Manifest 1480 identyfikatorów i porównanie z LibTorch
+# Etap 1.8: TorchScript i serializacja. Manifest 1492 identyfikatorów i porównanie z LibTorch
 # (tools/jit_reference.cpp → audit/jit-reference.tsv): forward z argumentami nazwanymi, metody,
 # parametry, bufory, grafy, zapis i odczyt archiwów z plikami dodatkowymi w obu kierunkach
 # (test/fixtures/jit), pickle, kompilacja, śledzenie i komunikaty błędów.
@@ -21,9 +21,8 @@ class JitApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     rows = table('jit-implemented.tsv')
     open = table('jit-open.tsv')
     assert_equal stage_ids, (rows + open).map(&:first).sort
-    assert_equal({ 'native' => 1433, 'adapter' => 46 }, rows.map { |row| row[5] }.tally)
-    # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 czekają na etap 2.5.
-    assert_equal 13, open.size
+    assert_equal({ 'native' => 1446, 'adapter' => 46 }, rows.map { |row| row[5] }.tally)
+    assert_empty open
   end
 
   def test_every_path_is_visible

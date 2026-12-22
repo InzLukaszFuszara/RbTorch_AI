@@ -478,6 +478,11 @@ void define_module_loading(VALUE jit) {
         auto obj = tj::ObjLoaderFunc(c10::StrongTypePtr(unit(argv[0]), type_arg(argv[1])), ivalue(argv[2]));
         return wrap_object(tj::Object(obj));
     });
+    // archive_version: file format version of the archive (PyTorchStreamReader#version), 0 when unknown.
+    JSDEF(jit, "obj_loader_func_with_version", 4, 4, {
+        auto obj = tj::ObjLoaderFuncWithVersion(c10::StrongTypePtr(unit(argv[0]), type_arg(argv[1])), ivalue(argv[2]), size_arg(argv[3]));
+        return wrap_object(tj::Object(obj));
+    });
     JSDEF(jit, "compile", 1, 1, return wrap_unit(tj::compile(str(argv[0]))););
     JSDEF(jit, "freeze", 1, 3, {
         std::optional<std::vector<std::string>> keep;

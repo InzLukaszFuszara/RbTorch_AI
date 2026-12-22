@@ -5,7 +5,7 @@ IDs without a path in audit/jit-open.tsv) and the RDoc of every path
 Every public declaration of stage 1.8 in audit/scope.tsv gets exactly one Ruby path.
 native = the call reaches the C++ object or function of LibTorch (ext/rbtorch_ai/jit_*.cpp);
 adapter = Ruby or extension code with the semantics of the header, used where LibTorch does
-not export the symbol (ext/rbtorch_ai/jit_extras.cpp, copied from the v2.8.0 sources) or
+not export the symbol (ext/rbtorch_ai/jit_extras.cpp, copied from the v2.15.0 sources) or
 where a C++ form has no Ruby counterpart. Paths are resolved against the loaded classes:
 tools/jit_methods.rb prints them (JSON), so the manifest only names existing methods.
 test/jit_api_test.rb checks every path and compares behaviour with LibTorch
@@ -41,36 +41,36 @@ OPERATORS = {"operator==": ["=="], "operator!=": ["!="], "operator()": ["call"],
 RENAMES = {"pushIValue": "push_ivalue", "toIValue": "to_ivalue", "operator+=": "advance"}
 # Declarations reimplemented in the extension or in Ruby (LibTorch does not export them).
 ADAPTERS = {
-    "torch::jit::Value::isValidName": "body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)",
-    "torch::jit::ProfileOp::cloneFrom": "body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)",
-    "torch::jit::ProfileOp::allocNewInstance": "body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)",
-    "torch::jit::NamedValue::type": "body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)",
+    "torch::jit::Value::isValidName": "body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)",
+    "torch::jit::ProfileOp::cloneFrom": "body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)",
+    "torch::jit::ProfileOp::allocNewInstance": "body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)",
+    "torch::jit::NamedValue::type": "body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)",
     "torch::jit::Graph::createDifferentiableSubgraph": "declared without a definition in LibTorch: "
                                                        "createWithSubgraph(prim::DifferentiableGraph)",
-    "torch::jit::ModuleInstanceInfo::ModuleInstanceInfo": "body of ir/scope.cpp v2.8.0 (not exported)",
-    "torch::jit::utils::get_module_info": "body of ir/scope.cpp v2.8.0 (not exported)",
+    "torch::jit::ModuleInstanceInfo::ModuleInstanceInfo": "body of ir/scope.cpp v2.15.0 (not exported)",
+    "torch::jit::utils::get_module_info": "body of ir/scope.cpp v2.15.0 (not exported)",
     "torch::jit::Object::Object": "QualifiedName form declared without a definition: class type "
                                   "created as in api/module.cpp (is_module = false)",
-    "torch::jit::getUnresolvedClassAttributes": "body of frontend/tree_views.cpp v2.8.0 (not exported)",
-    "torch::jit::ClassDef::create": "body of frontend/tree_views.cpp v2.8.0 (not exported)",
-    "torch::jit::VectorReader::read": "body of serialization/pickle.cpp v2.8.0 (not exported)",
-    "torch::jit::StringViewReader::read": "body of serialization/pickle.cpp v2.8.0 (not exported)",
+    "torch::jit::getUnresolvedClassAttributes": "body of frontend/tree_views.cpp v2.15.0 (not exported)",
+    "torch::jit::ClassDef::create": "body of frontend/tree_views.cpp v2.15.0 (not exported)",
+    "torch::jit::VectorReader::read": "body of serialization/pickle.cpp v2.15.0 (not exported)",
+    "torch::jit::StringViewReader::read": "body of serialization/pickle.cpp v2.15.0 (not exported)",
     "torch::jit::Pickler::pushEmptyDict": "declared without a definition in LibTorch: EMPTY_DICT opcode",
-    "torch::jit::restoreAccurateTypeTags": "body of serialization/unpickler.cpp v2.8.0 (not exported)",
-    "torch::jit::toString": "body of runtime/instruction.cpp v2.8.0 (not exported)",
-    "torch::jit::InterpreterContinuation::operator()": "body of runtime/interpreter.cpp v2.8.0 "
+    "torch::jit::restoreAccurateTypeTags": "body of serialization/unpickler.cpp v2.15.0 (not exported)",
+    "torch::jit::toString": "body of runtime/instruction.cpp v2.15.0 (not exported)",
+    "torch::jit::InterpreterContinuation::operator()": "body of runtime/interpreter.cpp v2.15.0 "
                                                        "(not exported; no RPC context)",
     "torch::jit::InterpreterState::getFuture": "future of run_async kept by the handle (InterpreterStateImpl "
                                                "is not exported); an earlier future completes with it",
     "torch::jit::tracer::ArgumentStash::stashIntArrayRefElem": "extension thread-local stash (LibTorch's "
-                                                                "stash is hidden); body of tracer.cpp v2.8.0",
-    "torch::jit::tracer::ArgumentStash::stashValue": "extension thread-local stash; body of tracer.cpp v2.8.0",
+                                                                "stash is hidden); body of tracer.cpp v2.15.0",
+    "torch::jit::tracer::ArgumentStash::stashValue": "extension thread-local stash; body of tracer.cpp v2.15.0",
     "torch::jit::tracer::ArgumentStash::empty": "extension thread-local stash (LibTorch's stash is hidden)",
     "torch::jit::tracer::ArgumentStash::hasIntArrayRef": "extension thread-local stash",
     "torch::jit::tracer::ArgumentStash::popIntArrayRef": "extension thread-local stash",
     "torch::jit::tracer::ArgumentStash::hasValue": "extension thread-local stash",
     "torch::jit::tracer::ArgumentStash::popValue": "extension thread-local stash",
-    "torch::jit::checkHasValidSetGetState": "body of serialization/pickler.cpp v2.8.0 (not exported)",
+    "torch::jit::checkHasValidSetGetState": "body of serialization/pickler_helper.cpp v2.15.0 (not exported)",
     "torch::jit::TuplePacker::execute": "Ruby: Jit.pack pushes every element of the tuple",
     "torch::jit::SourceRangeHasher::operator()": "Ruby: Jit.source_range_hash (std::hash<SourceRange>)",
     "torch::jit::slot_list_impl": "Ruby view over Module#parameters, #buffers, ... (policy Symbol)",
@@ -161,9 +161,9 @@ def resolve(row, methods):
 PYTHON_BUILD = {"torch::jit::Graph::createPythonOp": f"{J}::Graph#create_python_op",
                 "torch::jit::PythonOp::autogradFunction": f"{J}::PythonOp#autograd_function"}
 PYTHON_NOTE = "only with --enable-python (THPObjectPtr; createPythonOp is defined in libtorch_python)"
-# Since 1.9: libtorch_python 2.8.0 hides createPythonOp (and ConcretePythonOp), so the method raises.
+# Since 1.9: libtorch_python 2.15.0 hides createPythonOp (and ConcretePythonOp), so the method raises.
 PYTHON_NOTES = {"torch::jit::Graph::createPythonOp": "only with --enable-python; createPythonOp is not exported by "
-                                                    "libtorch_python 2.8.0, the method raises NotImplementedError"}
+                                                    "libtorch_python 2.15.0, the method raises NotImplementedError"}
 
 
 def manifest(methods):

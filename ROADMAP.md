@@ -5264,13 +5264,18 @@ w 2.15 i `THPStream_init` czeka w tabelach otwartych, obok 14 ID XPU bez sprzęt
 - Wariant --enable-cuda: accelerators.cpp się kompiluje, ext_cuda.cpp jeszcze nie (`MemPool`, `recordHistory`,
   `setUseOnOOM`, `createOrIncrefPool`): etap 2.6.
 
-### 2.5 — Autograd, torch::nn, trening i TorchScript
+### 2.5 — Autograd, torch::nn, trening i TorchScript (zrobione, wersja 2.5.0)
 
-- [ ] Autograd: 41 otwartych ID (dodane), 5 usuniętych; nowe kopie engine.cpp, input_buffer.cpp,
-  cpp_hook.cpp i variable.cpp; kotwiczenie Proców bez `Node::weak_from_this`.
-- [ ] torch::nn: 11 usuniętych ID (nazwane wymiary w `Unflatten`); generatory nn_options.py i nn_api.py.
-- [ ] TorchScript: 13 otwartych ID (dodane); nowe kopie ciał w jit_extras.cpp.
-- [ ] Powtórzyć referencje C++ etapów 1.5–1.8 (54, 316, 57, 28 przypadków) na 2.15.0.
+- [x] Autograd: 467/467 ID (464 native, 3 adapter), 41 dodanych w 2.15; tabela autograd-open.tsv jest pusta.
+  Kopie engine.cpp i input_buffer.cpp odpowiadają v2.15.0; cpp_hook.cpp, warnings.cpp i variable.cpp przejrzane,
+  bez zmian zachowania. Usunięte ID i kotwiczenie Proców bez `Node::weak_from_this` załatwił etap 2.2.
+- [x] torch::nn (2528 ID) i trening (565 ID): bez nowych deklaracji w 2.15, nn_options.py daje te same pliki.
+- [x] TorchScript: 1492/1492 ID (1446 native, 46 adapter), 13 dodanych w 2.15; tabela jit-open.tsv jest pusta.
+  Kopie w jit_extras.cpp porównane ze źródłami v2.15.0.
+- [x] Referencje C++ etapów 1.5–1.8 na 2.15.0: 54, 316, 57 i 28 dawnych przypadków bez zmian, 15 nowych
+  (9 autograd, 6 TorchScript); test/autograd_additions_test.rb sprawdza wyniki zależne od procesu i czasu.
+- Liczniki `*_pyobject` węzła i `retrieve_unpack_hook` z hookiem Pythona wymagają interpretera: wariant
+  --enable-python sprawdzi etap 2.6.
 
 ### 2.6 — Rozszerzenia, konfiguracje i wydanie
 

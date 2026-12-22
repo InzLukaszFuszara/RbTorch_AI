@@ -8,6 +8,8 @@
 // Build: c++ -std=c++20 -O1 -I$LIBTORCH/include -I$LIBTORCH/include/torch/csrc/api/include \
 //   tools/jit_reference.cpp -L$LIBTORCH/lib -Wl,-rpath,$LIBTORCH/lib -ltorch_cpu -lc10 \
 //   -o /tmp/jit_reference && /tmp/jit_reference test/fixtures/jit > audit/jit-reference.tsv
+#include <torch/csrc/jit/frontend/error_report.h>
+#include <torch/csrc/jit/frontend/sugared_value.h>
 #include <torch/csrc/jit/frontend/tracer.h>
 #include <torch/csrc/jit/passes/freeze_module.h>
 #include <torch/csrc/jit/serialization/import.h>
@@ -312,5 +314,60 @@ int main(int argc, char** argv) {
         auto m = build();
         m.eval();
         return show(unmangled(str(*tj::freeze(m).get_method("forward").graph())));
+    });
+    emit("num_nodes", [] {
+        auto cu = torch::jit::compile(FUNCTIONS);
+        return show(tj::toGraphFunction(cu->get_function("mul_add")).graph()->numNodes());
+    });
+    emit("input_independent_plan", [] {
+        auto cu = torch::jit::compile(FUNCTIONS);
+        tj::GraphExecutor executor(tj::toGraphFunction(cu->get_function("mul_add")).graph(), "mul_add");
+        const auto& plan = executor.getInputIndependentPlan();
+        tj::Stack stack{6, 2};
+        tj::InterpreterState(plan.code).run(stack);
+        return list({show(str(*plan.graph)), show(stack.at(0).toInt()), show(&plan == &executor.getInputIndependentPlan())});
+    });
+    emit("pop_types", [] {
+        tj::Stack stack{true, 2, 1.5, "x"};
+        auto [i, d, s] = tj::pop<int64_t, double, std::string>(stack);
+        auto [last] = tj::pop<bool>(&stack);
+        return list({show(i), show(d), show(s), show(last), show(stack.size())});
+    });
+    emit("error_calls", [] {
+        tj::SourceRange first(std::make_shared<tj::Source>("a = b\n"), 0, 1);
+        tj::SourceRange second(first.source(), 4, 5);
+        tj::ErrorReport::Calls calls;
+        auto before = calls.empty();
+        calls.push_back({"f", first});
+        calls.push_back({"g", first});
+        calls.update_pending_range(second);
+        std::vector<std::string> seen;
+        for (const auto& call : calls.get_stack())
+            seen.push_back(list({show(call.fn_name), show(call.caller_range.start()), show(call.caller_range.end())}));
+        calls.pop_back();
+        return list({show(before), list(seen), show(calls.get_stack().size()), show(calls.empty())});
+    });
+    emit("torch_check", [] {
+        auto cu = torch::jit::compile(FUNCTIONS);
+        auto& fn = tj::toGraphFunction(cu->get_function("mul_add"));
+        auto graph = fn.graph();
+        tj::SourceRange range(std::make_shared<tj::Source>("check"), 0, 5);
+        tj::TorchCheckValue check;
+        tj::NamedValue cond(range, "", graph->insertConstant(true)), message(range, "", graph->insertConstant("bad"));
+        check.call(range, fn, {cond, message}, {}, 1);
+        auto text = str(*graph);
+        return list({show(check.kind()), show(text), guarded([&] { check.call(range, fn, {}, {}, 1); return nil(); })});
+    });
+    emit("object_loader_version", [] {
+        auto cu = std::make_shared<tj::CompilationUnit>();
+        auto type = c10::ClassType::create("__torch__.Pair", cu);
+        type->addAttribute("a", c10::IntType::get());
+        type->addAttribute("b", c10::IntType::get());
+        cu->register_type(type);
+        c10::Dict<std::string, int64_t> state;
+        state.insert("b", 5);
+        state.insert("a", 4);
+        auto object = tj::ObjLoaderFuncWithVersion(c10::StrongTypePtr(cu, type), state, 3);
+        return list({show(object->getAttr("a").toInt()), show(object->getAttr("b").toInt())});
     });
 }

@@ -376,6 +376,7 @@ void define_graph() {
     JDEF(k, "inputs", 0, 0, return values_value(graph(self)->inputs()););
     JDEF(k, "outputs", 0, 0, return values_value(graph(self)->outputs()););
     JDEF(k, "nodes", 0, 0, { auto& g = graph(self); return ListH::create(list_class, NodeList{g, g->block()->return_node(), tj::kNextDirection}); });
+    JDEF(k, "num_nodes", 0, 0, return ruint(graph(self)->numNodes()););
     JDEF(k, "param_node", 0, 0, return wrap_node(graph(self)->param_node()););
     JDEF(k, "return_node", 0, 0, return wrap_node(graph(self)->return_node()););
     JDEF(k, "block", 0, 0, return wrap_block(graph(self)->block()););

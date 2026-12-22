@@ -44,9 +44,9 @@ module RbTorchAI
     ##
     # :singleton-method: check_has_valid_set_get_state
     #
-    #   torch::jit::checkHasValidSetGetState: bool (const std::shared_ptr<c10::ClassType> &)
+    #   torch::jit::checkHasValidSetGetState: bool (const c10::ClassType &)
     #
-    # adapter: body of serialization/pickler.cpp v2.8.0 (not exported)
+    # adapter: body of serialization/pickler_helper.cpp v2.15.0 (not exported)
 
     ##
     # :singleton-method: compile
@@ -280,7 +280,7 @@ module RbTorchAI
     #
     #   torch::jit::utils::get_module_info: std::string (const ModuleInstanceInfo &)
     #
-    # adapter: body of ir/scope.cpp v2.8.0 (not exported)
+    # adapter: body of ir/scope.cpp v2.15.0 (not exported)
 
     ##
     # :singleton-method: get_nodes_module_hierarchy
@@ -336,7 +336,7 @@ module RbTorchAI
     #
     #   torch::jit::getUnresolvedClassAttributes: std::vector<std::string> (const ClassDef &)
     #
-    # adapter: body of frontend/tree_views.cpp v2.8.0 (not exported)
+    # adapter: body of frontend/tree_views.cpp v2.15.0 (not exported)
 
     ##
     # :singleton-method: get_writeable_tensor_data
@@ -501,6 +501,13 @@ module RbTorchAI
     # native: C++ call through ext/rbtorch_ai/jit_*.cpp
 
     ##
+    # :singleton-method: obj_loader_func_with_version
+    #
+    #   torch::jit::ObjLoaderFuncWithVersion: c10::intrusive_ptr<c10::ivalue::Object> (const at::StrongTypePtr &, IValue, uint64_t)
+    #
+    # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+    ##
     # :singleton-method: operator_generator
     #
     #   torch::jit::OperatorGenerator: std::optional<Operator> (const char *, Func &&, AliasAnalysisKind)
@@ -612,6 +619,8 @@ module RbTorchAI
     #
     #   torch::jit::pop: IValue (Stack &)
     #   torch::jit::pop: IValue (Stack *)
+    #   torch::jit::pop: std::tuple<Types...> (Stack &)
+    #   torch::jit::pop: std::tuple<Types...> (Stack *)
     #   torch::jit::pop: std::vector<IValue> (Stack &, size_t)
     #   torch::jit::pop: void (Stack &, Types &...)
     #   torch::jit::pop: void (Stack *, Types &...)
@@ -667,7 +676,7 @@ module RbTorchAI
     #
     #   torch::jit::restoreAccurateTypeTags: void (const IValue &, const c10::TypePtr &)
     #
-    # adapter: body of serialization/unpickler.cpp v2.8.0 (not exported)
+    # adapter: body of serialization/unpickler.cpp v2.15.0 (not exported)
 
     ##
     # :singleton-method: run_required_passes
@@ -760,7 +769,7 @@ module RbTorchAI
     #
     #   torch::jit::toString: const char *(AttributeKind)
     #
-    # adapter: body of runtime/instruction.cpp v2.8.0 (not exported)
+    # adapter: body of runtime/instruction.cpp v2.15.0 (not exported)
 
     ##
     # :singleton-method: to_values
@@ -960,7 +969,7 @@ module RbTorchAI
       ##
       # :method: hash_code
       #
-      #   torch::jit::ArgumentSpec::hashCode: size_t () const
+      #   torch::jit::ArgumentSpec::hashCode: size_t () const noexcept
       #
       # native: C++ call through ext/rbtorch_ai/jit_*.cpp
 
@@ -1708,7 +1717,7 @@ module RbTorchAI
       #   torch::jit::ClassDef::create: ClassDef (const SourceRange &, const Ident &, const Maybe<Expr> &, const List<Stmt> &)
       #   torch::jit::ClassDef::create: ClassDef (const SourceRange &, const Ident &, const Maybe<Expr> &, const List<Stmt> &, const List<Property> &, const List<Assign> &)
       #
-      # adapter: body of frontend/tree_views.cpp v2.8.0 (not exported)
+      # adapter: body of frontend/tree_views.cpp v2.15.0 (not exported)
 
       ##
       # :singleton-method: new
@@ -2239,7 +2248,7 @@ module RbTorchAI
       ##
       # :method: hash_code
       #
-      #   torch::jit::CompleteArgumentSpec::hashCode: size_t () const
+      #   torch::jit::CompleteArgumentSpec::hashCode: size_t () const noexcept
       #
       # native: C++ call through ext/rbtorch_ai/jit_*.cpp
 
@@ -2735,6 +2744,48 @@ module RbTorchAI
         # :method: close
         #
         #   torch::jit::ErrorReport::CallStack::~CallStack: void ()
+        #
+        # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+      end
+    end
+  end
+
+  module Jit
+    class ErrorReport
+      # TorchScript i serializacja 1.8 (metody instancji).
+      class Calls
+        ##
+        # :method: empty
+        #
+        #   torch::jit::ErrorReport::Calls::empty: bool () const
+        #
+        # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+        ##
+        # :method: get_stack
+        #
+        #   torch::jit::ErrorReport::Calls::get_stack: std::vector<Call> () const
+        #
+        # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+        ##
+        # :method: pop_back
+        #
+        #   torch::jit::ErrorReport::Calls::pop_back: void ()
+        #
+        # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+        ##
+        # :method: push_back
+        #
+        #   torch::jit::ErrorReport::Calls::push_back: void (Call)
+        #
+        # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+        ##
+        # :method: update_pending_range
+        #
+        #   torch::jit::ErrorReport::Calls::update_pending_range: void (const SourceRange &)
         #
         # native: C++ call through ext/rbtorch_ai/jit_*.cpp
       end
@@ -3328,7 +3379,7 @@ module RbTorchAI
       #
       #   torch::jit::Graph::createPythonOp: Node *(THPObjectPtr &&, const std::string &, pyobj_list &&)
       #
-      # native: only with --enable-python; createPythonOp is not exported by libtorch_python 2.8.0, the method raises NotImplementedError
+      # native: only with --enable-python; createPythonOp is not exported by libtorch_python 2.15.0, the method raises NotImplementedError
 
       ##
       # :method: create_set_attr
@@ -3522,6 +3573,13 @@ module RbTorchAI
       # native: C++ call through ext/rbtorch_ai/jit_*.cpp
 
       ##
+      # :method: num_nodes
+      #
+      #   torch::jit::Graph::numNodes: size_t () const
+      #
+      # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+      ##
       # :method: outputs
       #
       #   torch::jit::Graph::outputs: at::ArrayRef<Value *> ()
@@ -3692,6 +3750,13 @@ module RbTorchAI
       # :method: get_debug_state
       #
       #   torch::jit::GraphExecutor::getDebugState: GraphExecutorState ()
+      #
+      # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+      ##
+      # :method: get_input_independent_plan
+      #
+      #   torch::jit::GraphExecutor::getInputIndependentPlan: const ExecutionPlan &()
       #
       # native: C++ call through ext/rbtorch_ai/jit_*.cpp
 
@@ -4302,7 +4367,7 @@ module RbTorchAI
       #
       #   torch::jit::InterpreterContinuation::operator(): void ()
       #
-      # adapter: body of runtime/interpreter.cpp v2.8.0 (not exported; no RPC context)
+      # adapter: body of runtime/interpreter.cpp v2.15.0 (not exported; no RPC context)
     end
   end
 
@@ -5299,7 +5364,7 @@ module RbTorchAI
       #   torch::jit::ModuleInstanceInfo::ModuleInstanceInfo: void () noexcept
       #   torch::jit::ModuleInstanceInfo::ModuleInstanceInfo: void (c10::ClassTypePtr, std::string)
       #
-      # adapter: body of ir/scope.cpp v2.8.0 (not exported)
+      # adapter: body of ir/scope.cpp v2.15.0 (not exported)
     end
   end
 
@@ -5421,7 +5486,7 @@ module RbTorchAI
       #
       #   torch::jit::NamedValue::type: at::TypePtr () const
       #
-      # adapter: body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)
+      # adapter: body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)
 
       ##
       # :method: value
@@ -6920,14 +6985,14 @@ module RbTorchAI
       #
       #   torch::jit::ProfileOp::allocNewInstance: Node *(Graph *)
       #
-      # adapter: body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)
+      # adapter: body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)
 
       ##
       # :method: clone_from
       #
       #   torch::jit::ProfileOp::cloneFrom: void (Node *)
       #
-      # adapter: body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)
+      # adapter: body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)
 
       ##
       # :method: get_callback
@@ -8497,7 +8562,7 @@ module RbTorchAI
       #
       #   torch::jit::StringViewReader::read: size_t (uint64_t, void *, size_t, const char *) const
       #
-      # adapter: body of serialization/pickle.cpp v2.8.0 (not exported)
+      # adapter: body of serialization/pickle.cpp v2.15.0 (not exported)
 
       ##
       # :method: size
@@ -8941,6 +9006,37 @@ module RbTorchAI
 
   module Jit
     # TorchScript i serializacja 1.8 (metody modułu).
+    class TorchCheckValue
+      ##
+      # :singleton-method: new
+      #
+      #   torch::jit::TorchCheckValue::TorchCheckValue: void ()
+      #
+      # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+    end
+  end
+
+  module Jit
+    # TorchScript i serializacja 1.8 (metody instancji).
+    class TorchCheckValue
+      ##
+      # :method: call
+      #
+      #   torch::jit::TorchCheckValue::call: std::shared_ptr<SugaredValue> (const SourceRange &, GraphFunction &, at::ArrayRef<NamedValue>, at::ArrayRef<NamedValue>, size_t)
+      #
+      # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+
+      ##
+      # :method: kind
+      #
+      #   torch::jit::TorchCheckValue::kind: std::string () const
+      #
+      # native: C++ call through ext/rbtorch_ai/jit_*.cpp
+    end
+  end
+
+  module Jit
+    # TorchScript i serializacja 1.8 (metody modułu).
     module Tracer
       ##
       # :singleton-method: _do_warn
@@ -8998,7 +9094,6 @@ module RbTorchAI
       #   torch::jit::tracer::addInputs: void (Node *, const char *, double)
       #   torch::jit::tracer::addInputs: void (Node *, const char *, int64_t)
       #   torch::jit::tracer::addInputs: void (Node *, const char *, std::array<bool, N>)
-      #   torch::jit::tracer::addInputs: void (Node *, const char *, std::optional<at::DimnameList>)
       #   torch::jit::tracer::addInputs: void (Node *, const char *, std::optional<c10::SymInt>)
       #   torch::jit::tracer::addInputs: void (Node *, const char *, std::optional<int64_t>)
       #
@@ -9195,14 +9290,14 @@ module RbTorchAI
         #
         #   torch::jit::tracer::ArgumentStash::stashIntArrayRefElem: void (const std::string &, size_t, size_t, const Variable &)
         #
-        # adapter: extension thread-local stash (LibTorch's stash is hidden); body of tracer.cpp v2.8.0; python-profile declaration exported by libtorch_cpu
+        # adapter: extension thread-local stash (LibTorch's stash is hidden); body of tracer.cpp v2.15.0; python-profile declaration exported by libtorch_cpu
 
         ##
         # :singleton-method: stash_value
         #
         #   torch::jit::tracer::ArgumentStash::stashValue: void (const std::string &, size_t, const Variable &, const c10::TypePtr &)
         #
-        # adapter: extension thread-local stash; body of tracer.cpp v2.8.0; python-profile declaration exported by libtorch_cpu
+        # adapter: extension thread-local stash; body of tracer.cpp v2.15.0; python-profile declaration exported by libtorch_cpu
       end
     end
   end
@@ -9679,7 +9774,7 @@ module RbTorchAI
       #
       #   torch::jit::Value::isValidName: bool (const std::string &)
       #
-      # adapter: body of ir/ir.cpp v2.8.0 in jit_extras.cpp (not exported)
+      # adapter: body of ir/ir.cpp v2.15.0 in jit_extras.cpp (not exported)
 
       ##
       # :singleton-method: new
@@ -9976,7 +10071,7 @@ module RbTorchAI
       #
       #   torch::jit::VectorReader::read: size_t (uint64_t, void *, size_t, const char *) const
       #
-      # adapter: body of serialization/pickle.cpp v2.8.0 (not exported)
+      # adapter: body of serialization/pickle.cpp v2.15.0 (not exported)
 
       ##
       # :method: size

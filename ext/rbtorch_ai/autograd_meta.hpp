@@ -4,7 +4,7 @@
 #endif
 
 namespace torch::autograd {
-// ChainedViewFunc (variable.cpp, not exported from libtorch_cpu.so 2.8.0).
+// ChainedViewFunc (variable.cpp, not exported from libtorch_cpu.so; unchanged from 2.8.0 to 2.15.0).
 std::vector<c10::SymInt> ChainedViewFunc::get_symints() const {
     auto symints = first->get_symints();
     auto second_symints = second->get_symints();
@@ -92,7 +92,11 @@ VALUE saved_variable_call(int argc, VALUE* argv, VALUE self) {
         rb_check_arity(argc, 0, 0);
         if (id == rb_intern("reset_data")) saved.reset_data();
         else if (id == rb_intern("has_hooks")) return flag(saved.has_hooks());
-        else {
+        else if (id == rb_intern("retrieve_unpack_hook")) return python_address(saved.retrieve_unpack_hook());
+        else if (id == rb_intern("get_raw_data")) {
+            auto data = saved.get_raw_data();
+            return data ? tensor_or_nil(*data) : Qnil;
+        } else {
             auto data = saved.retrieve_unpack_hook_data();
             return data ? rb_ary_new_from_args(2, Qnil, Qnil) : Qnil;
         }
@@ -111,6 +115,10 @@ VALUE forward_level_static(int argc, VALUE* argv, VALUE) {
         if (id == rb_intern("get_next_idx")) {
             rb_check_arity(argc, 0, 0);
             return ULL2NUM(ag::ForwardADLevel::get_next_idx());
+        }
+        if (id == rb_intern("has_any_level")) {
+            rb_check_arity(argc, 0, 0);
+            return flag(ag::ForwardADLevel::has_any_level());
         }
         rb_check_arity(argc, 1, 1);
         auto idx = In<uint64_t>(argv[0]).get();
@@ -219,6 +227,15 @@ VALUE autograd_meta_call(int argc, VALUE* argv, VALUE self) {
             rb_check_arity(argc, 4, 4);
             meta.set_fw_grad(In<at::Tensor>(argv[0]).get(), In<at::Tensor>(argv[1]).get(), In<uint64_t>(argv[2]).get(),
                              In<bool>(argv[3]).get());
+            return Qnil;
+        }
+        if (id == rb_intern("grad_dtype")) {
+            rb_check_arity(argc, 1, 1);
+            return grad_dtype_value(meta.grad_dtype(In<at::Tensor>(argv[0]).get()));
+        }
+        if (id == rb_intern("set_grad_dtype")) {
+            rb_check_arity(argc, 2, 2);
+            meta.set_grad_dtype(grad_dtype_arg(argv[0]), In<at::Tensor>(argv[1]).get());
             return Qnil;
         }
         rb_check_arity(argc, 0, 0);
@@ -480,7 +497,13 @@ VALUE variable_hooks_call(int argc, VALUE* argv, VALUE) {
             h.requires_grad_(tensor, In<bool>(argv[1]).get());
             return Qnil;
         }
+        if (id == rb_intern("set_grad_dtype")) {
+            rb_check_arity(argc, 2, 2);
+            h.set_grad_dtype(tensor, grad_dtype_arg(argv[1]));
+            return Qnil;
+        }
         rb_check_arity(argc, 1, 1);
+        if (id == rb_intern("grad_dtype")) return grad_dtype_value(h.grad_dtype(tensor));
         if (id == rb_intern("tensor_data")) return tensor_or_nil(h.tensor_data(tensor));
         if (id == rb_intern("variable_data")) return tensor_or_nil(h.variable_data(tensor));
         if (id == rb_intern("grad_fn")) return wrap_node(h.grad_fn(tensor));
@@ -588,12 +611,13 @@ VALUE gather_new(int argc, VALUE* argv, VALUE klass) { return scatter_new(argc, 
 void register_autograd_meta(VALUE) {
     saved_variable_class = define_class<ag::SavedVariable>(ag_module, "SavedVariable");
     AG_SDEF(saved_variable_class, "new", saved_variable_new, -1);
-    for (auto name : {"unpack", "assign", "register_hooks", "reset_data", "has_hooks", "retrieve_unpack_hook_data"})
+    for (auto name : {"unpack", "assign", "register_hooks", "reset_data", "has_hooks", "retrieve_unpack_hook_data",
+                      "retrieve_unpack_hook", "get_raw_data"})
         rb_define_method(saved_variable_class, name, RUBY_METHOD_FUNC(saved_variable_call), -1);
 
     forward_level_class = define_class<ag::ForwardADLevel>(ag_module, "ForwardADLevel");
     AG_SDEF(forward_level_class, "new", forward_level_new, 1);
-    for (auto name : {"get_next_idx", "release_idx", "get_by_idx", "try_get_by_idx"})
+    for (auto name : {"get_next_idx", "release_idx", "get_by_idx", "try_get_by_idx", "has_any_level"})
         rb_define_singleton_method(forward_level_class, name, RUBY_METHOD_FUNC(forward_level_static), -1);
     AG_DEF(forward_level_class, "erase", forward_level_update, 1);
     AG_DEF(forward_level_class, "insert", forward_level_update, 1);
@@ -606,7 +630,7 @@ void register_autograd_meta(VALUE) {
     autograd_meta_class = define_class<ag::AutogradMeta>(ag_module, "AutogradMeta");
     AG_SDEF(autograd_meta_class, "new", autograd_meta_new, -1);
     for (auto name : {"set_requires_grad", "fw_grad", "set_fw_grad", "requires_grad", "mutable_grad", "grad",
-                      "grad_fn", "output_nr", "retains_grad", "is_view"})
+                      "grad_fn", "output_nr", "retains_grad", "is_view", "grad_dtype", "set_grad_dtype"})
         rb_define_method(autograd_meta_class, name, RUBY_METHOD_FUNC(autograd_meta_call), -1);
     view_meta_class = subclass(ag_module, "DifferentiableViewMeta", autograd_meta_class);
     rb_global_variable(&view_meta_class);
@@ -644,7 +668,8 @@ void register_autograd_meta(VALUE) {
     AG_SDEF(variable_hooks_class, "new", variable_hooks_new, 0);
     for (auto name : {"_register_hook", "basic_autograd_not_implemented_fallback", "_backward", "remove_hook",
                       "set_data", "requires_grad_", "tensor_data", "variable_data", "grad_fn", "is_view", "base", "name",
-                      "is_leaf", "output_nr", "data", "_version", "retains_grad", "retain_grad"})
+                      "is_leaf", "output_nr", "data", "_version", "retains_grad", "retain_grad", "grad_dtype",
+                      "set_grad_dtype"})
         rb_define_method(variable_hooks_class, name, RUBY_METHOD_FUNC(variable_hooks_call), -1);
 
     variable_info_class = define_class<ag::VariableInfo>(ag_module, "VariableInfo");
