@@ -13,6 +13,9 @@
 
 - Budowa z LibTorch 2.15.0 (C++20) na Windows x64 z MSVC.
 - Budowa z Ruby 3.1 (makro `memcpy` z nagłówków Ruby).
+- Awarie procesu na Windows po wyjątku C++ zamienionym na wyjątek Ruby.
+- Podklasy Ruby `Nn::Module` i węzły autogradu na Windows zwracają ten sam obiekt Ruby. Wcześniej `Sequential`
+  zgłaszał tam „The Ruby object of module … no longer exists”.
 - `C10d::HashStore`, `StringCordView::IteratorImpl` i opis `VaryingShape` na Windows, gdzie LibTorch ich nie eksportuje.
 
 ## 2.10.1

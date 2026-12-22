@@ -1,4 +1,4 @@
-# Budowanie rbtorch_ai 2.10.1 na Windows x64
+# Budowanie rbtorch_ai 2.10.2 na Windows x64
 
 Natywną konfigurację CPU sprawdza [CI](.github/workflows/ci.yml): Ruby 3.1, 3.2, 3.3, 3.4 i 4.0
 na Windows Server 2022 oraz te same wersje z MSVC w Wine na Ubuntu 24.04. @WYNIK@
@@ -39,7 +39,7 @@ $sdk = Join-Path $HOME 'rbtorch-sdk'
 Get-Command cl,nmake,ruby,gem
 ruby -v
 gem build rbtorch_ai.gemspec
-gem install --local --no-document .\rbtorch_ai-2.10.1.gem
+gem install --local --no-document .\rbtorch_ai-2.10.2.gem
 ```
 
 Inną wersję Ruby wybiera parametr `-RubyVersion`, np. `-RubyVersion 4.0.10`. NMAKE kompiluje pliki
@@ -132,7 +132,7 @@ w każdej nowej sesji przed budową.
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 2.10.1 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
+Jeśli masz już źródła 2.10.2 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
 W przeciwnym razie pobierz je z gałęzi main.
 
 ```bash
@@ -145,13 +145,13 @@ Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompilu
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-2.10.1.gem
+gem install --local --user-install --no-document rbtorch_ai-2.10.2.gem
 ```
 
 ## 4. Sprawdź działanie
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 2.10.1"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 2.10.2"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Jeśli Ruby nie znajduje gema, sprawdź `which ruby gem`

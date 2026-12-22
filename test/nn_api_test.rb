@@ -12,6 +12,8 @@ class NnApiTest < Minitest::Test
   T = RbTorchAI
   AUDIT = File.expand_path('../audit', __dir__)
   REFERENCE = File.join(AUDIT, 'nn-reference.tsv')
+  # Sumy gradientów transformera to tysiące wartości, które się znoszą, więc ich błąd bezwzględny jest większy.
+  ABSOLUTE = { 'module_transformer_encoder' => 1e-4 }.freeze
 
   def test_manifest_covers_stage
     rows = table('nn-implemented.tsv')
@@ -31,15 +33,13 @@ class NnApiTest < Minitest::Test
   end
 
   # Referencja liczy w jednym wątku; sumy gradientów transformera zależą od kolejności redukcji.
-  # Te sumy to tysiące wartości, które się znoszą, więc ich błąd bezwzględny jest większy.
   def test_results_match_libtorch
     threads = T.get_num_threads
     T.set_num_threads(1)
     mismatches = File.foreach(REFERENCE, chomp: true, encoding: 'UTF-8').filter_map do |line|
       name, expected = line.split("\t", 2)
       actual = quietly { NnApiCases::CASES.fetch(name).call.inspect }
-      absolute = name == 'module_transformer_encoder' ? 1e-4 : 1e-5
-      [name, expected, actual] unless ReferenceMatch.same?(expected, actual, absolute: absolute)
+      [name, expected, actual] unless ReferenceMatch.same?(expected, actual, absolute: ABSOLUTE.fetch(name, 1e-5))
     end
     assert_empty mismatches
   ensure

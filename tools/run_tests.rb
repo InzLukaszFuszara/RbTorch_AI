@@ -16,10 +16,7 @@ def run(path)
   Open3.popen2e({ 'OMP_NUM_THREADS' => '1' }, *command) do |input, output, process|
     input.close
     reader = Thread.new { output.read }
-    if process.join(LIMIT)
-      status = process.value
-      next [status.success?, "#{reader.value}\n#{status.inspect}"]
-    end
+    next [process.value.success?, "#{reader.value}\n#{process.value.inspect}"] if process.join(LIMIT)
 
     Process.kill(:KILL, process.pid)
     [false, "przekroczony limit #{LIMIT} s"]

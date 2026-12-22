@@ -9,7 +9,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}-${{ github.sha }}
+  group: ci-${{ github.ref }}
   cancel-in-progress: true
 
 defaults:
@@ -22,7 +22,6 @@ env:
 
 jobs:
   linux:
-    if: false
     name: Ubuntu 24.04, Ruby ${{ matrix.ruby }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -31,7 +30,11 @@ jobs:
       matrix:
         include:
           # Numo wymaga Ruby 3.2, a Polars 3.3.
+          - { ruby: '3.1', missing: numo polars }
+          - { ruby: '3.2', missing: polars }
           - { ruby: '3.3', missing: '' }
+          - { ruby: '3.4', missing: '' }
+          - { ruby: '4.0', missing: '' }
     env:
       MISSING_GEMS: ${{ matrix.missing }}
     steps:
@@ -75,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.4.13']
+        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
     env:
       MISSING_GEMS: numo polars
     steps:
@@ -95,7 +98,7 @@ jobs:
           $env:Path = "$env:RUNNER_TEMP\jom;$env:Path"
           Add-Content $env:GITHUB_PATH (Split-Path (Get-Command ruby).Source)
           Add-Content $env:GITHUB_ENV "LIBTORCH=$env:LIBTORCH"
-          $env:MAKE = 'jom /K'
+          $env:MAKE = 'jom'
           # Równoległe cl.exe nie mogą pisać do jednego pliku PDB.
           $env:_CL_ = '/Z7'
           ruby -v
@@ -138,15 +141,13 @@ jobs:
         run: tools/ci/wine.sh '${{ matrix.ruby }}'
       - name: Build and install the gem
         env:
-          MAKE: jom /K
+          MAKE: jom
           _CL_: /Z7
           SSL_CERT_FILE: Z:\etc\ssl\certs\ca-certificates.crt
         run: |
           ruby -v
           gem build rbtorch_ai.gemspec
           gem install --local --no-document rbtorch_ai-*.gem
-          find "$WINEPREFIX/drive_c/ruby/lib/ruby/gems" -name '*.def' -exec od -c {} \;
-          find "$WINEPREFIX/drive_c/ruby/lib/ruby/gems" -name native.so -exec sh -c 'objdump -p "$1" | grep -c "Init_native"' _ {} \; || true
           gem install --no-document minitest -v '~> 5.20'
       - name: Build log
         if: failure()

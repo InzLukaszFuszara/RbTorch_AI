@@ -4,7 +4,9 @@
 class WindowsBuild
   LIBRARIES = %w[torch torch_cpu c10].freeze
   HEADERS = %w[include/ATen/ATen.h include/torch/csrc/api/include/torch/torch.h].freeze
-  FLAGS = %w[/EHsc /bigobj /utf-8 /MD /DNOMINMAX /DWIN32_LEAN_AND_MEAN /Zc:__cplusplus /Zc:preprocessor /wd4251 /wd4275].freeze
+  FLAGS = %w[
+    /EHsc /bigobj /utf-8 /MD /DNOMINMAX /DWIN32_LEAN_AND_MEAN /Zc:__cplusplus /Zc:preprocessor /wd4251 /wd4275
+  ].freeze
 
   # jom (równoległy NMAKE, MAKE=jom) nie zna zapisów $(@), $(<:...), $(@:...) i $(*F:...) ani listy
   # nagłówków z mkmf. Budowa gema zaczyna się od zera, więc zależności od nagłówków są zbędne.
