@@ -4,7 +4,13 @@
 #include <c10/util/safe_numerics.h>
 #include <algorithm>
 #include <cstring>
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <dlfcn.h>
+#endif
 #include "api.hpp"
+#include "gvl.hpp"
 
 namespace rbtorch {
 namespace {
@@ -105,6 +111,96 @@ VALUE to_bits(VALUE, VALUE self) {
         return result;
     });
 }
+
+// C functions of the loaded Numo library. The gem does not link to Numo, so they are looked up
+// in the already loaded shared object (nothing is loaded here).
+struct Numo {
+    char* (*read_write)(VALUE) = nullptr;
+    char* (*read)(VALUE) = nullptr;
+    size_t (*offset)(VALUE) = nullptr;
+} numo;
+
+void* find_symbol(const std::string& path, const char* name) {
+#ifdef _WIN32
+    auto library = GetModuleHandleA(path.c_str());
+    return library ? reinterpret_cast<void*>(GetProcAddress(library, name)) : nullptr;
+#else
+    void* library = dlopen(path.c_str(), RTLD_LAZY | RTLD_NOLOAD);
+    if (!library) return nullptr;
+    void* found = dlsym(library, name);
+    dlclose(library);  // Ruby keeps the library loaded
+    return found;
+#endif
+}
+
+// _numo_library(path): true when the library exports the functions needed for shared memory
+VALUE numo_library(VALUE, VALUE path) {
+    return checked([&]() -> VALUE {
+        auto name = string_arg(path);
+        Numo found;
+        found.read_write = reinterpret_cast<char* (*)(VALUE)>(find_symbol(name, "nary_get_pointer_for_read_write"));
+        found.read = reinterpret_cast<char* (*)(VALUE)>(find_symbol(name, "nary_get_pointer_for_read"));
+        found.offset = reinterpret_cast<size_t (*)(VALUE)>(find_symbol(name, "nary_get_offset"));
+        if (!found.read_write || !found.read || !found.offset) return Qfalse;
+        numo = found;
+        return Qtrue;
+    });
+}
+
+// Address of the first element. Numo raises Ruby exceptions (frozen or unallocated arrays).
+char* numo_address(VALUE narray, bool write) {
+    TORCH_CHECK(numo.read, "Numo library is not available");
+    char* pointer = nullptr;
+    auto call = [&] {
+        pointer = (write ? numo.read_write : numo.read)(narray);
+        if (pointer) pointer += numo.offset(narray);
+        return Qnil;
+    };
+    protect(call);
+    return pointer;
+}
+
+// _tensor_from_numo_memory(narray, sizes, dtype). Ruby code checks that narray is a contiguous
+// Numo::NArray of this dtype and shape. The deleter may run in any thread: it only queues the release.
+VALUE from_numo_memory(VALUE, VALUE narray, VALUE sizes, VALUE dtype) {
+    return checked([&] {
+        auto shape = sizes_of(sizes);
+        auto type = dtype_of(dtype);
+        byte_count(shape, 8 * c10::elementSize(type));
+        void* data = numo_address(narray, true);
+        auto held = std::make_shared<gvl::Held>(narray);
+        return wrap_tensor(at::from_blob(data, shape, [held](void*) {}, type));
+    });
+}
+
+// _tensor_memory(tensor): frozen String over the memory of a contiguous CPU tensor. The String
+// keeps the storage alive and the storage can no longer be resized (as Tensor.numpy() in PyTorch).
+VALUE memory_string(VALUE, VALUE self) {
+    return checked([&] {
+        auto input = require_tensor(self);
+        TORCH_CHECK(input.defined() && input.layout() == at::kStrided && input.device().is_cpu() &&
+                    input.is_contiguous() && !input.is_conj() && !input.is_neg(),
+                    "Expected a contiguous CPU tensor");
+        auto alias = input.detach();
+        VALUE owner = wrap_tensor(alias);
+        input.storage().unsafeGetStorageImpl()->set_resizable(false);
+        auto make = [&] {
+            VALUE string = rb_str_new_static(static_cast<const char*>(alias.data_ptr()), static_cast<long>(alias.nbytes()));
+            rb_ivar_set(string, rb_intern("__tensor"), owner);
+            return rb_obj_freeze(string);  // String#freeze would copy short strings
+        };
+        VALUE result = protect(make);
+        RB_GC_GUARD(owner);
+        return result;
+    });
+}
+
+// _numo_shares?(narray, tensor): both start at the same address
+VALUE shares_memory(VALUE, VALUE narray, VALUE self) {
+    return checked([&]() -> VALUE {
+        return numo_address(narray, false) == static_cast<const char*>(require_tensor(self).data_ptr()) ? Qtrue : Qfalse;
+    });
+}
 }
 
 void register_interop(VALUE mod) {
@@ -113,5 +209,9 @@ void register_interop(VALUE mod) {
     rb_define_private_method(target, "_tensor_from_bits", RUBY_METHOD_FUNC(from_bits), 4);
     rb_define_private_method(target, "_tensor_to_bytes", RUBY_METHOD_FUNC(to_bytes), 1);
     rb_define_private_method(target, "_tensor_to_bits", RUBY_METHOD_FUNC(to_bits), 1);
+    rb_define_private_method(target, "_numo_library", RUBY_METHOD_FUNC(numo_library), 1);
+    rb_define_private_method(target, "_tensor_from_numo_memory", RUBY_METHOD_FUNC(from_numo_memory), 3);
+    rb_define_private_method(target, "_tensor_memory", RUBY_METHOD_FUNC(memory_string), 1);
+    rb_define_private_method(target, "_numo_shares?", RUBY_METHOD_FUNC(shares_memory), 2);
 }
 }

@@ -235,4 +235,239 @@ if defined?(Numo::NArray)
       assert_raises(TypeError) { T.send(:_tensor_from_bytes, nil, [1], :float32, nil, nil) }
     end
   end
+
+  class NumoSharingTest < Minitest::Test
+    T = RbTorchAI
+
+    def test_import_shares_memory
+      narray = Numo::DFloat.new(2, 3).seq
+      tensor = T.from_numo(narray, share: true)
+      narray[1, 2] = 50
+      assert_equal 50.0, tensor[1][2].item
+      tensor.mul_(2)
+      assert_equal [[0.0, 2.0, 4.0], [6.0, 8.0, 100.0]], narray.to_a
+    end
+
+    def test_import_view
+      base = Numo::Int32.new(4, 3).seq
+      tensor = T.from_numo(base[1..2, true], share: true)
+      assert_equal [[3, 4, 5], [6, 7, 8]], tensor.to_numo.to_a
+      tensor.fill_(-1)
+      assert_equal [[0, 1, 2], [-1, -1, -1], [-1, -1, -1], [9, 10, 11]], base.to_a
+    end
+
+    def test_import_shapes
+      [[], [0], [2, 0]].each do |shape|
+        assert_equal shape, T.from_numo(Numo::SFloat.new(*shape).fill(1), share: true).sizes
+      end
+    end
+
+    def test_import_keeps_borrowed_source
+      source = [1.0, 2.0].pack('e*').freeze
+      T.from_numo(Numo::SFloat.from_binary(source), share: true).fill_(9)
+      assert_equal [1.0, 2.0], source.unpack('e*')
+    end
+
+    def assert_not_shared(reason, &)
+      assert_includes assert_raises(ArgumentError, &).message, reason
+    end
+
+    def test_import_obstacles
+      base = Numo::SFloat.new(3, 3).seq
+      { base.transpose => 'contiguous', base[true, 1] => 'contiguous', base.to_swapped => 'swapped',
+        base.dup.freeze => 'frozen', Numo::Bit[1] => 'Bit' }.each do |narray, reason|
+        assert_not_shared(reason) { T.from_numo(narray, share: true) }
+      end
+      assert_not_shared('dtype') { T.from_numo(base, share: true, dtype: :float64) }
+    end
+
+    def test_import_unallocated
+      assert_raises(RuntimeError) { T.from_numo(Numo::SFloat.new(2), share: true) }
+    end
+
+    def test_export_shares_until_write
+      tensor = T.tensor([1.0, 2.0], dtype: :float32)
+      narray = tensor.to_numo(share: true)
+      tensor.add_(10)
+      assert_equal [11.0, 12.0], narray.to_a
+      narray[0] = 0
+      tensor.fill_(3)
+      assert_equal [[0.0, 12.0], [3.0, 3.0]], [narray.to_a, tensor.to_numo.to_a]
+    end
+
+    def test_export_view_and_shapes
+      base = T.arange(12, dtype: :int64).reshape([4, 3])
+      assert_equal [[3, 4, 5], [6, 7, 8]], base.narrow(0, 1, 2).to_numo(share: true).to_a
+      [[], [0], [2, 0]].each { |shape| assert_equal shape, T.ones(shape).to_numo(share: true).shape }
+    end
+
+    def test_export_obstacles
+      complex = T.tensor([Complex(1, 2)])
+      { T.ones([2, 3]).t => 'contiguous', T.tensor([true]) => 'Bit', complex.conj => 'conjugate' }
+        .each do |tensor, reason|
+        assert_not_shared(reason) { tensor.to_numo(share: true) }
+      end
+      assert_not_shared('dtype') { T.ones([2]).to_numo(share: true, dtype: :float32) }
+      assert_not_shared('detach') { T.ones([2], requires_grad: true).to_numo(share: true) }
+    end
+
+    def test_exported_storage_is_not_resizable
+      tensor = T.ones([2])
+      narray = tensor.to_numo(share: true)
+      assert_raises(RuntimeError) { tensor.resize_([1000]) }
+      assert_equal [1.0, 1.0], narray.to_a
+    end
+  end
+
+  # Czas życia: z MALLOC_PERTURB_ zwolniona pamięć zmienia zawartość.
+  class NumoLifetimeTest < Minitest::Test
+    T = RbTorchAI
+    COUNT = 200
+
+    def collect
+      GC.start
+      GC.compact if GC.respond_to?(:compact)
+      Array.new(COUNT) { 'x' * 4096 }
+    end
+
+    def test_tensor_outlives_narray
+      tensors = Array.new(COUNT) { |i| T.from_numo(Numo::Int32.new(512).fill(i), share: true) }
+      views = tensors.map { |tensor| tensor.narrow(0, 100, 5) }
+      tensors.clear
+      collect
+      views.each_with_index { |view, i| assert_equal i * 5, view.sum.item }
+    end
+
+    def test_narray_outlives_tensor
+      narrays = Array.new(COUNT) { |i| T.full([i.even? ? 2 : 512], i, dtype: :int32).to_numo(share: true) }
+      views = narrays.map { |narray| narray[0..1] }
+      narrays.clear
+      collect
+      views.each_with_index { |view, i| assert_equal [i, i], view.to_a }
+    end
+
+    def test_narray_survives_storage_swap
+      tensor = T.full([512], 7, dtype: :int32)
+      narray = tensor.to_numo(share: true)
+      tensor.set_(T.zeros([1], dtype: :int32))
+      collect
+      assert_equal [7], narray.to_a.uniq
+    end
+
+    def test_sources_are_released
+      references = ObjectSpace::WeakMap.new
+      Array.new(COUNT) { |i| Numo::Int8.new(16).fill(i % 100) }.each do |narray|
+        references[narray] = true
+        T.from_numo(narray, share: true)
+      end
+      T.from_numo(Numo::Int8[1], share: true)
+      3.times { collect }
+      assert_operator references.size, :<, COUNT / 2
+    end
+
+    # Silnik autograd zwalnia zapisane tensory poza wątkiem Ruby lub bez GVL.
+    def test_release_by_autograd
+      weight = T.ones([512], dtype: :float32, requires_grad: true)
+      50.times do |i|
+        input = T.from_numo(Numo::SFloat.new(512).fill(i), share: true)
+        (weight * input).sum.backward
+      end
+      collect
+      assert_equal (0...50).sum.to_f, weight.grad[0].item
+    end
+
+    def test_release_in_thread
+      results = Array.new(4) do |i|
+        Thread.new { Array.new(50) { T.from_numo(Numo::Int64.new(64).fill(i), share: true).sum.item }.uniq }
+      end
+      assert_equal [[0], [64], [128], [192]], results.map(&:value)
+    end
+  end
+
+  class NumoDatasetTest < Minitest::Test
+    T = RbTorchAI
+    D = T::Data
+
+    def loader(dataset, workers: 0)
+      options = D::DataLoaderOptions.new(4).workers(workers)
+      stacked = dataset.map(D::Transforms::Stack.new)
+      D::StatelessDataLoader.new(stacked, D::Samplers::SequentialSampler.new(dataset.size), options)
+    end
+
+    def batches(dataset, **options)
+      source = loader(dataset, **options)
+      iterator = source.begin
+      result = []
+      until iterator == source.end
+        result << iterator.get
+        iterator.increment
+      end
+      result
+    end
+
+    def test_examples
+      features = Numo::SFloat.new(3, 2).seq
+      dataset = D::Datasets::NumoDataset.new(features, Numo::Int64[5, 6, 7])
+      example = dataset.get(1)
+      assert_equal [3, [2.0, 3.0], 6], [dataset.size, example.data.to_numo.to_a, example.target.item]
+    end
+
+    def test_indices
+      dataset = D::Datasets::NumoDataset.new(Numo::SFloat.new(3, 2).seq)
+      assert_instance_of D::TensorExample, dataset.get(0)
+      [-1, 3].each { |index| assert_raises(IndexError) { dataset.get(index) } }
+    end
+
+    def test_shared_data
+      features = Numo::SFloat.new(3, 2).seq
+      copied, shared = [false, true].map { |share| D::Datasets::NumoDataset.new(features, share: share) }
+      features[2, 1] = 42
+      assert_equal([5.0, 42.0], [copied, shared].map { |dataset| dataset.get(2).data[1].item })
+    end
+
+    def test_invalid_data
+      assert_raises(ArgumentError) { D::Datasets::NumoDataset.new(Numo::SFloat.new(3).seq, Numo::SFloat.new(2).seq) }
+      assert_raises(ArgumentError) { D::Datasets::NumoDataset.new(Numo::SFloat.new.fill(1)) }
+    end
+
+    def test_loader
+      dataset = D::Datasets::NumoDataset.new(Numo::SFloat.new(10, 2).seq, Numo::Int64.new(10).seq)
+      [0, 2].each do |workers|
+        targets = batches(dataset, workers: workers).map { |batch| batch.target.to_numo.to_a }
+        assert_equal [[0, 1, 2, 3], [4, 5, 6, 7], [8, 9]], targets
+      end
+    end
+
+    def step(model, optimizer, data, target)
+      optimizer.zero_grad
+      (model.forward(data) - target).square.mean.backward
+      optimizer.step
+    end
+
+    # Pięć epok regresji liniowej; blok dzieli partię na cechy i cel. Zwraca wagi.
+    def train(dataset)
+      T.manual_seed(7)
+      model = T::Nn::LinearImpl.new(2, 1)
+      optimizer = T::Optim::SGD.new(model.parameters, T::Optim::SGDOptions.new(0.1))
+      Array.new(5) { batches(dataset) }.flatten.each { |batch| step(model, optimizer, *yield(batch)) }
+      model.parameters.map { |parameter| parameter.detach.to_numo.to_a }
+    end
+
+    # Pierwsze dwie kolumny to cechy, trzecia to cel.
+    def reference(data)
+      train(D::Datasets::TensorDataset.new(data)) do |batch|
+        [batch.data.narrow(1, 0, 2), batch.data.narrow(1, 2, 1)]
+      end
+    end
+
+    def test_training_matches_tensor_dataset
+      T.manual_seed(3)
+      data = T.randn([32, 3])
+      columns = [0..1, 2..2].map { |range| data.to_numo[true, range].dup }
+      [false, true].each do |share|
+        dataset = D::Datasets::NumoDataset.new(*columns, share: share)
+        assert_equal(reference(data), train(dataset) { |batch| [batch.data, batch.target] })
+      end
+    end
+  end
 end

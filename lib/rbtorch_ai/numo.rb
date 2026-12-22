@@ -34,6 +34,26 @@ module RbTorchAI
       dtype = tensor.scalar_type
       CLASSES[dtype] || raise(TypeError, "Numo has no type for #{dtype}; pass dtype:, e.g. dtype: :float32")
     end
+
+    # Powód, dla którego tablica nie może współdzielić pamięci z tensorem, albo nil.
+    def self.import_obstacle(narray)
+      if narray.is_a?(Numo::Bit) then 'Numo::Bit is packed'
+      elsif narray.frozen? then 'the array is frozen'
+      elsif !narray.host_order? then 'the array is byte-swapped'
+      elsif !narray.contiguous? then 'the view is not contiguous'
+      end
+    end
+
+    def self.export_obstacle(tensor)
+      if tensor.scalar_type == :bool then 'Numo::Bit is packed'
+      elsif tensor.is_conj || tensor.is_neg then 'the tensor is a lazy conjugate or negative view'
+      elsif !tensor.is_contiguous then 'the tensor is not contiguous'
+      end
+    end
+
+    def self.check_sharing(obstacle)
+      raise ArgumentError, "Cannot share memory: #{obstacle}; use share: false to copy" if obstacle
+    end
   end
   private_constant :NumoTypes
 
@@ -55,8 +75,16 @@ module RbTorchAI
     # w kolejności wierszowej. Numo::RObject zgłasza TypeError.
     #
     #   RbTorchAI.from_numo(Numo::SFloat[[1, 2], [3, 4]], dtype: :float64)
-    def from_numo(narray, dtype: nil, device: nil)
+    #
+    # Z <tt>share: true</tt> tensor korzysta z pamięci tablicy: zapis po jednej stronie
+    # widać po drugiej, a tablica żyje co najmniej tak długo jak tensor. Wymaga ciągłej,
+    # niezamrożonej tablicy innej niż Numo::Bit, bez +dtype+ i +device+; w innym przypadku
+    # zgłasza ArgumentError. Dopóki tensor istnieje, nie wywołuj na tablicy +free+ ani
+    # +store_binary+: zwalniają one pamięć, z której korzysta tensor.
+    def from_numo(narray, dtype: nil, device: nil, share: false)
       source = NumoTypes.dtype(narray)
+      return _share_numo(narray, source, dtype || device) if share
+
       narray = narray.to_host unless narray.host_order?
       # Kopia widoku: numo-narray 0.9.2 gubi przesunięcie bitowe w Bit#to_binary.
       return _tensor_from_bits(narray.dup.to_binary, narray.shape, dtype, device) if source == :bool
@@ -65,6 +93,22 @@ module RbTorchAI
     end
 
     private
+
+    def _share_numo(narray, source, conversion)
+      NumoTypes.check_sharing('dtype: and device: convert the data') if conversion
+      NumoTypes.check_sharing(NumoTypes.import_obstacle(narray))
+      _tensor_from_numo_memory(narray, narray.shape, source)
+    end
+
+    # Numo nie jest właścicielem pamięci zamrożonego napisu i kopiuje ją przed zapisem.
+    def _tensor_share_numo(tensor)
+      type = NumoTypes.narray_class(tensor)
+      NumoTypes.check_sharing(NumoTypes.export_obstacle(tensor))
+      narray = type.from_binary(_tensor_memory(tensor), tensor.sizes)
+      shared = narray.empty? || _numo_shares?(narray, tensor)
+      NumoTypes.check_sharing('this Numo version copies the data') unless shared
+      narray
+    end
 
     # Napis nie jest zamrożony, więc Numo kopiuje dane i nie wskazuje pamięci napisu.
     def _tensor_to_numo(tensor)
@@ -80,12 +124,62 @@ module RbTorchAI
     # w Numo (np. float16 i bfloat16) wymagają +dtype+.
     #
     #   RbTorchAI.ones([2, 3]).to_numo # Numo::SFloat, kształt [2, 3]
-    def to_numo(dtype: nil)
+    #
+    # Z <tt>share: true</tt> tablica czyta pamięć tensora bez kopii i widzi jego zmiany
+    # do pierwszego zapisu w tablicy, który tworzy jej własną kopię. Wymaga ciągłego tensora
+    # innego niż :bool, bez +dtype+; w innym przypadku zgłasza ArgumentError. Pamięci
+    # takiego tensora nie można już powiększyć (resize_), jak po Tensor.numpy() w PyTorch.
+    def to_numo(dtype: nil, share: false)
       raise ArgumentError, 'Tensor requires grad; call detach first' if requires_grad
       raise ArgumentError, "Expected a strided tensor, got #{layout}; call to_dense first" unless layout == :strided
       raise ArgumentError, "Expected a CPU tensor, got #{device}; call cpu first" unless is_cpu
 
+      if share
+        NumoTypes.check_sharing('dtype: converts the data') if dtype
+        return RbTorchAI.send(:_tensor_share_numo, self)
+      end
       RbTorchAI.send(:_tensor_to_numo, dtype ? to(dtype) : self)
     end
   end
+
+  module Data
+    module Datasets
+      # Zbiór przykładów z tablic Numo::NArray (albo tensorów). Wiersz +features+ i element
+      # +target+ o tym samym indeksie tworzą Example; bez +target+ powstaje TensorExample.
+      # Dane są kopiowane raz, przy tworzeniu zbioru. Z <tt>share: true</tt> zbiór korzysta
+      # z pamięci tablic na zasadach RbTorchAI.from_numo.
+      #
+      #   dataset = RbTorchAI::Data::Datasets::NumoDataset.new(x, y).map(RbTorchAI::Data::Transforms::Stack.new)
+      class NumoDataset < Dataset
+        # Tensory z danymi; target może być nil.
+        attr_reader :features, :target
+
+        # Oba argumenty muszą mieć ten sam pierwszy wymiar.
+        def initialize(features, target = nil, share: false)
+          super()
+          @features, @target = [features, target].map do |data|
+            data.is_a?(Numo::NArray) ? RbTorchAI.from_numo(data, share: share) : data
+          end
+          sizes = [@features, @target].compact.map { |tensor| tensor.sizes.first }
+          raise ArgumentError, 'Expected at least one dimension' if sizes.include?(nil)
+          raise ArgumentError, "Different numbers of examples: #{sizes.join(' and ')}" if sizes.uniq.size > 1
+        end
+
+        # Przykład o indeksie index. Tensory są widokami danych zbioru.
+        def get(index)
+          raise IndexError, "index #{index} outside of 0...#{size}" unless (0...size).cover?(index)
+          return TensorExample.new(features.select(0, index)) if target.nil?
+
+          Example.new(features.select(0, index), target.select(0, index))
+        end
+
+        # Liczba przykładów.
+        def size
+          features.sizes.first
+        end
+      end
+    end
+  end
+
+  $LOADED_FEATURES.grep(%r{/numo/.*narray\.\w+\z}).any? { |path| _numo_library(path) }
 end
