@@ -11,6 +11,8 @@
 - Linux ARM64 (aarch64): budowa, Minitest i tutoriale sprawdzone w CI na Ubuntu 24.04. `tools/libtorch_fetch.py` dołącza
   biblioteki Arm Compute Library, NVPL i libgfortran, których wymaga LibTorch dla tej architektury.
 - Workflow CI przyjmuje platformę i wersję Ruby.
+- Testy współbieżnego `DataLoader` (kolejność, limit czasu, limit zadań, unieważnianie iteratora) i pętli treningowej
+  (gradienty numeryczne, akumulacja, zamrożone warstwy, zmiana tensora w miejscu, statystyki BatchNorm).
 
 ### Naprawione
 
