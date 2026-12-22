@@ -1,6 +1,6 @@
 # Zasady RbTorch_AI
 
-* Odwzorowuj wyłącznie publiczne [PyTorch C++ API](https://docs.pytorch.org/cppdocs/). Obliczenia wykonuje LibTorch. Zachowuj typy, domyślne argumenty, efekty uboczne i współdzielenie pamięci. Dokumentuj ograniczenia. Wyjątkiem są konwersje z Numo i Polars (od 2.7).
+* Odwzorowuj wyłącznie publiczne [PyTorch C++ API](https://docs.pytorch.org/cppdocs/). Obliczenia wykonuje LibTorch. Zachowuj typy, domyślne argumenty, efekty uboczne i współdzielenie pamięci. Dokumentuj ograniczenia. Wyjątkiem są konwersje z Numo i Polars (od 2.7) oraz wymiana bajtów (od 2.11).
 * Stosuj Ruby snake_case dla metod i CamelCase dla klas. Jedna metoda może obsługiwać kilka przeciążeń. Sprawdzaj kolizje z Ruby i rejestruj każdą sygnaturę osobno przy ocenie pokrycia.
 * Każda zmiana API wymaga aktualizacji ROADMAP.md, RDoc i testów Minitest. Porównuj z LibTorch na tych samych danych. Testuj kształt, typ, wartości, błędy i przypadki brzegowe. Dla sprzętu wymagaj testów na właściwym urządzeniu.
 * Uruchamiaj tylko testy nowego kodu, każdy jeden raz. Nie powtarzaj automatycznie tych samych testów, także po instalacji gema.
@@ -92,3 +92,4 @@
 * LazyFrame#collect_batches w polars-df 0.27.1 wymaga engine: 'streaming' i chunk_size. Domyślne ustawienia zbierają najpierw cały wynik, mimo opisu w dokumentacji Polars. Porcję pobieraj przez first, a nie Enumerator#next: Fiber nie działa między wątkami DataLoader.
 * Tutoriale są w tutorials/content (jeden plik YAML na tutorial, tekst pl i en, wspólny kod). Po zmianie treści, strony lub API używanego w tutorialach uruchom `npm run outputs` i `npm test` w katalogu tutorials, a odtworzony docs/index.html zapisz w repozytorium. Po zmianie wersji gema lub LibTorch wykonaj `npm run build`, bo strona Instalacja podaje obie wersje. Wyniki w polach `output` nie mogą zależeć od procesora, liczby wątków ani wersji Ruby.
 * Od 2.10.1 obiekty podklas Ruby modułów prowadzi tabela w ext/rbtorch_ai/ruby_modules.cpp: C++ nie jest właścicielem obiektu Ruby, a każdy uchwyt modułu oznacza w GC obiekty modułów podrzędnych. Nowe miejsce, w którym C++ wywołuje forward warstwy, poprzedź require_native_forward, a kopiowanie modułu require_cloneable.
+* Od 2.11 gem rbros2_torch_bridge (repozytorium RbBridgesAndEmu_AI) korzysta z rbtorch_ai/bytes. Nie zmieniaj znaczenia argumentów from_bytes i to_bytes bez nowej wersji mostu. Środowiska dla gemów RL są w moście, a nie w tym gemie.

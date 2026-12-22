@@ -1,8 +1,8 @@
-# Budowanie rbtorch_ai 2.10.2 na Linuksie
+# Budowanie rbtorch_ai 2.11.0 na Linuksie
 
 Instrukcja dotyczy Linux x86_64 i ARM64 (aarch64), MRI Ruby od 3.1 i **LibTorch 2.15.0 CPU** (plik LIBTORCH_VERSION).
 LibTorch zawiera nagłówki i biblioteki [PyTorch C++ API](https://docs.pytorch.org/cppdocs/).
-Wersja 2.10.2 korzysta ze schematów operatorów z tego konkretnego wydania.
+Wersja 2.11.0 korzysta ze schematów operatorów z tego konkretnego wydania.
 Do budowy gema wystarczą RubyGems, nagłówki Ruby, kompilator C++20 (GCC 10 lub nowszy) i Make. LibTorch od 2.10 wymaga C++20.
 Python 3 z pip służy tylko do pobrania LibTorch w kroku 2. CUDA i CMake są zbędne w tym wariancie.
 
@@ -111,7 +111,7 @@ cd RbTorch_AI
 git switch main
 export MAKEFLAGS="-j4"
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-2.10.2.gem
+gem install --local --user-install --no-document rbtorch_ai-2.11.0.gem
 ```
 
 ## Opcjonalne akceleratory
