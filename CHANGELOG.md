@@ -1,5 +1,19 @@
 # Zmiany
 
+## 2.8.0
+
+Drugi etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).
+
+### Dodane
+
+- `RbTorchAI.from_numo(narray, share: true)`: tensor na pamięci tablicy Numo, bez kopii. Zapis widać po obu stronach.
+- `Tensor#to_numo(share: true)`: tablica Numo na pamięci tensora. Pierwszy zapis w tablicy tworzy jej własną kopię.
+- `Data::Datasets::NumoDataset` dla istniejących samplerów, przekształceń i DataLoader.
+
+### Znane ograniczenia
+
+- `NArray#free` i `NArray#store_binary` zwalniają pamięć współdzieloną z tensorem. Gem nie może tego wykryć.
+
 ## 2.7.0
 
 Pierwszy etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).

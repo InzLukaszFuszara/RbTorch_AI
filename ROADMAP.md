@@ -47,7 +47,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.5 | Autograd, torch::nn, trening i TorchScript na 2.15 | 2.5.0 — 467, 2528, 565 i 1492 ID, komplet; referencje C++ zgodne |
 | 2.6 | Rozszerzenia, konfiguracje i wydanie na 2.15 | 2.6.0 — 1525/1540 ID, razem 18884/18899; 15 ID XPU otwarte, GPU i Windows: brak sprzętu |
 | 2.7 | Numo::NArray: konwersja z kopią | 2.7.0 — 13 typów w obie strony, poza licznikiem API PyTorch |
-| 2.8 | Numo::NArray: wspólna pamięć i dane treningowe | planowany |
+| 2.8 | Numo::NArray: wspólna pamięć i dane treningowe | 2.8.0 — współdzielenie w obie strony, `NumoDataset`, 0 błędów pamięci w Valgrind |
 | 2.9 | Polars: Series i DataFrame przez Arrow | planowany |
 | 2.10 | Polars w treningu: zbiory i partie z LazyFrame | planowany |
 
@@ -5389,31 +5389,34 @@ przez napis binarny Ruby. Wspólna pamięć z 2.8 usuwa obie kopie.
 **Warunek odbioru** — spełniony na Linuksie CPU: dla każdego wspólnego typu konwersja w obie strony zachowuje kształt,
 typ i bajty (dla `Numo::Bit` wartości), a gem zainstalowany z paczki ładuje się bez Numo. Windows i GPU: niesprawdzone.
 
-### 2.8 — Numo::NArray: wspólna pamięć i dane treningowe
+### 2.8 — Numo::NArray: wspólna pamięć i dane treningowe (zrobione, wersja 2.8.0)
 
 | Metoda Ruby | Działanie |
 |---|---|
 | `RbTorchAI.from_numo(narray, share: true)` | Tensor na pamięci Numo; zapis widać po obu stronach |
 | `RbTorchAI::Tensor#to_numo(share: true)` | Numo czyta pamięć tensora; pierwszy zapis w Numo tworzy kopię |
+| `RbTorchAI::Data::Datasets::NumoDataset.new(features, target = nil, share: false)` | Zbiór przykładów z tablic Numo |
 
-- [ ] Numo → Tensor: `at::from_blob` na wskaźniku z `nary_get_pointer_for_read_write` i `nary_get_offset`.
-  Funkcje wyszukiwane w czasie działania w załadowanej bibliotece narray, bo gem nie linkuje się z Numo.
-  Tylko tablice ciągłe (`contiguous?`); pozostałe, `Bit` i zamrożone zgłaszają `ArgumentError`.
-- [ ] Tensor trzyma `Numo::NArray` przez `gvl::Held`. Deleter LibTorch może działać w dowolnym wątku,
+- [x] Numo → Tensor: `at::from_blob` na wskaźniku z `nary_get_pointer_for_read_write` i `nary_get_offset`.
+  Funkcje są wyszukiwane w czasie działania w załadowanej bibliotece narray, bo gem nie linkuje się z Numo.
+  Nieciągłe widoki, `Bit`, tablice zamrożone i o odwróconych bajtach zgłaszają `ArgumentError`.
+- [x] Tensor trzyma `Numo::NArray` przez `gvl::Held`. Deleter LibTorch może działać w dowolnym wątku,
   więc tylko kolejkuje zwolnienie.
-- [ ] Tensor → Numo: `from_binary` na zamrożonym napisie wskazującym pamięć tensora. Numo nie jest właścicielem
-  tej pamięci i kopiuje ją przed zapisem. Napis trzeba zamrozić przez `rb_obj_freeze`: `String#freeze` kopiuje
-  krótkie napisy i zrywa współdzielenie. Napis trzyma `Storage` tensora.
-- [ ] Zablokować zmianę rozmiaru współdzielonej pamięci tensora (`set_resizable(false)`), jak `Tensor.numpy()` w PyTorch.
-- [ ] Opisać ograniczenie: `NArray#free` i `store_binary` zwalniają lub podmieniają bufor mimo istniejącego
-  tensora. Gem nie może tego wykryć, więc nie wolno ich wywoływać na współdzielonej tablicy.
-- [ ] `RbTorchAI::Data::Datasets::NumoDataset.new(features, target = nil)`: przykłady dla istniejących samplerów i DataLoader,
-  bez tworzenia tablic Ruby.
-- [ ] Testy czasu życia: GC i `GC.compact` po usunięciu każdej ze stron, widoki, zwolnienie z innego wątku.
+- [x] Tensor → Numo: `from_binary` na zamrożonym napisie wskazującym pamięć tensora. Numo nie jest właścicielem
+  tej pamięci i kopiuje ją przed zapisem. Napis jest zamrażany przez `rb_obj_freeze`, bo `String#freeze` kopiuje
+  krótkie napisy, i trzyma pamięć tensora. Adres wyniku jest porównywany z adresem tensora.
+- [x] Pamięci współdzielonego tensora nie można powiększyć (`set_resizable(false)`), jak po `Tensor.numpy()` w PyTorch.
+- [x] Ograniczenie opisane w RDoc i README: `NArray#free` i `store_binary` zwalniają lub podmieniają bufor mimo
+  istniejącego tensora. Gem nie może tego wykryć.
+- [x] `NumoDataset` dla istniejących samplerów i DataLoader (także z wątkami), bez tworzenia tablic Ruby. Domyślnie kopiuje
+  dane raz, `share: true` korzysta z pamięci tablic.
+- [x] Testy czasu życia: GC i `GC.compact` po usunięciu każdej ze stron, widoki, zwolnienie przez autograd i w wątkach Ruby.
 
-**Warunek odbioru** — obie strony mają ten sam adres danych, a żaden test czasu życia nie odczytuje zwolnionej
-pamięci (przebieg z AddressSanitizer lub Valgrind). Model uczy się na `NumoDataset` z tym samym wynikiem
-co na `TensorDataset` przy tym samym ziarnie.
+Utworzenie wspólnego tensora lub tablicy dla 10 mln wartości float32 trwa kilka mikrosekund (kopia z 2.7: około 40 ms).
+
+**Warunek odbioru** — spełniony na Linuksie CPU: testy przechodzą z numo-narray-alt 0.12.1 i numo-narray 0.9.2.1,
+Valgrind nie zgłasza odczytów zwolnionej pamięci w testach czasu życia, a regresja liniowa na `NumoDataset` daje te same
+wagi co na `TensorDataset` przy tym samym ziarnie. Windows: niesprawdzone.
 
 ### 2.9 — Polars: Series i DataFrame
 
