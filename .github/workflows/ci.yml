@@ -102,11 +102,12 @@ jobs:
           # DIAGNOSTYKA
           $PWD.Path; New-Item -ItemType Directory "$env:RUNNER_TEMP\diag" | Out-Null
           Push-Location "$env:RUNNER_TEMP\diag"
-          ruby "$env:GITHUB_WORKSPACE\ext\rbtorch_ai\extconf.rb"
-          Select-String -Path Makefile -Pattern '^(CXX|CC|CXXFLAGS|CFLAGS|CPPFLAGS|COUTFLAG|INCFLAGS|CSRCFLAG|DEFS|Q|ECHO\S*)\s*=|-c |^\.|^\{|:$' | ForEach-Object { $_.Line }
+          Copy-Item "$env:GITHUB_WORKSPACE\ext\rbtorch_ai\*" . -Recurse
+          ruby extconf.rb
+          $PSNativeCommandUseErrorActionPreference = $false
           jom /N archive.obj
           nmake /N archive.obj
-          jom V=1 custom.obj
+          jom V=1 arrow.obj custom.obj
           Get-ChildItem *.obj,*.exe,*.lib
           Pop-Location
           ruby -S gem build rbtorch_ai.gemspec

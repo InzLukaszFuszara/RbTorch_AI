@@ -474,8 +474,7 @@ void register_guard(VALUE k) {
     rb_define_singleton_method(k, "new", rbtorch::Method0([](VALUE klass) -> VALUE {
         VALUE obj = checked([&] { return Owned<G>::create(klass); });
         if (!rb_block_given_p()) return obj;
-        return rb_ensure(RUBY_METHOD_FUNC(rb_yield), obj, rbtorch::Method0([](VALUE o) {
-            return Owned<G>::close(o); }), obj);
+        return rb_ensure(RUBY_METHOD_FUNC(rb_yield), obj, RUBY_METHOD_FUNC(&Owned<G>::close), obj);
     }), 0);
     rb_define_method(k, "close", rbtorch::Method0([](VALUE self) { return checked([&] { return Owned<G>::close(self); }); }), 0);
 }

@@ -1,7 +1,8 @@
 #pragma once
-#ifdef _WIN32
-// LibTorch (win32-headers.h) removes these windows.h macros, but the Windows socket headers
-// included by ruby.h still need them.
+// When LibTorch has already included windows.h, its win32-headers.h removed these macros,
+// but the Windows socket headers included by ruby.h still need them.
+#if defined(_WIN32) && defined(_WINNT_)
+#define RBTORCH_WINDOWS_MACROS
 #pragma push_macro("IN")
 #pragma push_macro("CONST")
 #pragma push_macro("VOID")
@@ -13,10 +14,13 @@
 #define VOID void
 #endif
 #include <ruby.h>
-#ifdef _WIN32
+#ifdef RBTORCH_WINDOWS_MACROS
+#undef RBTORCH_WINDOWS_MACROS
 #pragma pop_macro("IN")
 #pragma pop_macro("CONST")
 #pragma pop_macro("VOID")
+#endif
+#ifdef _WIN32
 // ruby/win32.h replaces C library names with macros, which breaks C++ members of the same name.
 #undef access
 #undef open
