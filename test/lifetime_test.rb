@@ -49,9 +49,14 @@ class LifetimeTest < Minitest::Test
     first.swap(second)
     refute first.to_bool
     assert_equal 42, second.to_int
-    assert_equal Box.hash(second), second.hash
     assert_kind_of Integer, Box.hash
     assert_raises(FrozenError) { first.swap(second.freeze) }
+  end
+
+  # Metoda obiektu zwraca wynik ze znakiem, a metoda klasy bez znaku.
+  def test_hash
+    value = Box.new(42)
+    assert_equal Box.hash(value), value.hash % (2**64)
   end
 
   def test_weak_reference

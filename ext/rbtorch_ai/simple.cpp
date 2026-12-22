@@ -20,7 +20,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <mutex>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include <ATen/DeviceAccelerator.h>
 #include "api.hpp"
 #include "device_values.hpp"

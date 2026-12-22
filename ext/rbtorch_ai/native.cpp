@@ -7,7 +7,7 @@
 #include <c10/core/StreamGuard.h>
 #include <torch/nn/functional.h>
 #include <torch/nn/functional/activation.h>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include "api.hpp"
 #include "gvl.hpp"
 
@@ -151,7 +151,13 @@ VALUE item(VALUE self) {
 
 }
 
-extern "C" void Init_native() {
+// mkmf exports the function through a .def file on Windows, but under Wine that file has no name in it.
+#ifdef _WIN32
+#define RBTORCH_EXPORT __declspec(dllexport)
+#else
+#define RBTORCH_EXPORT
+#endif
+extern "C" RBTORCH_EXPORT void Init_native() {
     using namespace rbtorch;
     VALUE mod = rb_define_module("RbTorchAI");
     tensor_class = rb_define_class_under(mod, "Tensor", rb_cObject);

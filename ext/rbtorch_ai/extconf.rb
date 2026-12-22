@@ -19,6 +19,7 @@ if RUBY_PLATFORM.match?(/mswin|mingw/)
   $CXXFLAGS << " /std:#{LibTorchVersion.cxx_standard(root)} #{WindowsBuild::FLAGS.join(' ')}"
   $LOCAL_LIBS << " #{build.libraries}"
   create_makefile('rbtorch_ai/native')
+  File.write('Makefile', WindowsBuild.jom_makefile(File.read('Makefile'))) if ENV['MAKE']&.include?('jom')
   exit
 end
 

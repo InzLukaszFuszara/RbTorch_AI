@@ -1,10 +1,11 @@
 # Tutoriale RbTorch_AI
 
 35 tutoriali po polsku i po angielsku: 20 podstawowych, 10 średnio zaawansowanych i 5 eksperckich.
-Otwórz w przeglądarce plik [docs/index.html](../docs/index.html). Serwer ani Node.js nie są do tego potrzebne.
+Czytaj je na [stronie projektu](https://inzlukaszfuszara.github.io/RbTorch_AI/) albo otwórz w przeglądarce plik docs/index.html (bez serwera i Node.js).
+GitHub Pages publikuje katalog docs z gałęzi main po każdym scaleniu.
 
 35 tutorials in Polish and English: 20 basic, 10 intermediate and 5 expert ones.
-Open [docs/index.html](../docs/index.html) in a browser. You need neither a server nor Node.js for that.
+Read them on the [project site](https://inzlukaszfuszara.github.io/RbTorch_AI/) or open docs/index.html in a browser (no server or Node.js needed).
 
 ## Zmiana treści
 

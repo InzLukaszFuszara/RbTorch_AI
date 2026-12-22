@@ -1,9 +1,8 @@
-# Budowanie rbtorch_ai 2.10.1 na Windows x64
+# Budowanie rbtorch_ai 2.10.2 na Windows x64
 
-Natywną konfigurację CPU zweryfikowano na Windows Server 2022 z LibTorch 2.10.0.
-[Wynik CI](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/49186215433)
-dla 1.1.0.pre.1 obejmuje budowę, instalację i 6 asercji poza katalogiem źródeł.
-Wariant z LibTorch 2.15.0 i C++20 nie był jeszcze uruchomiony na Windows.
+Natywną konfigurację CPU sprawdza [CI](.github/workflows/ci.yml): Ruby 3.1, 3.2, 3.3, 3.4 i 4.0
+na Windows Server 2022 oraz te same wersje z MSVC w Wine na Ubuntu 24.04. Minitest i scenariusze Cucumber
+przechodzą na każdej z nich ([wyniki](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/51097053991)), z pominięciem testów Numo i Polars. CUDA nie była sprawdzana.
 Alternatywną instalację w WSL opisano niżej.
 
 ## Natywna instalacja w PowerShell 7
@@ -11,8 +10,8 @@ Alternatywną instalację w WSL opisano niżej.
 | Składnik | Wariant |
 |---|---|
 | System | Windows x64, w CI Windows Server 2022 |
-| Ruby | CRuby 3.4.11, x64-mswin64_140 |
-| Kompilator | Visual Studio 2022, MSVC v143 x64, C++20 (/std:c++20), /MD, NMAKE, Windows SDK |
+| Ruby | CRuby 3.1–4.0, x64-mswin64_140 (domyślnie 3.4.11) |
+| Kompilator | Visual Studio 2022, MSVC v143 x64, C++20 (/std:c++20), /MD, NMAKE lub jom, Windows SDK |
 | LibTorch | 2.15.0 CPU Windows x64 z koła torch w PyPI (katalog torch: include, lib z .lib i DLL, share) |
 
 Zainstaluj narzędzia Visual Studio 2022 z pakietem **Desktop development with C++**,
@@ -41,7 +40,16 @@ $sdk = Join-Path $HOME 'rbtorch-sdk'
 Get-Command cl,nmake,ruby,gem
 ruby -v
 gem build rbtorch_ai.gemspec
-gem install --local --no-document .\rbtorch_ai-2.10.1.gem
+gem install --local --no-document .\rbtorch_ai-2.10.2.gem
+```
+
+Inną wersję Ruby wybiera parametr `-RubyVersion`, np. `-RubyVersion 4.0.10`. NMAKE kompiluje pliki
+po kolei. Szybciej buduje [jom](https://wiki.qt.io/Jom) na wszystkich rdzeniach. Po rozpakowaniu jom do katalogu z PATH
+ustaw przed `gem install`:
+
+```powershell
+$env:MAKE = 'jom'
+$env:_CL_ = '/Z7'   # równoległe procesy cl nie mogą pisać do jednego pliku PDB
 ```
 
 W kolejnych sesjach ustaw ścieżki do już rozpakowanych plików. Gem dodaje
@@ -55,9 +63,8 @@ $env:LIBTORCH = Join-Path $sdk 'torch'
 ruby -rrbtorch_ai -e 'puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
-Oczekiwany wynik to 6.0. [Workflow](.github/workflows/windows.yml) uruchamia
-test instalacji poza repozytorium i sprawdza pochodzenie native.so, obliczenia
-oraz gradient. Nie powtarzaj testu dla tego samego kodu.
+Oczekiwany wynik to 6.0. Pełne testy zainstalowanego gema uruchamia `ruby tools/run_tests.rb`
+(wymaga gema minitest 5).
 
 ### Diagnostyka
 
@@ -126,7 +133,7 @@ w każdej nowej sesji przed budową.
 
 ## 3. Zbuduj i zainstaluj gem
 
-Jeśli masz już źródła 2.10.1 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
+Jeśli masz już źródła 2.10.2 w Ubuntu, przejdź do katalogu z `rbtorch_ai.gemspec`.
 W przeciwnym razie pobierz je z gałęzi main.
 
 ```bash
@@ -139,13 +146,13 @@ Utwórz paczkę i zainstaluj ją na swoim koncie w Ubuntu. Druga komenda kompilu
 
 ```bash
 gem build rbtorch_ai.gemspec
-gem install --local --user-install --no-document rbtorch_ai-2.10.1.gem
+gem install --local --user-install --no-document rbtorch_ai-2.10.2.gem
 ```
 
 ## 4. Sprawdź działanie
 
 ```bash
-ruby -e 'gem "rbtorch_ai", "= 2.10.1"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
+ruby -e 'gem "rbtorch_ai", "= 2.10.2"; require "rbtorch_ai"; puts RbTorchAI.ones([2, 3]).sum.item'
 ```
 
 Oczekiwany wynik to `6.0`. Jeśli Ruby nie znajduje gema, sprawdź `which ruby gem`

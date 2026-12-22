@@ -5,10 +5,10 @@
 // whose virtual methods call the Ruby methods defined by the subclass. Such an object may be
 // held by LibTorch (ProcessGroup, PrefixStore), so its Ruby object stays alive until the end of
 // the process (as the registrations of torch::class_).
+#include "hash_store.hpp"
 #include <torch/csrc/distributed/c10d/Backend.hpp>
 #include <torch/csrc/distributed/c10d/FileStore.hpp>
 #include <torch/csrc/distributed/c10d/GroupRegistry.hpp>
-#include <torch/csrc/distributed/c10d/HashStore.hpp>
 #include <torch/csrc/distributed/c10d/PrefixStore.hpp>
 #include <torch/csrc/distributed/c10d/ProcessGroup.hpp>
 #include <torch/csrc/distributed/c10d/TCPStore.hpp>
@@ -524,7 +524,7 @@ void register_stores(VALUE c10d) {
     // StoreTimeoutGuard(store, timeout): the block runs with the timeout, close restores it.
     VALUE guard = define_class("C10d::StoreTimeoutGuard");
     using GuardH = Owned<c10d::StoreTimeoutGuard>;
-    rb_define_singleton_method(guard, "new", RUBY_METHOD_FUNC(+[](VALUE klass, VALUE store, VALUE timeout) -> VALUE {
+    rb_define_singleton_method(guard, "new", rbtorch::Method2([](VALUE klass, VALUE store, VALUE timeout) -> VALUE {
         VALUE obj = checked([&] { return GuardH::create(klass, store_ref(store), millis(timeout)); });
         rb_iv_set(obj, "@store", store);
         if (!rb_block_given_p()) return obj;
@@ -568,7 +568,7 @@ void register_types(VALUE c10d) {
     XDEF(reduce_op_class, "op", 0, 0, return symbol(red_ops[static_cast<int>(reduce_op_ref(self).op_)]););
     XDEF(reduce_op_class, "==", 1, 1, {
         auto& op = reduce_op_ref(self);
-        if (rb_typeddata_is_kind_of(argv[0], &Owned<OpP>::type)) return flag(op == reduce_op_ref(argv[0]));
+        if (rb_typeddata_is_kind_of(argv[0], &Owned<OpP>::type)) return flag(op.operator==(reduce_op_ref(argv[0])));
         if (RB_INTEGER_TYPE_P(argv[0])) return flag(op == static_cast<std::uint8_t>(integer(argv[0])));
         return flag(op == red_op(argv[0]));
     });
@@ -1625,7 +1625,7 @@ void register_hooks(VALUE c10d) {
     for (auto& b : builtins) {
         VALUE klass = define_class(b.name, cpp);
         rb_ivar_set(klass, rb_intern("@factory"), ULL2NUM(reinterpret_cast<uintptr_t>(b.make)));
-        rb_define_singleton_method(klass, "new", RUBY_METHOD_FUNC(+[](VALUE k, VALUE group) -> VALUE {
+        rb_define_singleton_method(klass, "new", rbtorch::Method1([](VALUE k, VALUE group) -> VALUE {
             return checked([&] {
                 auto make = reinterpret_cast<HookP (*)(const GroupP&)>(NUM2ULL(rb_ivar_get(k, rb_intern("@factory"))));
                 VALUE obj = Owned<HookP>::create(k, make(held<GroupP>(group)));

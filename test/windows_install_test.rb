@@ -8,7 +8,7 @@ class WindowsInstallTest < Minitest::Test
     skip 'Wymagany Windows x64 MSVC' unless RUBY_PLATFORM.include?('mswin')
 
     assert_match(/\Ax64-mswin64/, RUBY_PLATFORM)
-    gem 'rbtorch_ai', '= 1.6.0'
+    gem 'rbtorch_ai'
     require 'rbtorch_ai'
     verify_extension
     x = RbTorchAI.tensor([2.0, 3.0], requires_grad: true)

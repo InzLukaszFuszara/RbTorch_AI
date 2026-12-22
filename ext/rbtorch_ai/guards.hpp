@@ -105,7 +105,7 @@ VALUE with_guard(int argc, VALUE* argv, VALUE klass) {
         return output;
     });
     RB_GC_GUARD(object);
-    if (state) rb_jump_tag(state);
+    if (state) return continue_raise(state);
     return result;
 }
 

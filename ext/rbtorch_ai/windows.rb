@@ -4,7 +4,18 @@
 class WindowsBuild
   LIBRARIES = %w[torch torch_cpu c10].freeze
   HEADERS = %w[include/ATen/ATen.h include/torch/csrc/api/include/torch/torch.h].freeze
-  FLAGS = %w[/EHsc /bigobj /utf-8 /MD /DNOMINMAX /Zc:__cplusplus /Zc:preprocessor /wd4251 /wd4275].freeze
+  # Ruby 4.0 dodaje /source-charset:utf-8, którego cl.exe nie łączy ze skrótem /utf-8.
+  FLAGS = %w[
+    /EHsc /bigobj /source-charset:utf-8 /execution-charset:utf-8 /MD /DNOMINMAX /DWIN32_LEAN_AND_MEAN
+    /Zc:__cplusplus /Zc:preprocessor /wd4251 /wd4275
+  ].freeze
+
+  # jom (równoległy NMAKE, MAKE=jom) nie zna zapisów $(@), $(<:...), $(@:...) i $(*F:...) ani listy
+  # nagłówków z mkmf. Budowa gema zaczyna się od zera, więc zależności od nagłówków są zbędne.
+  def self.jom_makefile(text)
+    text.sub('$(OBJS): $(HDRS) $(ruby_headers)', '')
+        .gsub(/\$\(([<@])(?::[^)]*)?\)/, '$\1').gsub('$(*F:.so=)', 'native')
+  end
 
   def initialize(root, arch:, compiler:, features: [])
     raise ArgumentError, 'Use x64-mswin64 Ruby with MSVC, not MinGW' unless arch.match?(/\Ax64-mswin64/) &&

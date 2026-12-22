@@ -3,6 +3,7 @@
 require 'minitest/autorun'
 require 'rbtorch_ai'
 require_relative 'autograd_api_cases'
+require_relative 'reference_match'
 
 # Etap 1.5: autograd. Manifest 467 identyfikatorów i porównanie z LibTorch
 # (tools/autograd_reference.cpp → audit/autograd-reference.tsv). Zachowanie silnika
@@ -34,7 +35,7 @@ class AutogradApiTest < Minitest::Test
     mismatches = File.foreach(REFERENCE, chomp: true, encoding: 'UTF-8').filter_map do |line|
       name, expected = line.split("\t", 2)
       actual = quietly { AutogradApiCases::CASES.fetch(name).call.inspect }
-      [name, expected, actual] unless actual == expected
+      [name, expected, actual] unless ReferenceMatch.same?(expected, actual)
     end
     assert_empty mismatches
   end

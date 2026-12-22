@@ -1,0 +1,157 @@
+name: CI
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Mniej pobierania: przeglądarkę instaluje osobny krok.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+jobs:
+  linux:
+    name: Ubuntu 24.04, Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Numo wymaga Ruby 3.2, a Polars 3.3.
+          - { ruby: '3.1', missing: numo polars }
+          - { ruby: '3.2', missing: polars }
+          - { ruby: '3.3', missing: '' }
+          - { ruby: '3.4', missing: '' }
+          - { ruby: '4.0', missing: '' }
+    env:
+      MISSING_GEMS: ${{ matrix.missing }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install the site tools and Chromium
+        run: |
+          tools/ci/site.sh
+          npm --prefix tutorials run build
+      - name: Install the gem following the Install page (Cucumber)
+        working-directory: tutorials
+        run: npm run test:install
+      - name: Install the test gems
+        env:
+          HOME: ${{ github.workspace }}/tutorials/.home
+        run: |
+          gem install --user-install --no-document minitest -v '~> 5.20'
+          if [ "$MISSING_GEMS" = polars ]; then gem install --user-install --no-document numo-narray-alt; fi
+      - name: Gem tests (Minitest)
+        env:
+          HOME: ${{ github.workspace }}/tutorials/.home
+        run: ruby tools/run_tests.rb
+      - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
+        working-directory: tutorials
+        run: npx cucumber-js
+
+  windows:
+    name: Windows MSVC, Ruby ${{ matrix.ruby }}
+    runs-on: windows-2022
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
+    env:
+      MISSING_GEMS: numo polars
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Build and install the gem
+        shell: pwsh
+        run: |
+          . .\tools\ci\msvc.ps1
+          .\tools\windows_dependencies.ps1 -Destination "$env:RUNNER_TEMP\sdk" -RubyVersion '${{ matrix.ruby }}'
+          Invoke-WebRequest https://download.qt.io/official_releases/jom/jom.zip -OutFile "$env:RUNNER_TEMP\jom.zip"
+          Expand-Archive "$env:RUNNER_TEMP\jom.zip" "$env:RUNNER_TEMP\jom"
+          $env:Path = "$env:RUNNER_TEMP\jom;$env:Path"
+          Add-Content $env:GITHUB_PATH (Split-Path (Get-Command ruby).Source)
+          Add-Content $env:GITHUB_ENV "LIBTORCH=$env:LIBTORCH"
+          $env:MAKE = 'jom'
+          # Równoległe cl.exe nie mogą pisać do jednego pliku PDB.
+          $env:_CL_ = '/Z7'
+          ruby -v
+          ruby -S gem build rbtorch_ai.gemspec
+          ruby -S gem install --local --no-document (Get-Item rbtorch_ai-*.gem).FullName
+          # Paczki Ruby MSVC nie mają certyfikatów CA.
+          $env:SSL_CERT_FILE = (Get-Item 'C:\Program Files\Git\*\etc\ssl\cert.pem')[0].FullName
+          ruby -S gem install --no-document minitest -v '~> 5.20'
+      - name: Build log
+        if: failure()
+        run: find "$RUNNER_TEMP"/sdk/ruby-* \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
+      - name: Gem tests (Minitest)
+        run: ruby tools/run_tests.rb
+      - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
+        working-directory: tutorials
+        run: |
+          npm ci
+          npx playwright install chromium
+          npx cucumber-js
+
+  wine:
+    name: Linux/Wine MSVC, Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
+    env:
+      MISSING_GEMS: numo polars
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install Wine, MSVC and Ruby
+        run: tools/ci/wine.sh '${{ matrix.ruby }}'
+      - name: Build and install the gem
+        env:
+          MAKE: jom
+          _CL_: /Z7
+          SSL_CERT_FILE: Z:\etc\ssl\certs\ca-certificates.crt
+        run: |
+          ruby -v
+          gem build rbtorch_ai.gemspec
+          gem install --local --no-document rbtorch_ai-*.gem
+          gem install --no-document minitest -v '~> 5.20'
+      - name: Build log
+        if: failure()
+        run: find "$WINEPREFIX/drive_c/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
+      - name: Gem tests (Minitest)
+        run: ruby tools/run_tests.rb
+      - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
+        run: |
+          tools/ci/site.sh
+          cd tutorials
+          npx cucumber-js

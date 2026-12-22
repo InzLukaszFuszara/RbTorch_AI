@@ -12,12 +12,8 @@ struct Entry {
 static std::unordered_map<const nn::Module*, Entry> objects;
 static VALUE live; // ObjectSpace::WeakMap: module address => object, empty for objects waiting for sweep
 
-static VALUE address(const nn::Module* module) {
-    return ULL2NUM(reinterpret_cast<uintptr_t>(module));
-}
-
 void remember_object(VALUE obj, const Ptr& ptr) {
-    auto store = [&] { return rb_funcall(live, rb_intern("[]="), 2, address(ptr.get()), obj); };
+    auto store = [&] { return rb_funcall(live, rb_intern("[]="), 2, address_key(ptr.get()), obj); };
     protect(store);
     objects[ptr.get()] = {obj, RTYPEDDATA_DATA(obj)};
 }
@@ -30,7 +26,7 @@ void forget_object(const Ptr* handle) {
 VALUE ruby_object(const nn::Module& module) {
     auto it = objects.find(&module);
     if (it == objects.end()) return Qnil;
-    auto fetch = [&] { return rb_funcall(live, rb_intern("[]"), 1, address(&module)); };
+    auto fetch = [&] { return rb_funcall(live, rb_intern("[]"), 1, address_key(&module)); };
     VALUE obj = protect(fetch);
     return obj == it->second.object ? obj : Qnil;
 }

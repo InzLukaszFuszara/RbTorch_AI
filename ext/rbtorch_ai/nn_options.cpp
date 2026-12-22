@@ -331,7 +331,7 @@ void bind_options(VALUE mod) {
 #define CTOR(arity, ...) spec.ctors.emplace_back(arity, [](VALUE* v) { (void)v; return make<O>(__VA_ARGS__); })
 #define FIELD(key) add_field(spec, #key, \
     [](const void* p) -> VALUE { return put(static_cast<const O*>(p)->key()); }, \
-    [](void* p, VALUE v) { auto& o = *static_cast<O*>(p); o.key(Read<Field<decltype(o.key())>>::get(v)); })
+    [](void* p, VALUE v) { auto& o = *static_cast<O*>(p); o.key() = Read<Field<decltype(o.key())>>::get(v); })
 #include "nn_options.inc"
 #undef FIELD
 #undef CTOR

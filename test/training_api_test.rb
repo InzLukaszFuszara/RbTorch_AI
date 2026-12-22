@@ -4,6 +4,7 @@ require 'minitest/autorun'
 require 'tmpdir'
 require 'rbtorch_ai'
 require_relative 'training_api_cases'
+require_relative 'reference_match'
 
 # Etap 1.7: torch::optim i torch::data. Manifest 565 identyfikatorów i porównanie z LibTorch
 # (tools/training_reference.cpp → audit/training-reference.tsv): opcje i stan, kroki treningu,
@@ -37,7 +38,7 @@ class TrainingApiTest < Minitest::Test
     mismatches = File.foreach(REFERENCE, chomp: true, encoding: 'UTF-8').filter_map do |line|
       name, expected = line.split("\t", 2)
       actual = quietly { TrainingApiCases::CASES.fetch(name).call.inspect }
-      [name, expected, actual] unless actual == expected
+      [name, expected, actual] unless same_result?(name, expected, actual)
     end
     assert_empty mismatches
   ensure
@@ -90,6 +91,14 @@ class TrainingApiTest < Minitest::Test
   end
 
   private
+
+  # Kolejność losowania zależy od std::shuffle, które w MSVC działa inaczej. Reszta wyniku jest wspólna.
+  def same_result?(name, *results)
+    if name == 'distributed_samplers' && RUBY_PLATFORM.include?('mswin')
+      results = results.map { |text| text.sub(/\A.*?\]\], \[\[.*?\]\]/, '') }
+    end
+    ReferenceMatch.same?(*results)
+  end
 
   def quietly(&)
     stderr = $stderr.dup

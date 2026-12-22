@@ -17,13 +17,13 @@ namespace simple {
 namespace dyn = torch::dynamo::autograd;
 
 #define DY_DEF(klass, name, lo, hi, ...)                                                              \
-    rb_define_method(klass, name, RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE self) -> VALUE { \
+    rb_define_method(klass, name, rbtorch::MethodArgs([](int argc, VALUE* argv, VALUE self) -> VALUE { \
         rb_check_arity(argc, lo, hi);                                                                \
         (void)argv; (void)self;                                                                      \
         return run([&]() -> VALUE { __VA_ARGS__ });                                                  \
     }), -1)
 #define DY_SDEF(klass, name, lo, hi, ...)                                                             \
-    rb_define_singleton_method(klass, name, RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE self) -> VALUE { \
+    rb_define_singleton_method(klass, name, rbtorch::MethodArgs([](int argc, VALUE* argv, VALUE self) -> VALUE { \
         rb_check_arity(argc, lo, hi);                                                                \
         (void)argv; (void)self;                                                                      \
         return run([&]() -> VALUE { __VA_ARGS__ });                                                  \

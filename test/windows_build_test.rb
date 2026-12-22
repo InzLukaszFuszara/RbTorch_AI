@@ -47,6 +47,12 @@ class WindowsBuildTest < Minitest::Test
     end
   end
 
+  def test_jom_makefile
+    rule = "\tcl -Fo$(@) -c -Tp$(<:\\=/) -pdb:$(*F:.so=).pdb $(@:/=\\).manifest $(OBJS)\n"
+    makefile = WindowsBuild.jom_makefile("$(OBJS): $(HDRS) $(ruby_headers)\n#{rule}")
+    assert_equal "\n\tcl -Fo$@ -c -Tp$< -pdb:native.pdb $@.manifest $(OBJS)\n", makefile
+  end
+
   private
 
   def touch(name)

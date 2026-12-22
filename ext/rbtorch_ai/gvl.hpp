@@ -21,7 +21,7 @@
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include <ruby/thread.h>
 #include <ATen/core/Tensor.h>
 #include <c10/util/Exception.h>

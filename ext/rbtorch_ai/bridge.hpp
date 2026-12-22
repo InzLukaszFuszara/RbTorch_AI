@@ -16,26 +16,37 @@ using Writes = std::vector<std::pair<at::Tensor, VALUE>>;
 struct Mismatch {};
 struct RubyError { int state; };
 
-// Raise only after C++ exception objects have been destroyed.
-template<class F>
-VALUE checked(F call) {
+struct Failure {
     int state = 0;
     bool mismatch = false;
     char message[2048];
+};
+// Both raise a Ruby exception and never return (raising.cpp).
+VALUE raise_failure(const Failure& failure);
+VALUE continue_raise(int state);
+
+// Raise only after C++ exception objects have been destroyed.
+template<class F>
+VALUE checked(F call) {
+    Failure failure;
     try {
         return call();
     } catch (const RubyError& error) {
-        state = error.state;
+        failure.state = error.state;
     } catch (const Mismatch&) {
-        mismatch = true;
+        failure.mismatch = true;
     } catch (const std::exception& error) {
-        snprintf(message, sizeof(message), "%s", error.what());
+        snprintf(failure.message, sizeof(failure.message), "%s", error.what());
     } catch (...) {
-        snprintf(message, sizeof(message), "Unknown LibTorch exception");
+        snprintf(failure.message, sizeof(failure.message), "Unknown LibTorch exception");
     }
-    if (state) rb_jump_tag(state);
-    if (mismatch) rb_raise(rb_eTypeError, "Invalid arguments for %s", rb_id2name(rb_frame_this_func()));
-    rb_raise(rb_eRuntimeError, "%s", message);
+    return raise_failure(failure);
+}
+
+// Key of an ObjectSpace::WeakMap, which compares keys by identity. ULL2NUM would create a new Bignum
+// on Windows, where an address does not fit in a Fixnum. The value is never read as a number.
+inline VALUE address_key(const void* address) {
+    return (reinterpret_cast<VALUE>(address) << 1) | RUBY_FIXNUM_FLAG;
 }
 
 VALUE wrap_tensor(const at::Tensor& value);

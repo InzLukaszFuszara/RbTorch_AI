@@ -51,6 +51,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.9 | Polars: Series i DataFrame przez Arrow | 2.9.0 — 12 typów w obie strony, braki danych, `Polars::Array`, 0 błędów pamięci w Valgrind |
 | 2.10 | Polars w treningu | 2.10.0 — `PolarsDataset`, `PolarsBatches`, kody kategorii i czas, 2 przykłady |
 | 2.10.1 | Podklasy Ruby modułów `nn` | 2.10.1 — podklasy `Nn::Module` i gotowych warstw; bez `clone` i `replicate` |
+| 2.10.2 | Windows, Ruby 3.1–4.0 i CI | 2.10.2 — MSVC z LibTorch 2.15, CI na Ubuntu, Windows i Wine |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5500,3 +5501,11 @@ po 1024) maksimum w każdych kolejnych 10 mln wierszy pozostaje poniżej 1 GB i 
 - [ ] `clone` i `Parallel.replicate` podklas Ruby: na razie RuntimeError ze wskazówką, by przenieść stan przez `save` i `load`.
 - [ ] Nadpisane w Ruby `forward` gotowej warstwy wewnątrz `Sequential`: na razie RuntimeError.
 - [ ] Nadpisane w Ruby `train` i `eval`: moduł nadrzędny ich nie wywołuje.
+
+## Poprawka 2.10.2 — Windows, Ruby 3.1–4.0 i CI
+
+- [x] Budowa z LibTorch 2.15.0 i C++20 w MSVC, także równoległa z jom.
+- [x] Budowa z Ruby 3.1.
+- [x] CI: Minitest i Cucumber na pięciu wersjach Ruby, na Ubuntu 24.04, Windows i Linuksie z MSVC w Wine.
+- [ ] Numo i Polars na Windows: gotowe pakiety polars-df są tylko dla Ruby z MinGW.
+- [ ] CUDA na Windows oraz obliczenia na GPU: brak sprzętu.

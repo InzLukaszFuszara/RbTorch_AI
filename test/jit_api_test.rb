@@ -5,6 +5,7 @@ require 'stringio'
 require 'tmpdir'
 require 'rbtorch_ai'
 require_relative 'jit_api_cases'
+require_relative 'reference_match'
 
 # Etap 1.8: TorchScript i serializacja. Manifest 1492 identyfikatorów i porównanie z LibTorch
 # (tools/jit_reference.cpp → audit/jit-reference.tsv): forward z argumentami nazwanymi, metody,
@@ -40,7 +41,7 @@ class JitApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     mismatches = File.foreach(REFERENCE, chomp: true, encoding: 'UTF-8').filter_map do |line|
       name, expected = line.split("\t", 2)
       actual = JitApiCases::CASES.fetch(name).call.inspect
-      [name, expected, actual] unless actual == expected
+      [name, expected, actual] unless ReferenceMatch.same?(expected, actual)
     end
     assert_empty mismatches
   end

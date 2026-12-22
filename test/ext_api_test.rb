@@ -3,6 +3,7 @@
 require 'minitest/autorun'
 require 'rbtorch_ai'
 require_relative 'ext_api_cases'
+require_relative 'reference_match'
 
 # Etap 1.9: rozszerzenia i konfiguracje sprzętowe. Manifest identyfikatorów etapu
 # (audit/ext-implemented.tsv, ext-open.tsv), porównanie z LibTorch (tools/ext_reference.cpp →
@@ -38,7 +39,7 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     mismatches = File.foreach(REFERENCE, chomp: true, encoding: 'UTF-8').filter_map do |line|
       name, expected = line.split("\t", 2)
       actual = ExtApiCases::CASES.fetch(name).call.inspect
-      [name, expected, actual] unless actual == expected
+      [name, expected, actual] unless ReferenceMatch.same?(expected, actual)
     end
     assert_empty mismatches
   end
@@ -69,7 +70,8 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
 
   def test_unwind_frames_and_missing_stats
     frames = T::Unwind.unwind
-    assert_operator frames.size, :>, 0
+    # LibTorch odczytuje stos tylko na Linuksie.
+    assert_operator frames.size, :>, 0 if RUBY_PLATFORM.include?('linux')
     assert_equal frames.size, T::Unwind.symbolize(frames, T.get_symbolize_mode).size
     assert_raises(NotImplementedError) { T::Unwind.stats }
   end

@@ -15,6 +15,9 @@ export const REPOSITORY = fileURLToPath(new URL('../../../', import.meta.url));
 // Katalog domowy z gemem zainstalowanym według instrukcji (npm run test:install).
 export const HOME = fileURLToPath(new URL('../../.home', import.meta.url));
 
+// Ruby na Windows kończy wiersze znakami CR LF.
+const lines = (text) => text.replaceAll('\r\n', '\n');
+
 let browser;
 
 class Reader extends World {
@@ -44,7 +47,7 @@ class Reader extends World {
     if (existsSync(HOME)) env.HOME = HOME;
     return new Promise((resolve) => {
       execFile(command, args, { cwd: this.directory, env, maxBuffer: 2 ** 26 }, (error, stdout, stderr) =>
-        resolve({ code: error ? (error.code ?? error.signal) : 0, stdout, stderr }),
+        resolve({ code: error ? (error.code ?? error.signal) : 0, stdout: lines(stdout), stderr: lines(stderr) }),
       );
     });
   }

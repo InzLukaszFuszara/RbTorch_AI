@@ -13,7 +13,7 @@
 #ifdef RBTORCH_XPU
 #include <c10/xpu/XPUStream.h>
 #endif
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include "bridge.hpp"
 
 namespace rbtorch {

@@ -2,7 +2,7 @@
 #include <ATen/ATen.h>
 #include <torch/expanding_array.h>
 #include <torch/enum.h>
-#include <ruby.h>
+#include "ruby_headers.hpp"
 #include "bridge.hpp"
 
 namespace rbtorch {

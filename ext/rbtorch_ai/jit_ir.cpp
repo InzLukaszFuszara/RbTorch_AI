@@ -671,11 +671,11 @@ void define_node() {
     // Typed attribute accessors f, fs, c, cs, ... and setters f_, fs_, ...
     static const char* kinds[] = {"f", "fs", "c", "cs", "i", "is", "s", "ss", "t", "ts", "g", "gs", "ty", "tys", "ival"};
     for (auto name : kinds) {
-        rb_define_method(k, name, RUBY_METHOD_FUNC(+[](VALUE self, VALUE key) -> VALUE {
+        rb_define_method(k, name, rbtorch::Method1([](VALUE self, VALUE key) -> VALUE {
             ID id = rb_frame_this_func();
             return checked([&] { return attribute_value(node(self), kind_arg(rb_str_new_cstr(rb_id2name(id))), symbol(key)); });
         }), 1);
-        rb_define_method(k, (std::string(name) + "_").c_str(), RUBY_METHOD_FUNC(+[](VALUE self, VALUE key, VALUE v) -> VALUE {
+        rb_define_method(k, (std::string(name) + "_").c_str(), rbtorch::Method2([](VALUE self, VALUE key, VALUE v) -> VALUE {
             std::string id = rb_id2name(rb_frame_this_func());
             return checked([&] {
                 set_attribute(node(self), kind_arg(rb_str_new(id.data(), id.size() - 1)), symbol(key), v);
@@ -750,7 +750,7 @@ void define_python_op() {
     });
     // Graph::createPythonOp and ConcretePythonOp are hidden in libtorch_python 2.8.0: a call through
     // the lazy binding would end the process (symbol lookup error), so the method raises instead.
-    rb_define_method(graph_class, "create_python_op", RUBY_METHOD_FUNC(+[](int argc, VALUE*, VALUE) -> VALUE {
+    rb_define_method(graph_class, "create_python_op", rbtorch::MethodArgs([](int argc, VALUE*, VALUE) -> VALUE {
         rb_check_arity(argc, 3, 3);
         rb_raise(rb_eNotImpError, "torch::jit::Graph::createPythonOp is not exported by libtorch_python 2.8.0");
         return Qnil;
@@ -806,7 +806,7 @@ void define_value() {
     });
     JDEF(use_class, "user", 0, 0, return wrap_node(UseH::get(self).use.user););
     JDEF(use_class, "offset", 0, 0, return ruint(UseH::get(self).use.offset););
-    JDEF(use_class, "==", 1, 1, return flag(rb_typeddata_is_kind_of(argv[0], &UseH::type) && UseH::get(self).use == UseH::get(argv[0]).use););
+    JDEF(use_class, "==", 1, 1, return flag(rb_typeddata_is_kind_of(argv[0], &UseH::type) && UseH::get(self).use.operator==(UseH::get(argv[0]).use)););
 }
 
 void define_block() {

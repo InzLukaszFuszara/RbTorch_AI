@@ -3,6 +3,7 @@
 require 'minitest/autorun'
 require 'rbtorch_ai'
 require_relative 'nn_api_cases'
+require_relative 'reference_match'
 
 # Etap 1.6: torch::nn. Manifest 2539 identyfikatorów i porównanie z LibTorch
 # (tools/nn_reference.cpp → audit/nn-reference.tsv): opcje, moduły (forward, backward,
@@ -11,6 +12,8 @@ class NnApiTest < Minitest::Test
   T = RbTorchAI
   AUDIT = File.expand_path('../audit', __dir__)
   REFERENCE = File.join(AUDIT, 'nn-reference.tsv')
+  # Sumy gradientów transformera to tysiące wartości, które się znoszą, więc ich błąd bezwzględny jest większy.
+  ABSOLUTE = { 'module_transformer_encoder' => 1e-4 }.freeze
 
   def test_manifest_covers_stage
     rows = table('nn-implemented.tsv')
@@ -36,7 +39,7 @@ class NnApiTest < Minitest::Test
     mismatches = File.foreach(REFERENCE, chomp: true, encoding: 'UTF-8').filter_map do |line|
       name, expected = line.split("\t", 2)
       actual = quietly { NnApiCases::CASES.fetch(name).call.inspect }
-      [name, expected, actual] unless actual == expected
+      [name, expected, actual] unless ReferenceMatch.same?(expected, actual, absolute: ABSOLUTE.fetch(name, 1e-5))
     end
     assert_empty mismatches
   ensure

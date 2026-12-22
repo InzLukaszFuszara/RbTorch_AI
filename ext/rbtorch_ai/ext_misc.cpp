@@ -156,7 +156,7 @@ void register_enums(VALUE mod) {
     RBTORCH_ENUMS(RBTORCH_ENUM_CLASS)
 #undef RBTORCH_ENUM_CLASS
     // kName.new: the default constructor of the C++ struct.
-    rb_define_singleton_method(base, "new", RUBY_METHOD_FUNC(+[](VALUE klass) -> VALUE {
+    rb_define_singleton_method(base, "new", rbtorch::Method0([](VALUE klass) -> VALUE {
         return checked([&] {
             VALUE pos = rb_funcall(enum_classes, rb_intern("index"), 1, klass);
             TORCH_CHECK(!NIL_P(pos), "Abstract enum value class");
@@ -169,7 +169,7 @@ void register_enums(VALUE mod) {
     XSDEF(ns, "get_enum_name", 1, 1, return enum_name(enum_arg(argv[0])););
     XSDEF(ns, "reduction_get_enum", 1, 1, return enum_reduction(enum_arg(argv[0])););
     VALUE computer = define_class("Enumtype::ComputeEnumName");
-    rb_define_singleton_method(computer, "new", RUBY_METHOD_FUNC(+[](VALUE klass) -> VALUE {
+    rb_define_singleton_method(computer, "new", rbtorch::Method0([](VALUE klass) -> VALUE {
         return checked([&] { return Owned<torch::enumtype::_compute_enum_name>::create(klass); });
     }), 0);
     XDEF(computer, "call", 1, 1, Owned<torch::enumtype::_compute_enum_name>::get(self); return enum_name(enum_arg(argv[0])););
@@ -253,9 +253,9 @@ void register_arrays(VALUE mod) {
     VALUE k = rb_define_class_under(mod, "ExpandingArray", rb_cObject);
     rb_undef_alloc_func(k);
     VALUE ko = rb_define_class_under(mod, "ExpandingArrayWithOptionalElem", k);
-    rb_define_singleton_method(k, "new", RUBY_METHOD_FUNC(+[](int c, VALUE* v, VALUE klass) {
+    rb_define_singleton_method(k, "new", rbtorch::MethodArgs([](int c, VALUE* v, VALUE klass) {
         return array_new(c, v, klass, false); }), -1);
-    rb_define_singleton_method(ko, "new", RUBY_METHOD_FUNC(+[](int c, VALUE* v, VALUE klass) {
+    rb_define_singleton_method(ko, "new", rbtorch::MethodArgs([](int c, VALUE* v, VALUE klass) {
         return array_new(c, v, klass, true); }), -1);
     XDEF(k, "size", 0, 0, return std::visit([](auto& a) { return SIZET2NUM(a.size()); }, ArrayH::get(self)););
     // operator ArrayRef<T>
@@ -306,26 +306,26 @@ void register_variadic(VALUE mod) {
         rb_undef_alloc_func(k);
         bool tensors = std::string(name) == "CountTensors";
         if (tensors) {
-            rb_define_singleton_method(k, "new", RUBY_METHOD_FUNC(+[](VALUE klass) {
+            rb_define_singleton_method(k, "new", rbtorch::Method0([](VALUE klass) {
                 return checked([&] { return Owned<torch::CountTensors>::create(klass); }); }), 0);
             XDEF(k, "call", 1, 1, count_one(Owned<torch::CountTensors>::get(self), argv[0]); return self;);
             XDEF(k, "out", 0, 0, return SIZET2NUM(Owned<torch::CountTensors>::get(self).out););
         } else {
-            rb_define_singleton_method(k, "new", RUBY_METHOD_FUNC(+[](VALUE klass) {
+            rb_define_singleton_method(k, "new", rbtorch::Method0([](VALUE klass) {
                 return checked([&] { return Owned<torch::CountVariables>::create(klass); }); }), 0);
             XDEF(k, "call", 1, 1, count_one(Owned<torch::CountVariables>::get(self), argv[0]); return self;);
             XDEF(k, "out", 0, 0, return SIZET2NUM(Owned<torch::CountVariables>::get(self).out););
         }
     }
     // torch::count_tensors / count_variables: the functor of the header applied to each argument.
-    rb_define_singleton_method(mod, "count_tensors", RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE) {
+    rb_define_singleton_method(mod, "count_tensors", rbtorch::MethodArgs([](int argc, VALUE* argv, VALUE) {
         return checked([&] {
             torch::CountTensors c;
             for (int i = 0; i < argc; ++i) count_one(c, argv[i]);
             return SIZET2NUM(c.out);
         });
     }), -1);
-    rb_define_singleton_method(mod, "count_variables", RUBY_METHOD_FUNC(+[](int argc, VALUE* argv, VALUE) {
+    rb_define_singleton_method(mod, "count_variables", rbtorch::MethodArgs([](int argc, VALUE* argv, VALUE) {
         return checked([&] {
             torch::CountVariables c;
             for (int i = 0; i < argc; ++i) count_one(c, argv[i]);
@@ -471,13 +471,12 @@ void register_imethod(VALUE mod) {
 // runs the destructor.
 template <class G>
 void register_guard(VALUE k) {
-    rb_define_singleton_method(k, "new", RUBY_METHOD_FUNC(+[](VALUE klass) -> VALUE {
+    rb_define_singleton_method(k, "new", rbtorch::Method0([](VALUE klass) -> VALUE {
         VALUE obj = checked([&] { return Owned<G>::create(klass); });
         if (!rb_block_given_p()) return obj;
-        return rb_ensure(RUBY_METHOD_FUNC(rb_yield), obj, RUBY_METHOD_FUNC(+[](VALUE o) {
-            return Owned<G>::close(o); }), obj);
+        return rb_ensure(RUBY_METHOD_FUNC(rb_yield), obj, RUBY_METHOD_FUNC(&Owned<G>::close), obj);
     }), 0);
-    rb_define_method(k, "close", RUBY_METHOD_FUNC(+[](VALUE self) { return checked([&] { return Owned<G>::close(self); }); }), 0);
+    rb_define_method(k, "close", rbtorch::Method0([](VALUE self) { return checked([&] { return Owned<G>::close(self); }); }), 0);
 }
 void register_dispatch_mode(VALUE mod) {
     VALUE mode = define_class("TorchDispatchMode::StashTorchDispatchModeGuard");

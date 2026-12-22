@@ -1,5 +1,20 @@
 local	upstream	what
+ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/cpp_hook.cpp	CppFunction hooks
+ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/engine.cpp	GraphTask, NodeGuard, GraphTaskGuard
+ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/input_buffer.cpp	InputBuffer, maybe_override_stale_capture_stream
+ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/utils/warnings.cpp	DelayWarningHandler
+ext/rbtorch_ai/autograd_meta.hpp	torch/csrc/autograd/variable.cpp	ChainedViewFunc
+ext/rbtorch_ai/ext_c10d_hooks.cpp	torch/csrc/distributed/c10d/default_comm_hooks.cpp	AllReduce/FP16Compress comm hooks
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Exceptions.cpp	PyWarningHandler::InternalHandler::process
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Generator.cpp	THPGenerator_NewWithVar
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Layout.cpp	THPLayout_New, THPLayout_init
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/MemoryFormat.cpp	THPMemoryFormat_New, THPMemoryFormat_init
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/jit/python/pybind_utils.cpp	_tryToInferTypeImpl
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/utils.cpp	THPUtils_checkIndex
+ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/utils/tensor_numpy.cpp	numpy dlpack helpers
+ext/rbtorch_ai/hash_store.cpp	torch/csrc/distributed/c10d/HashStore.cpp	HashStore for Windows
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/api/module.cpp	non-exported torch::jit bodies
+ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/frontend/source_range.cpp	StringCordView::IteratorImpl::operator+= (Windows)
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/frontend/tracer.cpp	ArgumentStash (thread-local stash)
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/frontend/tree_views.cpp	ClassDef::create, getUnresolvedClassAttributes
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/ir/ir.cpp	Value::isValidName, ProfileOp, NamedValue::type
@@ -9,22 +24,10 @@ ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/runtime/interpreter.cpp	Interpreter
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/pickle.cpp	VectorReader, StringViewReader
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/pickler_helper.cpp	checkHasValidSetGetState (pickler.cpp until v2.8.0)
 ext/rbtorch_ai/jit_extras.cpp	torch/csrc/jit/serialization/unpickler.cpp	restoreAccurateTypeTags
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Layout.cpp	THPLayout_New, THPLayout_init
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/MemoryFormat.cpp	THPMemoryFormat_New, THPMemoryFormat_init
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Generator.cpp	THPGenerator_NewWithVar
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/utils.cpp	THPUtils_checkIndex
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/utils/tensor_numpy.cpp	numpy dlpack helpers
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/jit/python/pybind_utils.cpp	_tryToInferTypeImpl
-ext/rbtorch_ai/ext_python_extras.cpp	torch/csrc/Exceptions.cpp	PyWarningHandler::InternalHandler::process
-ext/rbtorch_ai/ext_c10d_hooks.cpp	torch/csrc/distributed/c10d/default_comm_hooks.cpp	AllReduce/FP16Compress comm hooks
 ext/rbtorch_ai/nn_extras.cpp	torch/csrc/api/include/torch/nn/parallel/data_parallel.h	replicate, replicate_grad_edges
 ext/rbtorch_ai/nn_extras.cpp	torch/csrc/api/src/nn/modules/_functions.cpp	CrossMapLRN2d
-ext/rbtorch_ai/training.cpp	torch/csrc/api/src/optim/serialize.cpp	optim::serialize int64
 ext/rbtorch_ai/rest.hpp	aten/src/ATen/core/Range.cpp	at::Range operator<<
+ext/rbtorch_ai/shapes.cpp	aten/src/ATen/core/tensor_type.cpp	operator<< of VaryingShape (Windows)
 ext/rbtorch_ai/simple.cpp	aten/src/ATen/MemoryOverlap.cpp	reimpl:: memory overlap
 ext/rbtorch_ai/simple.cpp	aten/src/ATen/TensorIterator.cpp	reimpl:: TensorIterator helpers
-ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/engine.cpp	GraphTask, NodeGuard, GraphTaskGuard
-ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/cpp_hook.cpp	CppFunction hooks
-ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/input_buffer.cpp	InputBuffer, maybe_override_stale_capture_stream
-ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/utils/warnings.cpp	DelayWarningHandler
-ext/rbtorch_ai/autograd_meta.hpp	torch/csrc/autograd/variable.cpp	ChainedViewFunc
+ext/rbtorch_ai/training.cpp	torch/csrc/api/src/optim/serialize.cpp	optim::serialize int64
