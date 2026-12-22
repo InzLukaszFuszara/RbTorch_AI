@@ -8,6 +8,7 @@
   i Linuksie z MSVC w Wine. Każde zadanie buduje i instaluje gem, uruchamia Minitest i scenariusze Cucumber tutoriali.
 - Równoległa budowa na Windows z jom (`$env:MAKE = 'jom'`).
 - `tools/windows_dependencies.ps1 -RubyVersion` wybiera wersję Ruby MSVC.
+- Metadane gema: opis, adres tutoriali, sprawdzone wersje Ruby i architektury, wymagania budowy.
 
 ### Naprawione
 
