@@ -70,6 +70,8 @@ echo "$RUNNER_TEMP/bin" >> "$GITHUB_PATH"
 overrides=$WINEDLLOVERRIDES
 set +u
 . "$msvc/bin/x64/msvcenv.sh"
+# msvcenv.sh pomija literę dysku, a gem kompiluje się na C:.
+WINEPATH=$(sed -E 's/(^|;)\\/\1z:\\/g' <<< "$WINEPATH")
 {
   echo "WINEPREFIX=$WINEPREFIX"
   echo "WINEDEBUG=$WINEDEBUG"
