@@ -38,7 +38,12 @@ async function addAndRun(world, section) {
   assert.equal(world.lastOutput.trimEnd(), await world.shownOutput(section), 'wynik inny niż na stronie');
 }
 
+// Gemy niedostępne dla sprawdzanej wersji Ruby lub systemu, np. MISSING_GEMS='numo polars'.
+const missingGems = (process.env.MISSING_GEMS ?? '').split(' ').filter(Boolean);
+
 async function followSteps() {
+  const program = (await this.page.locator('.step code').allTextContents()).join('\n');
+  if (missingGems.some((name) => program.includes(`rbtorch_ai/${name}`))) return 'skipped';
   const commands = await this.page.locator('article > p code').allTextContents();
   this.file = commands.find((text) => text.endsWith('.rb'));
   assert.ok(commands.includes(`ruby ${this.file}`));
@@ -152,7 +157,11 @@ step(
     const [download, ...sections] = await this.page.locator('.step').all();
     assert.match(await this.copyCode(download), /^git clone .+\ncd RbTorch_AI\n$/);
     const commands = [];
-    for (const section of sections) commands.push(await this.copyCode(section));
+    for (const section of sections) {
+      const command = await this.copyCode(section);
+      // Krok z Numo i Polars jest nieobowiązkowy, a Polars wymaga Ruby 3.3.
+      if (!missingGems.some((name) => command.includes(`${name}-`))) commands.push(command);
+    }
     this.directory = sources;
     const { code, stdout, stderr } = await this.run('bash', ['-ec', commands.join('\n')]);
     assert.equal(code, 0, `${stdout}\n${stderr}`);

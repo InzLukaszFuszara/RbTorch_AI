@@ -1,0 +1,204 @@
+name: CI
+on:
+  workflow_dispatch:
+  # TYMCZASOWO: na czas przygotowania CI, usuń przed scaleniem.
+  push:
+    branches: [claude/project-thread-5xrswv]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+env:
+  # Mniej pobierania: przeglądarkę instaluje osobny krok.
+  PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: '1'
+
+jobs:
+  linux:
+    name: Ubuntu 24.04, Ruby ${{ matrix.ruby }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Numo wymaga Ruby 3.2, a Polars 3.3.
+          - { ruby: '3.1', missing: numo polars }
+          - { ruby: '3.2', missing: polars }
+          - { ruby: '3.3', missing: '' }
+          - { ruby: '3.4', missing: '' }
+          - { ruby: '4.0', missing: '' }
+    env:
+      MISSING_GEMS: ${{ matrix.missing }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: ${{ matrix.ruby }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Install the site tools and Chromium
+        working-directory: tutorials
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npm run build
+      - name: Install the gem following the Install page (Cucumber)
+        working-directory: tutorials
+        run: npm run test:install
+      - name: Install the test gems
+        env:
+          HOME: ${{ github.workspace }}/tutorials/.home
+        run: |
+          gem install --user-install --no-document minitest -v '~> 5.20'
+          if [ "$MISSING_GEMS" = polars ]; then gem install --user-install --no-document numo-narray-alt; fi
+      - name: Gem tests (Minitest)
+        env:
+          HOME: ${{ github.workspace }}/tutorials/.home
+        run: ruby tools/run_tests.rb
+      - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
+        working-directory: tutorials
+        run: npx cucumber-js
+
+  # Ruby dla obu wariantów MSVC. Gotowe paczki są od 3.4, starsze serie kompilujemy.
+  ruby-mswin:
+    name: Ruby ${{ matrix.ruby }} MSVC
+    runs-on: windows-2022
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/cache@v6
+        id: cache
+        with:
+          path: ruby-mswin
+          key: ruby-mswin-${{ matrix.ruby }}-${{ hashFiles('tools/ci/ruby_mswin.ps1') }}
+      - name: Download or build Ruby
+        if: steps.cache.outputs.cache-hit != 'true'
+        shell: pwsh
+        run: |
+          . .\tools\ci\msvc.ps1
+          .\tools\ci\ruby_mswin.ps1 -Version '${{ matrix.ruby }}' -Destination "$env:RUNNER_TEMP\ruby"
+          New-Item -ItemType Directory ruby-mswin | Out-Null
+          tar -czf ruby-mswin/ruby.tgz -C $env:RUNNER_TEMP ruby
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ruby-mswin-${{ matrix.ruby }}
+          path: ruby-mswin/ruby.tgz
+          compression-level: 0
+          retention-days: 1
+
+  windows:
+    name: Windows MSVC, Ruby ${{ matrix.ruby }}
+    needs: ruby-mswin
+    if: ${{ !cancelled() }}
+    runs-on: windows-2022
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.4.13']
+    env:
+      MISSING_GEMS: numo polars
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: ruby-mswin-${{ matrix.ruby }}
+          path: ${{ runner.temp }}
+      - name: Build and install the gem
+        shell: pwsh
+        run: |
+          . .\tools\ci\msvc.ps1
+          tar -xzf "$env:RUNNER_TEMP\ruby.tgz" -C $env:RUNNER_TEMP
+          .\tools\windows_dependencies.ps1 -Destination "$env:RUNNER_TEMP\sdk" -LibTorchOnly
+          Invoke-WebRequest https://download.qt.io/official_releases/jom/jom.zip -OutFile "$env:RUNNER_TEMP\jom.zip"
+          Expand-Archive "$env:RUNNER_TEMP\jom.zip" "$env:RUNNER_TEMP\jom"
+          $env:Path = "$env:RUNNER_TEMP\ruby\bin;$env:RUNNER_TEMP\jom;$env:Path"
+          Add-Content $env:GITHUB_PATH "$env:RUNNER_TEMP\ruby\bin"
+          Add-Content $env:GITHUB_ENV "LIBTORCH=$env:LIBTORCH"
+          $env:MAKE = 'jom'
+          # Równoległe cl.exe nie mogą pisać do jednego pliku PDB.
+          $env:_CL_ = '/Z7'
+          ruby -v
+          ruby -S gem build rbtorch_ai.gemspec
+          ruby -S gem install --local --no-document (Get-Item rbtorch_ai-*.gem).FullName
+      - name: Build log
+        if: failure()
+        run: find "$RUNNER_TEMP/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
+      - name: Gem tests (Minitest)
+        run: ruby tools/run_tests.rb
+      - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
+        working-directory: tutorials
+        run: |
+          npm ci
+          npx playwright install chromium
+          npx cucumber-js
+
+  wine:
+    name: Linux/Wine MSVC, Ruby ${{ matrix.ruby }}
+    needs: ruby-mswin
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    strategy:
+      fail-fast: false
+      matrix:
+        ruby: ['3.4.13']
+    env:
+      MISSING_GEMS: numo polars
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        with:
+          name: ruby-mswin-${{ matrix.ruby }}
+          path: ${{ runner.temp }}
+      - name: Install Wine, MSVC and Ruby
+        run: tools/ci/wine.sh "$RUNNER_TEMP/ruby.tgz"
+      - name: Build and install the gem
+        env:
+          MAKE: jom
+          _CL_: /Z7
+        run: |
+          ruby -v
+          ruby -S gem build rbtorch_ai.gemspec
+          ruby -S gem install --local --no-document rbtorch_ai-*.gem
+      - name: Build log
+        if: failure()
+        run: find "$WINEPREFIX/drive_c/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
+      - name: Gem tests (Minitest)
+        run: ruby tools/run_tests.rb
+      - name: Tutorials (Cucumber)
+        if: ${{ !cancelled() }}
+        working-directory: tutorials
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium
+          npx cucumber-js
