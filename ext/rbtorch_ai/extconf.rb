@@ -68,6 +68,6 @@ File.open('Makefile', 'a') do |file|
   file.puts 'stable.o registration.o dictionary.o python.o custom.o frontend.o inputs.o: CXXFLAGS += -O0'
   file.puts 'jit_api.o jit_ir.o jit_runtime.o jit_frontend.o jit_tracer.o jit_extras.o: CXXFLAGS += -O0'
   file.puts 'c10_additions.o c10_devices.o: CXXFLAGS += -O0'
-  file.puts 'ext_misc.o ext_c10d.o ext_c10d_hooks.o ext_aoti.o: CXXFLAGS += -O0'
+  file.puts 'ext_misc.o ext_c10d.o ext_c10d_hooks.o ext_aoti.o ext_stable.o: CXXFLAGS += -O0'
   file.puts 'ext_cuda.o ext_python.o ext_python_extras.o: CXXFLAGS += -O0'
 end

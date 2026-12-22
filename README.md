@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 2.5.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.6.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -17,7 +17,8 @@ Wersja 2.2.0 przechodzi na LibTorch 2.15.0 (C++20): usuwa metody API, które Lib
 Wersja 2.3.0 odtwarza zakres publicznego API dla LibTorch 2.15.0: 18899 ID, z czego 17886 ma wiązanie z 2.0.0, a ID dodane lub zmienione w 2.15 trafiły do tabel otwartych etapów 2.4–2.6 ([CHANGELOG](CHANGELOG.md#230)).
 Wersja 2.4.0 domyka c10 (3639 ID) i ATen/Tensor (8668 ID) dla LibTorch 2.15.0: nowe operatory, akceleratory, konfiguracja alokatora, fake tensory i 13 metod niedostępnych od 2.2.0 ([CHANGELOG](CHANGELOG.md#240)). Autograd, TorchScript i rozszerzenia z 2.15 dochodzą w etapach 2.5 i 2.6.
 Wersja 2.5.0 domyka autograd (467 ID) i TorchScript (1492 ID) dla LibTorch 2.15.0: `grad_dtype`, hooki tworzenia węzłów, nowe pola profilera, `Jit.pop` z typami, `ErrorReport::Calls`; referencje C++ autogradu, nn, treningu i TorchScript powtórzono na 2.15.0 ([CHANGELOG](CHANGELOG.md#250)).
-Środowisko weryfikacji 2.5.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
+Wersja 2.6.0 kończy przejście na LibTorch 2.15.0: 18884 z 18899 publicznych deklaracji ma ścieżkę Ruby (otwarte: 15 ID XPU), warianty CUDA 13.2 i CPython budują się i ładują, obliczeń na GPU i Windows x64 nie sprawdzono ([CHANGELOG](CHANGELOG.md#260)).
+Środowisko weryfikacji 2.6.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
 Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
@@ -25,7 +26,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-2.5.0.gem
+gem install --local rbtorch_ai-2.6.0.gem
 ```
 
 ```ruby

@@ -1,4 +1,4 @@
-// Bodies of torch/csrc/distributed/c10d/default_comm_hooks.cpp (PyTorch v2.8.0, BSD-3-Clause):
+// Bodies of torch/csrc/distributed/c10d/default_comm_hooks.cpp (PyTorch v2.15.0, BSD-3-Clause):
 // libtorch_cpu.so does not export the vtables of the built-in communication hooks.
 #include <c10/core/ScalarType.h>
 #include <c10/util/Exception.h>

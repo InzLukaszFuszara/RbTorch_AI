@@ -15,7 +15,10 @@ using Stable = torch::stable::Tensor;
 using Storage = Owned<Stable>;
 using Gen = Owned<at::Generator>;
 
-VALUE make(VALUE klass, VALUE source) {
+VALUE make(int argc, VALUE* argv, VALUE klass) {
+    rb_check_arity(argc, 0, 1);
+    if (argc == 0) return checked([&] { return Storage::create(klass); });  // Tensor(): undefined
+    VALUE source = argv[0];
     return checked([&] {
         if (rb_typeddata_is_kind_of(source, &Storage::type)) {  // Tensor(const Tensor&)
             auto result = Storage::create(klass, Stable(Storage::get(source)));
@@ -41,21 +44,23 @@ VALUE metadata(VALUE self) {
         TORCH_CHECK(s.get(), "Moved stable::Tensor");
         auto& t = *torch::aot_inductor::tensor_handle_to_tensor_pointer(s.get());
         auto id = rb_frame_this_func();
-        if (id == rb_intern("defined")) return t.defined() ? Qtrue : Qfalse;
+        if (id == rb_intern("defined")) return s.defined() ? Qtrue : Qfalse;
         TORCH_CHECK(t.defined(), "Undefined tensor");
         if (id == rb_intern("data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(s.data_ptr()));
-        if (id == rb_intern("const_data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(t.const_data_ptr()));
-        if (id == rb_intern("mutable_data_ptr")) return ULL2NUM(reinterpret_cast<uintptr_t>(t.mutable_data_ptr()));
-        if (id == rb_intern("get_device_index") || id == rb_intern("get_device")) return INT2NUM(s.get_device());
-        if (id == rb_intern("device")) return wrap_device(t.device());
+        if (id == rb_intern("get_device_index")) return INT2NUM(s.get_device_index());
+        if (id == rb_intern("get_device")) return INT2NUM(s.get_device());
+        if (id == rb_intern("device")) {
+            auto d = s.device();
+            return wrap_device(c10::Device(d.type(), static_cast<c10::DeviceIndex>(d.index())));
+        }
         if (id == rb_intern("dim")) return LL2NUM(s.dim());
         if (id == rb_intern("numel")) return LL2NUM(s.numel());
-        if (id == rb_intern("element_size")) return LL2NUM(t.element_size());
-        if (id == rb_intern("storage_offset")) return LL2NUM(t.storage_offset());
+        if (id == rb_intern("element_size")) return SIZET2NUM(s.element_size());
+        if (id == rb_intern("storage_offset")) return LL2NUM(s.storage_offset());
         if (id == rb_intern("is_cuda")) return s.is_cuda() ? Qtrue : Qfalse;
         if (id == rb_intern("is_contiguous")) return s.is_contiguous() ? Qtrue : Qfalse;
-        if (id == rb_intern("is_cpu")) return t.is_cpu() ? Qtrue : Qfalse;
-        if (id == rb_intern("has_storage")) return t.has_storage() ? Qtrue : Qfalse;
+        if (id == rb_intern("is_cpu")) return s.is_cpu() ? Qtrue : Qfalse;
+        if (id == rb_intern("has_storage")) return s.has_storage() ? Qtrue : Qfalse;
         if (id == rb_intern("is_conj")) return t.is_conj() ? Qtrue : Qfalse;
         if (id == rb_intern("is_neg")) return t.is_neg() ? Qtrue : Qfalse;
         return t.is_inference() ? Qtrue : Qfalse;
@@ -79,20 +84,12 @@ VALUE generator_new(int argc, VALUE* argv, VALUE klass) {
     });
 }
 
-VALUE generator_device(VALUE self) {
-    return checked([&] { return wrap_device(Gen::get(self).device()); });
-}
-
 VALUE generator_get(VALUE self) {
     return checked([&] { return ULL2NUM(reinterpret_cast<uintptr_t>(Gen::get(self).unsafeGetGeneratorImpl())); });
 }
 
 VALUE capability(VALUE) {
     return checked([] { return ruby_string(at::get_cpu_capability()); });
-}
-
-VALUE current_device(VALUE) {
-    return checked([] { return INT2NUM(at::accelerator::getDeviceIndex()); });
 }
 
 VALUE parallel(VALUE, VALUE first, VALUE last, VALUE grain) {
@@ -127,11 +124,11 @@ VALUE symint(VALUE, VALUE number) {
 void register_stable(VALUE mod) {
     auto ns = rb_define_module_under(mod, "Stable");
     auto cpu = rb_define_module_under(ns, "Cpu");
-    auto accelerator = rb_define_module_under(ns, "Accelerator");
+    rb_define_module_under(ns, "Accelerator");
     auto klass = rb_define_class_under(ns, "Tensor", rb_cObject);
     rb_undef_alloc_func(klass);
-    rb_define_singleton_method(klass, "new", RUBY_METHOD_FUNC(stable::make), 1);
-    for (auto name : {"dim","numel","data_ptr","const_data_ptr","mutable_data_ptr","defined","device",
+    rb_define_singleton_method(klass, "new", RUBY_METHOD_FUNC(stable::make), -1);
+    for (auto name : {"dim","numel","data_ptr","defined","device",
                       "is_cuda","is_cpu","is_contiguous","has_storage","is_conj","is_neg","is_inference",
                       "element_size","storage_offset","get_device_index","get_device"})
         rb_define_method(klass, name, RUBY_METHOD_FUNC(stable::metadata), 0);
@@ -155,10 +152,8 @@ void register_stable(VALUE mod) {
     rb_global_variable(&generator_class);
     rb_undef_alloc_func(generator_class);
     rb_define_singleton_method(generator_class, "new", RUBY_METHOD_FUNC(stable::generator_new), -1);
-    rb_define_method(generator_class, "device", RUBY_METHOD_FUNC(stable::generator_device), 0);
     rb_define_method(generator_class, "get", RUBY_METHOD_FUNC(stable::generator_get), 0);
     rb_define_singleton_method(cpu, "get_cpu_capability", RUBY_METHOD_FUNC(stable::capability), 0);
-    rb_define_singleton_method(accelerator, "get_current_device_index", RUBY_METHOD_FUNC(stable::current_device), 0);
     VALUE (*threads)(VALUE) = [](VALUE) -> VALUE {
         return checked([] { return INT2NUM(at::get_num_threads()); });
     };

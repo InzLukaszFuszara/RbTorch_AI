@@ -1,5 +1,41 @@
 # Zmiany
 
+## 2.6.0
+
+Etap 2.6 planu [przejścia na LibTorch 2.15](ROADMAP.md#26--rozszerzenia-konfiguracje-i-wydanie-wersja-260).
+Ścieżkę Ruby ma 1525 z 1540 deklaracji rozszerzeń oraz 18884 z 18899 wszystkich publicznych deklaracji
+LibTorch 2.15.0. Wariant `--enable-cuda` znów się buduje (CUDA 13.2).
+
+### Dodane
+
+- `C10d`: `Window`, `PreMulSumSupplement`, `ProcessGroup::MergeOptions`, hooki przed i po operacji, hooki przerwania
+  i zakończenia, `current_process_group`, `Store#list_keys` i nowe metody `Backend` oraz `ProcessGroup`.
+- `Inductor`: `AOTIModelContainerObserver`, uchwyty IValue i RecordFunction, nowe metody runnera
+  (`set_observer`, `run_const_fold`, `update_constant_buffer_from_cpu`…).
+- `Stable`: `Generator#copy`, `#assign`, `#device` i `#close`, `Accelerator.get_current_stream`
+  i `get_current_device_index`.
+- Wariant CUDA: `CUDAAllocatorConfig`, `ExpandableSegmentReserveSpec`, `StreamSegmentSize`, `CapturedGraph`,
+  `CUDAErrorLogCapture`, `CUDABlasHandleWithWorkspace` i funkcje przestrzeni roboczej BLAS.
+- Wariant Python: `thp_stream_init` (dotąd NotImplementedError), `thp_variable_wrap_move`, typ w `thp_variable_wrap`.
+
+### Zmienione
+
+- `Stable::Device`, `Stable::Accelerator::Stream` i `Stable::Accelerator::DeviceGuard` są osobnymi klasami, a nie
+  aliasami klas `C10`. Dwie pierwsze dziedziczą po `C10::Device` i `C10::Stream`; metadane `Stable::Tensor` liczy C++.
+- `C10d::NCCLPreMulSumSupplement` jest aliasem `C10d::PreMulSumSupplement`.
+- Wariant CUDA, za zmianami w LibTorch: `set_use_on_oom` przyjmuje 3 argumenty, czwarty argument `MemPool.new`
+  to `no_split`, a wpisy `cublas_handle_stream_to_workspace` mają postać `[uchwyt, strumień, przestrzeń, rozmiar]`.
+- Kopie nieeksportowanego kodu LibTorch w rozszerzeniach odpowiadają źródłom v2.15.0.
+
+### Usunięte
+
+- Wariant CUDA: `MemPool#allocator` i `MemPool#is_symmetric` (LibTorch usunął te metody).
+
+### Znane ograniczenia
+
+- Obliczeń na GPU nie wykonano (brak sprzętu). 15 deklaracji XPU nie ma ścieżki Ruby, bo bez libtorch_xpu nie da się
+  ich zlinkować. Budowy na Windows x64 z LibTorch 2.15.0 nie sprawdzono.
+
 ## 2.5.0
 
 Etap 2.5 planu [przejścia na LibTorch 2.15](ROADMAP.md#25--autograd-torchnn-trening-i-torchscript). Wszystkie

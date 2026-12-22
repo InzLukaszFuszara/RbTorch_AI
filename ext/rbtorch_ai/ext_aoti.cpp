@@ -9,7 +9,9 @@
 #include <torch/csrc/inductor/aoti_torch/proxy_executor.h>
 #include <torch/csrc/inductor/aoti_runner/model_container_runner.h>
 #include <torch/csrc/inductor/aoti_runner/model_container_runner_cpu.h>
+#include <torch/csrc/shim_exception_state.h>
 #include "ext_common.hpp"
+#include "gvl.hpp"
 
 namespace rbtorch {
 namespace ext {
@@ -94,6 +96,123 @@ void define_members(VALUE k) {
         XDEF(k, "storage_offset", 0, 0, return rint(Owned<H>::get(self).storage_offset()););
     }
     rb_define_method(k, "close", RUBY_METHOD_FUNC(Owned<H>::close), 0);  // destructor
+}
+
+// Owning handles of the C ABI that are not tensors: C10IValueHandle and AtenRecordFunctionHandle.
+template <class Opaque, AOTITorchError (*Delete)(Opaque*)>
+struct RawHandle {
+    Opaque* ptr = nullptr;
+    explicit RawHandle(Opaque* p = nullptr) : ptr(p) {}
+    RawHandle(RawHandle&& other) noexcept : ptr(std::exchange(other.ptr, nullptr)) {}
+    RawHandle& operator=(RawHandle&&) = delete;
+    ~RawHandle() {
+        if (ptr) Delete(ptr);
+    }
+    Opaque* take() {
+        TORCH_CHECK(ptr, "Empty handle");
+        return std::exchange(ptr, nullptr);
+    }
+};
+using ValueHandle = RawHandle<C10IValueOpaque, aoti_torch_delete_c10_value_object>;
+using RecordHandle = RawHandle<AtenRecordFunctionOpaque, aoti_record_function_end>;
+VALUE value_handle_class, record_handle_class;
+
+C10IValueHandle value_handle(VALUE v) {
+    C10IValueHandle h = rb_typeddata_is_kind_of(v, &Owned<ai::RAIIC10IValueHandle>::type)
+        ? Owned<ai::RAIIC10IValueHandle>::get(v).get() : Owned<ValueHandle>::get(v).ptr;
+    TORCH_CHECK(h, "Empty IValueHandle");
+    return h;
+}
+// Integer, String, Array of String or Tensor (the conversions of the C ABI).
+C10IValueHandle new_value_handle(VALUE v) {
+    C10IValueHandle out = nullptr;
+    if (RB_INTEGER_TYPE_P(v)) {
+        AOTI_TORCH_ERROR_CODE_CHECK(aoti_torch_int64_to_ivalue(integer(v), &out));
+    } else if (RB_TYPE_P(v, T_STRING)) {
+        AOTI_TORCH_ERROR_CODE_CHECK(aoti_torch_str_to_ivalue(str(v).c_str(), &out));
+    } else if (RB_TYPE_P(v, T_ARRAY)) {
+        auto items = jit::strings(v);
+        std::vector<const char*> raw;
+        for (auto& item : items) raw.push_back(item.c_str());
+        AOTI_TORCH_ERROR_CODE_CHECK(aoti_torch_strlist_to_ivalue(raw.data(), static_cast<int64_t>(raw.size()), &out));
+    } else {
+        auto t = jit::tensor_arg(v);
+        AOTI_TORCH_ERROR_CODE_CHECK(aoti_torch_tensor_to_ivalue(ai::tensor_pointer_to_tensor_handle(&t), &out));
+    }
+    return out;
+}
+// Members of RAIIC10IValueHandle and RAIIAtenRecordFunctionHandle (one handle, no copy).
+template <class R, class Raw>
+void define_raii(VALUE k, VALUE* raw_class) {
+    static VALUE* raw;
+    raw = raw_class;
+    XDEF(k, "assign", 1, 1, if (self != argv[0]) Owned<R>::get(self) = std::move(Owned<R>::get(argv[0])); return self;);
+    XDEF(k, "get", 0, 0, return address(Owned<R>::get(self).get()););
+    XDEF(k, "to_handle", 0, 0, return address(static_cast<decltype(Raw::ptr)>(Owned<R>::get(self))););
+    XDEF(k, "release", 0, 0, {
+        auto p = Owned<R>::get(self).release();
+        return p ? Owned<Raw>::create(*raw, Raw(p)) : Qnil;
+    });
+    XDEF(k, "reset", 0, 0, Owned<R>::get(self).reset(); return Qnil;);
+    rb_define_method(k, "close", RUBY_METHOD_FUNC(Owned<R>::close), 0);  // destructor
+}
+
+// assert_size_stride takes std::initializer_list, whose length is fixed at compile time.
+template <size_t... I, class F>
+void with_lists(const std::vector<int64_t>& a, const std::vector<int64_t>& b, std::index_sequence<I...>, F f) {
+    f(std::initializer_list<int64_t>{a[I]...}, std::initializer_list<int64_t>{b[I]...});
+}
+template <size_t N = 0, class F>
+void with_lists(const std::vector<int64_t>& a, const std::vector<int64_t>& b, F f) {
+    if constexpr (N <= 16) {
+        if (a.size() == N) with_lists(a, b, std::make_index_sequence<N>(), f);
+        else with_lists<N + 1>(a, b, f);
+    } else {
+        TORCH_CHECK(false, "assert_size_stride is bound for up to 16 dimensions");
+    }
+}
+
+// Observer of a runner. The callbacks must not throw (on_end runs during stack unwinding), so an
+// exception of a Ruby method is reported as a warning.
+struct ObserverTag {};
+VALUE observer_class;
+struct RubyObserver final : ind::AOTIModelContainerObserver {
+    gvl::Held held;
+    explicit RubyObserver(VALUE v) : held(v) {}
+    static VALUE event_value(ind::AOTIContainerEvent e) {
+        static const char* const names[] = {"load_constants", "update_constant_buffer", "update_constant_buffer_from_cpu",
+                                            "swap_constant_buffer", "run_constant_folding", "inference", "free_inactive_buffer"};
+        auto i = static_cast<size_t>(e);
+        return i < std::size(names) ? symbol(names[i]) : rint(static_cast<int64_t>(i));
+    }
+    void send(const char* name, ind::AOTIContainerEvent event, const ind::AOTIObserverContext& ctx, std::optional<bool> ok) {
+        try {
+            gvl::with_gvl([&] {
+                VALUE h = rb_hash_new();
+                rb_hash_aset(h, symbol("num_constants"), SIZET2NUM(ctx.num_constants));
+                rb_hash_aset(h, symbol("use_inactive"), flag(ctx.use_inactive));
+                VALUE args[3] = {event_value(event), h, flag(ok.value_or(false))};
+                struct Call { VALUE self; ID id; int argc; VALUE* argv; } c{held.get(), rb_intern(name), ok ? 3 : 2, args};
+                int state = 0;
+                rb_protect([](VALUE p) { auto c = reinterpret_cast<Call*>(p); return rb_funcallv(c->self, c->id, c->argc, c->argv); },
+                           reinterpret_cast<VALUE>(&c), &state);
+                if (!state) return;
+                VALUE error = rb_errinfo();
+                rb_set_errinfo(Qnil);
+                rb_warn("AOTIModelContainerObserver#%s raised %s", name, rb_obj_classname(error));
+            });
+        } catch (const std::exception& e) {
+            TORCH_WARN("AOTIModelContainerObserver: ", e.what());
+        }
+    }
+    void on_begin(ind::AOTIContainerEvent event, const ind::AOTIObserverContext& ctx) override { send("on_begin", event, ctx, {}); }
+    void on_end(ind::AOTIContainerEvent event, const ind::AOTIObserverContext& ctx, bool ok) override { send("on_end", event, ctx, ok); }
+};
+
+VALUE ivalue_map_value(const std::unordered_map<std::string, c10::IValue>& m) {
+    VALUE h = rb_hash_new();
+    for (auto& [name, value] : std::map<std::string, c10::IValue>(m.begin(), m.end())) rb_hash_aset(h, rstr(name), jit::wrap_ivalue(value));
+    return h;
 }
 
 // Ruby subclass of ProxyExecutor: call_function(extern_node_index, ints, tensors).
@@ -226,6 +345,159 @@ void register_handles(VALUE ns) {
     });
     XDEF(constant_class, "tensor", 0, 0, return wrap_handle(constant(self).tensor(), false, self););
     define_members<ai::ConstantHandle>(constant_class);
+}
+
+// Declarations added in LibTorch 2.15.
+void register_values(VALUE ns) {
+    value_handle_class = define_class("AotInductor::IValueHandle");
+    record_handle_class = define_class("AotInductor::RecordFunctionHandle");
+    rb_gc_register_mark_object(value_handle_class);
+    rb_gc_register_mark_object(record_handle_class);
+    XSDEF(value_handle_class, "new", 1, 1, return Owned<ValueHandle>::create(self, ValueHandle(new_value_handle(argv[0]))););
+    XDEF(value_handle_class, "value", 0, 0, return jit::wrap_ivalue(*reinterpret_cast<c10::IValue*>(value_handle(self))););
+    rb_define_method(value_handle_class, "close", RUBY_METHOD_FUNC(Owned<ValueHandle>::close), 0);
+    rb_define_method(record_handle_class, "close", RUBY_METHOD_FUNC(Owned<RecordHandle>::close), 0);
+    XSDEF(ns, "delete_c10_value_object", 1, 1, ai::delete_c10_value_object(Owned<ValueHandle>::get(argv[0]).take()); return Qnil;);
+    XSDEF(ns, "delete_record_function_object", 1, 1,
+          ai::delete_record_function_object(Owned<RecordHandle>::get(argv[0]).take()); return Qnil;);
+
+    // RAIIC10IValueHandle(), (C10IValueHandle) taking ownership, (RAIIC10IValueHandle&&).
+    VALUE value = define_class("AotInductor::RAIIC10IValueHandle");
+    using RaiiValue = ai::RAIIC10IValueHandle;
+    XSDEF(value, "new", 0, 1, {
+        if (argc == 0) return Owned<RaiiValue>::create(self);
+        if (rb_typeddata_is_kind_of(argv[0], &Owned<RaiiValue>::type))
+            return Owned<RaiiValue>::create(self, std::move(Owned<RaiiValue>::get(argv[0])));
+        return Owned<RaiiValue>::create(self, RaiiValue(Owned<ValueHandle>::get(argv[0]).take()));
+    });
+    XDEF(value, "value", 0, 0, return jit::wrap_ivalue(*reinterpret_cast<c10::IValue*>(value_handle(self))););
+    define_raii<RaiiValue, ValueHandle>(value, &value_handle_class);
+
+    // RAIIAtenRecordFunctionHandle(), (handle), (&&), (name, kwargs), (name, kwargs, inputs); kwargs
+    // (Hash or nil) and inputs (Array) hold IValueHandle or RAIIC10IValueHandle objects.
+    VALUE record = define_class("AotInductor::RAIIAtenRecordFunctionHandle");
+    using RaiiRecord = ai::RAIIAtenRecordFunctionHandle;
+    XSDEF(record, "new", 0, 3, {
+        if (argc == 0) return Owned<RaiiRecord>::create(self);
+        if (argc == 1 && rb_typeddata_is_kind_of(argv[0], &Owned<RaiiRecord>::type))
+            return Owned<RaiiRecord>::create(self, std::move(Owned<RaiiRecord>::get(argv[0])));
+        if (argc == 1 && rb_typeddata_is_kind_of(argv[0], &Owned<RecordHandle>::type))
+            return Owned<RaiiRecord>::create(self, RaiiRecord(Owned<RecordHandle>::get(argv[0]).take()));
+        auto name = str(argv[0]);
+        std::unordered_map<std::string, C10IValueHandle> kwargs;
+        VALUE hash = XARG(1, Qnil);
+        if (!NIL_P(hash)) {
+            if (!RB_TYPE_P(hash, T_HASH)) throw Mismatch{};
+            VALUE keys = rb_funcall(hash, rb_intern("keys"), 0);
+            for (long i = 0; i < RARRAY_LEN(keys); ++i) {
+                VALUE key = rb_ary_entry(keys, i);
+                kwargs[SYMBOL_P(key) ? rb_id2name(SYM2ID(key)) : str(key)] = value_handle(rb_hash_aref(hash, key));
+            }
+        }
+        auto map = NIL_P(hash) ? nullptr : reinterpret_cast<IValueMapHandle>(&kwargs);
+        if (argc < 3) return Owned<RaiiRecord>::create(self, RaiiRecord(name.c_str(), map));
+        if (!RB_TYPE_P(argv[2], T_ARRAY)) throw Mismatch{};
+        std::vector<C10IValueHandle> inputs;
+        for (long i = 0; i < RARRAY_LEN(argv[2]); ++i) inputs.push_back(value_handle(rb_ary_entry(argv[2], i)));
+        return Owned<RaiiRecord>::create(self, RaiiRecord(name.c_str(), map, std::move(inputs)));
+    });
+    define_raii<RaiiRecord, RecordHandle>(record, &record_handle_class);
+
+    // allocate_scratch_tensor(numel, dtype, device, raii): address of the data, 0 for numel = 0.
+    XSDEF(ns, "allocate_scratch_tensor", 4, 4, {
+        auto d = device(argv[2]);
+        return address(ai::allocate_scratch_tensor<void*>(integer(argv[0]), static_cast<int32_t>(jit::dtype(argv[1])),
+                                                          static_cast<int32_t>(d.type()), d.index(), raii(argv[3])));
+    });
+    // assert_size_stride(tensor, sizes, strides, op_name = nil[, dtype, dtype_name = nil])
+    XSDEF(ns, "assert_size_stride", 3, 6, {
+        auto h = handle(argv[0]);
+        auto sizes = jit::ints(argv[1]);
+        auto strides = jit::ints(argv[2]);
+        TORCH_CHECK(sizes.size() == strides.size(), "sizes and strides differ in length");
+        std::string op = argc > 3 && !NIL_P(argv[3]) ? str(argv[3]) : "";
+        const char* name = argc > 3 && !NIL_P(argv[3]) ? op.c_str() : nullptr;
+        std::string text = argc > 5 && !NIL_P(argv[5]) ? str(argv[5]) : "";
+        with_lists(sizes, strides, [&](std::initializer_list<int64_t> a, std::initializer_list<int64_t> b) {
+            if (argc > 4)
+                ai::assert_size_stride(h, a, b, name, static_cast<int32_t>(jit::dtype(argv[4])), text.empty() ? nullptr : text.c_str());
+            else
+                ai::assert_size_stride(h, a, b, name);
+        });
+        return Qnil;
+    });
+    XSDEF(ns, "assert_alignment", 2, 3, {
+        std::string op = argc > 2 && !NIL_P(argv[2]) ? str(argv[2]) : "";
+        ai::assert_alignment(handle(argv[0]), size_arg(argv[1]), op.empty() ? nullptr : op.c_str());
+        return Qnil;
+    });
+    // convert_to_c10_List<T>: T = int64_t, double (any Float) or bool.
+    XSDEF(ns, "convert_to_c10_list", 1, 1, {
+        VALUE a = argv[0];
+        if (!RB_TYPE_P(a, T_ARRAY)) throw Mismatch{};
+        auto n = RARRAY_LEN(a);
+        bool floats = false, bools = n > 0;
+        for (long i = 0; i < n; ++i) {
+            VALUE x = rb_ary_entry(a, i);
+            floats |= RB_FLOAT_TYPE_P(x);
+            bools &= x == Qtrue || x == Qfalse;
+        }
+        if (bools) {
+            auto v = std::make_unique<bool[]>(static_cast<size_t>(n));
+            for (long i = 0; i < n; ++i) v[i] = RTEST(rb_ary_entry(a, i));
+            return jit::wrap_ivalue(ai::convert_to_c10_List<bool>(v.get(), n));
+        }
+        if (floats) {
+            std::vector<double> v;
+            for (long i = 0; i < n; ++i) v.push_back(NUM2DBL(rb_to_float(rb_ary_entry(a, i))));
+            return jit::wrap_ivalue(ai::convert_to_c10_List<double>(v.data(), n));
+        }
+        auto v = jit::ints(a);
+        return jit::wrap_ivalue(ai::convert_to_c10_List<int64_t>(v.data(), n));
+    });
+    // The wrappers of pointer_to_optional_list<int64_t>: Borrowed views the wire buffer (int64_t),
+    // Owned holds values converted from int32_t.
+#define OPTIONAL_LIST(name, wire)                                                                              \
+    {                                                                                                          \
+        VALUE k = define_class("AotInductor::" #name);                                                         \
+        struct Box {                                                                                           \
+            std::vector<wire> buffer;                                                                          \
+            ai::name<int64_t> ref;                                                                             \
+        };                                                                                                     \
+        using BoxH = Owned<std::unique_ptr<Box>>;                                                              \
+        XSDEF(k, "new", 1, 1, {                                                                                \
+            auto box = std::make_unique<Box>();                                                                \
+            if (!NIL_P(argv[0]))                                                                               \
+                for (auto i : jit::ints(argv[0])) box->buffer.push_back(static_cast<wire>(i));                 \
+            wire* data = box->buffer.data();                                                                   \
+            box->ref = ai::pointer_to_optional_list<int64_t>(NIL_P(argv[0]) ? nullptr : &data,                 \
+                                                             static_cast<int64_t>(box->buffer.size()));        \
+            return BoxH::create(self, std::move(box));                                                         \
+        });                                                                                                    \
+        XDEF(k, "to_optional_array_ref", 0, 0, {                                                               \
+            c10::OptionalArrayRef<int64_t> r = BoxH::get(self)->ref;                                           \
+            return r.has_value() ? jit::ints_value(*r) : Qnil;                                                 \
+        });                                                                                                    \
+        XDEF(k, "to_optional", 0, 0, {                                                                         \
+            std::optional<c10::ArrayRef<int64_t>> r = BoxH::get(self)->ref;                                    \
+            return r ? jit::ints_value(*r) : Qnil;                                                             \
+        });                                                                                                    \
+    }
+    OPTIONAL_LIST(BorrowedOptionalArrayRef, int64_t)
+    OPTIONAL_LIST(OwnedOptionalArrayRef, int32_t)
+#undef OPTIONAL_LIST
+    XSDEF(ns, "set_last_error", 1, 1, ai::set_last_error(str(argv[0]).c_str()); return Qnil;);
+    XSDEF(ns, "get_last_error", 0, 0, return rstr(ai::get_last_error()););
+    define_module("Csrc");
+    define_module("Csrc::Shim");
+    VALUE details = define_module("Csrc::Shim::Details");
+    namespace sd = torch::csrc::shim::details;
+    XSDEF(details, "set_torch_exception_what", 1, 1, sd::set_torch_exception_what(str(argv[0])); return Qnil;);
+    XSDEF(details, "set_torch_exception_what_without_backtrace", 1, 1,
+          sd::set_torch_exception_what_without_backtrace(str(argv[0])); return Qnil;);
+    XSDEF(details, "get_torch_exception_what", 0, 0, return rstr(sd::get_torch_exception_what()););
+    XSDEF(details, "get_torch_exception_what_without_backtrace", 0, 0,
+          return rstr(sd::get_torch_exception_what_without_backtrace()););
 }
 
 // aoti_torch/utils.h conversions; Ruby Arrays stand for the C arrays.
@@ -418,6 +690,12 @@ void register_conversions(VALUE ns) {
                          static_cast<int>(t.size()), t.data());
         return Qnil;
     });
+    // The base method (an empty map); the C++ virtual calls a method of a Ruby subclass only for call_function.
+    XDEF(executor_class, "get_custom_objs", 0, 0, {
+        auto& e = Owned<ExecutorP>::get(self);
+        TORCH_CHECK(e, "Closed ProxyExecutor");
+        return ivalue_map_value(e->get_custom_objs());
+    });
     rb_define_method(executor_class, "close", RUBY_METHOD_FUNC(Owned<ExecutorP>::close), 0);
 }
 
@@ -426,10 +704,18 @@ void register_runners(VALUE mod) {
     runner_class = define_class("Inductor::AOTIModelContainerRunner");
     rb_gc_register_mark_object(runner_class);
     VALUE cpu = define_class("Inductor::AOTIModelContainerRunnerCpu", runner_class);
-    // AOTIModelContainerRunnerCpu(model_so_path, num_models = 1, run_single_threaded = false)
+    // AOTIModelContainerRunnerCpu(model_so_path, num_models = 1, run_single_threaded = false) or, with
+    // external weights (Hash name => Tensor, kept by the runner), (model_so_path, num_models, constants).
     XSDEF(cpu, "new", 1, 3, {
         auto path = jit::path_arg(argv[0]);
         size_t n = argc > 1 ? size_arg(argv[1]) : 1;
+        if (argc > 2 && RB_TYPE_P(argv[2], T_HASH)) {
+            auto map = tensor_map(argv[2]);
+            RunnerP r = std::make_unique<ind::AOTIModelContainerRunnerCpu>(path, n, map);
+            VALUE obj = Owned<RunnerP>::create(self, std::move(r));
+            rb_iv_set(obj, "@constants", argv[2]);
+            return obj;
+        }
         bool single = argc > 2 && RTEST(argv[2]);
         RunnerP r = std::make_unique<ind::AOTIModelContainerRunnerCpu>(path, n, single);
         return Owned<RunnerP>::create(self, std::move(r));
@@ -475,6 +761,44 @@ void register_runners(VALUE mod) {
         rb_iv_set(self, "@inactive_constants", argv[0]);
         return Qnil;
     });
+    // update_constant_buffer_from_cpu(Hash, use_inactive, validate_full_updates, pointers = false)
+    XDEF(k, "update_constant_buffer_from_cpu", 3, 4, {
+        auto map = tensor_map(argv[0]);
+        if (argc == 4 && RTEST(argv[3])) {
+            ind::TensorConstantMap ptrs;
+            for (auto& [name, t] : map) ptrs.emplace(name, &t);
+            runner(self).update_constant_buffer_from_cpu(ptrs, RTEST(argv[1]), RTEST(argv[2]));
+        } else {
+            runner(self).update_constant_buffer_from_cpu(map, RTEST(argv[1]), RTEST(argv[2]));
+        }
+        return Qnil;
+    });
+    XDEF(k, "update_constant_buffer_from_blob", 1, 1, runner(self).update_constant_buffer_from_blob(jit::path_arg(argv[0])); return Qnil;);
+    XDEF(k, "did_call_load_constants", 0, 0, return flag(runner(self).did_call_load_constants()););
+    XDEF(k, "set_use_stream_affinity", 1, 1, runner(self).set_use_stream_affinity(RTEST(argv[0])); return Qnil;);
+    // The stream handle is an address used only as a key.
+    XDEF(k, "get_stream_affinity_model_index_for_testing", 1, 1,
+         return rint(runner(self).get_stream_affinity_model_index_for_testing(reinterpret_cast<void*>(NUM2ULL(argv[0])))););
+    XDEF(k, "get_custom_objs", 0, 0, return ivalue_map_value(runner(self).get_custom_objs()););
+    // set_observer(observer): a Ruby subclass of AOTIModelContainerObserver; once per runner, nil is ignored.
+    XDEF(k, "set_observer", 1, 1, {
+        if (NIL_P(argv[0])) {
+            runner(self).set_observer(nullptr);
+            return Qnil;
+        }
+        Owned<ObserverTag>::get(argv[0]);
+        runner(self).set_observer(std::make_shared<RubyObserver>(argv[0]));
+        return Qnil;
+    });
+    observer_class = define_class("Inductor::AOTIModelContainerObserver");
+    rb_gc_register_mark_object(observer_class);
+    rb_define_alloc_func(observer_class, +[](VALUE klass) { return checked([&] { return Owned<ObserverTag>::create(klass); }); });
+#define OBSERVER(name, n) \
+    XDEF(observer_class, name, n, n, C10_THROW_ERROR(NotImplementedError, "AOTIModelContainerObserver subclass does not define " name);)
+    OBSERVER("on_begin", 2);
+    OBSERVER("on_end", 3);
+#undef OBSERVER
+    rb_define_method(observer_class, "close", RUBY_METHOD_FUNC(Owned<ObserverTag>::close), 0);  // ~AOTIModelContainerObserver
     XDEF(k, "run_const_fold", 1, 1, runner(self).run_const_fold(RTEST(argv[0])); return Qnil;);
     XDEF(k, "swap_constant_buffer", 0, 0, runner(self).swap_constant_buffer(); return Qnil;);
     XDEF(k, "free_inactive_constant_buffer", 0, 0, runner(self).free_inactive_constant_buffer(); return Qnil;);
@@ -513,6 +837,7 @@ void register_runners(VALUE mod) {
 void register_aoti(VALUE mod) {
     VALUE ns = rb_define_module_under(mod, "AotInductor");
     register_handles(ns);
+    register_values(ns);
     register_conversions(ns);
     register_runners(mod);
 }

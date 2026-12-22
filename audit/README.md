@@ -848,6 +848,12 @@ Skrypt niczego nie uruchamia. Ścieżka Ruby nie jest dowodem zgodności.
 
 ## Wersja 1.9.0
 
+Stan 2.6.0 (LibTorch 2.15.0): 1525 z 1540 ID ma ścieżkę Ruby (1499 natywnych, 26 adapterów), a ext-open.tsv ma 15 ID
+XPU. ext-reference.tsv ma 22 przypadki: 15 dawnych bez zmian i 7 nowych (store_list_keys, pre_mul_sum,
+complex_view_as_real, assert_root_rank, group_support, stable_device, stable_tensor). hardware-1.9.tsv opisuje budowy
+z LibTorch 2.15.0. 17 wierszy CUDA w upgrade/2.8.0-2.15.0/methods.tsv pochodzi z budowy --enable-cuda.
+Nagłówki ATen/cuda/MemPool.h i at::xpu::MemPool są poza skanowanym zestawem. Dalszy opis podaje liczby z wersji 1.9.0.
+
 [ext-implemented.tsv](ext-implemented.tsv) z tools/ext_api.py przypisuje ścieżkę Ruby 1254 z 1277 ID etapu 1.9 (od 2.0.0: z 1268)
 ze [scope.tsv](scope.tsv): 1227 wiązań natywnych (ext/rbtorch_ai/ext_misc.cpp, ext_c10d.cpp, ext_aoti.cpp,
 ext_cuda.cpp, ext_python.cpp, autograd_dynamo.hpp, custom.cpp, registration.cpp, stable.cpp) i 27 adapterów

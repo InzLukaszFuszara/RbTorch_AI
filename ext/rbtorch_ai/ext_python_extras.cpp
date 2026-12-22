@@ -1,75 +1,61 @@
 // Stage 1.9: CPython helpers declared in torch/csrc headers whose definitions libtorch_python
-// 2.8.0 does not export (hidden visibility). Bodies are copied from the v2.8.0 sources named
-// next to each definition; they only touch exported type objects (THPDtypeType etc.).
+// 2.15.0 does not export (hidden visibility). Bodies are copied from the v2.15.0 sources named
+// next to each definition; they only touch exported type objects (THPLayoutType etc.).
 // Built only in the --enable-python variant. See audit/ext-implemented.tsv (scope column).
 #ifdef RBTORCH_PYTHON
 #include <Python.h>
-#include <torch/csrc/Dtype.h>
 #include <torch/csrc/Exceptions.h>
 #include <torch/csrc/Generator.h>
 #include <torch/csrc/Layout.h>
 #include <torch/csrc/MemoryFormat.h>
+#include <torch/csrc/distributed/c10d/ProcessGroup.hpp>
 #include <torch/csrc/jit/frontend/tracer.h>
+#include <torch/csrc/jit/python/pybind_utils.h>
 #include <torch/csrc/utils.h>
 #include <torch/csrc/utils/python_numbers.h>
 #include <torch/csrc/utils/python_strings.h>
 #include <torch/csrc/utils/python_symnode.h>
+#include <torch/csrc/utils/refcount_contention.h>
 #include <torch/csrc/utils/tensor_numpy.h>
 #include <cstring>
 
-// torch/csrc/Dtype.cpp
-void THPDtype_init(PyObject* module) {
-    TORCH_INTERNAL_ASSERT(THPDtypeType.tp_dict == nullptr);
-    auto dict = THPObjectPtr(PyDict_New());
-    if (!dict) throw python_error();
-    auto torch = THPUtils_packString("torch");
-    if (!torch) throw python_error();
-    if (PyDict_SetItemString(dict, "__module__", torch) < 0) throw python_error();
-    THPDtypeType.tp_dict = dict.release();
-    if (PyType_Ready(&THPDtypeType) < 0) throw python_error();
-    Py_INCREF(&THPDtypeType);
-    if (PyModule_AddObject(module, "dtype", (PyObject*)&THPDtypeType) != 0) throw python_error();
-}
-
 // torch/csrc/Layout.cpp
 PyObject* THPLayout_New(at::Layout layout, const std::string& name) {
-    auto type = (PyTypeObject*)&THPLayoutType;
+    auto type = &THPLayoutType;
     auto self = THPObjectPtr{type->tp_alloc(type, 0)};
-    if (!self) throw python_error();
+    TORCH_CHECK_PYTHON(self);
     auto self_ = reinterpret_cast<THPLayout*>(self.get());
     self_->layout = layout;
     std::strncpy(self_->name, name.c_str(), LAYOUT_NAME_LEN);
     self_->name[LAYOUT_NAME_LEN] = '\0';
+    torch::utils::set_immortal_if_possible(self.get());
     return self.release();
 }
 void THPLayout_init(PyObject* module) {
-    if (PyType_Ready(&THPLayoutType) < 0) throw python_error();
-    Py_INCREF(&THPLayoutType);
-    if (PyModule_AddObject(module, "layout", (PyObject*)&THPLayoutType) != 0) throw python_error();
+    TORCH_CHECK_PYTHON(PyModule_AddType(module, &THPLayoutType) >= 0);
 }
 
 // torch/csrc/MemoryFormat.cpp
 PyObject* THPMemoryFormat_New(at::MemoryFormat memory_format, const std::string& name) {
-    auto type = (PyTypeObject*)&THPMemoryFormatType;
+    auto type = &THPMemoryFormatType;
     auto self = THPObjectPtr{type->tp_alloc(type, 0)};
-    if (!self) throw python_error();
+    TORCH_CHECK_PYTHON(self);
     auto self_ = reinterpret_cast<THPMemoryFormat*>(self.get());
     self_->memory_format = memory_format;
     std::strncpy(self_->name, name.c_str(), MEMORY_FORMAT_NAME_LEN);
     self_->name[MEMORY_FORMAT_NAME_LEN] = '\0';
+    torch::utils::set_immortal_if_possible(self.get());
     return self.release();
 }
 void THPMemoryFormat_init(PyObject* module) {
-    if (PyType_Ready(&THPMemoryFormatType) < 0) throw python_error();
-    Py_INCREF(&THPMemoryFormatType);
-    if (PyModule_AddObject(module, "memory_format", (PyObject*)&THPMemoryFormatType) != 0) throw python_error();
+    TORCH_CHECK_PYTHON(PyModule_AddType(module, &THPMemoryFormatType) >= 0);
 }
 
 // torch/csrc/Generator.cpp
 PyObject* THPGenerator_NewWithVar(PyTypeObject* type, at::Generator gen) {
     PyObject* obj = type->tp_alloc(type, 0);
     if (obj) {
-        auto g = (THPGenerator*)obj;
+        auto g = reinterpret_cast<THPGenerator*>(obj);
         new (&g->cdata) at::Generator(std::move(gen));
         TORCH_CHECK(g->cdata.defined(), "cannot call set_pyobj() on undefined generator");
         g->cdata.set_pyobj(obj);
@@ -89,6 +75,18 @@ bool THPUtils_checkIndex(PyObject* obj) {
         return false;
     }
     return true;
+}
+
+// torch/csrc/jit/python/pybind_utils.cpp, used by the inline tryToInferType
+std::optional<torch::jit::InferredType> torch::jit::detail::_tryToInferTypeImpl(py::handle input) {
+    if (py::isinstance<c10d::ProcessGroup>(input)) return InferredType(CapsuleType::get());
+    if (py::isinstance<c10d::ReduceOp>(input)) return InferredType(CapsuleType::get());
+    // compile-on-one-rank wraps ProcessGroup in FakeScriptObject.
+    if (py::hasattr(input, "real_obj")) {
+        py::object real = input.attr("real_obj");
+        if (py::isinstance<c10d::ProcessGroup>(real)) return InferredType(CapsuleType::get());
+    }
+    return std::nullopt;
 }
 
 // torch/csrc/Exceptions.cpp (key function of the vtable)

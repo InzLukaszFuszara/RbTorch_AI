@@ -41,10 +41,10 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.0 | Końcowy audyt wszystkich obszarów i konfiguracji | 2.0.0 — 18726/18740 ID ze ścieżką Ruby; 100% niepotwierdzone, [znane ograniczenia](#stan-wydania-200) |
 | 2.1 | Narzędzia aktualizacji LibTorch i pomiar 2.8.0 → 2.15.0 | ukończony: 783 dodane, 129 zmienione, 679 usunięte ID |
 | 2.2 | Kompilacja i ładowanie z LibTorch 2.15 CPU (C++20) | 2.2.0 — 0 błędów kompilacji, 0 symboli bez eksportu, 152 metody Ruby usunięte, testy CPU przechodzą |
-| 2.3 | Zakres publicznego API 2.15 | planowany |
-| 2.4 | c10 i ATen na 2.15 | planowany |
-| 2.5 | Autograd, torch::nn, trening i TorchScript na 2.15 | planowany |
-| 2.6 | Rozszerzenia, konfiguracje i wydanie na 2.15 | planowany |
+| 2.3 | Zakres publicznego API 2.15 | 2.3.0 — 18899 publicznych ID, 17886 z wiązaniem z 2.0.0 |
+| 2.4 | c10 i ATen na 2.15 | 2.4.0 — c10 3639/3639 i ATen 8668/8668 ID; 125 nowych lub zmienionych ID bez testu |
+| 2.5 | Autograd, torch::nn, trening i TorchScript na 2.15 | 2.5.0 — 467, 2528, 565 i 1492 ID, komplet; referencje C++ zgodne |
+| 2.6 | Rozszerzenia, konfiguracje i wydanie na 2.15 | 2.6.0 — 1525/1540 ID, razem 18884/18899; 15 ID XPU otwarte, GPU i Windows: brak sprzętu |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5274,16 +5274,29 @@ w 2.15 i `THPStream_init` czeka w tabelach otwartych, obok 14 ID XPU bez sprzęt
   Kopie w jit_extras.cpp porównane ze źródłami v2.15.0.
 - [x] Referencje C++ etapów 1.5–1.8 na 2.15.0: 54, 316, 57 i 28 dawnych przypadków bez zmian, 15 nowych
   (9 autograd, 6 TorchScript); test/autograd_additions_test.rb sprawdza wyniki zależne od procesu i czasu.
-- Liczniki `*_pyobject` węzła i `retrieve_unpack_hook` z hookiem Pythona wymagają interpretera: wariant
-  --enable-python sprawdzi etap 2.6.
+- Liczniki `*_pyobject` węzła sprawdzono w 2.6 z interpreterem: bez obiektu Pythona `try_incref_pyobject` zwraca
+  false, a pozostałe zgłaszają RuntimeError. Węzła utworzonego w Pythonie ani `retrieve_unpack_hook` z hookiem
+  Pythona nie sprawdzono.
 
-### 2.6 — Rozszerzenia, konfiguracje i wydanie
+### 2.6 — Rozszerzenia, konfiguracje i wydanie (wersja 2.6.0)
 
-- [ ] 1.9: 327 otwartych ID z 2.15 (313 dodanych, m.in. `torch::stable`, `at::accelerator::Graph`, hooki MTIA i XLA,
-  API alokatora CUDA; 13 zmienionych) i `THPStream_init`; 42 usunięte ID (uchwyty AOTI, 19 tylko CUDA); manifest tools/ext_api.py dla cpu, cuda i python.
-- [ ] Wariant --enable-cuda z kołem torch 2.15.0+cu132 (CUDA 13.2), --enable-python z tym samym kołem,
-  XPU według dostępności bibliotek. Testy urządzeń tylko na sprzęcie.
-- [ ] Końcowa tabela C++ → Ruby dla 2.15.0 (tools/final_table.py), CHANGELOG, wydanie.
+- [x] 1.9: 1525 z 1540 ID ma ścieżkę Ruby (1499 natywnych, 26 adapterów;
+  [manifest](audit/ext-implemented.tsv) z budów cpu, cuda i python). Doszły m.in. hooki i okna c10d, `Stable::Device`,
+  `Stable::Accelerator`, obserwator AOTInductor, API alokatora CUDA i `thp_stream_init`.
+  [ext-open.tsv](audit/ext-open.tsv) ma 15 ID XPU: 13 funkcji urządzenia i 2 konwersje na `sycl::queue`.
+- [x] Referencja C++ rozszerzeń na 2.15.0: 15 dawnych przypadków bez zmian, 7 nowych
+  ([ext-reference.tsv](audit/ext-reference.tsv)).
+- [x] Kopie nieeksportowanego kodu w ext_c10d_hooks.cpp i ext_python_extras.cpp odpowiadają v2.15.0
+  (tools/upstream_copies.tsv).
+- [x] Warianty --enable-cuda (koło 2.15.0+cu132, CUDA 13.2) i --enable-python budują się i ładują, a testy rozszerzeń
+  przechodzą bez GPU. XPU: tylko sprawdzenie składni źródeł z nagłówkami SYCL.
+- [x] Model AOTInductor skompilowany przez torch 2.15.0 uruchomiony z Ruby (próba ręczna): wynik, obserwator, wymiana stałych.
+- [x] Końcowa [tabela C++ → Ruby](audit/api-2.0.tsv): 18884 z 18899 publicznych ID.
+- [ ] Obliczenia na GPU NVIDIA, linkowanie i uruchomienie XPU, budowa na Windows x64: brak sprzętu i bibliotek
+  ([macierz wariantów](audit/hardware-1.9.tsv)).
+- [ ] `at::cuda::MemPool` (ATen/cuda/MemPool.h) ma klasę Ruby `Cuda::MemPool`, ale jego nagłówek, tak jak
+  `at::xpu::MemPool`, nie wchodzi do skanowanego zestawu, więc scope.tsv nie zawiera tych ID.
+- [ ] Publikacja gema i tag: po decyzji właściciela.
 
 ### Procedura kolejnej aktualizacji LibTorch
 

@@ -8,10 +8,13 @@
 //   -o /tmp/ext_reference && /tmp/ext_reference > audit/ext-reference.tsv
 #include <torch/csrc/distributed/c10d/HashStore.hpp>
 #include <torch/csrc/distributed/c10d/PrefixStore.hpp>
+#include <torch/csrc/distributed/c10d/ProcessGroup.hpp>
 #include <torch/csrc/distributed/c10d/Types.hpp>
 #include <torch/csrc/distributed/c10d/Utils.hpp>
 #include <torch/csrc/inductor/aoti_runtime/utils.h>
 #include <torch/csrc/inductor/aoti_torch/utils.h>
+#include <torch/csrc/stable/device.h>
+#include <torch/csrc/stable/tensor.h>
 #include <torch/csrc/utils/schema_info.h>
 #include <torch/csrc/utils/variadic.h>
 #include <torch/enum.h>
@@ -225,5 +228,48 @@ int main() {
             torch::aot_inductor::new_tensor_handle(torch::arange(6, torch::kFloat32).reshape({2, 3})));
         std::vector<int64_t> sizes(h.sizes(), h.sizes() + 2), strides(h.strides(), h.strides() + 2);
         return list({show(sizes), show(strides)});
+    });
+    // Declarations added in LibTorch 2.15 (stage 2.6).
+    emit("store_list_keys", [] {
+        c10d::HashStore store;
+        store.set("b", std::vector<uint8_t>{'1'});
+        store.set("a", std::vector<uint8_t>{'2'});
+        auto keys = store.listKeys();
+        std::sort(keys.begin(), keys.end());
+        return show(keys);
+    });
+    emit("pre_mul_sum", [] {
+        auto op = c10d::makePreMulSum(0.5);
+        auto& s = static_cast<c10d::PreMulSumSupplement&>(*op.supplement_);
+        return list({show(static_cast<int64_t>(op.op_)), show(s.double_factor)});
+    });
+    emit("complex_view_as_real", [] {
+        std::vector<std::string> out;
+        for (int i = 0; i < static_cast<int>(c10d::ReduceOp::PREMUL_SUM); ++i)
+            out.push_back(show(c10d::isComplexViewAsRealAllowed(c10d::ReduceOp(static_cast<c10d::ReduceOp::RedOpType>(i)))));
+        return list(out);
+    });
+    emit("assert_root_rank", [] {
+        c10d::assertRootRank([](const std::string& m) { TORCH_CHECK(false, m); }, 2, 2);
+        return nil();
+    });
+    emit("group_support", [] {
+        auto group = c10::make_intrusive<c10d::ProcessGroup>(0, 1);
+        return list({show(group->supportsWindow()), show(group->supportsReconfigure())});
+    });
+    emit("stable_device", [] {
+        torch::stable::Device d("cuda:1"), cpu(c10::DeviceType::CPU);
+        std::vector<std::string> out{show(static_cast<int64_t>(d.index())), show(d.is_cuda()), show(cpu.has_index()),
+                                     show(static_cast<int64_t>(cpu.index())), show(d == cpu)};
+        d.set_index(3);
+        out.push_back(show(static_cast<int64_t>(d.index())));
+        return list(out);
+    });
+    emit("stable_tensor", [] {
+        torch::stable::Tensor t(torch::aot_inductor::new_tensor_handle(torch::arange(6, torch::kFloat32).reshape({2, 3}).select(1, 1)));
+        auto sizes = t.sizes(), strides = t.strides();
+        return list({show(std::vector<int64_t>(sizes.begin(), sizes.end())), show(std::vector<int64_t>(strides.begin(), strides.end())),
+                     show(static_cast<int64_t>(t.storage_offset())),
+                     show(static_cast<int64_t>(t.element_size()))});
     });
 }

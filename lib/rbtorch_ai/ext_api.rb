@@ -58,7 +58,7 @@ module RbTorchAI
   #
   #   torch::get_cpp_stacktraces_enabled: bool ()
   #
-  # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+  # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
   ##
   # :singleton-method: get_custom_class
@@ -72,7 +72,7 @@ module RbTorchAI
   #
   #   torch::get_symbolize_mode: torch::unwind::Mode ()
   #
-  # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+  # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
   ##
   # :singleton-method: init
@@ -142,15 +142,36 @@ module RbTorchAI
   # native: C++ call; CPU build
 
   ##
+  # :singleton-method: set_printoption_sci_mode
+  #
+  #   torch::set_printoption_sci_mode: void (bool)
+  #
+  # native: C++ call; CPU build
+
+  ##
   # :singleton-method: unpack
   #
   #   torch::unpack: ReturnType (Function, Accessor)
-  #   torch::unpack: ReturnType (Function, Accessor, Indices<Is...>)
+  #   torch::unpack: ReturnType (Function, Accessor, std::index_sequence<Is...>)
   #
   # adapter: Ruby: calls function with accessor.call(i) for 0...n or the given indices (lib/rbtorch_ai/extensions.rb; template); CPU build
 
   # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
   module AotInductor
+    ##
+    # :singleton-method: allocate_scratch_tensor
+    #
+    #   torch::aot_inductor::allocate_scratch_tensor: DevicePtr (int64_t, int32_t, int32_t, int32_t, RAIIAtenTensorHandle &)
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+    ##
+    # :singleton-method: assert_alignment
+    #
+    #   torch::aot_inductor::assert_alignment: void (AtenTensorHandle, size_t, const char *)
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
     ##
     # :singleton-method: assert_inf_and_nan
     #
@@ -159,11 +180,40 @@ module RbTorchAI
     # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
+    # :singleton-method: assert_size_stride
+    #
+    #   torch::aot_inductor::assert_size_stride: void (AtenTensorHandle, std::initializer_list<int64_t>, std::initializer_list<int64_t>, const char *)
+    #   torch::aot_inductor::assert_size_stride: void (AtenTensorHandle, std::initializer_list<int64_t>, std::initializer_list<int64_t>, const char *, int32_t, const char *)
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+    ##
+    # :singleton-method: convert_to_c10_list
+    #
+    #   torch::aot_inductor::convert_to_c10_List: c10::List<T> (const T *, const int64_t)
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+    ##
+    # :singleton-method: delete_c10_value_object
+    #
+    #   torch::aot_inductor::delete_c10_value_object: void (void *)
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+    ##
+    # :singleton-method: delete_record_function_object
+    #
+    #   torch::aot_inductor::delete_record_function_object: void (void *)
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+    ##
     # :singleton-method: delete_tensor_object
     #
     #   torch::aot_inductor::delete_tensor_object: void (void *)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
     # :singleton-method: generator_handle_to_generator_pointer
@@ -185,7 +235,14 @@ module RbTorchAI
     #   torch::aot_inductor::get_data_ptr_wrapper: void *(AtenTensorHandle)
     #   torch::aot_inductor::get_data_ptr_wrapper: void *(const ConstantHandle &)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+    ##
+    # :singleton-method: get_last_error
+    #
+    #   torch::aot_inductor::get_last_error: const char *()
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
     # :singleton-method: is_tensor_type
@@ -206,7 +263,7 @@ module RbTorchAI
     #
     #   torch::aot_inductor::noop_deleter: void (void *)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
     # :singleton-method: pointer_to_list
@@ -241,7 +298,7 @@ module RbTorchAI
     ##
     # :singleton-method: pointer_to_optional_list
     #
-    #   torch::aot_inductor::pointer_to_optional_list: std::optional<c10::ArrayRef<T>> (U **, int64_t)
+    #   torch::aot_inductor::pointer_to_optional_list: auto (U **, int64_t)
     #
     # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
@@ -250,7 +307,7 @@ module RbTorchAI
     #
     #   torch::aot_inductor::reinterpret_tensor_wrapper: AtenTensorHandle (AtenTensorHandle, int64_t, const int64_t *, const int64_t *, int64_t)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
     # :singleton-method: resolve_tensor_dispatch_flags
@@ -269,18 +326,25 @@ module RbTorchAI
     # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
+    # :singleton-method: set_last_error
+    #
+    #   torch::aot_inductor::set_last_error: void (const char *)
+    #
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+    ##
     # :singleton-method: steal_from_raw_handles_to_raii_handles
     #
     #   torch::aot_inductor::steal_from_raw_handles_to_raii_handles: std::vector<RAIIAtenTensorHandle> (AtenTensorHandle *, size_t)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
     # :singleton-method: temporary_reference
     #
     #   torch::aot_inductor::temporary_reference: T &(T &&)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
     # :singleton-method: tensor_handle_to_tensor_pointer
@@ -302,7 +366,7 @@ module RbTorchAI
     #   torch::aot_inductor::unwrap_raii_handle_if_needed: AtenTensorHandle (const RAIIAtenTensorHandle &)
     #   torch::aot_inductor::unwrap_raii_handle_if_needed: const ConstantHandle &(const ConstantHandle &)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
     ##
     # :singleton-method: wrap_with_raii_handle_if_needed
@@ -310,7 +374,26 @@ module RbTorchAI
     #   torch::aot_inductor::wrap_with_raii_handle_if_needed: AtenTensorHandle (const ConstantHandle &)
     #   torch::aot_inductor::wrap_with_raii_handle_if_needed: RAIIAtenTensorHandle (AtenTensorHandle)
     #
-    # native: C++ call; CPU build
+    # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+  end
+
+  module AotInductor
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class BorrowedOptionalArrayRef
+      ##
+      # :method: to_optional
+      #
+      #   torch::aot_inductor::BorrowedOptionalArrayRef::operator optional<ArrayRef<type-parameter-0-0>>: std::optional<c10::ArrayRef<T>> () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: to_optional_array_ref
+      #
+      #   torch::aot_inductor::BorrowedOptionalArrayRef::operator OptionalArrayRef<type-parameter-0-0>: c10::OptionalArrayRef<T> () const noexcept
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+    end
   end
 
   module AotInductor
@@ -322,7 +405,7 @@ module RbTorchAI
       #   torch::aot_inductor::ConstantHandle::ConstantHandle: void ()
       #   torch::aot_inductor::ConstantHandle::ConstantHandle: void (AtenTensorHandle)
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
     end
   end
 
@@ -334,42 +417,61 @@ module RbTorchAI
       #
       #   torch::aot_inductor::ConstantHandle::data_ptr: void *() const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: get
       #
       #   torch::aot_inductor::ConstantHandle::get: AtenTensorHandle () const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: sizes
       #
       #   torch::aot_inductor::ConstantHandle::sizes: int64_t *() const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: strides
       #
       #   torch::aot_inductor::ConstantHandle::strides: int64_t *() const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: tensor
       #
       #   torch::aot_inductor::ConstantHandle::tensor: AtenTensorHandle () const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: to_handle
       #
       #   torch::aot_inductor::ConstantHandle::operator AtenTensorOpaque *: AtenTensorHandle () const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+    end
+  end
+
+  module AotInductor
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class OwnedOptionalArrayRef
+      ##
+      # :method: to_optional
+      #
+      #   torch::aot_inductor::OwnedOptionalArrayRef::operator optional<ArrayRef<type-parameter-0-0>>: std::optional<c10::ArrayRef<T>> () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: to_optional_array_ref
+      #
+      #   torch::aot_inductor::OwnedOptionalArrayRef::operator OptionalArrayRef<type-parameter-0-0>: c10::OptionalArrayRef<T> () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
     end
   end
 
@@ -396,9 +498,79 @@ module RbTorchAI
       # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
+      # :method: get_custom_objs
+      #
+      #   torch::aot_inductor::ProxyExecutor::get_custom_objs: std::unordered_map<std::string, c10::IValue> () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
       # :method: invoke
       #
       #   torch::aot_inductor::ProxyExecutor::call_function: void (int, int, int64_t *, int, AtenTensorHandle *)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+    end
+  end
+
+  module AotInductor
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+    class RAIIAtenRecordFunctionHandle
+      ##
+      # :singleton-method: new
+      #
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle: void ()
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle: void (AtenRecordFunctionHandle)
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle: void (RAIIAtenRecordFunctionHandle &&)
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle: void (const char *, IValueMapHandle)
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle: void (const char *, IValueMapHandle, std::vector<C10IValueHandle>)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+    end
+  end
+
+  module AotInductor
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class RAIIAtenRecordFunctionHandle
+      ##
+      # :method: assign
+      #
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::operator=: RAIIAtenRecordFunctionHandle &(RAIIAtenRecordFunctionHandle &&)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: close
+      #
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::~RAIIAtenRecordFunctionHandle: void ()
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: get
+      #
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::get: AtenRecordFunctionHandle () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: release
+      #
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::release: AtenRecordFunctionHandle ()
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: reset
+      #
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::reset: void ()
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: to_handle
+      #
+      #   torch::aot_inductor::RAIIAtenRecordFunctionHandle::operator AtenRecordFunctionOpaque *: AtenRecordFunctionHandle () const
       #
       # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
     end
@@ -414,7 +586,7 @@ module RbTorchAI
       #   torch::aot_inductor::RAIIAtenTensorHandle::RAIIAtenTensorHandle: void (AtenTensorHandle)
       #   torch::aot_inductor::RAIIAtenTensorHandle::RAIIAtenTensorHandle: void (RAIIAtenTensorHandle &&)
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
     end
   end
 
@@ -426,84 +598,145 @@ module RbTorchAI
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::operator=: RAIIAtenTensorHandle &(RAIIAtenTensorHandle &&)
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: close
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::~RAIIAtenTensorHandle: void ()
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: data_ptr
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::data_ptr: void *() const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: get
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::get: AtenTensorHandle () const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: release
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::release: AtenTensorHandle ()
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: reset
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::reset: void ()
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: size
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::size: int64_t (int64_t)
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: sizes
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::sizes: int64_t *() const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: storage_offset
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::storage_offset: int64_t ()
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: stride
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::stride: int64_t (int64_t)
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: strides
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::strides: int64_t *() const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
       # :method: to_handle
       #
       #   torch::aot_inductor::RAIIAtenTensorHandle::operator AtenTensorOpaque *: AtenTensorHandle () const
       #
-      # native: C++ call; CPU build
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+    end
+  end
+
+  module AotInductor
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+    class RAIIC10IValueHandle
+      ##
+      # :singleton-method: new
+      #
+      #   torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle: void ()
+      #   torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle: void (C10IValueHandle)
+      #   torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle: void (RAIIC10IValueHandle &&)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+    end
+  end
+
+  module AotInductor
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class RAIIC10IValueHandle
+      ##
+      # :method: assign
+      #
+      #   torch::aot_inductor::RAIIC10IValueHandle::operator=: RAIIC10IValueHandle &(RAIIC10IValueHandle &&)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: close
+      #
+      #   torch::aot_inductor::RAIIC10IValueHandle::~RAIIC10IValueHandle: void ()
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: get
+      #
+      #   torch::aot_inductor::RAIIC10IValueHandle::get: C10IValueHandle () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: release
+      #
+      #   torch::aot_inductor::RAIIC10IValueHandle::release: C10IValueHandle ()
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: reset
+      #
+      #   torch::aot_inductor::RAIIC10IValueHandle::reset: void ()
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: to_handle
+      #
+      #   torch::aot_inductor::RAIIC10IValueHandle::operator C10IValueOpaque *: C10IValueHandle () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
     end
   end
 
@@ -534,13 +767,38 @@ module RbTorchAI
     # native: C++ call; CPU build
   end
 
+  # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+  module C10
+    ##
+    # :singleton-method: irange
+    #
+    #   torch::headeronly::irange: integer_range<Integer, true> (Integer)
+    #   torch::headeronly::irange: integer_range<Integer2> (Integer1, Integer2)
+    #
+    # native: C++ call; CPU build
+
+    ##
+    # :singleton-method: load_bytes
+    #
+    #   torch::headeronly::load: T (const void *)
+    #
+    # native: C++ call; CPU build
+
+    ##
+    # :singleton-method: load_word
+    #
+    #   torch::headeronly::load: scalar_t (const scalar_t *)
+    #
+    # native: C++ call; CPU build
+  end
+
   module C10
     # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
     module Cuda
       ##
       # :singleton-method: c10_cuda_check_implementation
       #
-      #   c10::cuda::c10_cuda_check_implementation: void (const int32_t, const char *, const char *, const int, const bool)
+      #   c10::cuda::c10_cuda_check_implementation: void (const int32_t, const char *, const char *, const uint32_t, const bool, CUDAErrorLogCapture *)
       #
       # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -548,6 +806,27 @@ module RbTorchAI
       # :singleton-method: c10_retrieve_device_side_assertion_info
       #
       #   c10::cuda::c10_retrieve_device_side_assertion_info: std::string ()
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
+      # :singleton-method: capture_id_may_init_ctx
+      #
+      #   c10::cuda::captureIdMayInitCtx: std::optional<CaptureId_t> (cudaStream_t)
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
+      # :singleton-method: capture_info_may_init_ctx
+      #
+      #   c10::cuda::captureInfoMayInitCtx: CaptureInfo (cudaStream_t)
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
+      # :singleton-method: capture_status_may_init_ctx
+      #
+      #   c10::cuda::captureStatusMayInitCtx: CaptureStatus (cudaStream_t)
       #
       # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -562,6 +841,13 @@ module RbTorchAI
       # :singleton-method: current_device
       #
       #   c10::cuda::current_device: DeviceIndex ()
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
+      # :singleton-method: current_stream_capture_id_may_init_ctx
+      #
+      #   c10::cuda::currentStreamCaptureIdMayInitCtx: std::optional<CaptureId_t> ()
       #
       # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -601,9 +887,23 @@ module RbTorchAI
       # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
       ##
+      # :singleton-method: get_cuda_async_error_suffix
+      #
+      #   c10::cuda::get_cuda_async_error_suffix: const char *(cudaError_t) noexcept
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
       # :singleton-method: get_cuda_check_suffix
       #
       #   c10::cuda::get_cuda_check_suffix: const char *() noexcept
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
+      # :singleton-method: get_cuda_error_help
+      #
+      #   c10::cuda::get_cuda_error_help: std::string (cudaError_t) noexcept
       #
       # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -672,6 +972,13 @@ module RbTorchAI
       # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
       ##
+      # :singleton-method: is_stream_capturing_may_init_ctx
+      #
+      #   c10::cuda::isStreamCapturingMayInitCtx: bool (cudaStream_t)
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
       # :singleton-method: maybe_exchange_device
       #
       #   c10::cuda::MaybeExchangeDevice: DeviceIndex (DeviceIndex)
@@ -689,6 +996,13 @@ module RbTorchAI
       # :singleton-method: memcpy_and_sync
       #
       #   c10::cuda::memcpy_and_sync: void (void *, const void *, int64_t, cudaMemcpyKind, cudaStream_t)
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
+      # :singleton-method: retain_graph_user_object
+      #
+      #   c10::cuda::retainGraphUserObject: void (cudaGraph_t, std::unique_ptr<T>, cudaHostFn_t)
       #
       # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -748,6 +1062,13 @@ module RbTorchAI
       # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
       module CUDACachingAllocator
         ##
+        # :singleton-method: allocate_with_address
+        #
+        #   c10::cuda::CUDACachingAllocator::allocateWithAddress: DataPtr (size_t, void *)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
         # :singleton-method: allocator_name
         #
         #   c10::cuda::CUDACachingAllocator::name: std::string ()
@@ -755,9 +1076,23 @@ module RbTorchAI
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
         ##
+        # :singleton-method: annotate_memory
+        #
+        #   c10::cuda::CUDACachingAllocator::annotateMemory: void (const void *, const std::string &)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
         # :singleton-method: attach_allocator_trace_tracker
         #
         #   c10::cuda::CUDACachingAllocator::attachAllocatorTraceTracker: void (AllocatorTraceTracker)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: attach_oom_rejection_observer
+        #
+        #   c10::cuda::CUDACachingAllocator::attachOomRejectionObserver: void (OomRejectionObserver)
         #
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -792,7 +1127,7 @@ module RbTorchAI
         ##
         # :singleton-method: create_or_incref_pool
         #
-        #   c10::cuda::CUDACachingAllocator::createOrIncrefPool: void (c10::DeviceIndex, MempoolId_t, CUDAAllocator *)
+        #   c10::cuda::CUDACachingAllocator::createOrIncrefPool: void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)
         #
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -846,9 +1181,44 @@ module RbTorchAI
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
         ##
+        # :singleton-method: get_context_for_pointer
+        #
+        #   c10::cuda::CUDACachingAllocator::getContextForPointer: std::shared_ptr<GatheredContext> (const void *)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
         # :singleton-method: get_device_stats
         #
         #   c10::cuda::CUDACachingAllocator::getDeviceStats: c10::CachingDeviceAllocator::DeviceStats (c10::DeviceIndex)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: get_expandable_segment_reserve_class_for_stream
+        #
+        #   c10::cuda::CUDACachingAllocator::getExpandableSegmentReserveClassForStream: std::string (cudaStream_t)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: get_expandable_segment_sizes
+        #
+        #   c10::cuda::CUDACachingAllocator::getExpandableSegmentSizes: std::vector<StreamSegmentSize> (c10::DeviceIndex)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: get_expandable_segments_count
+        #
+        #   c10::cuda::CUDACachingAllocator::getExpandableSegmentsCount: size_t ()
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: get_expandable_segments_reserved_bytes
+        #
+        #   c10::cuda::CUDACachingAllocator::getExpandableSegmentsReservedBytes: size_t ()
         #
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -874,6 +1244,13 @@ module RbTorchAI
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
         ##
+        # :singleton-method: get_user_metadata
+        #
+        #   c10::cuda::CUDACachingAllocator::getUserMetadata: std::string ()
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
         # :singleton-method: init
         #
         #   c10::cuda::CUDACachingAllocator::init: void (int)
@@ -891,6 +1268,20 @@ module RbTorchAI
         # :singleton-method: is_history_enabled
         #
         #   c10::cuda::CUDACachingAllocator::isHistoryEnabled: bool ()
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: mark_capture_begin
+        #
+        #   c10::cuda::CUDACachingAllocator::markCaptureBegin: void (c10::DeviceIndex)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: mark_capture_end
+        #
+        #   c10::cuda::CUDACachingAllocator::markCaptureEnd: void (c10::DeviceIndex)
         #
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -946,7 +1337,7 @@ module RbTorchAI
         ##
         # :singleton-method: record_history
         #
-        #   c10::cuda::CUDACachingAllocator::recordHistory: void (bool, CreateContextFn, size_t, RecordContext, bool)
+        #   c10::cuda::CUDACachingAllocator::recordHistory: void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)
         #
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -986,6 +1377,20 @@ module RbTorchAI
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
         ##
+        # :singleton-method: set_default_expandable_segment_reserve_fraction_for_class
+        #
+        #   c10::cuda::CUDACachingAllocator::setDefaultExpandableSegmentReserveFractionForClass: void (const std::string &, double)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: set_expandable_segment_reserve_class_for_stream
+        #
+        #   c10::cuda::CUDACachingAllocator::setExpandableSegmentReserveClassForStream: void (cudaStream_t, const std::string &)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
         # :singleton-method: set_memory_fraction
         #
         #   c10::cuda::CUDACachingAllocator::setMemoryFraction: void (double, c10::DeviceIndex)
@@ -993,9 +1398,23 @@ module RbTorchAI
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
         ##
+        # :singleton-method: set_no_split
+        #
+        #   c10::cuda::CUDACachingAllocator::setNoSplit: void (c10::DeviceIndex, MempoolId_t)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
         # :singleton-method: set_use_on_oom
         #
-        #   c10::cuda::CUDACachingAllocator::setUseOnOOM: void (c10::DeviceIndex, MempoolId_t)
+        #   c10::cuda::CUDACachingAllocator::setUseOnOOM: void (c10::DeviceIndex, MempoolId_t, bool)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: set_user_metadata
+        #
+        #   c10::cuda::CUDACachingAllocator::setUserMetadata: void (const std::string &)
         #
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1009,7 +1428,14 @@ module RbTorchAI
         ##
         # :singleton-method: snapshot
         #
-        #   c10::cuda::CUDACachingAllocator::snapshot: SnapshotInfo (MempoolId_t)
+        #   c10::cuda::CUDACachingAllocator::snapshot: SnapshotInfo (MempoolId_t, bool)
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
+        # :singleton-method: supports_user_metadata
+        #
+        #   c10::cuda::CUDACachingAllocator::supportsUserMetadata: bool ()
         #
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
       end
@@ -1035,44 +1461,33 @@ module RbTorchAI
   module C10
     module Cuda
       module CUDACachingAllocator
-        # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
-        class AnnotationEntry
-          ##
-          # :singleton-method: new
-          #
-          #   c10::cuda::CUDACachingAllocator::AnnotationEntry::AnnotationEntry: void (c10::DeviceIndex, approx_time_t)
-          #
-          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-        end
-      end
-    end
-  end
-
-  module C10
-    module Cuda
-      module CUDACachingAllocator
-        # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
-        class AnnotationEntry
-          ##
-          # :method: record_user_metadata
-          #
-          #   c10::cuda::CUDACachingAllocator::AnnotationEntry::recordUserMetadata: void (const std::string &, std::string)
-          #
-          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-        end
-      end
-    end
-  end
-
-  module C10
-    module Cuda
-      module CUDACachingAllocator
         # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
         class CUDAAllocator
+          ##
+          # :method: allocate_with_address
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::allocateWithAddress: DataPtr (size_t, void *)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :method: annotate_memory
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::annotateMemory: void (const void *, const std::string &)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
           ##
           # :method: attach_allocator_trace_tracker
           #
           #   c10::cuda::CUDACachingAllocator::CUDAAllocator::attachAllocatorTraceTracker: void (AllocatorTraceTracker)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :method: attach_oom_rejection_observer
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::attachOomRejectionObserver: void (OomRejectionObserver)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1107,14 +1522,7 @@ module RbTorchAI
           ##
           # :method: create_or_incref_pool
           #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::createOrIncrefPool: void (c10::DeviceIndex, MempoolId_t, CUDAAllocator *)
-          #
-          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-          ##
-          # :method: empty_cache
-          #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::emptyCache: void (MempoolId_t)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::createOrIncrefPool: void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1154,9 +1562,16 @@ module RbTorchAI
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
           ##
-          # :method: get_device_stats
+          # :method: get_context_for_pointer
           #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::getDeviceStats: c10::CachingDeviceAllocator::DeviceStats (c10::DeviceIndex)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::getContextForPointer: std::shared_ptr<GatheredContext> (const void *)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :method: get_expandable_segment_sizes
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::getExpandableSegmentSizes: std::vector<StreamSegmentSize> (c10::DeviceIndex)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1175,6 +1590,13 @@ module RbTorchAI
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
           ##
+          # :method: get_memory_info
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::getMemoryInfo: std::pair<size_t, size_t> (c10::DeviceIndex)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
           # :method: get_pool_use_count
           #
           #   c10::cuda::CUDACachingAllocator::CUDAAllocator::getPoolUseCount: int (c10::DeviceIndex, MempoolId_t)
@@ -1182,16 +1604,16 @@ module RbTorchAI
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
           ##
-          # :method: init
+          # :method: get_user_metadata
           #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::init: void (int)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::getUserMetadata: std::string ()
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
           ##
-          # :method: initialized
+          # :method: init
           #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::initialized: bool ()
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::init: void (int)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1206,6 +1628,20 @@ module RbTorchAI
           # :method: is_history_enabled
           #
           #   c10::cuda::CUDACachingAllocator::CUDAAllocator::isHistoryEnabled: bool ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :method: mark_capture_begin
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::markCaptureBegin: void (c10::DeviceIndex)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :method: mark_capture_end
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::markCaptureEnd: void (c10::DeviceIndex)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1268,7 +1704,7 @@ module RbTorchAI
           ##
           # :method: record_history
           #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::recordHistory: void (bool, CreateContextFn, size_t, RecordContext, bool)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::recordHistory: void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1276,6 +1712,7 @@ module RbTorchAI
           # :method: record_stream
           #
           #   c10::cuda::CUDACachingAllocator::CUDAAllocator::recordStream: void (const DataPtr &, CUDAStream)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::recordStream: void (const DataPtr &, c10::Stream)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1283,20 +1720,6 @@ module RbTorchAI
           # :method: release_pool
           #
           #   c10::cuda::CUDACachingAllocator::CUDAAllocator::releasePool: void (c10::DeviceIndex, MempoolId_t)
-          #
-          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-          ##
-          # :method: reset_accumulated_stats
-          #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::resetAccumulatedStats: void (c10::DeviceIndex)
-          #
-          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-          ##
-          # :method: reset_peak_stats
-          #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::resetPeakStats: void (c10::DeviceIndex)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1315,9 +1738,23 @@ module RbTorchAI
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
           ##
+          # :method: set_no_split
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::setNoSplit: void (c10::DeviceIndex, MempoolId_t)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
           # :method: set_use_on_oom
           #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::setUseOnOOM: void (c10::DeviceIndex, MempoolId_t)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::setUseOnOOM: void (c10::DeviceIndex, MempoolId_t, bool)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :method: set_user_metadata
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::setUserMetadata: void (const std::string &)
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -1331,7 +1768,14 @@ module RbTorchAI
           ##
           # :method: snapshot
           #
-          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::snapshot: SnapshotInfo (MempoolId_t)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::snapshot: SnapshotInfo (MempoolId_t, bool)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :method: supports_user_metadata
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocator::supportsUserMetadata: bool ()
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
         end
@@ -1343,14 +1787,245 @@ module RbTorchAI
     module Cuda
       module CUDACachingAllocator
         # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
-        class TraceEntry
+        class CUDAAllocatorConfig
           ##
-          # :singleton-method: new
+          # :singleton-method: clamp_reserve_bytes
           #
-          #   c10::cuda::CUDACachingAllocator::TraceEntry::TraceEntry: void (Action, c10::DeviceIndex, size_t, size_t, cudaStream_t, MempoolId_t, approx_time_t, std::shared_ptr<GatheredContext>, std::string)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::clamp_reserve_bytes: size_t (const ExpandableSegmentReserveDecision &, size_t)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: expandable_segments
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments: bool ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: expandable_segments_handle_type
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments_handle_type: Expandable_Segments_Handle_Type ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: expandable_segments_reserve_decision
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments_reserve_decision: ExpandableSegmentReserveDecision (const std::string &, size_t)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: garbage_collection_threshold
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::garbage_collection_threshold: double ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: get_keys
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::getKeys: const std::unordered_set<std::string> &()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: graph_capture_record_stream_reuse
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::graph_capture_record_stream_reuse: bool ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: instance
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::instance: CUDAAllocatorConfig &()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: last_allocator_settings
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::last_allocator_settings: std::string ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: max_non_split_rounding_size
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::max_non_split_rounding_size: size_t ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: max_split_size
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::max_split_size: size_t ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: per_process_memory_fraction
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::per_process_memory_fraction: double ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: pinned_free_catch_all
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_free_catch_all: bool ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: pinned_max_register_threads
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_max_register_threads: size_t ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: pinned_num_register_threads
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_num_register_threads: size_t ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: pinned_reserve_segment_size_mb
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_reserve_segment_size_mb: size_t ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: pinned_use_background_threads
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_use_background_threads: bool ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: pinned_use_cuda_host_register
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_use_cuda_host_register: bool ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: release_lock_on_cudamalloc
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::release_lock_on_cudamalloc: bool ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: roundup_power2_divisions
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::roundup_power2_divisions: size_t (size_t)
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::roundup_power2_divisions: std::vector<size_t> ()
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: set_default_reserve_for_class
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::set_default_reserve_for_class: void (const std::string &, ExpandableSegmentReserveSpec)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: set_expandable_segments_handle_type
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::set_expandable_segments_handle_type: void (Expandable_Segments_Handle_Type)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+          ##
+          # :singleton-method: throw_on_cudamalloc_oom
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::throw_on_cudamalloc_oom: bool ()
           #
           # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
         end
+      end
+    end
+  end
+
+  module C10
+    module Cuda
+      module CUDACachingAllocator
+        # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+        class CUDAAllocatorConfig
+          ##
+          # :method: parse_args
+          #
+          #   c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::parseArgs: void (const std::string &)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+        end
+      end
+    end
+  end
+
+  module C10
+    module Cuda
+      module CUDACachingAllocator
+        # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+        class ExpandableSegmentReserveSpec
+          ##
+          # :method: resolve_bytes
+          #
+          #   c10::cuda::CUDACachingAllocator::ExpandableSegmentReserveSpec::resolveBytes: size_t (size_t) const
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+        end
+      end
+    end
+  end
+
+  module C10
+    module Cuda
+      module CUDACachingAllocator
+        # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+        class StreamSegmentSize
+          ##
+          # :singleton-method: new
+          #
+          #   c10::cuda::CUDACachingAllocator::StreamSegmentSize::StreamSegmentSize: void (cudaStream_t, bool, size_t)
+          #
+          # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+        end
+      end
+    end
+  end
+
+  module C10
+    module Cuda
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+      class CUDAErrorLogCapture
+        ##
+        # :singleton-method: new
+        #
+        #   c10::cuda::CUDAErrorLogCapture::CUDAErrorLogCapture: void () noexcept
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+      end
+    end
+  end
+
+  module C10
+    module Cuda
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+      class CUDAErrorLogCapture
+        ##
+        # :method: get_error_log_suffix
+        #
+        #   c10::cuda::CUDAErrorLogCapture::get_error_log_suffix: std::string () noexcept
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
       end
     end
   end
@@ -1579,6 +2254,13 @@ module RbTorchAI
         # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
         ##
+        # :method: is_capturing
+        #
+        #   c10::cuda::CUDAStream::is_capturing: bool () const
+        #
+        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+        ##
         # :method: pack3
         #
         #   c10::cuda::CUDAStream::pack3: struct c10::StreamData3 () const
@@ -1738,84 +2420,6 @@ module RbTorchAI
   module C10
     module Cuda
       # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
-      class MemPool
-        ##
-        # :singleton-method: graph_pool_handle
-        #
-        #   c10::cuda::MemPool::graph_pool_handle: MempoolId_t (bool)
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-        ##
-        # :singleton-method: new
-        #
-        #   c10::cuda::MemPool::MemPool: void (CUDACachingAllocator::CUDAAllocator *, bool, bool, bool)
-        #   c10::cuda::MemPool::MemPool: void (MemPool &&)
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-      end
-    end
-  end
-
-  module C10
-    module Cuda
-      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
-      class MemPool
-        ##
-        # :method: allocator
-        #
-        #   c10::cuda::MemPool::allocator: CUDACachingAllocator::CUDAAllocator *()
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-        ##
-        # :method: assign
-        #
-        #   c10::cuda::MemPool::operator=: MemPool &(MemPool &&)
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-        ##
-        # :method: close
-        #
-        #   c10::cuda::MemPool::~MemPool: void ()
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-        ##
-        # :method: device
-        #
-        #   c10::cuda::MemPool::device: c10::DeviceIndex ()
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-        ##
-        # :method: id
-        #
-        #   c10::cuda::MemPool::id: MempoolId_t ()
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-        ##
-        # :method: is_symmetric
-        #
-        #   c10::cuda::MemPool::is_symmetric: bool ()
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-
-        ##
-        # :method: use_count
-        #
-        #   c10::cuda::MemPool::use_count: int ()
-        #
-        # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
-      end
-    end
-  end
-
-  module C10
-    module Cuda
-      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
       class OptionalCUDAGuard
         ##
         # :singleton-method: new
@@ -1966,6 +2570,37 @@ module RbTorchAI
 
   module C10
     # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+    class IntegerRange
+      ##
+      # :singleton-method: new
+      #
+      #   torch::headeronly::integer_range::integer_range<I, one_sided, >: void (I, I)
+      #
+      # native: C++ call; CPU build
+    end
+  end
+
+  module C10
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class IntegerRange
+      ##
+      # :method: begin
+      #
+      #   torch::headeronly::integer_range::begin: iterator () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: end
+      #
+      #   torch::headeronly::integer_range::end: iterator () const
+      #
+      # native: C++ call; CPU build
+    end
+  end
+
+  module C10
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
     module Xpu
       ##
       # :singleton-method: get_current_xpustream
@@ -2074,6 +2709,13 @@ module RbTorchAI
         # native: generic c10::Stream member (accelerators.cpp); XPU device calls: brak sprzętu
 
         ##
+        # :method: is_capturing
+        #
+        #   c10::xpu::XPUStream::is_capturing: bool () const
+        #
+        # native: generic c10::Stream member (accelerators.cpp); XPU device calls: brak sprzętu
+
+        ##
         # :method: pack3
         #
         #   c10::xpu::XPUStream::pack3: struct c10::StreamData3 () const
@@ -2142,6 +2784,20 @@ module RbTorchAI
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
     ##
+    # :singleton-method: assert_all_to_all_tensor_list_sizes
+    #
+    #   c10d::assertAllToAllTensorListSizes: void (const std::function<void (const std::string &)> &, size_t, size_t, int64_t)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_allgather_coalesced_output_tensor_lists
+    #
+    #   c10d::assertAllgatherCoalescedOutputTensorLists: void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, size_t, int64_t)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
     # :singleton-method: assert_cpu
     #
     #   c10d::assertCPU: void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)
@@ -2152,6 +2808,41 @@ module RbTorchAI
     # :singleton-method: assert_dense
     #
     #   c10d::assertDense: void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_empty_input_tensor_list
+    #
+    #   c10d::assertEmptyInputTensorList: void (const std::function<void (const std::string &)> &, const TensorList &)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_empty_output_tensor_list
+    #
+    #   c10d::assertEmptyOutputTensorList: void (const std::function<void (const std::string &)> &, const TensorList &)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_gather_output_tensor_list
+    #
+    #   c10d::assertGatherOutputTensorList: void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, int64_t)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_input_output_tensor_lists_same_size
+    #
+    #   c10d::assertInputOutputTensorListsSameSize: void (const std::function<void (const std::string &)> &, size_t, size_t)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_input_tensor_list_size_equals_world_size
+    #
+    #   c10d::assertInputTensorListSizeEqualsWorldSize: void (const std::function<void (const std::string &)> &, size_t, int64_t)
     #
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2167,6 +2858,13 @@ module RbTorchAI
     # :singleton-method: assert_non_empty
     #
     #   c10d::assertNonEmpty: void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_non_empty_input_tensor_list
+    #
+    #   c10d::assertNonEmptyInputTensorList: void (const std::function<void (const std::string &)> &, size_t)
     #
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2209,6 +2907,13 @@ module RbTorchAI
     # :singleton-method: assert_same_type
     #
     #   c10d::assertSameType: void (const at::DeprecatedTypeProperties &, const std::vector<at::Tensor> &)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: assert_scatter_input_tensor_list
+    #
+    #   c10d::assertScatterInputTensorList: void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, int64_t)
     #
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2280,6 +2985,13 @@ module RbTorchAI
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
     ##
+    # :singleton-method: current_process_group
+    #
+    #   c10d::currentProcessGroup: c10::intrusive_ptr<ProcessGroup> &()
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
     # :singleton-method: debug_level
     #
     #   c10d::debug_level: DebugLevel () noexcept
@@ -2297,6 +3009,13 @@ module RbTorchAI
     # :singleton-method: fmap
     #
     #   c10d::fmap: auto (T &, const F &) -> std::vector<decltype(fn(*inputs.begin()))>
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: get_comm_profiling_name
+    #
+    #   c10d::get_comm_profiling_name: const std::string &()
     #
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2385,9 +3104,30 @@ module RbTorchAI
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
     ##
+    # :singleton-method: is_complex_view_as_real_allowed
+    #
+    #   c10d::isComplexViewAsRealAllowed: bool (const ReduceOp &)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
     # :singleton-method: is_p2p_op
     #
     #   c10d::isP2POp: bool (OpType, bool)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: is_process_group_registered
+    #
+    #   c10d::is_process_group_registered: bool (const std::string &)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: make_pre_mul_sum
+    #
+    #   c10d::makePreMulSum: ReduceOp (const T &)
     #
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2435,6 +3175,13 @@ module RbTorchAI
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
     ##
+    # :singleton-method: set_comm_profiling_name
+    #
+    #   c10d::set_comm_profiling_name: void (const std::string &)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
     # :singleton-method: set_debug_level
     #
     #   c10d::setDebugLevel: void (DebugLevel)
@@ -2445,6 +3192,13 @@ module RbTorchAI
     # :singleton-method: set_debug_level_from_environment
     #
     #   c10d::setDebugLevelFromEnvironment: void ()
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: set_process_group
+    #
+    #   c10d::setProcessGroup: void (c10::intrusive_ptr<ProcessGroup>)
     #
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2497,6 +3251,13 @@ module RbTorchAI
     #   c10d::wait_tensor: at::Tensor (const at::Tensor &)
     #
     # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+    ##
+    # :singleton-method: wait_tensors
+    #
+    #   c10d::wait_tensors: std::vector<at::Tensor> (at::TensorList)
+    #
+    # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
   end
 
   module C10d
@@ -2507,7 +3268,7 @@ module RbTorchAI
       #
       #   c10d::_AllReduceBySumCommHook::_AllReduceBySumCommHook: void (const c10::intrusive_ptr<ProcessGroup> &)
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
   end
 
@@ -2519,14 +3280,14 @@ module RbTorchAI
       #
       #   c10d::_AllReduceBySumCommHook::~_AllReduceBySumCommHook: void () noexcept
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
       # :method: run_hook
       #
       #   c10d::_AllReduceBySumCommHook::runHook: c10::intrusive_ptr<c10::ivalue::Future> (GradBucket &)
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
   end
 
@@ -2538,7 +3299,7 @@ module RbTorchAI
       #
       #   c10d::AllReduceCommHook::AllReduceCommHook: void (const c10::intrusive_ptr<ProcessGroup> &)
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
   end
 
@@ -2550,14 +3311,14 @@ module RbTorchAI
       #
       #   c10d::AllReduceCommHook::~AllReduceCommHook: void () noexcept
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
       # :method: run_hook
       #
       #   c10d::AllReduceCommHook::runHook: c10::intrusive_ptr<c10::ivalue::Future> (GradBucket &)
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
   end
 
@@ -2594,6 +3355,34 @@ module RbTorchAI
       # :method: abort
       #
       #   c10d::Backend::abort: void ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: add_ephemeral_timeout
+      #
+      #   c10d::Backend::addEphemeralTimeout: void (const std::chrono::milliseconds &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: all_gather_single
+      #
+      #   c10d::Backend::all_gather_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: all_gather_single_coalesced
+      #
+      #   c10d::Backend::all_gather_single_coalesced: c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: all_to_all_single
+      #
+      #   c10d::Backend::all_to_all_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, std::vector<int64_t> &, std::vector<int64_t> &, const AllToAllOptions &)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2682,6 +3471,13 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: decref_pyobject
+      #
+      #   c10d::Backend::decref_pyobject: void () const noexcept
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: eager_connect_single_device
       #
       #   c10d::Backend::eagerConnectSingleDevice: void (at::Device)
@@ -2703,6 +3499,13 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: end_time_estimate
+      #
+      #   c10d::Backend::endTimeEstimate: float ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: gather
       #
       #   c10d::Backend::gather: c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const GatherOptions &)
@@ -2710,9 +3513,30 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: gather_into_tensor
+      #
+      #   c10d::Backend::gather_into_tensor: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: gather_single
+      #
+      #   c10d::Backend::gather_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: get_backend_name
       #
       #   c10d::Backend::getBackendName: const std::string () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: get_backend_options
+      #
+      #   c10d::Backend::getBackendOptions: c10::intrusive_ptr<Options> ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2759,9 +3583,23 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: get_memory_stats
+      #
+      #   c10d::Backend::getMemoryStats: std::unordered_map<std::string, uint64_t> ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: get_rank
       #
       #   c10d::Backend::getRank: int () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: get_reconfigure_handle
+      #
+      #   c10d::Backend::get_reconfigure_handle: ReconfigureHandle () const
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2780,6 +3618,13 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: get_use_pg_for_symm_mem_rendezvous
+      #
+      #   c10d::Backend::getUsePgForSymmMemRendezvous: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: has_hooks
       #
       #   c10d::Backend::hasHooks: bool () const
@@ -2787,9 +3632,52 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: incref_pyobject
+      #
+      #   c10d::Backend::incref_pyobject: void () const noexcept
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: is_initialized
+      #
+      #   c10d::Backend::isInitialized: bool ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: merge
+      #
+      #   c10d::Backend::merge: c10::intrusive_ptr<Backend> (const c10::intrusive_ptr<Store> &, const c10::intrusive_ptr<Options> &, const int &, const int &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: monitored_barrier
       #
       #   c10d::Backend::monitoredBarrier: void (const BarrierOptions &, bool)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: new_window
+      #
+      #   c10d::Backend::new_window: c10::intrusive_ptr<Window> (const std::optional<at::Tensor> &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: pyobj_slot
+      #
+      #   c10d::Backend::pyobj_slot: c10::impl::PyObjectSlot *()
+      #   c10d::Backend::pyobj_slot: const c10::impl::PyObjectSlot *() const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: reconfigure
+      #
+      #   c10d::Backend::reconfigure: c10::intrusive_ptr<Work> (const ReconfigureOptions &)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2822,6 +3710,20 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: reduce_scatter_single
+      #
+      #   c10d::Backend::reduce_scatter_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: reduce_scatter_single_coalesced
+      #
+      #   c10d::Backend::reduce_scatter_single_coalesced: c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: reduce_scatter_tensor_coalesced
       #
       #   c10d::Backend::reduce_scatter_tensor_coalesced: c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)
@@ -2829,9 +3731,30 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: register_abort_hook
+      #
+      #   c10d::Backend::registerAbortHook: void (int64_t, AbortHook)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: register_completion_hook
+      #
+      #   c10d::Backend::registerCompletionHook: void (int64_t, CompletionHook)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: register_on_completion_hook
       #
       #   c10d::Backend::registerOnCompletionHook: void (std::function<void (std::shared_ptr<WorkInfo>)> &&)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: resume
+      #
+      #   c10d::Backend::resume: void ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2878,9 +3801,37 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: set_timeout
+      #
+      #   c10d::Backend::setTimeout: void (std::chrono::milliseconds)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: set_use_pg_for_symm_mem_rendezvous
+      #
+      #   c10d::Backend::setUsePgForSymmMemRendezvous: void (bool)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: shrink
+      #
+      #   c10d::Backend::shrink: c10::intrusive_ptr<Backend> (const std::vector<int64_t> &, int, const c10::intrusive_ptr<Options> &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: shutdown
       #
       #   c10d::Backend::shutdown: void ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: split
+      #
+      #   c10d::Backend::split: c10::intrusive_ptr<Backend> (const c10::intrusive_ptr<Store> &, const std::vector<int> &, const c10::intrusive_ptr<Options> &)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2892,9 +3843,44 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: start_time_estimate
+      #
+      #   c10d::Backend::startTimeEstimate: void ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: supports_abort_hooks
+      #
+      #   c10d::Backend::supportsAbortHooks: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: supports_coalescing
       #
       #   c10d::Backend::supportsCoalescing: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: supports_completion_hooks
+      #
+      #   c10d::Backend::supportsCompletionHooks: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: supports_reconfigure
+      #
+      #   c10d::Backend::supportsReconfigure: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: supports_shrinking
+      #
+      #   c10d::Backend::supportsShrinking: bool () const
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -2920,6 +3906,41 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: supports_window
+      #
+      #   c10d::Backend::supportsWindow: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: suspend
+      #
+      #   c10d::Backend::suspend: void ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: try_incref_pyobject
+      #
+      #   c10d::Backend::try_incref_pyobject: bool () const noexcept
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: unregister_abort_hook
+      #
+      #   c10d::Backend::unregisterAbortHook: void (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: unregister_completion_hook
+      #
+      #   c10d::Backend::unregisterCompletionHook: void (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: wait_for_pending_works
       #
       #   c10d::Backend::waitForPendingWorks: void ()
@@ -2935,6 +3956,7 @@ module RbTorchAI
         ##
         # :singleton-method: new
         #
+        #   c10d::Backend::Options::Options: void (const Options &)
         #   c10d::Backend::Options::Options: void (std::string, std::chrono::milliseconds)
         #
         # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
@@ -2946,6 +3968,13 @@ module RbTorchAI
     class Backend
       # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
       class Options
+        ##
+        # :method: clone
+        #
+        #   c10d::Backend::Options::clone: c10::intrusive_ptr<Options> () const
+        #
+        # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
         ##
         # :method: close
         #
@@ -3021,7 +4050,7 @@ module RbTorchAI
       #
       #   c10d::FP16CompressCommHook::FP16CompressCommHook: void (const c10::intrusive_ptr<ProcessGroup> &)
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
   end
 
@@ -3033,14 +4062,14 @@ module RbTorchAI
       #
       #   c10d::FP16CompressCommHook::~FP16CompressCommHook: void () noexcept
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
       # :method: run_hook
       #
       #   c10d::FP16CompressCommHook::runHook: c10::intrusive_ptr<c10::ivalue::Future> (GradBucket &)
       #
-      # adapter: body of default_comm_hooks.cpp v2.8.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      # adapter: body of default_comm_hooks.cpp v2.15.0 in ext_c10d_hooks.cpp (vtable not exported); CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
   end
 
@@ -3119,6 +4148,13 @@ module RbTorchAI
       # :method: get_path
       #
       #   c10d::FileStore::getPath: const std::string &() const noexcept
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: list_keys
+      #
+      #   c10d::FileStore::listKeys: std::vector<std::string> ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -3286,6 +4322,13 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: list_keys
+      #
+      #   c10d::HashStore::listKeys: std::vector<std::string> ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: multi_get
       #
       #   c10d::HashStore::multiGet: std::vector<std::vector<uint8_t>> (const std::vector<std::string> &)
@@ -3339,12 +4382,12 @@ module RbTorchAI
 
   module C10d
     # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
-    class NCCLPreMulSumSupplement
+    class PreMulSumSupplement
       ##
       # :singleton-method: new
       #
-      #   c10d::NCCLPreMulSumSupplement::NCCLPreMulSumSupplement: void (at::Tensor)
-      #   c10d::NCCLPreMulSumSupplement::NCCLPreMulSumSupplement: void (double)
+      #   c10d::PreMulSumSupplement::PreMulSumSupplement: void (at::Tensor)
+      #   c10d::PreMulSumSupplement::PreMulSumSupplement: void (double)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
@@ -3446,6 +4489,13 @@ module RbTorchAI
       # :method: has_extended_api
       #
       #   c10d::PrefixStore::hasExtendedApi: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: list_keys
+      #
+      #   c10d::PrefixStore::listKeys: std::vector<std::string> ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -3560,6 +4610,34 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: add_ephemeral_timeout
+      #
+      #   c10d::ProcessGroup::addEphemeralTimeout: void (const std::chrono::milliseconds &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: all_gather_single
+      #
+      #   c10d::ProcessGroup::all_gather_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: all_gather_single_coalesced
+      #
+      #   c10d::ProcessGroup::all_gather_single_coalesced: c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: all_to_all_single
+      #
+      #   c10d::ProcessGroup::all_to_all_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, std::vector<int64_t> &, std::vector<int64_t> &, const AllToAllOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: allgather
       #
       #   c10d::ProcessGroup::allgather: c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const AllgatherOptions &)
@@ -3644,9 +4722,41 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: fire_post_hook
+      #
+      #   c10d::ProcessGroup::firePostHook: void (HookOpName, bool, int64_t, const c10::intrusive_ptr<Work> &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: fire_pre_hook
+      #
+      #   c10d::ProcessGroup::firePreHook: int64_t (HookOpName, bool, int64_t)
+      #   c10d::ProcessGroup::firePreHook: int64_t (HookOpName, bool, int64_t, const at::Tensor &, const at::Tensor &)
+      #   c10d::ProcessGroup::firePreHook: int64_t (HookOpName, bool, int64_t, const std::vector<at::Tensor> &, const std::vector<at::Tensor> &)
+      #   c10d::ProcessGroup::firePreHook: int64_t (HookOpName, bool, int64_t, const std::vector<at::Tensor> &, const std::vector<std::vector<at::Tensor>> &)
+      #   c10d::ProcessGroup::firePreHook: int64_t (HookOpName, bool, int64_t, const std::vector<std::vector<at::Tensor>> &, const std::vector<at::Tensor> &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: gather
       #
       #   c10d::ProcessGroup::gather: c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const GatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: gather_into_tensor
+      #
+      #   c10d::ProcessGroup::gather_into_tensor: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: gather_single
+      #
+      #   c10d::ProcessGroup::gather_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -3729,6 +4839,13 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: get_reconfigure_handle
+      #
+      #   c10d::ProcessGroup::get_reconfigure_handle: ReconfigureHandle () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: get_sequence_number_for_group
       #
       #   c10d::ProcessGroup::getSequenceNumberForGroup: uint64_t ()
@@ -3739,6 +4856,27 @@ module RbTorchAI
       # :method: get_size
       #
       #   c10d::ProcessGroup::getSize: int () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: get_store
+      #
+      #   c10d::ProcessGroup::getStore: c10::intrusive_ptr<c10d::Store> () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: get_use_pg_for_symm_mem_rendezvous
+      #
+      #   c10d::ProcessGroup::getUsePgForSymmMemRendezvous: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: has_backend_for_device_type
+      #
+      #   c10d::ProcessGroup::hasBackendForDeviceType: bool (c10::DeviceType)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -3757,9 +4895,37 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: increment_split_count
+      #
+      #   c10d::ProcessGroup::incrementSplitCount: int64_t ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: merge_remote_group
+      #
+      #   c10d::ProcessGroup::mergeRemoteGroup: c10::intrusive_ptr<ProcessGroup> (const c10::intrusive_ptr<Store> &, const MergeOptions &, const int &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: monitored_barrier
       #
       #   c10d::ProcessGroup::monitoredBarrier: void (const BarrierOptions &, bool)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: new_window
+      #
+      #   c10d::ProcessGroup::new_window: c10::intrusive_ptr<Window> (const std::optional<at::Tensor> &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: reconfigure
+      #
+      #   c10d::ProcessGroup::reconfigure: c10::intrusive_ptr<Work> (const ReconfigureOptions &)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -3792,6 +4958,20 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: reduce_scatter_single
+      #
+      #   c10d::ProcessGroup::reduce_scatter_single: c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: reduce_scatter_single_coalesced
+      #
+      #   c10d::ProcessGroup::reduce_scatter_single_coalesced: c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: reduce_scatter_tensor_coalesced
       #
       #   c10d::ProcessGroup::reduce_scatter_tensor_coalesced: c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)
@@ -3799,9 +4979,37 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: register_abort_hook
+      #
+      #   c10d::ProcessGroup::registerAbortHook: void (int64_t, AbortHook)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: register_completion_hook
+      #
+      #   c10d::ProcessGroup::registerCompletionHook: void (int64_t, CompletionHook)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: register_on_completion_hook
       #
       #   c10d::ProcessGroup::registerOnCompletionHook: void (std::function<void (std::shared_ptr<WorkInfo>)> &&)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: register_post_hook
+      #
+      #   c10d::ProcessGroup::registerPostHook: void (int64_t, PostHook)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: register_pre_hook
+      #
+      #   c10d::ProcessGroup::registerPreHook: void (int64_t, PreHook)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -3863,9 +5071,30 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: set_timeout
+      #
+      #   c10d::ProcessGroup::setTimeout: void (std::chrono::milliseconds)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: set_use_pg_for_symm_mem_rendezvous
+      #
+      #   c10d::ProcessGroup::setUsePgForSymmMemRendezvous: void (bool)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: shutdown
       #
       #   c10d::ProcessGroup::shutdown: void ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: split_group
+      #
+      #   c10d::ProcessGroup::splitGroup: c10::intrusive_ptr<ProcessGroup> (const std::vector<int> &, const std::optional<std::chrono::milliseconds> &, const std::optional<c10::intrusive_ptr<Backend::Options>> &, const std::optional<std::string> &, const std::optional<std::string> &, const std::optional<std::vector<c10::Device>> &)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -3877,11 +5106,95 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: supports_abort_hooks
+      #
+      #   c10d::ProcessGroup::supportsAbortHooks: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: supports_completion_hooks
+      #
+      #   c10d::ProcessGroup::supportsCompletionHooks: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: supports_reconfigure
+      #
+      #   c10d::ProcessGroup::supportsReconfigure: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: supports_window
+      #
+      #   c10d::ProcessGroup::supportsWindow: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: unregister_abort_hook
+      #
+      #   c10d::ProcessGroup::unregisterAbortHook: void (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: unregister_completion_hook
+      #
+      #   c10d::ProcessGroup::unregisterCompletionHook: void (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: unregister_post_hook
+      #
+      #   c10d::ProcessGroup::unregisterPostHook: void (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: unregister_pre_hook
+      #
+      #   c10d::ProcessGroup::unregisterPreHook: void (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: wait_for_pending_works
       #
       #   c10d::ProcessGroup::waitForPendingWorks: void ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+    end
+  end
+
+  module C10d
+    class ProcessGroup
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+      class MergeOptions
+        ##
+        # :singleton-method: new
+        #
+        #   c10d::ProcessGroup::MergeOptions::MergeOptions: void (const std::chrono::milliseconds, const std::optional<std::string>, const std::optional<std::string>)
+        #
+        # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      end
+    end
+  end
+
+  module C10d
+    class ProcessGroup
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+      class MergeOptions
+        ##
+        # :method: close
+        #
+        #   c10d::ProcessGroup::MergeOptions::~MergeOptions: void () noexcept
+        #
+        # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+      end
     end
   end
 
@@ -3970,6 +5283,14 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: barrier
+      #
+      #   c10d::Store::barrier: void (const std::string &, int64_t)
+      #   c10d::Store::barrier: void (const std::string &, int64_t, const std::chrono::milliseconds &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: check
       #
       #   c10d::Store::check: bool (const std::vector<std::string> &)
@@ -4037,6 +5358,13 @@ module RbTorchAI
       # :method: has_extended_api
       #
       #   c10d::Store::hasExtendedApi: bool () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: list_keys
+      #
+      #   c10d::Store::listKeys: std::vector<std::string> ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -4180,6 +5508,13 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: barrier
+      #
+      #   c10d::TCPStore::barrier: void (const std::string &, int64_t, const std::chrono::milliseconds &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: check
       #
       #   c10d::TCPStore::check: bool (const std::vector<std::string> &)
@@ -4253,6 +5588,13 @@ module RbTorchAI
       # :method: is_lib_uv_backend
       #
       #   c10d::TCPStore::isLibUvBackend: bool () const noexcept
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: list_keys
+      #
+      #   c10d::TCPStore::listKeys: std::vector<std::string> ()
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -4384,6 +5726,67 @@ module RbTorchAI
   end
 
   module C10d
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class Window
+      ##
+      # :method: close
+      #
+      #   c10d::Window::~Window: void () noexcept
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: get_attr
+      #
+      #   c10d::Window::get_attr: WindowAttr (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: map_remote_tensor
+      #
+      #   c10d::Window::map_remote_tensor: at::Tensor (int64_t)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: put
+      #
+      #   c10d::Window::put: c10::intrusive_ptr<Work> (const at::Tensor &, int64_t, int64_t, bool, const PutOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: signal
+      #
+      #   c10d::Window::signal: c10::intrusive_ptr<Work> (int64_t, bool, const SignalOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: tensor_deregister
+      #
+      #   c10d::Window::tensor_deregister: void ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: tensor_register
+      #
+      #   c10d::Window::tensor_register: void (const at::Tensor &, bool)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: wait_signal
+      #
+      #   c10d::Window::wait_signal: c10::intrusive_ptr<Work> (int64_t, bool, const WaitSignalOptions &)
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+    end
+  end
+
+  module C10d
     # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
     class Work
       ##
@@ -4413,6 +5816,13 @@ module RbTorchAI
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
       ##
+      # :method: block_current_stream
+      #
+      #   c10d::Work::blockCurrentStream: void ()
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
       # :method: close
       #
       #   c10d::Work::~Work: void () noexcept
@@ -4423,6 +5833,13 @@ module RbTorchAI
       # :method: exception
       #
       #   c10d::Work::exception: std::exception_ptr () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: get_completion_key
+      #
+      #   c10d::Work::getCompletionKey: uint64_t () const
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -4451,6 +5868,13 @@ module RbTorchAI
       # :method: get_sequencenumber
       #
       #   c10d::Work::getSequencenumber: uint64_t () const
+      #
+      # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
+
+      ##
+      # :method: get_timeout
+      #
+      #   c10d::Work::getTimeout: std::chrono::milliseconds () const
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
 
@@ -4511,7 +5935,7 @@ module RbTorchAI
       ##
       # :singleton-method: new
       #
-      #   c10d::WorkInfo::WorkInfo: void (const OpType &, const uint64_t, const std::chrono::time_point<std::chrono::system_clock> &, const std::chrono::time_point<std::chrono::system_clock> &, const std::chrono::duration<float> &)
+      #   c10d::WorkInfo::WorkInfo: void (const OpType &, const uint64_t, const std::chrono::time_point<std::chrono::steady_clock> &, const std::chrono::time_point<std::chrono::steady_clock> &, const std::chrono::duration<float> &)
       #
       # native: C++ call; CPU build (c10d, Gloo-less: Ruby/C++ Backend and HashStore/TCPStore)
     end
@@ -4577,7 +6001,7 @@ module RbTorchAI
     ##
     # :method: def_static
     #
-    #   torch::class_::def_static: class_<CurClass> &(std::string, Func, std::string)
+    #   torch::class_::def_static: class_<CurClass> &(std::string, Func, std::string, std::initializer_list<arg>)
     #
     # native: C++ call; CPU build
   end
@@ -4679,8 +6103,50 @@ module RbTorchAI
     # native: C++ call; CPU build
   end
 
+  module Csrc
+    module Shim
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+      module Details
+        ##
+        # :singleton-method: get_torch_exception_what
+        #
+        #   torch::csrc::shim::details::get_torch_exception_what: const std::string &()
+        #
+        # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+        ##
+        # :singleton-method: get_torch_exception_what_without_backtrace
+        #
+        #   torch::csrc::shim::details::get_torch_exception_what_without_backtrace: const std::string &()
+        #
+        # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+        ##
+        # :singleton-method: set_torch_exception_what
+        #
+        #   torch::csrc::shim::details::set_torch_exception_what: void (const std::string &)
+        #
+        # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+        ##
+        # :singleton-method: set_torch_exception_what_without_backtrace
+        #
+        #   torch::csrc::shim::details::set_torch_exception_what_without_backtrace: void (const std::string &)
+        #
+        # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+      end
+    end
+  end
+
   # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
   module Cuda
+    ##
+    # :singleton-method: allocate_cuda_blas_workspace
+    #
+    #   at::cuda::allocateCUDABlasWorkspace: at::DataPtr (size_t)
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
     ##
     # :singleton-method: can_device_access_peer
     #
@@ -4696,9 +6162,23 @@ module RbTorchAI
     # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
     ##
+    # :singleton-method: clear_cublas_workspaces_for_stream
+    #
+    #   at::cuda::clearCublasWorkspacesForStream: void (cudaStream_t)
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
     # :singleton-method: cublas_handle_stream_to_workspace
     #
-    #   at::cuda::cublas_handle_stream_to_workspace: std::map<std::tuple<void *, void *>, at::DataPtr> &()
+    #   at::cuda::cublas_handle_stream_to_workspace: WorkspaceMapWithMutex &()
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
+    # :singleton-method: cublaslt_handle_stream_to_workspace
+    #
+    #   at::cuda::cublaslt_handle_stream_to_workspace: WorkspaceMapWithMutex &()
     #
     # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -4724,6 +6204,21 @@ module RbTorchAI
     # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
     ##
+    # :singleton-method: get_cuda_blas_lt_workspace
+    #
+    #   at::cuda::getCUDABlasLtWorkspace: void *()
+    #   at::cuda::getCUDABlasLtWorkspace: void *(size_t)
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
+    # :singleton-method: get_cuda_blas_lt_workspace_size
+    #
+    #   at::cuda::getCUDABlasLtWorkspaceSize: size_t ()
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
     # :singleton-method: get_cuda_device_allocator
     #
     #   at::cuda::getCUDADeviceAllocator: c10::Allocator *()
@@ -4731,9 +6226,16 @@ module RbTorchAI
     # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
     ##
+    # :singleton-method: get_current_cuda_blas_handle_with_workspace
+    #
+    #   at::cuda::getCurrentCUDABlasHandleWithWorkspace: CUDABlasHandleWithWorkspace ()
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
     # :singleton-method: get_current_cudablas_handle
     #
-    #   at::cuda::getCurrentCUDABlasHandle: cublasHandle_t ()
+    #   at::cuda::getCurrentCUDABlasHandle: cublasHandle_t (bool)
     #
     # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
 
@@ -4788,6 +6290,13 @@ module RbTorchAI
     # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu); native: C++ call; CPU build
 
     ##
+    # :singleton-method: is_cuda_blas_workspace_caching_enabled
+    #
+    #   at::cuda::isCUDABlasWorkspaceCachingEnabled: bool ()
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
     # :singleton-method: manual_seed
     #
     #   torch::cuda::manual_seed: void (uint64_t)
@@ -4802,6 +6311,34 @@ module RbTorchAI
     # native: C++ call; CPU build
 
     ##
+    # :singleton-method: reset_chosen_workspace_size
+    #
+    #   at::cuda::resetChosenWorkspaceSize: void ()
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
+    # :singleton-method: reset_cuda_blas_lt_workspace_size
+    #
+    #   at::cuda::resetCUDABlasLtWorkspaceSize: void ()
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
+    # :singleton-method: set_chosen_workspace_size
+    #
+    #   at::cuda::setChosenWorkspaceSize: void (size_t)
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
+    # :singleton-method: set_cuda_blas_lt_workspace_size
+    #
+    #   at::cuda::setCUDABlasLtWorkspaceSize: void (size_t)
+    #
+    # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+    ##
     # :singleton-method: synchronize
     #
     #   torch::cuda::synchronize: void (int64_t)
@@ -4814,6 +6351,38 @@ module RbTorchAI
     #   at::cuda::warp_size: int ()
     #
     # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+  end
+
+  module Cuda
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+    class CUDABlasHandleWithWorkspace
+      ##
+      # :singleton-method: new
+      #
+      #   at::cuda::CUDABlasHandleWithWorkspace::CUDABlasHandleWithWorkspace: void (CUDABlasHandleWithWorkspace &&) noexcept
+      #   at::cuda::CUDABlasHandleWithWorkspace::CUDABlasHandleWithWorkspace: void (cublasHandle_t, cudaStream_t, at::DataPtr, bool)
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+    end
+  end
+
+  module Cuda
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class CUDABlasHandleWithWorkspace
+      ##
+      # :method: close
+      #
+      #   at::cuda::CUDABlasHandleWithWorkspace::~CUDABlasHandleWithWorkspace: void ()
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+
+      ##
+      # :method: to_handle
+      #
+      #   at::cuda::CUDABlasHandleWithWorkspace::operator cublasContext *: cublasHandle_t () const noexcept
+      #
+      # native: C++ call; --enable-cuda build (loaded without GPU: device calls report brak sprzętu)
+    end
   end
 
   module Dynamo
@@ -4947,7 +6516,7 @@ module RbTorchAI
         ##
         # :method: hash
         #
-        #   torch::dynamo::autograd::CacheKey::hash: size_t () const
+        #   torch::dynamo::autograd::CacheKey::hash: size_t () const noexcept
         #
         # native: C++ call; CPU build
       end
@@ -5066,11 +6635,11 @@ module RbTorchAI
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const c10::Scalar &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const c10::SymInt &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const c10::TensorOptions &)
+        #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const c10::intrusive_ptr<Node> &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const caffe2::TypeMeta &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const ska::flat_hash_map<std::string, V> &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const std::optional<T> &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const std::pair<A, B> &)
-        #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const std::shared_ptr<Node> &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const std::string &)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const std::vector<SavedVariable> &, bool)
         #   torch::dynamo::autograd::CompiledNodeArgs::collect: void (const std::vector<T> &)
@@ -5098,7 +6667,7 @@ module RbTorchAI
         ##
         # :method: collect_pynode_objs
         #
-        #   torch::dynamo::autograd::CompiledNodeArgs::collect_pynode_objs: void (const Node *, c10::SafePyObject &&, std::optional<c10::SafePyObject> &&)
+        #   torch::dynamo::autograd::CompiledNodeArgs::collect_pynode_objs: void (const Node *, c10::SafePyObject &&, std::optional<c10::SafePyObject> &&, std::vector<c10::SafePyObject> &&)
         #
         # native: C++ call; CPU build
 
@@ -5256,7 +6825,7 @@ module RbTorchAI
         ##
         # :singleton-method: new
         #
-        #   torch::dynamo::autograd::NodeCall::NodeCall: void (uint32_t, std::shared_ptr<Node>)
+        #   torch::dynamo::autograd::NodeCall::NodeCall: void (uint32_t, c10::intrusive_ptr<Node>)
         #
         # native: C++ call; CPU build
       end
@@ -5291,7 +6860,7 @@ module RbTorchAI
         ##
         # :method: lookup
         #
-        #   torch::dynamo::autograd::NodeCalls::lookup: NodeCall &(const std::shared_ptr<Node> &)
+        #   torch::dynamo::autograd::NodeCalls::lookup: NodeCall &(const c10::intrusive_ptr<Node> &)
         #   torch::dynamo::autograd::NodeCalls::lookup: const NodeCall &(uint32_t) const
         #
         # native: C++ call; CPU build
@@ -5412,7 +6981,7 @@ module RbTorchAI
         ##
         # :method: call_accumulate_grad
         #
-        #   torch::dynamo::autograd::PyCompilerInterface::call_accumulate_grad: void (PyObject *, const at::Tensor &, const at::Tensor &, bool) const
+        #   torch::dynamo::autograd::PyCompilerInterface::call_accumulate_grad: at::Tensor (PyObject *, const at::Tensor &, const at::Tensor &, const at::Tensor &, bool) const
         #
         # native: C++ call; CPU build
 
@@ -5574,7 +7143,7 @@ module RbTorchAI
         ##
         # :method: retrieve_pynode_objs
         #
-        #   torch::dynamo::autograd::SwapSavedVariables::retrieve_pynode_objs: std::pair<size_t, std::optional<size_t>> (Node *) const
+        #   torch::dynamo::autograd::SwapSavedVariables::retrieve_pynode_objs: std::tuple<size_t, std::optional<size_t>, std::vector<size_t>> (Node *) const
         #
         # native: C++ call; CPU build
       end
@@ -5637,7 +7206,7 @@ module RbTorchAI
         ##
         # :method: add
         #
-        #   torch::dynamo::autograd::TensorArgs::add: TensorArg &(const SavedVariable &, const std::shared_ptr<Node> &)
+        #   torch::dynamo::autograd::TensorArgs::add: TensorArg &(const SavedVariable &, const c10::intrusive_ptr<Node> &)
         #   torch::dynamo::autograd::TensorArgs::add: TensorArg &(const at::Tensor &)
         #
         # native: C++ call; CPU build
@@ -6371,6 +7940,32 @@ module RbTorchAI
 
   module Inductor
     # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class AOTIModelContainerObserver
+      ##
+      # :method: close
+      #
+      #   torch::inductor::AOTIModelContainerObserver::~AOTIModelContainerObserver: void ()
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: on_begin
+      #
+      #   torch::inductor::AOTIModelContainerObserver::on_begin: void (AOTIContainerEvent, const AOTIObserverContext &)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: on_end
+      #
+      #   torch::inductor::AOTIModelContainerObserver::on_end: void (AOTIContainerEvent, const AOTIObserverContext &, bool)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+    end
+  end
+
+  module Inductor
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
     class AOTIModelContainerRunner
       ##
       # :method: boxed_run
@@ -6383,6 +7978,13 @@ module RbTorchAI
       # :method: close
       #
       #   torch::inductor::AOTIModelContainerRunner::~AOTIModelContainerRunner: void () noexcept
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: did_call_load_constants
+      #
+      #   torch::inductor::AOTIModelContainerRunner::did_call_load_constants: bool () const
       #
       # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
@@ -6422,6 +8024,20 @@ module RbTorchAI
       # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
+      # :method: get_custom_objs
+      #
+      #   torch::inductor::AOTIModelContainerRunner::get_custom_objs: std::unordered_map<std::string, c10::IValue> () const
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: get_stream_affinity_model_index_for_testing
+      #
+      #   torch::inductor::AOTIModelContainerRunner::get_stream_affinity_model_index_for_testing: int64_t (void *)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
       # :method: run
       #
       #   torch::inductor::AOTIModelContainerRunner::run: std::vector<at::Tensor> (const std::vector<at::Tensor> &, void *)
@@ -6432,6 +8048,20 @@ module RbTorchAI
       # :method: run_const_fold
       #
       #   torch::inductor::AOTIModelContainerRunner::run_const_fold: void (bool, AOTInductorStreamHandle)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: set_observer
+      #
+      #   torch::inductor::AOTIModelContainerRunner::set_observer: void (std::shared_ptr<AOTIModelContainerObserver>)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: set_use_stream_affinity
+      #
+      #   torch::inductor::AOTIModelContainerRunner::set_use_stream_affinity: void (bool)
       #
       # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
@@ -6451,6 +8081,21 @@ module RbTorchAI
       # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
 
       ##
+      # :method: update_constant_buffer_from_blob
+      #
+      #   torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_blob: void (const std::string &)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
+      # :method: update_constant_buffer_from_cpu
+      #
+      #   torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_cpu: void (const TensorConstantMap &, bool, bool)
+      #   torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_cpu: void (std::unordered_map<std::string, at::Tensor> &, bool, bool)
+      #
+      # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
+
+      ##
       # :method: update_inactive_constant_buffer
       #
       #   torch::inductor::AOTIModelContainerRunner::update_inactive_constant_buffer: void (const TensorConstantMap &)
@@ -6466,6 +8111,7 @@ module RbTorchAI
       # :singleton-method: new
       #
       #   torch::inductor::AOTIModelContainerRunnerCpu::AOTIModelContainerRunnerCpu: void (const std::string &, size_t, const bool)
+      #   torch::inductor::AOTIModelContainerRunnerCpu::AOTIModelContainerRunnerCpu: void (const std::string &, size_t, std::unordered_map<std::string, at::Tensor> &)
       #
       # native: C++ call; CPU build (AOTInductor runtime, model .so from torch._inductor)
     end
@@ -6914,14 +8560,14 @@ module RbTorchAI
     #
     #   torch::python::add_module_bindings: py::class_<ModuleType, Extra...> (py::class_<ModuleType, Extra...>)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: aten_to_numpy_dtype
     #
     #   torch::utils::aten_to_numpy_dtype: int (const at::ScalarType)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: bind_module
@@ -6929,315 +8575,329 @@ module RbTorchAI
     #   torch::python::bind_module: detail::PyModuleClass<ModuleType> (py::module, const char *)
     #   torch::python::bind_module: std::enable_if_t<!torch::detail::has_forward<ModuleType>::value || force_enable, detail::PyModuleClass<ModuleType>> (py::module, const char *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: create_py_object
     #
     #   torch::createPyObject: PyObject *(const at::Storage &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: create_storage
     #
     #   torch::createStorage: at::Storage (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: create_storage_get_type
     #
     #   torch::createStorageGetType: std::tuple<at::Storage, at::ScalarType, bool> (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: get_thp_dtype
     #
     #   torch::getTHPDtype: THPDtype *(at::ScalarType)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: get_thp_layout
     #
     #   torch::getTHPLayout: THPLayout *(at::Layout)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: get_thp_memory_format
     #
     #   torch::utils::getTHPMemoryFormat: PyObject *(c10::MemoryFormat)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: is_numpy_available
     #
     #   torch::utils::is_numpy_available: bool ()
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: is_numpy_bool
     #
     #   torch::utils::is_numpy_bool: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: is_numpy_dlpack_deleter_bugged
     #
     #   torch::utils::is_numpy_dlpack_deleter_bugged: bool ()
     #
-    # adapter: body of v2.8.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: is_numpy_int
     #
     #   torch::utils::is_numpy_int: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: is_numpy_scalar
     #
     #   torch::utils::is_numpy_scalar: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: is_storage
     #
     #   torch::isStorage: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: numpy_dtype_to_aten
     #
     #   torch::utils::numpy_dtype_to_aten: at::ScalarType (int)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: process_error_msg
     #
     #   torch::processErrorMsg: std::string (std::string)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: tensor_from_numpy
     #
     #   torch::utils::tensor_from_numpy: at::Tensor (PyObject *, bool)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: tensor_to_numpy
     #
     #   torch::utils::tensor_to_numpy: PyObject *(const at::Tensor &, bool)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_device_check
     #
     #   THPDevice_Check: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_device_init
     #
     #   THPDevice_init: void (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_device_new
     #
     #   THPDevice_New: PyObject *(const at::Device &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_dtype_check
     #
     #   THPDtype_Check: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_dtype_init
     #
     #   THPDtype_init: void (PyObject *)
     #
-    # adapter: body of v2.8.0 torch/csrc/Dtype.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_dtype_new
     #
     #   THPDtype_New: PyObject *(at::ScalarType, const std::string &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_generator_init_default_generator
     #
     #   THPGenerator_initDefaultGenerator: PyObject *(const at::Generator &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_generator_new_with_var
     #
     #   THPGenerator_NewWithVar: PyObject *(PyTypeObject *, at::Generator)
     #
-    # adapter: body of v2.8.0 torch/csrc/Generator.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/Generator.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_generator_unwrap
     #
     #   THPGenerator_Unwrap: at::Generator (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_generator_wrap
     #
     #   THPGenerator_Wrap: PyObject *(const at::Generator &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_layout_check
     #
     #   THPLayout_Check: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_layout_init
     #
     #   THPLayout_init: void (PyObject *)
     #
-    # adapter: body of v2.8.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_layout_new
     #
     #   THPLayout_New: PyObject *(at::Layout, const std::string &)
     #
-    # adapter: body of v2.8.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/Layout.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_memory_format_check
     #
     #   THPMemoryFormat_Check: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_memory_format_init
     #
     #   THPMemoryFormat_init: void (PyObject *)
     #
-    # adapter: body of v2.8.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_memory_format_new
     #
     #   THPMemoryFormat_New: PyObject *(at::MemoryFormat, const std::string &)
     #
-    # adapter: body of v2.8.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/MemoryFormat.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_python_scalar_type_check
     #
     #   THPPythonScalarType_Check: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_stream_check
     #
     #   THPStream_Check: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
+
+    ##
+    # :singleton-method: thp_stream_dealloc_common
+    #
+    #   THPStream_dealloc_common: void (THPStream *)
+    #
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
+
+    ##
+    # :singleton-method: thp_stream_init
+    #
+    #   THPStream_init: void (PyObject *)
+    #
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_stream_wrap
     #
     #   THPStream_Wrap: PyObject *(const c10::Stream &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_check_bool
     #
     #   THPUtils_checkBool: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_check_double
     #
     #   THPUtils_checkDouble: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_check_index
     #
     #   THPUtils_checkIndex: bool (PyObject *)
     #
-    # adapter: body of v2.8.0 torch/csrc/utils.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/utils.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_check_long
     #
     #   THPUtils_checkLong: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_check_long_exact
     #
     #   THPUtils_checkLongExact: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_pack_device_index
     #
     #   THPUtils_packDeviceIndex: PyObject *(c10::DeviceIndex)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_pack_double_as_int
     #
     #   THPUtils_packDoubleAsInt: PyObject *(double)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_pack_int32
     #
     #   THPUtils_packInt32: PyObject *(int32_t)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_pack_int64
     #
     #   THPUtils_packInt64: PyObject *(int64_t)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_pack_int64_array
@@ -7245,182 +8905,204 @@ module RbTorchAI
     #   THPUtils_packInt64Array: PyObject *(size_t, const int64_t *)
     #   THPUtils_packInt64Array: void (PyObject *, size_t, const int64_t *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_pack_uint32
     #
     #   THPUtils_packUInt32: PyObject *(uint32_t)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_pack_uint64
     #
     #   THPUtils_packUInt64: PyObject *(uint64_t)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_bool
     #
     #   THPUtils_unpackBool: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_complex_double
     #
     #   THPUtils_unpackComplexDouble: c10::complex<double> (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_device_index
     #
     #   THPUtils_unpackDeviceIndex: c10::DeviceIndex (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_double
     #
     #   THPUtils_unpackDouble: double (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_index
     #
     #   THPUtils_unpackIndex: int64_t (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_int
     #
     #   THPUtils_unpackInt: int32_t (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
+
+    ##
+    # :singleton-method: thp_utils_unpack_integer
+    #
+    #   THPUtils_unpackInteger: T (PyObject *)
+    #
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_long
     #
     #   THPUtils_unpackLong: int64_t (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_number_as_bool
     #
     #   THPUtils_unpackNumberAsBool: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_uint32
     #
     #   THPUtils_unpackUInt32: uint32_t (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_utils_unpack_uint64
     #
     #   THPUtils_unpackUInt64: uint64_t (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_check
     #
     #   THPVariable_Check: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_check_exact
     #
     #   THPVariable_CheckExact: bool (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_check_type_exact
     #
     #   THPVariable_CheckTypeExact: bool (PyTypeObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_unpack
     #
     #   THPVariable_Unpack: const at::Tensor &(PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_unpack_list
     #
     #   THPVariable_UnpackList: torch::autograd::variable_list (PyObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_unpack_variable
     #
     #   THPVariable_Unpack: const at::Tensor &(THPVariable *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_wrap
     #
     #   THPVariable_Wrap: PyObject *(const at::TensorBase &)
+    #   THPVariable_Wrap: PyObject *(const at::TensorBase &, PyTypeObject *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: thp_variable_wrap_list
     #
     #   THPVariable_WrapList: PyObject *(const torch::autograd::variable_list &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
+
+    ##
+    # :singleton-method: thp_variable_wrap_move
+    #
+    #   THPVariable_Wrap: PyObject *(at::TensorBase &&)
+    #
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
+
+    ##
+    # :singleton-method: throw_python_error
+    #
+    #   torch::throw_python_error: void ()
+    #
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: translate_exception_to_python
     #
     #   torch::translate_exception_to_python: void (const std::exception_ptr &)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: validate_numpy_for_dlpack_deleter_bug
     #
     #   torch::utils::validate_numpy_for_dlpack_deleter_bug: void ()
     #
-    # adapter: body of v2.8.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/utils/tensor_numpy.cpp; own flag copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: warn_numpy_not_writeable
     #
     #   torch::utils::warn_numpy_not_writeable: void ()
     #
-    # adapter: body of v2.8.0 torch/csrc/utils/tensor_numpy.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # adapter: body of v2.15.0 torch/csrc/utils/tensor_numpy.cpp copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: wrap_pybind_function
     #
     #   torch::wrap_pybind_function: auto (Func &&)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: wrap_pybind_function_no_gil
     #
     #   torch::wrap_pybind_function_no_gil: auto (Func &&)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
   end
 
   module Python
@@ -7432,14 +9114,15 @@ module RbTorchAI
       #   torch::PyTorchError::PyTorchError: void ()
       #   torch::PyTorchError::PyTorchError: void (std::string)
       #
-      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
       ##
       # :singleton-method: type_error
       #
-      #   torch::TypeError::TypeError: void (const char *, ...)
+      #   torch::TypeError::TypeError: void ()
+      #   torch::TypeError::TypeError: void (std::string)
       #
-      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
     end
   end
 
@@ -7453,14 +9136,14 @@ module RbTorchAI
       #   torch::PyTorchError::python_type: PyObject *()
       #   torch::TypeError::python_type: PyObject *()
       #
-      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
       ##
       # :method: what
       #
       #   torch::PyTorchError::what: const char *() const noexcept
       #
-      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
     end
   end
 
@@ -7472,7 +9155,7 @@ module RbTorchAI
       #
       #   torch::PyWarningHandler::PyWarningHandler: void () noexcept(true)
       #
-      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
     end
   end
 
@@ -7484,14 +9167,14 @@ module RbTorchAI
       #
       #   torch::PyWarningHandler::~PyWarningHandler: void () noexcept(false)
       #
-      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
       ##
       # :method: set_in_exception
       #
       #   torch::PyWarningHandler::set_in_exception: void ()
       #
-      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+      # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
     end
   end
 
@@ -7504,14 +9187,14 @@ module RbTorchAI
         #
         #   torch::PyWarningHandler::InternalHandler::~InternalHandler: void () noexcept
         #
-        # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+        # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
         ##
         # :method: process
         #
         #   torch::PyWarningHandler::InternalHandler::process: void (const c10::Warning &)
         #
-        # adapter: body of v2.8.0 torch/csrc/Exceptions.cpp (vtable key function) copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+        # adapter: body of v2.15.0 torch/csrc/Exceptions.cpp (vtable key function) copied into ext_python_extras.cpp (not exported by libtorch_python); --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
       end
     end
   end
@@ -7542,10 +9225,232 @@ module RbTorchAI
 
   module Stable
     # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+    module Accelerator
+      ##
+      # :singleton-method: get_current_device_index
+      #
+      #   torch::stable::accelerator::getCurrentDeviceIndex: DeviceIndex ()
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :singleton-method: get_current_stream
+      #
+      #   torch::stable::accelerator::getCurrentStream: Stream (DeviceIndex)
+      #
+      # native: C++ call; CPU build
+    end
+  end
+
+  module Stable
+    module Accelerator
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+      class DeviceGuard
+        ##
+        # :singleton-method: new
+        #
+        #   torch::stable::accelerator::DeviceGuard::DeviceGuard: void (DeviceIndex)
+        #
+        # native: C++ call; CPU build
+      end
+    end
+  end
+
+  module Stable
+    module Accelerator
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+      class DeviceGuard
+        ##
+        # :method: set_index
+        #
+        #   torch::stable::accelerator::DeviceGuard::set_index: void (DeviceIndex)
+        #
+        # native: C++ call; CPU build
+      end
+    end
+  end
+
+  module Stable
+    module Accelerator
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+      class Stream
+        ##
+        # :singleton-method: new
+        #
+        #   torch::stable::accelerator::Stream::Stream: void (StreamHandle)
+        #
+        # native: C++ call; CPU build
+      end
+    end
+  end
+
+  module Stable
+    module Accelerator
+      # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+      class Stream
+        ##
+        # :method: id
+        #
+        #   torch::stable::accelerator::Stream::id: StreamId () const
+        #
+        # native: C++ call; CPU build
+
+        ##
+        # :method: native_handle
+        #
+        #   torch::stable::accelerator::Stream::nativeHandle: void *() const
+        #
+        # native: C++ call; CPU build
+      end
+    end
+  end
+
+  module Stable
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+    class Device
+      ##
+      # :singleton-method: new
+      #
+      #   torch::stable::Device::Device: void (Device &&) noexcept
+      #   torch::stable::Device::Device: void (DeviceType, DeviceIndex)
+      #   torch::stable::Device::Device: void (const Device &)
+      #   torch::stable::Device::Device: void (const std::string &)
+      #
+      # native: C++ call; CPU build
+    end
+  end
+
+  module Stable
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class Device
+      ##
+      # :method: !=
+      #
+      #   torch::stable::Device::operator!=: bool (const Device &) const noexcept
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: ==
+      #
+      #   torch::stable::Device::operator==: bool (const Device &) const noexcept
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: assign
+      #
+      #   torch::stable::Device::operator=: Device &(Device &&) noexcept
+      #   torch::stable::Device::operator=: Device &(const Device &)
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: close
+      #
+      #   torch::stable::Device::~Device: void ()
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: has_index
+      #
+      #   torch::stable::Device::has_index: bool () const noexcept
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: index
+      #
+      #   torch::stable::Device::index: DeviceIndex () const noexcept
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: is_cpu
+      #
+      #   torch::stable::Device::is_cpu: bool () const noexcept
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: is_cuda
+      #
+      #   torch::stable::Device::is_cuda: bool () const noexcept
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: set_index
+      #
+      #   torch::stable::Device::set_index: void (DeviceIndex)
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: type
+      #
+      #   torch::stable::Device::type: DeviceType () const noexcept
+      #
+      # native: C++ call; CPU build
+    end
+  end
+
+  module Stable
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
+    class Generator
+      ##
+      # :singleton-method: new
+      #
+      #   torch::stable::Generator::Generator: void (AtenGeneratorHandle)
+      #   torch::stable::Generator::Generator: void (Generator &&) noexcept
+      #   torch::stable::Generator::Generator: void (const Generator &)
+      #
+      # native: C++ call; CPU build
+    end
+  end
+
+  module Stable
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody instancji).
+    class Generator
+      ##
+      # :method: assign
+      #
+      #   torch::stable::Generator::operator=: Generator &(Generator &&) noexcept
+      #   torch::stable::Generator::operator=: Generator &(const Generator &)
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: close
+      #
+      #   torch::stable::Generator::~Generator: void ()
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: device
+      #
+      #   torch::stable::Generator::device: Device () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: get
+      #
+      #   torch::stable::Generator::get: AtenGeneratorHandle () const
+      #
+      # native: C++ call; CPU build
+    end
+  end
+
+  module Stable
+    # Rozszerzenia i konfiguracje sprzętowe 1.9 (metody modułu).
     class Tensor
       ##
       # :singleton-method: new
       #
+      #   torch::stable::Tensor::Tensor: void ()
       #   torch::stable::Tensor::Tensor: void (AtenTensorHandle)
       #   torch::stable::Tensor::Tensor: void (Tensor &&) noexcept
       #   torch::stable::Tensor::Tensor: void (const Tensor &)
@@ -7573,6 +9478,14 @@ module RbTorchAI
       # native: C++ call; CPU build
 
       ##
+      # :method: const_data_ptr
+      #
+      #   torch::stable::Tensor::const_data_ptr: const T *() const
+      #   torch::stable::Tensor::const_data_ptr: const void *() const
+      #
+      # native: C++ call; CPU build
+
+      ##
       # :method: data_ptr
       #
       #   torch::stable::Tensor::data_ptr: void *() const
@@ -7580,9 +9493,30 @@ module RbTorchAI
       # native: C++ call; CPU build
 
       ##
+      # :method: defined
+      #
+      #   torch::stable::Tensor::defined: bool () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: device
+      #
+      #   torch::stable::Tensor::device: Device () const
+      #
+      # native: C++ call; CPU build
+
+      ##
       # :method: dim
       #
       #   torch::stable::Tensor::dim: int64_t () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: element_size
+      #
+      #   torch::stable::Tensor::element_size: size_t () const
       #
       # native: C++ call; CPU build
 
@@ -7596,7 +9530,21 @@ module RbTorchAI
       ##
       # :method: get_device
       #
-      #   torch::stable::Tensor::get_device: DeviceIndex () const
+      #   torch::stable::Tensor::get_device: int8_t () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: get_device_index
+      #
+      #   torch::stable::Tensor::get_device_index: DeviceIndex () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: has_storage
+      #
+      #   torch::stable::Tensor::has_storage: bool () const
       #
       # native: C++ call; CPU build
 
@@ -7608,9 +9556,31 @@ module RbTorchAI
       # native: C++ call; CPU build
 
       ##
+      # :method: is_cpu
+      #
+      #   torch::stable::Tensor::is_cpu: bool () const
+      #
+      # native: C++ call; CPU build
+
+      ##
       # :method: is_cuda
       #
       #   torch::stable::Tensor::is_cuda: bool () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: layout
+      #
+      #   torch::stable::Tensor::layout: Layout () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: mutable_data_ptr
+      #
+      #   torch::stable::Tensor::mutable_data_ptr: T *() const
+      #   torch::stable::Tensor::mutable_data_ptr: void *() const
       #
       # native: C++ call; CPU build
 
@@ -7622,6 +9592,20 @@ module RbTorchAI
       # native: C++ call; CPU build
 
       ##
+      # :method: scalar_type
+      #
+      #   torch::stable::Tensor::scalar_type: ScalarType () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: set_requires_grad
+      #
+      #   torch::stable::Tensor::set_requires_grad: const Tensor &(bool) const
+      #
+      # native: C++ call; CPU build
+
+      ##
       # :method: size
       #
       #   torch::stable::Tensor::size: int64_t (int64_t) const
@@ -7629,9 +9613,30 @@ module RbTorchAI
       # native: C++ call; CPU build
 
       ##
+      # :method: sizes
+      #
+      #   torch::stable::Tensor::sizes: IntHeaderOnlyArrayRef () const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: storage_offset
+      #
+      #   torch::stable::Tensor::storage_offset: int64_t () const
+      #
+      # native: C++ call; CPU build
+
+      ##
       # :method: stride
       #
       #   torch::stable::Tensor::stride: int64_t (int64_t) const
+      #
+      # native: C++ call; CPU build
+
+      ##
+      # :method: strides
+      #
+      #   torch::stable::Tensor::strides: IntHeaderOnlyArrayRef () const
       #
       # native: C++ call; CPU build
     end
@@ -7699,21 +9704,21 @@ module RbTorchAI
     #
     #   torch::unwind::libraryFor: std::optional<std::pair<std::string, uint64_t>> (void *)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: symbolize
     #
     #   torch::unwind::symbolize: std::vector<Frame> (const std::vector<void *> &, Mode)
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
 
     ##
     # :singleton-method: unwind
     #
     #   torch::unwind::unwind: std::vector<void *> ()
     #
-    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.8.0 wheel)
+    # native: C++ call; --enable-python build (embedded CPython 3.13 with the torch 2.15.0 wheel)
   end
 
   module Utils

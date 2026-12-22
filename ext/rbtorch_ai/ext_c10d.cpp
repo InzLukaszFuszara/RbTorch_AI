@@ -14,11 +14,13 @@
 #include <torch/csrc/distributed/c10d/TCPStore.hpp>
 #include <torch/csrc/distributed/c10d/Types.hpp>
 #include <torch/csrc/distributed/c10d/Utils.hpp>
+#include <torch/csrc/distributed/c10d/Window.hpp>
 #include <torch/csrc/distributed/c10d/Work.hpp>
 #include <torch/csrc/distributed/c10d/comm.hpp>
 #include <torch/csrc/distributed/c10d/debug.h>
 #include <torch/csrc/distributed/c10d/default_comm_hooks.hpp>
 #include "ext_common.hpp"
+#include "gvl.hpp"
 
 namespace rbtorch {
 namespace lifetime { bool future_box(VALUE, c10::IValue&); }
@@ -29,11 +31,14 @@ using WorkP = c10::intrusive_ptr<c10d::Work>;
 using BackendP = c10::intrusive_ptr<c10d::Backend>;
 using GroupP = c10::intrusive_ptr<c10d::ProcessGroup>;
 using OpP = c10::intrusive_ptr<c10d::ReduceOp>;
+using WindowP = c10::intrusive_ptr<c10d::Window>;
+using OptsP = c10::intrusive_ptr<c10d::Backend::Options>;
+using SupP = c10::intrusive_ptr<c10d::_SupplementBase>;
 using FutureP = c10::intrusive_ptr<c10::ivalue::Future>;
 using Tensors = std::vector<at::Tensor>;
 
 VALUE store_class, hash_store_class, file_store_class, tcp_store_class, prefix_store_class, work_class,
-    backend_class, group_class, reduce_op_class, supplement_class, bucket_class, hook_class, options_class;
+    backend_class, group_class, reduce_op_class, supplement_class, bucket_class, hook_class, options_class, window_class;
 
 FutureP future_arg(VALUE v) {
     c10::IValue box;
@@ -59,7 +64,8 @@ void sync_list(VALUE array, const Tensors& values) {
 // Enums as Symbols.
 const char* const op_types[] = {"broadcast", "allreduce", "allreduce_coalesced", "reduce", "allgather",
     "_allgather_base", "allgather_coalesced", "gather", "scatter", "reduce_scatter", "alltoall_base", "alltoall",
-    "send", "recv", "recvanysource", "barrier", "_reduce_scatter_base", "coalesced", "_allreduce_sparse"};
+    "send", "recv", "recvanysource", "barrier", "_reduce_scatter_base", "coalesced", "_allreduce_sparse",
+    "reduce_scatter_tensor_coalesced", "allgather_into_tensor_coalesced"};
 c10d::OpType op_type(VALUE v) {
     if (RB_INTEGER_TYPE_P(v)) return static_cast<c10d::OpType>(integer(v));
     std::string n = SYMBOL_P(v) ? rb_id2name(SYM2ID(v)) : str(v);
@@ -160,10 +166,143 @@ VALUE options_value(const O& o) {
     return h;
 }
 
+// PutOptions, SignalOptions, WaitSignalOptions: {timeout:, hints:}.
+std::unordered_map<std::string, std::string> string_map(VALUE hash) {
+    if (!RB_TYPE_P(hash, T_HASH)) throw Mismatch{};
+    std::unordered_map<std::string, std::string> out;
+    VALUE keys = rb_funcall(hash, rb_intern("keys"), 0);
+    for (long i = 0; i < RARRAY_LEN(keys); ++i) {
+        VALUE k = rb_ary_entry(keys, i);
+        out[SYMBOL_P(k) ? rb_id2name(SYM2ID(k)) : str(k)] = str(rb_hash_aref(hash, k));
+    }
+    return out;
+}
+VALUE string_map_value(const std::unordered_map<std::string, std::string>& map) {
+    VALUE h = rb_hash_new();
+    for (auto& [k, v] : std::map<std::string, std::string>(map.begin(), map.end())) rb_hash_aset(h, rstr(k), rstr(v));
+    return h;
+}
+template <class O>
+O window_options(VALUE h) {
+    if (!NIL_P(h) && !RB_TYPE_P(h, T_HASH)) throw Mismatch{};
+    O o;
+    VALUE v;
+    if (!NIL_P(v = get(h, "timeout"))) o.timeout = millis(v);
+    if (!NIL_P(v = get(h, "hints"))) o.hints = string_map(v);
+    return o;
+}
+template <class O>
+VALUE window_options_value(const O& o) {
+    VALUE h = rb_hash_new();
+    rb_hash_aset(h, symbol("timeout"), millis_value(o.timeout));
+    rb_hash_aset(h, symbol("hints"), string_map_value(o.hints));
+    return h;
+}
+// ReconfigureOptions: {uuid:, handles:, timeout:, hints:}; an Array orders the ranks, a Set does not.
+c10d::ReconfigureOptions reconfigure_options(VALUE h) {
+    if (!RB_TYPE_P(h, T_HASH)) throw Mismatch{};
+    c10d::ReconfigureOptions o;
+    VALUE v;
+    if (!NIL_P(v = get(h, "uuid"))) o.uuid = integer(v);
+    if (!NIL_P(v = get(h, "handles"))) {
+        if (RB_TYPE_P(v, T_ARRAY)) {
+            o.handles = jit::strings(v);
+        } else {
+            auto items = [&] { return rb_funcall(v, rb_intern("to_a"), 0); };
+            auto names = jit::strings(protect(items));
+            o.handles = std::unordered_set<std::string>(names.begin(), names.end());
+        }
+    }
+    if (!NIL_P(v = get(h, "timeout"))) o.timeout = millis(v);
+    if (!NIL_P(v = get(h, "hints"))) o.hints = string_map(v);
+    return o;
+}
+VALUE reconfigure_options_value(const c10d::ReconfigureOptions& o) {
+    VALUE h = rb_hash_new();
+    rb_hash_aset(h, symbol("uuid"), rint(o.uuid));
+    VALUE handles;
+    if (auto ordered = std::get_if<std::vector<std::string>>(&o.handles)) {
+        handles = jit::strings_value(*ordered);
+    } else {
+        auto& set = std::get<std::unordered_set<std::string>>(o.handles);
+        std::vector<std::string> names(set.begin(), set.end());
+        std::sort(names.begin(), names.end());
+        VALUE items = jit::strings_value(names);
+        auto convert = [&] { return rb_funcall(items, rb_intern("to_set"), 0); };
+        handles = protect(convert);
+    }
+    rb_hash_aset(h, symbol("handles"), handles);
+    rb_hash_aset(h, symbol("timeout"), o.timeout ? millis_value(*o.timeout) : Qnil);
+    rb_hash_aset(h, symbol("hints"), string_map_value(o.hints));
+    return h;
+}
+
 // ------------------------------------------------------------------------------------------
 // Work.
 VALUE wrap_work(WorkP w) { return w ? Owned<WorkP>::create(work_class, std::move(w)) : Qnil; }
 WorkP work_arg(VALUE v) { return held<WorkP>(v); }
+
+// ------------------------------------------------------------------------------------------
+// Hooks.hpp: the argument structs are Hashes. A hook given to a Ruby Backend subclass is a Proc
+// that calls the C++ std::function.
+const char* const hook_ops[] = {"send", "recv", "broadcast", "allreduce", "reduce", "allgather", "reduce_scatter",
+    "alltoall", "barrier", "scatter", "gather", "split", "new_window", "allreduce_coalesced", "allgather_base",
+    "allgather_coalesced", "allgather_into_tensor_coalesced", "reduce_scatter_base", "reduce_scatter_tensor_coalesced",
+    "alltoall_base", "unknown"};
+c10d::HookOpName hook_op(VALUE v) {
+    std::string n = SYMBOL_P(v) ? rb_id2name(SYM2ID(v)) : str(v);
+    for (size_t i = 0; i < std::size(hook_ops); ++i)
+        if (n == hook_ops[i]) return static_cast<c10d::HookOpName>(i);
+    TORCH_CHECK(false, "Unknown HookOpName: ", n);
+}
+VALUE hook_op_value(c10d::HookOpName n) { return symbol(hook_ops[static_cast<size_t>(n)]); }
+VALUE hash_of(std::initializer_list<std::pair<const char*, VALUE>> items) {
+    VALUE h = rb_hash_new();
+    for (auto& [k, v] : items) rb_hash_aset(h, symbol(k), v);
+    return h;
+}
+VALUE hook_args(const c10d::PreHookArgs& a) {
+    return hash_of({{"name", hook_op_value(a.name)}, {"async_op", flag(a.async_op)},
+                    {"input_tensors", jit::tensors_value(a.input_tensors)},
+                    {"output_tensors", jit::tensors_value(a.output_tensors)}, {"root", rint(a.root)}, {"op_id", rint(a.op_id)}});
+}
+VALUE hook_args(const c10d::PostHookArgs& a) {
+    return hash_of({{"name", hook_op_value(a.name)}, {"async_op", flag(a.async_op)}, {"work", wrap_work(a.work)},
+                    {"op_id", rint(a.op_id)}});
+}
+VALUE hook_args(const c10d::CompletionHookArgs& a) {
+    return hash_of({{"completion_key", ULL2NUM(a.completionKey)}, {"duration_ms", a.duration_ms ? DBL2NUM(*a.duration_ms) : Qnil}});
+}
+// The Ruby hook of register_*_hook(id) { |args| }: kept by the C++ function, called with the GVL.
+template <class Args>
+std::function<void(const Args&)> ruby_hook(VALUE callable) {
+    auto held = std::make_shared<gvl::Held>(callable);
+    return [held](const Args& args) { gvl::with_gvl([&] { call(held->get(), {hook_args(args)}); }); };
+}
+c10d::AbortHook ruby_abort_hook(VALUE callable) {
+    auto held = std::make_shared<gvl::Held>(callable);
+    return [held] { gvl::with_gvl([&] { call(held->get(), {}); }); };
+}
+using HookCall = std::function<void(VALUE)>;
+VALUE hook_proc(HookCall f) {
+    static VALUE holder = [] {
+        VALUE k = define_class("C10d::HookFunction");
+        rb_gc_register_mark_object(k);
+        return k;
+    }();
+    VALUE data = Owned<HookCall>::create(holder, std::move(f));
+    return rb_proc_new(+[](RB_BLOCK_CALL_FUNC_ARGLIST(argument, function)) -> VALUE {
+        return checked([&] {
+            Owned<HookCall>::get(function)(argc ? argument : Qnil);
+            return Qnil;
+        });
+    }, data);
+}
+VALUE block_arg(int argc, VALUE* argv, int index) {
+    if (argc > index) return argv[index];
+    TORCH_CHECK(rb_block_given_p(), "A block or a callable is required");
+    return rb_block_proc();
+}
 
 // ------------------------------------------------------------------------------------------
 // Ruby subclasses: does the Ruby class of self define the method below the binding class?
@@ -224,6 +363,14 @@ struct RubyStore final : c10d::Store {
     void wait(const std::vector<std::string>& keys, const std::chrono::milliseconds& timeout) override {
         if (!has("wait")) missing("wait");
         invoke(self, "wait", {jit::strings_value(keys), millis_value(timeout)});
+    }
+    std::vector<std::string> listKeys() override {
+        if (!has("list_keys")) return c10d::Store::listKeys();
+        return jit::strings(invoke(self, "list_keys", {}));
+    }
+    void barrier(const std::string& key, int64_t world_size, const std::chrono::milliseconds& timeout) override {
+        if (!has("barrier")) return c10d::Store::barrier(key, world_size, timeout);
+        invoke(self, "barrier", {rstr(key), rint(world_size), millis_value(timeout)});
     }
 };
 
@@ -317,6 +464,22 @@ void register_stores(VALUE c10d) {
     XDEF(store_class, "queue_push", 2, 2, store_ref(self).queuePush(str(argv[0]), byte_vector(argv[1])); return Qnil;);
     XDEF(store_class, "queue_pop", 1, 2, return bytes_value(store_ref(self).queuePop(str(argv[0]), argc < 2 || RTEST(argv[1]))););
     XDEF(store_class, "queue_len", 1, 1, return rint(store_ref(self).queueLen(str(argv[0]))););
+    // The base bodies are called for a Ruby subclass, so that its method can use super.
+    XDEF(store_class, "list_keys", 0, 0, {
+        auto& s = store_ref(self);
+        auto keys = dynamic_cast<RubyStore*>(&s) ? s.c10d::Store::listKeys() : s.listKeys();
+        std::sort(keys.begin(), keys.end());
+        return jit::strings_value(keys);
+    });
+    XDEF(store_class, "barrier", 2, 3, {
+        auto& s = store_ref(self);
+        auto key = str(argv[0]);
+        auto size = integer(argv[1]);
+        if (dynamic_cast<RubyStore*>(&s)) s.c10d::Store::barrier(key, size, argc == 3 ? millis(argv[2]) : s.getTimeout());
+        else if (argc == 3) s.barrier(key, size, millis(argv[2]));
+        else static_cast<c10d::Store&>(s).barrier(key, size);
+        return Qnil;
+    });
     XDEF(store_class, "close", 0, 0, Owned<StoreP>::get(self).reset(); return Qnil;);
 
     hash_store_class = define_class("C10d::HashStore", store_class);
@@ -375,17 +538,17 @@ void register_stores(VALUE c10d) {
 // ReduceOp, supplements, Work.
 void register_types(VALUE c10d) {
     supplement_class = define_class("C10d::SupplementBase");
-    VALUE pre_mul = define_class("C10d::NCCLPreMulSumSupplement", supplement_class);
-    using SupP = c10::intrusive_ptr<c10d::_SupplementBase>;
+    VALUE pre_mul = define_class("C10d::PreMulSumSupplement", supplement_class);
+    rb_define_const(c10d, "NCCLPreMulSumSupplement", pre_mul);  // alias, as in Types.hpp
     XSDEF(pre_mul, "new", 1, 1, {
         if (rb_typeddata_is_kind_of(argv[0], &type_descriptor))
-            return Owned<SupP>::create(self, c10::make_intrusive<c10d::NCCLPreMulSumSupplement>(tensor(argv[0])));
-        return Owned<SupP>::create(self, c10::make_intrusive<c10d::NCCLPreMulSumSupplement>(NUM2DBL(rb_to_float(argv[0]))));
+            return Owned<SupP>::create(self, c10::make_intrusive<c10d::PreMulSumSupplement>(tensor(argv[0])));
+        return Owned<SupP>::create(self, c10::make_intrusive<c10d::PreMulSumSupplement>(NUM2DBL(rb_to_float(argv[0]))));
     });
     XDEF(pre_mul, "double_factor", 0, 0,
-         return DBL2NUM(static_cast<c10d::NCCLPreMulSumSupplement&>(*held<SupP>(self)).double_factor););
+         return DBL2NUM(static_cast<c10d::PreMulSumSupplement&>(*held<SupP>(self)).double_factor););
     XDEF(pre_mul, "tensor_factor", 0, 0, {
-        auto& t = static_cast<c10d::NCCLPreMulSumSupplement&>(*held<SupP>(self)).tensor_factor;
+        auto& t = static_cast<c10d::PreMulSumSupplement&>(*held<SupP>(self)).tensor_factor;
         return t.defined() ? wrap_tensor(t) : Qnil;
     });
     XDEF(supplement_class, "close", 0, 0, Owned<SupP>::get(self).reset(); return Qnil;);  // ~_SupplementBase
@@ -417,9 +580,16 @@ void register_types(VALUE c10d) {
     });
     XDEF(reduce_op_class, "supplement", 0, 0, {
         auto& s = reduce_op_ref(self).supplement_;
-        return s ? Owned<SupP>::create(rb_path2class("RbTorchAI::C10d::NCCLPreMulSumSupplement"), s) : Qnil;
+        return s ? Owned<SupP>::create(rb_path2class("RbTorchAI::C10d::PreMulSumSupplement"), s) : Qnil;
     });
     XDEF(reduce_op_class, "close", 0, 0, Owned<OpP>::get(self).reset(); return Qnil;);
+
+    // makePreMulSum<T>(factor): T = double or at::Tensor.
+    XSDEF(c10d, "make_pre_mul_sum", 1, 1, {
+        if (rb_typeddata_is_kind_of(argv[0], &type_descriptor)) return wrap_reduce_op(c10d::makePreMulSum(at::Tensor(tensor(argv[0]))));
+        return wrap_reduce_op(c10d::makePreMulSum(NUM2DBL(rb_to_float(argv[0]))));
+    });
+    XSDEF(c10d, "is_complex_view_as_real_allowed", 1, 1, return flag(c10d::isComplexViewAsRealAllowed(reduce_op(argv[0]))););
 
     work_class = define_class("C10d::Work");
     rb_gc_register_mark_object(work_class);
@@ -458,6 +628,11 @@ void register_types(VALUE c10d) {
     XDEF(work_class, "get_duration", 0, 0, return DBL2NUM(work_arg(self)->getDuration()););
     XDEF(work_class, "get_sequencenumber", 0, 0, return ULL2NUM(work_arg(self)->getSequencenumber()););
     XDEF(work_class, "retrieve_op_type", 0, 0, return op_type_value(work_arg(self)->retrieveOpType()););
+    XDEF(work_class, "block_current_stream", 0, 0, work_arg(self)->blockCurrentStream(); return Qnil;);
+    XDEF(work_class, "get_timeout", 0, 0, return millis_value(work_arg(self)->getTimeout()););
+    XDEF(work_class, "get_completion_key", 0, 0, return ULL2NUM(work_arg(self)->getCompletionKey()););
+    XSDEF(c10d, "set_comm_profiling_name", 1, 1, c10d::set_comm_profiling_name(str(argv[0])); return Qnil;);
+    XSDEF(c10d, "get_comm_profiling_name", 0, 0, return rstr(c10d::get_comm_profiling_name()););
     XDEF(work_class, "close", 0, 0, Owned<WorkP>::get(self).reset(); return Qnil;);  // ~Work
 
     VALUE info = define_class("C10d::WorkInfo");
@@ -481,7 +656,88 @@ void register_types(VALUE c10d) {
 }
 
 // ------------------------------------------------------------------------------------------
+// Window: C++ windows returned by a backend and Ruby subclasses.
+const char* const window_access[] = {"unified", "separate"};
+struct RubyWindow final : c10d::Window {
+    VALUE self = Qnil;
+    bool has(const char* name) const { return overrides(self, window_class, name); }
+    static WorkP work(VALUE v) { return NIL_P(v) ? WorkP() : work_arg(v); }
+    void tensor_register(const at::Tensor& tensor, bool owning) override {
+        if (!has("tensor_register")) return c10d::Window::tensor_register(tensor, owning);
+        invoke(self, "tensor_register", {wrap_tensor(tensor), flag(owning)});
+    }
+    void tensor_deregister() override {
+        if (!has("tensor_deregister")) return c10d::Window::tensor_deregister();
+        invoke(self, "tensor_deregister", {});
+    }
+    WorkP put(const at::Tensor& tensor, int64_t rank, int64_t offset, bool async, const c10d::PutOptions& o) override {
+        if (!has("put")) return c10d::Window::put(tensor, rank, offset, async, o);
+        return work(invoke(self, "put", {wrap_tensor(tensor), rint(rank), rint(offset), flag(async), window_options_value(o)}));
+    }
+    at::Tensor map_remote_tensor(int64_t rank) override {
+        if (!has("map_remote_tensor")) return c10d::Window::map_remote_tensor(rank);
+        return jit::tensor_arg(invoke(self, "map_remote_tensor", {rint(rank)}));
+    }
+    WorkP signal(int64_t rank, bool async, const c10d::SignalOptions& o) override {
+        if (!has("signal")) return c10d::Window::signal(rank, async, o);
+        return work(invoke(self, "signal", {rint(rank), flag(async), window_options_value(o)}));
+    }
+    WorkP wait_signal(int64_t rank, bool async, const c10d::WaitSignalOptions& o) override {
+        if (!has("wait_signal")) return c10d::Window::wait_signal(rank, async, o);
+        return work(invoke(self, "wait_signal", {rint(rank), flag(async), window_options_value(o)}));
+    }
+    c10d::WindowAttr get_attr(int64_t rank) override {
+        if (!has("get_attr")) return c10d::Window::get_attr(rank);
+        VALUE v = get(invoke(self, "get_attr", {rint(rank)}), "access_type");
+        return {is_symbol(v, "separate") ? c10d::WindowAccessType::SEPARATE : c10d::WindowAccessType::UNIFIED};
+    }
+};
+VALUE wrap_window(WindowP w) {
+    if (!w) return Qnil;
+    if (auto r = dynamic_cast<RubyWindow*>(w.get())) return r->self;
+    return Owned<WindowP>::create(window_class, std::move(w));
+}
+#define WINDOW(self, call) \
+    (dynamic_cast<RubyWindow*>(held<WindowP>(self).get()) ? held<WindowP>(self)->c10d::Window::call : held<WindowP>(self)->call)
+void register_window(VALUE) {
+    window_class = define_class("C10d::Window");
+    rb_gc_register_mark_object(window_class);
+    VALUE k = window_class;
+    rb_define_alloc_func(k, +[](VALUE klass) { return checked([&] { return Owned<WindowP>::create(klass, WindowP()); }); });
+    XDEF(k, "initialize", 0, 0, {
+        auto w = c10::make_intrusive<RubyWindow>();
+        w->self = self;
+        rb_gc_register_mark_object(self);
+        Owned<WindowP>::get(self) = w;
+        return self;
+    });
+    XDEF(k, "tensor_register", 1, 2, WINDOW(self, tensor_register(jit::tensor_arg(argv[0]), argc < 2 || RTEST(argv[1]))); return Qnil;);
+    XDEF(k, "tensor_deregister", 0, 0, WINDOW(self, tensor_deregister()); return Qnil;);
+    XDEF(k, "put", 4, 5, {
+        auto o = window_options<c10d::PutOptions>(argc == 5 ? argv[4] : Qnil);
+        return wrap_work(WINDOW(self, put(jit::tensor_arg(argv[0]), integer(argv[1]), integer(argv[2]), RTEST(argv[3]), o)));
+    });
+    XDEF(k, "map_remote_tensor", 1, 1, return wrap_tensor(WINDOW(self, map_remote_tensor(integer(argv[0])))););
+    XDEF(k, "signal", 2, 3, {
+        auto o = window_options<c10d::SignalOptions>(argc == 3 ? argv[2] : Qnil);
+        return wrap_work(WINDOW(self, signal(integer(argv[0]), RTEST(argv[1]), o)));
+    });
+    XDEF(k, "wait_signal", 2, 3, {
+        auto o = window_options<c10d::WaitSignalOptions>(argc == 3 ? argv[2] : Qnil);
+        return wrap_work(WINDOW(self, wait_signal(integer(argv[0]), RTEST(argv[1]), o)));
+    });
+    XDEF(k, "get_attr", 1, 1, {
+        auto a = WINDOW(self, get_attr(integer(argv[0])));
+        return hash_of({{"access_type", symbol(window_access[static_cast<int>(a.access_type)])}});
+    });
+    XDEF(k, "close", 0, 0, Owned<WindowP>::get(self).reset(); return Qnil;);  // ~Window
+}
+
+// ------------------------------------------------------------------------------------------
 // Backend: C++ backends returned by LibTorch and Ruby subclasses.
+VALUE wrap_options(OptsP o) { return o ? Owned<OptsP>::create(options_class, std::move(o)) : Qnil; }
+OptsP options_arg(VALUE v) { return NIL_P(v) ? OptsP() : held<OptsP>(v); }
+VALUE wrap_backend(BackendP b);
 struct RubyBackend final : c10d::Backend {
     VALUE self = Qnil;
     RubyBackend(int rank, int size) : c10d::Backend(rank, size) {}
@@ -543,11 +799,23 @@ struct RubyBackend final : c10d::Backend {
     RB_LISTS(_reduce_scatter_base, "_reduce_scatter_base", at::Tensor, at::Tensor, c10d::ReduceScatterOptions)
     RB_LISTS(reduce_scatter_tensor_coalesced, "reduce_scatter_tensor_coalesced", Tensors, Tensors, c10d::ReduceScatterOptions)
     RB_LISTS(alltoall, "alltoall", Tensors, Tensors, c10d::AllToAllOptions)
+    RB_LISTS(all_gather_single, "all_gather_single", at::Tensor, at::Tensor, c10d::AllgatherOptions)
+    RB_LISTS(all_gather_single_coalesced, "all_gather_single_coalesced", Tensors, Tensors, c10d::AllgatherOptions)
+    RB_LISTS(gather_single, "gather_single", at::Tensor, at::Tensor, c10d::GatherOptions)
+    RB_LISTS(gather_into_tensor, "gather_into_tensor", at::Tensor, at::Tensor, c10d::GatherOptions)
+    RB_LISTS(reduce_scatter_single, "reduce_scatter_single", at::Tensor, at::Tensor, c10d::ReduceScatterOptions)
+    RB_LISTS(reduce_scatter_single_coalesced, "reduce_scatter_single_coalesced", Tensors, Tensors, c10d::ReduceScatterOptions)
 #undef RB_LISTS
     WorkP alltoall_base(at::Tensor& out, at::Tensor& in, std::vector<int64_t>& out_split, std::vector<int64_t>& in_split,
                         const c10d::AllToAllOptions& opts) override {
         if (!has("alltoall_base")) return c10d::Backend::alltoall_base(out, in, out_split, in_split, opts);
         return work(invoke(self, "alltoall_base", {wrap_tensor(out), wrap_tensor(in), jit::ints_value(out_split),
+                                                 jit::ints_value(in_split), options_value(opts)}));
+    }
+    WorkP all_to_all_single(at::Tensor& out, at::Tensor& in, std::vector<int64_t>& out_split, std::vector<int64_t>& in_split,
+                        const c10d::AllToAllOptions& opts) override {
+        if (!has("all_to_all_single")) return c10d::Backend::all_to_all_single(out, in, out_split, in_split, opts);
+        return work(invoke(self, "all_to_all_single", {wrap_tensor(out), wrap_tensor(in), jit::ints_value(out_split),
                                                  jit::ints_value(in_split), options_value(opts)}));
     }
     void monitoredBarrier(const c10d::BarrierOptions& opts, bool wait_all) override {
@@ -598,6 +866,104 @@ struct RubyBackend final : c10d::Backend {
         if (!has("get_error")) return c10d::Backend::getError();
         return static_cast<c10d::ErrorType>(integer(invoke(self, "get_error", {})));
     }
+#define RB_BOOL(cpp, ruby, suffix) \
+    bool cpp() suffix override { return has(ruby) ? RTEST(invoke(self, ruby, {})) : c10d::Backend::cpp(); }
+    RB_BOOL(isInitialized, "is_initialized", )
+    RB_BOOL(supportsShrinking, "supports_shrinking", const)
+    RB_BOOL(supportsReconfigure, "supports_reconfigure", const)
+    RB_BOOL(supportsWindow, "supports_window", const)
+    RB_BOOL(supportsAbortHooks, "supports_abort_hooks", const)
+    RB_BOOL(supportsCompletionHooks, "supports_completion_hooks", const)
+#undef RB_BOOL
+#define RB_VOID(cpp, ruby)                                  \
+    void cpp() override {                                   \
+        if (has(ruby)) invoke(self, ruby, {});              \
+        else c10d::Backend::cpp();                          \
+    }
+    RB_VOID(startTimeEstimate, "start_time_estimate")
+    RB_VOID(suspend, "suspend")
+    RB_VOID(resume, "resume")
+#undef RB_VOID
+    float endTimeEstimate() override {
+        if (!has("end_time_estimate")) return c10d::Backend::endTimeEstimate();
+        return static_cast<float>(NUM2DBL(rb_to_float(invoke(self, "end_time_estimate", {}))));
+    }
+    BackendP backend(VALUE v) const {
+        if (NIL_P(v)) return {};
+        return held<BackendP>(v);
+    }
+    BackendP shrink(const std::vector<int64_t>& ranks, int flags, const OptsP& opts) override {
+        if (!has("shrink")) return c10d::Backend::shrink(ranks, flags, opts);
+        return backend(invoke(self, "shrink", {jit::ints_value(ranks), INT2NUM(flags), wrap_options(opts)}));
+    }
+    BackendP split(const StoreP& store, const std::vector<int>& ranks, const OptsP& opts) override {
+        if (!has("split")) return c10d::Backend::split(store, ranks, opts);
+        VALUE list = jit::ints_value(std::vector<int64_t>(ranks.begin(), ranks.end()));
+        return backend(invoke(self, "split", {wrap_store(store), list, wrap_options(opts)}));
+    }
+    BackendP merge(const StoreP& store, const OptsP& opts, const int& rank, const int& size) override {
+        if (!has("merge")) return c10d::Backend::merge(store, opts, rank, size);
+        return backend(invoke(self, "merge", {wrap_store(store), wrap_options(opts), INT2NUM(rank), INT2NUM(size)}));
+    }
+    OptsP getBackendOptions() override {
+        return has("get_backend_options") ? options_arg(invoke(self, "get_backend_options", {})) : c10d::Backend::getBackendOptions();
+    }
+    void setTimeout(std::chrono::milliseconds timeout) override {
+        if (has("set_timeout")) invoke(self, "set_timeout", {millis_value(timeout)});
+        else c10d::Backend::setTimeout(timeout);
+    }
+    void addEphemeralTimeout(const std::chrono::milliseconds& timeout) override {
+        if (has("add_ephemeral_timeout")) invoke(self, "add_ephemeral_timeout", {millis_value(timeout)});
+        else c10d::Backend::addEphemeralTimeout(timeout);
+    }
+    c10d::ReconfigureHandle get_reconfigure_handle() const override {
+        return has("get_reconfigure_handle") ? str(invoke(self, "get_reconfigure_handle", {}))
+                                             : c10d::Backend::get_reconfigure_handle();
+    }
+    WorkP reconfigure(const c10d::ReconfigureOptions& opts) override {
+        if (!has("reconfigure")) return c10d::Backend::reconfigure(opts);
+        return work(invoke(self, "reconfigure", {reconfigure_options_value(opts)}));
+    }
+    WindowP new_window(const std::optional<at::Tensor>& tensor) override {
+        if (!has("new_window")) return c10d::Backend::new_window(tensor);
+        return held<WindowP>(invoke(self, "new_window", {tensor ? wrap_tensor(*tensor) : Qnil}));
+    }
+    void registerAbortHook(int64_t id, c10d::AbortHook hook) override {
+        if (!has("register_abort_hook")) return c10d::Backend::registerAbortHook(id, std::move(hook));
+        invoke(self, "register_abort_hook", {rint(id), hook_proc([hook](VALUE) { hook(); })});
+    }
+    void unregisterAbortHook(int64_t id) override {
+        if (!has("unregister_abort_hook")) return c10d::Backend::unregisterAbortHook(id);
+        invoke(self, "unregister_abort_hook", {rint(id)});
+    }
+    // The Proc takes {completion_key:, duration_ms:}.
+    void registerCompletionHook(int64_t id, c10d::CompletionHook hook) override {
+        if (!has("register_completion_hook")) return c10d::Backend::registerCompletionHook(id, std::move(hook));
+        invoke(self, "register_completion_hook", {rint(id), hook_proc([hook](VALUE h) {
+            c10d::CompletionHookArgs args;
+            if (!RB_TYPE_P(h, T_HASH)) throw Mismatch{};
+            VALUE v;
+            if (!NIL_P(v = get(h, "completion_key"))) args.completionKey = NUM2ULL(v);
+            if (!NIL_P(v = get(h, "duration_ms"))) args.duration_ms = static_cast<float>(NUM2DBL(rb_to_float(v)));
+            hook(args);
+        })});
+    }
+    void unregisterCompletionHook(int64_t id) override {
+        if (!has("unregister_completion_hook")) return c10d::Backend::unregisterCompletionHook(id);
+        invoke(self, "unregister_completion_hook", {rint(id)});
+    }
+    std::unordered_map<std::string, uint64_t> getMemoryStats() override {
+        if (!has("get_memory_stats")) return c10d::Backend::getMemoryStats();
+        VALUE h = invoke(self, "get_memory_stats", {});
+        if (!RB_TYPE_P(h, T_HASH)) throw Mismatch{};
+        std::unordered_map<std::string, uint64_t> out;
+        VALUE keys = rb_funcall(h, rb_intern("keys"), 0);
+        for (long i = 0; i < RARRAY_LEN(keys); ++i) {
+            VALUE k = rb_ary_entry(keys, i);
+            out[SYMBOL_P(k) ? rb_id2name(SYM2ID(k)) : str(k)] = NUM2ULL(rb_hash_aref(h, k));
+        }
+        return out;
+    }
 };
 
 c10d::Backend& backend_ref(VALUE v) { return *held<BackendP>(v); }
@@ -611,6 +977,17 @@ bool is_ruby_backend(VALUE v) { return dynamic_cast<RubyBackend*>(held<BackendP>
 #define BASE_OR_VIRTUAL(self, call) \
     (is_ruby_backend(self) ? backend_ref(self).c10d::Backend::call : backend_ref(self).call)
 
+std::vector<int> int_ranks(VALUE v) {
+    auto ranks = jit::ints(v);
+    return std::vector<int>(ranks.begin(), ranks.end());
+}
+std::optional<at::Tensor> tensor_opt(VALUE v) {
+    return NIL_P(v) ? std::nullopt : std::optional<at::Tensor>(jit::tensor_arg(v));
+}
+void check_pyobject(VALUE self) {
+    c10::impl::getGlobalPyInterpreter();
+    TORCH_CHECK(backend_ref(self).pyobj_slot()->load_pyobj(), "No Python object is attached");
+}
 void register_backend(VALUE c10d) {
     backend_class = define_class("C10d::Backend");
     rb_gc_register_mark_object(backend_class);
@@ -627,14 +1004,27 @@ void register_backend(VALUE c10d) {
         return self;
     });
     options_class = define_class("C10d::Backend::Options");
-    using OptsP = c10::intrusive_ptr<c10d::Backend::Options>;
+    rb_gc_register_mark_object(options_class);
+    // Options(backend, timeout = default) or Options(const Options&).
     XSDEF(options_class, "new", 1, 2, {
+        if (rb_typeddata_is_kind_of(argv[0], &Owned<OptsP>::type))
+            return Owned<OptsP>::create(self, c10::make_intrusive<c10d::Backend::Options>(*held<OptsP>(argv[0])));
         auto o = argc == 2 ? c10::make_intrusive<c10d::Backend::Options>(str(argv[0]), millis(argv[1]))
                            : c10::make_intrusive<c10d::Backend::Options>(str(argv[0]));
         return Owned<OptsP>::create(self, std::move(o));
     });
     XDEF(options_class, "backend", 0, 0, return rstr(held<OptsP>(self)->backend););
     XDEF(options_class, "timeout", 0, 0, return millis_value(held<OptsP>(self)->timeout););
+    XDEF(options_class, "clone", 0, 0, return wrap_options(held<OptsP>(self)->clone()););
+    XDEF(options_class, "timeout=", 1, 1, held<OptsP>(self)->timeout = millis(argv[0]); return argv[0];);
+#define OPTION(name, read, write)                                             \
+    XDEF(options_class, #name, 0, 0, return read(held<OptsP>(self)->name););  \
+    XDEF(options_class, #name "=", 1, 1, held<OptsP>(self)->name = write(argv[0]); return argv[0];)
+    OPTION(group_name, rstr, str);
+    OPTION(group_desc, rstr, str);
+    OPTION(use_pg_for_symm_mem_rendezvous, flag, RTEST);
+    OPTION(enable_reconfigure, flag, RTEST);
+#undef OPTION
     XDEF(options_class, "close", 0, 0, Owned<OptsP>::get(self).reset(); return Qnil;);  // ~Options
 
     VALUE k = backend_class;
@@ -681,6 +1071,12 @@ void register_backend(VALUE c10d) {
     LISTS("_reduce_scatter_base", _reduce_scatter_base, T1, T1, c10d::ReduceScatterOptions)
     LISTS("reduce_scatter_tensor_coalesced", reduce_scatter_tensor_coalesced, TS, TS, c10d::ReduceScatterOptions)
     LISTS("alltoall", alltoall, TS, TS, c10d::AllToAllOptions)
+    LISTS("all_gather_single", all_gather_single, T1, T1, c10d::AllgatherOptions)
+    LISTS("all_gather_single_coalesced", all_gather_single_coalesced, TS, TS, c10d::AllgatherOptions)
+    LISTS("gather_single", gather_single, T1, T1, c10d::GatherOptions)
+    LISTS("gather_into_tensor", gather_into_tensor, T1, T1, c10d::GatherOptions)
+    LISTS("reduce_scatter_single", reduce_scatter_single, T1, T1, c10d::ReduceScatterOptions)
+    LISTS("reduce_scatter_single_coalesced", reduce_scatter_single_coalesced, TS, TS, c10d::ReduceScatterOptions)
 #undef LISTS
     XDEF(k, "alltoall_base", 4, 5, {
         auto out = T1(argv[0]);
@@ -689,6 +1085,14 @@ void register_backend(VALUE c10d) {
         auto is = jit::ints(argv[3]);
         auto o = options<c10d::AllToAllOptions>(argc == 5 ? argv[4] : Qnil);
         return wrap_work(BASE_OR_VIRTUAL(self, alltoall_base(out, in, os, is, o)));
+    });
+    XDEF(k, "all_to_all_single", 4, 5, {
+        auto out = T1(argv[0]);
+        auto in = T1(argv[1]);
+        auto os = jit::ints(argv[2]);
+        auto is = jit::ints(argv[3]);
+        auto o = options<c10d::AllToAllOptions>(argc == 5 ? argv[4] : Qnil);
+        return wrap_work(BASE_OR_VIRTUAL(self, all_to_all_single(out, in, os, is, o)));
     });
     XDEF(k, "monitored_barrier", 0, 2, {
         auto o = options<c10d::BarrierOptions>(argc ? argv[0] : Qnil);
@@ -748,6 +1152,61 @@ void register_backend(VALUE c10d) {
         return wrap_tensor(backend_ref(self).allocateTensor(static_cast<long>(integer(argv[0])), opts));
     });
     XDEF(k, "supports_tensor_alloc", 1, 1, return flag(backend_ref(self).supportsTensorAlloc(static_cast<c10::DeviceIndex>(integer(argv[0])))););
+    XDEF(k, "get_backend_options", 0, 0, return wrap_options(BASE_OR_VIRTUAL(self, getBackendOptions())););
+    XDEF(k, "get_use_pg_for_symm_mem_rendezvous", 0, 0, return flag(backend_ref(self).getUsePgForSymmMemRendezvous()););
+    XDEF(k, "set_use_pg_for_symm_mem_rendezvous", 1, 1, backend_ref(self).setUsePgForSymmMemRendezvous(RTEST(argv[0])); return Qnil;);
+    XDEF(k, "is_initialized", 0, 0, return flag(BASE_OR_VIRTUAL(self, isInitialized())););
+    XDEF(k, "supports_shrinking", 0, 0, return flag(BASE_OR_VIRTUAL(self, supportsShrinking())););
+    XDEF(k, "supports_reconfigure", 0, 0, return flag(BASE_OR_VIRTUAL(self, supportsReconfigure())););
+    XDEF(k, "supports_window", 0, 0, return flag(BASE_OR_VIRTUAL(self, supportsWindow())););
+    XDEF(k, "supports_abort_hooks", 0, 0, return flag(BASE_OR_VIRTUAL(self, supportsAbortHooks())););
+    XDEF(k, "supports_completion_hooks", 0, 0, return flag(BASE_OR_VIRTUAL(self, supportsCompletionHooks())););
+    XDEF(k, "start_time_estimate", 0, 0, BASE_OR_VIRTUAL(self, startTimeEstimate()); return Qnil;);
+    XDEF(k, "end_time_estimate", 0, 0, return DBL2NUM(BASE_OR_VIRTUAL(self, endTimeEstimate())););
+    XDEF(k, "suspend", 0, 0, BASE_OR_VIRTUAL(self, suspend()); return Qnil;);
+    XDEF(k, "resume", 0, 0, BASE_OR_VIRTUAL(self, resume()); return Qnil;);
+    XDEF(k, "set_timeout", 1, 1, BASE_OR_VIRTUAL(self, setTimeout(millis(argv[0]))); return Qnil;);
+    XDEF(k, "add_ephemeral_timeout", 1, 1, BASE_OR_VIRTUAL(self, addEphemeralTimeout(millis(argv[0]))); return Qnil;);
+    XDEF(k, "shrink", 1, 3, {
+        auto ranks = jit::ints(argv[0]);
+        int flags = argc > 1 ? static_cast<int>(integer(argv[1])) : 0;
+        auto opts = options_arg(argc > 2 ? argv[2] : Qnil);
+        return wrap_backend(BASE_OR_VIRTUAL(self, shrink(ranks, flags, opts)));
+    });
+    XDEF(k, "split", 3, 3, {
+        auto ranks = int_ranks(argv[1]);
+        return wrap_backend(BASE_OR_VIRTUAL(self, split(held<StoreP>(argv[0]), ranks, options_arg(argv[2]))));
+    });
+    XDEF(k, "merge", 4, 4, {
+        int rank = static_cast<int>(integer(argv[2])), size = static_cast<int>(integer(argv[3]));
+        return wrap_backend(BASE_OR_VIRTUAL(self, merge(held<StoreP>(argv[0]), options_arg(argv[1]), rank, size)));
+    });
+    XDEF(k, "get_reconfigure_handle", 0, 0, return rstr(BASE_OR_VIRTUAL(self, get_reconfigure_handle())););
+    XDEF(k, "reconfigure", 1, 1, return wrap_work(BASE_OR_VIRTUAL(self, reconfigure(reconfigure_options(argv[0])))););
+    XDEF(k, "new_window", 0, 1, return wrap_window(BASE_OR_VIRTUAL(self, new_window(tensor_opt(argc ? argv[0] : Qnil)))););
+    XDEF(k, "register_abort_hook", 1, 2,
+         BASE_OR_VIRTUAL(self, registerAbortHook(integer(argv[0]), ruby_abort_hook(block_arg(argc, argv, 1)))); return Qnil;);
+    XDEF(k, "unregister_abort_hook", 1, 1, BASE_OR_VIRTUAL(self, unregisterAbortHook(integer(argv[0]))); return Qnil;);
+    XDEF(k, "register_completion_hook", 1, 2, {
+        auto hook = ruby_hook<c10d::CompletionHookArgs>(block_arg(argc, argv, 1));
+        BASE_OR_VIRTUAL(self, registerCompletionHook(integer(argv[0]), hook));
+        return Qnil;
+    });
+    XDEF(k, "unregister_completion_hook", 1, 1, BASE_OR_VIRTUAL(self, unregisterCompletionHook(integer(argv[0]))); return Qnil;);
+    XDEF(k, "get_memory_stats", 0, 0, {
+        auto stats = BASE_OR_VIRTUAL(self, getMemoryStats());
+        VALUE h = rb_hash_new();
+        for (auto& [name, value] : std::map<std::string, uint64_t>(stats.begin(), stats.end())) rb_hash_aset(h, rstr(name), ULL2NUM(value));
+        return h;
+    });
+    XDEF(k, "pyobj_slot", 0, 0, return address(backend_ref(self).pyobj_slot()););
+    // The counters are noexcept, so a missing interpreter or object is reported before the call.
+    XDEF(k, "incref_pyobject", 0, 0, check_pyobject(self); backend_ref(self).incref_pyobject(); return Qnil;);
+    XDEF(k, "decref_pyobject", 0, 0, check_pyobject(self); backend_ref(self).decref_pyobject(); return Qnil;);
+    XDEF(k, "try_incref_pyobject", 0, 0, {
+        c10::impl::getGlobalPyInterpreter();
+        return flag(backend_ref(self).try_incref_pyobject());
+    });
     XDEF(k, "close", 0, 0, Owned<BackendP>::get(self).reset(); return Qnil;);  // ~Backend
     (void)c10d;
 }
@@ -819,6 +1278,12 @@ void register_group(VALUE c10d) {
     LISTS("_reduce_scatter_base", _reduce_scatter_base, T1, T1, c10d::ReduceScatterOptions)
     LISTS("reduce_scatter_tensor_coalesced", reduce_scatter_tensor_coalesced, TS, TS, c10d::ReduceScatterOptions)
     LISTS("alltoall", alltoall, TS, TS, c10d::AllToAllOptions)
+    LISTS("all_gather_single", all_gather_single, T1, T1, c10d::AllgatherOptions)
+    LISTS("all_gather_single_coalesced", all_gather_single_coalesced, TS, TS, c10d::AllgatherOptions)
+    LISTS("gather_single", gather_single, T1, T1, c10d::GatherOptions)
+    LISTS("gather_into_tensor", gather_into_tensor, T1, T1, c10d::GatherOptions)
+    LISTS("reduce_scatter_single", reduce_scatter_single, T1, T1, c10d::ReduceScatterOptions)
+    LISTS("reduce_scatter_single_coalesced", reduce_scatter_single_coalesced, TS, TS, c10d::ReduceScatterOptions)
 #undef LISTS
     XDEF(k, "alltoall_base", 4, 5, {
         auto out = T1(argv[0]);
@@ -827,6 +1292,14 @@ void register_group(VALUE c10d) {
         auto is = jit::ints(argv[3]);
         auto o = options<c10d::AllToAllOptions>(argc == 5 ? argv[4] : Qnil);
         return wrap_work(group_ref(self).alltoall_base(out, in, os, is, o));
+    });
+    XDEF(k, "all_to_all_single", 4, 5, {
+        auto out = T1(argv[0]);
+        auto in = T1(argv[1]);
+        auto os = jit::ints(argv[2]);
+        auto is = jit::ints(argv[3]);
+        auto o = options<c10d::AllToAllOptions>(argc == 5 ? argv[4] : Qnil);
+        return wrap_work(group_ref(self).all_to_all_single(out, in, os, is, o));
     });
     XDEF(k, "monitored_barrier", 0, 2, {
         auto o = options<c10d::BarrierOptions>(argc ? argv[0] : Qnil);
@@ -896,6 +1369,88 @@ void register_group(VALUE c10d) {
     XDEF(k, "release_resources", 0, 0, group_ref(self).release_resources(); return Qnil;);
     XDEF(k, "shutdown", 0, 0, group_ref(self).shutdown(); return Qnil;);
     XDEF(k, "abort", 0, 0, group_ref(self).abort(); return Qnil;);
+    XDEF(k, "get_store", 0, 0, return wrap_store(group_ref(self).getStore()););
+    XDEF(k, "set_timeout", 1, 1, group_ref(self).setTimeout(millis(argv[0])); return Qnil;);
+    XDEF(k, "add_ephemeral_timeout", 1, 1, group_ref(self).addEphemeralTimeout(millis(argv[0])); return Qnil;);
+    XDEF(k, "increment_split_count", 0, 0, return rint(group_ref(self).incrementSplitCount()););
+    XDEF(k, "has_backend_for_device_type", 1, 1, return flag(group_ref(self).hasBackendForDeviceType(device_type(argv[0]))););
+    XDEF(k, "get_use_pg_for_symm_mem_rendezvous", 0, 0, return flag(group_ref(self).getUsePgForSymmMemRendezvous()););
+    XDEF(k, "set_use_pg_for_symm_mem_rendezvous", 1, 1, group_ref(self).setUsePgForSymmMemRendezvous(RTEST(argv[0])); return Qnil;);
+    XDEF(k, "supports_reconfigure", 0, 0, return flag(group_ref(self).supportsReconfigure()););
+    XDEF(k, "get_reconfigure_handle", 0, 0, return rstr(group_ref(self).get_reconfigure_handle()););
+    XDEF(k, "reconfigure", 1, 1, return wrap_work(group_ref(self).reconfigure(reconfigure_options(argv[0]))););
+    XDEF(k, "supports_window", 0, 0, return flag(group_ref(self).supportsWindow()););
+    XDEF(k, "new_window", 0, 1, return wrap_window(group_ref(self).new_window(tensor_opt(argc ? argv[0] : Qnil))););
+    XDEF(k, "supports_abort_hooks", 0, 0, return flag(group_ref(self).supportsAbortHooks()););
+    XDEF(k, "supports_completion_hooks", 0, 0, return flag(group_ref(self).supportsCompletionHooks()););
+    // register_*_hook(id) { |args| } or register_*_hook(id, callable); the hooks run in id order.
+    XDEF(k, "register_abort_hook", 1, 2,
+         group_ref(self).registerAbortHook(integer(argv[0]), ruby_abort_hook(block_arg(argc, argv, 1))); return Qnil;);
+    XDEF(k, "register_completion_hook", 1, 2,
+         group_ref(self).registerCompletionHook(integer(argv[0]), ruby_hook<c10d::CompletionHookArgs>(block_arg(argc, argv, 1)));
+         return Qnil;);
+    XDEF(k, "register_pre_hook", 1, 2,
+         group_ref(self).registerPreHook(integer(argv[0]), ruby_hook<c10d::PreHookArgs>(block_arg(argc, argv, 1))); return Qnil;);
+    XDEF(k, "register_post_hook", 1, 2,
+         group_ref(self).registerPostHook(integer(argv[0]), ruby_hook<c10d::PostHookArgs>(block_arg(argc, argv, 1))); return Qnil;);
+    XDEF(k, "unregister_abort_hook", 1, 1, group_ref(self).unregisterAbortHook(integer(argv[0])); return Qnil;);
+    XDEF(k, "unregister_completion_hook", 1, 1, group_ref(self).unregisterCompletionHook(integer(argv[0])); return Qnil;);
+    XDEF(k, "unregister_pre_hook", 1, 1, group_ref(self).unregisterPreHook(integer(argv[0])); return Qnil;);
+    XDEF(k, "unregister_post_hook", 1, 1, group_ref(self).unregisterPostHook(integer(argv[0])); return Qnil;);
+    // fire_pre_hook(name, async_op, root[, inputs[, outputs]]): a Tensor, an Array of Tensors or (for
+    // one side) an Array of Arrays selects the overload.
+    XDEF(k, "fire_pre_hook", 3, 5, {
+        auto name = hook_op(argv[0]);
+        bool async = RTEST(argv[1]);
+        auto root = integer(argv[2]);
+        auto& g = group_ref(self);
+        if (argc == 3) return rint(g.firePreHook(name, async, root));
+        auto nested = [](VALUE v) { return RB_TYPE_P(v, T_ARRAY) && RARRAY_LEN(v) && RB_TYPE_P(rb_ary_entry(v, 0), T_ARRAY); };
+        if (argc == 4) return rint(g.firePreHook(name, async, root, jit::tensors(argv[3])));
+        if (nested(argv[3])) return rint(g.firePreHook(name, async, root, tensor_lists(argv[3]), jit::tensors(argv[4])));
+        if (nested(argv[4])) return rint(g.firePreHook(name, async, root, jit::tensors(argv[3]), tensor_lists(argv[4])));
+        if (RB_TYPE_P(argv[3], T_ARRAY)) return rint(g.firePreHook(name, async, root, jit::tensors(argv[3]), jit::tensors(argv[4])));
+        return rint(g.firePreHook(name, async, root, jit::tensor_arg(argv[3]), jit::tensor_arg(argv[4])));
+    });
+    XDEF(k, "fire_post_hook", 4, 4, {
+        group_ref(self).firePostHook(hook_op(argv[0]), RTEST(argv[1]), integer(argv[2]), NIL_P(argv[3]) ? WorkP() : work_arg(argv[3]));
+        return Qnil;
+    });
+    // splitGroup(ranks, timeout = nil, opts = nil, name = nil, desc = nil, devices = nil)
+    XDEF(k, "split_group", 1, 6, {
+        auto text = [&](int i) { return argc > i && !NIL_P(argv[i]) ? std::optional<std::string>(str(argv[i])) : std::nullopt; };
+        std::optional<std::chrono::milliseconds> timeout;
+        if (argc > 1 && !NIL_P(argv[1])) timeout = millis(argv[1]);
+        std::optional<OptsP> opts;
+        if (argc > 2 && !NIL_P(argv[2])) opts = held<OptsP>(argv[2]);
+        std::optional<std::vector<c10::Device>> devices;
+        if (argc > 5 && !NIL_P(argv[5])) {
+            if (!RB_TYPE_P(argv[5], T_ARRAY)) throw Mismatch{};
+            devices.emplace();
+            for (long i = 0; i < RARRAY_LEN(argv[5]); ++i) devices->push_back(device(rb_ary_entry(argv[5], i)));
+        }
+        return wrap_group(group_ref(self).splitGroup(int_ranks(argv[0]), timeout, opts, text(3), text(4), devices));
+    });
+    VALUE merge_options = define_class("C10d::ProcessGroup::MergeOptions");
+    using MergeP = c10::intrusive_ptr<c10d::ProcessGroup::MergeOptions>;
+    // MergeOptions(timeout = default, group_name = nil, group_desc = nil)
+    XSDEF(merge_options, "new", 0, 3, {
+        auto text = [&](int i) { return argc > i && !NIL_P(argv[i]) ? std::optional<std::string>(str(argv[i])) : std::nullopt; };
+        auto timeout = argc && !NIL_P(argv[0]) ? millis(argv[0]) : kProcessGroupDefaultTimeout;
+        return Owned<MergeP>::create(self, c10::make_intrusive<c10d::ProcessGroup::MergeOptions>(timeout, text(1), text(2)));
+    });
+    XDEF(merge_options, "timeout", 0, 0, return millis_value(held<MergeP>(self)->timeout););
+    XDEF(merge_options, "group_name", 0, 0, auto& n = held<MergeP>(self)->group_name; return n ? rstr(*n) : Qnil;);
+    XDEF(merge_options, "group_desc", 0, 0, auto& n = held<MergeP>(self)->group_desc; return n ? rstr(*n) : Qnil;);
+    XDEF(merge_options, "close", 0, 0, Owned<MergeP>::get(self).reset(); return Qnil;);  // ~MergeOptions
+    XDEF(k, "merge_remote_group", 3, 3, {
+        int size = static_cast<int>(integer(argv[2]));
+        return wrap_group(group_ref(self).mergeRemoteGroup(held<StoreP>(argv[0]), *held<MergeP>(argv[1]), size));
+    });
+    XSDEF(c10d, "current_process_group", 0, 0, return wrap_group(c10d::currentProcessGroup()););
+    XSDEF(c10d, "set_process_group", 1, 1, c10d::setProcessGroup(NIL_P(argv[0]) ? GroupP() : held<GroupP>(argv[0])); return Qnil;);
+    XSDEF(c10d, "is_process_group_registered", 1, 1, return flag(c10d::is_process_group_registered(str(argv[0]))););
+    XSDEF(c10d, "wait_tensors", 1, 1, return jit::tensors_value(c10d::wait_tensors(jit::tensors(argv[0]))););
     XDEF(k, "get_group_name", 0, 0, return rstr(group_ref(self).getGroupName()););
     XDEF(k, "set_group_name", 1, 1, group_ref(self).setGroupName(str(argv[0])); return Qnil;);
     XDEF(k, "get_group_desc", 0, 0, return rstr(group_ref(self).getGroupDesc()););
@@ -1129,6 +1684,25 @@ void register_utils(VALUE c10d) {
     ASSERT_LIST("assert_cpu", assertCPU)
     ASSERT_LIST("assert_same_device", assertSameDevice)
 #undef ASSERT_LIST
+    XSDEF(c10d, "assert_gather_output_tensor_list", 2, 2,
+          c10d::assertGatherOutputTensorList(fail_fn(), tensor_lists(argv[0]), integer(argv[1])); return Qnil;);
+    XSDEF(c10d, "assert_scatter_input_tensor_list", 2, 2,
+          c10d::assertScatterInputTensorList(fail_fn(), tensor_lists(argv[0]), integer(argv[1])); return Qnil;);
+    XSDEF(c10d, "assert_empty_output_tensor_list", 1, 1,
+          c10d::assertEmptyOutputTensorList(fail_fn(), jit::tensors(argv[0])); return Qnil;);
+    XSDEF(c10d, "assert_empty_input_tensor_list", 1, 1,
+          c10d::assertEmptyInputTensorList(fail_fn(), jit::tensors(argv[0])); return Qnil;);
+    XSDEF(c10d, "assert_non_empty_input_tensor_list", 1, 1,
+          c10d::assertNonEmptyInputTensorList(fail_fn(), size_arg(argv[0])); return Qnil;);
+    XSDEF(c10d, "assert_input_output_tensor_lists_same_size", 2, 2,
+          c10d::assertInputOutputTensorListsSameSize(fail_fn(), size_arg(argv[0]), size_arg(argv[1])); return Qnil;);
+    XSDEF(c10d, "assert_input_tensor_list_size_equals_world_size", 2, 2,
+          c10d::assertInputTensorListSizeEqualsWorldSize(fail_fn(), size_arg(argv[0]), integer(argv[1])); return Qnil;);
+    XSDEF(c10d, "assert_allgather_coalesced_output_tensor_lists", 3, 3,
+          c10d::assertAllgatherCoalescedOutputTensorLists(fail_fn(), tensor_lists(argv[0]), size_arg(argv[1]), integer(argv[2]));
+          return Qnil;);
+    XSDEF(c10d, "assert_all_to_all_tensor_list_sizes", 3, 3,
+          c10d::assertAllToAllTensorListSizes(fail_fn(), size_arg(argv[0]), size_arg(argv[1]), integer(argv[2])); return Qnil;);
     XSDEF(c10d, "assert_root_rank", 2, 2, c10d::assertRootRank(fail_fn(), integer(argv[0]), integer(argv[1])); return Qnil;);
     XSDEF(c10d, "assert_root_tensor", 2, 2, c10d::assertRootTensor(fail_fn(), integer(argv[0]), integer(argv[1])); return Qnil;);
     // assertTypeMatch(type_or_options, tensors, index): a Tensor gives its DeprecatedTypeProperties.
@@ -1256,6 +1830,7 @@ void register_c10d(VALUE mod) {
     VALUE c10d = rb_define_module_under(mod, "C10d");
     register_types(c10d);
     register_stores(c10d);
+    register_window(c10d);
     register_backend(c10d);
     register_group(c10d);
     register_hooks(c10d);

@@ -18,12 +18,10 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     implemented = table('ext-implemented.tsv')
     open = table('ext-open.tsv')
     assert_equal stage_ids, (implemented.map(&:first) + open.map(&:first)).sort
-    assert_equal({ 'native' => 1172, 'adapter' => 27 }, implemented.map { |row| row[5] }.tally)
-    # 14 ID XPU bez sprzętu; reszta to ID dodane lub zmienione w LibTorch 2.15.0 (etap 2.6).
-    hardware, upgrade = open.partition { |row| row[5].include?('brak sprzętu') }
-    assert_equal({ 'xpu' => 14 }, hardware.map { |row| row[3] }.tally)
-    assert_equal 327, upgrade.size
-    assert(upgrade.all? { |row| row[5].include?('LibTorch 2.15.0') })
+    assert_equal({ 'native' => 1499, 'adapter' => 26 }, implemented.map { |row| row[5] }.tally)
+    # 15 ID XPU bez sprzętu i bibliotek.
+    assert(open.all? { |row| row[5].include?('brak sprzętu') })
+    assert_equal({ 'xpu' => 15 }, open.map { |row| row[3] }.tally)
   end
 
   def test_every_path_of_this_build_is_visible
@@ -89,6 +87,34 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     assert_match(/no NVIDIA driver|no CUDA GPUs/i, error.message)
   end
 
+  # Wariant --enable-cuda: ustawienia alokatora i pomoc błędów działają bez GPU.
+  def test_cuda_additions_without_device # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    skip 'wariant --enable-cuda' unless cuda_build?
+    cuda = T::C10::Cuda
+    caching = cuda::CUDACachingAllocator
+    config = caching::CUDAAllocatorConfig
+    assert_includes config.get_keys, 'expandable_segments_reserve'
+    assert_equal 128, config.pinned_max_register_threads
+    assert_equal :unspecified, config.expandable_segments_handle_type
+    spec = caching::ExpandableSegmentReserveSpec.new(0.5)
+    assert_equal 500, spec.resolve_bytes(1000)
+    assert_equal 2 * (1 << 30), caching::ExpandableSegmentReserveSpec.new(2, false).resolve_bytes(1)
+    config.set_default_reserve_for_class('rbtorch', spec)
+    decision = config.expandable_segments_reserve_decision('rbtorch', 1000)
+    assert_equal({ reserve_bytes: 500, class_known: true }, decision)
+    assert_equal [400, 500], [config.clamp_reserve_bytes(decision, 400), config.clamp_reserve_bytes(decision, 900)]
+    assert_equal [0, 0], [caching.get_expandable_segments_count, caching.get_expandable_segments_reserved_bytes]
+    size = caching::StreamSegmentSize.new(nil, true, 64)
+    assert_equal [0, true, 64], [size.stream, size.is_small_pool, size.total_size]
+    assert_kind_of String, cuda.get_cuda_error_help(2)
+    assert_equal '', cuda::CUDAErrorLogCapture.new.get_error_log_suffix
+    assert_nil cuda.c10_cuda_check_implementation(0, 'f', 'g', 1, false, cuda::CUDAErrorLogCapture.new)
+    assert_empty T::Cuda.cublaslt_handle_stream_to_workspace
+    assert_same T::Cuda::MemPool, cuda::MemPool
+    skip 'brak sprzętu: GPU dostępne, uruchom przypadki urządzenia' unless cuda.device_count.zero?
+    assert_raises(RuntimeError) { T::Cuda.get_chosen_workspace_size }
+  end
+
   # Wariant --enable-python: obiekty CPython przez libtorch_python.
   def test_python_objects # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     skip 'wariant --enable-python' unless python_build?
@@ -102,7 +128,24 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     refute py.thp_utils_check_index(py.thp_device_new('cpu'))
     assert py.thp_layout_check(py.thp_layout_new(:strided, 'torch.strided'))
     assert_equal 'TypeError: bad', py.translate_exception_to_python(:type_error, 'bad')
-    assert_raises(NotImplementedError) { py.thp_stream_init(object) }
+    assert_raises(NotImplementedError) { py.thp_exception_init(object) }
+  end
+
+  # Wariant --enable-python: funkcje dodane w LibTorch 2.15.
+  def test_python_additions # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
+    skip 'wariant --enable-python' unless python_build?
+    py = T::Python
+    tensor = T.ones([2])
+    assert_equal [2], py.thp_variable_unpack(py.thp_variable_wrap_move(tensor)).sizes
+    assert_equal [2], tensor.sizes
+    assert_raises(RuntimeError) { py.thp_variable_wrap(tensor, py.thp_utils_pack_int64(1)) }
+    assert_equal(-3, py.thp_utils_unpack_integer(py.thp_utils_pack_int64(-3)))
+    assert_equal (2**64) - 1, py.thp_utils_unpack_integer(py.thp_utils_pack_uint64((2**64) - 1), :uint64)
+    assert_nil py.thp_stream_dealloc_common(T::C10::Stream.new('cpu'))
+    assert_raises(RuntimeError) { py.thp_stream_init(py.thp_utils_pack_int64(1)) }
+    error = assert_raises(RuntimeError) { py.throw_python_error('boom') }
+    assert_match(/RuntimeError: boom/, error.message)
+    assert_equal ['', 'bad'], [py::PyTorchError.type_error.what, py::PyTorchError.type_error('bad').what]
   end
 
   private

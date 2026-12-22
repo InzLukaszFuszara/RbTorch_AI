@@ -4,7 +4,7 @@ c3909f24a84e884a337f	1.9	python	THPDevice_New	PyObject *(const at::Device &)	RbT
 211de64a49371afb16ec	1.9	python	THPDevice_init	void (PyObject *)	RbTorchAI::Python.thp_device_init	native	stage-reference
 254b96686ee08dc01a91	1.9	python	THPDtype_Check	bool (PyObject *)	RbTorchAI::Python.thp_dtype_check	native	stage-reference
 2671aae1d244b1e69bf9	1.9	python	THPDtype_New	PyObject *(at::ScalarType, const std::string &)	RbTorchAI::Python.thp_dtype_new	native	stage-reference
-08ee5a4204eb51153f40	1.9	python	THPDtype_init	void (PyObject *)	RbTorchAI::Python.thp_dtype_init	adapter	stage-reference
+08ee5a4204eb51153f40	1.9	python	THPDtype_init	void (PyObject *)	RbTorchAI::Python.thp_dtype_init	native	stage-reference
 0f7d44d77ef9a05b4f53	1.9	python	THPGenerator_NewWithVar	PyObject *(PyTypeObject *, at::Generator)	RbTorchAI::Python.thp_generator_new_with_var	adapter	stage-reference
 31eb43a8afec3c7c7532	1.9	python	THPGenerator_Unwrap	at::Generator (PyObject *)	RbTorchAI::Python.thp_generator_unwrap	native	stage-reference
 3a9ba9f1ea157951e42c	1.9	python	THPGenerator_Wrap	PyObject *(const at::Generator &)	RbTorchAI::Python.thp_generator_wrap	native	stage-reference
@@ -18,8 +18,8 @@ e11ca026288d443fd023	1.9	python	THPLayout_New	PyObject *(at::Layout, const std::
 29a95778752ae29b2f40	1.9	python	THPPythonScalarType_Check	bool (PyObject *)	RbTorchAI::Python.thp_python_scalar_type_check	native	stage-reference
 bf11ab7d5dec83557488	1.9	python	THPStream_Check	bool (PyObject *)	RbTorchAI::Python.thp_stream_check	native	stage-reference
 56067c7532aab7424c68	1.9	python	THPStream_Wrap	PyObject *(const c10::Stream &)	RbTorchAI::Python.thp_stream_wrap	native	stage-reference
-6f2b77dc925081eac3b2	1.9	python	THPStream_dealloc_common	void (THPStream *)	-	-	open
-7c21bbd90d3614dd7693	1.9	python	THPStream_init	void (PyObject *)	-	-	open
+6f2b77dc925081eac3b2	1.9	python	THPStream_dealloc_common	void (THPStream *)	RbTorchAI::Python.thp_stream_dealloc_common	native	stage-reference
+7c21bbd90d3614dd7693	1.9	python	THPStream_init	void (PyObject *)	RbTorchAI::Python.thp_stream_init	native	stage-reference
 5033c54454799090d94a	1.9	python	THPUtils_checkBool	bool (PyObject *)	RbTorchAI::Python.thp_utils_check_bool	native	stage-reference
 1cd51e475940aa2c7692	1.9	python	THPUtils_checkDouble	bool (PyObject *)	RbTorchAI::Python.thp_utils_check_double	native	stage-reference
 4c24679eb8cbfe5cd5f6	1.9	python	THPUtils_checkIndex	bool (PyObject *)	RbTorchAI::Python.thp_utils_check_index	adapter	stage-reference
@@ -39,7 +39,7 @@ cc17c7a32c8d8dd97d41	1.9	python	THPUtils_unpackComplexDouble	c10::complex<double
 bab998f7435df78713e7	1.9	python	THPUtils_unpackDouble	double (PyObject *)	RbTorchAI::Python.thp_utils_unpack_double	native	stage-reference
 e00f7622e09201d69d78	1.9	python	THPUtils_unpackIndex	int64_t (PyObject *)	RbTorchAI::Python.thp_utils_unpack_index	native	stage-reference
 27d2de9c5a634d24733f	1.9	python	THPUtils_unpackInt	int32_t (PyObject *)	RbTorchAI::Python.thp_utils_unpack_int	native	stage-reference
-5e110eb3c00e0925fc0b	1.9	python	THPUtils_unpackInteger	T (PyObject *)	-	-	open
+5e110eb3c00e0925fc0b	1.9	python	THPUtils_unpackInteger	T (PyObject *)	RbTorchAI::Python.thp_utils_unpack_integer	native	stage-reference
 37cbdfa3ee7bb2801fef	1.9	python	THPUtils_unpackLong	int64_t (PyObject *)	RbTorchAI::Python.thp_utils_unpack_long	native	stage-reference
 e87afc046bd656e912f7	1.9	python	THPUtils_unpackNumberAsBool	bool (PyObject *)	RbTorchAI::Python.thp_utils_unpack_number_as_bool	native	stage-reference
 0836fb225612c4471a3a	1.9	python	THPUtils_unpackUInt32	uint32_t (PyObject *)	RbTorchAI::Python.thp_utils_unpack_uint32	native	stage-reference
@@ -50,9 +50,9 @@ b4970f1b36f4bb654535	1.9	python	THPVariable_CheckExact	bool (PyObject *)	RbTorch
 3859cf2ab72fdabe0b81	1.9	python	THPVariable_Unpack	const at::Tensor &(PyObject *)	RbTorchAI::Python.thp_variable_unpack	native	stage-reference
 eb228183006833f0eab4	1.9	python	THPVariable_Unpack	const at::Tensor &(THPVariable *)	RbTorchAI::Python.thp_variable_unpack_variable	native	stage-reference
 04cea6ece5d64b376978	1.9	python	THPVariable_UnpackList	torch::autograd::variable_list (PyObject *)	RbTorchAI::Python.thp_variable_unpack_list	native	stage-reference
-f506090af13f2bb1388b	1.9	python	THPVariable_Wrap	PyObject *(at::TensorBase &&)	-	-	open
+f506090af13f2bb1388b	1.9	python	THPVariable_Wrap	PyObject *(at::TensorBase &&)	RbTorchAI::Python.thp_variable_wrap_move	native	stage-reference
 80239156489e5d9a202e	1.9	python	THPVariable_Wrap	PyObject *(const at::TensorBase &)	RbTorchAI::Python.thp_variable_wrap	native	stage-reference
-2e1573c80c04dff69fb2	1.9	python	THPVariable_Wrap	PyObject *(const at::TensorBase &, PyTypeObject *)	-	-	open
+2e1573c80c04dff69fb2	1.9	python	THPVariable_Wrap	PyObject *(const at::TensorBase &, PyTypeObject *)	RbTorchAI::Python.thp_variable_wrap	native	stage-reference
 7aa50ceb705a7e88ad3d	1.9	python	THPVariable_WrapList	PyObject *(const torch::autograd::variable_list &)	RbTorchAI::Python.thp_variable_wrap_list	native	stage-reference
 95db9bf0f30b1ea6c3c6	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::AutoDispatchBelowADInplaceOrView::AutoDispatchBelowADInplaceOrView	void ()	RbTorchAI::AutoDispatchBelowADInplaceOrView.new	native	untested
 c34650cb90992664c5cb	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::AutoDispatchBelowAutograd::AutoDispatchBelowAutograd	void ()	RbTorchAI::AutoDispatchBelowAutograd.new	native	untested
@@ -3462,35 +3462,35 @@ ac15919c8252bd111a59	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::cro
 811c3939a401db93dac1	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::crow_indices_copy_outf	at::Tensor &(const at::Tensor &, at::Tensor &)	RbTorchAI.crow_indices_copy_outf	-	error
 352c0cf134749d5cd4b2	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::ctc_loss	at::Tensor (const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::IntArrayRef, int64_t, int64_t, bool)	RbTorchAI.ctc_loss	-	values
 25d766813b46f43a39eb	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::ctc_loss	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, const at::Tensor &, int64_t, int64_t, bool)	RbTorchAI.ctc_loss	-	error
-68f6ebf63c7454b6d1b5	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::CUDABlasHandleWithWorkspace	void (CUDABlasHandleWithWorkspace &&) noexcept	-	-	open
-baf4a9e0547a3de96c1f	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::CUDABlasHandleWithWorkspace	void (cublasHandle_t, cudaStream_t, at::DataPtr, bool)	-	-	open
-c70c626e8f357cdeb39b	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::operator cublasContext *	cublasHandle_t () const noexcept	-	-	open
-e32aa7e9123ed47f3ea1	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::~CUDABlasHandleWithWorkspace	void ()	-	-	open
-8c845bada13e2d251ce8	1.9	cuda	at::cuda::allocateCUDABlasWorkspace	at::DataPtr (size_t)	-	-	open
+68f6ebf63c7454b6d1b5	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::CUDABlasHandleWithWorkspace	void (CUDABlasHandleWithWorkspace &&) noexcept	RbTorchAI::Cuda::CUDABlasHandleWithWorkspace.new	native	stage-reference
+baf4a9e0547a3de96c1f	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::CUDABlasHandleWithWorkspace	void (cublasHandle_t, cudaStream_t, at::DataPtr, bool)	RbTorchAI::Cuda::CUDABlasHandleWithWorkspace.new	native	stage-reference
+c70c626e8f357cdeb39b	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::operator cublasContext *	cublasHandle_t () const noexcept	RbTorchAI::Cuda::CUDABlasHandleWithWorkspace#to_handle	native	stage-reference
+e32aa7e9123ed47f3ea1	1.9	cuda	at::cuda::CUDABlasHandleWithWorkspace::~CUDABlasHandleWithWorkspace	void ()	RbTorchAI::Cuda::CUDABlasHandleWithWorkspace#close	native	stage-reference
+8c845bada13e2d251ce8	1.9	cuda	at::cuda::allocateCUDABlasWorkspace	at::DataPtr (size_t)	RbTorchAI::Cuda.allocate_cuda_blas_workspace	native	stage-reference
 19f83df53708b417cd41	1.9	cuda	at::cuda::canDeviceAccessPeer	bool (c10::DeviceIndex, c10::DeviceIndex)	RbTorchAI::Cuda.can_device_access_peer	native	stage-reference
 2a88d1bbcc369bfa5da8	1.9	cuda	at::cuda::clearCublasWorkspaces	void ()	RbTorchAI::Cuda.clear_cublas_workspaces	native	stage-reference
-d2c85c67802966bb62ed	1.9	cuda	at::cuda::clearCublasWorkspacesForStream	void (cudaStream_t)	-	-	open
-5db0b7edc55ee81385f8	1.9	cuda	at::cuda::cublas_handle_stream_to_workspace	WorkspaceMapWithMutex &()	-	-	open
-c6cfbeacf34f44b21c81	1.9	cuda	at::cuda::cublaslt_handle_stream_to_workspace	WorkspaceMapWithMutex &()	-	-	open
-70de4ed197a7a736aa92	1.9	cuda	at::cuda::getCUDABlasLtWorkspace	void *()	-	-	open
-48c90b96bc4129e59c2d	1.9	cuda	at::cuda::getCUDABlasLtWorkspace	void *(size_t)	-	-	open
-5eb036e42e882db7e812	1.9	cuda	at::cuda::getCUDABlasLtWorkspaceSize	size_t ()	-	-	open
+d2c85c67802966bb62ed	1.9	cuda	at::cuda::clearCublasWorkspacesForStream	void (cudaStream_t)	RbTorchAI::Cuda.clear_cublas_workspaces_for_stream	native	stage-reference
+5db0b7edc55ee81385f8	1.9	cuda	at::cuda::cublas_handle_stream_to_workspace	WorkspaceMapWithMutex &()	RbTorchAI::Cuda.cublas_handle_stream_to_workspace	native	stage-reference
+c6cfbeacf34f44b21c81	1.9	cuda	at::cuda::cublaslt_handle_stream_to_workspace	WorkspaceMapWithMutex &()	RbTorchAI::Cuda.cublaslt_handle_stream_to_workspace	native	stage-reference
+70de4ed197a7a736aa92	1.9	cuda	at::cuda::getCUDABlasLtWorkspace	void *()	RbTorchAI::Cuda.get_cuda_blas_lt_workspace	native	stage-reference
+48c90b96bc4129e59c2d	1.9	cuda	at::cuda::getCUDABlasLtWorkspace	void *(size_t)	RbTorchAI::Cuda.get_cuda_blas_lt_workspace	native	stage-reference
+5eb036e42e882db7e812	1.9	cuda	at::cuda::getCUDABlasLtWorkspaceSize	size_t ()	RbTorchAI::Cuda.get_cuda_blas_lt_workspace_size	native	stage-reference
 5a6e6050292e50cc4c48	1.9	cuda	at::cuda::getCUDADeviceAllocator	c10::Allocator *()	RbTorchAI::Cuda.get_cuda_device_allocator	native	stage-reference
 16438def34fb851285c5	1.9	cuda	at::cuda::getChosenWorkspaceSize	size_t ()	RbTorchAI::Cuda.get_chosen_workspace_size	native	stage-reference
 05d95c2c5b31e43dbd26	1.9	cuda	at::cuda::getCurrentCUDABlasHandle	cublasHandle_t (bool)	RbTorchAI::Cuda.get_current_cudablas_handle	native	stage-reference
-964a4f3fa5daffac4dd5	1.9	cuda	at::cuda::getCurrentCUDABlasHandleWithWorkspace	CUDABlasHandleWithWorkspace ()	-	-	open
+964a4f3fa5daffac4dd5	1.9	cuda	at::cuda::getCurrentCUDABlasHandleWithWorkspace	CUDABlasHandleWithWorkspace ()	RbTorchAI::Cuda.get_current_cuda_blas_handle_with_workspace	native	stage-reference
 ef3d8ab3a352188ba7cd	1.9	cuda	at::cuda::getCurrentCUDABlasLtHandle	cublasLtHandle_t ()	RbTorchAI::Cuda.get_current_cudablas_lt_handle	native	stage-reference
 4dd9145078081a41dfe0	1.9	cuda	at::cuda::getCurrentCUDASolverDnHandle	cusolverDnHandle_t ()	RbTorchAI::Cuda.get_current_cudasolver_dn_handle	native	stage-reference
 7c65349fb33573b2fede	1.9	cuda	at::cuda::getCurrentCUDASparseHandle	cusparseHandle_t ()	RbTorchAI::Cuda.get_current_cudasparse_handle	native	stage-reference
 33e45c918e514e317241	1.9	cuda	at::cuda::getCurrentDeviceProperties	cudaDeviceProp *()	RbTorchAI::Cuda.get_current_device_properties	native	stage-reference
 3452b19dade3b6609f2a	1.9	cuda	at::cuda::getDeviceProperties	cudaDeviceProp *(c10::DeviceIndex)	RbTorchAI::Cuda.get_device_properties	native	stage-reference
 c52773dd38fabbf8141f	1.9	cuda	at::cuda::getNumGPUs	int64_t ()	RbTorchAI::Cuda.get_num_gpus	native	stage-reference
-36212b29768b582bea48	1.9	cuda	at::cuda::isCUDABlasWorkspaceCachingEnabled	bool ()	-	-	open
+36212b29768b582bea48	1.9	cuda	at::cuda::isCUDABlasWorkspaceCachingEnabled	bool ()	RbTorchAI::Cuda.is_cuda_blas_workspace_caching_enabled	native	stage-reference
 deef34a913934b4c9814	1.9	cuda	at::cuda::is_available	bool ()	RbTorchAI::Cuda.is_available	native	stage-reference
-1fccaa06e4c0366d0ee4	1.9	cuda	at::cuda::resetCUDABlasLtWorkspaceSize	void ()	-	-	open
-9ea711ddc17496e7b2e6	1.9	cuda	at::cuda::resetChosenWorkspaceSize	void ()	-	-	open
-7f1102cb14809e6eff6e	1.9	cuda	at::cuda::setCUDABlasLtWorkspaceSize	void (size_t)	-	-	open
-aef07acfc1a0d498b855	1.9	cuda	at::cuda::setChosenWorkspaceSize	void (size_t)	-	-	open
+1fccaa06e4c0366d0ee4	1.9	cuda	at::cuda::resetCUDABlasLtWorkspaceSize	void ()	RbTorchAI::Cuda.reset_cuda_blas_lt_workspace_size	native	stage-reference
+9ea711ddc17496e7b2e6	1.9	cuda	at::cuda::resetChosenWorkspaceSize	void ()	RbTorchAI::Cuda.reset_chosen_workspace_size	native	stage-reference
+7f1102cb14809e6eff6e	1.9	cuda	at::cuda::setCUDABlasLtWorkspaceSize	void (size_t)	RbTorchAI::Cuda.set_cuda_blas_lt_workspace_size	native	stage-reference
+aef07acfc1a0d498b855	1.9	cuda	at::cuda::setChosenWorkspaceSize	void (size_t)	RbTorchAI::Cuda.set_chosen_workspace_size	native	stage-reference
 e23b955c8cba2d46325b	1.9	cuda	at::cuda::warp_size	int ()	RbTorchAI::Cuda.warp_size	native	stage-reference
 eff2c99c86c5270789da	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::cudnn_affine_grid_generator	at::Tensor (const at::Tensor &, int64_t, int64_t, int64_t, int64_t)	RbTorchAI.cudnn_affine_grid_generator	-	unavailable
 281bbb947c433c95b592	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	at::cudnn_affine_grid_generator_backward	at::Tensor (const at::Tensor &, int64_t, int64_t, int64_t, int64_t)	RbTorchAI.cudnn_affine_grid_generator_backward	-	unavailable
@@ -11074,32 +11074,32 @@ bda9541318b77b8d9ac3	1.3	cpu,windows,cuda,xpu,python,distributed,runtime	c10::co
 a1cd4cf820ebaf753b90	1.3	cpu,windows,cuda,xpu,python,distributed,runtime	c10::createVectorFromList	std::vector<T> (const c10::detail::ListImpl *)	RbTorchAI::C10.create_vector_from_list	-	untested
 f20c696ea80843c1210b	1.3	cpu,windows,cuda,xpu,python,distributed,runtime	c10::createVectorLikeFromList	T (const c10::detail::ListImpl *)	RbTorchAI::C10.create_vector_like_from_list	adapter	untested
 8c856494c36a61bf98b9	1.9	cuda	c10::cuda::CUDACachingAllocator::AllocatorState::~AllocatorState	void ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::AllocatorState#close	native	stage-reference
-5fbd1553df2e4cf2307d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::allocateWithAddress	DataPtr (size_t, void *)	-	-	open
-f0d2b35c0c2b3aff2628	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::annotateMemory	void (const void *, const std::string &)	-	-	open
-783b833cb84c6963d0f9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::attachAllocatorTraceTracker	void (AllocatorTraceTracker)	-	-	open
-d21dc6520af56efeb48c	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::attachOomRejectionObserver	void (OomRejectionObserver)	-	-	open
+5fbd1553df2e4cf2307d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::allocateWithAddress	DataPtr (size_t, void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#allocate_with_address	native	stage-reference
+f0d2b35c0c2b3aff2628	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::annotateMemory	void (const void *, const std::string &)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#annotate_memory	native	stage-reference
+783b833cb84c6963d0f9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::attachAllocatorTraceTracker	void (AllocatorTraceTracker)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#attach_allocator_trace_tracker	native	stage-reference
+d21dc6520af56efeb48c	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::attachOomRejectionObserver	void (OomRejectionObserver)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#attach_oom_rejection_observer	native	stage-reference
 acf3b1643a47e43883b8	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::attachOutOfMemoryObserver	void (OutOfMemoryObserver)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#attach_out_of_memory_observer	native	stage-reference
 476daf68f931af0142ce	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::beginAllocateToPool	void (c10::DeviceIndex, MempoolId_t, std::function<bool (cudaStream_t)>)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#begin_allocate_to_pool	native	stage-reference
 859e3b7bc924344393d9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::cacheInfo	void (c10::DeviceIndex, size_t *)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#cache_info	native	stage-reference
 e3411695896559a5cd26	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::checkPoolLiveAllocations	bool (c10::DeviceIndex, MempoolId_t, const std::unordered_set<void *> &)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#check_pool_live_allocations	native	stage-reference
-d33de50678e6d1e464eb	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::createOrIncrefPool	void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)	-	-	open
+d33de50678e6d1e464eb	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::createOrIncrefPool	void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#create_or_incref_pool	native	stage-reference
 8e17e0c0ce7630575e21	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::enable	void (bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#enable	native	stage-reference
 f93b98b4b7511b341b3d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::enablePeerAccess	void (c10::DeviceIndex, c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#enable_peer_access	native	stage-reference
 c8e6ffc31e801a001e5c	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::endAllocateToPool	void (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#end_allocate_to_pool	native	stage-reference
 c9379d29b1c78a391d49	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getBaseAllocation	void *(void *, size_t *)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_base_allocation	native	stage-reference
 50f2c11524dbfed23702	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getCheckpointState	std::shared_ptr<AllocatorState> (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_checkpoint_state	native	stage-reference
-10b3fe1f0ec7b7a9a0c9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getContextForPointer	std::shared_ptr<GatheredContext> (const void *)	-	-	open
-35b820b3099a48044736	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getExpandableSegmentSizes	std::vector<StreamSegmentSize> (c10::DeviceIndex)	-	-	open
+10b3fe1f0ec7b7a9a0c9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getContextForPointer	std::shared_ptr<GatheredContext> (const void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_context_for_pointer	native	stage-reference
+35b820b3099a48044736	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getExpandableSegmentSizes	std::vector<StreamSegmentSize> (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_expandable_segment_sizes	native	stage-reference
 383f61c23df3926afa7d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getIpcDevPtr	std::shared_ptr<void> (std::string)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_ipc_dev_ptr	native	stage-reference
 73d99cf7dbb16ae06c16	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getMemoryFraction	double (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_memory_fraction	native	stage-reference
-89829d583784ebc67bb3	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getMemoryInfo	std::pair<size_t, size_t> (c10::DeviceIndex)	-	-	open
+89829d583784ebc67bb3	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getMemoryInfo	std::pair<size_t, size_t> (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_memory_info	native	stage-reference
 79a636f91fc353c61f2f	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getPoolUseCount	int (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_pool_use_count	native	stage-reference
-167e52039602ee2b5267	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getUserMetadata	std::string ()	-	-	open
+167e52039602ee2b5267	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::getUserMetadata	std::string ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#get_user_metadata	native	stage-reference
 be9e9d229c9f6a762fd9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::init	void (int)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#init	native	stage-reference
 193203230d345688b79f	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::isEnabled	bool () const	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#is_enabled	native	stage-reference
 4e7929e5e94132fdaf36	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::isHistoryEnabled	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#is_history_enabled	native	stage-reference
-658ee14cbbcca4f54981	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::markCaptureBegin	void (c10::DeviceIndex)	-	-	open
-79f5842114a03402478d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::markCaptureEnd	void (c10::DeviceIndex)	-	-	open
+658ee14cbbcca4f54981	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::markCaptureBegin	void (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#mark_capture_begin	native	stage-reference
+79f5842114a03402478d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::markCaptureEnd	void (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#mark_capture_end	native	stage-reference
 5b0cc9aaedb6ce9f85c7	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::memcpyAsync	cudaError_t (void *, int, const void *, int, size_t, cudaStream_t, bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#memcpy_async	native	stage-reference
 3ceef7bbf2f67560d46a	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::name	std::string ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#name	native	stage-reference
 bfefd86d04b1c82988f1	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::popCompileContext	void ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#pop_compile_context	native	stage-reference
@@ -11108,54 +11108,54 @@ d970562000da52aa3777	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::ra
 d1f79124f2333c8a64d4	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::raw_alloc_with_stream	void *(size_t, cudaStream_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#raw_alloc_with_stream	native	stage-reference
 d44c9efe3a9b954d65c3	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::raw_delete	void (void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#raw_delete	native	stage-reference
 255a1ffd35d7e39aff50	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::recordAnnotation	void (const std::vector<std::pair<std::string, std::string>> &)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#record_annotation	native	stage-reference
-9229159b737b2b60745c	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::recordHistory	void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)	-	-	open
+9229159b737b2b60745c	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::recordHistory	void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#record_history	native	stage-reference
 b233c045a4cea0d453b0	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::recordStream	void (const DataPtr &, CUDAStream)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#record_stream	native	stage-reference
-8d47c56092bff7238d0e	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::recordStream	void (const DataPtr &, c10::Stream)	-	-	open
+8d47c56092bff7238d0e	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::recordStream	void (const DataPtr &, c10::Stream)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#record_stream	native	stage-reference
 a6c58aac7bd79ba7460c	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::releasePool	void (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#release_pool	native	stage-reference
 cf48a2a7ead24836822d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setCheckpointPoolState	CheckpointDelta (c10::DeviceIndex, std::shared_ptr<AllocatorState>)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#set_checkpoint_pool_state	native	stage-reference
 c50cd87db91afdd2c2ad	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setMemoryFraction	void (double, c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#set_memory_fraction	native	stage-reference
-2f8d9faaed3b29c4706a	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setNoSplit	void (c10::DeviceIndex, MempoolId_t)	-	-	open
-7350bf04b5704f91c32b	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setUseOnOOM	void (c10::DeviceIndex, MempoolId_t, bool)	-	-	open
-e0f81c94e46d55a3e682	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setUserMetadata	void (const std::string &)	-	-	open
+2f8d9faaed3b29c4706a	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setNoSplit	void (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#set_no_split	native	stage-reference
+7350bf04b5704f91c32b	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setUseOnOOM	void (c10::DeviceIndex, MempoolId_t, bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#set_use_on_oom	native	stage-reference
+e0f81c94e46d55a3e682	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::setUserMetadata	void (const std::string &)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#set_user_metadata	native	stage-reference
 be2e8b99e193820679ef	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::shareIpcHandle	ShareableHandle (void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#share_ipc_handle	native	stage-reference
-30fe11539a9db69521e9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::snapshot	SnapshotInfo (MempoolId_t, bool)	-	-	open
-8d97fab96c18ee119ad5	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::supportsUserMetadata	bool ()	-	-	open
-bcf4926c5c7f71b30f70	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::clamp_reserve_bytes	size_t (const ExpandableSegmentReserveDecision &, size_t)	-	-	open
-888ee32ffdd3b131f22d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments	bool ()	-	-	open
-41c367a17839c924cd8d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments_handle_type	Expandable_Segments_Handle_Type ()	-	-	open
-bf2e526c3f8519fff461	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments_reserve_decision	ExpandableSegmentReserveDecision (const std::string &, size_t)	-	-	open
-8e939edc643d17d650be	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::garbage_collection_threshold	double ()	-	-	open
-49e8267c9fd20f8f9111	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::getKeys	const std::unordered_set<std::string> &()	-	-	open
-4dc8702bad4979d5df23	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::graph_capture_record_stream_reuse	bool ()	-	-	open
-fceae7c22177cb6a4c57	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::instance	CUDAAllocatorConfig &()	-	-	open
-447fda14e9df83e0252f	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::last_allocator_settings	std::string ()	-	-	open
-13c5ed5eb830d8de6aaa	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::max_non_split_rounding_size	size_t ()	-	-	open
-65150bc0d1f5d8013c2b	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::max_split_size	size_t ()	-	-	open
-c5ae1d44ce0d0d60dc57	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::parseArgs	void (const std::string &)	-	-	open
-2a03dfa82b7f8c2d82b9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::per_process_memory_fraction	double ()	-	-	open
-0cc99c229b41c07e5f28	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_free_catch_all	bool ()	-	-	open
-0f4f37f280537310f86d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_max_register_threads	size_t ()	-	-	open
-81d804d437a81ffb35d3	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_num_register_threads	size_t ()	-	-	open
-2b3cfcdfc46b3e8cfe7e	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_reserve_segment_size_mb	size_t ()	-	-	open
-4008ea7d982e837694d6	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_use_background_threads	bool ()	-	-	open
-fcb67ed75b4642fe49b1	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_use_cuda_host_register	bool ()	-	-	open
-2ed55257b8a554531d86	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::release_lock_on_cudamalloc	bool ()	-	-	open
-7d1c448eda83a16f308e	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::roundup_power2_divisions	size_t (size_t)	-	-	open
-252b312361922d528c81	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::roundup_power2_divisions	std::vector<size_t> ()	-	-	open
-f839efd27c49b04fea68	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::set_default_reserve_for_class	void (const std::string &, ExpandableSegmentReserveSpec)	-	-	open
-60ba0e7584890e776b50	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::set_expandable_segments_handle_type	void (Expandable_Segments_Handle_Type)	-	-	open
-7b2ea35cebd5d0da5685	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::throw_on_cudamalloc_oom	bool ()	-	-	open
-3f80a9fe8ccd7e219cf4	1.9	cuda	c10::cuda::CUDACachingAllocator::ExpandableSegmentReserveSpec::resolveBytes	size_t (size_t) const	-	-	open
-e16baaedb9a0c0a49152	1.9	cuda	c10::cuda::CUDACachingAllocator::StreamSegmentSize::StreamSegmentSize	void (cudaStream_t, bool, size_t)	-	-	open
-399e55274cd7721cab67	1.9	cuda	c10::cuda::CUDACachingAllocator::allocateWithAddress	DataPtr (size_t, void *)	-	-	open
-1dd26059fe4595fd00fb	1.9	cuda	c10::cuda::CUDACachingAllocator::annotateMemory	void (const void *, const std::string &)	-	-	open
-183dc5bb8b1cae5369b9	1.9	cuda	c10::cuda::CUDACachingAllocator::attachAllocatorTraceTracker	void (AllocatorTraceTracker)	-	-	open
-d7ff002a1159f11daf82	1.9	cuda	c10::cuda::CUDACachingAllocator::attachOomRejectionObserver	void (OomRejectionObserver)	-	-	open
+30fe11539a9db69521e9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::snapshot	SnapshotInfo (MempoolId_t, bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#snapshot	native	stage-reference
+8d97fab96c18ee119ad5	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocator::supportsUserMetadata	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocator#supports_user_metadata	native	stage-reference
+bcf4926c5c7f71b30f70	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::clamp_reserve_bytes	size_t (const ExpandableSegmentReserveDecision &, size_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.clamp_reserve_bytes	native	stage-reference
+888ee32ffdd3b131f22d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.expandable_segments	native	stage-reference
+41c367a17839c924cd8d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments_handle_type	Expandable_Segments_Handle_Type ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.expandable_segments_handle_type	native	stage-reference
+bf2e526c3f8519fff461	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::expandable_segments_reserve_decision	ExpandableSegmentReserveDecision (const std::string &, size_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.expandable_segments_reserve_decision	native	stage-reference
+8e939edc643d17d650be	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::garbage_collection_threshold	double ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.garbage_collection_threshold	native	stage-reference
+49e8267c9fd20f8f9111	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::getKeys	const std::unordered_set<std::string> &()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.get_keys	native	stage-reference
+4dc8702bad4979d5df23	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::graph_capture_record_stream_reuse	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.graph_capture_record_stream_reuse	native	stage-reference
+fceae7c22177cb6a4c57	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::instance	CUDAAllocatorConfig &()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.instance	native	stage-reference
+447fda14e9df83e0252f	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::last_allocator_settings	std::string ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.last_allocator_settings	native	stage-reference
+13c5ed5eb830d8de6aaa	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::max_non_split_rounding_size	size_t ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.max_non_split_rounding_size	native	stage-reference
+65150bc0d1f5d8013c2b	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::max_split_size	size_t ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.max_split_size	native	stage-reference
+c5ae1d44ce0d0d60dc57	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::parseArgs	void (const std::string &)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig#parse_args	native	stage-reference
+2a03dfa82b7f8c2d82b9	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::per_process_memory_fraction	double ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.per_process_memory_fraction	native	stage-reference
+0cc99c229b41c07e5f28	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_free_catch_all	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.pinned_free_catch_all	native	stage-reference
+0f4f37f280537310f86d	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_max_register_threads	size_t ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.pinned_max_register_threads	native	stage-reference
+81d804d437a81ffb35d3	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_num_register_threads	size_t ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.pinned_num_register_threads	native	stage-reference
+2b3cfcdfc46b3e8cfe7e	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_reserve_segment_size_mb	size_t ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.pinned_reserve_segment_size_mb	native	stage-reference
+4008ea7d982e837694d6	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_use_background_threads	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.pinned_use_background_threads	native	stage-reference
+fcb67ed75b4642fe49b1	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::pinned_use_cuda_host_register	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.pinned_use_cuda_host_register	native	stage-reference
+2ed55257b8a554531d86	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::release_lock_on_cudamalloc	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.release_lock_on_cudamalloc	native	stage-reference
+7d1c448eda83a16f308e	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::roundup_power2_divisions	size_t (size_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.roundup_power2_divisions	native	stage-reference
+252b312361922d528c81	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::roundup_power2_divisions	std::vector<size_t> ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.roundup_power2_divisions	native	stage-reference
+f839efd27c49b04fea68	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::set_default_reserve_for_class	void (const std::string &, ExpandableSegmentReserveSpec)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.set_default_reserve_for_class	native	stage-reference
+60ba0e7584890e776b50	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::set_expandable_segments_handle_type	void (Expandable_Segments_Handle_Type)	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.set_expandable_segments_handle_type	native	stage-reference
+7b2ea35cebd5d0da5685	1.9	cuda	c10::cuda::CUDACachingAllocator::CUDAAllocatorConfig::throw_on_cudamalloc_oom	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator::CUDAAllocatorConfig.throw_on_cudamalloc_oom	native	stage-reference
+3f80a9fe8ccd7e219cf4	1.9	cuda	c10::cuda::CUDACachingAllocator::ExpandableSegmentReserveSpec::resolveBytes	size_t (size_t) const	RbTorchAI::C10::Cuda::CUDACachingAllocator::ExpandableSegmentReserveSpec#resolve_bytes	native	stage-reference
+e16baaedb9a0c0a49152	1.9	cuda	c10::cuda::CUDACachingAllocator::StreamSegmentSize::StreamSegmentSize	void (cudaStream_t, bool, size_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator::StreamSegmentSize.new	native	stage-reference
+399e55274cd7721cab67	1.9	cuda	c10::cuda::CUDACachingAllocator::allocateWithAddress	DataPtr (size_t, void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator.allocate_with_address	native	stage-reference
+1dd26059fe4595fd00fb	1.9	cuda	c10::cuda::CUDACachingAllocator::annotateMemory	void (const void *, const std::string &)	RbTorchAI::C10::Cuda::CUDACachingAllocator.annotate_memory	native	stage-reference
+183dc5bb8b1cae5369b9	1.9	cuda	c10::cuda::CUDACachingAllocator::attachAllocatorTraceTracker	void (AllocatorTraceTracker)	RbTorchAI::C10::Cuda::CUDACachingAllocator.attach_allocator_trace_tracker	native	stage-reference
+d7ff002a1159f11daf82	1.9	cuda	c10::cuda::CUDACachingAllocator::attachOomRejectionObserver	void (OomRejectionObserver)	RbTorchAI::C10::Cuda::CUDACachingAllocator.attach_oom_rejection_observer	native	stage-reference
 abb4682ac2d0d526f97b	1.9	cuda	c10::cuda::CUDACachingAllocator::attachOutOfMemoryObserver	void (OutOfMemoryObserver)	RbTorchAI::C10::Cuda::CUDACachingAllocator.attach_out_of_memory_observer	native	stage-reference
 09743da1cbf284044139	1.9	cuda	c10::cuda::CUDACachingAllocator::beginAllocateToPool	void (c10::DeviceIndex, MempoolId_t, std::function<bool (cudaStream_t)>)	RbTorchAI::C10::Cuda::CUDACachingAllocator.begin_allocate_to_pool	native	stage-reference
 3441676bc05c280ba23b	1.9	cuda	c10::cuda::CUDACachingAllocator::cacheInfo	void (c10::DeviceIndex, size_t *)	RbTorchAI::C10::Cuda::CUDACachingAllocator.cache_info	native	stage-reference
 836b632bc5d25eeac58b	1.9	cuda	c10::cuda::CUDACachingAllocator::checkPoolLiveAllocations	bool (c10::DeviceIndex, MempoolId_t, const std::unordered_set<void *> &)	RbTorchAI::C10::Cuda::CUDACachingAllocator.check_pool_live_allocations	native	stage-reference
-ad2d70330ab8c4ca44a4	1.9	cuda	c10::cuda::CUDACachingAllocator::createOrIncrefPool	void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)	-	-	open
+ad2d70330ab8c4ca44a4	1.9	cuda	c10::cuda::CUDACachingAllocator::createOrIncrefPool	void (c10::DeviceIndex, MempoolId_t, std::shared_ptr<CUDAAllocator>)	RbTorchAI::C10::Cuda::CUDACachingAllocator.create_or_incref_pool	native	stage-reference
 03d468a25f7402807f47	1.9	cuda	c10::cuda::CUDACachingAllocator::emptyCache	void (MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator.empty_cache	native	stage-reference
 c5c547a41876a06e0a44	1.9	cuda	c10::cuda::CUDACachingAllocator::enable	void (bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator.enable	native	stage-reference
 76d2947076ff6d0819aa	1.9	cuda	c10::cuda::CUDACachingAllocator::enablePeerAccess	void (c10::DeviceIndex, c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.enable_peer_access	native	stage-reference
@@ -11163,21 +11163,21 @@ c5c547a41876a06e0a44	1.9	cuda	c10::cuda::CUDACachingAllocator::enable	void (bool
 1b623320ece224940edf	1.9	cuda	c10::cuda::CUDACachingAllocator::get	CUDAAllocator *()	RbTorchAI::C10::Cuda::CUDACachingAllocator.get	native	stage-reference
 5c45c0729d45bee6474f	1.9	cuda	c10::cuda::CUDACachingAllocator::getBaseAllocation	void *(void *, size_t *)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_base_allocation	native	stage-reference
 befed924669399cca3b1	1.9	cuda	c10::cuda::CUDACachingAllocator::getCheckpointState	std::shared_ptr<AllocatorState> (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_checkpoint_state	native	stage-reference
-c630e59bed87ea4f4d5b	1.9	cuda	c10::cuda::CUDACachingAllocator::getContextForPointer	std::shared_ptr<GatheredContext> (const void *)	-	-	open
+c630e59bed87ea4f4d5b	1.9	cuda	c10::cuda::CUDACachingAllocator::getContextForPointer	std::shared_ptr<GatheredContext> (const void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_context_for_pointer	native	stage-reference
 b32460181714d9cdc64d	1.9	cuda	c10::cuda::CUDACachingAllocator::getDeviceStats	c10::CachingDeviceAllocator::DeviceStats (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_device_stats	native	stage-reference
-21ac1e52d7a18a0c6210	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentReserveClassForStream	std::string (cudaStream_t)	-	-	open
-beece14a7d7eede4e842	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentSizes	std::vector<StreamSegmentSize> (c10::DeviceIndex)	-	-	open
-fb6f86d8f3cbf027965c	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentsCount	size_t ()	-	-	open
-ee44c1330d1e88ae983e	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentsReservedBytes	size_t ()	-	-	open
+21ac1e52d7a18a0c6210	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentReserveClassForStream	std::string (cudaStream_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_expandable_segment_reserve_class_for_stream	native	stage-reference
+beece14a7d7eede4e842	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentSizes	std::vector<StreamSegmentSize> (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_expandable_segment_sizes	native	stage-reference
+fb6f86d8f3cbf027965c	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentsCount	size_t ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_expandable_segments_count	native	stage-reference
+ee44c1330d1e88ae983e	1.9	cuda	c10::cuda::CUDACachingAllocator::getExpandableSegmentsReservedBytes	size_t ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_expandable_segments_reserved_bytes	native	stage-reference
 154b434e7699efd8a783	1.9	cuda	c10::cuda::CUDACachingAllocator::getIpcDevPtr	std::shared_ptr<void> (std::string)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_ipc_dev_ptr	native	stage-reference
 b2bcec90de242247bbc5	1.9	cuda	c10::cuda::CUDACachingAllocator::getMemoryFraction	double (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_memory_fraction	native	stage-reference
 b3465ac0e4414791a817	1.9	cuda	c10::cuda::CUDACachingAllocator::getPoolUseCount	int (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_pool_use_count	native	stage-reference
-05c52348d01b7b960957	1.9	cuda	c10::cuda::CUDACachingAllocator::getUserMetadata	std::string ()	-	-	open
+05c52348d01b7b960957	1.9	cuda	c10::cuda::CUDACachingAllocator::getUserMetadata	std::string ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.get_user_metadata	native	stage-reference
 c6509162b8cd047ba7dd	1.9	cuda	c10::cuda::CUDACachingAllocator::init	void (int)	RbTorchAI::C10::Cuda::CUDACachingAllocator.init	native	stage-reference
 6ac06f291e737a5748dc	1.9	cuda	c10::cuda::CUDACachingAllocator::isEnabled	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.is_enabled	native	stage-reference
 a9908c67a753c7810412	1.9	cuda	c10::cuda::CUDACachingAllocator::isHistoryEnabled	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.is_history_enabled	native	stage-reference
-28a4977acb5d5544c372	1.9	cuda	c10::cuda::CUDACachingAllocator::markCaptureBegin	void (c10::DeviceIndex)	-	-	open
-2562a86be293d13f392e	1.9	cuda	c10::cuda::CUDACachingAllocator::markCaptureEnd	void (c10::DeviceIndex)	-	-	open
+28a4977acb5d5544c372	1.9	cuda	c10::cuda::CUDACachingAllocator::markCaptureBegin	void (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.mark_capture_begin	native	stage-reference
+2562a86be293d13f392e	1.9	cuda	c10::cuda::CUDACachingAllocator::markCaptureEnd	void (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.mark_capture_end	native	stage-reference
 d6db725f9177babffdf2	1.9	cuda	c10::cuda::CUDACachingAllocator::memcpyAsync	cudaError_t (void *, int, const void *, int, size_t, cudaStream_t, bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator.memcpy_async	native	stage-reference
 eda73bc459a6afa76cbf	1.9	cuda	c10::cuda::CUDACachingAllocator::name	std::string ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.allocator_name	native	stage-reference
 d3529fdf351ec7e23269	1.9	cuda	c10::cuda::CUDACachingAllocator::popCompileContext	void ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.pop_compile_context	native	stage-reference
@@ -11186,23 +11186,23 @@ ccfedc95531a61bd202a	1.9	cuda	c10::cuda::CUDACachingAllocator::pushCompileContex
 f812c1b03167cfb38112	1.9	cuda	c10::cuda::CUDACachingAllocator::raw_alloc_with_stream	void *(size_t, cudaStream_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator.raw_alloc_with_stream	native	stage-reference
 97f376106a8407cc9c5a	1.9	cuda	c10::cuda::CUDACachingAllocator::raw_delete	void (void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator.raw_delete	native	stage-reference
 e01bfd46d29d07949186	1.9	cuda	c10::cuda::CUDACachingAllocator::recordAnnotation	void (const std::vector<std::pair<std::string, std::string>> &)	RbTorchAI::C10::Cuda::CUDACachingAllocator.record_annotation	native	stage-reference
-6972ceec533541328388	1.9	cuda	c10::cuda::CUDACachingAllocator::recordHistory	void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)	-	-	open
+6972ceec533541328388	1.9	cuda	c10::cuda::CUDACachingAllocator::recordHistory	void (bool, CreateContextFn, size_t, RecordContext, bool, const std::vector<std::string> &)	RbTorchAI::C10::Cuda::CUDACachingAllocator.record_history	native	stage-reference
 0554aea5ed4c4301f084	1.9	cuda	c10::cuda::CUDACachingAllocator::recordStream	void (const DataPtr &, CUDAStream)	RbTorchAI::C10::Cuda::CUDACachingAllocator.record_stream	native	stage-reference
 c167371dadbd5417a1ca	1.9	cuda	c10::cuda::CUDACachingAllocator::releasePool	void (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator.release_pool	native	stage-reference
 bf00802ceb71671accf6	1.9	cuda	c10::cuda::CUDACachingAllocator::resetAccumulatedStats	void (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.reset_accumulated_stats	native	stage-reference
 d2d84bffae5ef09121e9	1.9	cuda	c10::cuda::CUDACachingAllocator::resetPeakStats	void (c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.reset_peak_stats	native	stage-reference
 926fe67f47f5cc844d14	1.9	cuda	c10::cuda::CUDACachingAllocator::setCheckpointPoolState	CheckpointDelta (c10::DeviceIndex, std::shared_ptr<AllocatorState>)	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_checkpoint_pool_state	native	stage-reference
-4a5e6d0ebd8a0b6a7572	1.9	cuda	c10::cuda::CUDACachingAllocator::setDefaultExpandableSegmentReserveFractionForClass	void (const std::string &, double)	-	-	open
-685abf89ce134ecb98cb	1.9	cuda	c10::cuda::CUDACachingAllocator::setExpandableSegmentReserveClassForStream	void (cudaStream_t, const std::string &)	-	-	open
+4a5e6d0ebd8a0b6a7572	1.9	cuda	c10::cuda::CUDACachingAllocator::setDefaultExpandableSegmentReserveFractionForClass	void (const std::string &, double)	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_default_expandable_segment_reserve_fraction_for_class	native	stage-reference
+685abf89ce134ecb98cb	1.9	cuda	c10::cuda::CUDACachingAllocator::setExpandableSegmentReserveClassForStream	void (cudaStream_t, const std::string &)	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_expandable_segment_reserve_class_for_stream	native	stage-reference
 52cd1a50c826a4cdf49d	1.9	cuda	c10::cuda::CUDACachingAllocator::setMemoryFraction	void (double, c10::DeviceIndex)	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_memory_fraction	native	stage-reference
-40dd7c14eaeef2303fa4	1.9	cuda	c10::cuda::CUDACachingAllocator::setNoSplit	void (c10::DeviceIndex, MempoolId_t)	-	-	open
-2e59e9d653f5e9d2c8be	1.9	cuda	c10::cuda::CUDACachingAllocator::setUseOnOOM	void (c10::DeviceIndex, MempoolId_t, bool)	-	-	open
-6f187c577c77ff329a65	1.9	cuda	c10::cuda::CUDACachingAllocator::setUserMetadata	void (const std::string &)	-	-	open
+40dd7c14eaeef2303fa4	1.9	cuda	c10::cuda::CUDACachingAllocator::setNoSplit	void (c10::DeviceIndex, MempoolId_t)	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_no_split	native	stage-reference
+2e59e9d653f5e9d2c8be	1.9	cuda	c10::cuda::CUDACachingAllocator::setUseOnOOM	void (c10::DeviceIndex, MempoolId_t, bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_use_on_oom	native	stage-reference
+6f187c577c77ff329a65	1.9	cuda	c10::cuda::CUDACachingAllocator::setUserMetadata	void (const std::string &)	RbTorchAI::C10::Cuda::CUDACachingAllocator.set_user_metadata	native	stage-reference
 c837952a9897fa2ef2ee	1.9	cuda	c10::cuda::CUDACachingAllocator::shareIpcHandle	ShareableHandle (void *)	RbTorchAI::C10::Cuda::CUDACachingAllocator.share_ipc_handle	native	stage-reference
-fe3ccd3c4010de32f1fe	1.9	cuda	c10::cuda::CUDACachingAllocator::snapshot	SnapshotInfo (MempoolId_t, bool)	-	-	open
-6157ebb789bad8186f19	1.9	cuda	c10::cuda::CUDACachingAllocator::supportsUserMetadata	bool ()	-	-	open
-175a71d42dd7c739626b	1.9	cuda	c10::cuda::CUDAErrorLogCapture::CUDAErrorLogCapture	void () noexcept	-	-	open
-c9654966ff7961e272fe	1.9	cuda	c10::cuda::CUDAErrorLogCapture::get_error_log_suffix	std::string () noexcept	-	-	open
+fe3ccd3c4010de32f1fe	1.9	cuda	c10::cuda::CUDACachingAllocator::snapshot	SnapshotInfo (MempoolId_t, bool)	RbTorchAI::C10::Cuda::CUDACachingAllocator.snapshot	native	stage-reference
+6157ebb789bad8186f19	1.9	cuda	c10::cuda::CUDACachingAllocator::supportsUserMetadata	bool ()	RbTorchAI::C10::Cuda::CUDACachingAllocator.supports_user_metadata	native	stage-reference
+175a71d42dd7c739626b	1.9	cuda	c10::cuda::CUDAErrorLogCapture::CUDAErrorLogCapture	void () noexcept	RbTorchAI::C10::Cuda::CUDAErrorLogCapture.new	native	stage-reference
+c9654966ff7961e272fe	1.9	cuda	c10::cuda::CUDAErrorLogCapture::get_error_log_suffix	std::string () noexcept	RbTorchAI::C10::Cuda::CUDAErrorLogCapture#get_error_log_suffix	native	stage-reference
 caadf43621810e609d2e	1.9	cuda	c10::cuda::CUDAGuard::CUDAGuard	void (Device)	RbTorchAI::C10::Cuda::CUDAGuard.new	native	stage-reference
 dd9921df67e791a04ba7	1.9	cuda	c10::cuda::CUDAGuard::CUDAGuard	void (DeviceIndex)	RbTorchAI::C10::Cuda::CUDAGuard.new	native	stage-reference
 60218a0a882fd9ad0b8e	1.9	cuda	c10::cuda::CUDAGuard::current_device	Device () const	RbTorchAI::C10::Cuda::CUDAGuard#current_device	native	stage-reference
@@ -11225,7 +11225,7 @@ bbb8f4145e9e00b9dde4	1.9	cuda	c10::cuda::CUDAStream::device	Device () const	RbTo
 03f663d39f63330a77c2	1.9	cuda	c10::cuda::CUDAStream::device_index	DeviceIndex () const	RbTorchAI::C10::Cuda::CUDAStream#device_index	native	stage-reference
 38c1e5176dcb30e6fbcc	1.9	cuda	c10::cuda::CUDAStream::device_type	DeviceType () const	RbTorchAI::C10::Cuda::CUDAStream#device_type	native	stage-reference
 595c3544926cb689b52c	1.9	cuda	c10::cuda::CUDAStream::id	StreamId () const	RbTorchAI::C10::Cuda::CUDAStream#id	native	stage-reference
-824a98f78a12832cce3a	1.9	cuda	c10::cuda::CUDAStream::is_capturing	bool () const	-	-	open
+824a98f78a12832cce3a	1.9	cuda	c10::cuda::CUDAStream::is_capturing	bool () const	RbTorchAI::C10::Cuda::CUDAStream#is_capturing	native	stage-reference
 b0775c3b4288eadfa224	1.9	cuda	c10::cuda::CUDAStream::operator CUstream_st *	cudaStream_t () const	RbTorchAI::C10::Cuda::CUDAStream#to_cuda_stream_t	native	stage-reference
 4fdf8f5e6d8505129564	1.9	cuda	c10::cuda::CUDAStream::operator Stream	Stream () const	RbTorchAI::C10::Cuda::CUDAStream#to_stream	native	stage-reference
 420153761ddec117d148	1.9	cuda	c10::cuda::CUDAStream::operator!=	bool (const CUDAStream &) const noexcept	RbTorchAI::C10::Cuda::CUDAStream#!=	native	stage-reference
@@ -11274,12 +11274,12 @@ a88d6ca855e6519fae81	1.9	cuda	c10::cuda::OptionalCUDAStreamGuard::~OptionalCUDAS
 e2450e79b6eb77d4f356	1.9	cuda	c10::cuda::SetTargetDevice	void ()	RbTorchAI::C10::Cuda.set_target_device	native	stage-reference
 eb69f2166bea320a6772	1.9	cuda	c10::cuda::WarningState::get_sync_debug_mode	SyncDebugMode ()	RbTorchAI::C10::Cuda::WarningState#get_sync_debug_mode	native	stage-reference
 306f5a2193f3de7acd69	1.9	cuda	c10::cuda::WarningState::set_sync_debug_mode	void (SyncDebugMode)	RbTorchAI::C10::Cuda::WarningState#set_sync_debug_mode	native	stage-reference
-2d4431271a07e6487664	1.9	cuda	c10::cuda::c10_cuda_check_implementation	void (const int32_t, const char *, const char *, const uint32_t, const bool, CUDAErrorLogCapture *)	-	-	open
+2d4431271a07e6487664	1.9	cuda	c10::cuda::c10_cuda_check_implementation	void (const int32_t, const char *, const char *, const uint32_t, const bool, CUDAErrorLogCapture *)	RbTorchAI::C10::Cuda.c10_cuda_check_implementation	native	stage-reference
 d3ad536a5e851218a8ab	1.9	cuda	c10::cuda::c10_retrieve_device_side_assertion_info	std::string ()	RbTorchAI::C10::Cuda.c10_retrieve_device_side_assertion_info	native	stage-reference
-6d52feb005c2a7afe848	1.9	cuda	c10::cuda::captureIdMayInitCtx	std::optional<CaptureId_t> (cudaStream_t)	-	-	open
-d9000829a5b12d72028a	1.9	cuda	c10::cuda::captureInfoMayInitCtx	CaptureInfo (cudaStream_t)	-	-	open
-e8203659ebbf4eb851e5	1.9	cuda	c10::cuda::captureStatusMayInitCtx	CaptureStatus (cudaStream_t)	-	-	open
-71fb9004a6d41c8ad96b	1.9	cuda	c10::cuda::currentStreamCaptureIdMayInitCtx	std::optional<CaptureId_t> ()	-	-	open
+6d52feb005c2a7afe848	1.9	cuda	c10::cuda::captureIdMayInitCtx	std::optional<CaptureId_t> (cudaStream_t)	RbTorchAI::C10::Cuda.capture_id_may_init_ctx	native	stage-reference
+d9000829a5b12d72028a	1.9	cuda	c10::cuda::captureInfoMayInitCtx	CaptureInfo (cudaStream_t)	RbTorchAI::C10::Cuda.capture_info_may_init_ctx	native	stage-reference
+e8203659ebbf4eb851e5	1.9	cuda	c10::cuda::captureStatusMayInitCtx	CaptureStatus (cudaStream_t)	RbTorchAI::C10::Cuda.capture_status_may_init_ctx	native	stage-reference
+71fb9004a6d41c8ad96b	1.9	cuda	c10::cuda::currentStreamCaptureIdMayInitCtx	std::optional<CaptureId_t> ()	RbTorchAI::C10::Cuda.current_stream_capture_id_may_init_ctx	native	stage-reference
 91c17d841b8dabba38d4	1.9	cuda	c10::cuda::currentStreamCaptureStatusMayInitCtx	CaptureStatus ()	RbTorchAI::C10::Cuda.current_stream_capture_status_may_init_ctx	native	stage-reference
 266b45f5cb01d9dbe231	1.9	cuda	c10::cuda::current_device	DeviceIndex ()	RbTorchAI::C10::Cuda.current_device	native	stage-reference
 ce3756cbd1c9d0b9b95f	1.9	cuda	c10::cuda::device_count	DeviceIndex () noexcept	RbTorchAI::C10::Cuda.device_count	native	stage-reference
@@ -11292,15 +11292,15 @@ e16f21bdd5b331d058f0	1.9	cuda	c10::cuda::getCurrentCUDAStream	CUDAStream (Device
 9a391b581e71ed931a62	1.9	cuda	c10::cuda::getStreamFromExternal	CUDAStream (cudaStream_t, DeviceIndex)	RbTorchAI::C10::Cuda.get_stream_from_external	native	stage-reference
 c82b6648b748a8b5a73c	1.9	cuda	c10::cuda::getStreamFromPool	CUDAStream (const bool, DeviceIndex)	RbTorchAI::C10::Cuda.get_stream_from_pool	native	stage-reference
 3f2eed2d201279ced9de	1.9	cuda	c10::cuda::getStreamFromPool	CUDAStream (const int, DeviceIndex)	RbTorchAI::C10::Cuda.get_stream_from_pool	native	stage-reference
-02150616f463c76608cb	1.9	cuda	c10::cuda::get_cuda_async_error_suffix	const char *(cudaError_t) noexcept	-	-	open
+02150616f463c76608cb	1.9	cuda	c10::cuda::get_cuda_async_error_suffix	const char *(cudaError_t) noexcept	RbTorchAI::C10::Cuda.get_cuda_async_error_suffix	native	stage-reference
 6101d009d9d0bbb8e2f7	1.9	cuda	c10::cuda::get_cuda_check_suffix	const char *() noexcept	RbTorchAI::C10::Cuda.get_cuda_check_suffix	native	stage-reference
-7a63d2778e2410cea348	1.9	cuda	c10::cuda::get_cuda_error_help	std::string (cudaError_t) noexcept	-	-	open
+7a63d2778e2410cea348	1.9	cuda	c10::cuda::get_cuda_error_help	std::string (cudaError_t) noexcept	RbTorchAI::C10::Cuda.get_cuda_error_help	native	stage-reference
 54f2eba41edee51fd90b	1.9	cuda	c10::cuda::hasPrimaryContext	bool (DeviceIndex)	RbTorchAI::C10::Cuda.has_primary_context	native	stage-reference
-4dbabda7c24123689fd3	1.9	cuda	c10::cuda::isStreamCapturingMayInitCtx	bool (cudaStream_t)	-	-	open
+4dbabda7c24123689fd3	1.9	cuda	c10::cuda::isStreamCapturingMayInitCtx	bool (cudaStream_t)	RbTorchAI::C10::Cuda.is_stream_capturing_may_init_ctx	native	stage-reference
 7b467741d4ad70cd84c3	1.9	cuda	c10::cuda::memcpy_and_sync	void (void *, const void *, int64_t, cudaMemcpyKind, cudaStream_t)	RbTorchAI::C10::Cuda.memcpy_and_sync	native	stage-reference
 457ffffae1d888947b84	1.9	cuda	c10::cuda::operator<<	std::ostream &(std::ostream &, CaptureStatus)	RbTorchAI::C10::Cuda.capture_status_to_s	native	stage-reference
 a43c6a3059428349993c	1.9	cuda	c10::cuda::operator<<	std::ostream &(std::ostream &, const CUDAStream &)	RbTorchAI::C10::Cuda::CUDAStream#to_s	native	stage-reference
-d57193b843b0bf4d09d4	1.9	cuda	c10::cuda::retainGraphUserObject	void (cudaGraph_t, std::unique_ptr<T>, cudaHostFn_t)	-	-	open
+d57193b843b0bf4d09d4	1.9	cuda	c10::cuda::retainGraphUserObject	void (cudaGraph_t, std::unique_ptr<T>, cudaHostFn_t)	RbTorchAI::C10::Cuda.retain_graph_user_object	native	stage-reference
 f5199be3065c6dd0661a	1.9	cuda	c10::cuda::setCurrentCUDAStream	void (CUDAStream)	RbTorchAI::C10::Cuda.set_current_cudastream	native	stage-reference
 e4dc6184538b985a8b4e	1.9	cuda	c10::cuda::set_device	void (DeviceIndex, const bool)	RbTorchAI::C10::Cuda.set_device	native	stage-reference
 afbca567cb21f84a5457	1.9	cuda	c10::cuda::stream_synchronize	void (cudaStream_t)	RbTorchAI::C10::Cuda.stream_synchronize	native	stage-reference
@@ -12311,7 +12311,7 @@ e0f0684f3c08344ebfe6	1.3	cpu,windows,cuda,xpu,python,distributed,runtime	c10::we
 d4e6030d55303869d332	1.9	xpu	c10::xpu::XPUStream::device_index	DeviceIndex () const	RbTorchAI::C10::Xpu::XPUStream#device_index	native	stage-reference
 48087985f0a8f8df8476	1.9	xpu	c10::xpu::XPUStream::device_type	DeviceType () const	RbTorchAI::C10::Xpu::XPUStream#device_type	native	stage-reference
 9327a2b0e7fe542d4fbb	1.9	xpu	c10::xpu::XPUStream::id	StreamId () const	RbTorchAI::C10::Xpu::XPUStream#id	native	stage-reference
-21f162f6aa1dc85d4248	1.9	xpu	c10::xpu::XPUStream::is_capturing	bool () const	-	-	open
+21f162f6aa1dc85d4248	1.9	xpu	c10::xpu::XPUStream::is_capturing	bool () const	RbTorchAI::C10::Xpu::XPUStream#is_capturing	native	stage-reference
 f833b938688b4adf3c51	1.9	xpu	c10::xpu::XPUStream::operator Stream	Stream () const	RbTorchAI::C10::Xpu::XPUStream#to_stream	native	stage-reference
 6c7ff55529a3b2a02d7c	1.9	xpu	c10::xpu::XPUStream::operator sycl::queue &	sycl::queue &() const	-	-	open
 9018394c965689562157	1.9	xpu	c10::xpu::XPUStream::operator sycl::queue *	sycl::queue *() const	-	-	open
@@ -12348,17 +12348,17 @@ f4237073194f89b081f6	1.9	xpu	c10::xpu::syncStreamsOnDevice	void (DeviceIndex)	Rb
 ab32700f348510cc68a3	1.9	distributed	c10d::AllReduceCommHook::runHook	c10::intrusive_ptr<c10::ivalue::Future> (GradBucket &)	RbTorchAI::C10d::AllReduceCommHook#run_hook	adapter	stage-reference
 58a0dc88a74cf3c7f7b5	1.9	distributed	c10d::AllReduceCommHook::~AllReduceCommHook	void () noexcept	RbTorchAI::C10d::AllReduceCommHook#close	adapter	stage-reference
 2785ce66b17ff9719260	1.9	distributed	c10d::Backend::Backend	void (int, int)	RbTorchAI::C10d::Backend.new	native	stage-reference
-424b38e6c0cdce8dbfb6	1.9	distributed	c10d::Backend::Options::Options	void (const Options &)	-	-	open
+424b38e6c0cdce8dbfb6	1.9	distributed	c10d::Backend::Options::Options	void (const Options &)	RbTorchAI::C10d::Backend::Options.new	native	stage-reference
 96389c318e78ef96b356	1.9	distributed	c10d::Backend::Options::Options	void (std::string, std::chrono::milliseconds)	RbTorchAI::C10d::Backend::Options.new	native	stage-reference
-f4a3bd514cbb54fdea6a	1.9	distributed	c10d::Backend::Options::clone	c10::intrusive_ptr<Options> () const	-	-	open
+f4a3bd514cbb54fdea6a	1.9	distributed	c10d::Backend::Options::clone	c10::intrusive_ptr<Options> () const	RbTorchAI::C10d::Backend::Options#clone	native	stage-reference
 f402fed6e1066decd829	1.9	distributed	c10d::Backend::Options::~Options	void () noexcept	RbTorchAI::C10d::Backend::Options#close	native	stage-reference
 58482b262940679086fc	1.9	distributed	c10d::Backend::_allgather_base	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)	RbTorchAI::C10d::Backend#_allgather_base	native	stage-reference
 1ce3bfafe4e207162d37	1.9	distributed	c10d::Backend::_reduce_scatter_base	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)	RbTorchAI::C10d::Backend#_reduce_scatter_base	native	stage-reference
 c57de6e41cc78aafc119	1.9	distributed	c10d::Backend::abort	void ()	RbTorchAI::C10d::Backend#abort	native	stage-reference
-4d16e90eef3d28b658b0	1.9	distributed	c10d::Backend::addEphemeralTimeout	void (const std::chrono::milliseconds &)	-	-	open
-b239988dae9c99351c3a	1.9	distributed	c10d::Backend::all_gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)	-	-	open
-6ea02261f8f37953c18a	1.9	distributed	c10d::Backend::all_gather_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)	-	-	open
-05bab7c5ccf69cb2b1bb	1.9	distributed	c10d::Backend::all_to_all_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, std::vector<int64_t> &, std::vector<int64_t> &, const AllToAllOptions &)	-	-	open
+4d16e90eef3d28b658b0	1.9	distributed	c10d::Backend::addEphemeralTimeout	void (const std::chrono::milliseconds &)	RbTorchAI::C10d::Backend#add_ephemeral_timeout	native	stage-reference
+b239988dae9c99351c3a	1.9	distributed	c10d::Backend::all_gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)	RbTorchAI::C10d::Backend#all_gather_single	native	stage-reference
+6ea02261f8f37953c18a	1.9	distributed	c10d::Backend::all_gather_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::Backend#all_gather_single_coalesced	native	stage-reference
+05bab7c5ccf69cb2b1bb	1.9	distributed	c10d::Backend::all_to_all_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, std::vector<int64_t> &, std::vector<int64_t> &, const AllToAllOptions &)	RbTorchAI::C10d::Backend#all_to_all_single	native	stage-reference
 cd56d57f89127fde03ca	1.9	distributed	c10d::Backend::allgather	c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::Backend#allgather	native	stage-reference
 ec9fdefd85c17fb7ff85	1.9	distributed	c10d::Backend::allgather_coalesced	c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::Backend#allgather_coalesced	native	stage-reference
 cc7ab4a06d4afc86b796	1.9	distributed	c10d::Backend::allgather_into_tensor_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::Backend#allgather_into_tensor_coalesced	native	stage-reference
@@ -12370,74 +12370,74 @@ f59dd74c03327d01bfb3	1.9	distributed	c10d::Backend::alltoall	c10::intrusive_ptr<
 b7096b8c65afc9304e01	1.9	distributed	c10d::Backend::alltoall_base	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, std::vector<int64_t> &, std::vector<int64_t> &, const AllToAllOptions &)	RbTorchAI::C10d::Backend#alltoall_base	native	stage-reference
 1c3941f359f3292a870a	1.9	distributed	c10d::Backend::barrier	c10::intrusive_ptr<Work> (const BarrierOptions &)	RbTorchAI::C10d::Backend#barrier	native	stage-reference
 bc1256b7d378628b963b	1.9	distributed	c10d::Backend::broadcast	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, const BroadcastOptions &)	RbTorchAI::C10d::Backend#broadcast	native	stage-reference
-f55a54f9ca9530bcbd25	1.9	distributed	c10d::Backend::decref_pyobject	void () const noexcept	-	-	open
+f55a54f9ca9530bcbd25	1.9	distributed	c10d::Backend::decref_pyobject	void () const noexcept	RbTorchAI::C10d::Backend#decref_pyobject	native	stage-reference
 1e2e3921fcc583550759	1.9	distributed	c10d::Backend::eagerConnectSingleDevice	void (at::Device)	RbTorchAI::C10d::Backend#eager_connect_single_device	native	stage-reference
 7c068ed9a39d66798cc5	1.9	distributed	c10d::Backend::enableCollectivesTiming	void ()	RbTorchAI::C10d::Backend#enable_collectives_timing	native	stage-reference
 f1d06e95bd5d95ba5799	1.9	distributed	c10d::Backend::endCoalescing	c10::intrusive_ptr<Work> ()	RbTorchAI::C10d::Backend#end_coalescing	native	stage-reference
-7ad75719ee38847342f8	1.9	distributed	c10d::Backend::endTimeEstimate	float ()	-	-	open
+7ad75719ee38847342f8	1.9	distributed	c10d::Backend::endTimeEstimate	float ()	RbTorchAI::C10d::Backend#end_time_estimate	native	stage-reference
 d932095e33516090f39a	1.9	distributed	c10d::Backend::gather	c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const GatherOptions &)	RbTorchAI::C10d::Backend#gather	native	stage-reference
-bd6938077ab9ccb6e6ed	1.9	distributed	c10d::Backend::gather_into_tensor	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	-	-	open
-8e2299e6de2ab9a18034	1.9	distributed	c10d::Backend::gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	-	-	open
+bd6938077ab9ccb6e6ed	1.9	distributed	c10d::Backend::gather_into_tensor	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	RbTorchAI::C10d::Backend#gather_into_tensor	native	stage-reference
+8e2299e6de2ab9a18034	1.9	distributed	c10d::Backend::gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	RbTorchAI::C10d::Backend#gather_single	native	stage-reference
 24991a90888cc99a20fc	1.9	distributed	c10d::Backend::getBackendName	const std::string () const	RbTorchAI::C10d::Backend#get_backend_name	native	stage-reference
-4ea38af49e8854395c61	1.9	distributed	c10d::Backend::getBackendOptions	c10::intrusive_ptr<Options> ()	-	-	open
+4ea38af49e8854395c61	1.9	distributed	c10d::Backend::getBackendOptions	c10::intrusive_ptr<Options> ()	RbTorchAI::C10d::Backend#get_backend_options	native	stage-reference
 a5a45618fbbd106cb2c9	1.9	distributed	c10d::Backend::getBoundDeviceId	std::optional<at::Device> () const	RbTorchAI::C10d::Backend#get_bound_device_id	native	stage-reference
 949128b7be5162ab59e9	1.9	distributed	c10d::Backend::getError	ErrorType ()	RbTorchAI::C10d::Backend#get_error	native	stage-reference
 f77d25800defe87c330e	1.9	distributed	c10d::Backend::getGroupDesc	const std::string &() const	RbTorchAI::C10d::Backend#get_group_desc	native	stage-reference
 2e38f2df575757f26992	1.9	distributed	c10d::Backend::getGroupUid	const std::string &() const	RbTorchAI::C10d::Backend#get_group_uid	native	stage-reference
 a792f95cb1da7872d598	1.9	distributed	c10d::Backend::getID	int64_t () const	RbTorchAI::C10d::Backend#get_id	native	stage-reference
 1b1826a407d86f876645	1.9	distributed	c10d::Backend::getMemAllocator	std::shared_ptr<c10::Allocator> ()	RbTorchAI::C10d::Backend#get_mem_allocator	native	stage-reference
-29a0ef9c6631f3cfeef4	1.9	distributed	c10d::Backend::getMemoryStats	std::unordered_map<std::string, uint64_t> ()	-	-	open
+29a0ef9c6631f3cfeef4	1.9	distributed	c10d::Backend::getMemoryStats	std::unordered_map<std::string, uint64_t> ()	RbTorchAI::C10d::Backend#get_memory_stats	native	stage-reference
 ae5b15bb99f1f435c155	1.9	distributed	c10d::Backend::getRank	int () const	RbTorchAI::C10d::Backend#get_rank	native	stage-reference
 1d649549a18215a5b23c	1.9	distributed	c10d::Backend::getSequenceNumberForGroup	uint64_t ()	RbTorchAI::C10d::Backend#get_sequence_number_for_group	native	stage-reference
 5ff2cf2a11a9f0cf6cae	1.9	distributed	c10d::Backend::getSize	int () const	RbTorchAI::C10d::Backend#get_size	native	stage-reference
-b133f0a0596c00dc7c02	1.9	distributed	c10d::Backend::getUsePgForSymmMemRendezvous	bool () const	-	-	open
-99924123634a4f52d566	1.9	distributed	c10d::Backend::get_reconfigure_handle	ReconfigureHandle () const	-	-	open
+b133f0a0596c00dc7c02	1.9	distributed	c10d::Backend::getUsePgForSymmMemRendezvous	bool () const	RbTorchAI::C10d::Backend#get_use_pg_for_symm_mem_rendezvous	native	stage-reference
+99924123634a4f52d566	1.9	distributed	c10d::Backend::get_reconfigure_handle	ReconfigureHandle () const	RbTorchAI::C10d::Backend#get_reconfigure_handle	native	stage-reference
 b36449aefe9a06194a53	1.9	distributed	c10d::Backend::hasHooks	bool () const	RbTorchAI::C10d::Backend#has_hooks	native	stage-reference
-1b42a2948a4c6b3e4794	1.9	distributed	c10d::Backend::incref_pyobject	void () const noexcept	-	-	open
-a385baab89d68cf61073	1.9	distributed	c10d::Backend::isInitialized	bool ()	-	-	open
-3533c8d8e7f39a8eac72	1.9	distributed	c10d::Backend::merge	c10::intrusive_ptr<Backend> (const c10::intrusive_ptr<Store> &, const c10::intrusive_ptr<Options> &, const int &, const int &)	-	-	open
+1b42a2948a4c6b3e4794	1.9	distributed	c10d::Backend::incref_pyobject	void () const noexcept	RbTorchAI::C10d::Backend#incref_pyobject	native	stage-reference
+a385baab89d68cf61073	1.9	distributed	c10d::Backend::isInitialized	bool ()	RbTorchAI::C10d::Backend#is_initialized	native	stage-reference
+3533c8d8e7f39a8eac72	1.9	distributed	c10d::Backend::merge	c10::intrusive_ptr<Backend> (const c10::intrusive_ptr<Store> &, const c10::intrusive_ptr<Options> &, const int &, const int &)	RbTorchAI::C10d::Backend#merge	native	stage-reference
 e42070de491eeadb0525	1.9	distributed	c10d::Backend::monitoredBarrier	void (const BarrierOptions &, bool)	RbTorchAI::C10d::Backend#monitored_barrier	native	stage-reference
-d33ef86fb3cbe7697b87	1.9	distributed	c10d::Backend::new_window	c10::intrusive_ptr<Window> (const std::optional<at::Tensor> &)	-	-	open
-f860a146f225743870eb	1.9	distributed	c10d::Backend::pyobj_slot	c10::impl::PyObjectSlot *()	-	-	open
-01c4a56583bb9330a0d1	1.9	distributed	c10d::Backend::pyobj_slot	const c10::impl::PyObjectSlot *() const	-	-	open
-8cd000df4d190afbf497	1.9	distributed	c10d::Backend::reconfigure	c10::intrusive_ptr<Work> (const ReconfigureOptions &)	-	-	open
+d33ef86fb3cbe7697b87	1.9	distributed	c10d::Backend::new_window	c10::intrusive_ptr<Window> (const std::optional<at::Tensor> &)	RbTorchAI::C10d::Backend#new_window	native	stage-reference
+f860a146f225743870eb	1.9	distributed	c10d::Backend::pyobj_slot	c10::impl::PyObjectSlot *()	RbTorchAI::C10d::Backend#pyobj_slot	native	stage-reference
+01c4a56583bb9330a0d1	1.9	distributed	c10d::Backend::pyobj_slot	const c10::impl::PyObjectSlot *() const	RbTorchAI::C10d::Backend#pyobj_slot	native	stage-reference
+8cd000df4d190afbf497	1.9	distributed	c10d::Backend::reconfigure	c10::intrusive_ptr<Work> (const ReconfigureOptions &)	RbTorchAI::C10d::Backend#reconfigure	native	stage-reference
 2beda1a8f9ca58537c98	1.9	distributed	c10d::Backend::recv	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, int, int)	RbTorchAI::C10d::Backend#recv	native	stage-reference
 5830e27b093f40e68134	1.9	distributed	c10d::Backend::recvAnysource	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, int)	RbTorchAI::C10d::Backend#recv_anysource	native	stage-reference
 3a404bb1201bf60c9e81	1.9	distributed	c10d::Backend::reduce	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, const ReduceOptions &)	RbTorchAI::C10d::Backend#reduce	native	stage-reference
 4b11696d9e083d0db32c	1.9	distributed	c10d::Backend::reduce_scatter	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<std::vector<at::Tensor>> &, const ReduceScatterOptions &)	RbTorchAI::C10d::Backend#reduce_scatter	native	stage-reference
-2be6e603f11999a05267	1.9	distributed	c10d::Backend::reduce_scatter_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)	-	-	open
-168487f9322245dbe011	1.9	distributed	c10d::Backend::reduce_scatter_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)	-	-	open
+2be6e603f11999a05267	1.9	distributed	c10d::Backend::reduce_scatter_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)	RbTorchAI::C10d::Backend#reduce_scatter_single	native	stage-reference
+168487f9322245dbe011	1.9	distributed	c10d::Backend::reduce_scatter_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)	RbTorchAI::C10d::Backend#reduce_scatter_single_coalesced	native	stage-reference
 0c37fde16b256d2e7b06	1.9	distributed	c10d::Backend::reduce_scatter_tensor_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)	RbTorchAI::C10d::Backend#reduce_scatter_tensor_coalesced	native	stage-reference
-38176c6be2daa2afccc6	1.9	distributed	c10d::Backend::registerAbortHook	void (int64_t, AbortHook)	-	-	open
-2ee6428b56541f069769	1.9	distributed	c10d::Backend::registerCompletionHook	void (int64_t, CompletionHook)	-	-	open
+38176c6be2daa2afccc6	1.9	distributed	c10d::Backend::registerAbortHook	void (int64_t, AbortHook)	RbTorchAI::C10d::Backend#register_abort_hook	native	stage-reference
+2ee6428b56541f069769	1.9	distributed	c10d::Backend::registerCompletionHook	void (int64_t, CompletionHook)	RbTorchAI::C10d::Backend#register_completion_hook	native	stage-reference
 fc16f14e98cff7c483e2	1.9	distributed	c10d::Backend::registerOnCompletionHook	void (std::function<void (std::shared_ptr<WorkInfo>)> &&)	RbTorchAI::C10d::Backend#register_on_completion_hook	native	stage-reference
-804bf4df8e611859d8d0	1.9	distributed	c10d::Backend::resume	void ()	-	-	open
+804bf4df8e611859d8d0	1.9	distributed	c10d::Backend::resume	void ()	RbTorchAI::C10d::Backend#resume	native	stage-reference
 d6a5c482efbb2939c707	1.9	distributed	c10d::Backend::scatter	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<std::vector<at::Tensor>> &, const ScatterOptions &)	RbTorchAI::C10d::Backend#scatter	native	stage-reference
 b678202728e630b707e9	1.9	distributed	c10d::Backend::send	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, int, int)	RbTorchAI::C10d::Backend#send	native	stage-reference
 825226c0a678c2a0119c	1.9	distributed	c10d::Backend::setBoundDeviceId	void (std::optional<at::Device>)	RbTorchAI::C10d::Backend#set_bound_device_id	native	stage-reference
 b5568428eb7b03f690ae	1.9	distributed	c10d::Backend::setGroupDesc	void (const std::string &)	RbTorchAI::C10d::Backend#set_group_desc	native	stage-reference
 9435683a01cea2779567	1.9	distributed	c10d::Backend::setGroupUid	void (const std::string &)	RbTorchAI::C10d::Backend#set_group_uid	native	stage-reference
 e9e96fde94389566c23c	1.9	distributed	c10d::Backend::setSequenceNumberForGroup	void ()	RbTorchAI::C10d::Backend#set_sequence_number_for_group	native	stage-reference
-43795f77c34f725b00e7	1.9	distributed	c10d::Backend::setTimeout	void (std::chrono::milliseconds)	-	-	open
-3024b9f8848a667ba15f	1.9	distributed	c10d::Backend::setUsePgForSymmMemRendezvous	void (bool)	-	-	open
-a143df2dd4db199c84be	1.9	distributed	c10d::Backend::shrink	c10::intrusive_ptr<Backend> (const std::vector<int64_t> &, int, const c10::intrusive_ptr<Options> &)	-	-	open
+43795f77c34f725b00e7	1.9	distributed	c10d::Backend::setTimeout	void (std::chrono::milliseconds)	RbTorchAI::C10d::Backend#set_timeout	native	stage-reference
+3024b9f8848a667ba15f	1.9	distributed	c10d::Backend::setUsePgForSymmMemRendezvous	void (bool)	RbTorchAI::C10d::Backend#set_use_pg_for_symm_mem_rendezvous	native	stage-reference
+a143df2dd4db199c84be	1.9	distributed	c10d::Backend::shrink	c10::intrusive_ptr<Backend> (const std::vector<int64_t> &, int, const c10::intrusive_ptr<Options> &)	RbTorchAI::C10d::Backend#shrink	native	stage-reference
 98c7e2b8870f3ac9e1fe	1.9	distributed	c10d::Backend::shutdown	void ()	RbTorchAI::C10d::Backend#shutdown	native	stage-reference
-9c4bf7959ff696c67ca7	1.9	distributed	c10d::Backend::split	c10::intrusive_ptr<Backend> (const c10::intrusive_ptr<Store> &, const std::vector<int> &, const c10::intrusive_ptr<Options> &)	-	-	open
+9c4bf7959ff696c67ca7	1.9	distributed	c10d::Backend::split	c10::intrusive_ptr<Backend> (const c10::intrusive_ptr<Store> &, const std::vector<int> &, const c10::intrusive_ptr<Options> &)	RbTorchAI::C10d::Backend#split	native	stage-reference
 64488db6739e225e5c84	1.9	distributed	c10d::Backend::startCoalescing	void ()	RbTorchAI::C10d::Backend#start_coalescing	native	stage-reference
-05704acb95e0bcb92d94	1.9	distributed	c10d::Backend::startTimeEstimate	void ()	-	-	open
-b3b4c8a53c3ca6ae87a3	1.9	distributed	c10d::Backend::supportsAbortHooks	bool () const	-	-	open
+05704acb95e0bcb92d94	1.9	distributed	c10d::Backend::startTimeEstimate	void ()	RbTorchAI::C10d::Backend#start_time_estimate	native	stage-reference
+b3b4c8a53c3ca6ae87a3	1.9	distributed	c10d::Backend::supportsAbortHooks	bool () const	RbTorchAI::C10d::Backend#supports_abort_hooks	native	stage-reference
 3f91e89ba761576a06ca	1.9	distributed	c10d::Backend::supportsCoalescing	bool () const	RbTorchAI::C10d::Backend#supports_coalescing	native	stage-reference
-4b5b1cc6e28b7b1f4f65	1.9	distributed	c10d::Backend::supportsCompletionHooks	bool () const	-	-	open
-912ee3430aae3856334c	1.9	distributed	c10d::Backend::supportsReconfigure	bool () const	-	-	open
-3cd34edf69ede4864320	1.9	distributed	c10d::Backend::supportsShrinking	bool () const	-	-	open
+4b5b1cc6e28b7b1f4f65	1.9	distributed	c10d::Backend::supportsCompletionHooks	bool () const	RbTorchAI::C10d::Backend#supports_completion_hooks	native	stage-reference
+912ee3430aae3856334c	1.9	distributed	c10d::Backend::supportsReconfigure	bool () const	RbTorchAI::C10d::Backend#supports_reconfigure	native	stage-reference
+3cd34edf69ede4864320	1.9	distributed	c10d::Backend::supportsShrinking	bool () const	RbTorchAI::C10d::Backend#supports_shrinking	native	stage-reference
 62d25173f41034236a00	1.9	distributed	c10d::Backend::supportsSplitting	bool () const	RbTorchAI::C10d::Backend#supports_splitting	native	stage-reference
 799c19d69efe1098cfb0	1.9	distributed	c10d::Backend::supportsTensorAlloc	bool (c10::DeviceIndex)	RbTorchAI::C10d::Backend#supports_tensor_alloc	native	stage-reference
 9b517c9e01558d380209	1.9	distributed	c10d::Backend::supportsTimeEstimation	bool () const	RbTorchAI::C10d::Backend#supports_time_estimation	native	stage-reference
-6bc03cb0b6f3196b8e4e	1.9	distributed	c10d::Backend::supportsWindow	bool () const	-	-	open
-e032af953ad28679c4c2	1.9	distributed	c10d::Backend::suspend	void ()	-	-	open
-8cb690d3f39238ca606a	1.9	distributed	c10d::Backend::try_incref_pyobject	bool () const noexcept	-	-	open
-c234e1ac1af7ce471b57	1.9	distributed	c10d::Backend::unregisterAbortHook	void (int64_t)	-	-	open
-7103afce5625eaa59280	1.9	distributed	c10d::Backend::unregisterCompletionHook	void (int64_t)	-	-	open
+6bc03cb0b6f3196b8e4e	1.9	distributed	c10d::Backend::supportsWindow	bool () const	RbTorchAI::C10d::Backend#supports_window	native	stage-reference
+e032af953ad28679c4c2	1.9	distributed	c10d::Backend::suspend	void ()	RbTorchAI::C10d::Backend#suspend	native	stage-reference
+8cb690d3f39238ca606a	1.9	distributed	c10d::Backend::try_incref_pyobject	bool () const noexcept	RbTorchAI::C10d::Backend#try_incref_pyobject	native	stage-reference
+c234e1ac1af7ce471b57	1.9	distributed	c10d::Backend::unregisterAbortHook	void (int64_t)	RbTorchAI::C10d::Backend#unregister_abort_hook	native	stage-reference
+7103afce5625eaa59280	1.9	distributed	c10d::Backend::unregisterCompletionHook	void (int64_t)	RbTorchAI::C10d::Backend#unregister_completion_hook	native	stage-reference
 9bd78a66b03473e80c34	1.9	distributed	c10d::Backend::waitForPendingWorks	void ()	RbTorchAI::C10d::Backend#wait_for_pending_works	native	stage-reference
 02c04e1cddf75b6efa46	1.9	distributed	c10d::Backend::~Backend	void () noexcept	RbTorchAI::C10d::Backend#close	native	stage-reference
 6a0b3b5ec97da68e59d8	1.9	distributed	c10d::CommHookInterface::parseHookResult	at::Tensor (const c10::IValue &)	RbTorchAI::C10d::CommHookInterface#parse_hook_result	native	stage-reference
@@ -12458,7 +12458,7 @@ e6daefc946551f7a004e	1.9	distributed	c10d::FileStore::clone	c10::intrusive_ptr<S
 435483245184881e6e68	1.9	distributed	c10d::FileStore::get	std::vector<uint8_t> (const std::string &)	RbTorchAI::C10d::FileStore#get	native	stage-reference
 d1c0411f9288d76141b9	1.9	distributed	c10d::FileStore::getNumKeys	int64_t ()	RbTorchAI::C10d::FileStore#get_num_keys	native	stage-reference
 fc533d985af9761c8891	1.9	distributed	c10d::FileStore::getPath	const std::string &() const noexcept	RbTorchAI::C10d::FileStore#get_path	native	stage-reference
-6ee35b99536186bdf014	1.9	distributed	c10d::FileStore::listKeys	std::vector<std::string> ()	-	-	open
+6ee35b99536186bdf014	1.9	distributed	c10d::FileStore::listKeys	std::vector<std::string> ()	RbTorchAI::C10d::FileStore#list_keys	native	stage-reference
 b98b1037d0bdf89f157e	1.9	distributed	c10d::FileStore::set	void (const std::string &, const std::vector<uint8_t> &)	RbTorchAI::C10d::FileStore#set	native	stage-reference
 174bd56023ee36625fee	1.9	distributed	c10d::FileStore::wait	void (const std::vector<std::string> &)	RbTorchAI::C10d::FileStore#wait	native	stage-reference
 f7f27f6251b9d6268d9b	1.9	distributed	c10d::FileStore::wait	void (const std::vector<std::string> &, const std::chrono::milliseconds &)	RbTorchAI::C10d::FileStore#wait	native	stage-reference
@@ -12481,7 +12481,7 @@ f7f27f6251b9d6268d9b	1.9	distributed	c10d::FileStore::wait	void (const std::vect
 15f81b2382fccd980305	1.9	distributed	c10d::HashStore::get	std::vector<uint8_t> (const std::string &)	RbTorchAI::C10d::HashStore#get	native	stage-reference
 6afdff5318457b91bd00	1.9	distributed	c10d::HashStore::getNumKeys	int64_t ()	RbTorchAI::C10d::HashStore#get_num_keys	native	stage-reference
 9a388b289bfb6b77513b	1.9	distributed	c10d::HashStore::hasExtendedApi	bool () const	RbTorchAI::C10d::HashStore#has_extended_api	native	stage-reference
-4ce408aa04d10ff39443	1.9	distributed	c10d::HashStore::listKeys	std::vector<std::string> ()	-	-	open
+4ce408aa04d10ff39443	1.9	distributed	c10d::HashStore::listKeys	std::vector<std::string> ()	RbTorchAI::C10d::HashStore#list_keys	native	stage-reference
 ad9cc6a15a6ea5529124	1.9	distributed	c10d::HashStore::multiGet	std::vector<std::vector<uint8_t>> (const std::vector<std::string> &)	RbTorchAI::C10d::HashStore#multi_get	native	stage-reference
 7f09b2eaffa1dc827178	1.9	distributed	c10d::HashStore::multiSet	void (const std::vector<std::string> &, const std::vector<std::vector<uint8_t>> &)	RbTorchAI::C10d::HashStore#multi_set	native	stage-reference
 c7ccd877bc66878c626c	1.9	distributed	c10d::HashStore::queueLen	int64_t (const std::string &)	RbTorchAI::C10d::HashStore#queue_len	native	stage-reference
@@ -12491,8 +12491,8 @@ c16edb5100d8726faa20	1.9	distributed	c10d::HashStore::set	void (const std::strin
 7a57dd1c0f38ab1ac21d	1.9	distributed	c10d::HashStore::wait	void (const std::vector<std::string> &)	RbTorchAI::C10d::HashStore#wait	native	stage-reference
 e750d459b994c95f8be0	1.9	distributed	c10d::HashStore::wait	void (const std::vector<std::string> &, const std::chrono::milliseconds &)	RbTorchAI::C10d::HashStore#wait	native	stage-reference
 e02ac7e75d88e6852d36	1.9	distributed	c10d::HashStore::~HashStore	void () noexcept	RbTorchAI::C10d::HashStore#close	native	stage-reference
-6ac613403132a31129c2	1.9	distributed	c10d::PreMulSumSupplement::PreMulSumSupplement	void (at::Tensor)	-	-	open
-dd650537548cd4c2c3e5	1.9	distributed	c10d::PreMulSumSupplement::PreMulSumSupplement	void (double)	-	-	open
+6ac613403132a31129c2	1.9	distributed	c10d::PreMulSumSupplement::PreMulSumSupplement	void (at::Tensor)	RbTorchAI::C10d::PreMulSumSupplement.new	native	stage-reference
+dd650537548cd4c2c3e5	1.9	distributed	c10d::PreMulSumSupplement::PreMulSumSupplement	void (double)	RbTorchAI::C10d::PreMulSumSupplement.new	native	stage-reference
 023f010f8b76a4f588de	1.9	distributed	c10d::PrefixStore::PrefixStore	void (std::string, c10::intrusive_ptr<Store>)	RbTorchAI::C10d::PrefixStore.new	native	stage-reference
 18807fc0576ce135079e	1.9	distributed	c10d::PrefixStore::add	int64_t (const std::string &, int64_t)	RbTorchAI::C10d::PrefixStore#add	native	stage-reference
 8d983347f5cf02a9463d	1.9	distributed	c10d::PrefixStore::append	void (const std::string &, const std::vector<uint8_t> &)	RbTorchAI::C10d::PrefixStore#append	native	stage-reference
@@ -12506,7 +12506,7 @@ ff19d31a73b1c9bcc698	1.9	distributed	c10d::PrefixStore::getNumKeys	int64_t ()	Rb
 4e519e234ba80260e888	1.9	distributed	c10d::PrefixStore::getUnderlyingNonPrefixStore	c10::intrusive_ptr<Store> ()	RbTorchAI::C10d::PrefixStore#get_underlying_non_prefix_store	native	stage-reference
 e5fa26c9636141e95e65	1.9	distributed	c10d::PrefixStore::getUnderlyingStore	c10::intrusive_ptr<Store> ()	RbTorchAI::C10d::PrefixStore#get_underlying_store	native	stage-reference
 6415dd3b1d6a2f19314e	1.9	distributed	c10d::PrefixStore::hasExtendedApi	bool () const	RbTorchAI::C10d::PrefixStore#has_extended_api	native	stage-reference
-8f187fab95b0973c2b44	1.9	distributed	c10d::PrefixStore::listKeys	std::vector<std::string> ()	-	-	open
+8f187fab95b0973c2b44	1.9	distributed	c10d::PrefixStore::listKeys	std::vector<std::string> ()	RbTorchAI::C10d::PrefixStore#list_keys	native	stage-reference
 f733c2b565aa10e04ee0	1.9	distributed	c10d::PrefixStore::multiGet	std::vector<std::vector<uint8_t>> (const std::vector<std::string> &)	RbTorchAI::C10d::PrefixStore#multi_get	native	stage-reference
 2ea61b5a78626eed3573	1.9	distributed	c10d::PrefixStore::multiSet	void (const std::vector<std::string> &, const std::vector<std::vector<uint8_t>> &)	RbTorchAI::C10d::PrefixStore#multi_set	native	stage-reference
 f19d43e19c43f308ffa0	1.9	distributed	c10d::PrefixStore::queueLen	int64_t (const std::string &)	RbTorchAI::C10d::PrefixStore#queue_len	native	stage-reference
@@ -12516,17 +12516,17 @@ eec6f35f842c558272a9	1.9	distributed	c10d::PrefixStore::set	void (const std::str
 293d4aa2eb6f731fafd0	1.9	distributed	c10d::PrefixStore::setTimeout	void (const std::chrono::milliseconds &)	RbTorchAI::C10d::PrefixStore#set_timeout	native	stage-reference
 950db03cd13c6cd613fd	1.9	distributed	c10d::PrefixStore::wait	void (const std::vector<std::string> &)	RbTorchAI::C10d::PrefixStore#wait	native	stage-reference
 e0c626784de682ae8e39	1.9	distributed	c10d::PrefixStore::wait	void (const std::vector<std::string> &, const std::chrono::milliseconds &)	RbTorchAI::C10d::PrefixStore#wait	native	stage-reference
-ba9c6589ee4ab5a01a1d	1.9	distributed	c10d::ProcessGroup::MergeOptions::MergeOptions	void (const std::chrono::milliseconds, const std::optional<std::string>, const std::optional<std::string>)	-	-	open
-aed5f58999542e1e6081	1.9	distributed	c10d::ProcessGroup::MergeOptions::~MergeOptions	void () noexcept	-	-	open
+ba9c6589ee4ab5a01a1d	1.9	distributed	c10d::ProcessGroup::MergeOptions::MergeOptions	void (const std::chrono::milliseconds, const std::optional<std::string>, const std::optional<std::string>)	RbTorchAI::C10d::ProcessGroup::MergeOptions.new	native	stage-reference
+aed5f58999542e1e6081	1.9	distributed	c10d::ProcessGroup::MergeOptions::~MergeOptions	void () noexcept	RbTorchAI::C10d::ProcessGroup::MergeOptions#close	native	stage-reference
 bbebc957bd51705a84bd	1.9	distributed	c10d::ProcessGroup::ProcessGroup	void (c10::intrusive_ptr< ::c10d::Store>, int, int)	RbTorchAI::C10d::ProcessGroup.new	native	stage-reference
 39a212c3fe62b79f77a3	1.9	distributed	c10d::ProcessGroup::ProcessGroup	void (int, int)	RbTorchAI::C10d::ProcessGroup.new	native	stage-reference
 2a0eb5b8ec671e1186a8	1.9	distributed	c10d::ProcessGroup::_allgather_base	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)	RbTorchAI::C10d::ProcessGroup#_allgather_base	native	stage-reference
 e3ee257fced4089f4f53	1.9	distributed	c10d::ProcessGroup::_reduce_scatter_base	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)	RbTorchAI::C10d::ProcessGroup#_reduce_scatter_base	native	stage-reference
 a61d6f08757292505d9c	1.9	distributed	c10d::ProcessGroup::abort	void ()	RbTorchAI::C10d::ProcessGroup#abort	native	stage-reference
-de62b8ad764bab62f3cc	1.9	distributed	c10d::ProcessGroup::addEphemeralTimeout	void (const std::chrono::milliseconds &)	-	-	open
-546c28f0ed55b7fe9938	1.9	distributed	c10d::ProcessGroup::all_gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)	-	-	open
-e3ea48a7b3f523906da1	1.9	distributed	c10d::ProcessGroup::all_gather_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)	-	-	open
-4e757e56989859441651	1.9	distributed	c10d::ProcessGroup::all_to_all_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, std::vector<int64_t> &, std::vector<int64_t> &, const AllToAllOptions &)	-	-	open
+de62b8ad764bab62f3cc	1.9	distributed	c10d::ProcessGroup::addEphemeralTimeout	void (const std::chrono::milliseconds &)	RbTorchAI::C10d::ProcessGroup#add_ephemeral_timeout	native	stage-reference
+546c28f0ed55b7fe9938	1.9	distributed	c10d::ProcessGroup::all_gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const AllgatherOptions &)	RbTorchAI::C10d::ProcessGroup#all_gather_single	native	stage-reference
+e3ea48a7b3f523906da1	1.9	distributed	c10d::ProcessGroup::all_gather_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::ProcessGroup#all_gather_single_coalesced	native	stage-reference
+4e757e56989859441651	1.9	distributed	c10d::ProcessGroup::all_to_all_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, std::vector<int64_t> &, std::vector<int64_t> &, const AllToAllOptions &)	RbTorchAI::C10d::ProcessGroup#all_to_all_single	native	stage-reference
 72afbc54415029fdf52e	1.9	distributed	c10d::ProcessGroup::allgather	c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::ProcessGroup#allgather	native	stage-reference
 413683e45abaf9c41cd3	1.9	distributed	c10d::ProcessGroup::allgather_coalesced	c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::ProcessGroup#allgather_coalesced	native	stage-reference
 a83f97ab4c2869883e35	1.9	distributed	c10d::ProcessGroup::allgather_into_tensor_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const AllgatherOptions &)	RbTorchAI::C10d::ProcessGroup#allgather_into_tensor_coalesced	native	stage-reference
@@ -12539,15 +12539,15 @@ b69928cb8ae6d630beff	1.9	distributed	c10d::ProcessGroup::backendTypeToString	std
 ddb6ae3addb069fd2bf9	1.9	distributed	c10d::ProcessGroup::broadcast	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, const BroadcastOptions &)	RbTorchAI::C10d::ProcessGroup#broadcast	native	stage-reference
 372965757a47279a1280	1.9	distributed	c10d::ProcessGroup::enableCollectivesTiming	void ()	RbTorchAI::C10d::ProcessGroup#enable_collectives_timing	native	stage-reference
 09451e2147e3a9f36d95	1.9	distributed	c10d::ProcessGroup::endCoalescing	c10::intrusive_ptr<Work> (c10::DeviceType)	RbTorchAI::C10d::ProcessGroup#end_coalescing	native	stage-reference
-d99cce4c0c2a8f90e31e	1.9	distributed	c10d::ProcessGroup::firePostHook	void (HookOpName, bool, int64_t, const c10::intrusive_ptr<Work> &)	-	-	open
-b2916d8c5ff586a676d9	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t)	-	-	open
-9a84a4a5d266653a42e4	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const at::Tensor &, const at::Tensor &)	-	-	open
-f5f7bd957ddd8c9ca290	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const std::vector<at::Tensor> &, const std::vector<at::Tensor> &)	-	-	open
-7f23d6d85f5e1273c063	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const std::vector<at::Tensor> &, const std::vector<std::vector<at::Tensor>> &)	-	-	open
-8f581326b2c524d901b5	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const std::vector<std::vector<at::Tensor>> &, const std::vector<at::Tensor> &)	-	-	open
+d99cce4c0c2a8f90e31e	1.9	distributed	c10d::ProcessGroup::firePostHook	void (HookOpName, bool, int64_t, const c10::intrusive_ptr<Work> &)	RbTorchAI::C10d::ProcessGroup#fire_post_hook	native	stage-reference
+b2916d8c5ff586a676d9	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t)	RbTorchAI::C10d::ProcessGroup#fire_pre_hook	native	stage-reference
+9a84a4a5d266653a42e4	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const at::Tensor &, const at::Tensor &)	RbTorchAI::C10d::ProcessGroup#fire_pre_hook	native	stage-reference
+f5f7bd957ddd8c9ca290	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const std::vector<at::Tensor> &, const std::vector<at::Tensor> &)	RbTorchAI::C10d::ProcessGroup#fire_pre_hook	native	stage-reference
+7f23d6d85f5e1273c063	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const std::vector<at::Tensor> &, const std::vector<std::vector<at::Tensor>> &)	RbTorchAI::C10d::ProcessGroup#fire_pre_hook	native	stage-reference
+8f581326b2c524d901b5	1.9	distributed	c10d::ProcessGroup::firePreHook	int64_t (HookOpName, bool, int64_t, const std::vector<std::vector<at::Tensor>> &, const std::vector<at::Tensor> &)	RbTorchAI::C10d::ProcessGroup#fire_pre_hook	native	stage-reference
 ca80abceb08c3d4c20c5	1.9	distributed	c10d::ProcessGroup::gather	c10::intrusive_ptr<Work> (std::vector<std::vector<at::Tensor>> &, std::vector<at::Tensor> &, const GatherOptions &)	RbTorchAI::C10d::ProcessGroup#gather	native	stage-reference
-4116802b2f883b49b8b9	1.9	distributed	c10d::ProcessGroup::gather_into_tensor	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	-	-	open
-dc509998336967608a77	1.9	distributed	c10d::ProcessGroup::gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	-	-	open
+4116802b2f883b49b8b9	1.9	distributed	c10d::ProcessGroup::gather_into_tensor	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	RbTorchAI::C10d::ProcessGroup#gather_into_tensor	native	stage-reference
+dc509998336967608a77	1.9	distributed	c10d::ProcessGroup::gather_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const GatherOptions &)	RbTorchAI::C10d::ProcessGroup#gather_single	native	stage-reference
 1d22601ecff7dfafff89	1.9	distributed	c10d::ProcessGroup::getBackend	c10::intrusive_ptr<Backend> (BackendType) const	RbTorchAI::C10d::ProcessGroup#get_backend	native	stage-reference
 4fb318c822b3025601ee	1.9	distributed	c10d::ProcessGroup::getBackend	c10::intrusive_ptr<Backend> (c10::DeviceType)	RbTorchAI::C10d::ProcessGroup#get_backend	native	stage-reference
 96c15a3617c8fee32267	1.9	distributed	c10d::ProcessGroup::getBackendID	int64_t (BackendType) const	RbTorchAI::C10d::ProcessGroup#get_backend_id	native	stage-reference
@@ -12562,29 +12562,29 @@ dd7f7e2a4d4b56ed4e9c	1.9	distributed	c10d::ProcessGroup::getID	int64_t () const	
 48ee72d4746aa0a3a36f	1.9	distributed	c10d::ProcessGroup::getRank	int () const	RbTorchAI::C10d::ProcessGroup#get_rank	native	stage-reference
 4070e901e5e2a8d320df	1.9	distributed	c10d::ProcessGroup::getSequenceNumberForGroup	uint64_t ()	RbTorchAI::C10d::ProcessGroup#get_sequence_number_for_group	native	stage-reference
 6fd6105c59d55155b0eb	1.9	distributed	c10d::ProcessGroup::getSize	int () const	RbTorchAI::C10d::ProcessGroup#get_size	native	stage-reference
-775b49969b3db37f49cc	1.9	distributed	c10d::ProcessGroup::getStore	c10::intrusive_ptr<c10d::Store> () const	-	-	open
-f45836b618d221c7094f	1.9	distributed	c10d::ProcessGroup::getUsePgForSymmMemRendezvous	bool () const	-	-	open
-ea5354f39318c1646249	1.9	distributed	c10d::ProcessGroup::get_reconfigure_handle	ReconfigureHandle () const	-	-	open
-8038aecec57692f21d6e	1.9	distributed	c10d::ProcessGroup::hasBackendForDeviceType	bool (c10::DeviceType)	-	-	open
+775b49969b3db37f49cc	1.9	distributed	c10d::ProcessGroup::getStore	c10::intrusive_ptr<c10d::Store> () const	RbTorchAI::C10d::ProcessGroup#get_store	native	stage-reference
+f45836b618d221c7094f	1.9	distributed	c10d::ProcessGroup::getUsePgForSymmMemRendezvous	bool () const	RbTorchAI::C10d::ProcessGroup#get_use_pg_for_symm_mem_rendezvous	native	stage-reference
+ea5354f39318c1646249	1.9	distributed	c10d::ProcessGroup::get_reconfigure_handle	ReconfigureHandle () const	RbTorchAI::C10d::ProcessGroup#get_reconfigure_handle	native	stage-reference
+8038aecec57692f21d6e	1.9	distributed	c10d::ProcessGroup::hasBackendForDeviceType	bool (c10::DeviceType)	RbTorchAI::C10d::ProcessGroup#has_backend_for_device_type	native	stage-reference
 ed1e1af44d95045468ff	1.9	distributed	c10d::ProcessGroup::hasBackends	bool ()	RbTorchAI::C10d::ProcessGroup#has_backends	native	stage-reference
 e9095a8ba69e23a7d3bd	1.9	distributed	c10d::ProcessGroup::hasHooks	bool () const	RbTorchAI::C10d::ProcessGroup#has_hooks	native	stage-reference
-3b2e9eb88cbce8624eeb	1.9	distributed	c10d::ProcessGroup::incrementSplitCount	int64_t ()	-	-	open
-f147611a7b85e986c987	1.9	distributed	c10d::ProcessGroup::mergeRemoteGroup	c10::intrusive_ptr<ProcessGroup> (const c10::intrusive_ptr<Store> &, const MergeOptions &, const int &)	-	-	open
+3b2e9eb88cbce8624eeb	1.9	distributed	c10d::ProcessGroup::incrementSplitCount	int64_t ()	RbTorchAI::C10d::ProcessGroup#increment_split_count	native	stage-reference
+f147611a7b85e986c987	1.9	distributed	c10d::ProcessGroup::mergeRemoteGroup	c10::intrusive_ptr<ProcessGroup> (const c10::intrusive_ptr<Store> &, const MergeOptions &, const int &)	RbTorchAI::C10d::ProcessGroup#merge_remote_group	native	stage-reference
 34c882422394ae46f95d	1.9	distributed	c10d::ProcessGroup::monitoredBarrier	void (const BarrierOptions &, bool)	RbTorchAI::C10d::ProcessGroup#monitored_barrier	native	stage-reference
-7ac96b4711eb4f74b373	1.9	distributed	c10d::ProcessGroup::new_window	c10::intrusive_ptr<Window> (const std::optional<at::Tensor> &)	-	-	open
-89399c0b210014e02b53	1.9	distributed	c10d::ProcessGroup::reconfigure	c10::intrusive_ptr<Work> (const ReconfigureOptions &)	-	-	open
+7ac96b4711eb4f74b373	1.9	distributed	c10d::ProcessGroup::new_window	c10::intrusive_ptr<Window> (const std::optional<at::Tensor> &)	RbTorchAI::C10d::ProcessGroup#new_window	native	stage-reference
+89399c0b210014e02b53	1.9	distributed	c10d::ProcessGroup::reconfigure	c10::intrusive_ptr<Work> (const ReconfigureOptions &)	RbTorchAI::C10d::ProcessGroup#reconfigure	native	stage-reference
 595883bc3d4d9509950f	1.9	distributed	c10d::ProcessGroup::recv	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, int, int)	RbTorchAI::C10d::ProcessGroup#recv	native	stage-reference
 7f4dae375e7f3eadb488	1.9	distributed	c10d::ProcessGroup::recvAnysource	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, int)	RbTorchAI::C10d::ProcessGroup#recv_anysource	native	stage-reference
 259e10d23fc0d648ed37	1.9	distributed	c10d::ProcessGroup::reduce	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, const ReduceOptions &)	RbTorchAI::C10d::ProcessGroup#reduce	native	stage-reference
 b265d0b529842cae9e73	1.9	distributed	c10d::ProcessGroup::reduce_scatter	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<std::vector<at::Tensor>> &, const ReduceScatterOptions &)	RbTorchAI::C10d::ProcessGroup#reduce_scatter	native	stage-reference
-92e3d6e55cb276f19166	1.9	distributed	c10d::ProcessGroup::reduce_scatter_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)	-	-	open
-35a397439b27b8feb7a9	1.9	distributed	c10d::ProcessGroup::reduce_scatter_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)	-	-	open
+92e3d6e55cb276f19166	1.9	distributed	c10d::ProcessGroup::reduce_scatter_single	c10::intrusive_ptr<Work> (at::Tensor &, at::Tensor &, const ReduceScatterOptions &)	RbTorchAI::C10d::ProcessGroup#reduce_scatter_single	native	stage-reference
+35a397439b27b8feb7a9	1.9	distributed	c10d::ProcessGroup::reduce_scatter_single_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)	RbTorchAI::C10d::ProcessGroup#reduce_scatter_single_coalesced	native	stage-reference
 ad3c90120a1f815a05cb	1.9	distributed	c10d::ProcessGroup::reduce_scatter_tensor_coalesced	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<at::Tensor> &, const ReduceScatterOptions &)	RbTorchAI::C10d::ProcessGroup#reduce_scatter_tensor_coalesced	native	stage-reference
-46d9d04e019047743f3c	1.9	distributed	c10d::ProcessGroup::registerAbortHook	void (int64_t, AbortHook)	-	-	open
-eeb834a92795d499b72f	1.9	distributed	c10d::ProcessGroup::registerCompletionHook	void (int64_t, CompletionHook)	-	-	open
+46d9d04e019047743f3c	1.9	distributed	c10d::ProcessGroup::registerAbortHook	void (int64_t, AbortHook)	RbTorchAI::C10d::ProcessGroup#register_abort_hook	native	stage-reference
+eeb834a92795d499b72f	1.9	distributed	c10d::ProcessGroup::registerCompletionHook	void (int64_t, CompletionHook)	RbTorchAI::C10d::ProcessGroup#register_completion_hook	native	stage-reference
 d24b649def7156a5486e	1.9	distributed	c10d::ProcessGroup::registerOnCompletionHook	void (std::function<void (std::shared_ptr<WorkInfo>)> &&)	RbTorchAI::C10d::ProcessGroup#register_on_completion_hook	native	stage-reference
-1f50a2bd2dee7c9f2bb1	1.9	distributed	c10d::ProcessGroup::registerPostHook	void (int64_t, PostHook)	-	-	open
-aae4d2215593e35e600d	1.9	distributed	c10d::ProcessGroup::registerPreHook	void (int64_t, PreHook)	-	-	open
+1f50a2bd2dee7c9f2bb1	1.9	distributed	c10d::ProcessGroup::registerPostHook	void (int64_t, PostHook)	RbTorchAI::C10d::ProcessGroup#register_post_hook	native	stage-reference
+aae4d2215593e35e600d	1.9	distributed	c10d::ProcessGroup::registerPreHook	void (int64_t, PreHook)	RbTorchAI::C10d::ProcessGroup#register_pre_hook	native	stage-reference
 dad2fbdb250bd9834634	1.9	distributed	c10d::ProcessGroup::release_resources	void ()	RbTorchAI::C10d::ProcessGroup#release_resources	native	stage-reference
 c20f618721b7f1562c0c	1.9	distributed	c10d::ProcessGroup::scatter	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, std::vector<std::vector<at::Tensor>> &, const ScatterOptions &)	RbTorchAI::C10d::ProcessGroup#scatter	native	stage-reference
 11b4b50053cde68689ba	1.9	distributed	c10d::ProcessGroup::send	c10::intrusive_ptr<Work> (std::vector<at::Tensor> &, int, int)	RbTorchAI::C10d::ProcessGroup#send	native	stage-reference
@@ -12594,20 +12594,20 @@ c20f618721b7f1562c0c	1.9	distributed	c10d::ProcessGroup::scatter	c10::intrusive_
 c9455c352cd4bba04cb7	1.9	distributed	c10d::ProcessGroup::setDefaultBackend	void (const std::string &)	RbTorchAI::C10d::ProcessGroup#set_default_backend	native	stage-reference
 d5629c101277c977282b	1.9	distributed	c10d::ProcessGroup::setGroupDesc	void (const std::string &)	RbTorchAI::C10d::ProcessGroup#set_group_desc	native	stage-reference
 a742fc1c4dc0c843e373	1.9	distributed	c10d::ProcessGroup::setGroupName	void (const std::string &)	RbTorchAI::C10d::ProcessGroup#set_group_name	native	stage-reference
-796b1339c0040c405464	1.9	distributed	c10d::ProcessGroup::setTimeout	void (std::chrono::milliseconds)	-	-	open
-610fffffa8a084732aab	1.9	distributed	c10d::ProcessGroup::setUsePgForSymmMemRendezvous	void (bool)	-	-	open
+796b1339c0040c405464	1.9	distributed	c10d::ProcessGroup::setTimeout	void (std::chrono::milliseconds)	RbTorchAI::C10d::ProcessGroup#set_timeout	native	stage-reference
+610fffffa8a084732aab	1.9	distributed	c10d::ProcessGroup::setUsePgForSymmMemRendezvous	void (bool)	RbTorchAI::C10d::ProcessGroup#set_use_pg_for_symm_mem_rendezvous	native	stage-reference
 427e34a120750770ebc4	1.9	distributed	c10d::ProcessGroup::shutdown	void ()	RbTorchAI::C10d::ProcessGroup#shutdown	native	stage-reference
-31ba5a4b9929fb528d21	1.9	distributed	c10d::ProcessGroup::splitGroup	c10::intrusive_ptr<ProcessGroup> (const std::vector<int> &, const std::optional<std::chrono::milliseconds> &, const std::optional<c10::intrusive_ptr<Backend::Options>> &, const std::optional<std::string> &, const std::optional<std::string> &, const std::optional<std::vector<c10::Device>> &)	-	-	open
+31ba5a4b9929fb528d21	1.9	distributed	c10d::ProcessGroup::splitGroup	c10::intrusive_ptr<ProcessGroup> (const std::vector<int> &, const std::optional<std::chrono::milliseconds> &, const std::optional<c10::intrusive_ptr<Backend::Options>> &, const std::optional<std::string> &, const std::optional<std::string> &, const std::optional<std::vector<c10::Device>> &)	RbTorchAI::C10d::ProcessGroup#split_group	native	stage-reference
 8d2164eed6384eb8e8a2	1.9	distributed	c10d::ProcessGroup::startCoalescing	void (c10::DeviceType)	RbTorchAI::C10d::ProcessGroup#start_coalescing	native	stage-reference
 8b939b36d517cd1f55c7	1.9	distributed	c10d::ProcessGroup::strToBackendType	BackendType (const std::string &)	RbTorchAI::C10d::ProcessGroup.str_to_backend_type	native	stage-reference
-fd38eef4f97682200fa4	1.9	distributed	c10d::ProcessGroup::supportsAbortHooks	bool () const	-	-	open
-e82fa8313f89c00f3daa	1.9	distributed	c10d::ProcessGroup::supportsCompletionHooks	bool () const	-	-	open
-6b7a74fe92d31ab7b72b	1.9	distributed	c10d::ProcessGroup::supportsReconfigure	bool () const	-	-	open
-4d28acc1e970883a5299	1.9	distributed	c10d::ProcessGroup::supportsWindow	bool () const	-	-	open
-c8d2924773c9732bff86	1.9	distributed	c10d::ProcessGroup::unregisterAbortHook	void (int64_t)	-	-	open
-db8865c6321463edf663	1.9	distributed	c10d::ProcessGroup::unregisterCompletionHook	void (int64_t)	-	-	open
-1701fa449714b3d684ab	1.9	distributed	c10d::ProcessGroup::unregisterPostHook	void (int64_t)	-	-	open
-6f23edd018ef79e98b65	1.9	distributed	c10d::ProcessGroup::unregisterPreHook	void (int64_t)	-	-	open
+fd38eef4f97682200fa4	1.9	distributed	c10d::ProcessGroup::supportsAbortHooks	bool () const	RbTorchAI::C10d::ProcessGroup#supports_abort_hooks	native	stage-reference
+e82fa8313f89c00f3daa	1.9	distributed	c10d::ProcessGroup::supportsCompletionHooks	bool () const	RbTorchAI::C10d::ProcessGroup#supports_completion_hooks	native	stage-reference
+6b7a74fe92d31ab7b72b	1.9	distributed	c10d::ProcessGroup::supportsReconfigure	bool () const	RbTorchAI::C10d::ProcessGroup#supports_reconfigure	native	stage-reference
+4d28acc1e970883a5299	1.9	distributed	c10d::ProcessGroup::supportsWindow	bool () const	RbTorchAI::C10d::ProcessGroup#supports_window	native	stage-reference
+c8d2924773c9732bff86	1.9	distributed	c10d::ProcessGroup::unregisterAbortHook	void (int64_t)	RbTorchAI::C10d::ProcessGroup#unregister_abort_hook	native	stage-reference
+db8865c6321463edf663	1.9	distributed	c10d::ProcessGroup::unregisterCompletionHook	void (int64_t)	RbTorchAI::C10d::ProcessGroup#unregister_completion_hook	native	stage-reference
+1701fa449714b3d684ab	1.9	distributed	c10d::ProcessGroup::unregisterPostHook	void (int64_t)	RbTorchAI::C10d::ProcessGroup#unregister_post_hook	native	stage-reference
+6f23edd018ef79e98b65	1.9	distributed	c10d::ProcessGroup::unregisterPreHook	void (int64_t)	RbTorchAI::C10d::ProcessGroup#unregister_pre_hook	native	stage-reference
 aba14a435abdf3bddec0	1.9	distributed	c10d::ProcessGroup::waitForPendingWorks	void ()	RbTorchAI::C10d::ProcessGroup#wait_for_pending_works	native	stage-reference
 4d4b6f397c764bc53cfc	1.9	distributed	c10d::ProcessGroup::~ProcessGroup	void () noexcept	RbTorchAI::C10d::ProcessGroup#close	native	stage-reference
 ddf941ae51302aa8c6ae	1.9	distributed	c10d::ReduceOp::ReduceOp	void ()	RbTorchAI::C10d::ReduceOp.new	native	stage-reference
@@ -12628,8 +12628,8 @@ a655e679e146a84d90dc	1.9	distributed	c10d::ReduceOp::operator==	bool (const std:
 f5c6fdb9f74b2ea12787	1.9	distributed	c10d::Store::Store	void (const std::chrono::milliseconds &)	RbTorchAI::C10d::Store.new	native	stage-reference
 e1e953c8efb42cf6f381	1.9	distributed	c10d::Store::add	int64_t (const std::string &, int64_t)	RbTorchAI::C10d::Store#add	native	stage-reference
 9b9af8ab31a394d9df2c	1.9	distributed	c10d::Store::append	void (const std::string &, const std::vector<uint8_t> &)	RbTorchAI::C10d::Store#append	native	stage-reference
-34e8ad0de8b4c7745b1a	1.9	distributed	c10d::Store::barrier	void (const std::string &, int64_t)	-	-	open
-73f226f79d92a93d7720	1.9	distributed	c10d::Store::barrier	void (const std::string &, int64_t, const std::chrono::milliseconds &)	-	-	open
+34e8ad0de8b4c7745b1a	1.9	distributed	c10d::Store::barrier	void (const std::string &, int64_t)	RbTorchAI::C10d::Store#barrier	native	stage-reference
+73f226f79d92a93d7720	1.9	distributed	c10d::Store::barrier	void (const std::string &, int64_t, const std::chrono::milliseconds &)	RbTorchAI::C10d::Store#barrier	native	stage-reference
 a85027062abeb16d5932	1.9	distributed	c10d::Store::check	bool (const std::vector<std::string> &)	RbTorchAI::C10d::Store#check	native	stage-reference
 71a31583275c839d769d	1.9	distributed	c10d::Store::clone	c10::intrusive_ptr<Store> ()	RbTorchAI::C10d::Store#clone	native	stage-reference
 9446bf0e20a2e81e0f7d	1.9	distributed	c10d::Store::compareSet	std::string (const std::string &, const std::string &, const std::string &)	RbTorchAI::C10d::Store#compare_set	native	stage-reference
@@ -12640,7 +12640,7 @@ dd6e866881c5ac0adfdb	1.9	distributed	c10d::Store::compareSet	std::vector<uint8_t
 bc14aab762fdaa66adf8	1.9	distributed	c10d::Store::getTimeout	const std::chrono::milliseconds &() const noexcept	RbTorchAI::C10d::Store#get_timeout	native	stage-reference
 b64f6817ee854dd344da	1.9	distributed	c10d::Store::get_to_str	std::string (const std::string &)	RbTorchAI::C10d::Store#get_to_str	native	stage-reference
 f86a6d7a24d596929d64	1.9	distributed	c10d::Store::hasExtendedApi	bool () const	RbTorchAI::C10d::Store#has_extended_api	native	stage-reference
-6063a1116d7a2a42da42	1.9	distributed	c10d::Store::listKeys	std::vector<std::string> ()	-	-	open
+6063a1116d7a2a42da42	1.9	distributed	c10d::Store::listKeys	std::vector<std::string> ()	RbTorchAI::C10d::Store#list_keys	native	stage-reference
 b140901dd0ef72d74a85	1.9	distributed	c10d::Store::multiGet	std::vector<std::vector<uint8_t>> (const std::vector<std::string> &)	RbTorchAI::C10d::Store#multi_get	native	stage-reference
 0cc2eb6a5da67bf98dbb	1.9	distributed	c10d::Store::multiSet	void (const std::vector<std::string> &, const std::vector<std::vector<uint8_t>> &)	RbTorchAI::C10d::Store#multi_set	native	stage-reference
 10bb4722584a7316eab3	1.9	distributed	c10d::Store::queueLen	int64_t (const std::string &)	RbTorchAI::C10d::Store#queue_len	native	stage-reference
@@ -12659,7 +12659,7 @@ f7eab1d075135e48e3ce	1.9	distributed	c10d::StoreTimeoutGuard::~StoreTimeoutGuard
 313f9332465bbb9ba278	1.9	distributed	c10d::TCPStore::_splitSet	void (const std::string &, const std::vector<uint8_t> &)	RbTorchAI::C10d::TCPStore#_split_set	native	stage-reference
 8b84a98e478c9be9e614	1.9	distributed	c10d::TCPStore::add	int64_t (const std::string &, int64_t)	RbTorchAI::C10d::TCPStore#add	native	stage-reference
 cf25d8c13dde4f4efd84	1.9	distributed	c10d::TCPStore::append	void (const std::string &, const std::vector<uint8_t> &)	RbTorchAI::C10d::TCPStore#append	native	stage-reference
-a360c6f0110cefd9f3f7	1.9	distributed	c10d::TCPStore::barrier	void (const std::string &, int64_t, const std::chrono::milliseconds &)	-	-	open
+a360c6f0110cefd9f3f7	1.9	distributed	c10d::TCPStore::barrier	void (const std::string &, int64_t, const std::chrono::milliseconds &)	RbTorchAI::C10d::TCPStore#barrier	native	stage-reference
 763bce83f7f8c5d0ff85	1.9	distributed	c10d::TCPStore::check	bool (const std::vector<std::string> &)	RbTorchAI::C10d::TCPStore#check	native	stage-reference
 4be384bebf2b70ba6407	1.9	distributed	c10d::TCPStore::clone	c10::intrusive_ptr<Store> ()	RbTorchAI::C10d::TCPStore#clone	native	stage-reference
 9885dc1861c323a1557b	1.9	distributed	c10d::TCPStore::compareSet	std::vector<uint8_t> (const std::string &, const std::vector<uint8_t> &, const std::vector<uint8_t> &)	RbTorchAI::C10d::TCPStore#compare_set	native	stage-reference
@@ -12670,7 +12670,7 @@ b6ad055ea03f470cb519	1.9	distributed	c10d::TCPStore::get	std::vector<uint8_t> (c
 bfe59560a070b11318c1	1.9	distributed	c10d::TCPStore::getPort	std::uint16_t () const noexcept	RbTorchAI::C10d::TCPStore#get_port	native	stage-reference
 77577a1a4cee754e1661	1.9	distributed	c10d::TCPStore::hasExtendedApi	bool () const	RbTorchAI::C10d::TCPStore#has_extended_api	native	stage-reference
 6ce137c3e6161b1c9512	1.9	distributed	c10d::TCPStore::isLibUvBackend	bool () const noexcept	RbTorchAI::C10d::TCPStore#is_lib_uv_backend	native	stage-reference
-ccd738cf2db06500e32b	1.9	distributed	c10d::TCPStore::listKeys	std::vector<std::string> ()	-	-	open
+ccd738cf2db06500e32b	1.9	distributed	c10d::TCPStore::listKeys	std::vector<std::string> ()	RbTorchAI::C10d::TCPStore#list_keys	native	stage-reference
 438eed4c29ea06ab0ade	1.9	distributed	c10d::TCPStore::multiGet	std::vector<std::vector<uint8_t>> (const std::vector<std::string> &)	RbTorchAI::C10d::TCPStore#multi_get	native	stage-reference
 584bdcab7695d870d24a	1.9	distributed	c10d::TCPStore::multiSet	void (const std::vector<std::string> &, const std::vector<std::vector<uint8_t>> &)	RbTorchAI::C10d::TCPStore#multi_set	native	stage-reference
 ce2870991b07ac51789a	1.9	distributed	c10d::TCPStore::queueLen	int64_t (const std::string &)	RbTorchAI::C10d::TCPStore#queue_len	native	stage-reference
@@ -12682,25 +12682,25 @@ e3d4aa5b304e50fe1ca0	1.9	distributed	c10d::TCPStore::wait	void (const std::vecto
 e039ebfecb16af408d9f	1.9	distributed	c10d::TCPStore::wait	void (const std::vector<std::string> &, const std::chrono::milliseconds &)	RbTorchAI::C10d::TCPStore#wait	native	stage-reference
 46eeb3ed4e410d572bd6	1.9	distributed	c10d::TCPStore::waitForWorkers	void ()	RbTorchAI::C10d::TCPStore#wait_for_workers	native	stage-reference
 b293a340f55dd68e615e	1.9	distributed	c10d::TCPStore::~TCPStore	void () noexcept	RbTorchAI::C10d::TCPStore#close	native	stage-reference
-7f2eed9eda38124d6dff	1.9	distributed	c10d::Window::get_attr	WindowAttr (int64_t)	-	-	open
-42188d05f202d749d383	1.9	distributed	c10d::Window::map_remote_tensor	at::Tensor (int64_t)	-	-	open
-a29e93a0361e51c8010b	1.9	distributed	c10d::Window::put	c10::intrusive_ptr<Work> (const at::Tensor &, int64_t, int64_t, bool, const PutOptions &)	-	-	open
-3c56ef1167284af40c57	1.9	distributed	c10d::Window::signal	c10::intrusive_ptr<Work> (int64_t, bool, const SignalOptions &)	-	-	open
-85a2a8f9f791b88b04ba	1.9	distributed	c10d::Window::tensor_deregister	void ()	-	-	open
-c01f4276c5dde4ca8513	1.9	distributed	c10d::Window::tensor_register	void (const at::Tensor &, bool)	-	-	open
-6d789d3d27b74d50275f	1.9	distributed	c10d::Window::wait_signal	c10::intrusive_ptr<Work> (int64_t, bool, const WaitSignalOptions &)	-	-	open
-1014a412fde54587e743	1.9	distributed	c10d::Window::~Window	void () noexcept	-	-	open
+7f2eed9eda38124d6dff	1.9	distributed	c10d::Window::get_attr	WindowAttr (int64_t)	RbTorchAI::C10d::Window#get_attr	native	stage-reference
+42188d05f202d749d383	1.9	distributed	c10d::Window::map_remote_tensor	at::Tensor (int64_t)	RbTorchAI::C10d::Window#map_remote_tensor	native	stage-reference
+a29e93a0361e51c8010b	1.9	distributed	c10d::Window::put	c10::intrusive_ptr<Work> (const at::Tensor &, int64_t, int64_t, bool, const PutOptions &)	RbTorchAI::C10d::Window#put	native	stage-reference
+3c56ef1167284af40c57	1.9	distributed	c10d::Window::signal	c10::intrusive_ptr<Work> (int64_t, bool, const SignalOptions &)	RbTorchAI::C10d::Window#signal	native	stage-reference
+85a2a8f9f791b88b04ba	1.9	distributed	c10d::Window::tensor_deregister	void ()	RbTorchAI::C10d::Window#tensor_deregister	native	stage-reference
+c01f4276c5dde4ca8513	1.9	distributed	c10d::Window::tensor_register	void (const at::Tensor &, bool)	RbTorchAI::C10d::Window#tensor_register	native	stage-reference
+6d789d3d27b74d50275f	1.9	distributed	c10d::Window::wait_signal	c10::intrusive_ptr<Work> (int64_t, bool, const WaitSignalOptions &)	RbTorchAI::C10d::Window#wait_signal	native	stage-reference
+1014a412fde54587e743	1.9	distributed	c10d::Window::~Window	void () noexcept	RbTorchAI::C10d::Window#close	native	stage-reference
 8280d8cd88db05457cdf	1.9	distributed	c10d::Work::Work	void (int, OpType, const char *, const std::optional<std::vector<at::Tensor>> &)	RbTorchAI::C10d::Work.new	native	stage-reference
 9f6b251179fb857dbf75	1.9	distributed	c10d::Work::abort	void ()	RbTorchAI::C10d::Work#abort	native	stage-reference
-5978e1a4cdfe1247085f	1.9	distributed	c10d::Work::blockCurrentStream	void ()	-	-	open
+5978e1a4cdfe1247085f	1.9	distributed	c10d::Work::blockCurrentStream	void ()	RbTorchAI::C10d::Work#block_current_stream	native	stage-reference
 bd0cede8006d8b546298	1.9	distributed	c10d::Work::create_from_future	c10::intrusive_ptr<Work> (const c10::intrusive_ptr<c10::ivalue::Future> &)	RbTorchAI::C10d::Work.create_from_future	native	stage-reference
 346d0e5c1254dbae8d01	1.9	distributed	c10d::Work::exception	std::exception_ptr () const	RbTorchAI::C10d::Work#exception	native	stage-reference
-921269aef516f553680e	1.9	distributed	c10d::Work::getCompletionKey	uint64_t () const	-	-	open
+921269aef516f553680e	1.9	distributed	c10d::Work::getCompletionKey	uint64_t () const	RbTorchAI::C10d::Work#get_completion_key	native	stage-reference
 acffc35e49ad4874d3cc	1.9	distributed	c10d::Work::getDuration	float () const	RbTorchAI::C10d::Work#get_duration	native	stage-reference
 cb72668aa00ed78dd83c	1.9	distributed	c10d::Work::getFuture	c10::intrusive_ptr<c10::ivalue::Future> ()	RbTorchAI::C10d::Work#get_future	native	stage-reference
 f9fed30cbe3f4ad1de69	1.9	distributed	c10d::Work::getFutureResult	c10::intrusive_ptr<c10::ivalue::Future> ()	RbTorchAI::C10d::Work#get_future_result	native	stage-reference
 a257955078eedf2f54cd	1.9	distributed	c10d::Work::getSequencenumber	uint64_t () const	RbTorchAI::C10d::Work#get_sequencenumber	native	stage-reference
-e719ec5da28238afdcf4	1.9	distributed	c10d::Work::getTimeout	std::chrono::milliseconds () const	-	-	open
+e719ec5da28238afdcf4	1.9	distributed	c10d::Work::getTimeout	std::chrono::milliseconds () const	RbTorchAI::C10d::Work#get_timeout	native	stage-reference
 5ffc6eb88a139eb33fb1	1.9	distributed	c10d::Work::isCompleted	bool ()	RbTorchAI::C10d::Work#is_completed	native	stage-reference
 516a481b2a0846367060	1.9	distributed	c10d::Work::isSuccess	bool () const	RbTorchAI::C10d::Work#is_success	native	stage-reference
 2aa4a3224d798737bfd6	1.9	distributed	c10d::Work::result	std::vector<at::Tensor> ()	RbTorchAI::C10d::Work#result	native	stage-reference
@@ -12715,26 +12715,26 @@ c069d123d26df4e7de3b	1.9	distributed	c10d::Work::sourceRank	int () const	RbTorch
 95e74609114180f5677d	1.9	distributed	c10d::_AllReduceBySumCommHook::~_AllReduceBySumCommHook	void () noexcept	RbTorchAI::C10d::AllReduceBySumCommHook#close	adapter	stage-reference
 f0f69f2ce4e01f298296	1.9	distributed	c10d::_SupplementBase::~_SupplementBase	void () noexcept	RbTorchAI::C10d::SupplementBase#close	native	stage-reference
 14cfc12277b46a8146c5	1.9	distributed	c10d::allow_inflight_collective_as_graph_input	bool ()	RbTorchAI::C10d.allow_inflight_collective_as_graph_input	native	stage-reference
-823a86c53871793052d4	1.9	distributed	c10d::assertAllToAllTensorListSizes	void (const std::function<void (const std::string &)> &, size_t, size_t, int64_t)	-	-	open
-290864454bb33f6205b1	1.9	distributed	c10d::assertAllgatherCoalescedOutputTensorLists	void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, size_t, int64_t)	-	-	open
+823a86c53871793052d4	1.9	distributed	c10d::assertAllToAllTensorListSizes	void (const std::function<void (const std::string &)> &, size_t, size_t, int64_t)	RbTorchAI::C10d.assert_all_to_all_tensor_list_sizes	native	stage-reference
+290864454bb33f6205b1	1.9	distributed	c10d::assertAllgatherCoalescedOutputTensorLists	void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, size_t, int64_t)	RbTorchAI::C10d.assert_allgather_coalesced_output_tensor_lists	native	stage-reference
 5c471d1a3272d9ae99b8	1.9	distributed	c10d::assertCPU	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_cpu	native	stage-reference
 3234b039f537dce0db8d	1.9	distributed	c10d::assertDense	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_dense	native	stage-reference
-a98484798fd4dd1c7df3	1.9	distributed	c10d::assertEmptyInputTensorList	void (const std::function<void (const std::string &)> &, const TensorList &)	-	-	open
-d55df1a1d057306ae8f4	1.9	distributed	c10d::assertEmptyOutputTensorList	void (const std::function<void (const std::string &)> &, const TensorList &)	-	-	open
-030d1faf0f3ab74ce5ae	1.9	distributed	c10d::assertGatherOutputTensorList	void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, int64_t)	-	-	open
-c180f109b5d23a2e7ca6	1.9	distributed	c10d::assertInputOutputTensorListsSameSize	void (const std::function<void (const std::string &)> &, size_t, size_t)	-	-	open
-2d8ab6a736d71e8ae110	1.9	distributed	c10d::assertInputTensorListSizeEqualsWorldSize	void (const std::function<void (const std::string &)> &, size_t, int64_t)	-	-	open
+a98484798fd4dd1c7df3	1.9	distributed	c10d::assertEmptyInputTensorList	void (const std::function<void (const std::string &)> &, const TensorList &)	RbTorchAI::C10d.assert_empty_input_tensor_list	native	stage-reference
+d55df1a1d057306ae8f4	1.9	distributed	c10d::assertEmptyOutputTensorList	void (const std::function<void (const std::string &)> &, const TensorList &)	RbTorchAI::C10d.assert_empty_output_tensor_list	native	stage-reference
+030d1faf0f3ab74ce5ae	1.9	distributed	c10d::assertGatherOutputTensorList	void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, int64_t)	RbTorchAI::C10d.assert_gather_output_tensor_list	native	stage-reference
+c180f109b5d23a2e7ca6	1.9	distributed	c10d::assertInputOutputTensorListsSameSize	void (const std::function<void (const std::string &)> &, size_t, size_t)	RbTorchAI::C10d.assert_input_output_tensor_lists_same_size	native	stage-reference
+2d8ab6a736d71e8ae110	1.9	distributed	c10d::assertInputTensorListSizeEqualsWorldSize	void (const std::function<void (const std::string &)> &, size_t, int64_t)	RbTorchAI::C10d.assert_input_tensor_list_size_equals_world_size	native	stage-reference
 5848bbf5653f3e6a328c	1.9	distributed	c10d::assertLayoutMatch	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_layout_match	native	stage-reference
 11109308ac1156b024ce	1.9	distributed	c10d::assertLayoutMatch	void (const std::function<void (const std::string &)> &, const c10::Layout &, const at::ArrayRef<at::Tensor>, size_t)	RbTorchAI::C10d.assert_layout_match	native	stage-reference
 87c4d74bd06ceaac34df	1.9	distributed	c10d::assertNonEmpty	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_non_empty	native	stage-reference
-78a60a203fbe293d721e	1.9	distributed	c10d::assertNonEmptyInputTensorList	void (const std::function<void (const std::string &)> &, size_t)	-	-	open
+78a60a203fbe293d721e	1.9	distributed	c10d::assertNonEmptyInputTensorList	void (const std::function<void (const std::string &)> &, size_t)	RbTorchAI::C10d.assert_non_empty_input_tensor_list	native	stage-reference
 def49db4511aebabc6d1	1.9	distributed	c10d::assertRootRank	void (const std::function<void (const std::string &)> &, int64_t, int64_t)	RbTorchAI::C10d.assert_root_rank	native	stage-reference
 0dfa6a346ef5c263fa5c	1.9	distributed	c10d::assertRootTensor	void (const std::function<void (const std::string &)> &, int64_t, int64_t)	RbTorchAI::C10d.assert_root_tensor	native	stage-reference
 f6086402f63c87ce72d7	1.9	distributed	c10d::assertSameDevice	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_same_device	native	stage-reference
 e4886f439b635ec078ca	1.9	distributed	c10d::assertSameSizeAndType	void (const std::vector<at::Tensor> &)	RbTorchAI::C10d.assert_same_size_and_type	native	stage-reference
 4e92acaa8763b44aab82	1.9	distributed	c10d::assertSameSizes	void (const at::IntArrayRef &, const std::vector<at::Tensor> &)	RbTorchAI::C10d.assert_same_sizes	native	stage-reference
 5984c222fdaf97167617	1.9	distributed	c10d::assertSameType	void (const at::DeprecatedTypeProperties &, const std::vector<at::Tensor> &)	RbTorchAI::C10d.assert_same_type	native	stage-reference
-e464889f79695f60a8e1	1.9	distributed	c10d::assertScatterInputTensorList	void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, int64_t)	-	-	open
+e464889f79695f60a8e1	1.9	distributed	c10d::assertScatterInputTensorList	void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, int64_t)	RbTorchAI::C10d.assert_scatter_input_tensor_list	native	stage-reference
 7f935c6c38528443edde	1.9	distributed	c10d::assertSingleElement	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_single_element	native	stage-reference
 6889cf36e8f67e641175	1.9	distributed	c10d::assertSingleElementInput	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_single_element_input	native	stage-reference
 71f3cd238995d10d652b	1.9	distributed	c10d::assertSingleElementOutput	void (const std::function<void (const std::string &)> &, const at::ArrayRef<at::Tensor>)	RbTorchAI::C10d.assert_single_element_output	native	stage-reference
@@ -12748,7 +12748,7 @@ e6f71f99650ff1ee48cf	1.9	distributed	c10d::assertTypeAndSizesMatch	void (const s
 bb66463df139684fe5a7	1.9	distributed	c10d::checkSplitSizes	void (const std::vector<int64_t> &, const at::Tensor &, int)	RbTorchAI::C10d.check_split_sizes	native	stage-reference
 2a1e51c180c39a68fa28	1.9	distributed	c10d::computeLengthsAndOffsets	size_t (const std::vector<at::Tensor> &, std::vector<T> *, std::vector<T> *)	RbTorchAI::C10d.compute_lengths_and_offsets	native	stage-reference
 8013f589a65df07f211d	1.9	distributed	c10d::computeLengthsAndOffsets	size_t (const std::vector<int64_t> &, const at::Tensor &, std::vector<T> *, std::vector<T> *)	RbTorchAI::C10d.compute_lengths_and_offsets	native	stage-reference
-88f02b5a849b653de534	1.9	distributed	c10d::currentProcessGroup	c10::intrusive_ptr<ProcessGroup> &()	-	-	open
+88f02b5a849b653de534	1.9	distributed	c10d::currentProcessGroup	c10::intrusive_ptr<ProcessGroup> &()	RbTorchAI::C10d.current_process_group	native	stage-reference
 25bab5efc01157b43c29	1.9	distributed	c10d::debug_level	DebugLevel () noexcept	RbTorchAI::C10d.debug_level	native	stage-reference
 73e8eceae60435e8653a	1.9	distributed	c10d::flattenDenseTensors	at::Tensor (at::TensorList)	RbTorchAI::C10d.flatten_dense_tensors	native	stage-reference
 a520d7691db7b961c4ad	1.9	distributed	c10d::fmap	auto (T &, const F &) -> std::vector<decltype(fn(*inputs.begin()))>	RbTorchAI::C10d.fmap	native	stage-reference
@@ -12762,13 +12762,13 @@ ae072a709fae5ac7bde7	1.9	distributed	c10d::getDataPointers	std::vector<T *> (con
 25ecc0ab60565bbe5c30	1.9	distributed	c10d::getSizes	std::vector<std::vector<int64_t>> (const std::vector<at::Tensor> &)	RbTorchAI::C10d.get_sizes	native	stage-reference
 ea7c246c92cb2ac30419	1.9	distributed	c10d::getTensorShapes	std::vector<at::Tensor> (const std::vector<at::Tensor> &)	RbTorchAI::C10d.get_tensor_shapes	native	stage-reference
 63191a72303ed6a6b192	1.9	distributed	c10d::getTensorsNumel	size_t (const std::vector<at::Tensor> &)	RbTorchAI::C10d.get_tensors_numel	native	stage-reference
-a0dad674cf9d1e8c6176	1.9	distributed	c10d::get_comm_profiling_name	const std::string &()	-	-	open
+a0dad674cf9d1e8c6176	1.9	distributed	c10d::get_comm_profiling_name	const std::string &()	RbTorchAI::C10d.get_comm_profiling_name	native	stage-reference
 404c3a8e8a7a9a3d6106	1.9	distributed	c10d::get_thread_isolation_mode	bool ()	RbTorchAI::C10d.get_thread_isolation_mode	adapter	stage-reference
 5241990a588a27ab26d7	1.9	distributed	c10d::get_work_registry_size	size_t ()	RbTorchAI::C10d.get_work_registry_size	native	stage-reference
-8578c1e2b41ba7419712	1.9	distributed	c10d::isComplexViewAsRealAllowed	bool (const ReduceOp &)	-	-	open
+8578c1e2b41ba7419712	1.9	distributed	c10d::isComplexViewAsRealAllowed	bool (const ReduceOp &)	RbTorchAI::C10d.is_complex_view_as_real_allowed	native	stage-reference
 9a2aa15278fb1b4d2641	1.9	distributed	c10d::isP2POp	bool (OpType, bool)	RbTorchAI::C10d.is_p2p_op	native	stage-reference
-deded4d3808e0c8d37a0	1.9	distributed	c10d::is_process_group_registered	bool (const std::string &)	-	-	open
-614ee28d85e4dae5bf19	1.9	distributed	c10d::makePreMulSum	ReduceOp (const T &)	-	-	open
+deded4d3808e0c8d37a0	1.9	distributed	c10d::is_process_group_registered	bool (const std::string &)	RbTorchAI::C10d.is_process_group_registered	native	stage-reference
+614ee28d85e4dae5bf19	1.9	distributed	c10d::makePreMulSum	ReduceOp (const T &)	RbTorchAI::C10d.make_pre_mul_sum	native	stage-reference
 09e4fbe7cad6ebb427e4	1.9	distributed	c10d::newLikeFlat	at::Tensor (std::vector<at::Tensor> &)	RbTorchAI::C10d.new_like_flat	native	stage-reference
 c52bb54b68820738d22c	1.9	distributed	c10d::newLikeFlat	at::Tensor (std::vector<std::vector<at::Tensor>> &, size_t)	RbTorchAI::C10d.new_like_flat	native	stage-reference
 1c383fe6e1796f6a0d7e	1.9	distributed	c10d::opTypeToString	std::string (OpType)	RbTorchAI::C10d.op_type_to_string	native	stage-reference
@@ -12777,9 +12777,9 @@ c52bb54b68820738d22c	1.9	distributed	c10d::newLikeFlat	at::Tensor (std::vector<s
 7774104d75627c0c3ded	1.9	distributed	c10d::resolve_process_group	c10::intrusive_ptr<c10d::ProcessGroup> (const std::string &)	RbTorchAI::C10d.resolve_process_group	native	stage-reference
 2f7ba3e5cf71901f9566	1.9	distributed	c10d::setDebugLevel	void (DebugLevel)	RbTorchAI::C10d.set_debug_level	native	stage-reference
 77e1a6dbdfa74af94951	1.9	distributed	c10d::setDebugLevelFromEnvironment	void ()	RbTorchAI::C10d.set_debug_level_from_environment	native	stage-reference
-b5f20025980293be89a4	1.9	distributed	c10d::setProcessGroup	void (c10::intrusive_ptr<ProcessGroup>)	-	-	open
+b5f20025980293be89a4	1.9	distributed	c10d::setProcessGroup	void (c10::intrusive_ptr<ProcessGroup>)	RbTorchAI::C10d.set_process_group	native	stage-reference
 bf0dfa102aee889883d5	1.9	distributed	c10d::set_allow_inflight_collective_as_graph_input	void (bool)	RbTorchAI::C10d.set_allow_inflight_collective_as_graph_input	native	stage-reference
-f74f91a14fad80f6a397	1.9	distributed	c10d::set_comm_profiling_name	void (const std::string &)	-	-	open
+f74f91a14fad80f6a397	1.9	distributed	c10d::set_comm_profiling_name	void (const std::string &)	RbTorchAI::C10d.set_comm_profiling_name	native	stage-reference
 37fc970c37f12229bcbb	1.9	distributed	c10d::set_thread_isolation_mode	void (bool)	RbTorchAI::C10d.set_thread_isolation_mode	native	stage-reference
 29c1269ee30857a25ef7	1.9	distributed	c10d::split	std::vector<std::string> (char, const std::string &)	RbTorchAI::C10d.split	native	stage-reference
 35e2eff0944227aa3d90	1.9	distributed	c10d::tcputil::recvBytes	void (int, T *, size_t)	RbTorchAI::C10d::Tcputil.recv_bytes	native	stage-reference
@@ -12796,7 +12796,7 @@ ef1eda0704e88189c19f	1.9	distributed	c10d::unregister_all_process_groups	void ()
 639bb04955f97808c30b	1.9	distributed	c10d::unregister_process_group	void (const std::string &)	RbTorchAI::C10d.unregister_process_group	native	stage-reference
 6e49a025bd0c3dd89d57	1.9	distributed	c10d::unregister_work	void (const c10::intrusive_ptr<c10d::Work> &)	RbTorchAI::C10d.unregister_work	native	stage-reference
 c5b3bb692793e340c32b	1.9	distributed	c10d::wait_tensor	at::Tensor (const at::Tensor &)	RbTorchAI::C10d.wait_tensor	native	stage-reference
-784b53ab60a41113721d	1.9	distributed	c10d::wait_tensors	std::vector<at::Tensor> (at::TensorList)	-	-	open
+784b53ab60a41113721d	1.9	distributed	c10d::wait_tensors	std::vector<at::Tensor> (at::TensorList)	RbTorchAI::C10d.wait_tensors	native	stage-reference
 9b669d16387b275aaa48	1.9	python	torch::AttributeError::python_type	PyObject *()	RbTorchAI::Python::PyTorchError#python_type	native	stage-reference
 9109b332885b423a4a24	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::CountTensors::operator()	void (at::ArrayRef<at::Tensor>)	RbTorchAI::CountTensors#call	native	stage-reference
 120e30da3df62304fccf	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::CountTensors::operator()	void (const at::Tensor &)	RbTorchAI::CountTensors#call	native	stage-reference
@@ -12924,8 +12924,8 @@ cd58f4fa819377e2b9f6	1.9	python	torch::PyWarningHandler::InternalHandler::proces
 c3d34ebcdfc655f3b64c	1.9	python	torch::PyWarningHandler::PyWarningHandler	void () noexcept(true)	RbTorchAI::Python::PyWarningHandler.new	native	stage-reference
 112878669e22b52d73c0	1.9	python	torch::PyWarningHandler::set_in_exception	void ()	RbTorchAI::Python::PyWarningHandler#set_in_exception	native	stage-reference
 6cd5a6ef8bcdd123f82f	1.9	python	torch::PyWarningHandler::~PyWarningHandler	void () noexcept(false)	RbTorchAI::Python::PyWarningHandler#close	native	stage-reference
-c374f189f12d1ff8d9bb	1.9	python	torch::TypeError::TypeError	void ()	-	-	open
-186265e12ffaf60c866a	1.9	python	torch::TypeError::TypeError	void (std::string)	-	-	open
+c374f189f12d1ff8d9bb	1.9	python	torch::TypeError::TypeError	void ()	RbTorchAI::Python::PyTorchError.type_error	native	stage-reference
+186265e12ffaf60c866a	1.9	python	torch::TypeError::TypeError	void (std::string)	RbTorchAI::Python::PyTorchError.type_error	native	stage-reference
 4c3e7f6dd7d000632e84	1.9	python	torch::TypeError::python_type	PyObject *()	RbTorchAI::Python::PyTorchError#python_type	native	stage-reference
 429fc052d84f0e67dea9	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::_cudnn_init_dropout_state	at::Tensor (double, bool, int64_t, at::TensorOptions)	RbTorchAI._cudnn_init_dropout_state	native	unavailable
 c8100ef2021258551649	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::_efficientzerotensor	at::Tensor (at::IntArrayRef, at::TensorOptions)	RbTorchAI._efficientzerotensor	native	values
@@ -12948,8 +12948,8 @@ db4118e3ac7affabcce7	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::
 00e12f3766a5a7a2886e	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::_sparse_csc_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	RbTorchAI._sparse_csc_tensor_unsafe	native	values
 a62f429c8d514b736b15	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::_sparse_csr_tensor_unsafe	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	RbTorchAI._sparse_csr_tensor_unsafe	native	values
 246947c46e78e54237f2	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::_to_copy	at::Tensor (const at::Tensor &, at::TensorOptions, bool, ::std::optional<at::MemoryFormat>)	RbTorchAI._to_copy	native	values
-103d9c4a09c785bcefbd	1.9	runtime	torch::aot_inductor::BorrowedOptionalArrayRef::operator OptionalArrayRef<type-parameter-0-0>	c10::OptionalArrayRef<T> () const noexcept	-	-	open
-d06a2f99a8f251195316	1.9	runtime	torch::aot_inductor::BorrowedOptionalArrayRef::operator optional<ArrayRef<type-parameter-0-0>>	std::optional<c10::ArrayRef<T>> () const	-	-	open
+103d9c4a09c785bcefbd	1.9	runtime	torch::aot_inductor::BorrowedOptionalArrayRef::operator OptionalArrayRef<type-parameter-0-0>	c10::OptionalArrayRef<T> () const noexcept	RbTorchAI::AotInductor::BorrowedOptionalArrayRef#to_optional_array_ref	native	stage-reference
+d06a2f99a8f251195316	1.9	runtime	torch::aot_inductor::BorrowedOptionalArrayRef::operator optional<ArrayRef<type-parameter-0-0>>	std::optional<c10::ArrayRef<T>> () const	RbTorchAI::AotInductor::BorrowedOptionalArrayRef#to_optional	native	stage-reference
 16017f017abe02b67533	1.9	runtime	torch::aot_inductor::ConstantHandle::ConstantHandle	void ()	RbTorchAI::AotInductor::ConstantHandle.new	native	stage-reference
 a8d32cc39b7745c7fcf2	1.9	runtime	torch::aot_inductor::ConstantHandle::ConstantHandle	void (AtenTensorHandle)	RbTorchAI::AotInductor::ConstantHandle.new	native	stage-reference
 ff81a0f9afc5ce6b26bc	1.9	runtime	torch::aot_inductor::ConstantHandle::data_ptr	void *() const	RbTorchAI::AotInductor::ConstantHandle#data_ptr	native	stage-reference
@@ -12958,23 +12958,23 @@ be445c1abeb622331342	1.9	runtime	torch::aot_inductor::ConstantHandle::operator A
 db2390685adef9cf56c5	1.9	runtime	torch::aot_inductor::ConstantHandle::sizes	int64_t *() const	RbTorchAI::AotInductor::ConstantHandle#sizes	native	stage-reference
 b032f6e4848b8986bfcb	1.9	runtime	torch::aot_inductor::ConstantHandle::strides	int64_t *() const	RbTorchAI::AotInductor::ConstantHandle#strides	native	stage-reference
 8bb773c7aa20eed1dc9f	1.9	runtime	torch::aot_inductor::ConstantHandle::tensor	AtenTensorHandle () const	RbTorchAI::AotInductor::ConstantHandle#tensor	native	stage-reference
-b1a6de280de72aad8104	1.9	runtime	torch::aot_inductor::OwnedOptionalArrayRef::operator OptionalArrayRef<type-parameter-0-0>	c10::OptionalArrayRef<T> () const	-	-	open
-247ab1a45e5d9d280877	1.9	runtime	torch::aot_inductor::OwnedOptionalArrayRef::operator optional<ArrayRef<type-parameter-0-0>>	std::optional<c10::ArrayRef<T>> () const	-	-	open
+b1a6de280de72aad8104	1.9	runtime	torch::aot_inductor::OwnedOptionalArrayRef::operator OptionalArrayRef<type-parameter-0-0>	c10::OptionalArrayRef<T> () const	RbTorchAI::AotInductor::OwnedOptionalArrayRef#to_optional_array_ref	native	stage-reference
+247ab1a45e5d9d280877	1.9	runtime	torch::aot_inductor::OwnedOptionalArrayRef::operator optional<ArrayRef<type-parameter-0-0>>	std::optional<c10::ArrayRef<T>> () const	RbTorchAI::AotInductor::OwnedOptionalArrayRef#to_optional	native	stage-reference
 d8fb776b9da1c5ed1047	1.9	runtime	torch::aot_inductor::ProxyExecutor::ProxyExecutor	void ()	RbTorchAI::AotInductor::ProxyExecutor.new	native	stage-reference
 6adc62f12be15a2d4794	1.9	runtime	torch::aot_inductor::ProxyExecutor::call_function	void (int, int, int64_t *, int, AtenTensorHandle *)	RbTorchAI::AotInductor::ProxyExecutor#invoke	native	stage-reference
-ab6d3b563b3bf5330626	1.9	runtime	torch::aot_inductor::ProxyExecutor::get_custom_objs	std::unordered_map<std::string, c10::IValue> () const	-	-	open
+ab6d3b563b3bf5330626	1.9	runtime	torch::aot_inductor::ProxyExecutor::get_custom_objs	std::unordered_map<std::string, c10::IValue> () const	RbTorchAI::AotInductor::ProxyExecutor#get_custom_objs	native	stage-reference
 097309c77eb1be46000f	1.9	runtime	torch::aot_inductor::ProxyExecutor::~ProxyExecutor	void ()	RbTorchAI::AotInductor::ProxyExecutor#close	native	stage-reference
-c799226ee29baf49eced	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void ()	-	-	open
-8693278fcbb4d2f560de	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (AtenRecordFunctionHandle)	-	-	open
-c3e4273471cd611d34cc	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (RAIIAtenRecordFunctionHandle &&)	-	-	open
-df279add250343e1928b	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (const char *, IValueMapHandle)	-	-	open
-c521b5d93cef8782a555	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (const char *, IValueMapHandle, std::vector<C10IValueHandle>)	-	-	open
-58a79ec065621b90993f	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::get	AtenRecordFunctionHandle () const	-	-	open
-9b44809ebb828f63a837	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::operator AtenRecordFunctionOpaque *	AtenRecordFunctionHandle () const	-	-	open
-09f398662fa42307382e	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::operator=	RAIIAtenRecordFunctionHandle &(RAIIAtenRecordFunctionHandle &&)	-	-	open
-4cabc0e6730315625fea	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::release	AtenRecordFunctionHandle ()	-	-	open
-586804fa52c2ff6a7222	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::reset	void ()	-	-	open
-dc97c6a47d544339545a	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::~RAIIAtenRecordFunctionHandle	void ()	-	-	open
+c799226ee29baf49eced	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void ()	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle.new	native	stage-reference
+8693278fcbb4d2f560de	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (AtenRecordFunctionHandle)	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle.new	native	stage-reference
+c3e4273471cd611d34cc	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (RAIIAtenRecordFunctionHandle &&)	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle.new	native	stage-reference
+df279add250343e1928b	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (const char *, IValueMapHandle)	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle.new	native	stage-reference
+c521b5d93cef8782a555	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::RAIIAtenRecordFunctionHandle	void (const char *, IValueMapHandle, std::vector<C10IValueHandle>)	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle.new	native	stage-reference
+58a79ec065621b90993f	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::get	AtenRecordFunctionHandle () const	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle#get	native	stage-reference
+9b44809ebb828f63a837	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::operator AtenRecordFunctionOpaque *	AtenRecordFunctionHandle () const	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle#to_handle	native	stage-reference
+09f398662fa42307382e	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::operator=	RAIIAtenRecordFunctionHandle &(RAIIAtenRecordFunctionHandle &&)	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle#assign	native	stage-reference
+4cabc0e6730315625fea	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::release	AtenRecordFunctionHandle ()	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle#release	native	stage-reference
+586804fa52c2ff6a7222	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::reset	void ()	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle#reset	native	stage-reference
+dc97c6a47d544339545a	1.9	runtime	torch::aot_inductor::RAIIAtenRecordFunctionHandle::~RAIIAtenRecordFunctionHandle	void ()	RbTorchAI::AotInductor::RAIIAtenRecordFunctionHandle#close	native	stage-reference
 ee9963d20d62dfaddd63	1.9	runtime	torch::aot_inductor::RAIIAtenTensorHandle::RAIIAtenTensorHandle	void ()	RbTorchAI::AotInductor::RAIIAtenTensorHandle.new	native	stage-reference
 940673f20c4f6c4ec275	1.9	runtime	torch::aot_inductor::RAIIAtenTensorHandle::RAIIAtenTensorHandle	void (AtenTensorHandle)	RbTorchAI::AotInductor::RAIIAtenTensorHandle.new	native	stage-reference
 d6c51a35e8801a443077	1.9	runtime	torch::aot_inductor::RAIIAtenTensorHandle::RAIIAtenTensorHandle	void (RAIIAtenTensorHandle &&)	RbTorchAI::AotInductor::RAIIAtenTensorHandle.new	native	stage-reference
@@ -12990,29 +12990,29 @@ a8120399d485979a172a	1.9	runtime	torch::aot_inductor::RAIIAtenTensorHandle::stor
 df7b80707b20aa976d0c	1.9	runtime	torch::aot_inductor::RAIIAtenTensorHandle::stride	int64_t (int64_t)	RbTorchAI::AotInductor::RAIIAtenTensorHandle#stride	native	stage-reference
 6a4b7ef7a5251104a6cb	1.9	runtime	torch::aot_inductor::RAIIAtenTensorHandle::strides	int64_t *() const	RbTorchAI::AotInductor::RAIIAtenTensorHandle#strides	native	stage-reference
 0a26f3eff62a2de22634	1.9	runtime	torch::aot_inductor::RAIIAtenTensorHandle::~RAIIAtenTensorHandle	void ()	RbTorchAI::AotInductor::RAIIAtenTensorHandle#close	native	stage-reference
-2300482b829b4dfdf509	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle	void ()	-	-	open
-a2d22c7a394fc022f28d	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle	void (C10IValueHandle)	-	-	open
-a26a2552f0c9a9dcd8c4	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle	void (RAIIC10IValueHandle &&)	-	-	open
-571f35016a43415f18ec	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::get	C10IValueHandle () const	-	-	open
-c84c97a048f5ed8e5c83	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::operator C10IValueOpaque *	C10IValueHandle () const	-	-	open
-2dcbaa7f753093a81a26	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::operator=	RAIIC10IValueHandle &(RAIIC10IValueHandle &&)	-	-	open
-de69466e74d4d8699763	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::release	C10IValueHandle ()	-	-	open
-2cefda49057d878b3551	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::reset	void ()	-	-	open
-128b940131f632020a3d	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::~RAIIC10IValueHandle	void ()	-	-	open
-619116d68407b9fd17d3	1.9	runtime	torch::aot_inductor::allocate_scratch_tensor	DevicePtr (int64_t, int32_t, int32_t, int32_t, RAIIAtenTensorHandle &)	-	-	open
-897f63401dea57b7585a	1.9	runtime	torch::aot_inductor::assert_alignment	void (AtenTensorHandle, size_t, const char *)	-	-	open
+2300482b829b4dfdf509	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle	void ()	RbTorchAI::AotInductor::RAIIC10IValueHandle.new	native	stage-reference
+a2d22c7a394fc022f28d	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle	void (C10IValueHandle)	RbTorchAI::AotInductor::RAIIC10IValueHandle.new	native	stage-reference
+a26a2552f0c9a9dcd8c4	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::RAIIC10IValueHandle	void (RAIIC10IValueHandle &&)	RbTorchAI::AotInductor::RAIIC10IValueHandle.new	native	stage-reference
+571f35016a43415f18ec	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::get	C10IValueHandle () const	RbTorchAI::AotInductor::RAIIC10IValueHandle#get	native	stage-reference
+c84c97a048f5ed8e5c83	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::operator C10IValueOpaque *	C10IValueHandle () const	RbTorchAI::AotInductor::RAIIC10IValueHandle#to_handle	native	stage-reference
+2dcbaa7f753093a81a26	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::operator=	RAIIC10IValueHandle &(RAIIC10IValueHandle &&)	RbTorchAI::AotInductor::RAIIC10IValueHandle#assign	native	stage-reference
+de69466e74d4d8699763	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::release	C10IValueHandle ()	RbTorchAI::AotInductor::RAIIC10IValueHandle#release	native	stage-reference
+2cefda49057d878b3551	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::reset	void ()	RbTorchAI::AotInductor::RAIIC10IValueHandle#reset	native	stage-reference
+128b940131f632020a3d	1.9	runtime	torch::aot_inductor::RAIIC10IValueHandle::~RAIIC10IValueHandle	void ()	RbTorchAI::AotInductor::RAIIC10IValueHandle#close	native	stage-reference
+619116d68407b9fd17d3	1.9	runtime	torch::aot_inductor::allocate_scratch_tensor	DevicePtr (int64_t, int32_t, int32_t, int32_t, RAIIAtenTensorHandle &)	RbTorchAI::AotInductor.allocate_scratch_tensor	native	stage-reference
+897f63401dea57b7585a	1.9	runtime	torch::aot_inductor::assert_alignment	void (AtenTensorHandle, size_t, const char *)	RbTorchAI::AotInductor.assert_alignment	native	stage-reference
 271a15bbab4592c43c5a	1.9	runtime	torch::aot_inductor::assert_inf_and_nan	void (const std::string &, at::Tensor &)	RbTorchAI::AotInductor.assert_inf_and_nan	native	stage-reference
-676247af4766233faad6	1.9	runtime	torch::aot_inductor::assert_size_stride	void (AtenTensorHandle, std::initializer_list<int64_t>, std::initializer_list<int64_t>, const char *)	-	-	open
-0483c45dd985dba2257a	1.9	runtime	torch::aot_inductor::assert_size_stride	void (AtenTensorHandle, std::initializer_list<int64_t>, std::initializer_list<int64_t>, const char *, int32_t, const char *)	-	-	open
-c639413e41b6bb2bc50d	1.9	runtime	torch::aot_inductor::convert_to_c10_List	c10::List<T> (const T *, const int64_t)	-	-	open
-eae364cc66e8fc1f2094	1.9	runtime	torch::aot_inductor::delete_c10_value_object	void (void *)	-	-	open
-88e0afb9ce2f40cdb4aa	1.9	runtime	torch::aot_inductor::delete_record_function_object	void (void *)	-	-	open
+676247af4766233faad6	1.9	runtime	torch::aot_inductor::assert_size_stride	void (AtenTensorHandle, std::initializer_list<int64_t>, std::initializer_list<int64_t>, const char *)	RbTorchAI::AotInductor.assert_size_stride	native	stage-reference
+0483c45dd985dba2257a	1.9	runtime	torch::aot_inductor::assert_size_stride	void (AtenTensorHandle, std::initializer_list<int64_t>, std::initializer_list<int64_t>, const char *, int32_t, const char *)	RbTorchAI::AotInductor.assert_size_stride	native	stage-reference
+c639413e41b6bb2bc50d	1.9	runtime	torch::aot_inductor::convert_to_c10_List	c10::List<T> (const T *, const int64_t)	RbTorchAI::AotInductor.convert_to_c10_list	native	stage-reference
+eae364cc66e8fc1f2094	1.9	runtime	torch::aot_inductor::delete_c10_value_object	void (void *)	RbTorchAI::AotInductor.delete_c10_value_object	native	stage-reference
+88e0afb9ce2f40cdb4aa	1.9	runtime	torch::aot_inductor::delete_record_function_object	void (void *)	RbTorchAI::AotInductor.delete_record_function_object	native	stage-reference
 36c2a1a0c3d9847c99e5	1.9	runtime	torch::aot_inductor::delete_tensor_object	void (void *)	RbTorchAI::AotInductor.delete_tensor_object	native	stage-reference
 fed5101bbcbe14e2a071	1.9	runtime	torch::aot_inductor::generator_handle_to_generator_pointer	at::Generator *(AtenGeneratorHandle)	RbTorchAI::AotInductor.generator_handle_to_generator_pointer	native	stage-reference
 e7c8f06ed865bef05e13	1.9	runtime	torch::aot_inductor::generator_pointer_to_generator_handle	AtenGeneratorHandle (at::Generator *)	RbTorchAI::AotInductor.generator_pointer_to_generator_handle	native	stage-reference
 deefe1bfb8c2af0bea31	1.9	runtime	torch::aot_inductor::get_data_ptr_wrapper	void *(AtenTensorHandle)	RbTorchAI::AotInductor.get_data_ptr_wrapper	native	stage-reference
 5ab9f36a3a3c8cf3b5ec	1.9	runtime	torch::aot_inductor::get_data_ptr_wrapper	void *(const ConstantHandle &)	RbTorchAI::AotInductor.get_data_ptr_wrapper	native	stage-reference
-5d27f2e7148579ca169b	1.9	runtime	torch::aot_inductor::get_last_error	const char *()	-	-	open
+5d27f2e7148579ca169b	1.9	runtime	torch::aot_inductor::get_last_error	const char *()	RbTorchAI::AotInductor.get_last_error	native	stage-reference
 2d8aafc4a7a3f2705767	1.9	runtime	torch::aot_inductor::isTensorType	bool (DynamicArgType)	RbTorchAI::AotInductor.is_tensor_type	native	stage-reference
 df6a978793ca1063b39f	1.9	runtime	torch::aot_inductor::new_tensor_handle	AtenTensorHandle (at::Tensor &&)	RbTorchAI::AotInductor.new_tensor_handle	native	stage-reference
 5cbf035420cfce685e67	1.9	runtime	torch::aot_inductor::noop_deleter	void (void *)	RbTorchAI::AotInductor.noop_deleter	native	stage-reference
@@ -13034,7 +13034,7 @@ ea012eb8f1678ab2e945	1.9	runtime	torch::aot_inductor::pointer_to_optional_device
 9bd6a48720640cf12e0d	1.9	runtime	torch::aot_inductor::resolve_tensor_dispatch_flags	std::optional<at::Tensor> (const AtenTensorHandle *)	RbTorchAI::AotInductor.resolve_tensor_dispatch_flags	native	stage-reference
 03e0b9b80b247299d876	1.9	runtime	torch::aot_inductor::resolve_tensor_list_dispatch_flags	std::vector<at::Tensor> (const AtenTensorHandle *, int64_t)	RbTorchAI::AotInductor.resolve_tensor_list_dispatch_flags	native	stage-reference
 ba790eb349eec00ceaf8	1.9	runtime	torch::aot_inductor::resolve_tensor_list_dispatch_flags	std::vector<std::optional<at::Tensor>> (const AtenTensorHandle **, int64_t)	RbTorchAI::AotInductor.resolve_tensor_list_dispatch_flags	native	stage-reference
-d6183eda0242011447c0	1.9	runtime	torch::aot_inductor::set_last_error	void (const char *)	-	-	open
+d6183eda0242011447c0	1.9	runtime	torch::aot_inductor::set_last_error	void (const char *)	RbTorchAI::AotInductor.set_last_error	native	stage-reference
 ca4a0d1c340b6475d1d0	1.9	runtime	torch::aot_inductor::steal_from_raw_handles_to_raii_handles	std::vector<RAIIAtenTensorHandle> (AtenTensorHandle *, size_t)	RbTorchAI::AotInductor.steal_from_raw_handles_to_raii_handles	native	stage-reference
 f96928f6265a9135d096	1.9	runtime	torch::aot_inductor::temporary_reference	T &(T &&)	RbTorchAI::AotInductor.temporary_reference	native	stage-reference
 94e7214ddd7e25b70f19	1.9	runtime	torch::aot_inductor::tensor_handle_to_tensor_pointer	at::Tensor *(AtenTensorHandle)	RbTorchAI::AotInductor.tensor_handle_to_tensor_pointer	native	stage-reference
@@ -13533,10 +13533,10 @@ ce228e399fb8f039bc1a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::
 f680e0f9afe34132bf07	1.9	python	torch::createPyObject	PyObject *(const at::Storage &)	RbTorchAI::Python.create_py_object	native	stage-reference
 c3d48ea654eef92d0247	1.9	python	torch::createStorage	at::Storage (PyObject *)	RbTorchAI::Python.create_storage	native	stage-reference
 9e73bbf68cd000dd38e4	1.9	python	torch::createStorageGetType	std::tuple<at::Storage, at::ScalarType, bool> (PyObject *)	RbTorchAI::Python.create_storage_get_type	native	stage-reference
-e9bcf167cc29b61ee2d6	1.9	runtime	torch::csrc::shim::details::get_torch_exception_what	const std::string &()	-	-	open
-2f4a51f3e39133a8feb5	1.9	runtime	torch::csrc::shim::details::get_torch_exception_what_without_backtrace	const std::string &()	-	-	open
-350b96cee2af18c7842d	1.9	runtime	torch::csrc::shim::details::set_torch_exception_what	void (const std::string &)	-	-	open
-263221f75ba905010999	1.9	runtime	torch::csrc::shim::details::set_torch_exception_what_without_backtrace	void (const std::string &)	-	-	open
+e9bcf167cc29b61ee2d6	1.9	runtime	torch::csrc::shim::details::get_torch_exception_what	const std::string &()	RbTorchAI::Csrc::Shim::Details.get_torch_exception_what	native	stage-reference
+2f4a51f3e39133a8feb5	1.9	runtime	torch::csrc::shim::details::get_torch_exception_what_without_backtrace	const std::string &()	RbTorchAI::Csrc::Shim::Details.get_torch_exception_what_without_backtrace	native	stage-reference
+350b96cee2af18c7842d	1.9	runtime	torch::csrc::shim::details::set_torch_exception_what	void (const std::string &)	RbTorchAI::Csrc::Shim::Details.set_torch_exception_what	native	stage-reference
+263221f75ba905010999	1.9	runtime	torch::csrc::shim::details::set_torch_exception_what_without_backtrace	void (const std::string &)	RbTorchAI::Csrc::Shim::Details.set_torch_exception_what_without_backtrace	native	stage-reference
 b3724a4d2e53b467e875	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::cuda::cudnn_is_available	bool ()	RbTorchAI::Cuda.cudnn_is_available	native	stage-reference
 953831353e07439a0d7c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::cuda::device_count	c10::DeviceIndex ()	RbTorchAI::Cuda.device_count	native	stage-reference
 5c69de5bd5a50f794616	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::cuda::is_available	bool ()	RbTorchAI::Cuda.is_available	native	stage-reference
@@ -14080,39 +14080,39 @@ ac9b640f2f66576eb470	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::
 31dc201a03bf48d7acdf	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::hamming_window	at::Tensor (int64_t, bool, double, double, at::TensorOptions)	RbTorchAI.hamming_window	-	values
 ab8f48858bce0757bd47	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::hann_window	at::Tensor (int64_t, at::TensorOptions)	RbTorchAI.hann_window	-	values
 54a28fc3ea3306d011cf	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::hann_window	at::Tensor (int64_t, bool, at::TensorOptions)	RbTorchAI.hann_window	-	values
-2a0b3b579b65765b02d3	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::integer_range::begin	iterator () const	-	-	open
-51f6039e5b2e7119a9e2	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::integer_range::end	iterator () const	-	-	open
-4ccc16b44373026cfe7b	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::integer_range::integer_range<I, one_sided, >	void (I, I)	-	-	open
-c25464540ae52235ea0e	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::irange	integer_range<Integer, true> (Integer)	-	-	open
-2986b5ba6f917dd90c6f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::irange	integer_range<Integer2> (Integer1, Integer2)	-	-	open
-b5ffb09748d6e9ab0287	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::load	T (const void *)	-	-	open
-40bdce4b377551fafb4c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::load	scalar_t (const scalar_t *)	-	-	open
-9d937905149b15e6f3a2	1.9	runtime	torch::inductor::AOTIModelContainerObserver::on_begin	void (AOTIContainerEvent, const AOTIObserverContext &)	-	-	open
-8785eb1f3e5b501f2dcf	1.9	runtime	torch::inductor::AOTIModelContainerObserver::on_end	void (AOTIContainerEvent, const AOTIObserverContext &, bool)	-	-	open
-cb8456a9eaf333445f7b	1.9	runtime	torch::inductor::AOTIModelContainerObserver::~AOTIModelContainerObserver	void ()	-	-	open
+2a0b3b579b65765b02d3	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::integer_range::begin	iterator () const	RbTorchAI::C10::IntegerRange#begin	native	stage-reference
+51f6039e5b2e7119a9e2	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::integer_range::end	iterator () const	RbTorchAI::C10::IntegerRange#end	native	stage-reference
+4ccc16b44373026cfe7b	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::integer_range::integer_range<I, one_sided, >	void (I, I)	RbTorchAI::C10::IntegerRange.new	native	stage-reference
+c25464540ae52235ea0e	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::irange	integer_range<Integer, true> (Integer)	RbTorchAI::C10.irange	native	stage-reference
+2986b5ba6f917dd90c6f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::irange	integer_range<Integer2> (Integer1, Integer2)	RbTorchAI::C10.irange	native	stage-reference
+b5ffb09748d6e9ab0287	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::load	T (const void *)	RbTorchAI::C10.load_bytes	native	stage-reference
+40bdce4b377551fafb4c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::headeronly::load	scalar_t (const scalar_t *)	RbTorchAI::C10.load_word	native	stage-reference
+9d937905149b15e6f3a2	1.9	runtime	torch::inductor::AOTIModelContainerObserver::on_begin	void (AOTIContainerEvent, const AOTIObserverContext &)	RbTorchAI::Inductor::AOTIModelContainerObserver#on_begin	native	stage-reference
+8785eb1f3e5b501f2dcf	1.9	runtime	torch::inductor::AOTIModelContainerObserver::on_end	void (AOTIContainerEvent, const AOTIObserverContext &, bool)	RbTorchAI::Inductor::AOTIModelContainerObserver#on_end	native	stage-reference
+cb8456a9eaf333445f7b	1.9	runtime	torch::inductor::AOTIModelContainerObserver::~AOTIModelContainerObserver	void ()	RbTorchAI::Inductor::AOTIModelContainerObserver#close	native	stage-reference
 8ca9f1fd6ff44866e3b4	1.9	runtime	torch::inductor::AOTIModelContainerRunner::boxed_run	std::vector<at::Tensor> (std::vector<at::Tensor> &&, void *)	RbTorchAI::Inductor::AOTIModelContainerRunner#boxed_run	native	stage-reference
-5fd13724101aa560d001	1.9	runtime	torch::inductor::AOTIModelContainerRunner::did_call_load_constants	bool () const	-	-	open
+5fd13724101aa560d001	1.9	runtime	torch::inductor::AOTIModelContainerRunner::did_call_load_constants	bool () const	RbTorchAI::Inductor::AOTIModelContainerRunner#did_call_load_constants	native	stage-reference
 8afbee2d6e7d2f15fc7a	1.9	runtime	torch::inductor::AOTIModelContainerRunner::extract_constants_map	const std::unordered_map<std::string, at::Tensor> (bool) const	RbTorchAI::Inductor::AOTIModelContainerRunner#extract_constants_map	native	stage-reference
 ad7f64e123b4dc0863e7	1.9	runtime	torch::inductor::AOTIModelContainerRunner::free_inactive_constant_buffer	void ()	RbTorchAI::Inductor::AOTIModelContainerRunner#free_inactive_constant_buffer	native	stage-reference
 4f0a5c1f30a129cfe5e3	1.9	runtime	torch::inductor::AOTIModelContainerRunner::getConstantNamesToDtypes	std::unordered_map<std::string, int32_t> () const	RbTorchAI::Inductor::AOTIModelContainerRunner#get_constant_names_to_dtypes	native	stage-reference
 3afcbf4a509dd620f9c4	1.9	runtime	torch::inductor::AOTIModelContainerRunner::getConstantNamesToOriginalFQNs	std::unordered_map<std::string, std::string> () const	RbTorchAI::Inductor::AOTIModelContainerRunner#get_constant_names_to_original_fqns	native	stage-reference
 e173888e71d661c71140	1.9	runtime	torch::inductor::AOTIModelContainerRunner::get_call_spec	std::vector<std::string> ()	RbTorchAI::Inductor::AOTIModelContainerRunner#get_call_spec	native	stage-reference
-28e10fa0367bc4e61e71	1.9	runtime	torch::inductor::AOTIModelContainerRunner::get_custom_objs	std::unordered_map<std::string, c10::IValue> () const	-	-	open
-e7bb8a6786d349b1d6b7	1.9	runtime	torch::inductor::AOTIModelContainerRunner::get_stream_affinity_model_index_for_testing	int64_t (void *)	-	-	open
+28e10fa0367bc4e61e71	1.9	runtime	torch::inductor::AOTIModelContainerRunner::get_custom_objs	std::unordered_map<std::string, c10::IValue> () const	RbTorchAI::Inductor::AOTIModelContainerRunner#get_custom_objs	native	stage-reference
+e7bb8a6786d349b1d6b7	1.9	runtime	torch::inductor::AOTIModelContainerRunner::get_stream_affinity_model_index_for_testing	int64_t (void *)	RbTorchAI::Inductor::AOTIModelContainerRunner#get_stream_affinity_model_index_for_testing	native	stage-reference
 2c4f5d903cffa2f61600	1.9	runtime	torch::inductor::AOTIModelContainerRunner::run	std::vector<at::Tensor> (const std::vector<at::Tensor> &, void *)	RbTorchAI::Inductor::AOTIModelContainerRunner#run	native	stage-reference
 0fd53e366157386b8880	1.9	runtime	torch::inductor::AOTIModelContainerRunner::run_const_fold	void (bool, AOTInductorStreamHandle)	RbTorchAI::Inductor::AOTIModelContainerRunner#run_const_fold	native	stage-reference
-6bca6c79e75b6d87d1f4	1.9	runtime	torch::inductor::AOTIModelContainerRunner::set_observer	void (std::shared_ptr<AOTIModelContainerObserver>)	-	-	open
-e9059966832c9d3fabc5	1.9	runtime	torch::inductor::AOTIModelContainerRunner::set_use_stream_affinity	void (bool)	-	-	open
+6bca6c79e75b6d87d1f4	1.9	runtime	torch::inductor::AOTIModelContainerRunner::set_observer	void (std::shared_ptr<AOTIModelContainerObserver>)	RbTorchAI::Inductor::AOTIModelContainerRunner#set_observer	native	stage-reference
+e9059966832c9d3fabc5	1.9	runtime	torch::inductor::AOTIModelContainerRunner::set_use_stream_affinity	void (bool)	RbTorchAI::Inductor::AOTIModelContainerRunner#set_use_stream_affinity	native	stage-reference
 7be08522a5b8714cd948	1.9	runtime	torch::inductor::AOTIModelContainerRunner::swap_constant_buffer	void ()	RbTorchAI::Inductor::AOTIModelContainerRunner#swap_constant_buffer	native	stage-reference
 4cd2104e9a71122a2669	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer	void (const TensorConstantMap &, bool, bool, bool)	RbTorchAI::Inductor::AOTIModelContainerRunner#update_constant_buffer	native	stage-reference
 5a4f2ce800c7be6e3342	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer	void (std::unordered_map<std::string, at::Tensor> &, bool, bool, bool)	RbTorchAI::Inductor::AOTIModelContainerRunner#update_constant_buffer	native	stage-reference
-8120d4db0d24f94c14de	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_blob	void (const std::string &)	-	-	open
-e0382b68ea738557acd8	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_cpu	void (const TensorConstantMap &, bool, bool)	-	-	open
-8a3b63ba8909399e34ca	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_cpu	void (std::unordered_map<std::string, at::Tensor> &, bool, bool)	-	-	open
+8120d4db0d24f94c14de	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_blob	void (const std::string &)	RbTorchAI::Inductor::AOTIModelContainerRunner#update_constant_buffer_from_blob	native	stage-reference
+e0382b68ea738557acd8	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_cpu	void (const TensorConstantMap &, bool, bool)	RbTorchAI::Inductor::AOTIModelContainerRunner#update_constant_buffer_from_cpu	native	stage-reference
+8a3b63ba8909399e34ca	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_constant_buffer_from_cpu	void (std::unordered_map<std::string, at::Tensor> &, bool, bool)	RbTorchAI::Inductor::AOTIModelContainerRunner#update_constant_buffer_from_cpu	native	stage-reference
 1afe80b0182f35cde5ad	1.9	runtime	torch::inductor::AOTIModelContainerRunner::update_inactive_constant_buffer	void (const TensorConstantMap &)	RbTorchAI::Inductor::AOTIModelContainerRunner#update_inactive_constant_buffer	native	stage-reference
 15a4ef63268af35f572b	1.9	runtime	torch::inductor::AOTIModelContainerRunner::~AOTIModelContainerRunner	void () noexcept	RbTorchAI::Inductor::AOTIModelContainerRunner#close	native	stage-reference
 633910cd1f15adb3de8b	1.9	runtime	torch::inductor::AOTIModelContainerRunnerCpu::AOTIModelContainerRunnerCpu	void (const std::string &, size_t, const bool)	RbTorchAI::Inductor::AOTIModelContainerRunnerCpu.new	native	stage-reference
-5da8a7aef0b02ed70177	1.9	runtime	torch::inductor::AOTIModelContainerRunnerCpu::AOTIModelContainerRunnerCpu	void (const std::string &, size_t, std::unordered_map<std::string, at::Tensor> &)	-	-	open
+5da8a7aef0b02ed70177	1.9	runtime	torch::inductor::AOTIModelContainerRunnerCpu::AOTIModelContainerRunnerCpu	void (const std::string &, size_t, std::unordered_map<std::string, at::Tensor> &)	RbTorchAI::Inductor::AOTIModelContainerRunnerCpu.new	native	stage-reference
 cd1370034570182d3010	1.9	runtime	torch::inductor::AOTIModelContainerRunnerCpu::~AOTIModelContainerRunnerCpu	void () noexcept	RbTorchAI::Inductor::AOTIModelContainerRunnerCpu#close	native	stage-reference
 ae506ed8b9397bde421f	1.9	runtime	torch::inductor::RegisterAOTIModelRunner::RegisterAOTIModelRunner	void (const std::string &, CreateAOTIModelRunnerFunc)	RbTorchAI::Inductor::RegisterAOTIModelRunner.new	native	stage-reference
 51e81ed8614615b41d25	1.9	runtime	torch::inductor::getAOTIModelRunnerRegistry	std::unordered_map<std::string, CreateAOTIModelRunnerFunc> &()	RbTorchAI::Inductor.get_aoti_model_runner_registry	native	stage-reference
@@ -18601,7 +18601,7 @@ a4b4687375673ae686f7	1.8	cpu,windows,cuda,xpu,python,distributed,runtime	torch::
 0bdf1278f91d3da2f4b4	1.8	cpu,windows,cuda,xpu,python,distributed,runtime	torch::serialize::OutputArchive::write	void (const std::string &, OutputArchive &)	RbTorchAI::Serialize::OutputArchive#write	native	stage-reference
 19454691473b3c501e63	1.8	cpu,windows,cuda,xpu,python,distributed,runtime	torch::serialize::OutputArchive::write	void (const std::string &, const Tensor &, bool)	RbTorchAI::Serialize::OutputArchive#write	native	stage-reference
 ac94db72f48f1d4f487d	1.8	cpu,windows,cuda,xpu,python,distributed,runtime	torch::serialize::OutputArchive::write	void (const std::string &, const c10::IValue &)	RbTorchAI::Serialize::OutputArchive#write	native	stage-reference
-c261f4832072d93dbf77	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::set_printoption_sci_mode	void (bool)	-	-	open
+c261f4832072d93dbf77	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::set_printoption_sci_mode	void (bool)	RbTorchAI.set_printoption_sci_mode	native	stage-reference
 4c9e072002314a1c58df	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::sparse_bsc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	RbTorchAI.sparse_bsc_tensor	native	values
 85f09df5b11f7aa1aad8	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::sparse_bsc_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::TensorOptions)	RbTorchAI.sparse_bsc_tensor	native	error
 4d3e84e1ebde87536c16	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::sparse_bsr_tensor	at::Tensor (const at::Tensor &, const at::Tensor &, const at::Tensor &, at::IntArrayRef, at::TensorOptions)	RbTorchAI.sparse_bsr_tensor	native	values
@@ -18786,70 +18786,70 @@ dff8475ae1b8d393f0dc	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::
 d9a32becc56f23d8137f	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::special::zeta_out	Tensor &(Tensor &, const Scalar &, const Tensor &)	RbTorchAI::Special.zeta_out	-	values
 14a852a332a593c491d8	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::special::zeta_out	Tensor &(Tensor &, const Tensor &, const Scalar &)	RbTorchAI::Special.zeta_out	-	values
 5766b373694047e1aff1	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::special::zeta_out	Tensor &(Tensor &, const Tensor &, const Tensor &)	RbTorchAI::Special.zeta_out	-	values
-8e38505e97c764dd22cc	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (Device &&) noexcept	-	-	open
-33c65a6f41ab9b0bafa8	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (DeviceType, DeviceIndex)	-	-	open
-45d93dadb783ebfc3098	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (const Device &)	-	-	open
-607d145503df8c0fc99c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (const std::string &)	-	-	open
-131ba82d68eb2de15141	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::has_index	bool () const noexcept	-	-	open
-af8c58e4e096936c3084	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::index	DeviceIndex () const noexcept	-	-	open
-1d158564cad7b69840f8	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::is_cpu	bool () const noexcept	-	-	open
-7fedebf61108705a6b73	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::is_cuda	bool () const noexcept	-	-	open
-c5e19db534f54a180e31	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator!=	bool (const Device &) const noexcept	-	-	open
-656973b32255a6611f37	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator=	Device &(Device &&) noexcept	-	-	open
-8cfa26be4f63c66cf285	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator=	Device &(const Device &)	-	-	open
-995bd73c83e4109fb131	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator==	bool (const Device &) const noexcept	-	-	open
-b95d554c56b66be94483	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::set_index	void (DeviceIndex)	-	-	open
-d7d086c47722162e92c9	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::type	DeviceType () const noexcept	-	-	open
-0f8b239b0a887c72f2a9	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::~Device	void ()	-	-	open
-0184883e2549da8947fc	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::Generator	void (AtenGeneratorHandle)	-	-	open
-a9457223ba8bfc4dc8d5	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::Generator	void (Generator &&) noexcept	-	-	open
-d11b08069f15456b786a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::Generator	void (const Generator &)	-	-	open
-1578ead70a4b7686a6c9	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::device	Device () const	-	-	open
-6057d07c04db06e0c7f3	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::get	AtenGeneratorHandle () const	-	-	open
-50c307c0120604db9a5f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::operator=	Generator &(Generator &&) noexcept	-	-	open
-f2bc99421e68fcad9338	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::operator=	Generator &(const Generator &)	-	-	open
-bb3d4bd3a8344b0dba0f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::~Generator	void ()	-	-	open
-7661f26ae09be7ebd230	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::Tensor	void ()	-	-	open
+8e38505e97c764dd22cc	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (Device &&) noexcept	RbTorchAI::Stable::Device.new	native	stage-reference
+33c65a6f41ab9b0bafa8	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (DeviceType, DeviceIndex)	RbTorchAI::Stable::Device.new	native	stage-reference
+45d93dadb783ebfc3098	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (const Device &)	RbTorchAI::Stable::Device.new	native	stage-reference
+607d145503df8c0fc99c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::Device	void (const std::string &)	RbTorchAI::Stable::Device.new	native	stage-reference
+131ba82d68eb2de15141	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::has_index	bool () const noexcept	RbTorchAI::Stable::Device#has_index	native	stage-reference
+af8c58e4e096936c3084	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::index	DeviceIndex () const noexcept	RbTorchAI::Stable::Device#index	native	stage-reference
+1d158564cad7b69840f8	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::is_cpu	bool () const noexcept	RbTorchAI::Stable::Device#is_cpu	native	stage-reference
+7fedebf61108705a6b73	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::is_cuda	bool () const noexcept	RbTorchAI::Stable::Device#is_cuda	native	stage-reference
+c5e19db534f54a180e31	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator!=	bool (const Device &) const noexcept	RbTorchAI::Stable::Device#!=	native	stage-reference
+656973b32255a6611f37	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator=	Device &(Device &&) noexcept	RbTorchAI::Stable::Device#assign	native	stage-reference
+8cfa26be4f63c66cf285	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator=	Device &(const Device &)	RbTorchAI::Stable::Device#assign	native	stage-reference
+995bd73c83e4109fb131	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::operator==	bool (const Device &) const noexcept	RbTorchAI::Stable::Device#==	native	stage-reference
+b95d554c56b66be94483	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::set_index	void (DeviceIndex)	RbTorchAI::Stable::Device#set_index	native	stage-reference
+d7d086c47722162e92c9	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::type	DeviceType () const noexcept	RbTorchAI::Stable::Device#type	native	stage-reference
+0f8b239b0a887c72f2a9	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Device::~Device	void ()	RbTorchAI::Stable::Device#close	native	stage-reference
+0184883e2549da8947fc	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::Generator	void (AtenGeneratorHandle)	RbTorchAI::Stable::Generator.new	native	stage-reference
+a9457223ba8bfc4dc8d5	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::Generator	void (Generator &&) noexcept	RbTorchAI::Stable::Generator.new	native	stage-reference
+d11b08069f15456b786a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::Generator	void (const Generator &)	RbTorchAI::Stable::Generator.new	native	stage-reference
+1578ead70a4b7686a6c9	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::device	Device () const	RbTorchAI::Stable::Generator#device	native	stage-reference
+6057d07c04db06e0c7f3	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::get	AtenGeneratorHandle () const	RbTorchAI::Stable::Generator#get	native	stage-reference
+50c307c0120604db9a5f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::operator=	Generator &(Generator &&) noexcept	RbTorchAI::Stable::Generator#assign	native	stage-reference
+f2bc99421e68fcad9338	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::operator=	Generator &(const Generator &)	RbTorchAI::Stable::Generator#assign	native	stage-reference
+bb3d4bd3a8344b0dba0f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Generator::~Generator	void ()	RbTorchAI::Stable::Generator#close	native	stage-reference
+7661f26ae09be7ebd230	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::Tensor	void ()	RbTorchAI::Stable::Tensor.new	native	stage-reference
 01b9e71686f8137362de	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::Tensor	void (AtenTensorHandle)	RbTorchAI::Stable::Tensor.new	native	stage-reference
 b86102be1c12c41fc43a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::Tensor	void (Tensor &&) noexcept	RbTorchAI::Stable::Tensor.new	native	stage-reference
 7c3015db2375b3a15f9d	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::Tensor	void (const Tensor &)	RbTorchAI::Stable::Tensor.new	native	stage-reference
-00a0c22de19f834bb2d4	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::const_data_ptr	const T *() const	-	-	open
-b52ae087b576c0c6f006	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::const_data_ptr	const void *() const	-	-	open
+00a0c22de19f834bb2d4	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::const_data_ptr	const T *() const	RbTorchAI::Stable::Tensor#const_data_ptr	native	stage-reference
+b52ae087b576c0c6f006	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::const_data_ptr	const void *() const	RbTorchAI::Stable::Tensor#const_data_ptr	native	stage-reference
 0809fb0cd755acdd22d1	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::data_ptr	void *() const	RbTorchAI::Stable::Tensor#data_ptr	native	stage-reference
-43543d0821005f336a09	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::defined	bool () const	-	-	open
-f0ae117107cd0b44681a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::device	Device () const	-	-	open
+43543d0821005f336a09	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::defined	bool () const	RbTorchAI::Stable::Tensor#defined	native	stage-reference
+f0ae117107cd0b44681a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::device	Device () const	RbTorchAI::Stable::Tensor#device	native	stage-reference
 9ed66b58db2c3e861525	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::dim	int64_t () const	RbTorchAI::Stable::Tensor#dim	native	stage-reference
-2b64a6c52495daae154b	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::element_size	size_t () const	-	-	open
+2b64a6c52495daae154b	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::element_size	size_t () const	RbTorchAI::Stable::Tensor#element_size	native	stage-reference
 21db970576ade6fb72ac	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::get	AtenTensorHandle () const	RbTorchAI::Stable::Tensor#get	native	stage-reference
 e91e79a691c55f9e3222	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::get_device	int8_t () const	RbTorchAI::Stable::Tensor#get_device	native	stage-reference
-368ff151075d43b50dd6	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::get_device_index	DeviceIndex () const	-	-	open
-b45ae9e7a40fcd5198a8	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::has_storage	bool () const	-	-	open
+368ff151075d43b50dd6	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::get_device_index	DeviceIndex () const	RbTorchAI::Stable::Tensor#get_device_index	native	stage-reference
+b45ae9e7a40fcd5198a8	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::has_storage	bool () const	RbTorchAI::Stable::Tensor#has_storage	native	stage-reference
 6bfdeaaabad913b58f86	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::is_contiguous	bool () const	RbTorchAI::Stable::Tensor#is_contiguous	native	stage-reference
-f13e72fb657ae421d7c0	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::is_cpu	bool () const	-	-	open
+f13e72fb657ae421d7c0	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::is_cpu	bool () const	RbTorchAI::Stable::Tensor#is_cpu	native	stage-reference
 66523b2da4b6d95f4744	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::is_cuda	bool () const	RbTorchAI::Stable::Tensor#is_cuda	native	stage-reference
-d71cd44967adad21c585	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::layout	Layout () const	-	-	open
-3d768887d59a1843b55d	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::mutable_data_ptr	T *() const	-	-	open
-5a970c84cd705a50bf1c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::mutable_data_ptr	void *() const	-	-	open
+d71cd44967adad21c585	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::layout	Layout () const	RbTorchAI::Stable::Tensor#layout	native	stage-reference
+3d768887d59a1843b55d	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::mutable_data_ptr	T *() const	RbTorchAI::Stable::Tensor#mutable_data_ptr	native	stage-reference
+5a970c84cd705a50bf1c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::mutable_data_ptr	void *() const	RbTorchAI::Stable::Tensor#mutable_data_ptr	native	stage-reference
 65f355138b8d85f049ba	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::numel	int64_t () const	RbTorchAI::Stable::Tensor#numel	native	stage-reference
 f7ab2240008bf3b8fca9	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::operator=	Tensor &(Tensor &&) noexcept	RbTorchAI::Stable::Tensor#assign	native	stage-reference
 229142f439eb0b7ce789	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::operator=	Tensor &(const Tensor &)	RbTorchAI::Stable::Tensor#assign	native	stage-reference
-3a142a766eaf6474ed7c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::scalar_type	ScalarType () const	-	-	open
-6da196951b2f0d1df129	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::set_requires_grad	const Tensor &(bool) const	-	-	open
+3a142a766eaf6474ed7c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::scalar_type	ScalarType () const	RbTorchAI::Stable::Tensor#scalar_type	native	stage-reference
+6da196951b2f0d1df129	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::set_requires_grad	const Tensor &(bool) const	RbTorchAI::Stable::Tensor#set_requires_grad	native	stage-reference
 91c363034ae83fb59613	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::size	int64_t (int64_t) const	RbTorchAI::Stable::Tensor#size	native	stage-reference
-142097bad6764f38d090	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::sizes	IntHeaderOnlyArrayRef () const	-	-	open
-12b4cf23a05387803d6f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::storage_offset	int64_t () const	-	-	open
+142097bad6764f38d090	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::sizes	IntHeaderOnlyArrayRef () const	RbTorchAI::Stable::Tensor#sizes	native	stage-reference
+12b4cf23a05387803d6f	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::storage_offset	int64_t () const	RbTorchAI::Stable::Tensor#storage_offset	native	stage-reference
 a341859f9170c8aaac0e	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::stride	int64_t (int64_t) const	RbTorchAI::Stable::Tensor#stride	native	stage-reference
-38a92e1c0206a99b3c9a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::strides	IntHeaderOnlyArrayRef () const	-	-	open
+38a92e1c0206a99b3c9a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::strides	IntHeaderOnlyArrayRef () const	RbTorchAI::Stable::Tensor#strides	native	stage-reference
 ceca6dcb78d91b1edb6e	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::Tensor::~Tensor	void ()	RbTorchAI::Stable::Tensor#close	native	stage-reference
-ec9941dcd2b7d5f6413e	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::DeviceGuard::DeviceGuard	void (DeviceIndex)	-	-	open
-fa6a38810672efb51edb	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::DeviceGuard::set_index	void (DeviceIndex)	-	-	open
-188f1e3cb7469090b3cc	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::Stream::Stream	void (StreamHandle)	-	-	open
-9d029f937974067f9f9c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::Stream::id	StreamId () const	-	-	open
-e11790f9ec239b9a4e33	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::Stream::nativeHandle	void *() const	-	-	open
-f8d4db2deb8421e216ef	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::getCurrentDeviceIndex	DeviceIndex ()	-	-	open
-3acae98f099d84c559a6	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::getCurrentStream	Stream (DeviceIndex)	-	-	open
+ec9941dcd2b7d5f6413e	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::DeviceGuard::DeviceGuard	void (DeviceIndex)	RbTorchAI::Stable::Accelerator::DeviceGuard.new	native	stage-reference
+fa6a38810672efb51edb	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::DeviceGuard::set_index	void (DeviceIndex)	RbTorchAI::Stable::Accelerator::DeviceGuard#set_index	native	stage-reference
+188f1e3cb7469090b3cc	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::Stream::Stream	void (StreamHandle)	RbTorchAI::Stable::Accelerator::Stream.new	native	stage-reference
+9d029f937974067f9f9c	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::Stream::id	StreamId () const	RbTorchAI::Stable::Accelerator::Stream#id	native	stage-reference
+e11790f9ec239b9a4e33	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::Stream::nativeHandle	void *() const	RbTorchAI::Stable::Accelerator::Stream#native_handle	native	stage-reference
+f8d4db2deb8421e216ef	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::getCurrentDeviceIndex	DeviceIndex ()	RbTorchAI::Stable::Accelerator.get_current_device_index	native	stage-reference
+3acae98f099d84c559a6	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::stable::accelerator::getCurrentStream	Stream (DeviceIndex)	RbTorchAI::Stable::Accelerator.get_current_stream	native	stage-reference
 9cf1a44cc720031f9f42	1.4	cpu,windows,cuda,xpu,python,distributed,runtime	torch::tensor	at::Tensor (detail::TensorDataContainer, const at::TensorOptions &)	RbTorchAI.tensor	-	reference-name
-8f26f2ab57b070184b53	1.9	python	torch::throw_python_error	void ()	-	-	open
+8f26f2ab57b070184b53	1.9	python	torch::throw_python_error	void ()	RbTorchAI::Python.throw_python_error	native	stage-reference
 e2e6485f5598cc81e61a	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::torch_dispatch_mode::StashTorchDispatchModeGuard::StashTorchDispatchModeGuard	void ()	RbTorchAI::TorchDispatchMode::StashTorchDispatchModeGuard.new	native	stage-reference
 0afaa1e5a311be91b850	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::torch_dispatch_mode::StashTorchDispatchModeGuard::get_cur_mode	const std::shared_ptr<c10::impl::PyObject_TorchDispatchMode> &()	RbTorchAI::TorchDispatchMode::StashTorchDispatchModeGuard#get_cur_mode	native	stage-reference
 a1d87828f389a2e85c46	1.9	cpu,windows,cuda,xpu,python,distributed,runtime	torch::torch_dispatch_mode::StashTorchDispatchModeGuard::~StashTorchDispatchModeGuard	void ()	RbTorchAI::TorchDispatchMode::StashTorchDispatchModeGuard#close	native	stage-reference

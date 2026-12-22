@@ -61,6 +61,7 @@ void register_misc(VALUE mod);
 void register_library(VALUE mod);
 void register_c10d(VALUE mod);
 void register_aoti(VALUE mod);
+void register_stable_additions(VALUE mod);
 void register_cuda(VALUE mod);
 void register_python(VALUE mod);
 }  // namespace ext
