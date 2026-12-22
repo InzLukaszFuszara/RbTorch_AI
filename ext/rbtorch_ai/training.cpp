@@ -537,7 +537,7 @@ VALUE invoke(VALUE self, VALUE operation, VALUE values) {
     });
 }
 // torch::optim::serialize(archive, key, int64_t / std::vector<int64_t>) are not exported by
-// libtorch_cpu.so: copied from torch/csrc/api/src/optim/serialize.cpp of v2.8.0.
+// libtorch_cpu.so: copied from torch/csrc/api/src/optim/serialize.cpp of v2.15.0.
 void write_steps(torch::serialize::OutputArchive& archive, const std::string& key,
                  const std::vector<int64_t>& steps) {
     std::vector<Tensor> tensors;

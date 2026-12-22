@@ -7,7 +7,8 @@ module RbTorchAI
     ##
     # :singleton-method: _wrap_outputs
     #
-    #   torch::autograd::_wrap_outputs: std::vector<std::optional<Variable>> (const variable_list &, const std::unordered_set<at::TensorImpl *> &, const std::unordered_set<at::TensorImpl *> &, const at::ArrayRef<std::optional<Variable>>, const std::shared_ptr<Node> &, const _jvp_fn_t &, const std::unordered_set<at::TensorImpl *> &, const _view_as_self_fn_t &)
+    #   torch::autograd::_wrap_outputs: std::vector<std::optional<Variable>> (at::ArrayRef<const Variable *>, const std::unordered_set<at::TensorImpl *> &, const std::unordered_set<at::TensorImpl *> &, const at::ArrayRef<std::optional<Variable>>, const c10::intrusive_ptr<Node> &, const _jvp_fn_t &, const std::unordered_set<at::TensorImpl *> &, const _view_as_self_fn_t &, bool, c10::intrusive_ptr<Node> &)
+    #   torch::autograd::_wrap_outputs: std::vector<std::optional<Variable>> (const variable_list &, const std::unordered_set<at::TensorImpl *> &, const std::unordered_set<at::TensorImpl *> &, const at::ArrayRef<std::optional<Variable>>, const c10::intrusive_ptr<Node> &, const _jvp_fn_t &, const std::unordered_set<at::TensorImpl *> &, const _view_as_self_fn_t &, bool, c10::intrusive_ptr<Node> &)
     #
     # native: jvp_user_function is a Proc; view_as_self_fn as Proc
 
@@ -98,7 +99,7 @@ module RbTorchAI
     ##
     # :singleton-method: create_gradient_edge
     #
-    #   torch::autograd::create_gradient_edge: void (Variable &, std::shared_ptr<Node>)
+    #   torch::autograd::create_gradient_edge: void (Variable &, c10::intrusive_ptr<Node>)
     #
     # native: typed C++ call
 
@@ -108,6 +109,13 @@ module RbTorchAI
     #   torch::autograd::extract_vars: void (std::vector<bool> &, variable_list &, Args &&...)
     #
     # native: variadic: Ruby arguments; returns [is_var, list]
+
+    ##
+    # :singleton-method: fire_node_creation_hooks
+    #
+    #   torch::autograd::fire_node_creation_hooks: void (const c10::intrusive_ptr<Node> &)
+    #
+    # native: runs the hooks of the thread that have not run for the node yet
 
     ##
     # :singleton-method: get_autograd_fallback_mode
@@ -152,9 +160,16 @@ module RbTorchAI
     # native: typed C++ call
 
     ##
+    # :singleton-method: get_current_input_grad_buffers
+    #
+    #   torch::autograd::get_current_input_grad_buffers: variable_list (Node *)
+    #
+    # native: graph task of the engine; nil for a buffer that cannot be updated in place
+
+    ##
     # :singleton-method: get_current_node
     #
-    #   torch::autograd::get_current_node: std::shared_ptr<Node> ()
+    #   torch::autograd::get_current_node: c10::intrusive_ptr<Node> ()
     #
     # native: NodeGuard of the binding first, else LibTorch
 
@@ -182,6 +197,7 @@ module RbTorchAI
     ##
     # :singleton-method: is_fw_grad_defined
     #
+    #   torch::autograd::isFwGradDefined: bool (const at::Tensor &)
     #   torch::autograd::isFwGradDefined: bool (const std::optional<at::Tensor> &)
     #
     # native: typed C++ call
@@ -212,9 +228,16 @@ module RbTorchAI
     ##
     # :singleton-method: make_variable_non_differentiable_view
     #
-    #   torch::autograd::make_variable_non_differentiable_view: Variable (const Variable &, const at::Tensor &, bool)
+    #   torch::autograd::make_variable_non_differentiable_view: Variable (const Variable &, const at::Tensor &, bool, bool)
     #
     # native: typed C++ call
+
+    ##
+    # :singleton-method: maybe_override_stale_capture_stream
+    #
+    #   torch::autograd::maybe_override_stale_capture_stream: std::optional<c10::Stream> (const std::optional<c10::Stream> &, const std::optional<c10::Stream> &, const std::string &)
+    #
+    # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
 
     ##
     # :singleton-method: propagate_creation_meta
@@ -233,8 +256,8 @@ module RbTorchAI
     ##
     # :singleton-method: set_history
     #
-    #   torch::autograd::set_history: void (const at::Tensor &, const std::shared_ptr<Node> &)
-    #   torch::autograd::set_history: void (const std::vector<Variable> &, const std::shared_ptr<Node> &)
+    #   torch::autograd::set_history: void (const at::Tensor &, const c10::intrusive_ptr<Node> &)
+    #   torch::autograd::set_history: void (const std::vector<Variable> &, const c10::intrusive_ptr<Node> &)
     #
     # native: typed C++ call
 
@@ -268,7 +291,7 @@ module RbTorchAI
       ##
       # :method: assign_parent
       #
-      #   torch::autograd::AnomalyMetadata::assign_parent: void (const std::shared_ptr<Node> &)
+      #   torch::autograd::AnomalyMetadata::assign_parent: void (const c10::intrusive_ptr<Node> &)
       #
       # native: typed C++ call
 
@@ -440,6 +463,13 @@ module RbTorchAI
       # native: typed C++ call
 
       ##
+      # :method: grad_dtype
+      #
+      #   torch::autograd::AutogradMeta::grad_dtype: std::optional<at::ScalarType> (const at::TensorBase &) const
+      #
+      # native: typed C++ call
+
+      ##
       # :method: mutable_grad
       #
       #   torch::autograd::AutogradMeta::mutable_grad: Variable &()
@@ -461,6 +491,13 @@ module RbTorchAI
       # native: typed C++ call
 
       ##
+      # :method: set_grad_dtype
+      #
+      #   torch::autograd::AutogradMeta::set_grad_dtype: void (const std::optional<at::ScalarType> &, const at::TensorBase &)
+      #
+      # native: typed C++ call
+
+      ##
       # :method: set_requires_grad
       #
       #   torch::autograd::AutogradMeta::set_requires_grad: void (bool, at::TensorImpl *)
@@ -477,7 +514,7 @@ module RbTorchAI
       #
       #   torch::autograd::ChainedViewFunc::ChainedViewFunc: void (std::unique_ptr<ViewFunc>, std::unique_ptr<ViewFunc>)
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
     end
   end
 
@@ -489,49 +526,49 @@ module RbTorchAI
       #
       #   torch::autograd::ChainedViewFunc::operator(): at::Tensor (const at::Tensor &) const
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
 
       ##
       # :method: clone_and_set
       #
       #   torch::autograd::ChainedViewFunc::clone_and_set: std::unique_ptr<ViewFunc> (std::optional<std::vector<c10::SymInt>>, std::optional<std::vector<at::Tensor>>) const
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
 
       ##
       # :method: close
       #
       #   torch::autograd::ChainedViewFunc::~ChainedViewFunc: void () noexcept
       #
-      # native: destructor: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: destructor: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
 
       ##
       # :method: get_symints
       #
       #   torch::autograd::ChainedViewFunc::get_symints: std::vector<c10::SymInt> () const
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
 
       ##
       # :method: get_tensors
       #
       #   torch::autograd::ChainedViewFunc::get_tensors: std::vector<at::Tensor> () const
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
 
       ##
       # :method: num_symints
       #
       #   torch::autograd::ChainedViewFunc::num_symints: size_t () const
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
 
       ##
       # :method: num_tensors
       #
       #   torch::autograd::ChainedViewFunc::num_tensors: size_t () const
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_meta.hpp
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_meta.hpp
     end
   end
 
@@ -563,7 +600,7 @@ module RbTorchAI
       #
       #   torch::autograd::CppFunctionSingleTensorPreHook::CppFunctionSingleTensorPreHook: void (std::function<at::TensorBase (const at::TensorBase &)>, size_t)
       #
-      # native: hook is a Ruby Proc or block; LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp
+      # native: hook is a Ruby Proc or block; LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
     end
   end
 
@@ -575,14 +612,14 @@ module RbTorchAI
       #
       #   torch::autograd::CppFunctionSingleTensorPreHook::operator(): variable_list (const variable_list &)
       #
-      # native: hook is a Ruby Proc or block; LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp
+      # native: hook is a Ruby Proc or block; LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
 
       ##
       # :method: compiled_args
       #
       #   torch::autograd::CppFunctionSingleTensorPreHook::compiled_args: void (torch::dynamo::autograd::CompiledNodeArgs &) const
       #
-      # native: hook is a Ruby Proc or block; LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp
+      # native: hook is a Ruby Proc or block; LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
     end
   end
 
@@ -594,7 +631,7 @@ module RbTorchAI
       #
       #   torch::autograd::CppFunctionTensorPreHook::CppFunctionTensorPreHook: void (std::shared_ptr<hooks_list>, size_t)
       #
-      # native: hooks are Ruby Procs; LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp
+      # native: hooks are Ruby Procs; LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
     end
   end
 
@@ -606,7 +643,7 @@ module RbTorchAI
       #
       #   torch::autograd::CppFunctionTensorPreHook::operator(): variable_list (const variable_list &)
       #
-      # native: hooks are Ruby Procs; LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp
+      # native: hooks are Ruby Procs; LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
     end
   end
 
@@ -635,6 +672,13 @@ module RbTorchAI
       # native: CppNode<RubyFunction> created by Function.apply
 
       ##
+      # :method: release_resources
+      #
+      #   torch::autograd::CppNode::release_resources: void ()
+      #
+      # native: CppNode<RubyFunction> created by Function.apply
+
+      ##
       # :method: release_variables
       #
       #   torch::autograd::CppNode::release_variables: void ()
@@ -651,7 +695,7 @@ module RbTorchAI
       ##
       # :method: set_ctx_grad_fn
       #
-      #   torch::autograd::CppNode::set_ctx_grad_fn: void (const std::shared_ptr<Node> &)
+      #   torch::autograd::CppNode::set_ctx_grad_fn: void (c10::intrusive_ptr<Node>)
       #
       # native: CppNode<RubyFunction> created by Function.apply
     end
@@ -775,7 +819,7 @@ module RbTorchAI
       # :singleton-method: new
       #
       #   torch::autograd::Edge::Edge: void () noexcept
-      #   torch::autograd::Edge::Edge: void (std::shared_ptr<Node>, uint32_t) noexcept
+      #   torch::autograd::Edge::Edge: void (c10::intrusive_ptr<Node>, uint32_t) noexcept
       #
       # native: typed C++ call
     end
@@ -909,6 +953,13 @@ module RbTorchAI
       # native: typed C++ call
 
       ##
+      # :singleton-method: has_any_level
+      #
+      #   torch::autograd::ForwardADLevel::has_any_level: bool ()
+      #
+      # native: typed C++ call
+
+      ##
       # :singleton-method: new
       #
       #   torch::autograd::ForwardADLevel::ForwardADLevel: void (uint64_t)
@@ -951,7 +1002,7 @@ module RbTorchAI
       ##
       # :method: insert
       #
-      #   torch::autograd::ForwardADLevel::insert: void (const std::shared_ptr<ForwardGrad> &)
+      #   torch::autograd::ForwardADLevel::insert: void (std::shared_ptr<ForwardGrad>)
       #
       # native: typed C++ call
     end
@@ -1010,7 +1061,7 @@ module RbTorchAI
       ##
       # :method: set_value
       #
-      #   torch::autograd::ForwardGrad::set_value: void (const at::Tensor &, uint64_t)
+      #   torch::autograd::ForwardGrad::set_value: void (at::Tensor, uint64_t)
       #
       # native: typed C++ call
 
@@ -1126,7 +1177,7 @@ module RbTorchAI
       #
       #   torch::autograd::GraphTask::GraphTask: void (bool, bool, int, std::shared_ptr<ReadyQueue>, c10::SmallVector<Node *, 4>, bool)
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
     end
   end
 
@@ -1138,49 +1189,49 @@ module RbTorchAI
       #
       #   torch::autograd::GraphTask::can_checkpoint: bool () const
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
 
       ##
       # :method: completed
       #
       #   torch::autograd::GraphTask::completed: bool ()
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
 
       ##
       # :method: init_to_execute
       #
       #   torch::autograd::GraphTask::init_to_execute: void (Node &, const edge_list &, bool, uint64_t)
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
 
       ##
       # :method: mark_as_completed_and_run_post_processing
       #
       #   torch::autograd::GraphTask::mark_as_completed_and_run_post_processing: void ()
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
 
       ##
       # :method: set_exception
       #
-      #   torch::autograd::GraphTask::set_exception: void (std::exception_ptr, const std::shared_ptr<Node> &)
+      #   torch::autograd::GraphTask::set_exception: void (std::exception_ptr, const c10::intrusive_ptr<Node> &)
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
 
       ##
       # :method: set_exception_without_signal
       #
-      #   torch::autograd::GraphTask::set_exception_without_signal: void (const std::shared_ptr<Node> &)
+      #   torch::autograd::GraphTask::set_exception_without_signal: void (const c10::intrusive_ptr<Node> &)
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
 
       ##
       # :method: stash_current_streams
       #
       #   torch::autograd::GraphTask::stash_current_streams: void ()
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; current task kept in the binding's thread-local
     end
   end
 
@@ -1285,7 +1336,7 @@ module RbTorchAI
       #
       #   torch::autograd::GraphTaskGuard::GraphTaskGuard: void (std::shared_ptr<GraphTask>)
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; block form restores the previous task
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; block form restores the previous task
     end
   end
 
@@ -1297,14 +1348,14 @@ module RbTorchAI
       #
       #   torch::autograd::GraphTaskGuard::~GraphTaskGuard: void ()
       #
-      # native: destructor: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; block form restores the previous task
+      # native: destructor: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; block form restores the previous task
 
       ##
       # :method: restore_current_graph_task
       #
       #   torch::autograd::GraphTaskGuard::restore_current_graph_task: void ()
       #
-      # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp; block form restores the previous task
+      # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp; block form restores the previous task
     end
   end
 
@@ -1342,7 +1393,7 @@ module RbTorchAI
       ##
       # :method: add
       #
-      #   torch::autograd::InputBuffer::add: void (size_t, Variable &&, const std::optional<c10::Stream> &, const std::optional<c10::Stream> &)
+      #   torch::autograd::InputBuffer::add: void (size_t, Variable &&, const std::optional<c10::Stream> &, const std::optional<c10::Stream> &, Node *)
       #
       # native: variables reimplemented (not exported); add with optional streams
 
@@ -1350,6 +1401,20 @@ module RbTorchAI
       # :method: assign
       #
       #   torch::autograd::InputBuffer::operator=: InputBuffer &(InputBuffer &&)
+      #
+      # native: variables reimplemented (not exported); add with optional streams
+
+      ##
+      # :method: close
+      #
+      #   torch::autograd::InputBuffer::~InputBuffer: void ()
+      #
+      # native: destructor: variables reimplemented (not exported); add with optional streams
+
+      ##
+      # :method: get_for_direct_accumulation
+      #
+      #   torch::autograd::InputBuffer::get_for_direct_accumulation: Variable (size_t, const std::optional<c10::Stream> &, const std::optional<c10::Stream> &)
       #
       # native: variables reimplemented (not exported); add with optional streams
     end
@@ -1363,7 +1428,7 @@ module RbTorchAI
       #
       #   torch::autograd::InputMetadata::InputMetadata: void ()
       #   torch::autograd::InputMetadata::InputMetadata: void (const at::Tensor &)
-      #   torch::autograd::InputMetadata::InputMetadata: void (const at::TensorOptions &, MetadataShape, bool, bool)
+      #   torch::autograd::InputMetadata::InputMetadata: void (const at::TensorOptions &, MetadataShape, bool, bool, std::optional<at::ScalarType>)
       #
       # native: reduce_grad returns the reduced tensor; the Ruby argument is not rebound
     end
@@ -1383,6 +1448,13 @@ module RbTorchAI
       # :method: dtype
       #
       #   torch::autograd::InputMetadata::dtype: caffe2::TypeMeta () const
+      #
+      # native: reduce_grad returns the reduced tensor; the Ruby argument is not rebound
+
+      ##
+      # :method: grad_dtype
+      #
+      #   torch::autograd::InputMetadata::grad_dtype: std::optional<at::ScalarType> () const
       #
       # native: reduce_grad returns the reduced tensor; the Ruby argument is not rebound
 
@@ -1464,6 +1536,13 @@ module RbTorchAI
       # native: reduce_grad returns the reduced tensor; the Ruby argument is not rebound
 
       ##
+      # :method: set_grad_dtype
+      #
+      #   torch::autograd::InputMetadata::set_grad_dtype: void (const std::optional<at::ScalarType> &)
+      #
+      # native: reduce_grad returns the reduced tensor; the Ruby argument is not rebound
+
+      ##
       # :method: shape_as_dim_vector
       #
       #   torch::autograd::InputMetadata::shape_as_dim_vector: c10::SymIntArrayRef () const
@@ -1513,7 +1592,7 @@ module RbTorchAI
       # :method: add_input_metadata
       #
       #   torch::autograd::Node::add_input_metadata: uint32_t (const at::Tensor &) noexcept
-      #   torch::autograd::Node::add_input_metadata: uint32_t (const at::TensorOptions &, c10::SymIntArrayRef, bool, bool) noexcept
+      #   torch::autograd::Node::add_input_metadata: uint32_t (const at::TensorOptions &, c10::SymIntArrayRef, bool, bool, std::optional<at::ScalarType>) noexcept
       #   torch::autograd::Node::add_input_metadata: uint32_t (undefined_input) noexcept
       #
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
@@ -1596,6 +1675,13 @@ module RbTorchAI
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 
       ##
+      # :method: decref_pyobject
+      #
+      #   torch::autograd::Node::decref_pyobject: void () const noexcept
+      #
+      # native: slot address or PyObject counters; the counters need a Python interpreter
+
+      ##
       # :method: del_post_hook
       #
       #   torch::autograd::Node::del_post_hook: bool (const uintptr_t &)
@@ -1610,11 +1696,25 @@ module RbTorchAI
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 
       ##
-      # :method: getptr
+      # :method: forward_op_name
       #
-      #   torch::autograd::Node::getptr: std::shared_ptr<Node> ()
+      #   torch::autograd::Node::forward_op_name: std::string () const
       #
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
+
+      ##
+      # :method: getptr
+      #
+      #   torch::autograd::Node::getptr: c10::intrusive_ptr<Node> ()
+      #
+      # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
+
+      ##
+      # :method: incref_pyobject
+      #
+      #   torch::autograd::Node::incref_pyobject: void () const noexcept
+      #
+      # native: slot address or PyObject counters; the counters need a Python interpreter
 
       ##
       # :method: input_metadata
@@ -1674,6 +1774,13 @@ module RbTorchAI
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 
       ##
+      # :method: node_creation_hooks_fired
+      #
+      #   torch::autograd::Node::node_creation_hooks_fired: bool () const noexcept
+      #
+      # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
+
+      ##
       # :method: num_inputs
       #
       #   torch::autograd::Node::num_inputs: uint32_t () const noexcept
@@ -1718,6 +1825,21 @@ module RbTorchAI
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 
       ##
+      # :method: pyobj_slot
+      #
+      #   torch::autograd::Node::pyobj_slot: c10::impl::PyObjectSlot *() noexcept
+      #   torch::autograd::Node::pyobj_slot: const c10::impl::PyObjectSlot *() const noexcept
+      #
+      # native: slot address or PyObject counters; the counters need a Python interpreter
+
+      ##
+      # :method: release_resources
+      #
+      #   torch::autograd::Node::release_resources: void ()
+      #
+      # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
+
+      ##
       # :method: release_variables
       #
       #   torch::autograd::Node::release_variables: void ()
@@ -1749,6 +1871,13 @@ module RbTorchAI
       # :method: set_next_edges
       #
       #   torch::autograd::Node::set_next_edges: void (edge_list &&)
+      #
+      # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
+
+      ##
+      # :method: set_node_creation_hooks_fired
+      #
+      #   torch::autograd::Node::set_node_creation_hooks_fired: void () noexcept
       #
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 
@@ -1811,6 +1940,13 @@ module RbTorchAI
       # native: shared_ptr; one Ruby object per node; Ruby subclasses define apply
 
       ##
+      # :method: try_incref_pyobject
+      #
+      #   torch::autograd::Node::try_incref_pyobject: bool () const noexcept
+      #
+      # native: slot address or PyObject counters; the counters need a Python interpreter
+
+      ##
       # :method: update_topological_nr
       #
       #   torch::autograd::Node::update_topological_nr: void (const Edge &)
@@ -1832,7 +1968,7 @@ module RbTorchAI
       ##
       # :singleton-method: new
       #
-      #   torch::autograd::NodeGuard::NodeGuard: void (std::shared_ptr<Node>)
+      #   torch::autograd::NodeGuard::NodeGuard: void (c10::intrusive_ptr<Node>)
       #
       # native: LibTorch symbol not exported: own thread-local current node, read first by get_current_node
     end
@@ -1959,7 +2095,8 @@ module RbTorchAI
       ##
       # :singleton-method: prepare_profiler
       #
-      #   torch::autograd::profiler::prepareProfiler: void (const torch::profiler::impl::ProfilerConfig &, const std::set<torch::profiler::impl::ActivityType> &)
+      #   torch::autograd::profiler::prepareProfiler: void (const torch::profiler::impl::ProfilerConfig &, const std::set<torch::profiler::impl::ActivityType> &, const ActivityFilter &)
+      #   torch::autograd::profiler::prepareProfiler: void (const torch::profiler::impl::ProfilerConfig &, const std::set<torch::profiler::impl::ActivityType> &, const ActivityFilter &, const ProfilerExtensionMap &)
       #
       # native: typed C++ call
 
@@ -2110,6 +2247,13 @@ module RbTorchAI
         # native: event copied from ProfilerResult
 
         ##
+        # :method: external_id
+        #
+        #   torch::autograd::profiler::KinetoEvent::externalId: int64_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
         # :method: extra_meta
         #
         #   torch::autograd::profiler::KinetoEvent::extraMeta: extra_meta_t () const
@@ -2120,6 +2264,27 @@ module RbTorchAI
         # :method: flops
         #
         #   torch::autograd::profiler::KinetoEvent::flops: uint64_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: flow_id
+        #
+        #   torch::autograd::profiler::KinetoEvent::flowId: uint32_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: flow_start
+        #
+        #   torch::autograd::profiler::KinetoEvent::flowStart: bool () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: flow_type
+        #
+        #   torch::autograd::profiler::KinetoEvent::flowType: uint32_t () const
         #
         # native: event copied from ProfilerResult
 
@@ -2187,6 +2352,13 @@ module RbTorchAI
         # native: event copied from ProfilerResult
 
         ##
+        # :method: is_hidden_event
+        #
+        #   torch::autograd::profiler::KinetoEvent::isHiddenEvent: bool () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
         # :method: is_python_function
         #
         #   torch::autograd::profiler::KinetoEvent::isPythonFunction: bool () const
@@ -2204,6 +2376,13 @@ module RbTorchAI
         # :method: linked_correlation_id
         #
         #   torch::autograd::profiler::KinetoEvent::linkedCorrelationId: uint64_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: metadata_json
+        #
+        #   torch::autograd::profiler::KinetoEvent::metadataJson: std::string () const
         #
         # native: event copied from ProfilerResult
 
@@ -2239,6 +2418,27 @@ module RbTorchAI
         # :method: privateuse1_elapsed_us
         #
         #   torch::autograd::profiler::KinetoEvent::privateuse1ElapsedUs: int64_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: python_id
+        #
+        #   torch::autograd::profiler::KinetoEvent::pythonId: int64_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: python_module_id
+        #
+        #   torch::autograd::profiler::KinetoEvent::pythonModuleId: int64_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: python_parent_id
+        #
+        #   torch::autograd::profiler::KinetoEvent::pythonParentId: int64_t () const
         #
         # native: event copied from ProfilerResult
 
@@ -2281,6 +2481,27 @@ module RbTorchAI
         # :method: start_thread_id
         #
         #   torch::autograd::profiler::KinetoEvent::startThreadId: uint64_t () const
+        #
+        # native: event copied from ProfilerResult
+
+        ##
+        # :method: structured_input_shapes
+        #
+        #   torch::autograd::profiler::KinetoEvent::structuredInputShapes: const c10::ArrayRef<torch::profiler::impl::shape> () const
+        #
+        # native: sizes of a tensor or an Array of sizes for a tensor list
+
+        ##
+        # :method: structured_input_strides
+        #
+        #   torch::autograd::profiler::KinetoEvent::structuredInputStrides: const c10::ArrayRef<torch::profiler::impl::shape> () const
+        #
+        # native: sizes of a tensor or an Array of sizes for a tensor list
+
+        ##
+        # :method: typed_metadata
+        #
+        #   torch::autograd::profiler::KinetoEvent::typedMetadata: const typed_metadata_t &() const
         #
         # native: event copied from ProfilerResult
       end
@@ -2779,6 +3000,13 @@ module RbTorchAI
       # native: destructor: typed C++ call
 
       ##
+      # :method: get_raw_data
+      #
+      #   torch::autograd::SavedVariable::get_raw_data: std::optional<at::Tensor> () const
+      #
+      # native: typed C++ call
+
+      ##
       # :method: has_hooks
       #
       #   torch::autograd::SavedVariable::has_hooks: bool () const
@@ -2800,6 +3028,13 @@ module RbTorchAI
       # native: typed C++ call
 
       ##
+      # :method: retrieve_unpack_hook
+      #
+      #   torch::autograd::SavedVariable::retrieve_unpack_hook: std::optional<c10::SafePyObject> () const
+      #
+      # native: address of the PyObject, nil without a Python hook
+
+      ##
       # :method: retrieve_unpack_hook_data
       #
       #   torch::autograd::SavedVariable::retrieve_unpack_hook_data: std::optional<std::pair<c10::SafePyObject, c10::SafePyObject>> () const
@@ -2809,9 +3044,21 @@ module RbTorchAI
       ##
       # :method: unpack
       #
-      #   torch::autograd::SavedVariable::unpack: Variable (std::shared_ptr<Node>) const
+      #   torch::autograd::SavedVariable::unpack: Variable (c10::intrusive_ptr<Node>) const
       #
       # native: typed C++ call
+    end
+  end
+
+  module Autograd
+    # Autograd 1.5 (metody modułu).
+    class SavedVariableHooks
+      ##
+      # :singleton-method: new
+      #
+      #   torch::autograd::SavedVariableHooks::SavedVariableHooks: void ()
+      #
+      # native: pack and unpack are Ruby Procs; engine runs without the GVL; Ruby callbacks take it back (gvl.hpp)
     end
   end
 
@@ -2838,6 +3085,13 @@ module RbTorchAI
       #   torch::autograd::SavedVariableHooks::~SavedVariableHooks: void ()
       #
       # native: destructor: pack and unpack are Ruby Procs; engine runs without the GVL; Ruby callbacks take it back (gvl.hpp)
+
+      ##
+      # :method: retrieve_unpack_hook
+      #
+      #   torch::autograd::SavedVariableHooks::retrieve_unpack_hook: std::optional<c10::SafePyObject> () const
+      #
+      # native: address of the PyObject, nil without a Python hook
 
       ##
       # :method: retrieve_unpack_hook_data
@@ -2937,14 +3191,14 @@ module RbTorchAI
         #
         #   torch::autograd::utils::DelayWarningHandler::~DelayWarningHandler: void () noexcept
         #
-        # native: destructor: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp
+        # native: destructor: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
 
         ##
         # :method: replay_warnings
         #
         #   torch::autograd::utils::DelayWarningHandler::replay_warnings: void ()
         #
-        # native: LibTorch symbol not exported: reimplemented from v2.8.0 sources in autograd_engine.hpp
+        # native: LibTorch symbol not exported: reimplemented from v2.15.0 sources in autograd_engine.hpp
       end
     end
   end
@@ -2995,9 +3249,16 @@ module RbTorchAI
       # native: called through at::impl::GetVariableHooks() (VariableHooks is not exported)
 
       ##
+      # :method: grad_dtype
+      #
+      #   torch::autograd::VariableHooks::grad_dtype: std::optional<c10::ScalarType> (const at::TensorBase &) const
+      #
+      # native: called through at::impl::GetVariableHooks() (VariableHooks is not exported)
+
+      ##
       # :method: grad_fn
       #
-      #   torch::autograd::VariableHooks::grad_fn: const std::shared_ptr<torch::autograd::Node> &(const at::TensorBase &) const
+      #   torch::autograd::VariableHooks::grad_fn: const c10::intrusive_ptr<torch::autograd::Node> &(const at::TensorBase &) const
       #
       # native: called through at::impl::GetVariableHooks() (VariableHooks is not exported)
 
@@ -3061,6 +3322,13 @@ module RbTorchAI
       # :method: set_data
       #
       #   torch::autograd::VariableHooks::set_data: void (const at::TensorBase &, const at::TensorBase &) const
+      #
+      # native: called through at::impl::GetVariableHooks() (VariableHooks is not exported)
+
+      ##
+      # :method: set_grad_dtype
+      #
+      #   torch::autograd::VariableHooks::set_grad_dtype: void (const at::TensorBase &, const std::optional<c10::ScalarType> &) const
       #
       # native: called through at::impl::GetVariableHooks() (VariableHooks is not exported)
 
@@ -3216,10 +3484,8 @@ module RbTorchAI
     ##
     # :method: register_hook
     #
-    #   at::Tensor::register_hook: hook_return_var_t<T> (T &&) const
-    #   at::Tensor::register_hook: hook_return_void_t<T> (T &&) const
-    #   at::TensorBase::register_hook: hook_return_var_t<T> (T &&) const
-    #   at::TensorBase::register_hook: hook_return_void_t<T> (T &&) const
+    #   at::Tensor::register_hook: unsigned int (T &&) const
+    #   at::TensorBase::register_hook: unsigned int (T &&) const
     #
     # native: hook is a Ruby block; template overloads by block result (nil keeps the gradient)
 

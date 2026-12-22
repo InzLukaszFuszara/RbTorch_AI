@@ -1,6 +1,6 @@
-// Stage 1.8: torch::jit declarations whose definitions LibTorch 2.8.0 does not export from
+// Stage 1.8: torch::jit declarations whose definitions LibTorch 2.15.0 does not export from
 // libtorch_cpu.so (hidden visibility) or never defines. Bodies are copied from the
-// v2.8.0 sources named next to each definition; declared-only members get the body
+// v2.15.0 sources named next to each definition; declared-only members get the body
 // that the header describes. See audit/jit-implemented.tsv (scope column).
 #include <ATen/core/jit_type.h>
 // ArgumentStash keeps its thread-local maps private; the extension defines its own copy of
@@ -122,9 +122,7 @@ void restoreAccurateTypeTags(const IValue& root, const TypePtr& type_tag) {
         to_process.pop_back();
         if (w.value.isPtrType()) {
             const void* key = w.value.internalToPointer();
-            auto it = scanned.find(key);
-            if (it != scanned.end()) continue;
-            scanned.emplace_hint(it, key);
+            if (!scanned.insert(key).second) continue;
         }
         auto kind = w.type->kind();
         if (auto dyn = w.type->castRaw<c10::DynamicType>()) kind = dyn->dynamicKind();

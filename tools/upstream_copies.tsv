@@ -21,12 +21,10 @@ ext/rbtorch_ai/nn_extras.cpp	torch/csrc/api/include/torch/nn/parallel/data_paral
 ext/rbtorch_ai/nn_extras.cpp	torch/csrc/api/src/nn/modules/_functions.cpp	CrossMapLRN2d
 ext/rbtorch_ai/training.cpp	torch/csrc/api/src/optim/serialize.cpp	optim::serialize int64
 ext/rbtorch_ai/rest.hpp	aten/src/ATen/core/Range.cpp	at::Range operator<<
-ext/rbtorch_ai/simple.cpp	aten/src/ATen/core/NamedTensor.cpp	reimpl:: NamedTensorMeta
-ext/rbtorch_ai/simple.cpp	aten/src/ATen/NamedTensorUtils.cpp	reimpl:: named tensor helpers
 ext/rbtorch_ai/simple.cpp	aten/src/ATen/MemoryOverlap.cpp	reimpl:: memory overlap
 ext/rbtorch_ai/simple.cpp	aten/src/ATen/TensorIterator.cpp	reimpl:: TensorIterator helpers
 ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/engine.cpp	GraphTask, NodeGuard, GraphTaskGuard
 ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/cpp_hook.cpp	CppFunction hooks
-ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/input_buffer.cpp	InputBuffer
+ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/input_buffer.cpp	InputBuffer, maybe_override_stale_capture_stream
 ext/rbtorch_ai/autograd_engine.hpp	torch/csrc/autograd/utils/warnings.cpp	DelayWarningHandler
 ext/rbtorch_ai/autograd_meta.hpp	torch/csrc/autograd/variable.cpp	ChainedViewFunc

@@ -98,6 +98,49 @@ std::vector<std::shared_ptr<tj::Operator>> literal_ops(const std::vector<std::st
     return result;
 }
 RubyValue ruby_value(VALUE v) { return RubyValue{std::make_shared<gvl::Held>(v)}; }
+// pop<Types...>(stack): the types as Symbols, first to last. Every element is checked before the
+// first one leaves the stack.
+struct PopType {
+    const char* name;
+    bool (*holds)(const c10::IValue&);
+    c10::IValue (*pop)(Stack&);
+};
+template <class T>
+c10::IValue pop_one(Stack& s) { return std::get<0>(tj::pop<T>(s)); }
+VALUE pop_types(Stack& s, VALUE names) {
+    using V = c10::IValue;
+    static const PopType types[] = {
+        {"tensor", [](const V& v) { return v.isTensor(); }, pop_one<at::Tensor>},
+        {"int", [](const V& v) { return v.isInt(); }, pop_one<int64_t>},
+        {"float", [](const V& v) { return v.isDouble(); }, pop_one<double>},
+        {"complex", [](const V& v) { return v.isComplexDouble(); }, pop_one<c10::complex<double>>},
+        {"bool", [](const V& v) { return v.isBool(); }, pop_one<bool>},
+        {"string", [](const V& v) { return v.isString(); }, pop_one<std::string>},
+        {"scalar", [](const V& v) { return v.isScalar(); }, pop_one<at::Scalar>},
+        {"device", [](const V& v) { return v.isDevice(); }, pop_one<c10::Device>},
+        {"int_list", [](const V& v) { return v.isIntList(); }, pop_one<std::vector<int64_t>>},
+        {"float_list", [](const V& v) { return v.isDoubleList(); }, pop_one<std::vector<double>>},
+        {"tensor_list", [](const V& v) { return v.isTensorList(); }, pop_one<std::vector<at::Tensor>>},
+        {"ivalue", [](const V&) { return true; }, pop_one<V>}};
+    auto count = static_cast<size_t>(RARRAY_LEN(names));
+    TORCH_CHECK(count > 0, "Expected at least one type");
+    TORCH_CHECK(count <= s.size(), "Stack has fewer elements");
+    std::vector<const PopType*> found;
+    for (size_t i = 0; i < count; ++i) {
+        VALUE item = rb_ary_entry(names, static_cast<long>(i));
+        auto name = SYMBOL_P(item) ? std::string(rb_id2name(SYM2ID(item))) : str(item);
+        const PopType* type = nullptr;
+        for (const auto& candidate : types)
+            if (name == candidate.name) type = &candidate;
+        TORCH_CHECK(type, "Unknown stack type ", name);
+        const auto& value = tj::peek(s, i, count);
+        TORCH_CHECK(type->holds(value), "Expected ", name, " at position ", i, " but got ", value.tagKind());
+        found.push_back(type);
+    }
+    Stack values(count);
+    for (size_t i = count; i-- > 0;) values[i] = found[i]->pop(s);
+    return ivalues_value(values);
+}
 VALUE stack_entries(const std::vector<tj::StackEntry>& entries) {
     return list(entries, [](const tj::StackEntry& e) { return rb_ary_new_from_args(2, rstr(e.filename), wrap_range(e.range)); });
 }
@@ -212,6 +255,7 @@ void define_stack(VALUE jit) {
             TORCH_CHECK(!s.empty(), "Empty stack");
             return wrap_ivalue(tj::pop(s));
         }
+        if (RB_TYPE_P(argv[1], T_ARRAY)) return pop_types(s, argv[1]);
         auto n = size_arg(argv[1]);
         TORCH_CHECK(n <= s.size(), "Stack has fewer elements");
         return ivalues_value(tj::pop(s, n));
@@ -497,6 +541,9 @@ void define_code(VALUE jit) {
         std::optional<size_t> depth;
         if (argc > 1 && !NIL_P(argv[1])) depth = size_arg(argv[1]);
         return with_callbacks([&] { return wrap_plan(EXEC(self).getPlanFor(stack(argv[0]), depth)); });
+    });
+    JDEF(e, "get_input_independent_plan", 0, 0, {
+        return with_callbacks([&] { return wrap_plan(EXEC(self).getInputIndependentPlan()); });
     });
     JDEF(e, "get_debug_state", 0, 0, return wrap_graph_executor_state(EXEC(self).getDebugState()););
     JDEF(e, "debug_flush_compilation_cache", 0, 0, EXEC(self).debugFlushCompilationCache(); return Qnil;);

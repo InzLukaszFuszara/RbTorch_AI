@@ -15,6 +15,8 @@
 #include <torch/csrc/autograd/function.h>
 #include <torch/csrc/autograd/function_hook.h>
 #include <torch/csrc/autograd/functions/utils.h>
+#include <torch/csrc/autograd/graph_task.h>
+#include <torch/csrc/autograd/input_buffer.h>
 #include <torch/csrc/autograd/input_metadata.h>
 #include <torch/csrc/autograd/saved_variable.h>
 #include <torch/csrc/autograd/saved_variable_hooks.h>
@@ -147,6 +149,22 @@ struct Failing : public Function<Failing> {
     static Tensor forward(AutogradContext*, Tensor x) { return x * 1; }
     static variable_list backward(AutogradContext*, variable_list) {
         TORCH_CHECK(false, "backward failed");
+    }
+};
+std::string dtype_name(std::optional<at::ScalarType> type) {
+    if (!type) return nil();
+    TORCH_CHECK(*type == at::kDouble || *type == at::kFloat);
+    return sym(*type == at::kDouble ? "float64" : "float32");
+}
+// Adds its gradient to the buffer of the input in place and returns no gradient.
+std::string direct_seen;
+struct DirectAdd : public Function<DirectAdd> {
+    static variable_list forward(AutogradContext*, Tensor x) { return {x * 5}; }
+    static variable_list backward(AutogradContext*, variable_list grads) {
+        auto buffer = get_current_input_grad_buffers(get_current_node().get())[0];
+        direct_seen = values(buffer);
+        buffer.add_(grads[0] * 5);
+        return {Tensor()};
     }
 };
 
@@ -591,6 +609,85 @@ int main() {
         auto t = y.tensor_data();
         return list({show(d.requires_grad()), show(d.is_leaf()), show(t.requires_grad()),
                      show(y.is_view()), show(y._version())});
+    });
+
+    add("grad_dtype", [] {
+        auto x = leaf({1, 2});
+        auto meta = impl::get_autograd_meta(x);
+        auto& hooks = *at::impl::GetVariableHooks();
+        std::vector<std::string> seen{dtype_name(meta->grad_dtype(x)), dtype_name(hooks.grad_dtype(x))};
+        meta->set_grad_dtype(at::kFloat, x);
+        backward({(x * x).sum()});
+        seen.push_back(dtype_name(hooks.grad_dtype(x)));
+        seen.push_back(dtype_name(x.grad().scalar_type()));
+        auto y = leaf({1});
+        hooks.set_grad_dtype(y, std::nullopt);
+        seen.push_back(dtype_name(hooks.grad_dtype(y)));
+        seen.push_back(guarded([&] { hooks.set_grad_dtype(x * 2, at::kFloat); return nil(); }));
+        return list(seen);
+    });
+    add("input_metadata_grad_dtype", [] {
+        InputMetadata meta(at::ones({2}, at::kDouble));
+        auto before = dtype_name(meta.grad_dtype());
+        meta.set_grad_dtype(at::kFloat);
+        auto single = dtype_name(meta.grad_dtype());
+        meta.set_grad_dtype(std::nullopt);
+        return list({before, single, dtype_name(meta.grad_dtype())});
+    });
+    add("node_creation", [] {
+        auto y = leaf({1, 2}) * 3;
+        auto node = y.grad_fn();
+        return list({show(node->forward_op_name()), show(node->name()), show(node->node_creation_hooks_fired())});
+    });
+    add("node_release_resources", [] {
+        auto y = (leaf({1, 2}) * 3).sum();
+        auto node = y.grad_fn();
+        auto before = node->next_edge(0).is_valid();
+        struct Same : public FunctionPreHook {
+            variable_list operator()(const variable_list& grads) override { return grads; }
+        };
+        node->add_pre_hook(std::make_unique<Same>());
+        node->release_resources();
+        return list({show(before), show(node->next_edge(0).is_valid()), show(node->pre_hooks().size())});
+    });
+    add("input_buffer_direct", [] {
+        InputBuffer buffer(2);
+        auto first = at::tensor({1.0, 2.0}, at::kDouble);
+        buffer.add(0, Tensor(first), std::nullopt, std::nullopt, nullptr);
+        auto shared = buffer.get_for_direct_accumulation(0, std::nullopt, std::nullopt);
+        {
+            at::NoGradGuard guard;
+            buffer.add(0, at::tensor({10.0, 20.0}, at::kDouble), std::nullopt, std::nullopt, nullptr);
+        }
+        auto direct = buffer.get_for_direct_accumulation(0, std::nullopt, std::nullopt);
+        direct.add_(1);
+        return list({values(shared), values(buffer[0]),
+                     values(buffer.get_for_direct_accumulation(1, std::nullopt, std::nullopt)), values(first)});
+    });
+    add("input_grad_buffers", [] {
+        auto x = leaf({1, 2});
+        auto direct = DirectAdd::apply(x)[0];
+        backward({(direct + x * 2).sum()});
+        return list({direct_seen, values(x.grad())});
+    });
+    add("input_grad_buffers_error", [] {
+        auto y = leaf({1}) * 2;
+        return guarded([&] { get_current_input_grad_buffers(y.grad_fn().get()); return nil(); });
+    });
+    add("forward_level", [] {
+        auto before = ForwardADLevel::has_any_level();
+        auto level = forward_ad::enter_dual_level();
+        auto inside = ForwardADLevel::has_any_level();
+        forward_ad::exit_dual_level(level);
+        return list({show(before), show(inside), show(ForwardADLevel::has_any_level())});
+    });
+    add("saved_raw_data", [] {
+        auto x = at::tensor({1.0, 2.0}, at::kDouble);
+        SavedVariable saved(x, false);
+        auto raw = values(*saved.get_raw_data());
+        saved.register_hooks(std::make_unique<Pack>());
+        return list({raw, saved.get_raw_data() ? values(*saved.get_raw_data()) : nil(),
+                     saved.retrieve_unpack_hook() ? std::string("true") : nil()});
     });
 
     for (auto& [name, f] : cases) std::cout << name << "\t" << guarded(f) << "\n";

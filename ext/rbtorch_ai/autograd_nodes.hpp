@@ -726,14 +726,33 @@ VALUE node_simple(VALUE self) {
         if (id == rb_intern("topological_nr")) return ULL2NUM(node.topological_nr());
         if (id == rb_intern("thread_id")) return ULL2NUM(node.thread_id());
         if (id == rb_intern("name")) return ruby_string(node.name());
+        if (id == rb_intern("forward_op_name")) return ruby_string(node.forward_op_name());
+        if (id == rb_intern("node_creation_hooks_fired")) return flag(node.node_creation_hooks_fired());
         if (id == rb_intern("device")) return wrap_device(node.device());
         if (id == rb_intern("next_edges")) return edges_value(node.next_edges());
         if (id == rb_intern("clear_input_metadata")) node.clear_input_metadata();
         else if (id == rb_intern("release_variables")) node.release_variables();
         else if (id == rb_intern("will_release_variables")) node.will_release_variables();
+        else if (id == rb_intern("release_resources")) node.release_resources();
+        else if (id == rb_intern("set_node_creation_hooks_fired")) node.set_node_creation_hooks_fired();
         else if (id == rb_intern("is_traceable")) return flag(node.is_traceable());
         else if (id == rb_intern("passes_state_transparently")) return flag(node.passes_state_transparently());
         else if (id == rb_intern("is_aot_backward")) return flag(node.is_aot_backward());
+        return Qnil;
+    });
+}
+// The PyObject slot of a node: its address and the reference counters of the attached object.
+// The counters are noexcept, so a missing interpreter or object is reported before the call.
+VALUE node_pyobject(VALUE self) {
+    ID id = rb_frame_this_func();
+    return run([&]() -> VALUE {
+        auto& node = node_of(self);
+        if (id == rb_intern("pyobj_slot")) return ULL2NUM(reinterpret_cast<uintptr_t>(node.pyobj_slot()));
+        c10::impl::getGlobalPyInterpreter();
+        if (id == rb_intern("try_incref_pyobject")) return flag(node.try_incref_pyobject());
+        TORCH_CHECK(node.pyobj_slot()->load_pyobj(), "No Python object is attached");
+        if (id == rb_intern("incref_pyobject")) node.incref_pyobject();
+        else node.decref_pyobject();
         return Qnil;
     });
 }
@@ -1052,6 +1071,14 @@ VALUE wrap_outputs_private(int argc, VALUE* argv, VALUE) {
         return optional_vars_value(result);
     });
 }
+VALUE fire_node_creation_hooks_fn(VALUE, VALUE node) {
+    return engine_run([&] {
+        auto target = node_ptr(node);
+        TORCH_CHECK(target, "Expected a Node");
+        gvl::engine([&] { ag::fire_node_creation_hooks(target); });
+        return Qnil;
+    });
+}
 // functions/utils.h.
 VALUE wrap_outputs_fn(VALUE, VALUE inputs, VALUE outputs) {
     VALUE proc = rb_block_proc();
@@ -1276,6 +1303,10 @@ struct RubySavedHooks : ag::SavedVariableHooks {
         return gvl::callback([&] { return at::Tensor(In<at::Tensor>(call_proc(unpack.get(), {})).get()); });
     }
 };
+// A Python unpack hook as the address of its PyObject; nil for hooks written in Ruby or C++.
+VALUE python_address(const std::optional<c10::SafePyObject>& object) {
+    return object ? ULL2NUM(reinterpret_cast<uintptr_t>(object->ptr(&object->pyinterpreter()))) : Qnil;
+}
 VALUE saved_hooks_new(VALUE klass, VALUE pack, VALUE unpack) {
     return run([&] {
         TORCH_CHECK(rb_obj_is_proc(pack) && rb_obj_is_proc(unpack), "Expected pack and unpack Procs");
@@ -1294,6 +1325,7 @@ VALUE saved_hooks_call(int argc, VALUE* argv, VALUE self) {
         }
         rb_check_arity(argc, 0, 0);
         if (id == rb_intern("call_unpack_hook")) return wrap_tensor(gvl::engine([&] { return hooks.call_unpack_hook(); }));
+        if (id == rb_intern("retrieve_unpack_hook")) return python_address(hooks.retrieve_unpack_hook());
         auto data = hooks.retrieve_unpack_hook_data();
         return data ? rb_ary_new_from_args(2, Qnil, Qnil) : Qnil;
     });
@@ -1326,8 +1358,11 @@ void register_autograd_nodes(VALUE mod) {
     rb_global_variable(&traceable_class);
     for (auto name : {"num_inputs", "num_outputs", "sequence_nr", "topological_nr", "thread_id", "name", "device",
                       "next_edges", "clear_input_metadata", "release_variables", "will_release_variables",
-                      "is_traceable", "passes_state_transparently", "is_aot_backward"})
+                      "is_traceable", "passes_state_transparently", "is_aot_backward", "forward_op_name",
+                      "node_creation_hooks_fired", "set_node_creation_hooks_fired", "release_resources"})
         rb_define_method(node_class, name, RUBY_METHOD_FUNC(node_simple), 0);
+    for (auto name : {"pyobj_slot", "incref_pyobject", "decref_pyobject", "try_incref_pyobject"})
+        rb_define_method(node_class, name, RUBY_METHOD_FUNC(node_pyobject), 0);
     for (auto name : {"set_sequence_nr", "update_topological_nr", "add_next_edge", "set_next_edges"})
         rb_define_method(node_class, name, RUBY_METHOD_FUNC(node_one), 1);
     AG_DEF(node_class, "call", node_call, 1);
@@ -1389,7 +1424,7 @@ void register_autograd_nodes(VALUE mod) {
     AG_DEF(acc_hook_class, "apply_with_saved", acc_hook_apply_with_saved, 2);
     saved_hooks_class = define_class<ag::SavedVariableHooks>(ag_module, "SavedVariableHooks");
     AG_SDEF(saved_hooks_class, "new", saved_hooks_new, 2);
-    for (auto name : {"call_pack_hook", "call_unpack_hook", "retrieve_unpack_hook_data"})
+    for (auto name : {"call_pack_hook", "call_unpack_hook", "retrieve_unpack_hook_data", "retrieve_unpack_hook"})
         rb_define_method(saved_hooks_class, name, RUBY_METHOD_FUNC(saved_hooks_call), -1);
 
     // Compiled autograd objects.
@@ -1423,6 +1458,7 @@ void register_autograd_nodes(VALUE mod) {
     AG_SDEF(ag_module, "to_output_type", to_output_type_fn, 2);
     AG_SDEF(ag_module, "to_optional", to_optional_fn, 1);
     AG_SDEF(ag_module, "_wrap_outputs", wrap_outputs_private, -1);
+    AG_SDEF(ag_module, "fire_node_creation_hooks", fire_node_creation_hooks_fn, 1);
     AG_SDEF(ag_module, "wrap_outputs", wrap_outputs_fn, 2);
     AG_SDEF(ag_module, "check_input_variables", check_input_variables_fn, -1);
     AG_SDEF(ag_module, "compute_requires_grad", compute_requires_grad_fn, -1);

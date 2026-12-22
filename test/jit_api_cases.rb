@@ -160,6 +160,46 @@ module JitApiCases
       mod = build
       mod.eval
       unmangled(J.freeze(mod).get_method('forward').graph.to_s)
+    },
+    'num_nodes' => -> { J.compile(FUNCTIONS).get_function('mul_add').graph.num_nodes },
+    'input_independent_plan' => lambda {
+      executor = J::GraphExecutor.new(J.compile(FUNCTIONS).get_function('mul_add').graph, 'mul_add')
+      plan = executor.get_input_independent_plan
+      stack = J::Stack.new([6, 2])
+      J::InterpreterState.new(plan.code).run(stack)
+      [plan.graph.to_s, stack[0], plan.graph == executor.get_input_independent_plan.graph]
+    },
+    'pop_types' => lambda {
+      stack = J::Stack.new([true, 2, 1.5, 'x'])
+      J.pop(stack, %i[int float string]) + J.pop(stack, [:bool]) + [stack.size]
+    },
+    'error_calls' => lambda {
+      source = J::Source.new("a = b\n")
+      first = J::SourceRange.new(source, 0, 1)
+      calls = J::ErrorReport::Calls.new
+      before = calls.empty
+      calls.push_back('f', first)
+      calls.push_back('g', first)
+      calls.update_pending_range(J::SourceRange.new(source, 4, 5))
+      seen = calls.get_stack.map { |name, range| [name, range.start, range.end] }
+      calls.pop_back
+      [before, seen, calls.get_stack.size, calls.empty]
+    },
+    'torch_check' => lambda {
+      function = J.compile(FUNCTIONS).get_function('mul_add')
+      graph = function.graph
+      range = J::SourceRange.new(J::Source.new('check'), 0, 5)
+      check = J::TorchCheckValue.new
+      check.call(range, function, [graph.insert_constant(true), graph.insert_constant('bad')], [])
+      [check.kind, graph.to_s, guarded { check.call(range, function, [], []) && nil }]
+    },
+    'object_loader_version' => lambda {
+      unit = J::CompilationUnit.new
+      type = T::C10::ClassType.create('__torch__.Pair', unit)
+      %w[a b].each { |name| type.add_attribute(name, T::C10::IntType.get) }
+      unit.register_type(type)
+      object = J.obj_loader_func_with_version(unit, type, { 'b' => 5, 'a' => 4 }, 3)
+      [object.attr('a'), object.attr('b')]
     }
   }.freeze
 end

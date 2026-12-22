@@ -4,7 +4,7 @@ require 'minitest/autorun'
 require 'rbtorch_ai'
 require_relative 'autograd_api_cases'
 
-# Etap 1.5: autograd. Manifest 431 identyfikatorów i porównanie z LibTorch
+# Etap 1.5: autograd. Manifest 467 identyfikatorów i porównanie z LibTorch
 # (tools/autograd_reference.cpp → audit/autograd-reference.tsv). Zachowanie silnika
 # sprawdza test/autograd_engine_test.rb.
 class AutogradApiTest < Minitest::Test
@@ -16,9 +16,8 @@ class AutogradApiTest < Minitest::Test
     rows = table('autograd-implemented.tsv')
     open = table('autograd-open.tsv')
     assert_equal stage_ids, (rows + open).map(&:first).sort
-    assert_equal({ 'native' => 423, 'adapter' => 3 }, rows.map { |row| row[5] }.tally)
-    # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 czekają na etap 2.5.
-    assert_equal 41, open.size
+    assert_equal({ 'native' => 464, 'adapter' => 3 }, rows.map { |row| row[5] }.tally)
+    assert_empty open
   end
 
   def test_every_path_is_visible

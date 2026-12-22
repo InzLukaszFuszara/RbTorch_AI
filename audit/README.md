@@ -780,8 +780,8 @@ Pełny przebieg trwa około 25 minut na 4 rdzeniach. `ONLY=12,40` powtarza wybra
 ## Wersja 1.5.0
 
 [autograd-implemented.tsv](autograd-implemented.tsv) z tools/autograd_api.py przypisuje ścieżkę Ruby
-wszystkim 431 ID etapu 1.5 ze [scope.tsv](scope.tsv) (414 we wszystkich profilach i 17 tylko CUDA):
-428 wiązań natywnych z ext/rbtorch_ai/autograd_*.hpp i 3 adaptery (`Autograd.backward`, `Autograd.grad`,
+wszystkim 467 ID etapu 1.5 ze [scope.tsv](scope.tsv) (stan 2.5.0, LibTorch 2.15.0):
+464 wiązania natywnych z ext/rbtorch_ai/autograd_*.hpp i 3 adaptery (`Autograd.backward`, `Autograd.grad`,
 `Tensor#backward`). Kolumna scope opisuje ograniczenia, a [autograd-open.tsv](autograd-open.tsv) jest puste.
 RDoc ścieżek jest w lib/rbtorch_ai/autograd_api.rb.
 
@@ -790,7 +790,7 @@ RDoc ścieżek jest w lib/rbtorch_ai/autograd_api.rb.
   Obiekty Ruby trzymane przez C++ są w jednym Hash (korzeń GC); destruktory tylko kolejkują klucz.
 - Symbole bez eksportu (GraphTask, GraphTaskGuard, NodeGuard, ChainedViewFunc, CppFunctionTensorPreHook,
   CppFunctionSingleTensorPreHook, DelayWarningHandler, InputBuffer::variables, TypeAndSize::zeros) są
-  odtworzone w autograd_engine.hpp i autograd_meta.hpp według źródeł v2.8.0. VariableHooks wywołuje się
+  odtworzone w autograd_engine.hpp i autograd_meta.hpp według źródeł v2.15.0. VariableHooks wywołuje się
   przez at::impl::GetVariableHooks().
 - Profiler Kineto potrzebuje include/kineto (extconf.rb i windows.rb dodają katalog, jeśli istnieje).
 - [autograd-reference.tsv](autograd-reference.tsv) to wynik tools/autograd_reference.cpp; test/autograd_api_test.rb
@@ -879,8 +879,8 @@ ruby -Ilib -Iext test/ext_api_test.rb
 
 ## Wersja 1.8.0
 
-[jit-implemented.tsv](jit-implemented.tsv) z tools/jit_api.py przypisuje ścieżkę Ruby wszystkim 1480 ID etapu 1.8
-ze [scope.tsv](scope.tsv): 1434 wiązania natywne (ext/rbtorch_ai/jit_api.cpp, jit_ir.cpp, jit_runtime.cpp,
+[jit-implemented.tsv](jit-implemented.tsv) z tools/jit_api.py przypisuje ścieżkę Ruby wszystkim 1492 ID etapu 1.8
+ze [scope.tsv](scope.tsv) (stan 2.5.0, LibTorch 2.15.0): 1446 wiązań natywnych (ext/rbtorch_ai/jit_api.cpp, jit_ir.cpp, jit_runtime.cpp,
 jit_frontend.cpp, jit_tracer.cpp) i 46 adapterów. [jit-open.tsv](jit-open.tsv) jest puste, a RDoc ścieżek jest
 w lib/rbtorch_ai/jit_api.rb. tools/jit_methods.rb wypisuje metody załadowanych klas, więc manifest nazywa tylko
 istniejące ścieżki.
@@ -888,13 +888,13 @@ istniejące ścieżki.
 - Symbole bez eksportu w libtorch_cpu.so (m.in. restoreAccurateTypeTags, checkHasValidSetGetState, VectorReader,
   StringViewReader, ClassDef::create z właściwościami, ProfileOp, operator<< dla Code, toString(OpCode),
   ModuleInstanceInfo, InterpreterContinuation::operator()) są odtworzone w ext/rbtorch_ai/jit_extras.cpp według
-  źródeł v2.8.0; deklaracje bez definicji w LibTorch (Graph::createDifferentiableSubgraph, Pickler::pushEmptyDict,
+  źródeł v2.15.0; deklaracje bez definicji w LibTorch (Graph::createDifferentiableSubgraph, Pickler::pushEmptyDict,
   Object(QualifiedName, ...)) dostały treść opisaną w nagłówku. ArgumentStash ma własny stos wątku rozszerzenia,
   a InterpreterState#get_future przyszłość z run_async (InterpreterStateImpl nie jest eksportowany).
 - Graph#create_python_op i PythonOp#autograd_function wymagają obiektów CPython i istnieją tylko w budowie
   z --enable-python; pozostałe metody PythonOp wywołują metody wirtualne węzła.
-- [jit-reference.tsv](jit-reference.tsv) to wynik tools/jit_reference.cpp. test/jit_api_test.rb porównuje 28
-  przypadków z test/jit_api_cases.rb: forward z argumentami nazwanymi, metody, parametry, bufory, atrybuty, grafy,
+- [jit-reference.tsv](jit-reference.tsv) to wynik tools/jit_reference.cpp. test/jit_api_test.rb porównuje 34
+  przypadki z test/jit_api_cases.rb: forward z argumentami nazwanymi, metody, parametry, bufory, atrybuty, grafy,
   schematy, rekordy archiwum zapisanego przez Ruby i C++ (bez losowego serialization_id), archiwa wymiany
   w test/fixtures/jit (C++→Ruby i Ruby→C++ z plikami dodatkowymi), błędy wczytania i wywołania, kompilację,
   pickle, śledzenie, freeze i parser schematów.

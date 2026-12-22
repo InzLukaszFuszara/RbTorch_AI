@@ -1,5 +1,5 @@
-// Stage 1.5: GraphTask, InputBuffer, InputMetadata and the declarations of LibTorch 2.8.0 that
-// libtorch_cpu.so does not export. Their definitions below follow the 2.8.0 sources
+// Stage 1.5: GraphTask, InputBuffer, InputMetadata and the declarations of LibTorch 2.15.0 that
+// libtorch_cpu.so does not export. Their definitions below follow the 2.15.0 sources
 // (engine.cpp, cpp_hook.cpp, utils/warnings.cpp, input_buffer.cpp) line by line. The thread-local
 // current graph task and current node of engine.cpp and function.cpp are static there, so the
 // guards of this file keep their own thread-locals; Autograd.get_current_* reads them first.
@@ -11,7 +11,7 @@ std::shared_ptr<GraphTask>* rbtorch_current_task() {
 }
 namespace {
 void check_single_result(const at::TensorBase& value, const at::TensorBase& result, const std::string& hook_name) {
-    if (!value.defined()) throw std::runtime_error("can't replace a empty gradient with a non-empty value");
+    TORCH_CHECK(value.defined(), "can't replace an empty gradient with a non-empty value");
     torch::autograd::check_variable_result(value, result, hook_name);
 }
 std::atomic<uint64_t> rbtorch_graph_task_id{0};
@@ -31,7 +31,7 @@ variable_list CppFunctionTensorPreHook::operator()(const variable_list& values) 
         value = std::move(res);
     }
     variable_list results(values);
-    results[value_idx_] = value;
+    results[value_idx_] = std::move(value);
     return results;
 }
 
@@ -99,7 +99,7 @@ void GraphTask::mark_as_completed_and_run_post_processing() {
 }
 
 void GraphTask::exec_post_processing() {
-    if (!not_ready_.empty()) throw std::runtime_error("could not compute gradients for some functions");
+    TORCH_CHECK(not_ready_.empty(), "could not compute gradients for some functions");
     GraphTaskGuard guard(shared_from_this());
     std::unique_lock<std::mutex> cb_lock(final_callbacks_lock_);
     std::vector<c10::Stream> caller_current_streams_filtered;
@@ -107,6 +107,24 @@ void GraphTask::exec_post_processing() {
         for (const auto& leaf_stream : leaf_streams) {
             const auto& caller_current_stream = caller_current_streams_[leaf_stream.device_index()];
             if (caller_current_stream.has_value() && caller_current_stream != leaf_stream) {
+                if (caller_current_stream->is_capturing() != leaf_stream.is_capturing()) {
+                    if (at::globalContext().overrideStaleCaptureStream()) {
+                        TORCH_WARN_ONCE("Skipping the end-of-backward sync between a leaf stream and the caller's "
+                                        "current stream because exactly one of them is capturing a CUDA graph (see "
+                                        "torch.autograd.graph.set_override_stale_capture_stream).");
+                        continue;
+                    }
+                    TORCH_CHECK(false, "During CUDA graph capture, autograd tried to synchronize streams across the "
+                                "capture boundary (leaf stream ", leaf_stream.id(), " on device ",
+                                static_cast<int>(leaf_stream.device_index()),
+                                leaf_stream.is_capturing() ? " is capturing but the caller's stream is not"
+                                                           : " is not capturing but the caller's stream is",
+                                "), which would invalidate the capture. A common cause is an autograd leaf from warmup "
+                                "holding a stale stream. Either run warmup on the capture stream, delete references to "
+                                "the autograd graph (e.g. `del loss`) before capture, call backward() with the "
+                                "capturing stream current, or call "
+                                "torch.autograd.graph.set_override_stale_capture_stream(True).");
+                }
                 auto event = c10::Event{leaf_stream.device_type()};
                 event.record(leaf_stream);
                 caller_current_stream->wait(event);
@@ -202,6 +220,26 @@ void GraphTask::init_to_execute(Node& graph_root, const edge_list& outputs, bool
             if (nodeShouldExecute(fn) && !stack.empty()) exec_info_[stack.back().fn_].needed_ = true;
         }
     }
+}
+
+// input_buffer.cpp.
+std::optional<c10::Stream> maybe_override_stale_capture_stream(const std::optional<c10::Stream>& node_stream,
+                                                               const std::optional<c10::Stream>& capturing_stream,
+                                                               const std::string& node_name) {
+    TORCH_INTERNAL_ASSERT(node_stream.has_value() && !node_stream->is_capturing(),
+                          "maybe_override_stale_capture_stream: node_stream must be set and non-capturing");
+    TORCH_INTERNAL_ASSERT(capturing_stream.has_value() && capturing_stream->is_capturing(),
+                          "maybe_override_stale_capture_stream: capturing_stream must be set and capturing");
+    if (at::globalContext().overrideStaleCaptureStream()) return capturing_stream;
+    TORCH_CHECK(node_stream->id() != 0, "During CUDA graph capture, autograd node '", node_name,
+                "' has a stale reference to the default stream (stream 0) from warmup. This will invalidate the capture "
+                "because cudaStreamWaitEvent on the default stream pulls a non-capturing stream into the graph.\n\n"
+                "To fix, either:\n"
+                "  (a) Run warmup on the same stream that capture will use, or\n"
+                "  (b) Delete references to the loss / autograd graph (e.g. `del loss`) before capture, or\n"
+                "  (c) Call torch.autograd.graph.set_override_stale_capture_stream(True) to automatically redirect "
+                "stale nodes to the capturing stream.");
+    return node_stream;
 }
 
 // Gem-level current graph task (see the note at the top of this file).
@@ -451,6 +489,23 @@ VALUE current_task_fn(int argc, VALUE* argv, VALUE) {
     });
 }
 
+// Gradients accumulated so far for the inputs of the node that is running (nil where none can be
+// updated in place). It reads the engine's own graph task, so a GraphTaskGuard does not affect it.
+VALUE input_grad_buffers_fn(VALUE, VALUE node) {
+    return engine_run([&] {
+        auto target = node_ptr(node);
+        TORCH_CHECK(target, "Expected a Node");
+        return vars_value(gvl::engine([&] { return ag::get_current_input_grad_buffers(target.get()); }));
+    });
+}
+VALUE stale_capture_stream_fn(VALUE, VALUE node_stream, VALUE capturing, VALUE name) {
+    return run([&] {
+        return Out{Qnil, 0, nullptr}(ag::maybe_override_stale_capture_stream(In<std::optional<c10::Stream>>(node_stream).get(),
+                                                                          In<std::optional<c10::Stream>>(capturing).get(),
+                                                                          string_arg(name)));
+    });
+}
+
 // InputBuffer.
 ag::InputBuffer& buffer_of(VALUE value) { return object<ag::InputBuffer>(value); }
 VALUE input_buffer_new(VALUE klass, VALUE value) {
@@ -492,6 +547,15 @@ VALUE input_buffer_at(VALUE self, VALUE pos) {
         return tensor_or_nil(buffer[i]);
     });
 }
+VALUE input_buffer_direct(VALUE self, VALUE pos, VALUE producer, VALUE consumer) {
+    return run([&] {
+        auto& buffer = buffer_of(self);
+        auto i = In<size_t>(pos).get();
+        TORCH_CHECK(i < buffer.buffer.size(), "Invalid buffer position");
+        return tensor_or_nil(buffer.get_for_direct_accumulation(i, In<std::optional<c10::Stream>>(producer).get(),
+                                                                In<std::optional<c10::Stream>>(consumer).get()));
+    });
+}
 VALUE input_buffer_size(VALUE self) { return run([&] { return ULL2NUM(buffer_of(self).buffer.size()); }); }
 // InputBuffer::variables (input_buffer.cpp, not exported): moves the buffer out.
 VALUE input_buffer_variables(VALUE, VALUE value) {
@@ -503,6 +567,10 @@ VALUE input_buffer_variables(VALUE, VALUE value) {
 }
 
 // InputMetadata.
+std::optional<at::ScalarType> grad_dtype_arg(VALUE value) {
+    return NIL_P(value) ? std::nullopt : std::optional<at::ScalarType>(In<at::ScalarType>(value).get());
+}
+VALUE grad_dtype_value(std::optional<at::ScalarType> value) { return value ? Out{Qnil, 0, nullptr}(*value) : Qnil; }
 ag::InputMetadata& metadata_of(VALUE value) { return object<ag::InputMetadata>(value); }
 VALUE input_metadata_new(int argc, VALUE* argv, VALUE klass) {
     rb_check_arity(argc, 0, 5);
@@ -511,7 +579,7 @@ VALUE input_metadata_new(int argc, VALUE* argv, VALUE klass) {
         if (argc == 1) return wrap_shared_as(klass, std::make_shared<ag::InputMetadata>(In<at::Tensor>(argv[0]).get()));
         rb_check_arity(argc, 4, 5);
         std::optional<at::ScalarType> grad_dtype;
-        if (argc == 5 && !NIL_P(argv[4])) grad_dtype = In<at::ScalarType>(argv[4]).get();
+        if (argc == 5) grad_dtype = grad_dtype_arg(argv[4]);
         ag::MetadataShape shape;
         if (RB_TYPE_P(argv[1], T_ARRAY)) {
             ag::SymIntSmallVec sizes;
@@ -530,6 +598,7 @@ VALUE input_metadata_read(VALUE self) {
         Out out{self, 0, nullptr};
         if (id == rb_intern("options")) return out(meta.options());
         if (id == rb_intern("dtype")) return out(meta.dtype());
+        if (id == rb_intern("grad_dtype")) return grad_dtype_value(meta.grad_dtype());
         if (id == rb_intern("device")) return out(meta.device());
         if (id == rb_intern("layout")) return out(meta.layout());
         if (id == rb_intern("stream")) return out(meta.stream());
@@ -540,6 +609,12 @@ VALUE input_metadata_read(VALUE self) {
         if (id == rb_intern("is_nested_tensor")) return flag(meta.is_nested_tensor());
         if (id == rb_intern("shape_as_dim_vector")) return out(meta.shape_as_dim_vector());
         return out(c10::SymIntArrayRef(meta.mutable_shape_as_dim_vector()));
+    });
+}
+VALUE input_metadata_set_grad_dtype(VALUE self, VALUE dtype) {
+    return run([&] {
+        metadata_of(self).set_grad_dtype(grad_dtype_arg(dtype));
+        return Qnil;
     });
 }
 VALUE input_metadata_tensor(VALUE self, VALUE value) {
@@ -607,11 +682,15 @@ void register_autograd_engine(VALUE) {
                       "get_current_graph_task_id", "add_node_to_current_graph_task_exec_info"})
         rb_define_singleton_method(ag_module, name, RUBY_METHOD_FUNC(current_task_fn), -1);
 
+    AG_SDEF(ag_module, "get_current_input_grad_buffers", input_grad_buffers_fn, 1);
+    AG_SDEF(ag_module, "maybe_override_stale_capture_stream", stale_capture_stream_fn, 3);
+
     input_buffer_class = define_class<ag::InputBuffer>(ag_module, "InputBuffer");
     AG_SDEF(input_buffer_class, "new", input_buffer_new, 1);
     AG_SDEF(input_buffer_class, "variables", input_buffer_variables, 1);
     AG_DEF(input_buffer_class, "assign", input_buffer_assign, 1);
     AG_DEF(input_buffer_class, "add", input_buffer_add, -1);
+    AG_DEF(input_buffer_class, "get_for_direct_accumulation", input_buffer_direct, 3);
     AG_DEF(input_buffer_class, "[]", input_buffer_at, 1);
     AG_DEF(input_buffer_class, "size", input_buffer_size, 0);
 
@@ -619,10 +698,11 @@ void register_autograd_engine(VALUE) {
     AG_SDEF(input_metadata_class, "new", input_metadata_new, -1);
     for (auto name : {"options", "dtype", "device", "layout", "stream", "is_tensor_subclass", "zeros_like",
                       "was_default_constructed", "is_cpp_nested_tensor", "is_nested_tensor", "shape_as_dim_vector",
-                      "mutable_shape_as_dim_vector"})
+                      "mutable_shape_as_dim_vector", "grad_dtype"})
         rb_define_method(input_metadata_class, name, RUBY_METHOD_FUNC(input_metadata_read), 0);
     for (auto name : {"is_same_shape", "is_expandable_to_shape", "reduce_grad"})
         rb_define_method(input_metadata_class, name, RUBY_METHOD_FUNC(input_metadata_tensor), 1);
+    AG_DEF(input_metadata_class, "set_grad_dtype", input_metadata_set_grad_dtype, 1);
     AG_DEF(input_metadata_class, "maybe_reduce", input_metadata_maybe_reduce, 2);
     AG_DEF(input_metadata_class, "incompatible_shape_error_message", input_metadata_message, 2);
 }
