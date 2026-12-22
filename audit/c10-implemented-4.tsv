@@ -16,7 +16,6 @@ c95ae3215d25ea26cd01	c10::InefficientStdFunctionContext::~InefficientStdFunction
 bb33d99dc6048bbd4c94	c10::OpRegistrationListener::onOperatorDeregistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_deregistered	adapter	queued events; explicit poll on Ruby thread
 787b2ddac762c0a33f76	c10::OpRegistrationListener::onOperatorRegistered	void (const OperatorHandle &)	RbTorchAI::C10::OpRegistrationListener#on_operator_registered	adapter	queued events; explicit poll on Ruby thread
 9b758b981e75d3ff04bd	c10::OpRegistrationListener::~OpRegistrationListener	void ()	RbTorchAI::C10::OpRegistrationListener#close	adapter	queued events; explicit poll on Ruby thread
-446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	RbTorchAI::C10::OperatorHandle#get_python_op	native	--enable-python; current interpreter; native Python callback
 837a34dff5c3912cfb54	c10::OperatorHandle::setReportErrorCallback_	void (std::unique_ptr<c10::SafePyObject>)	RbTorchAI::C10::OperatorHandle#set_report_error_callback_	native	--enable-python; current interpreter; native Python callback
 f208179328508cb71844	c10::OperatorKernel::~OperatorKernel	void () noexcept	RbTorchAI::C10::OperatorKernel#close	native	base kernel object only
 2008b32f87b3858e4647	c10::PlacementDeleteContext::PlacementDeleteContext	void (DataPtr &&, PlacementDtor, size_t)	RbTorchAI::C10::PlacementDeleteContext.new	native	move CPU DataPtr; trivial uint8 destructor

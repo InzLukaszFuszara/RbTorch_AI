@@ -18,9 +18,12 @@ class ExtApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     implemented = table('ext-implemented.tsv')
     open = table('ext-open.tsv')
     assert_equal stage_ids, (implemented.map(&:first) + open.map(&:first)).sort
-    assert_equal({ 'native' => 1203, 'adapter' => 27 }, implemented.map { |row| row[5] }.tally)
-    assert_equal({ 'xpu' => 14 }, open.map { |row| row[3] }.tally)
-    assert(open.all? { |row| row[5].include?('brak sprzętu') })
+    assert_equal({ 'native' => 1153, 'adapter' => 26 }, implemented.map { |row| row[5] }.tally)
+    # 14 ID XPU bez sprzętu; reszta to ID dodane lub zmienione w LibTorch 2.15.0 (etap 2.6).
+    hardware, upgrade = open.partition { |row| row[5].include?('brak sprzętu') }
+    assert_equal({ 'xpu' => 14 }, hardware.map { |row| row[3] }.tally)
+    assert_equal 347, upgrade.size
+    assert(upgrade.all? { |row| row[5].include?('LibTorch 2.15.0') })
   end
 
   def test_every_path_of_this_build_is_visible

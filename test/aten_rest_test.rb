@@ -12,15 +12,22 @@ class AtenRestTest < Minitest::Test
   CASES = AtenRestCases::CASES
   REFERENCE = ENV.fetch('ATEN_REST_REFERENCE', nil)
   BATCHES = { 'aten-implemented-8' => { 'native' => 9 },
-              'aten-implemented-9' => { 'native' => 259, 'adapter' => 50 } }.freeze
+              'aten-implemented-9' => { 'native' => 231, 'adapter' => 50 } }.freeze
 
   def test_manifests_close_the_stage
     BATCHES.each do |name, kinds|
       assert_equal kinds, rows(name).map { |row| row[4] }.tally
       assert_empty earlier_ids & ids(name)
     end
-    assert_equal({ 'candidate' => 8403 }, rows('aten-overloads').map(&:last).tally)
-    assert_empty rows('aten-open')
+    assert_equal({ 'candidate' => 8349, 'unmapped' => 319 }, rows('aten-overloads').map(&:last).tally)
+  end
+
+  # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 czekają na etap 2.4.
+  def test_open_ids_come_from_the_upgrade
+    open = rows('aten-open')
+    unmapped = rows('aten-overloads').select { |row| row.last == 'unmapped' }.map(&:first)
+    assert_equal unmapped.sort, open.map(&:first).sort
+    assert(open.all? { |row| row[3].include?('LibTorch 2.15.0') })
   end
 
   def test_registry_and_visibility

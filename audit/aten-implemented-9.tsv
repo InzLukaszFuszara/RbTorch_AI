@@ -17,8 +17,6 @@ a409f9fdb70035ce88a1	at::Generator::Generator	void (c10::intrusive_ptr<c10::Gene
 7254221a5a41474bf0d6	at::Generator::mutex	std::mutex &()	RbTorchAI::Generator#mutex	native	typed C++ call
 9ea7f2313c78303a2d4d	at::Generator::pyobj	PyObject *() const noexcept	RbTorchAI::Generator#pyobj	native	nil without Python
 350ee23270e4db4236b4	at::Generator::set_pyobj	void (PyObject *) const noexcept	RbTorchAI::Generator#set_pyobj	native	typed C++ call
-899d4dcb3a26c87bbb69	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	RbTorchAI::GenericPackedTensorAccessor.new	native	PtrType as tensor; sizes and strides checked against its storage
-d58fb4271dcd428ef996	at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const source_index_t *, const source_index_t *)	RbTorchAI::GenericPackedTensorAccessor.new	native	PtrType as tensor; sizes and strides checked against its storage
 3bc41546afcb7134949a	at::GetGeneratorPrivate	std::optional<GeneratorFuncType> &()	RbTorchAI.get_generator_private	native	GeneratorFunc object or nil
 1db6d315efec5a0a03a8	at::InferExpandGeometryResult::InferExpandGeometryResult<Container>	void (IntArrayRef, size_t)	RbTorchAI::InferExpandGeometryResult.new	native	typed C++ call
 c430c90358cc9ed4a92a	at::InferExpandGeometryResult::InferExpandGeometryResult<Container>	void (size_t)	RbTorchAI::InferExpandGeometryResult.new	native	typed C++ call
@@ -43,11 +41,6 @@ c2836f641f96827045cb	at::Quantizer::Quantizer	void (ScalarType)	RbTorchAI::C10::
 5a83e6ae830efa3f430f	at::Quantizer::~Quantizer	void () noexcept	RbTorchAI::C10::Quantizer#close	native	destructor
 2b4144dc714ca514bd07	at::ROCmBackwardPassGuard::~ROCmBackwardPassGuard	void ()	RbTorchAI::ROCmBackwardPassGuard#close	native	destructor
 a90ce376e7b0a775d1c1	at::Range::operator/	Range (int64_t)	RbTorchAI::ATen::Range#/	native	operator
-acb783d0f7c49fec277f	at::RecordFunction::before	void (F, c10::ArrayRef<const c10::IValue>, const std::unordered_map<std::string, IValue> *, int64_t)	RbTorchAI::RecordFunction#before	native	F as String/Symbol or OperatorHandle; inputs kept by RecordFunction::Inputs
-de1092cd3230afb27456	at::RecordFunction::before	void (F, c10::ArrayRef<const c10::IValue>, int64_t)	RbTorchAI::RecordFunction#before	native	F as String/Symbol or OperatorHandle; inputs kept by RecordFunction::Inputs
-7a93e2b00a0f4beda66d	at::RecordFunction::before	void (F, const std::unordered_map<std::string, IValue> *, int64_t)	RbTorchAI::RecordFunction#before	native	F as String/Symbol or OperatorHandle; inputs kept by RecordFunction::Inputs
-085e9c2726d22903caed	at::RecordFunction::before	void (F, const std::vector<IValue> *, const std::unordered_map<std::string, IValue> *, int64_t)	RbTorchAI::RecordFunction#before	native	F as String/Symbol or OperatorHandle; inputs kept by RecordFunction::Inputs
-d2cf6c2c7074867bbe3b	at::RecordFunction::before	void (F, const std::vector<IValue> *, int64_t)	RbTorchAI::RecordFunction#before	native	F as String/Symbol or OperatorHandle; inputs kept by RecordFunction::Inputs
 66ea760a0db60e7ed758	at::RecordFunction::operator_name	std::optional<OperatorName> () const	RbTorchAI::RecordFunction#operator_name	native	typed C++ call
 5b2edfcb8038441f9b02	at::RecordFunction::operator_schema	std::optional<FunctionSchema> () const	RbTorchAI::RecordFunction#operator_schema	native	typed C++ call
 3fab97115f19da920214	at::RecordFunction::~RecordFunction	void ()	RbTorchAI::RecordFunction#close	native	destructor
@@ -87,26 +80,14 @@ e871f4a971b15ce33c58	at::Tensor::operator=	Tensor &(const Tensor &) &&	RbTorchAI
 fdfe713b942c43a32b67	at::Tensor::operator=	Tensor &(const TensorBase &) & noexcept	RbTorchAI::Tensor#assign	native	handle assignment
 c157ddbb5d5ce2ae37b3	at::Tensor::operator^=	Tensor &(const Tensor &)	RbTorchAI::Tensor#bit_xor!	native	operator
 a6f795dfe060addcb6d1	at::Tensor::operator|=	Tensor &(const Tensor &)	RbTorchAI::Tensor#bit_or!	native	operator
-75ed8301f8d639929298	at::Tensor::packed_accessor	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> () &&	RbTorchAI::Tensor#packed_accessor	native	T and N given as dtype and dimension count
-8830d20755a0803f9ab6	at::Tensor::packed_accessor	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> () const &	RbTorchAI::Tensor#packed_accessor	native	T and N given as dtype and dimension count
-d0afeb2bd1c78ae63611	at::TensorAccessor::TensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>	void (PtrType, const index_t *, const index_t *)	RbTorchAI::TensorAccessor.new	native	PtrType as tensor; sizes and strides checked against its storage
 88da475ea4c09e0f687a	at::TensorArg::operator*	const Tensor &() const	RbTorchAI::TensorArg#deref	native	operator
 defcf44444ea8fd89e62	at::TensorArg::operator->	const Tensor *() const	RbTorchAI::TensorArg#get	native	operator
 81362da968bc6acfd815	at::TensorBase::TensorBase	void () noexcept	RbTorchAI::Tensor.new	adapter	TensorBase is represented by RbTorchAI::Tensor
 a21d3435d9ac750dab9e	at::TensorBase::TensorBase	void (TensorBase &&) noexcept	RbTorchAI::Tensor.move	adapter	TensorBase is represented by RbTorchAI::Tensor
 11442b2f5393eb4d2480	at::TensorBase::TensorBase	void (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)	RbTorchAI::Tensor.new	adapter	TensorBase is represented by RbTorchAI::Tensor
-433a9cf51133a7adb47c	at::TensorBase::TensorBase	void (const TensorBase &) noexcept(false)	RbTorchAI::Tensor.new	adapter	TensorBase is represented by RbTorchAI::Tensor
-2554732c1ab05effd999	at::TensorBase::accessor	TensorAccessor<T, N> () &&	RbTorchAI::Tensor#accessor	native	T and N given as dtype and dimension count
-a786b296393ea645e8e7	at::TensorBase::accessor	TensorAccessor<T, N> () const &	RbTorchAI::Tensor#accessor	native	T and N given as dtype and dimension count
-4d3a235369081c1547d3	at::TensorBase::generic_packed_accessor	GenericPackedTensorAccessor<T, N, PtrTraits, index_t> () const &	RbTorchAI::Tensor#generic_packed_accessor	native	T and N given as dtype and dimension count
-455cf65134d8eef04df0	at::TensorBase::generic_packed_accessor	GenericPackedTensorAccessor<T, N> () &&	RbTorchAI::Tensor#generic_packed_accessor	native	T and N given as dtype and dimension count
-f72424b987d231e087eb	at::TensorBase::grad_fn	const std::shared_ptr<torch::autograd::Node> &() const	RbTorchAI::Tensor#grad_fn	native	typed C++ call
+433a9cf51133a7adb47c	at::TensorBase::TensorBase	void (const TensorBase &) noexcept	RbTorchAI::Tensor.new	adapter	TensorBase is represented by RbTorchAI::Tensor
 2b2e944cb7bc8c027fcd	at::TensorBase::operator=	TensorBase &(TensorBase &&) & noexcept	RbTorchAI::Tensor#assign	native	move assignment: the argument handle is released
 86d33f4541015ad65056	at::TensorBase::operator=	TensorBase &(const TensorBase &) &	RbTorchAI::Tensor#assign	native	handle assignment
-cec63eaee4c4f06e3388	at::TensorBase::packed_accessor32	PackedTensorAccessor32<T, N, PtrTraits> () &&	RbTorchAI::Tensor#packed_accessor32	native	T and N given as dtype and dimension count
-5fb456de2d57cbb28001	at::TensorBase::packed_accessor32	PackedTensorAccessor32<T, N, PtrTraits> () const &	RbTorchAI::Tensor#packed_accessor32	native	T and N given as dtype and dimension count
-412388fa458325ebdb9e	at::TensorBase::packed_accessor64	PackedTensorAccessor64<T, N, PtrTraits> () &&	RbTorchAI::Tensor#packed_accessor64	native	T and N given as dtype and dimension count
-b5701c51832bee987ab9	at::TensorBase::packed_accessor64	PackedTensorAccessor64<T, N, PtrTraits> () const &	RbTorchAI::Tensor#packed_accessor64	native	T and N given as dtype and dimension count
 1d1d75dd58f17d47b80a	at::TensorBase::~TensorBase	void () noexcept	RbTorchAI::Tensor#close	native	destructor
 36c3c374da2bb715ee52	at::TensorGeometryArg::operator*	const TensorGeometry &() const	RbTorchAI::TensorGeometryArg#deref	native	operator
 c8fca1c0e4c821f552e0	at::TensorGeometryArg::operator->	const TensorGeometry *() const	RbTorchAI::TensorGeometryArg#get	native	operator
@@ -177,7 +158,6 @@ c28980d9998a19e4f93a	at::functorch::setFuncTorchTLS	void (const std::shared_ptr<
 4ae3c362c72b9909d285	at::get_generator_or_default	T *(const std::optional<Generator> &, const Generator &)	RbTorchAI.get_generator_or_default	native	T given as RbTorchAI::CPUGeneratorImpl
 6bea3302a94c2eff2014	at::get_record_function_tls_	const RecordFunctionTLS &()	RbTorchAI.get_record_function_tls_	native	copy as RecordFunctionTLS
 0c9273dae754eee62a2a	at::indexing::TensorIndex::TensorIndex	void (T)	RbTorchAI::Indexing::TensorIndex.new	adapter	template constructor: Ruby value converted like the typed overloads
-c4b0dbc0302611a57c12	at::indexing::handleDimInMultiDimIndexing	Tensor (const Tensor &, const Tensor &, const TensorIndex &, int64_t *, int64_t *, int64_t, std::vector<Tensor> &, bool, const at::Device &, const std::optional<SymIntArrayRef> &)	RbTorchAI::Indexing.handle_dim_in_multi_dim_indexing	native	dim and specified_dims as in/out Arrays
 52f7c73df519f5ba1fdb	at::indexing::operator<<	std::ostream &(std::ostream &, const Slice &)	RbTorchAI::Indexing::Slice#to_s	native	operator<< as text
 3ea4dbad1accd6c2fd8a	at::indexing::operator<<	std::ostream &(std::ostream &, const TensorIndex &)	RbTorchAI::Indexing::TensorIndex#to_s	native	operator<< as text
 fa728d7af19670ac89b3	at::indexing::operator<<	std::ostream &(std::ostream &, const std::vector<TensorIndex> &)	RbTorchAI::Indexing.tensor_indices_to_s	native	operator<< as text
@@ -208,24 +188,16 @@ e0c4affa7b62c5c013ca	at::operator<<	std::ostream &(std::ostream &, at::LinalgBac
 8ea74e56bcfa169bac2a	at::parallel_reduce	scalar_t (const int64_t, const int64_t, const int64_t, const scalar_t, const F &, const SF &)	RbTorchAI.parallel_reduce	native	ident, f and sf as Ruby values and procs
 77a4f07e00c18d54f185	at::print	std::ostream &(std::ostream &, const Tensor &, int64_t)	RbTorchAI.print	native	IO receives the text of at::print
 7616e79255e43dad78d3	at::set_record_function_tls_	void (const RecordFunctionTLS &)	RbTorchAI.set_record_function_tls_	native	RecordFunctionTLS
-27599e111029acbb18b2	at::symint::numel	c10::SymInt (const TensorBase &)	RbTorchAI::Symint.numel	native	pass :symint for the c10::SymInt specialization
-e6c45d0eb86224845d9d	at::symint::numel	int64_t (const TensorBase &)	RbTorchAI::Symint.numel	native	int64_t specialization
-49e93642c81ba8406a24	at::symint::size	c10::SymInt (const TensorBase &, int64_t)	RbTorchAI::Symint.size	native	pass :symint for the c10::SymInt specialization
-5c30a8f2b6c7d4c3d913	at::symint::size	int64_t (const TensorBase &, int64_t)	RbTorchAI::Symint.size	native	int64_t specialization
-6e0b6e7bc0a373ef2ba8	at::symint::sizes	IntArrayRef (const TensorBase &)	RbTorchAI::Symint.sizes	native	int64_t specialization
-ec177d04b3444ebaa064	at::symint::sizes	c10::SymIntArrayRef (const TensorBase &)	RbTorchAI::Symint.sizes	native	pass :symint for the c10::SymInt specialization
-69f7aee0240c403ce8db	at::symint::strides	IntArrayRef (const TensorBase &)	RbTorchAI::Symint.strides	native	int64_t specialization
-e444b97ec8e1cdd08264	at::symint::strides	c10::SymIntArrayRef (const TensorBase &)	RbTorchAI::Symint.strides	native	pass :symint for the c10::SymInt specialization
 a1307e536d3b8b054977	at::tensor	Tensor (ArrayRef<c10::complex<double>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_double, ...)
 05a190aa6ef53eefc6e5	at::tensor	Tensor (ArrayRef<c10::complex<double>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_double, ...)
 0d48a9fed5dcced7d561	at::tensor	Tensor (ArrayRef<c10::complex<float>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_float, ...)
 e95612ffd685e80826bf	at::tensor	Tensor (ArrayRef<c10::complex<float>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_float, ...)
-0bfc77299f0b85924f82	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
-4040f5906f675d15064e	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
-1e2020caa0aded53653a	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
-d7674a86df0c02d21086	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
-60adf4266788d27016df	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
-e25fb23119089eea5139	at::tensor	Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
+0bfc77299f0b85924f82	at::tensor	Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
+4040f5906f675d15064e	at::tensor	Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
+1e2020caa0aded53653a	at::tensor	Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
+d7674a86df0c02d21086	at::tensor	Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
+60adf4266788d27016df	at::tensor	Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
+e25fb23119089eea5139	at::tensor	Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
 7ed962d8d1d259355528	at::tensor	Tensor (ArrayRef<double>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:double, ...)
 c60f43638f1b0deaf7f7	at::tensor	Tensor (ArrayRef<double>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:double, ...)
 ebffd6c86f0dde0e6018	at::tensor	Tensor (ArrayRef<float>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:float, ...)
@@ -238,22 +210,22 @@ e0f762626f012106ca90	at::tensor	Tensor (ArrayRef<int>)	RbTorchAI::ATen.tensor_of
 26d0ef34f02b617d40b2	at::tensor	Tensor (ArrayRef<int>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:int, ...)
 a79e2779c7ae5dede9eb	at::tensor	Tensor (ArrayRef<uint8_t>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:int8, ...)
 c4e1737ab800e9e45d71	at::tensor	Tensor (ArrayRef<uint8_t>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:int8, ...)
-c707342bd6f5b5e1a0db	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t))	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
-6d69cfd36a2b7e60c5e4	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t), const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
-cfe9410afa153ce98068	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t))	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
-17deefec6f6f86484aaa	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t), const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
-d203badcae6572ead0ec	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t))	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
-dbcd7c023ac3c53517c1	at::tensor	Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t), const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
+c707342bd6f5b5e1a0db	at::tensor	Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
+6d69cfd36a2b7e60c5e4	at::tensor	Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
+cfe9410afa153ce98068	at::tensor	Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
+17deefec6f6f86484aaa	at::tensor	Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
+d203badcae6572ead0ec	at::tensor	Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
+dbcd7c023ac3c53517c1	at::tensor	Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
 6c95c95470ae83345cde	at::tensor	Tensor (std::initializer_list<c10::complex<double>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_double, ...)
 65cc78e9cc1a70fd5094	at::tensor	Tensor (std::initializer_list<c10::complex<double>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_double, ...)
 9c965e16f5b18d885188	at::tensor	Tensor (std::initializer_list<c10::complex<float>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_float, ...)
 4807ecd7810f2b5c1edb	at::tensor	Tensor (std::initializer_list<c10::complex<float>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:complex_float, ...)
-9d904299668a318b6265	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
-a90ae92dad2926584801	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
-6eb7401f16c4f842b866	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
-374acc275c05d6dbbeb8	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
-f98b90333bf74a061d27	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
-d4c4460c96c14ac1efbd	at::tensor	Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
+9d904299668a318b6265	at::tensor	Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
+a90ae92dad2926584801	at::tensor	Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bfloat16, ...)
+6eb7401f16c4f842b866	at::tensor	Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
+374acc275c05d6dbbeb8	at::tensor	Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:bool, ...)
+f98b90333bf74a061d27	at::tensor	Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
+d4c4460c96c14ac1efbd	at::tensor	Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:half, ...)
 61698bd0636c2bbbb582	at::tensor	Tensor (std::initializer_list<double>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:double, ...)
 a17a82057edc20e7107a	at::tensor	Tensor (std::initializer_list<double>, const TensorOptions &)	RbTorchAI::ATen.tensor_of	native	tensor_of(:double, ...)
 ec391775d0f75435fcb6	at::tensor	Tensor (std::initializer_list<float>)	RbTorchAI::ATen.tensor_of	native	tensor_of(:float, ...)

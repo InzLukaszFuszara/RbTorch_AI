@@ -55,7 +55,7 @@ class NnApiTest < Minitest::Test
 
   def stage_ids
     rows = File.foreach(File.join(AUDIT, 'scope.tsv'), encoding: 'UTF-8').map { |line| line.split("\t") }
-    rows.select { |row| row[3] == '1.6' && row[1] != 'removed' }.map(&:first).sort
+    rows.select { |row| row[3] == '1.6' && row[1] == 'public' }.map(&:first).sort
   end
 
   def table(name)

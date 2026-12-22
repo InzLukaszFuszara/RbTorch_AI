@@ -45,13 +45,13 @@ def stage(name, header):
     return "1.9"
 
 
-# 2.0: declarations of LibTorch 2.8.0 without TORCH_API/TORCH_PYTHON_API that are absent from the
-# dynamic symbol table (nm -D --defined-only libtorch_python.so libtorch_cpu.so). A C++ program cannot
-# link them either, so they are not public API. The full justification is in audit/non-public.tsv.
+# Declarations without TORCH_API/TORCH_PYTHON_API that are absent from the dynamic symbol table of
+# the pinned LibTorch (nm -D --defined-only -C libtorch_python.so libtorch_cpu.so libc10.so). A C++
+# program cannot link them either, so they are not public API. The full justification is in
+# audit/non-public.tsv. Checked for 2.8.0 (2.0) and 2.15.0 (2.3: THPStream_init is exported since).
 NOT_EXPORTED = {
     "THPException_init": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
     "THPGenerator_init": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
-    "THPStream_init": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
     "THPVariable_initModule": "torch._C module initialisation (torch/csrc/Module.cpp initModule)",
     "torch::registerDtypeObject": "fills the internal dtype table during torch._C initialisation (torch/csrc/utils/tensor_dtypes.cpp)",
     "torch::registerLayoutObject": "fills the internal layout table during torch._C initialisation (torch/csrc/utils/tensor_layouts.cpp)",
@@ -144,8 +144,9 @@ def collect(folder):
                     # Same source overload across ABI targets. Never merge siblings from a macro.
                     key = next(iter(locations[location]))
                 elif key not in profiles and key[4] in known and known[key[4]] != signature(key)[:2]:
-                    # Clang USRs can agree across ABIs even for different source types.
-                    new_id = hashlib.sha256(repr(key).encode()).hexdigest()[:20]
+                    # Clang USRs can agree across ABIs even for different source types. Since 2.3
+                    # the derived ID leaves out the line, so it survives an upgrade that shifts it.
+                    new_id = hashlib.sha256(repr((*key[:3], *key[4:])).encode()).hexdigest()[:20]
                     key = (*key[:4], new_id, key[5])
                 known[key[4]] = signature(key)[:2]
                 profiles[key].add(profile)
@@ -153,9 +154,26 @@ def collect(folder):
     return profiles
 
 
-def reconcile(profiles, documented, exported):
+def previous(upgrade):
+    """Upgrade mode (2.3): the scope of the previous LibTorch and the IDs to reopen.
+
+    An ID kept from the previous release keeps its Ruby candidate and evidence. An ID that
+    declarations.tsv marks `added` or `changed` (also a kept USR with another result type) starts
+    without both, so the stage tables list it as open until a binding is verified again."""
+    if not upgrade:
+        return None, set()
+    with (AUDIT / "scope.tsv").open(encoding="utf-8", newline="") as stream:
+        rows = [r for r in csv.DictReader(stream, delimiter="\t") if r["status"] != "removed"]
+    # By ID, and by declaration for IDs derived from a colliding USR (their hash used to include the line).
+    old = {r["id"]: r for r in rows} | {(r["cpp"], r["type"], r["header"]): r for r in rows}
+    reopened = {r["new_id"] for r in read(upgrade / "declarations.tsv") if r["change"] in ("added", "changed")}
+    return old, reopened
+
+
+def reconcile(profiles, documented, exported, upgrade=None):
     mapping, schemas, restrictions = crosswalk()
     refs = references()
+    old, reopened = previous(upgrade)
     by_id = defaultdict(list)
     for key in profiles:
         by_id[key[4]].append(key)
@@ -173,12 +191,20 @@ def reconcile(profiles, documented, exported):
                 basis.append("elf-name")
             if key[:4] in schemas:
                 basis.append("dispatcher")
+            uid = identity if not i else f"{identity}.{i}"
             candidate = mapping.get(key[:4], "-")
             ref = refs.get((name, line), "-") if "cpu" in profiles[key] else "-"
+            if old is not None:
+                before = None if identity in reopened else old.get(uid, old.get((name, signature, header)))
+                if before and before["cpp"] == name:
+                    candidate = before["ruby_candidate"]
+                    ref = before["evidence"] if ref == "-" else ref
+                else:
+                    candidate = ref = "-"
             limitation = restrictions.get(key[:2], "-")
             if template == "1":
                 limitation = "template-family" if limitation == "-" else "template-family," + limitation
-            yield dict(zip(FIELDS, (identity if not i else f"{identity}.{i}", state,
+            yield dict(zip(FIELDS, (uid, state,
                                     identity if i else "-", stage(name, header),
                                     ",".join(p for p in PROFILES if p in profiles[key]),
                                     name, signature, header, line, template, ",".join(basis),
@@ -222,6 +248,17 @@ def summarize(records, output):
             writer.writerow([profile, *counts, len(groups), count("ruby_candidate"), count("evidence") if profile in ("cpu", "union") else 0])
 
 
+def non_public(records):
+    with (AUDIT / "non-public.tsv").open("w") as stream:
+        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
+        writer.writerow(["id", "cpp", "type", "header", "line", "justification"])
+        for r in records:
+            if r["cpp"] in NOT_EXPORTED and r["status"] == "internal":
+                writer.writerow([r["id"], r["cpp"], r["type"], r["header"], r["line"],
+                                 "declared without TORCH_API/TORCH_PYTHON_API and not in the dynamic symbol table "
+                                 f"of LibTorch {libtorch.VERSION}; " + NOT_EXPORTED[r["cpp"]]])
+
+
 def reclassify():
     """Apply policy() and audit/removed-*.tsv to the existing scope.tsv (no Clang inventory needed)
     and rewrite the summary."""
@@ -241,14 +278,7 @@ def reclassify():
         writer.writeheader()
         writer.writerows(records)
     summarize(records, AUDIT / "scope-summary.tsv")
-    with (AUDIT / "non-public.tsv").open("w") as stream:
-        writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
-        writer.writerow(["id", "cpp", "type", "header", "line", "justification"])
-        for r in records:
-            if r["cpp"] in NOT_EXPORTED and r["status"] == "internal":
-                writer.writerow([r["id"], r["cpp"], r["type"], r["header"], r["line"],
-                                 "declared without TORCH_API/TORCH_PYTHON_API and not in the dynamic symbol table "
-                                 "of LibTorch 2.8.0 (recheck in 2.3); " + NOT_EXPORTED[r["cpp"]]])
+    non_public(records)
 
 
 if __name__ == "__main__":
@@ -261,13 +291,15 @@ if __name__ == "__main__":
     parser.add_argument("profiles", type=Path)
     parser.add_argument("sphinx", type=Path)
     parser.add_argument("libraries", type=Path)
+    parser.add_argument("--upgrade", type=Path, help="audit/upgrade/OLD-NEW: carry IDs over from the current scope.tsv")
     args = parser.parse_args()
     documented = docs(args.sphinx)
-    records = list(reconcile(collect(args.profiles), documented, symbols(args.libraries)))
+    records = list(reconcile(collect(args.profiles), documented, symbols(args.libraries), args.upgrade))
     unmatched_docs(records, documented, AUDIT / "sphinx-delta.tsv")
     with (AUDIT / "scope.tsv").open("w") as stream:
         writer = csv.DictWriter(stream, FIELDS, delimiter="\t", lineterminator="\n")
         writer.writeheader()
         writer.writerows(records)
     summarize(records, AUDIT / "scope-summary.tsv")
+    non_public(records)
     print("Sphinx SHA256", hashlib.sha256(args.sphinx.read_bytes()).hexdigest())

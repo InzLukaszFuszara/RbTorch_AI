@@ -1,5 +1,4 @@
 id	cpp	type	ruby	status	ids_per_method
-ca0fbaa693dc1c93fd11	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, const std::string &)	RbTorchAI::C10::AcceleratorError.new	untested	1
 9d206d7186edc38ab6cf	c10::AcceleratorError::get_error_code	int32_t () const	RbTorchAI::C10::AcceleratorError#get_error_code	untested	1
 276b2695cb66085fe9f9	c10::AliasInfo::AliasInfo	void ()	RbTorchAI::C10::AliasInfo.new	tested-shared	2
 793a64fd638450b0ac0e	c10::AliasInfo::AliasInfo	void () noexcept	RbTorchAI::C10::AliasInfo.new	tested-shared	2
@@ -23,8 +22,7 @@ a56009cfd5e23f561e49	c10::Allocator::clone	DataPtr (const void *, std::size_t)	R
 c22486278631a6526cef	c10::Allocator::raw_allocate	void *(size_t)	RbTorchAI::C10::Allocator#raw_allocate	tested	1
 dde96feb84527c674d5a	c10::Allocator::raw_deallocate	void (void *)	RbTorchAI::C10::Allocator#raw_deallocate	tested	1
 cfc703dfe99c631a5b2e	c10::Allocator::raw_deleter	DeleterFnPtr () const	RbTorchAI::C10::Allocator#raw_deleter	untested	1
-60030dfa285631be5939	c10::Allocator::~Allocator	void ()	RbTorchAI::C10::Allocator#close	reference-shared	2
-1556c29afb7f33fc4678	c10::Allocator::~Allocator	void () noexcept	RbTorchAI::C10::Allocator#close	reference-shared	2
+60030dfa285631be5939	c10::Allocator::~Allocator	void () noexcept	RbTorchAI::C10::Allocator#close	reference-shared	2
 739bb8d5782b235a4dfe	c10::AllocatorRegisterer::AllocatorRegisterer<t>	void (Allocator *)	RbTorchAI::C10::AllocatorRegisterer.new	untested	1
 ec234e18b96da14dc253	c10::AnyClassType::equals	bool (const Type &) const	RbTorchAI::C10::AnyClassType#equals	tested	1
 a613368a8593b72de22c	c10::AnyClassType::get	AnyClassTypePtr ()	RbTorchAI::C10::AnyClassType.get	untested	1
@@ -63,7 +61,7 @@ fdfa009b5617b1d390cd	c10::Argument::operator=	Argument &(Argument &&)	RbTorchAI:
 1cf6c8c96d1ce97bbe42	c10::Argument::operator=	Argument &(const Argument &)	RbTorchAI::C10::Argument#assign	reference-shared	2
 df1337170191db7e1a93	c10::Argument::real_type	const TypePtr &() const	RbTorchAI::C10::Argument#real_type	reference-name	1
 853fd198e1db4547fa88	c10::Argument::type	const TypePtr &() const	RbTorchAI::C10::Argument#type	reference-name	1
-b5424a26974f89e4159a	c10::Argument::~Argument	void ()	RbTorchAI::C10::Argument#close	reference-name	1
+b5424a26974f89e4159a	c10::Argument::~Argument	void () noexcept	RbTorchAI::C10::Argument#close	reference-name	1
 76047a52895c098ce2d5	c10::ArrayRef::ArrayRef<T>	void (const SmallVectorTemplateCommon<T, U> &)	RbTorchAI::C10::ArrayRef.new	tested-shared	7
 f135feaa8e1c8079ab48	c10::ArrayRef::at	const T &(size_t) const	RbTorchAI::C10::ArrayRef#at	tested	1
 19d35c62a4988533e2bd	c10::ArrayRef::back	const T &() const	RbTorchAI::C10::ArrayRef#back	tested	1
@@ -145,9 +143,6 @@ bad6abcbdfee3056b21e	c10::CachingAllocator::Stat::increase	void (size_t)	RbTorch
 414ffb1b0e0ca026cf30	c10::CapsuleType::equals	bool (const Type &) const	RbTorchAI::C10::CapsuleType#equals	tested	1
 fce2a449af9d65f53bc8	c10::CapsuleType::get	CapsuleTypePtr ()	RbTorchAI::C10::CapsuleType.get	untested	1
 b4774f092cd12fa9eded	c10::CapsuleType::str	std::string () const	RbTorchAI::C10::CapsuleType#str	reference-name	1
-e19920ea1f5571ccf027	c10::CheckNotNull	T &(const char *, int, const char *, T &)	RbTorchAI::C10.check_not_null	untested	2
-b79b86fee75a31e9ad04	c10::CheckNotNull	T *(const char *, int, const char *, T *)	RbTorchAI::C10.check_not_null	untested	2
-156c7c632e8b6f5aee84	c10::CheckNotNullCommon	T &(const char *, int, const char *, T &)	RbTorchAI::C10.check_not_null_common	untested	1
 c1af81d1aa1c8a2e69ec	c10::ClassAttribute::ClassAttribute	void (AttributeKind, TypePtr, std::string)	RbTorchAI::C10::ClassAttribute.new	tested	1
 72033fb6b7a4a10d7e38	c10::ClassAttribute::getKind	AttributeKind () const	RbTorchAI::C10::ClassAttribute#get_kind	tested	1
 fae68660c4a08808b18a	c10::ClassAttribute::getName	const std::string &() const	RbTorchAI::C10::ClassAttribute#get_name	tested	1
@@ -239,7 +234,6 @@ c8f18fefebca23b806e1	c10::DataPtr::operator->	void *() const	RbTorchAI::C10::Dat
 757a067af0ea82979b73	c10::DataPtr::unsafe_set_device	void (Device)	RbTorchAI::C10::DataPtr#unsafe_set_device	untested	1
 aa918e3fa2a4ed246ca5	c10::DebugInfoBase::DebugInfoBase	void ()	RbTorchAI::C10::DebugInfoBase.new	tested	1
 33bb3d68d5632401d914	c10::DebugInfoBase::~DebugInfoBase	void () noexcept	RbTorchAI::C10::DebugInfoBase#close	reference-name	1
-f55b21250e339ba32b87	c10::DebugInfoGuard::DebugInfoGuard	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::DebugInfoGuard.new	tested-shared	2
 0aec25fe5761d752d215	c10::DebugInfoGuard::DebugInfoGuard	void (std::shared_ptr<ThreadLocalDebugInfo>)	RbTorchAI::C10::DebugInfoGuard.new	tested-shared	2
 ae4edf5f3b8d2481b098	c10::DebugInfoGuard::~DebugInfoGuard	void ()	RbTorchAI::C10::DebugInfoGuard#close	reference-name	1
 b056585fce9359d72d32	c10::Device::Device	void (DeviceType, DeviceIndex)	RbTorchAI::C10::Device.new	reference-shared	2
@@ -380,11 +374,9 @@ e26c0d94e3738f7794e3	c10::Dispatcher::findSchema	std::optional<OperatorHandle> (
 973ca2f61deeca49bbb2	c10::Dispatcher::getAllOpNamesForDispatchKey	const std::vector<OperatorName> (DispatchKey)	RbTorchAI::C10::Dispatcher#get_all_op_names_for_dispatch_key	untested	1
 d0540387439cef50b482	c10::Dispatcher::getPyStub	std::optional<std::pair<const char *, const char *>> (OperatorName)	RbTorchAI::C10::Dispatcher#get_py_stub	untested	1
 1e5dc71f17064e4a130a	c10::Dispatcher::getRegistrationsForDispatchKey	std::vector<OperatorName> (std::optional<DispatchKey>) const	RbTorchAI::C10::Dispatcher#get_registrations_for_dispatch_key	untested	1
-5bd2e80b6be0f1b37057	c10::Dispatcher::hasBackendFallbackForDispatchKey	bool (DispatchKey)	RbTorchAI::C10::Dispatcher#has_backend_fallback_for_dispatch_key	untested	1
 04798c22c79904dfb71a	c10::Dispatcher::realSingleton	Dispatcher &()	RbTorchAI::C10::Dispatcher.real_singleton	tested	1
 4e19f7f5ebcdda595ddc	c10::Dispatcher::redispatch	Return (const TypedOperatorHandle<Return (Args...)> &, DispatchKeySet, Args...) const	RbTorchAI::C10::Dispatcher#redispatch	untested	1
 9aa6c2919d5146edaf4d	c10::Dispatcher::redispatchBoxed	void (const OperatorHandle &, DispatchKeySet, Stack *) const	RbTorchAI::C10::Dispatcher#redispatch_boxed	untested	1
-a085f50bdcdfa47feaab	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	untested	1
 957125f230bcdac49e81	c10::Dispatcher::registerFallback	RegistrationHandleRAII (DispatchKey, KernelFunction, std::string)	RbTorchAI::C10::Dispatcher#register_fallback	untested	1
 cbef0d2a477fa504c717	c10::Dispatcher::registerImpl	RegistrationHandleRAII (OperatorName, std::optional<DispatchKey>, KernelFunction, std::optional<impl::CppSignature>, std::unique_ptr<FunctionSchema>, std::string)	RbTorchAI::C10::Dispatcher#register_impl	untested	1
 db7943dd5b2ae71fb374	c10::Dispatcher::registerLibrary	RegistrationHandleRAII (std::string, std::string)	RbTorchAI::C10::Dispatcher#register_library	untested	1
@@ -562,7 +554,6 @@ a45d56832071e0e16494	c10::ExclusivelyOwnedTraits::nullRepr	repr_type ()	RbTorchA
 846cca988593a73e02d5	c10::ExclusivelyOwnedTraits::take	c10::Storage (c10::Storage &)	RbTorchAI::C10::ExclusivelyOwnedTraits.take	tested-shared	2
 418cd0ce9068f71726c3	c10::ExtraMeta::ExtraMeta	void ()	RbTorchAI::C10::ExtraMeta.new	untested	3
 9e138190e311fa202b5d	c10::ExtraMeta::ExtraMeta	void (const ExtraMeta &)	RbTorchAI::C10::ExtraMeta.new	untested	3
-d4fc28892dee21ee34b2	c10::ExtraMeta::ExtraMeta	void (std::unique_ptr<c10::SymbolicShapeMeta>, std::unique_ptr<c10::NamedTensorMetaInterface>, intrusive_ptr<c10::BackendMeta>, std::optional<std::string>, std::optional<std::string>)	RbTorchAI::C10::ExtraMeta.new	untested	3
 3c1eb56967a064dba0a7	c10::ExtraMeta::clone	std::unique_ptr<ExtraMeta> () const	RbTorchAI::C10::ExtraMeta#clone	reference-name	1
 56b4c4cfbb75d52fc2be	c10::ExtraMeta::~ExtraMeta	void ()	RbTorchAI::C10::ExtraMeta#close	reference-name	1
 0faf5d506f608bf060a2	c10::Float4_e2m1fn_x2::Float4_e2m1fn_x2	void ()	RbTorchAI::C10::Float4E2M1FNX2.new	reference-shared	2
@@ -751,7 +742,6 @@ d928ae35625cf0153364	c10::IValue::IValue	void (MemoryFormat)	RbTorchAI::C10::IVa
 df993e353122d67f4d21	c10::IValue::IValue	void (ScalarType)	RbTorchAI::C10::IValue.new	reference-shared	57
 b26fd34407f2c533018d	c10::IValue::IValue	void (at::ArrayRef<T>)	RbTorchAI::C10::IValue.new	reference-shared	57
 2470eceba9bd51baa79d	c10::IValue::IValue	void (at::ArrayRef<T>)	RbTorchAI::C10::IValue.new	reference-shared	57
-c3803a635cc67f389d15	c10::IValue::IValue	void (at::Dimname)	RbTorchAI::C10::IValue.new	reference-shared	57
 56243ebd7bf48ab4ed68	c10::IValue::IValue	void (at::Generator)	RbTorchAI::C10::IValue.new	reference-shared	57
 144fc16be5842b56fd1a	c10::IValue::IValue	void (at::OptionalArrayRef<T>)	RbTorchAI::C10::IValue.new	reference-shared	57
 8f47038be44088d370f9	c10::IValue::IValue	void (at::QScheme)	RbTorchAI::C10::IValue.new	reference-shared	57
@@ -784,7 +774,6 @@ b3d07aee061100043c75	c10::IValue::IValue	void (const c10::SymBool &)	RbTorchAI::
 fa0aa8af2d6be64c9f26	c10::IValue::IValue	void (const c10::SymFloat &)	RbTorchAI::C10::IValue.new	reference-shared	57
 d55dcaea1c7e4f249322	c10::IValue::IValue	void (const c10::SymInt &)	RbTorchAI::C10::IValue.new	reference-shared	57
 9df818815c7187672bc0	c10::IValue::IValue	void (const char *)	RbTorchAI::C10::IValue.new	reference-shared	57
-6e0b4d2cf14a01525e89	c10::IValue::IValue	void (const std::tuple<Args...> &)	RbTorchAI::C10::IValue.new	reference-shared	57
 1cb70bbb54b5338a132e	c10::IValue::IValue	void (const std::vector<T> &)	RbTorchAI::C10::IValue.new	reference-shared	57
 b772289fef40f236c330	c10::IValue::IValue	void (const std::vector<T> &)	RbTorchAI::C10::IValue.new	reference-shared	57
 02c3deaf32f96ce6731e	c10::IValue::IValue	void (double)	RbTorchAI::C10::IValue.new	reference-shared	57
@@ -797,7 +786,6 @@ dfc117c6ab0ae4233701	c10::IValue::IValue	void (std::array<T, N>)	RbTorchAI::C10:
 5dc8f71105eb16a6b176	c10::IValue::IValue	void (std::optional<T>)	RbTorchAI::C10::IValue.new	reference-shared	57
 db3b5259e9431510f069	c10::IValue::IValue	void (std::string)	RbTorchAI::C10::IValue.new	reference-shared	57
 39df3f67b23165dc4b86	c10::IValue::IValue	void (std::string_view)	RbTorchAI::C10::IValue.new	reference-shared	57
-4b26943f11c2af59b948	c10::IValue::IValue	void (std::tuple<Args...> &&)	RbTorchAI::C10::IValue.new	reference-shared	57
 82d3955b4a35d064aa31	c10::IValue::IValue	void (std::unordered_map<Key, Value>)	RbTorchAI::C10::IValue.new	reference-shared	57
 6559db714455e45147e5	c10::IValue::IValue	void (std::vector<T> &&)	RbTorchAI::C10::IValue.new	reference-shared	57
 55ede3f433500b238bde	c10::IValue::IValue	void (std::vector<T> &&)	RbTorchAI::C10::IValue.new	reference-shared	57
@@ -905,8 +893,6 @@ a2459b1274bf26b778e8	c10::IValue::toLayout	at::Layout () const	RbTorchAI::C10::I
 c87b98be0ef8eaf8b8d1	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () &&	RbTorchAI::C10::IValue#to_object	untested	2
 44f78b658e092780fb34	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () const &	RbTorchAI::C10::IValue#to_object	untested	2
 e5b468bf49d7ae2fd14a	c10::IValue::toObjectRef	ivalue::Object &() const	RbTorchAI::C10::IValue#to_object_ref	tested	1
-97b0020b41508eab4678	c10::IValue::toOptional	std::optional<T> ()	RbTorchAI::C10::IValue#to_optional	tested-shared	2
-06067a75d189ef1aa4df	c10::IValue::toOptional	std::optional<T> () const	RbTorchAI::C10::IValue#to_optional	tested-shared	2
 a9d2a5f2b38ae44d4927	c10::IValue::toOptionalStringRef	std::optional<std::reference_wrapper<const std::string>> () const	RbTorchAI::C10::IValue#to_optional_string_ref	tested	1
 2e7c26f9ca43f4797da8	c10::IValue::toOptionalTensorList	c10::List<std::optional<at::Tensor>> () &&	RbTorchAI::C10::IValue#to_optional_tensor_list	tested-shared	2
 aa5841e90ac34adc0c84	c10::IValue::toOptionalTensorList	c10::List<std::optional<at::Tensor>> () const &	RbTorchAI::C10::IValue#to_optional_tensor_list	tested-shared	2
@@ -1127,9 +1113,8 @@ c122e90530b078e7b49c	c10::MaybeOwnedTraitsGenericImpl::pointerFromBorrow	const o
 3f154a7b962925ab2cfe	c10::MemoryReportingInfoBase::memoryProfilingEnabled	bool () const	RbTorchAI::C10::MemoryReportingInfoBase#memory_profiling_enabled	untested	1
 de5757f069268a640a7f	c10::MemoryReportingInfoBase::reportMemoryUsage	void (void *, int64_t, size_t, size_t, Device)	RbTorchAI::C10::MemoryReportingInfoBase#report_memory_usage	untested	1
 ab0cabae1ff76adc25e0	c10::MemoryReportingInfoBase::reportOutOfMemory	void (int64_t, size_t, size_t, Device)	RbTorchAI::C10::MemoryReportingInfoBase#report_out_of_memory	untested	1
-432b15818cec897ed182	c10::MessageLogger::MessageLogger	void (const char *, int, int)	RbTorchAI::C10::MessageLogger.new	untested	1
 6d8a42e77b4882f64109	c10::MessageLogger::stream	std::stringstream &()	RbTorchAI::C10::MessageLogger#stream	untested	1
-8fb5fe9afd7c85ea141d	c10::MessageLogger::~MessageLogger	void ()	RbTorchAI::C10::MessageLogger#close	reference-name	1
+8fb5fe9afd7c85ea141d	c10::MessageLogger::~MessageLogger	void () noexcept(false)	RbTorchAI::C10::MessageLogger#close	reference-name	1
 db25a6dddaf6af8b7ec3	c10::MultiStreamGuard::MultiStreamGuard	void (ArrayRef<Stream>)	RbTorchAI::C10::MultiStreamGuard.new	untested	1
 8dc4d932f20949b121b8	c10::MultiStreamGuard::~MultiStreamGuard	void ()	RbTorchAI::C10::MultiStreamGuard#close	reference-name	1
 71606ff7df9c1b23db47	c10::NamedType::NamedType	void (TypeKind, std::optional<QualifiedName>)	RbTorchAI::C10::NamedType.new	tested	1
@@ -1177,13 +1162,11 @@ b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	RbTorchA
 f07fc5c29ebf41d98e52	c10::OperatorHandle::debug	const std::string &() const	RbTorchAI::C10::OperatorHandle#debug	tested	1
 394b0598c195f8160757	c10::OperatorHandle::dumpComputedTable	std::string () const	RbTorchAI::C10::OperatorHandle#dump_computed_table	untested	1
 0b3474f7bf9a6b273235	c10::OperatorHandle::dumpState	std::string () const	RbTorchAI::C10::OperatorHandle#dump_state	untested	1
-446442ed54bd370a26e8	c10::OperatorHandle::getPythonOp	PyObject *(c10::impl::PyInterpreter *, F) const	RbTorchAI::C10::OperatorHandle#get_python_op	tested	1
 c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	RbTorchAI::C10::OperatorHandle#get_tags	untested	1
 40d05714d75df0004560	c10::OperatorHandle::hasComputedKernelForDispatchKey	bool (DispatchKey) const	RbTorchAI::C10::OperatorHandle#has_computed_kernel_for_dispatch_key	reference-name	1
 03ea1ec884bec2e35591	c10::OperatorHandle::hasKernelForAnyDispatchKey	bool (DispatchKeySet) const	RbTorchAI::C10::OperatorHandle#has_kernel_for_any_dispatch_key	tested	1
 bd98b84cb86de437855c	c10::OperatorHandle::hasKernelForDispatchKey	bool (DispatchKey) const	RbTorchAI::C10::OperatorHandle#has_kernel_for_dispatch_key	tested	1
 641799ae4d902bb1d404	c10::OperatorHandle::hasSchema	bool () const	RbTorchAI::C10::OperatorHandle#has_schema	tested	1
-0702d56f1e9a5d7e84a4	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	untested	1
 9d3db3159450aef8f391	c10::OperatorHandle::isKernelFallthroughKernel	bool (DispatchKey) const	RbTorchAI::C10::OperatorHandle#is_kernel_fallthrough_kernel	untested	1
 c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#!=	untested	1
 8a486356be32dea70d9e	c10::OperatorHandle::operator=	OperatorHandle &(OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle#assign	reference-shared	2
@@ -1297,7 +1280,6 @@ e8de0c9751676835377b	c10::PrecomputedLazyValue::PrecomputedLazyValue<T>	void (T)
 b9f35b37315203694174	c10::PrecomputedLazyValue::get	const T &() const	RbTorchAI::C10::PrecomputedLazyValue#get	reference-name	1
 5de1579114220c9dd0f7	c10::PrintSequence	void (std::ostream &, Iter, Iter)	RbTorchAI::C10.print_sequence	untested	1
 f2a5e9227f71b3ca65c5	c10::PyHandleCache::PyHandleCache	void ()	RbTorchAI::C10::PyHandleCache.new	untested	1
-22738c54279e80075ae7	c10::PyHandleCache::ptr_or	PyObject *(impl::PyInterpreter *, F) const	RbTorchAI::C10::PyHandleCache#ptr_or	untested	1
 2a9af4b4e411d3586f88	c10::PyObjectHolder::extractTensors	std::vector<at::Tensor> ()	RbTorchAI::C10::PyObjectHolder#extract_tensors	untested	1
 c4c23db2e676c52799e9	c10::PyObjectHolder::getPyObject	PyObject *()	RbTorchAI::C10::PyObjectHolder#get_py_object	untested	1
 b7634b064b7c89ada742	c10::PyObjectHolder::toIValue	IValue (const TypePtr &, std::optional<int32_t>)	RbTorchAI::C10::PyObjectHolder#to_i_value	untested	1
@@ -1397,7 +1379,7 @@ c157d14c67773be66808	c10::SafePyObject::SafePyObject	void (SafePyObject &&) noex
 18edc35a8f6cbb2c0d6a	c10::SafePyObject::ptr	PyObject *(const c10::impl::PyInterpreter *) const	RbTorchAI::C10::SafePyObject#ptr	tested	1
 4f0b33d86d8cd95e895e	c10::SafePyObject::pyinterpreter	c10::impl::PyInterpreter &() const	RbTorchAI::C10::SafePyObject#pyinterpreter	untested	1
 398189ab447de8e5cdaa	c10::SafePyObject::release	PyObject *()	RbTorchAI::C10::SafePyObject#release	tested	1
-25f6ccd668d11082686e	c10::SafePyObject::~SafePyObject	void ()	RbTorchAI::C10::SafePyObject#close	reference-name	1
+25f6ccd668d11082686e	c10::SafePyObject::~SafePyObject	void () noexcept	RbTorchAI::C10::SafePyObject#close	reference-name	1
 c77270116d510775a4b3	c10::SafePyObjectT::SafePyObjectT<T>	void (PyObject *, c10::impl::PyInterpreter *)	RbTorchAI::C10::SafePyObjectT.new	untested	2
 0ea2baa20fb1e945e39f	c10::SafePyObjectT::SafePyObjectT<T>	void (SafePyObjectT<T> &&) noexcept	RbTorchAI::C10::SafePyObjectT.new	untested	2
 447de304db1b7939989e	c10::SafePyObjectT::~SafePyObjectT<T>	void ()	RbTorchAI::C10::SafePyObjectT#close	reference-name	1
@@ -1405,20 +1387,20 @@ c77270116d510775a4b3	c10::SafePyObjectT::SafePyObjectT<T>	void (PyObject *, c10:
 73b3ef5ed6316a123840	c10::Scalar::Scalar	void (Scalar &&) noexcept	RbTorchAI::Scalar.new	reference-shared	30
 cf8ed5226be168603361	c10::Scalar::Scalar	void (T)	RbTorchAI::Scalar.new	reference-shared	30
 5ae2fedfef0a322b111b	c10::Scalar::Scalar	void (T)	RbTorchAI::Scalar.new	reference-shared	30
-f30f796f0e9e2ae5268b	c10::Scalar::Scalar	void (at::Float8_e4m3fn)	RbTorchAI::Scalar.new	reference-shared	30
-4c465e595fdc49f846ab	c10::Scalar::Scalar	void (at::Float8_e4m3fnuz)	RbTorchAI::Scalar.new	reference-shared	30
-c7c2d31fe598eeb2127c	c10::Scalar::Scalar	void (at::Float8_e5m2)	RbTorchAI::Scalar.new	reference-shared	30
-c2f49cb3fad595ea3aa3	c10::Scalar::Scalar	void (at::Float8_e5m2fnuz)	RbTorchAI::Scalar.new	reference-shared	30
-e3e71866e2fe15ba7610	c10::Scalar::Scalar	void (at::Float8_e8m0fnu)	RbTorchAI::Scalar.new	reference-shared	30
+f30f796f0e9e2ae5268b	c10::Scalar::Scalar	void (c10::Float8_e4m3fn)	RbTorchAI::Scalar.new	reference-shared	30
+4c465e595fdc49f846ab	c10::Scalar::Scalar	void (c10::Float8_e4m3fnuz)	RbTorchAI::Scalar.new	reference-shared	30
+c7c2d31fe598eeb2127c	c10::Scalar::Scalar	void (c10::Float8_e5m2)	RbTorchAI::Scalar.new	reference-shared	30
+c2f49cb3fad595ea3aa3	c10::Scalar::Scalar	void (c10::Float8_e5m2fnuz)	RbTorchAI::Scalar.new	reference-shared	30
+e3e71866e2fe15ba7610	c10::Scalar::Scalar	void (c10::Float8_e8m0fnu)	RbTorchAI::Scalar.new	reference-shared	30
 7b1ba095b6e211796698	c10::Scalar::Scalar	void (c10::SymBool)	RbTorchAI::Scalar.new	reference-shared	30
 5a00e43726ffc118cee5	c10::Scalar::Scalar	void (c10::SymFloat)	RbTorchAI::Scalar.new	reference-shared	30
 b6f5613e25567d97a06c	c10::Scalar::Scalar	void (c10::SymInt)	RbTorchAI::Scalar.new	reference-shared	30
 e886e7a1e04a70421a50	c10::Scalar::Scalar	void (c10::complex<double>)	RbTorchAI::Scalar.new	reference-shared	30
 dd9ae38280d786ea10a0	c10::Scalar::Scalar	void (c10::complex<float>)	RbTorchAI::Scalar.new	reference-shared	30
 8f8f5a86568f470529bd	c10::Scalar::Scalar	void (const Scalar &)	RbTorchAI::Scalar.new	reference-shared	30
-483514eff631c67bc7fa	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t))	RbTorchAI::Scalar.new	reference-shared	30
-b14de536a5fc930b20b5	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::ComplexHalf>::t))	RbTorchAI::Scalar.new	reference-shared	30
-9432c24336151e48e13b	c10::Scalar::Scalar	void (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t))	RbTorchAI::Scalar.new	reference-shared	30
+483514eff631c67bc7fa	c10::Scalar::Scalar	void (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>)	RbTorchAI::Scalar.new	reference-shared	30
+b14de536a5fc930b20b5	c10::Scalar::Scalar	void (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::ComplexHalf>)	RbTorchAI::Scalar.new	reference-shared	30
+9432c24336151e48e13b	c10::Scalar::Scalar	void (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>)	RbTorchAI::Scalar.new	reference-shared	30
 d048df04364995dd933b	c10::Scalar::Scalar	void (double)	RbTorchAI::Scalar.new	reference-shared	30
 2a9913e66bce8b46d3b7	c10::Scalar::Scalar	void (float)	RbTorchAI::Scalar.new	reference-shared	30
 541b0c55ffea9a678e37	c10::Scalar::Scalar	void (int)	RbTorchAI::Scalar.new	reference-shared	30
@@ -1450,7 +1432,7 @@ b5dd96077da9ab531cbf	c10::Scalar::isSymbolic	bool () const	RbTorchAI::Scalar#is_
 7a25a63b288cd96caaaa	c10::Scalar::operator=	Scalar &(Scalar &&) noexcept	RbTorchAI::Scalar#assign	reference-shared	2
 581b4f508e83bcaac812	c10::Scalar::operator=	Scalar &(const Scalar &)	RbTorchAI::Scalar#assign	reference-shared	2
 963cec1aac2e05b7b323	c10::Scalar::to	T () const	RbTorchAI::Scalar#to	reference-name	1
-750a674522a30859b3a0	c10::Scalar::toBFloat16	at::BFloat16 () const	RbTorchAI::Scalar#to_bfloat16	untested	1
+750a674522a30859b3a0	c10::Scalar::toBFloat16	c10::BFloat16 () const	RbTorchAI::Scalar#to_bfloat16	untested	1
 2f004f5c3c537eda72c8	c10::Scalar::toBool	bool () const	RbTorchAI::Scalar#to_bool	tested	1
 29c831972e80696dcb84	c10::Scalar::toByte	uint8_t () const	RbTorchAI::Scalar#to_byte	untested	1
 61cba1ba7647d1c98f30	c10::Scalar::toChar	int8_t () const	RbTorchAI::Scalar#to_char	untested	1
@@ -1459,12 +1441,12 @@ b5dd96077da9ab531cbf	c10::Scalar::isSymbolic	bool () const	RbTorchAI::Scalar#is_
 b69302ff740a6ef78957	c10::Scalar::toComplexHalf	c10::complex<c10::Half> () const	RbTorchAI::Scalar#to_complex_half	tested	1
 530ca1add6e5c7263260	c10::Scalar::toDouble	double () const	RbTorchAI::Scalar#to_double	reference-name	1
 e52279c711176373f937	c10::Scalar::toFloat	float () const	RbTorchAI::Scalar#to_float	reference-name	1
-3248cbfc388c7822c8b8	c10::Scalar::toFloat8_e4m3fn	at::Float8_e4m3fn () const	RbTorchAI::Scalar#to_float8_e4m3fn	untested	1
-914d1c7cb6c7f60aec45	c10::Scalar::toFloat8_e4m3fnuz	at::Float8_e4m3fnuz () const	RbTorchAI::Scalar#to_float8_e4m3fnuz	untested	1
-fbb83ad2b5745217ea2e	c10::Scalar::toFloat8_e5m2	at::Float8_e5m2 () const	RbTorchAI::Scalar#to_float8_e5m2	untested	1
-a3a96525b8ebd05114f9	c10::Scalar::toFloat8_e5m2fnuz	at::Float8_e5m2fnuz () const	RbTorchAI::Scalar#to_float8_e5m2fnuz	untested	1
-bbd04ffdac369d3c8303	c10::Scalar::toFloat8_e8m0fnu	at::Float8_e8m0fnu () const	RbTorchAI::Scalar#to_float8_e8m0fnu	untested	1
-0c433920a8a471c15b87	c10::Scalar::toHalf	at::Half () const	RbTorchAI::Scalar#to_half	untested	1
+3248cbfc388c7822c8b8	c10::Scalar::toFloat8_e4m3fn	c10::Float8_e4m3fn () const	RbTorchAI::Scalar#to_float8_e4m3fn	untested	1
+914d1c7cb6c7f60aec45	c10::Scalar::toFloat8_e4m3fnuz	c10::Float8_e4m3fnuz () const	RbTorchAI::Scalar#to_float8_e4m3fnuz	untested	1
+fbb83ad2b5745217ea2e	c10::Scalar::toFloat8_e5m2	c10::Float8_e5m2 () const	RbTorchAI::Scalar#to_float8_e5m2	untested	1
+a3a96525b8ebd05114f9	c10::Scalar::toFloat8_e5m2fnuz	c10::Float8_e5m2fnuz () const	RbTorchAI::Scalar#to_float8_e5m2fnuz	untested	1
+bbd04ffdac369d3c8303	c10::Scalar::toFloat8_e8m0fnu	c10::Float8_e8m0fnu () const	RbTorchAI::Scalar#to_float8_e8m0fnu	untested	1
+0c433920a8a471c15b87	c10::Scalar::toHalf	c10::Half () const	RbTorchAI::Scalar#to_half	untested	1
 c3779b0fa670d193e435	c10::Scalar::toInt	int () const	RbTorchAI::Scalar#to_int	tested	1
 1d5a916f6b8916fad8ad	c10::Scalar::toLong	int64_t () const	RbTorchAI::Scalar#to_long	tested	1
 b437fc4bc00464ab45dc	c10::Scalar::toShort	int16_t () const	RbTorchAI::Scalar#to_short	untested	1
@@ -1888,7 +1870,7 @@ f7daf007eb8cbdd76076	c10::Symbol::is_prim	bool () const	RbTorchAI::C10::Symbol#i
 f9ca2072c41899ddd8f8	c10::Symbol::is_user	bool () const	RbTorchAI::C10::Symbol#is_user	untested	1
 f228c7688fe368582515	c10::Symbol::ns	Symbol () const	RbTorchAI::C10::Symbol#ns	untested	1
 160a15e2beeb912687e7	c10::Symbol::onnx	Symbol (const std::string &)	RbTorchAI::C10::Symbol.onnx	untested	1
-be3290e1e0c7e0d39614	c10::Symbol::operator unsigned int	unique_t () const	RbTorchAI::C10::Symbol#to_i	reference-name	1
+be3290e1e0c7e0d39614	c10::Symbol::operator unsigned int	unique_t () const noexcept	RbTorchAI::C10::Symbol#to_i	reference-name	1
 24a3c18e11a1280c0df6	c10::Symbol::prim	Symbol (const std::string &)	RbTorchAI::C10::Symbol.prim	untested	1
 9605aa7cd462a1cbe2f2	c10::Symbol::scope	Symbol (const std::string &)	RbTorchAI::C10::Symbol.scope	untested	1
 17c4d9baaab3cee33f41	c10::Symbol::toDisplayString	const char *() const	RbTorchAI::C10::Symbol#to_display_string	untested	1
@@ -2092,7 +2074,7 @@ b153fd1ae41eabcdcc1c	c10::TensorImpl::sym_strides_default	c10::SymIntArrayRef ()
 44747af8e9f1f37ddc87	c10::TensorImpl::unsafe_storage	const Storage &() const	RbTorchAI::C10::TensorImpl#unsafe_storage	untested	1
 42d8fbb6a333f3af719a	c10::TensorImpl::version_counter	const c10::VariableVersion &() const noexcept	RbTorchAI::C10::TensorImpl#version_counter	untested	1
 d79b4dbac665be372255	c10::TensorImpl::~TensorImpl	void () noexcept	RbTorchAI::C10::TensorImpl#close	reference-name	1
-c0929727a9d4924a9a87	c10::TensorOptions::TensorOptions	void ()	RbTorchAI::TensorOptions.new	reference-shared	7
+c0929727a9d4924a9a87	c10::TensorOptions::TensorOptions	void () noexcept	RbTorchAI::TensorOptions.new	reference-shared	7
 cab7336011754843b711	c10::TensorOptions::TensorOptions	void (Args &&...)	RbTorchAI::TensorOptions.new	reference-shared	7
 78ac8a60cc1f3519c399	c10::TensorOptions::TensorOptions	void (Layout)	RbTorchAI::TensorOptions.new	reference-shared	7
 00626d0e9843b048c85a	c10::TensorOptions::TensorOptions	void (MemoryFormat)	RbTorchAI::TensorOptions.new	reference-shared	7
@@ -2185,11 +2167,7 @@ dc5e2732f495b384c916	c10::ThreadLocal::operator*	Type &()	RbTorchAI::C10::Thread
 da8997e0a614c174002f	c10::ThreadLocal::operator=	ThreadLocal<Type> &(ThreadLocal<Type> &&) noexcept	RbTorchAI::C10::ThreadLocal#assign	reference-name	1
 350cb46ebfc05993e8ed	c10::ThreadLocal::~ThreadLocal<Type>	void ()	RbTorchAI::C10::ThreadLocal#close	reference-name	1
 19227a8753220d9a114b	c10::ThreadLocalDebugInfo::_forceCurrentDebugInfo	void (std::shared_ptr<ThreadLocalDebugInfo>)	RbTorchAI::C10::ThreadLocalDebugInfo._force_current_debug_info	untested	1
-a37ba999dea93fb32eb3	c10::ThreadLocalDebugInfo::_peek	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._peek	untested	1
-30393438bc5843147e5c	c10::ThreadLocalDebugInfo::_pop	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._pop	untested	1
-b436e8034bd529e0bf4c	c10::ThreadLocalDebugInfo::_push	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::ThreadLocalDebugInfo._push	untested	1
 6c0dc16e36dbf6aa8005	c10::ThreadLocalDebugInfo::current	std::shared_ptr<ThreadLocalDebugInfo> ()	RbTorchAI::C10::ThreadLocalDebugInfo.current	untested	1
-0063ce57cea09de6a900	c10::ThreadLocalDebugInfo::get	DebugInfoBase *(DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo.get	untested	1
 22aee7e0fa580395b572	c10::ThrowEnforceFiniteNotMet	void (const char *, const int, const char *, const char *, const void *)	RbTorchAI::C10.throw_enforce_finite_not_met	untested	3
 424ae3363c4c5a837055	c10::ThrowEnforceFiniteNotMet	void (const char *, const int, const char *, const std::string &, const void *)	RbTorchAI::C10.throw_enforce_finite_not_met	untested	3
 3e4b0935c38266ec6d00	c10::ThrowEnforceFiniteNotMet	void (const char *, const int, const char *, detail::CompileTimeEmptyString, const void *)	RbTorchAI::C10.throw_enforce_finite_not_met	untested	3
@@ -2367,7 +2345,7 @@ d63af3814070d6f8b6e8	c10::WeakOrStrongTypePtr::holds_empty_strong_ref	bool () co
 297b5fe7724c84e3e082	c10::WeakTypePtr::WeakTypePtr	void (std::weak_ptr<torch::jit::CompilationUnit>, TypePtr)	RbTorchAI::C10::WeakTypePtr.new	untested	1
 8967384d6a867b23daab	c10::_fastEqualsForContainer	bool (const IValue &, const IValue &)	RbTorchAI::C10::IValue#fast_equals_for_container	untested	1
 fbcacb820eec327bc678	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(T::hash(o) , size_t())	RbTorchAI::C10::HashDetail.dispatch_hash	untested	1
-ca519ebb2b625ce54e9e	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(std::hash<T>()(o) , type_if_not_enum<T, size_t>())	RbTorchAI::C10.hash_value	untested	10
+e1d1947d694d2e556652	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(std::hash<T>()(o) , type_if_not_enum<T, size_t>())	RbTorchAI::C10.hash_value	untested	10
 34ce9ec77e02168c56bf	c10::_hash_detail::dispatch_hash	std::enable_if_t<std::is_enum_v<T>, size_t> (const T &)	RbTorchAI::C10.hash_value	untested	10
 9ebc61eb1d45294bcc9c	c10::_hash_detail::simple_get_hash	size_t (const T &)	RbTorchAI::C10.simple_get_hash	untested	1
 31c0040c8c21df31e591	c10::_maybe_wrap_dim	T (T, T, bool)	RbTorchAI::C10.maybe_wrap_dim	untested	3
@@ -2379,9 +2357,7 @@ e8f5a8c6decc44e37ca9	c10::asIntArrayRefSlowAlloc	c10::DimVector (c10::SymIntArra
 291ca93cc2a9958038c7	c10::asIntArrayRefUnchecked	at::IntArrayRef (c10::SymIntArrayRef)	RbTorchAI::C10.as_int_array_ref_unchecked	untested	1
 12cce68f9ae3a57a49be	c10::backendToDeviceType	DeviceType (Backend)	RbTorchAI::C10.backend_to_device_type	reference	1
 a21bfeaaa149fb19ff30	c10::backendToDispatchKey	DispatchKey (Backend)	RbTorchAI::C10.backend_to_dispatch_key	reference	1
-f1b9cb8fd175ee8e454b	c10::basic_string_view::basic_string_view<CharT>	void () noexcept	RbTorchAI::C10::StringView.new	reference-shared	6
-15638ee571d92421fe23	c10::basic_string_view::operator basic_string<type-parameter-0-0, char_traits<type-parameter-0-0>, allocator<type-parameter-0-0>>	::std::basic_string<CharT> () const	RbTorchAI::C10::StringView#to_s	reference-shared	3
-f29aec8f4df23c92e24a	c10::basic_string_view::substr	basic_string_view<CharT> (size_type, size_type) const	RbTorchAI::C10::StringView#substr	tested	1
+15638ee571d92421fe23	c10::basic_string_view::operator basic_string<type-parameter-0-0, char_traits<type-parameter-0-0>, allocator<type-parameter-0-0>>	std::basic_string<CharT> () const	RbTorchAI::C10::StringView#to_s	reference-shared	3
 62e929062e5fc3e34b70	c10::bits16::bits16	void ()	RbTorchAI::C10::Bits16.new	tested-shared	2
 ffa585820a63199d6576	c10::bits16::bits16	void (uint16_t)	RbTorchAI::C10::Bits16.new	tested-shared	2
 19bfc5a738b28c91df44	c10::bits1x8::bits1x8	void ()	RbTorchAI::C10::Bits1x8.new	untested	2
@@ -2505,7 +2481,6 @@ fc1d4ff40e09760d40c3	c10::generic_to	c10::Dict<Key, Value> (IValue, _fake_type<c
 4898eca08073c1529640	c10::generic_to	c10::List<Elem> (IValue, _fake_type<c10::List<Elem>>)	RbTorchAI::C10.generic_to	untested	10
 0113edef42ceb973767b	c10::generic_to	std::array<Elem, N> (IValue, _fake_type<std::array<Elem, N>>)	RbTorchAI::C10.generic_to	untested	10
 1d2a4e2bb448fbcee213	c10::generic_to	std::optional<T> (IValue, _fake_type<std::optional<T>>)	RbTorchAI::C10.generic_to	untested	10
-b358a630441029b34708	c10::generic_to	std::tuple<Args...> (const IValue &, _fake_type<std::tuple<Args...>>)	RbTorchAI::C10.generic_to	untested	10
 1be716cefed7ff6dd791	c10::generic_to	std::unordered_map<K, V> (IValue, _fake_type<std::unordered_map<K, V>>)	RbTorchAI::C10.generic_to	untested	10
 048727d58f4b94da176f	c10::generic_to	std::vector<Elem> (IValue, _fake_type<std::vector<Elem>>)	RbTorchAI::C10.generic_to	untested	10
 ebd1010227f09e3b5063	c10::generic_to	tagged_capsule<T> (IValue, _fake_type<tagged_capsule<T>>)	RbTorchAI::C10.generic_to	untested	10
@@ -2517,7 +2492,6 @@ f6a6a0d1ab4d8e9c9d76	c10::getAutogradKeyFromBackend	DispatchKey (BackendComponen
 f36408d18eca0f23aaaf	c10::getCustomClassType	const c10::ClassTypePtr &()	RbTorchAI::C10.get_custom_class_type	untested	1
 4cec8463d39d1a28d5f6	c10::getCustomClassTypeImpl	c10::ClassTypePtr (const std::type_index &)	RbTorchAI::C10.get_custom_class_type_impl	untested	1
 97722acc3caea93450e6	c10::getDispatchTableIndexForDispatchKey	int (DispatchKey)	RbTorchAI::C10.get_dispatch_table_index_for_dispatch_key	reference	1
-5e31477df318a1cd3add	c10::getDtypeNames	std::pair<std::string, std::string> (c10::ScalarType)	RbTorchAI::C10.get_dtype_names	untested	1
 6e3e4cf041f92fac3a2b	c10::getFakeTypePtr	decltype(auto) ()	RbTorchAI::C10.get_fake_type_ptr	untested	1
 6377ed5be22108a0dbdc	c10::getFakeTypePtrCopy	TypePtr ()	RbTorchAI::C10.get_fake_type_ptr_copy	untested	1
 bd8378d3d1fa299c739f	c10::getGreaterThanComparator	IValueComparator (const IValue &)	RbTorchAI::C10.get_greater_than_comparator	untested	1
@@ -2571,8 +2545,8 @@ ab4d69e5959a77b1fbae	c10::initializeFunctionalityOffsetsAndMasks	std::array<Func
 66a3a47972030c998c9e	c10::intrusive_ptr::get	TTarget *() const noexcept	RbTorchAI::C10::IntrusivePtr#get	reference-shared	2
 e1493d971f2175fb46b3	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void () noexcept	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
 57cc960b09c7548a30c3	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (TTarget *, raw::DontIncreaseRefcount) noexcept	RbTorchAI::C10::IntrusivePtr.from_token	untested	1
-0ea3524a88fe20a5c8e2	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<From, FromNullType> &)	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
-a0e2dd181cbbdf281159	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<T, NullType> &)	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
+0ea3524a88fe20a5c8e2	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<From, FromNullType> &) noexcept	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
+a0e2dd181cbbdf281159	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<T, NullType> &) noexcept	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
 5c2cefc1a0ba61e6efe7	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (intrusive_ptr<From, FromNullType> &&) noexcept	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
 78dc0d42414cc7ba9f8f	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (intrusive_ptr<T, NullType> &&) noexcept	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
 1a93ed6952bd6e5c41ab	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (std::nullptr_t) noexcept	RbTorchAI::C10::IntrusivePtr.new	tested-shared	6
@@ -2724,7 +2698,6 @@ e59da765caa4b92826ca	c10::memoryProfilingEnabled	bool ()	RbTorchAI::C10.memory_p
 b0d021021b9da342807e	c10::merge_primitive	ShapeSymbol (const ShapeSymbol &, const ShapeSymbol &)	RbTorchAI::C10.merge_symbol	untested	1
 6a305e5acafb0809abc2	c10::merge_primitive	std::optional<Stride> (const std::optional<Stride> &, const std::optional<Stride> &)	RbTorchAI::C10.merge_stride	untested	1
 9247f2fa99a2a763cfe3	c10::merge_primitive	std::optional<T> (const std::optional<T> &, const std::optional<T> &)	RbTorchAI::C10.merge_primitive	untested	1
-e74a1cc2dc3bea629495	c10::mul_overflows	bool (int64_t, int64_t, int64_t *)	RbTorchAI::C10.mul_overflows	untested	2
 1dfbbe735331b2d413fa	c10::mul_overflows	bool (uint64_t, uint64_t, uint64_t *)	RbTorchAI::C10.mul_overflows	untested	2
 b8c008b6caa9baf9e0e7	c10::multiply_integers	c10::SymInt (Iter, Iter)	RbTorchAI::C10.multiply_sym_ints	untested	2
 fbf061ecc2a70b961507	c10::multiply_integers	c10::SymInt (const C &)	RbTorchAI::C10.multiply_sym_ints	untested	2
@@ -2745,7 +2718,6 @@ b689aa9dfcc8b77d637a	c10::operator!=	bool (caffe2::TypeMeta, ScalarType)	RbTorch
 8dcbaafe4553442b43b3	c10::operator!=	bool (const DataPtr &, std::nullptr_t) noexcept	RbTorchAI::C10::DataPtr#!=	untested	2
 f20351179acedd394bf8	c10::operator!=	bool (const Dict<Key_, Value_> &, const Dict<Key_, Value_> &)	RbTorchAI::C10::Dict#!=	untested	1
 12e23112c0df3c02c4b7	c10::operator!=	bool (const FunctionSchema &, const FunctionSchema &)	RbTorchAI::C10::FunctionSchema#!=	untested	1
-0997a0b837e1e62c7f89	c10::operator!=	bool (const List<T> &, const List<T> &)	RbTorchAI::C10::List#!=	untested	1
 78936ab4e414bc1ae90a	c10::operator!=	bool (const OperatorName &, const OperatorName &)	RbTorchAI::C10::OperatorName#!=	untested	1
 795e4aa472165764b7d9	c10::operator!=	bool (const SingletonOrSharedTypePtr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	untested	6
 a8082a221bcba89a0b92	c10::operator!=	bool (const SingletonOrSharedTypePtr<T> &, const SingletonTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#!=	untested	6
@@ -3142,7 +3114,7 @@ f54070dcce1371500874	c10::operator<<	std::ostream &(std::ostream &, DispatchKey)
 a1636dc58cb13dcf8d93	c10::operator<<	std::ostream &(std::ostream &, DispatchKeySet)	RbTorchAI::C10::DispatchKeySet#to_s	reference-name	1
 8181da47ce6344eb3e86	c10::operator<<	std::ostream &(std::ostream &, at::Layout)	RbTorchAI::C10.stream_string	untested	13
 1be4b30dd836c94c7ce3	c10::operator<<	std::ostream &(std::ostream &, at::MemoryFormat)	RbTorchAI::C10.stream_string	untested	13
-53ad0bceabb34d79e865	c10::operator<<	std::ostream &(std::ostream &, at::ScalarType)	RbTorchAI::C10.stream_string	untested	13
+53ad0bceabb34d79e865	c10::operator<<	std::ostream &(std::ostream &, c10::ScalarType)	RbTorchAI::C10.stream_string	untested	13
 dbe61285f196a176edd2	c10::operator<<	std::ostream &(std::ostream &, const AliasInfo &)	RbTorchAI::C10::AliasInfo#to_s	reference-name	1
 4242d96e3653890c13f2	c10::operator<<	std::ostream &(std::ostream &, const Argument &)	RbTorchAI::C10::Argument#to_s	reference-name	1
 4764efbe890252a93fcd	c10::operator<<	std::ostream &(std::ostream &, const BFloat16 &)	RbTorchAI::C10::BFloat16#to_s	reference-name	1
@@ -3182,7 +3154,6 @@ d2c225fa3b7a567bb045	c10::operator<=	bool (uint32_t, const SymInt &)	RbTorchAI::
 53354f1bf79942de5f3a	c10::operator<=	bool (uint64_t, const SymInt &)	RbTorchAI::C10::SymInt#<=	reference-shared	13
 c9562831a9495be0170f	c10::operator==	bool (ScalarType, caffe2::TypeMeta)	RbTorchAI::C10.dtype_equal	untested	2
 79ff9fd47ad2e6c14369	c10::operator==	bool (SingletonTypePtr<T>, SingletonTypePtr<U>)	RbTorchAI::C10::SingletonTypePtr#==	untested	1
-ee2ee8111c74c2d2c661	c10::operator==	bool (Symbol, Symbol)	RbTorchAI::C10::Symbol#==	untested	1
 9323d4d362aa46dfbc7c	c10::operator==	bool (caffe2::TypeMeta, ScalarType)	RbTorchAI::C10.dtype_equal	untested	2
 38cdead816478e2caf54	c10::operator==	bool (const AliasInfo &, const AliasInfo &)	RbTorchAI::C10::AliasInfo#==	untested	1
 b3c93212776fd2713dde	c10::operator==	bool (const Argument &, const Argument &)	RbTorchAI::C10::Argument#==	untested	1
@@ -3191,7 +3162,6 @@ a653f842e44b27632b62	c10::operator==	bool (const Dict<Key_, Value_> &, const Dic
 ad887759df9538ebb298	c10::operator==	bool (const FunctionSchema &, const FunctionSchema &)	RbTorchAI::C10::FunctionSchema#==	untested	1
 10213bc748d6bcfd015a	c10::operator==	bool (const List<T> &, const List<T> &)	RbTorchAI::C10::List#==	untested	1
 22c645065e4af14d9e4f	c10::operator==	bool (const OperatorName &, const OperatorName &)	RbTorchAI::C10::OperatorName#==	untested	1
-ab106a0d92f322e68802	c10::operator==	bool (const OptionalIntArrayRef &, const IntArrayRef &)	RbTorchAI::C10::OptionalArrayRef#==	untested	1
 42293211577bc8bd172d	c10::operator==	bool (const SingletonOrSharedTypePtr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	untested	6
 34e2224b8a4920d213a7	c10::operator==	bool (const SingletonOrSharedTypePtr<T> &, const SingletonTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	untested	6
 2b1f13c95537d92fcda3	c10::operator==	bool (const SingletonOrSharedTypePtr<T> &, const std::shared_ptr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	untested	6
@@ -3246,7 +3216,6 @@ d5417e102385a038fa12	c10::operator>=	bool (int32_t, const SymInt &)	RbTorchAI::C
 f84b2e93470a5d044a1d	c10::operator^	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#^	reference	1
 d1b9444a209c4756525e	c10::operator|	BFloat16 &(BFloat16 &, const BFloat16 &)	RbTorchAI::C10::BFloat16#|	reference	1
 d77b9c20ff005942aad8	c10::optTypeMetaToScalarType	std::optional<at::ScalarType> (std::optional<caffe2::TypeMeta>)	RbTorchAI::C10.opt_type_meta_to_scalar_type	untested	1
-a730c9f011128426b89e	c10::overflows	std::enable_if_t<is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	untested	4
 9df5e2b57f8751b62d37	c10::overflows	std::enable_if_t<std::is_floating_point_v<From>, bool> (From, bool)	RbTorchAI::C10.overflows	untested	4
 c87cd19c2a3f353ec98e	c10::overflows	std::enable_if_t<std::is_integral_v<From> && !std::is_same_v<From, bool>, bool> (From, bool)	RbTorchAI::C10.overflows	untested	4
 16c102a04deaf2aeb44a	c10::overflows	std::enable_if_t<std::is_same_v<From, bool>, bool> (From, bool)	RbTorchAI::C10.overflows	untested	4
@@ -3272,7 +3241,7 @@ f57908b8b001a70d1be7	c10::raw::intrusive_ptr::make_weak	T *(T *)	RbTorchAI::C10:
 f3a0bb0090daab840e84	c10::raw::intrusive_ptr::use_count	uint32_t (intrusive_ptr_target *)	RbTorchAI::C10::IntrusivePtr#raw_use_count	untested	1
 1ebeb53cf8dc36d3549a	c10::raw::weak_intrusive_ptr::decref	void (weak_intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_decref	untested	1
 b6ba60c2d196898fba35	c10::raw::weak_intrusive_ptr::incref	void (intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_incref	untested	2
-48a15c4fc0a35b7c4b85	c10::raw::weak_intrusive_ptr::incref	void (weak_intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_incref	untested	2
+6538d086d82ebf9df0e2	c10::raw::weak_intrusive_ptr::incref	void (weak_intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_incref	untested	2
 88a7f24545a374cbec14	c10::raw::weak_intrusive_ptr::lock	T *(T *)	RbTorchAI::C10::WeakIntrusivePtr#raw_lock	untested	1
 1c07d4b94845934ef023	c10::raw::weak_intrusive_ptr::use_count	uint32_t (weak_intrusive_ptr_target *)	RbTorchAI::C10::WeakIntrusivePtr#raw_use_count	untested	1
 430d50d0cdbaab7c5829	c10::register_privateuse1_backend	void (const std::string &)	RbTorchAI::C10.register_privateuse1_backend	untested	1
@@ -3315,7 +3284,7 @@ f6f50bbd6e4b1cbd84a2	c10::static_cast_with_inter_type::apply	uint8_t (src_t)	RbT
 c03199261287d57d982a	c10::static_intrusive_pointer_cast	intrusive_ptr<T> (intrusive_ptr<U>)	RbTorchAI::C10.static_intrusive_pointer_cast	untested	1
 5beb8c0e50e2c922bef1	c10::statically_known_true	bool (bool, const char *, int64_t)	RbTorchAI::C10.statically_known_true	reference	2
 5c9c215062cd588455cc	c10::statically_known_true	bool (const c10::SymBool &, const char *, int64_t)	RbTorchAI::C10.statically_known_true	untested	2
-f89ed33f2de82b614595	c10::str	decltype(auto) (const Args &...)	RbTorchAI::C10.str	untested	1
+f89ed33f2de82b614595	c10::str	auto (const Args &...)	RbTorchAI::C10.str	untested	1
 e1e3faae66626f1e7f35	c10::sum_integers	int64_t (Iter, Iter)	RbTorchAI::C10.sum_integers	untested	2
 24970f4b29c32a6973c6	c10::sum_integers	int64_t (const C &)	RbTorchAI::C10.sum_integers	untested	2
 78a14f084b4d2e350358	c10::swap	void (intrusive_ptr<TTarget, NullType> &, intrusive_ptr<TTarget, NullType> &) noexcept	RbTorchAI::C10.swap	untested	2
@@ -3372,10 +3341,10 @@ aa7796e2741d7204dfa5	c10::type_verbosity	TypeVerbosity ()	RbTorchAI::C10.type_ve
 baddbaccbd9d3e21ffe6	c10::unifyTypeList	std::optional<TypePtr> (at::ArrayRef<TypePtr>, std::ostream &, bool, const TypePtr &)	RbTorchAI::C10.unify_type_list	untested	1
 c0f0c8b56839527ca52b	c10::unifyTypes	std::optional<TypePtr> (const TypePtr &, const TypePtr &, bool, const TypePtr &)	RbTorchAI::C10.unify_types	untested	1
 1f118d660616c750d130	c10::unpackSymInt	typename remove_symint<T>::type (T)	RbTorchAI::C10.unpack_sym_int	untested	5
-68330f35a29473e465a9	c10::unpackSymInt	typename remove_symint<at::OptionalSymIntArrayRef>::type (at::OptionalSymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	untested	5
-12f9cafaa79d118e7f8c	c10::unpackSymInt	typename remove_symint<c10::SymInt>::type (c10::SymInt)	RbTorchAI::C10.unpack_sym_int	untested	5
-1dbd560d2e6e18e89e97	c10::unpackSymInt	typename remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	untested	5
-facdd413aa512441252f	c10::unpackSymInt	typename remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	untested	5
+68330f35a29473e465a9	c10::unpackSymInt	remove_symint<at::OptionalSymIntArrayRef>::type (at::OptionalSymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	untested	5
+12f9cafaa79d118e7f8c	c10::unpackSymInt	remove_symint<c10::SymInt>::type (c10::SymInt)	RbTorchAI::C10.unpack_sym_int	untested	5
+1dbd560d2e6e18e89e97	c10::unpackSymInt	remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	untested	5
+facdd413aa512441252f	c10::unpackSymInt	remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	untested	5
 d2dacb0ab1dfffa02112	c10::unshapedType	TypePtr (const TypePtr &)	RbTorchAI::C10.unshaped_type	untested	1
 0b1afedc30dca1641514	c10::util::crc64	crc64_t (const char *, size_t)	RbTorchAI::C10::Util.crc64	reference-shared	2
 f2bb9864bb7c91b1153c	c10::util::crc64	crc64_t (std::string_view)	RbTorchAI::C10::Util.crc64	reference-shared	2
@@ -3409,8 +3378,8 @@ b1a6868f85cc718a15f8	c10::weak_intrusive_ptr::reset	void () noexcept	RbTorchAI::
 18b713ae13d9530c903f	c10::weak_intrusive_ptr::swap	void (weak_intrusive_ptr<T, NullType> &) noexcept	RbTorchAI::C10::WeakStorage#swap	tested	1
 b20ad7132735a9e6a9d2	c10::weak_intrusive_ptr::use_count	uint32_t () const noexcept	RbTorchAI::C10::WeakStorage#use_count	tested	1
 873f6a319aaf1312531b	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const intrusive_ptr<TTarget, NullType> &)	RbTorchAI::C10::WeakIntrusivePtr.new	tested-shared	5
-b38c840ff4cd9ebc6ff2	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<From, FromNullType> &)	RbTorchAI::C10::WeakIntrusivePtr.new	tested-shared	5
-ec49ce11166b56c25c9f	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<T, NullType> &)	RbTorchAI::C10::WeakIntrusivePtr.new	tested-shared	5
+b38c840ff4cd9ebc6ff2	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<From, FromNullType> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	tested-shared	5
+ec49ce11166b56c25c9f	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<T, NullType> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	tested-shared	5
 0a065d88b80c7ee33da7	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<From, FromNullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	tested-shared	5
 e37eae3142e4df94568e	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<T, NullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	tested-shared	5
 e0f0684f3c08344ebfe6	c10::weak_intrusive_ptr::weak_use_count	uint32_t () const noexcept	RbTorchAI::C10::WeakStorage#weak_use_count	untested	1

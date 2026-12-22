@@ -29,16 +29,12 @@ c10::OptionalArrayRef::OptionalArrayRef	template-name
 c10::OptionalArrayRef::operator==	no-exact-name
 c10::OptionalArrayRef::~OptionalArrayRef	template-name
 c10::OptionalDeviceGuard::operator=	no-exact-name
-c10::Stream::is_capturing	no-exact-name
-c10::Stream::native_handle	no-exact-name
 c10::cuda::CUDAGuard::operator=	no-exact-name
 c10::cuda::CUDAMultiStreamGuard::operator=	no-exact-name
-c10::cuda::CUDAStream::is_capturing	no-exact-name
 c10::cuda::CUDAStream::operator cudaStream_t	no-exact-name
 c10::cuda::CUDAStreamGuard::operator=	no-exact-name
 c10::cuda::OptionalCUDAGuard::operator=	no-exact-name
 c10::cuda::OptionalCUDAStreamGuard::operator=	no-exact-name
-c10::xpu::XPUStream::is_capturing	no-exact-name
 c10::xpu::XPUStream::operator sycl::queue&	no-exact-name
 c10::xpu::XPUStream::operator sycl::queue*	no-exact-name
 contiguous	unqualified
@@ -89,18 +85,6 @@ torch::data::transforms::Normalize::Normalize	template-name
 torch::data::transforms::TensorLambda::TensorLambda	template-name
 torch::nn::Cloneable::Module	no-exact-name
 torch::nn::ModuleHolder::ModuleHolder	template-name
-torch::stable::Device::Device	stable-main
-torch::stable::Device::has_index	stable-main
-torch::stable::Device::index	stable-main
-torch::stable::Device::is_cpu	stable-main
-torch::stable::Device::is_cuda	stable-main
-torch::stable::Device::operator!=	stable-main
-torch::stable::Device::operator==	stable-main
-torch::stable::Device::set_index	stable-main
-torch::stable::Device::type	stable-main
-torch::stable::Generator::Generator	stable-main
-torch::stable::Generator::device	stable-main
-torch::stable::Generator::get	stable-main
 torch::stable::InferenceMode::InferenceMode	stable-main
 torch::stable::InferenceMode::is_enabled	stable-main
 torch::stable::InferenceMode::operator=	stable-main
@@ -113,30 +97,10 @@ torch::stable::SymInt::raw_word	stable-main
 torch::stable::SymInt::reclaim	stable-main
 torch::stable::SymInt::release	stable-main
 torch::stable::SymInt::~SymInt	stable-main
-torch::stable::Tensor::const_data_ptr	stable-main
-torch::stable::Tensor::defined	stable-main
-torch::stable::Tensor::device	stable-main
-torch::stable::Tensor::element_size	stable-main
-torch::stable::Tensor::get_device_index	stable-main
-torch::stable::Tensor::has_storage	stable-main
 torch::stable::Tensor::is_conj	stable-main
-torch::stable::Tensor::is_cpu	stable-main
 torch::stable::Tensor::is_inference	stable-main
 torch::stable::Tensor::is_neg	stable-main
-torch::stable::Tensor::layout	stable-main
-torch::stable::Tensor::mutable_data_ptr	stable-main
-torch::stable::Tensor::scalar_type	stable-main
-torch::stable::Tensor::set_requires_grad	stable-main
-torch::stable::Tensor::sizes	stable-main
-torch::stable::Tensor::storage_offset	stable-main
-torch::stable::Tensor::strides	stable-main
-torch::stable::accelerator::DeviceGuard::DeviceGuard	stable-main
-torch::stable::accelerator::DeviceGuard::set_index	stable-main
-torch::stable::accelerator::Stream::Stream	stable-main
-torch::stable::accelerator::Stream::id	stable-main
-torch::stable::accelerator::Stream::nativeHandle	stable-main
 torch::stable::accelerator::getCurrentCUDABlasHandle	stable-main
-torch::stable::accelerator::getCurrentDeviceIndex	stable-main
 torch::stable::add	stable-main
 torch::stable::all	stable-main
 torch::stable::amax	stable-main

@@ -43,7 +43,6 @@ fc765765ba2ea29f6d6b	c10::ClassType::repr_str	std::string () const	RbTorchAI::C1
 d034b6413408bd4e8229	c10::ClassType::str	std::string () const	RbTorchAI::C10::ClassType#str	native	inherited native Type method
 aa918e3fa2a4ed246ca5	c10::DebugInfoBase::DebugInfoBase	void ()	RbTorchAI::C10::DebugInfoBase.new	native	handles.cpp
 33bb3d68d5632401d914	c10::DebugInfoBase::~DebugInfoBase	void () noexcept	RbTorchAI::C10::DebugInfoBase#close	native	handles.cpp
-f55b21250e339ba32b87	c10::DebugInfoGuard::DebugInfoGuard	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::DebugInfoGuard.new	adapter	test_info / test_info_2
 0aec25fe5761d752d215	c10::DebugInfoGuard::DebugInfoGuard	void (std::shared_ptr<ThreadLocalDebugInfo>)	RbTorchAI::C10::DebugInfoGuard.new	adapter	test_info / test_info_2
 ae4edf5f3b8d2481b098	c10::DebugInfoGuard::~DebugInfoGuard	void ()	RbTorchAI::C10::DebugInfoGuard#close	adapter	test_info / test_info_2
 c032b3064feda415ca96	c10::DictType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::DictType#create_with_contained	adapter	Type#with_contained; matching arity
@@ -116,8 +115,6 @@ cce93befe18f0dc1cc85	c10::IValue::toEnumHolder	c10::intrusive_ptr<ivalue::EnumHo
 c87b98be0ef8eaf8b8d1	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () &&	RbTorchAI::C10::IValue#to_object	native	IValue cell; owning token, move via true
 44f78b658e092780fb34	c10::IValue::toObject	c10::intrusive_ptr<ivalue::Object> () const &	RbTorchAI::C10::IValue#to_object	native	IValue cell; owning token, move via true
 e5b468bf49d7ae2fd14a	c10::IValue::toObjectRef	ivalue::Object &() const	RbTorchAI::C10::IValue#to_object_ref	native	descriptors.cpp
-97b0020b41508eab4678	c10::IValue::toOptional	std::optional<T> ()	RbTorchAI::C10::IValue#to_optional	adapter	IValue::TARGETS
-06067a75d189ef1aa4df	c10::IValue::toOptional	std::optional<T> () const	RbTorchAI::C10::IValue#to_optional	adapter	IValue::TARGETS
 d3d03d604d54ce468822	c10::IValue::~IValue	void () noexcept	RbTorchAI::C10::IValue#close	native	descriptors.cpp
 14eeeaefcc4718ee74ab	c10::InferredType::InferredType	void (TypePtr)	RbTorchAI::C10::InferredType.new	adapter	ownership.rb
 e0503adb92216e938f97	c10::InferredType::InferredType	void (std::string)	RbTorchAI::C10::InferredType.new	adapter	ownership.rb
@@ -280,11 +277,7 @@ dc5e2732f495b384c916	c10::ThreadLocal::operator*	Type &()	RbTorchAI::C10::Thread
 da8997e0a614c174002f	c10::ThreadLocal::operator=	ThreadLocal<Type> &(ThreadLocal<Type> &&) noexcept	RbTorchAI::C10::ThreadLocal#assign	adapter	synchronization.rb
 350cb46ebfc05993e8ed	c10::ThreadLocal::~ThreadLocal<Type>	void ()	RbTorchAI::C10::ThreadLocal#close	adapter	synchronization.rb
 19227a8753220d9a114b	c10::ThreadLocalDebugInfo::_forceCurrentDebugInfo	void (std::shared_ptr<ThreadLocalDebugInfo>)	RbTorchAI::C10::ThreadLocalDebugInfo._force_current_debug_info	native	test_info / test_info_2
-a37ba999dea93fb32eb3	c10::ThreadLocalDebugInfo::_peek	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._peek	native	test_info / test_info_2
-30393438bc5843147e5c	c10::ThreadLocalDebugInfo::_pop	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._pop	native	test_info / test_info_2
-b436e8034bd529e0bf4c	c10::ThreadLocalDebugInfo::_push	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::ThreadLocalDebugInfo._push	native	test_info / test_info_2
 6c0dc16e36dbf6aa8005	c10::ThreadLocalDebugInfo::current	std::shared_ptr<ThreadLocalDebugInfo> ()	RbTorchAI::C10::ThreadLocalDebugInfo.current	native	test_info / test_info_2
-0063ce57cea09de6a900	c10::ThreadLocalDebugInfo::get	DebugInfoBase *(DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo.get	native	test_info / test_info_2
 566a47853fdc8540da98	c10::TupleType::createWithContained	TypePtr (std::vector<TypePtr>) const	RbTorchAI::C10::TupleType#create_with_contained	adapter	Type#with_contained; matching arity
 6f0bda33fed6d2e5e710	c10::TupleType::isSubtypeOfExt	bool (const Type &, std::ostream *) const	RbTorchAI::C10::TupleType#is_subtype_of_ext	native	descriptors.cpp
 8dcbef404527407884d3	c10::Type::SingletonOrSharedTypePtr::SingletonOrSharedTypePtr<T>	void ()	RbTorchAI::C10::Type::SingletonOrSharedTypePtr.new	adapter	ownership.rb
@@ -375,8 +368,8 @@ c61dc14f76ed7d4eaa66	c10::function_ref::operator bool	bool () const	RbTorchAI::C
 00bf20c0fac8a654e05a	c10::intrusive_ptr::defined	bool () const noexcept	RbTorchAI::C10::IntrusivePtr#defined	native	IValue cell; owning token, move via true
 66a3a47972030c998c9e	c10::intrusive_ptr::get	TTarget *() const noexcept	RbTorchAI::C10::IntrusivePtr#get	native	IValue cell; owning token, move via true
 e1493d971f2175fb46b3	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void () noexcept	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
-0ea3524a88fe20a5c8e2	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<From, FromNullType> &)	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
-a0e2dd181cbbdf281159	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<T, NullType> &)	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
+0ea3524a88fe20a5c8e2	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<From, FromNullType> &) noexcept	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
+a0e2dd181cbbdf281159	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (const intrusive_ptr<T, NullType> &) noexcept	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
 5c2cefc1a0ba61e6efe7	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (intrusive_ptr<From, FromNullType> &&) noexcept	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
 78dc0d42414cc7ba9f8f	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (intrusive_ptr<T, NullType> &&) noexcept	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
 1a93ed6952bd6e5c41ab	c10::intrusive_ptr::intrusive_ptr<T, NullType>	void (std::nullptr_t) noexcept	RbTorchAI::C10::IntrusivePtr.new	native	IValue cell; owning token, move via true
@@ -441,7 +434,6 @@ ac0bea4939328f6a62b0	c10::operator==	bool (const intrusive_ptr<TTarget1, NullTyp
 d9b67695eb52a05316b4	c10::operator==	bool (const intrusive_ptr<TTarget1, NullType1> &, std::nullptr_t) noexcept	RbTorchAI::C10::IntrusivePtr#==	adapter	IValue cell; owning token, move via true
 ca0c8a2bc6ebcd274265	c10::operator==	bool (const std::shared_ptr<T> &, const SingletonOrSharedTypePtr<U> &)	RbTorchAI::C10::Type::SingletonOrSharedTypePtr#==	adapter	ownership.rb
 91daf02f2e42676d91ab	c10::operator==	bool (const weak_intrusive_ptr<TTarget1, NullType1> &, const weak_intrusive_ptr<TTarget2, NullType2> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr#==	adapter	IValue cell; owning token, move via true
-a730c9f011128426b89e	c10::overflows	std::enable_if_t<is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp
 9df5e2b57f8751b62d37	c10::overflows	std::enable_if_t<std::is_floating_point_v<From>, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp
 c87cd19c2a3f353ec98e	c10::overflows	std::enable_if_t<std::is_integral_v<From> && !std::is_same_v<From, bool>, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp
 16c102a04deaf2aeb44a	c10::overflows	std::enable_if_t<std::is_same_v<From, bool>, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp
@@ -467,8 +459,8 @@ a3d102a36308c95ddaa0	c10::weak_intrusive_ptr::operator=	weak_intrusive_ptr<T, Nu
 cf9de8b81c6b6e02ac2e	c10::weak_intrusive_ptr::reclaim_copy	weak_intrusive_ptr<T, NullType> (TTarget *)	RbTorchAI::C10::WeakIntrusivePtr.reclaim_copy	native	IValue cell; owning token, move via true
 106036b40280d609993e	c10::weak_intrusive_ptr::release	TTarget *() noexcept	RbTorchAI::C10::WeakIntrusivePtr#release	native	IValue cell; owning token, move via true
 873f6a319aaf1312531b	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const intrusive_ptr<TTarget, NullType> &)	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
-b38c840ff4cd9ebc6ff2	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<From, FromNullType> &)	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
-ec49ce11166b56c25c9f	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<T, NullType> &)	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
+b38c840ff4cd9ebc6ff2	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<From, FromNullType> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
+ec49ce11166b56c25c9f	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (const weak_intrusive_ptr<T, NullType> &) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
 0a065d88b80c7ee33da7	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<From, FromNullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
 e37eae3142e4df94568e	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<T, NullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
 647b9dc91c9f1265d4ec	c10::weak_intrusive_ptr::~weak_intrusive_ptr<T, NullType>	void () noexcept	RbTorchAI::C10::WeakIntrusivePtr#close	native	IValue cell; owning token, move via true

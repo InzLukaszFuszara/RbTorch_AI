@@ -1,5 +1,4 @@
 id	cpp	type	ruby	binding	scope
-ca0fbaa693dc1c93fd11	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, const std::string &)	RbTorchAI::C10::AcceleratorError.new	native	location [function,file,line]; nil caller
 9d206d7186edc38ab6cf	c10::AcceleratorError::get_error_code	int32_t () const	RbTorchAI::C10::AcceleratorError#get_error_code	native	location [function,file,line]; nil caller
 63899039b56ab2e60cc6	c10::AliasInfo::AliasInfo	void (bool, const std::set<std::string> &, const std::set<std::string> &)	RbTorchAI::C10::AliasInfo.from_sets	adapter	qualified symbols
 50b36f13a1cecb8f5f11	c10::Allocator::allocate	DataPtr (size_t)	RbTorchAI::C10::Allocator#allocate	native	CPU; managed buffers; concrete shapes; typed pointers float32
@@ -9,8 +8,7 @@ a56009cfd5e23f561e49	c10::Allocator::clone	DataPtr (const void *, std::size_t)	R
 c22486278631a6526cef	c10::Allocator::raw_allocate	void *(size_t)	RbTorchAI::C10::Allocator#raw_allocate	native	CPU; managed buffers; concrete shapes; typed pointers float32
 dde96feb84527c674d5a	c10::Allocator::raw_deallocate	void (void *)	RbTorchAI::C10::Allocator#raw_deallocate	native	CPU; managed buffers; concrete shapes; typed pointers float32
 cfc703dfe99c631a5b2e	c10::Allocator::raw_deleter	DeleterFnPtr () const	RbTorchAI::C10::Allocator#raw_deleter	native	CPU; managed buffers; concrete shapes; typed pointers float32
-60030dfa285631be5939	c10::Allocator::~Allocator	void ()	RbTorchAI::C10::Allocator#close	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
-1556c29afb7f33fc4678	c10::Allocator::~Allocator	void () noexcept	RbTorchAI::C10::Allocator#close	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
+60030dfa285631be5939	c10::Allocator::~Allocator	void () noexcept	RbTorchAI::C10::Allocator#close	adapter	CPU; managed buffers; concrete shapes; typed pointers float32
 1c7f0ec5b167bbec0451	c10::ApproximateClockToUnixTimeConverter::ApproximateClockToUnixTimeConverter	void ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter.new	native	LibTorch
 a59375525b03a1ab08d9	c10::ApproximateClockToUnixTimeConverter::makeConverter	std::function<time_t (approx_time_t)> ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter#make_converter	native	LibTorch
 ac7a946a736326a326ab	c10::ApproximateClockToUnixTimeConverter::measurePair	UnixAndApproximateTimePair ()	RbTorchAI::C10::ApproximateClockToUnixTimeConverter.measure_pair	native	LibTorch
@@ -18,7 +16,7 @@ ac7a946a736326a326ab	c10::ApproximateClockToUnixTimeConverter::measurePair	UnixA
 117efaf3f3a0da01c9bd	c10::Argument::Argument	void (std::string, TypePtr, TypePtr, std::optional<int32_t>, std::optional<IValue>, bool, std::optional<AliasInfo>)	RbTorchAI::C10::Argument.new	native	LibTorch
 fdfa009b5617b1d390cd	c10::Argument::operator=	Argument &(Argument &&)	RbTorchAI::C10::Argument#assign	native	LibTorch
 1cf6c8c96d1ce97bbe42	c10::Argument::operator=	Argument &(const Argument &)	RbTorchAI::C10::Argument#assign	native	LibTorch
-b5424a26974f89e4159a	c10::Argument::~Argument	void ()	RbTorchAI::C10::Argument#close	native	LibTorch
+b5424a26974f89e4159a	c10::Argument::~Argument	void () noexcept	RbTorchAI::C10::Argument#close	native	LibTorch
 c0538c8a71c5c53410f6	c10::BoxedKernel::BoxedKernel	void ()	RbTorchAI::C10::BoxedKernel.new	native	LibTorch
 cc4869342a24a1084f6d	c10::BoxedKernel::isFallthrough	bool () const	RbTorchAI::C10::BoxedKernel#is_fallthrough	native	LibTorch
 a406604591394671583d	c10::BoxedKernel::isValid	bool () const	RbTorchAI::C10::BoxedKernel#is_valid	native	LibTorch
@@ -148,7 +146,6 @@ cf9b3e164f5688b64727	c10::ListType::get	TypePtr (const std::string &, TypePtr)	R
 6a488c2065bf3f3ee267	c10::OperatorHandle::callBoxedForDispatchKey	void (DispatchKey, Stack &) const	RbTorchAI::C10::OperatorHandle#call_boxed_for_dispatch_key	native	CPU tensors for explicit dispatch; IValue stacks
 b8c96487c797fe4278eb	c10::OperatorHandle::checkInvariants	void () const	RbTorchAI::C10::OperatorHandle#check_invariants	native	CPU tensors for explicit dispatch; IValue stacks
 c3c0168cc6054edc46bb	c10::OperatorHandle::getTags	c10::ArrayRef<at::Tag> () const	RbTorchAI::C10::OperatorHandle#get_tags	native	CPU tensors for explicit dispatch; IValue stacks
-0702d56f1e9a5d7e84a4	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	native	CPU tensors for explicit dispatch; IValue stacks
 c830aa9c3b249f6d84dc	c10::OperatorHandle::operator!=	bool (const OperatorHandle &) const	RbTorchAI::C10::OperatorHandle#!=	native	CPU tensors for explicit dispatch; IValue stacks
 8a486356be32dea70d9e	c10::OperatorHandle::operator=	OperatorHandle &(OperatorHandle &&) noexcept	RbTorchAI::C10::OperatorHandle#assign	native	CPU tensors for explicit dispatch; IValue stacks
 e237b6943bf18424f754	c10::OperatorHandle::operator=	OperatorHandle &(const OperatorHandle &) noexcept	RbTorchAI::C10::OperatorHandle#assign	native	CPU tensors for explicit dispatch; IValue stacks
@@ -335,7 +332,7 @@ f76d46d1f272a8b733c4	c10::Warning::source_location	const SourceLocation &() cons
 dbb0fbfd6c1a76645405	c10::WarningUtils::WarnAlways::~WarnAlways	void ()	RbTorchAI::C10::WarnAlways#close	native	LibTorch
 b6bd75fea08248ed23a3	c10::WarningUtils::get_warnAlways	bool () noexcept(true)	RbTorchAI::C10.get_warn_always	native	LibTorch
 d9342e7ffc3002444ff9	c10::WarningUtils::set_warnAlways	void (bool) noexcept(true)	RbTorchAI::C10.set_warn_always	native	LibTorch
-ca519ebb2b625ce54e9e	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(std::hash<T>()(o) , type_if_not_enum<T, size_t>())	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
+e1d1947d694d2e556652	c10::_hash_detail::dispatch_hash	auto (const T &) -> decltype(std::hash<T>()(o) , type_if_not_enum<T, size_t>())	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
 34ce9ec77e02168c56bf	c10::_hash_detail::dispatch_hash	std::enable_if_t<std::is_enum_v<T>, size_t> (const T &)	RbTorchAI::C10.hash_value	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
 9ebc61eb1d45294bcc9c	c10::_hash_detail::simple_get_hash	size_t (const T &)	RbTorchAI::C10.simple_get_hash	native	int64, pairs, tuples, vectors, complex<double>, dtype, string
 c5187bf9ad3003aeed8e	c10::asIntArrayRefSlow	at::IntArrayRef (c10::SymIntArrayRef, const char *, int64_t)	RbTorchAI::C10.as_int_array_ref_slow	adapter	concrete SymInt, Ruby arrays and positions
@@ -421,7 +418,7 @@ c87cf9fcd5d5549ff2c3	c10::operator<<	std::ostream &(std::ostream &, ArrayRef<T>)
 f54070dcce1371500874	c10::operator<<	std::ostream &(std::ostream &, DispatchKey)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
 8181da47ce6344eb3e86	c10::operator<<	std::ostream &(std::ostream &, at::Layout)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
 1be4b30dd836c94c7ce3	c10::operator<<	std::ostream &(std::ostream &, at::MemoryFormat)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
-53ad0bceabb34d79e865	c10::operator<<	std::ostream &(std::ostream &, at::ScalarType)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
+53ad0bceabb34d79e865	c10::operator<<	std::ostream &(std::ostream &, c10::ScalarType)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
 ddc636ae0c5e00e9436f	c10::operator<<	std::ostream &(std::ostream &, const Device &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
 01a0d909ec25e748348c	c10::operator<<	std::ostream &(std::ostream &, const Scalar &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
 8bfc8a6c6e3eb44d5923	c10::operator<<	std::ostream &(std::ostream &, const Stream &)	RbTorchAI::C10.stream_string	native	output as string; integer Scalar
@@ -448,7 +445,7 @@ d60e1e0e5648ae957f62	c10::set_default_dtype	void (caffe2::TypeMeta)	RbTorchAI::C
 5a85845459f640821ba6	c10::sha1::reset	void ()	RbTorchAI::C10::Sha1#reset	native	LibTorch
 cc8777ab3255f31e6f15	c10::sha1::sha1	void (const std::string &)	RbTorchAI::C10::Sha1.new	native	LibTorch
 42624dbc5c109831f15e	c10::sha1::str	std::string ()	RbTorchAI::C10::Sha1#str	native	LibTorch
-f89ed33f2de82b614595	c10::str	decltype(auto) (const Args &...)	RbTorchAI::C10.str	adapter	strings and integers
+f89ed33f2de82b614595	c10::str	auto (const Args &...)	RbTorchAI::C10.str	adapter	strings and integers
 5bf13ededd73b80b729d	c10::toBackendComponent	BackendComponent (DeviceType)	RbTorchAI::C10.device_backend_component	adapter	via TensorOptions
 cdf396bc0473552ca8d3	c10::toRuntimePerBackendFunctionalityKey	DispatchKey (DispatchKey, BackendComponent)	RbTorchAI::C10.to_runtime_per_backend_functionality_key	native	CPU, supported primitive types
 08f6953ec9ed70a8b477	c10::toString	const char *(AliasAnalysisKind)	RbTorchAI::C10.format_value	native	kind, value; integer Scalar
@@ -469,8 +466,8 @@ a9e13308b82e683b1f92	c10::toString	std::string (const Type &)	RbTorchAI::C10.for
 aa7796e2741d7204dfa5	c10::type_verbosity	TypeVerbosity ()	RbTorchAI::C10.type_verbosity	native	CPU, supported primitive types
 baddbaccbd9d3e21ffe6	c10::unifyTypeList	std::optional<TypePtr> (at::ArrayRef<TypePtr>, std::ostream &, bool, const TypePtr &)	RbTorchAI::C10.unify_type_list	native	CPU, supported primitive types
 1f118d660616c750d130	c10::unpackSymInt	typename remove_symint<T>::type (T)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
-68330f35a29473e465a9	c10::unpackSymInt	typename remove_symint<at::OptionalSymIntArrayRef>::type (at::OptionalSymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
-12f9cafaa79d118e7f8c	c10::unpackSymInt	typename remove_symint<c10::SymInt>::type (c10::SymInt)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
-1dbd560d2e6e18e89e97	c10::unpackSymInt	typename remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
-facdd413aa512441252f	c10::unpackSymInt	typename remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+68330f35a29473e465a9	c10::unpackSymInt	remove_symint<at::OptionalSymIntArrayRef>::type (at::OptionalSymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+12f9cafaa79d118e7f8c	c10::unpackSymInt	remove_symint<c10::SymInt>::type (c10::SymInt)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+1dbd560d2e6e18e89e97	c10::unpackSymInt	remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
+facdd413aa512441252f	c10::unpackSymInt	remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
 0d346794cac6bee5cbf8	c10::warn	void (const Warning &)	RbTorchAI::C10.warn	native	LibTorch

@@ -43,6 +43,22 @@ Subcommands (run from the repository root, nothing is built or tested):
       and the RDoc blocks of the `missing` Ruby methods from lib/rbtorch_ai/*.rb, with classes
       and modules left empty. Tests and hand-written Ruby code are fixed by hand.
 
+  windows SCOPE CPU_SCAN
+      Windows profile of the new release without a Windows machine: the rows of CPU_SCAN (the new
+      cpu.tsv), less the IDs that SCOPE (audit/scope.tsv of the old release) has in cpu but not in
+      windows, plus the old windows-only rows (MSVC spellings such as `long` or a missing noexcept)
+      whose header is still there, shifted like the nearest kept declaration of that header. Prints a <profile>.tsv. ID added in the new
+      release take the cpu membership until .github/workflows/api-inventory.yml is run on Windows.
+
+  rescope OUT
+      After audit/scope.tsv is rebuilt for the new release (tools/api_scope.py --upgrade OUT): drops
+      from the ID tables in audit/ the rows whose ID the new scope no longer has or reopens (`added`
+      and `changed` in OUT/declarations.tsv), copies type, header and profiles of kept IDs from the
+      new scope, and lists every public ID without a binding in the open table of its stage
+      (registries c10-overloads.tsv and aten-overloads.tsv get it as `unmapped`). With OUT/methods.tsv
+      (tools/removed_methods.rb) also writes OUT/unscoped.tsv: Ruby methods still bound whose name no
+      ID table of audit/ mentions any more.
+
   summary OUT
       Counts per stage and change kind from the tables present in OUT (OUT/summary.tsv).
 
@@ -323,6 +339,38 @@ def removed(out, new):
     print(f"removed: {len(rows)} IDs")
 
 
+def windows(scope, cpu_scan):
+    old = read(scope)
+    profiles = defaultdict(set)
+    for r in old:
+        profiles[r["id"].split(".")[0]].update(r["profiles"].split(","))
+    linux_only = {key for key, value in profiles.items() if "cpu" in value and "windows" not in value}
+    new = read(cpu_scan)
+    rows = [r for r in new if r["identity"] not in linux_only]
+    by_id = {r["identity"]: r for r in new}
+    anchors = defaultdict(list)
+    for r in old:
+        twin = by_id.get(r["id"].split(".")[0])
+        if "cpu" in r["profiles"].split(",") and twin and twin["header"] == r["header"]:
+            anchors[r["header"]].append((int(r["line"]), int(twin["line"])))
+    kept = 0
+    for r in old:
+        names = r["profiles"].split(",")
+        if "windows" not in names or "cpu" in names or r["status"] == "removed" or not anchors[r["header"]]:
+            continue
+        # The nearest kept declaration of the same header gives the line shift.
+        line, moved = min(anchors[r["header"]], key=lambda pair: abs(pair[0] - int(r["line"])))
+        kept += 1
+        rows.append({"cpp": r["cpp"], "type": r["type"], "header": r["header"],
+                     "line": str(moved + int(r["line"]) - line), "identity": r["id"].split(".")[0],
+                     "template": r["template"]})
+    writer = csv.writer(sys.stdout, delimiter="\t", lineterminator="\n")
+    writer.writerow(("cpp", "type", "header", "line", "identity", "template"))
+    writer.writerows(sorted({(r["cpp"], r["type"], r["header"], r["line"], r["identity"], r["template"])
+                             for r in rows}))
+    print(f"windows: {len(rows)} rows, {kept} windows-only rows kept", file=sys.stderr)
+
+
 KEEP_TABLES = ("scope.tsv", "scope-summary.tsv", "non-public.tsv", "sphinx-delta.tsv")
 MARK = "\x00"
 OPENING = re.compile(r"^(\s*)(class|module)\s+([A-Z][\w:]*)")
@@ -407,21 +455,107 @@ def prune(new, methods):
     print(f"prune: {tables} tables, {len(missing)} missing Ruby methods")
 
 
+# Stage -> (tables whose IDs count as bound, open table). The 1.3 and 1.4 registries list every ID.
+STAGE_TABLES = {"1.3": ("c10-overloads.tsv", "c10-open.tsv"), "1.4": ("aten-overloads.tsv", "aten-open.tsv"),
+                "1.5": ("autograd-implemented.tsv", "autograd-open.tsv"),
+                "1.6": ("nn-implemented.tsv", "nn-open.tsv"),
+                "1.7": ("training-implemented.tsv", "training-open.tsv"),
+                "1.8": ("jit-implemented.tsv", "jit-open.tsv"), "1.9": ("ext-implemented.tsv", "ext-open.tsv")}
+
+
+OPEN_TABLES = {open_table for _, open_table in STAGE_TABLES.values()}
+
+
+def rescope(out):
+    scope = {r["id"]: r for r in read(AUDIT / "scope.tsv")}
+    changes = {r["new_id"]: r for r in read(out / "declarations.tsv") if r["change"] in ("added", "changed")}
+    old, new = out.name.split("-", 1)
+    # A removed ID whose declaration (name, type, header) is still in the new scope under another ID:
+    # IDs derived from colliding Clang USRs (tools/api_scope.py) changed with the line until 2.3.
+    by_declaration = {(r["cpp"], r["type"], r["header"]): r["id"] for r in scope.values() if r["status"] == "public"}
+    renamed = {r["old_id"]: by_declaration[r["cpp"], r["old_type"], r["old_header"]]
+               for r in read(out / "declarations.tsv")
+               if r["change"] == "removed" and (r["cpp"], r["old_type"], r["old_header"]) in by_declaration}
+
+    def note(uid):
+        change = changes.get(uid)
+        if change and change["change"] == "changed":
+            return f"changed in LibTorch {new}, was {change['old_id']}"
+        return f"added in LibTorch {new}" if change else f"public since LibTorch {new}"
+
+    tables = 0
+    for path in sorted(AUDIT.glob("*.tsv")):
+        if path.name in KEEP_TABLES or path.name.startswith(("libtorch-", "removed-", "api-")):
+            continue
+        rows = read(path)
+        with path.open(encoding="utf-8") as stream:
+            header = stream.readline().rstrip("\n").split("\t")
+        if not header or header[0] != "id":
+            continue
+        kept, seen = [], set()
+        for r in rows:
+            r = {**r, "id": renamed.get(r["id"], r["id"])}
+            if r["id"] in seen:  # two old IDs of one declaration (per-ABI USRs merged in the new release)
+                continue
+            seen.add(r["id"])
+            current = scope.get(r["id"]) or scope.get(r["id"].split(".")[0])
+            reopened = r["id"].split(".")[0] in changes and r.get("status") != "unmapped"
+            if not current or (reopened and path.name not in OPEN_TABLES):
+                continue
+            kept.append({**r, **{key: current[key] for key in ("type", "header", "profiles") if key in r}})
+        if kept != rows:
+            write(path, header, [[r[key] for key in header] for r in kept])
+            tables += 1
+            print(f"{path.relative_to(libtorch.ROOT)}: -{len(rows) - len(kept)} rows")
+    for stage_name, (bound, open_table) in STAGE_TABLES.items():
+        known = {r["id"] for name in (bound, open_table) for r in read(AUDIT / name)}
+        missing = [r for r in scope.values() if r["stage"] == stage_name and r["status"] == "public"
+                   and r["id"] not in known]
+        if not missing:
+            continue
+        for name in (bound, open_table) if bound.endswith("-overloads.tsv") else (open_table,):
+            with (AUDIT / name).open(encoding="utf-8") as stream:
+                header = stream.readline().rstrip("\n").split("\t")
+            rows = [[r[key] for key in header] for r in read(AUDIT / name)]
+            for r in missing:
+                lead = changes.get(r["id"], {}).get("ruby", "-")
+                values = {"id": r["id"], "cpp": r["cpp"], "type": r["type"], "profiles": r["profiles"],
+                          "ruby_candidates": "-", "status": "unmapped", "ruby": lead, "class": lead,
+                          "remaining": note(r["id"]), "scope": note(r["id"])}
+                rows.append([values[key] for key in header])
+            write(AUDIT / name, header, rows)
+        print(f"{stage_name}: {len(missing)} open IDs ({open_table})")
+    if (out / "methods.tsv").is_file():
+        named = set()
+        for path in AUDIT.glob("*.tsv"):
+            if not path.name.startswith(("removed-", "api-")):
+                for r in read(path):
+                    for key in ("ruby", "ruby_candidate", "ruby_candidates", "class"):
+                        named.update(part.strip() for part in re.split(r" \| |;", r.get(key) or "-"))
+        unscoped = [(r["ruby"], r["binding"]) for r in read(out / "methods.tsv")
+                    if r["status"] == "defined" and r["ruby"] not in named]
+        write(out / "unscoped.tsv", ("ruby", "binding"), unscoped)
+        print(f"unscoped: {len(unscoped)} Ruby methods")
+    print(f"rescope: {tables} tables ({old} -> {new})")
+
+
 def main(argv):
     commands = {"declarations": (declarations, 3), "operators": (operators, 3), "symbols": (symbols, 3),
                 "sources": (sources, 3), "build": (build, 2), "removed": (removed, 2), "prune": (prune, 2),
-                "summary": (summary, 1)}
+                "summary": (summary, 1), "windows": (windows, 2), "rescope": (rescope, 1)}
     if not argv or argv[0] not in commands or len(argv) - 1 != commands[argv[0]][1]:
         raise SystemExit(__doc__)
     function, _ = commands[argv[0]]
     if function is removed:
         return removed(Path(argv[1]), argv[2])
+    if function is windows:
+        return windows(Path(argv[1]), Path(argv[2]))
     if function is prune:
         return prune(argv[1], Path(argv[2]))
     *args, out = argv[1:]
     out = Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    if function is summary:
+    if function in (summary, rescope):
         function(out)
     else:
         function(*[a if function is sources else Path(a) for a in args], out)

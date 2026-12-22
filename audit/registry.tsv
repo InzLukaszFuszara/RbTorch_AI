@@ -95,5 +95,4 @@ bd98b84cb86de437855c	c10::OperatorHandle::hasKernelForDispatchKey	RbTorchAI::C10
 e26c0d94e3738f7794e3	c10::Dispatcher::findSchema	RbTorchAI::C10::Dispatcher#find_schema
 586e4c12d406576af856	c10::Dispatcher::findSchemaOrThrow	RbTorchAI::C10::Dispatcher#find_schema_or_throw
 1e5dc71f17064e4a130a	c10::Dispatcher::getRegistrationsForDispatchKey	RbTorchAI::C10::Dispatcher#get_registrations_for_dispatch_key
-5bd2e80b6be0f1b37057	c10::Dispatcher::hasBackendFallbackForDispatchKey	RbTorchAI::C10::Dispatcher#has_backend_fallback_for_dispatch_key
 973ca2f61deeca49bbb2	c10::Dispatcher::getAllOpNamesForDispatchKey	RbTorchAI::C10::Dispatcher#get_all_op_names_for_dispatch_key

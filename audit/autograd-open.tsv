@@ -1,1 +1,66 @@
 id	cpp	type
+eda9b168fd3647563339	at::Tensor::register_hook	unsigned int (T &&) const
+15f1bae612eb5352937b	at::TensorBase::register_hook	unsigned int (T &&) const
+545968b67adc996aeabb	torch::autograd::AnomalyMetadata::assign_parent	void (const c10::intrusive_ptr<Node> &)
+4f060806fc6771c145e9	torch::autograd::AutogradMeta::grad_dtype	std::optional<at::ScalarType> (const at::TensorBase &) const
+17f5dc772e7bcec1e2ed	torch::autograd::AutogradMeta::set_grad_dtype	void (const std::optional<at::ScalarType> &, const at::TensorBase &)
+15cd1b2110000e3186ad	torch::autograd::CppNode::release_resources	void ()
+bd813ec4622e108bd613	torch::autograd::CppNode::set_ctx_grad_fn	void (c10::intrusive_ptr<Node>)
+2a615e572b1bcdda6d49	torch::autograd::Edge::Edge	void (c10::intrusive_ptr<Node>, uint32_t) noexcept
+414db86e794ea270bd20	torch::autograd::ForwardADLevel::has_any_level	bool ()
+26b99b7ba6ab269e4e87	torch::autograd::ForwardADLevel::insert	void (std::shared_ptr<ForwardGrad>)
+c4ab114ec24a881aea25	torch::autograd::ForwardGrad::set_value	void (at::Tensor, uint64_t)
+9d852f9e83c13bf5a87c	torch::autograd::GraphTask::set_exception	void (std::exception_ptr, const c10::intrusive_ptr<Node> &)
+ca61c97045e684c93693	torch::autograd::GraphTask::set_exception_without_signal	void (const c10::intrusive_ptr<Node> &)
+47a62cfdf94d00a9ccf6	torch::autograd::InputBuffer::add	void (size_t, Variable &&, const std::optional<c10::Stream> &, const std::optional<c10::Stream> &, Node *)
+bc5053d6f0fe2f429fc8	torch::autograd::InputBuffer::get_for_direct_accumulation	Variable (size_t, const std::optional<c10::Stream> &, const std::optional<c10::Stream> &)
+0f4b3226d9a3f82fb939	torch::autograd::InputBuffer::~InputBuffer	void ()
+4b27d4284c3e5ec68e7f	torch::autograd::InputMetadata::InputMetadata	void (const at::TensorOptions &, MetadataShape, bool, bool, std::optional<at::ScalarType>)
+9ef9225631b830580fdd	torch::autograd::InputMetadata::grad_dtype	std::optional<at::ScalarType> () const
+91676bb1544c0174b649	torch::autograd::InputMetadata::set_grad_dtype	void (const std::optional<at::ScalarType> &)
+f04528a63088c28786b0	torch::autograd::Node::add_input_metadata	uint32_t (const at::TensorOptions &, c10::SymIntArrayRef, bool, bool, std::optional<at::ScalarType>) noexcept
+41cc472dd71655796c6f	torch::autograd::Node::decref_pyobject	void () const noexcept
+a123ce89cc65d87d6f33	torch::autograd::Node::forward_op_name	std::string () const
+3a29f95f146bee4e6e9d	torch::autograd::Node::getptr	c10::intrusive_ptr<Node> ()
+70d66b82ee5d2c9c1db1	torch::autograd::Node::incref_pyobject	void () const noexcept
+bb8fd47c5687fdb275c1	torch::autograd::Node::node_creation_hooks_fired	bool () const noexcept
+332901ce363781f96fae	torch::autograd::Node::pyobj_slot	c10::impl::PyObjectSlot *() noexcept
+cc10608e5b04b673e9d0	torch::autograd::Node::pyobj_slot	const c10::impl::PyObjectSlot *() const noexcept
+6cb46282a74299f74669	torch::autograd::Node::release_resources	void ()
+30ebf5a99a61e6fa2901	torch::autograd::Node::set_node_creation_hooks_fired	void () noexcept
+30581c6869d2097f7d22	torch::autograd::Node::try_incref_pyobject	bool () const noexcept
+40ec7b3fd1a573bad35f	torch::autograd::NodeGuard::NodeGuard	void (c10::intrusive_ptr<Node>)
+8cd45bb3709e073e93d7	torch::autograd::SavedVariable::get_raw_data	std::optional<at::Tensor> () const
+20ca2b1d15a2b6a1da58	torch::autograd::SavedVariable::retrieve_unpack_hook	std::optional<c10::SafePyObject> () const
+c23afd8ce93713f707f4	torch::autograd::SavedVariable::unpack	Variable (c10::intrusive_ptr<Node>) const
+b65340ea13cd4f2159c0	torch::autograd::SavedVariableHooks::SavedVariableHooks	void ()
+2090b34cb274dffd3e25	torch::autograd::SavedVariableHooks::retrieve_unpack_hook	std::optional<c10::SafePyObject> () const
+4290bfe7d7d27010a2aa	torch::autograd::VariableHooks::grad_dtype	std::optional<c10::ScalarType> (const at::TensorBase &) const
+9b178fb39b3e807d7abb	torch::autograd::VariableHooks::grad_fn	const c10::intrusive_ptr<torch::autograd::Node> &(const at::TensorBase &) const
+a04593401acfff958a54	torch::autograd::VariableHooks::set_grad_dtype	void (const at::TensorBase &, const std::optional<c10::ScalarType> &) const
+3a775aa8c8fecc27f8f8	torch::autograd::_wrap_outputs	std::vector<std::optional<Variable>> (at::ArrayRef<const Variable *>, const std::unordered_set<at::TensorImpl *> &, const std::unordered_set<at::TensorImpl *> &, const at::ArrayRef<std::optional<Variable>>, const c10::intrusive_ptr<Node> &, const _jvp_fn_t &, const std::unordered_set<at::TensorImpl *> &, const _view_as_self_fn_t &, bool, c10::intrusive_ptr<Node> &)
+616b939cd2f696048a73	torch::autograd::_wrap_outputs	std::vector<std::optional<Variable>> (const variable_list &, const std::unordered_set<at::TensorImpl *> &, const std::unordered_set<at::TensorImpl *> &, const at::ArrayRef<std::optional<Variable>>, const c10::intrusive_ptr<Node> &, const _jvp_fn_t &, const std::unordered_set<at::TensorImpl *> &, const _view_as_self_fn_t &, bool, c10::intrusive_ptr<Node> &)
+68ec2d04382e28d85ff2	torch::autograd::create_gradient_edge	void (Variable &, c10::intrusive_ptr<Node>)
+51a5b94ba5c4be521346	torch::autograd::fire_node_creation_hooks	void (const c10::intrusive_ptr<Node> &)
+e5a051f170e0ef5fb958	torch::autograd::get_current_input_grad_buffers	variable_list (Node *)
+f2483ab555cfe9dd83db	torch::autograd::get_current_node	c10::intrusive_ptr<Node> ()
+b11692a893c1243c71d6	torch::autograd::isFwGradDefined	bool (const at::Tensor &)
+ecb20155522f7635dcf5	torch::autograd::make_variable_non_differentiable_view	Variable (const Variable &, const at::Tensor &, bool, bool)
+7d14ef954617559db567	torch::autograd::maybe_override_stale_capture_stream	std::optional<c10::Stream> (const std::optional<c10::Stream> &, const std::optional<c10::Stream> &, const std::string &)
+37fa7e07f2ec0561670f	torch::autograd::profiler::KinetoEvent::externalId	int64_t () const
+3d3038965fbc6462c814	torch::autograd::profiler::KinetoEvent::flowId	uint32_t () const
+c94ce5c42b8e4fb381f3	torch::autograd::profiler::KinetoEvent::flowStart	bool () const
+79eea4d771fd1fd25a2b	torch::autograd::profiler::KinetoEvent::flowType	uint32_t () const
+8ea3ea62fd65db63b55b	torch::autograd::profiler::KinetoEvent::isHiddenEvent	bool () const
+16fd674f741ad053f984	torch::autograd::profiler::KinetoEvent::metadataJson	std::string () const
+e0052179a9312c89c0d4	torch::autograd::profiler::KinetoEvent::pythonId	int64_t () const
+b5b065b6b5a7ce1539d3	torch::autograd::profiler::KinetoEvent::pythonModuleId	int64_t () const
+bc4c9754dc5c91fee12e	torch::autograd::profiler::KinetoEvent::pythonParentId	int64_t () const
+3a068666d8123e9ef89e	torch::autograd::profiler::KinetoEvent::structuredInputShapes	const c10::ArrayRef<torch::profiler::impl::shape> () const
+c0951df1086fe7b4be5f	torch::autograd::profiler::KinetoEvent::structuredInputStrides	const c10::ArrayRef<torch::profiler::impl::shape> () const
+0c1247fcc47ed43073d8	torch::autograd::profiler::KinetoEvent::typedMetadata	const typed_metadata_t &() const
+a4299b6219659edc62b2	torch::autograd::profiler::prepareProfiler	void (const torch::profiler::impl::ProfilerConfig &, const std::set<torch::profiler::impl::ActivityType> &, const ActivityFilter &)
+5f4a719bf6e6a303068a	torch::autograd::profiler::prepareProfiler	void (const torch::profiler::impl::ProfilerConfig &, const std::set<torch::profiler::impl::ActivityType> &, const ActivityFilter &, const ProfilerExtensionMap &)
+61e28d657b88d54746ea	torch::autograd::set_history	void (const at::Tensor &, const c10::intrusive_ptr<Node> &)
+cf8e387f74089035c6e7	torch::autograd::set_history	void (const std::vector<Variable> &, const c10::intrusive_ptr<Node> &)
+ed3b16e47237a675e018	torch::autograd::wrap_outputs	variable_list (const variable_list &, tensor_list &&, const function_constructor &)

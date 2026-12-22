@@ -5121,25 +5121,26 @@ z 2.8.0, bez wydań pośrednich: [narzędzia z 2.1](#21--narzędzia-aktualizacji
 dowolne dwie wersje, więc wersje 2.9–2.14 nie wnoszą osobnej wartości dla użytkowników gema.
 
 Pomiar 2.8.0 → 2.15.0 ([katalog](audit/upgrade/2.8.0-2.15.0), [podsumowanie](audit/upgrade/2.8.0-2.15.0/summary.tsv)),
-profile cpu, runtime, distributed i python, ten sam libclang dla obu wersji:
+ten sam libclang (LLVM 19) dla obu wersji. Od 2.3 obejmuje wszystkie profile: cpu, runtime, distributed,
+python, cuda, xpu i windows (w 2.1–2.2 tylko cztery pierwsze, stąd mniejsze liczby w opisie 2.2):
 
 | Etap obszaru | Dodane | Zmienione | Usunięte | Przeniesione nagłówki | Tylko zapis typu |
 |---|---:|---:|---:|---:|---:|
-| 1.3 c10 | 195 | 30 | 222 | 451 | 32 |
-| 1.4 ATen i Tensor | 307 | 56 | 416 | 0 | 20 |
-| 1.5 Autograd | 40 | 21 | 5 | 53 | 0 |
+| 1.3 c10 | 224 | 30 | 225 | 451 | 32 |
+| 1.4 ATen i Tensor | 307 | 56 | 419 | 0 | 20 |
+| 1.5 Autograd | 41 | 24 | 5 | 53 | 0 |
 | 1.6 torch::nn | 0 | 0 | 11 | 0 | 3 |
-| 1.7 Trening i dane | 0 | 0 | 0 | 0 | 0 |
+| 1.7 Trening i dane | 0 | 0 | 1 | 0 | 0 |
 | 1.8 TorchScript | 13 | 1 | 1 | 11 | 2 |
-| 1.9 Rozszerzenia | 228 | 21 | 24 | 14 | 1 |
-| Razem | 783 | 129 | 679 | 529 | 58 |
+| 1.9 Rozszerzenia | 313 | 34 | 42 | 14 | 1 |
+| Razem | 898 | 145 | 704 | 529 | 58 |
 
 Od 2.2 „zmienione” obejmuje też ID o tej samej tożsamości Clang z innym typem wyniku (USR go pomija),
 a „tylko zapis typu” (`respelled`) to różnice zapisu bez zmiany typu (noexcept, aliasy `at::`/`c10::`).
 „Usunięte” to deklaracje, których 2.15 nie ma albo których nie osiąga już z nagłówków zbiorczych
 (np. c10/util/llvmMathExtras.h, `at::maybe_wrap_dim` z WrapDimUtils.h).
 
-- Bez zmian zostaje 17857 identyfikatorów Clang. Zachowują wpisy i dowody z 2.0.0, o ile nie zmienił się kod gema.
+- Bez zmian zostaje 18097 identyfikatorów Clang (17857 w profilach cpu, runtime, distributed i python). Zachowują wpisy i dowody z 2.0.0, o ile nie zmienił się kod gema.
 - Usunięte: 373 ID API nazwanych wymiarów (named tensors: `Dimname`, `NamedTensorMeta`, `namedinference`,
   `NamesMode`, przeciążenia `Dimname` operatorów, `UnflattenOptions::dimname/namedshape`), 66 `c10::llvm`,
   64 `c10::basic_string_view` (zastąpione przez `std::string_view`), `c10::utils::bitset` (`std::bitset`),
@@ -5207,32 +5208,62 @@ Do 2.3 i 2.4 zostają:
 
 ### 2.3 — Zakres publicznego API 2.15
 
-- [ ] Odtworzyć inwentarz audit/libtorch-2.15.0-cpu.tsv i profile wszystkich konfiguracji, następnie
-  audit/scope.tsv, scope-summary.tsv i sphinx-delta.tsv. Sprawdzić NOT_EXPORTED w tools/api_scope.py przez nm dla 2.15.0.
-- [ ] Przenieść ID bez zmian z 2.0.0 wraz z dowodami. ID `changed` i `added` dostają status otwarty
-  w tabelach etapów (aten-open.tsv, c10-open.tsv, *-open.tsv), aby kolejne etapy liczyły tylko je.
-- [ ] Ustalić nowy mianownik i liczniki per etap w tej sekcji.
+Gem 2.3.0. Wynik: [scope.tsv](audit/scope.tsv) opisuje LibTorch 2.15.0; mianownik to **18 899 publicznych ID**
+(było 18 740 dla 2.8.0). 17 886 ID ma wiązanie albo kandydata z 2.0.0; 999 ID dodanych lub zmienionych
+w 2.15 i `THPStream_init` czeka w tabelach otwartych, obok 14 ID XPU bez sprzętu.
+
+| Etap | Publiczne ID 2.15.0 | Z wiązaniem | Otwarte | Tabela otwarta |
+|---|---:|---:|---:|---|
+| 1.3 c10 | 3639 | 3385 | 254 | [c10-open.tsv](audit/c10-open.tsv) |
+| 1.4 ATen i Tensor | 8668 | 8349 | 319 | [aten-open.tsv](audit/aten-open.tsv) |
+| 1.5 Autograd | 467 | 402 | 65 | [autograd-open.tsv](audit/autograd-open.tsv) |
+| 1.6 torch::nn | 2528 | 2528 | 0 | [nn-open.tsv](audit/nn-open.tsv) |
+| 1.7 Trening i dane | 565 | 565 | 0 | [training-open.tsv](audit/training-open.tsv) |
+| 1.8 TorchScript | 1492 | 1478 | 14 | [jit-open.tsv](audit/jit-open.tsv) |
+| 1.9 Rozszerzenia | 1540 | 1179 | 361 (w tym 14 XPU bez sprzętu) | [ext-open.tsv](audit/ext-open.tsv) |
+| Razem | 18899 | 17886 | 1013 | |
+
+- [x] Inwentarz [libtorch-2.15.0-cpu.tsv](audit/libtorch-2.15.0-cpu.tsv) i skany LLVM 19 profili cpu, runtime,
+  distributed, python, cuda (nagłówki CUDA 13 z kół nvidia-*) i xpu (SYCL z koła intel-sycl-rt). Profil windows
+  wyprowadza `libtorch_diff.py windows` z profilu cpu i przynależności z 2.8.0 (10 deklaracji tylko dla MSVC
+  przesuniętych jak sąsiednie); właściwy skan daje ręcznie uruchamiany workflow api-inventory.yml (2.6).
+- [x] scope.tsv, scope-summary.tsv i sphinx-delta.tsv dla 2.15.0 (`api_scope.py --upgrade`). Indeks dokumentacji
+  pozostaje z 2.0 (docs.pytorch.org niedostępny). NOT_EXPORTED sprawdzone przez nm na bibliotekach 2.15.0:
+  `THPStream_init` jest teraz eksportowane i publiczne (otwarte w 1.9), 8 deklaracji zostaje w
+  [non-public.tsv](audit/non-public.tsv). ID z kolizji USR nie zależą już od numeru linii.
+- [x] ID bez zmian zachowują kandydata Ruby i dowód z 2.0.0. `libtorch_diff.py rescope` usuwa z tabel etapów
+  wiersze ID usuniętych i zmienionych, przepisuje typ, nagłówek i profile ID bez zmian, a ID `added` i `changed`
+  dopisuje do tabel otwartych z notą „added/changed in LibTorch 2.15.0”. Pomiar obejmuje teraz cuda, xpu i windows:
+  [removed-2.15.0.tsv](audit/removed-2.15.0.tsv) ma 849 wierszy (w tym 25 ID tylko CUDA i 5 tylko Windows).
+- [x] 103 metody Ruby, których ID zniknęły z zakresu, nadal mają wiązanie
+  ([unscoped.tsv](audit/upgrade/2.8.0-2.15.0/unscoped.tsv)). 8 składowych `C10::ArrayRef` odpowiada nowym
+  ID `c10::HeaderOnlyArrayRef` (przypisanie w 2.4), `C10d::NCCLPreMulSumSupplement.new` odpowiada
+  `c10d::PreMulSumSupplement` (2.6). Pozostałe 94 (`C10::LLVM` 47, `C10::StringView` 31, `TensorAccessor` i
+  `GenericPackedTensorAccessor` 13, `maybe_wrap_dims`, `maybe_wrap_dims_n`, `wrap_all_dims`) wiążą nagłówki
+  nadal dostarczane z LibTorch 2.15, ale nieosiągalne z nagłówków zakresu albo z przestrzeni `detail`:
+  zostają bez zmian jako metody spoza zakresu (bez zmiany niezgodnej wstecz), CHANGELOG 2.3.0 oznacza je jako
+  przestarzałe.
 
 ### 2.4 — c10 i ATen
 
-- [ ] c10: 195 dodanych i 29 zmienionych ID (generatory c10_* i tools/c10_coverage.py).
-- [ ] ATen: 307 dodanych i 48 zmienionych ID, 66 nowych i 15 zmienionych schematów dyspozytora
+- [ ] c10: 254 otwarte ID (224 dodane, 30 zmienionych) (generatory c10_* i tools/c10_coverage.py).
+- [ ] ATen: 319 otwartych ID (268 dodanych, 51 zmienionych; 44 nowe deklaracje 1.4 to ścieżki detail/impl, status internal), 66 nowych i 15 zmienionych schematów dyspozytora
   (tools/aten_ops.py, aten_meta.py, aten_simple.py, aten_coverage.py).
 - [ ] Weryfikacja tylko nowych i zmienionych przeciążeń: tools/aten_samples.py z kołem torch 2.15.0,
   tools/aten_verify.py i tools/c10_verify.py; reszta zachowuje wyniki 2.0.0.
 
 ### 2.5 — Autograd, torch::nn, trening i TorchScript
 
-- [ ] Autograd: 40 dodanych, 18 zmienionych, 5 usuniętych ID; nowe kopie engine.cpp, input_buffer.cpp,
+- [ ] Autograd: 65 otwartych ID (41 dodanych, 24 zmienione), 5 usuniętych; nowe kopie engine.cpp, input_buffer.cpp,
   cpp_hook.cpp i variable.cpp; kotwiczenie Proców bez `Node::weak_from_this`.
 - [ ] torch::nn: 11 usuniętych ID (nazwane wymiary w `Unflatten`); generatory nn_options.py i nn_api.py.
-- [ ] TorchScript: 13 dodanych, 1 zmienione ID; nowe kopie ciał w jit_extras.cpp.
+- [ ] TorchScript: 14 otwartych ID (13 dodanych, 1 zmienione); nowe kopie ciał w jit_extras.cpp.
 - [ ] Powtórzyć referencje C++ etapów 1.5–1.8 (54, 316, 57, 28 przypadków) na 2.15.0.
 
 ### 2.6 — Rozszerzenia, konfiguracje i wydanie
 
-- [ ] 1.9: 228 dodanych (m.in. `torch::stable`, `at::accelerator::Graph`, hooki MTIA i XLA),
-  19 zmienionych, 24 usunięte ID (uchwyty AOTI); manifest tools/ext_api.py dla cpu, cuda i python.
+- [ ] 1.9: 346 otwartych ID (313 dodanych, m.in. `torch::stable`, `at::accelerator::Graph`, hooki MTIA i XLA,
+  API alokatora CUDA; 33 zmienione) i `THPStream_init`; 42 usunięte ID (uchwyty AOTI, 25 tylko CUDA); manifest tools/ext_api.py dla cpu, cuda i python.
 - [ ] Wariant --enable-cuda z kołem torch 2.15.0+cu132 (CUDA 13.2), --enable-python z tym samym kołem,
   XPU według dostępności bibliotek. Testy urządzeń tylko na sprzęcie.
 - [ ] Końcowa tabela C++ → Ruby dla 2.15.0 (tools/final_table.py), CHANGELOG, wydanie.
@@ -5248,4 +5279,7 @@ Do 2.3 i 2.4 zostają:
    generatory etapów (pomijają `libtorch.removed()`), budowa, `tools/removed_methods.rb` → methods.tsv,
    `libtorch_diff.py prune NOWA methods.tsv`; testy pomijają nazwy z methods.tsv przez test/libtorch_changes.rb.
 6. Programy referencyjne C++ na NOWA: różnice to zachowanie LibTorch, zapisz nowe wyniki w audit/.
-7. Weryfikacja wyłącznie ID `added` i `changed`; ID bez zmian zachowują dowody.
+7. Zakres nowej wersji: skany wszystkich profili, `libtorch_diff.py windows` (bez maszyny Windows),
+   `declarations` od nowa, `api_scope.py … --upgrade audit/upgrade/STARA-NOWA`, `libtorch_diff.py rescope`
+   (tabele otwarte etapów, unscoped.tsv); szczegóły w audit/README.md.
+8. Weryfikacja wyłącznie ID `added` i `changed`; ID bez zmian zachowują dowody.
