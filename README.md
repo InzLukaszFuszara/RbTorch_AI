@@ -5,7 +5,7 @@
 Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie
 [inzlukaszfuszara.github.io/RbTorch_AI](https://inzlukaszfuszara.github.io/RbTorch_AI/). Bez internetu otwórz w przeglądarce plik docs/index.html z repozytorium.
 
-Gem `rbtorch_ai` 2.10.2 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.11.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -27,6 +27,7 @@ Wersja 2.9.0 dodaje opcjonalną wymianę danych z [Polars](#polars) ([CHANGELOG]
 Wersja 2.10.0 dodaje zbiory `PolarsDataset` i `PolarsBatches` ([CHANGELOG](CHANGELOG.md#2100)).
 Wersja 2.10.1 naprawia [podklasy Ruby modułów](#własny-moduł) ([CHANGELOG](CHANGELOG.md#2101)).
 Wersja 2.10.2 naprawia budowę na Windows (MSVC) i z Ruby 3.1 ([CHANGELOG](CHANGELOG.md#2102)).
+Wersja 2.11.0 dodaje opcjonalną wymianę [bajtów](#bajty), z której korzysta most ROS 2 ([CHANGELOG](CHANGELOG.md#2110)).
 [CI](.github/workflows/ci.yml) buduje gem i uruchamia testy oraz tutoriale na Ruby 3.1, 3.2, 3.3, 3.4 i 4.0: Ubuntu 24.04 x86_64 i ARM64 (GCC 13), Windows Server 2022 (MSVC)
 i Linux z MSVC w Wine, zawsze z LibTorch 2.15.0 CPU. Uruchom je ręcznie w zakładce Actions. Wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
@@ -54,6 +55,23 @@ values, indices = t.max(x, 1)
 p values.sum.item # 7.0
 p indices.sum.item # 4
 ```
+
+## Bajty
+
+Do wymiany danych z biblioteką C, plikiem albo wiadomością ROS 2 wczytaj `rbtorch_ai/bytes`. Elementy są w napisie
+wierszami, bez przerw, w kolejności bajtów procesora. Obie metody kopiują dane i nie tworzą obiektów Ruby dla liczb:
+
+```ruby
+require 'rbtorch_ai/bytes'
+
+x = RbTorchAI.from_bytes([1.0, 2.0, 3.0, 4.0].pack('d*'), [2, 2], :float64, dtype: :float32)
+p x.sizes # [2, 2]
+p x.to_bytes(dtype: :float64).unpack('d*') # [1.0, 2.0, 3.0, 4.0]
+```
+
+`to_bytes` wymaga gęstego tensora CPU bez śledzenia gradientu. Gemy
+[rbros2_emulator, rbros2_mujoco_bridge i rbros2_torch_bridge](https://github.com/InzLukaszFuszara/RbBridgesAndEmu_AI)
+łączą w ten sposób RbTorch_AI z ROS 2 i MuJoCo, także w środowiskach uczenia ze wzmocnieniem.
 
 ## Numo::NArray
 

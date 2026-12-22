@@ -2,8 +2,12 @@
 
 ## Niewydane
 
+## 2.11.0
+
 ### Dodane
 
+- `require 'rbtorch_ai/bytes'`: `RbTorchAI.from_bytes` i `Tensor#to_bytes` wymieniają elementy tensora jako napis binarny.
+  Korzysta z nich gem `rbros2_torch_bridge`.
 - Linux ARM64 (aarch64): budowa, Minitest i tutoriale sprawdzone w CI na Ubuntu 24.04. `tools/libtorch_fetch.py` dołącza
   biblioteki Arm Compute Library, NVPL i libgfortran, których wymaga LibTorch dla tej architektury.
 - Workflow CI przyjmuje platformę i wersję Ruby.

@@ -1,4 +1,4 @@
-# Budowanie rbtorch_ai 2.10.2 na Windows x64
+# Budowanie rbtorch_ai 2.11.0 na Windows x64
 
 Natywną konfigurację CPU sprawdza [CI](.github/workflows/ci.yml): Ruby 3.1, 3.2, 3.3, 3.4 i 4.0
 na Windows Server 2022 oraz te same wersje z MSVC w Wine na Ubuntu 24.04. Minitest i scenariusze Cucumber
@@ -40,7 +40,7 @@ $sdk = Join-Path $HOME 'rbtorch-sdk'
 Get-Command cl,nmake,ruby,gem
 ruby -v
 gem build rbtorch_ai.gemspec
-gem install --local --no-document .\rbtorch_ai-2.10.2.gem
+gem install --local --no-document .\rbtorch_ai-2.11.0.gem
 ```
 
 Inną wersję Ruby wybiera parametr `-RubyVersion`, np. `-RubyVersion 4.0.10`. NMAKE kompiluje pliki
