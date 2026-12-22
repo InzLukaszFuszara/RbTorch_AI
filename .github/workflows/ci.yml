@@ -1,9 +1,6 @@
 name: CI
 on:
   workflow_dispatch:
-  # TYMCZASOWO: na czas przygotowania CI, usuń przed scaleniem.
-  push:
-    branches: [claude/project-thread-5xrswv]
 
 permissions:
   contents: read

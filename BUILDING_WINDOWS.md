@@ -1,7 +1,8 @@
 # Budowanie rbtorch_ai 2.10.2 na Windows x64
 
 Natywną konfigurację CPU sprawdza [CI](.github/workflows/ci.yml): Ruby 3.1, 3.2, 3.3, 3.4 i 4.0
-na Windows Server 2022 oraz te same wersje z MSVC w Wine na Ubuntu 24.04. @WYNIK@
+na Windows Server 2022 oraz te same wersje z MSVC w Wine na Ubuntu 24.04. Minitest i scenariusze Cucumber
+przechodzą na każdej z nich ([wyniki](https://github.com/InzLukaszFuszara/RbTorch_AI/actions/runs/51097053991)), z pominięciem testów Numo i Polars. CUDA nie była sprawdzana.
 Alternatywną instalację w WSL opisano niżej.
 
 ## Natywna instalacja w PowerShell 7
