@@ -38,7 +38,7 @@ class TrainingApiTest < Minitest::Test
     mismatches = File.foreach(REFERENCE, chomp: true, encoding: 'UTF-8').filter_map do |line|
       name, expected = line.split("\t", 2)
       actual = quietly { TrainingApiCases::CASES.fetch(name).call.inspect }
-      [name, expected, actual] unless ReferenceMatch.same?(expected, actual)
+      [name, expected, actual] unless same_result?(name, expected, actual)
     end
     assert_empty mismatches
   ensure
@@ -91,6 +91,14 @@ class TrainingApiTest < Minitest::Test
   end
 
   private
+
+  # Kolejność losowania zależy od std::shuffle, które w MSVC działa inaczej. Reszta wyniku jest wspólna.
+  def same_result?(name, *results)
+    if name == 'distributed_samplers' && RUBY_PLATFORM.include?('mswin')
+      results = results.map { |text| text.sub(/\A.*?\]\], \[\[.*?\]\]/, '') }
+    end
+    ReferenceMatch.same?(*results)
+  end
 
   def quietly(&)
     stderr = $stderr.dup

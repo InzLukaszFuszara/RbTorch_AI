@@ -12,7 +12,8 @@ LIMIT = Integer(ENV.fetch('TEST_TIMEOUT', '600'))
 LOADER = "gem 'minitest', '~> 5.20'; load ARGV.shift"
 
 def run(path)
-  Open3.popen2e({ 'OMP_NUM_THREADS' => '1' }, RbConfig.ruby, '-e', LOADER, path, '--verbose') do |input, output, process|
+  command = [RbConfig.ruby, '-e', LOADER, path, '--verbose']
+  Open3.popen2e({ 'OMP_NUM_THREADS' => '1' }, *command) do |input, output, process|
     input.close
     reader = Thread.new { output.read }
     if process.join(LIMIT)

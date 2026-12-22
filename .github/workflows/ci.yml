@@ -109,19 +109,6 @@ jobs:
         run: find "$RUNNER_TEMP"/sdk/ruby-* \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
       - name: Gem tests (Minitest)
         run: ruby tools/run_tests.rb
-      - name: DIAG
-        if: ${{ !cancelled() }}
-        shell: pwsh
-        run: |
-          $PSNativeCommandUseErrorActionPreference = $false
-          $cdb = "${env:ProgramFiles(x86)}\Windows Kits\10\Debuggers\x64\cdb.exe"
-          Test-Path $cdb
-          $ruby = (Get-Command ruby).Source
-          foreach ($t in 'list_positions','lifetime','functional','nn_api','serialize','training_api') {
-            "######## $t"
-            if (Test-Path $cdb) { & $cdb -g -G -c '.lines;kL 60;q' $ruby -e "gem 'minitest', '~> 5.20'; load ARGV.shift" "test/${t}_test.rb" --verbose 2>&1 | Select-Object -Last 90 }
-            else { ruby -e "gem 'minitest', '~> 5.20'; load ARGV.shift" "test/${t}_test.rb" --verbose 2>&1 | Select-Object -First 90; $LASTEXITCODE }
-          }
       - name: Tutorials (Cucumber)
         if: ${{ !cancelled() }}
         working-directory: tutorials
