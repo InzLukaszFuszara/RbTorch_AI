@@ -31,12 +31,16 @@ Wersja 2.10.2 naprawia budowę na Windows (MSVC) i z Ruby 3.1 ([CHANGELOG](CHANG
 i Linux z MSVC w Wine, zawsze z LibTorch 2.15.0 CPU. Uruchom je ręcznie w zakładce Actions. Wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
-Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
+Zachowaj bibliotekę pod tą samą ścieżką po instalacji. Na Ubuntu 24.04 (pełny opis: [BUILDING_LINUX.md](BUILDING_LINUX.md)):
 
 ```sh
-export LIBTORCH=/opt/libtorch
-gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-2.10.2.gem
+sudo apt update
+sudo apt install -y build-essential ruby-full ruby-dev python3-pip curl
+curl -fsSLO https://raw.githubusercontent.com/InzLukaszFuszara/RbTorch_AI/main/tools/libtorch_fetch.py
+python3 -B libtorch_fetch.py 2.15.0 "$HOME/.local/opt/libtorch"
+export LIBTORCH="$HOME/.local/opt/libtorch/libtorch-2.15.0-cpu"
+export MAKEFLAGS="-j4"
+gem install --user-install --no-document rbtorch_ai
 ```
 
 ```ruby

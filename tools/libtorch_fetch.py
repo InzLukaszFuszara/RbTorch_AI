@@ -13,6 +13,9 @@ gets symlinks to include/, share/, libc10.so and libtorch_cpu.so, the CUDA runti
 their own wheels (libtorch_cpu.so needs them even without a GPU) and an empty stub libtorch.so.
 DEST/torch-<V>/torch is the unpacked wheel (LIBTORCH for the --enable-cuda and --enable-python
 variants). Nothing is built or tested.
+
+Needs pip for the given Python and a C compiler (cc). The file has no other dependencies: the installation
+guide downloads it alone, without the repository.
 """
 import argparse
 import json
@@ -32,6 +35,20 @@ RUNTIME = ("cudart", "cupti")
 
 def pip(python, *args):
     subprocess.run([python, "-m", "pip", *args], check=True)
+
+
+def check_tools(python):
+    """Stop before the download when pip or cc is missing."""
+    missing = []
+    if subprocess.run([python, "-m", "pip", "--version"], capture_output=True).returncode:
+        missing.append(("pip", "python3-pip"))
+    if shutil.which("cc") is None:
+        missing.append(("cc (C compiler)", "build-essential"))
+    if missing:
+        names = ", ".join(name for name, _ in missing)
+        packages = " ".join(package for _, package in missing)
+        raise SystemExit(f"Missing tools for {python}: {names}\n"
+                         f"On Ubuntu or Debian run: sudo apt update && sudo apt install -y {packages}")
 
 
 def wheel(python, version, dest):
@@ -93,6 +110,17 @@ def assemble(torch, runtime, out):
         raise SystemExit("Unresolved libraries: " + "; ".join(missing))
 
 
+def header_version(include):
+    """MAJOR.MINOR.PATCH from the headers (same files as VERSION_HEADERS in tools/libtorch.py)."""
+    for header in ("torch/headeronly/version.h", "torch/csrc/api/include/torch/version.h"):
+        if (include / header).is_file():
+            text = (include / header).read_text(encoding="utf-8")
+            parts = [re.search(rf"#define TORCH_VERSION_{p}\s+(\d+)", text) for p in ("MAJOR", "MINOR", "PATCH")]
+            if all(parts):
+                return ".".join(m[1] for m in parts)
+    return None
+
+
 def windows(version, python_tag="cp312"):
     """Address and SHA-256 of the Windows x64 wheel (PyPI JSON API)."""
     with urllib.request.urlopen(f"https://pypi.org/pypi/torch/{version}/json") as response:
@@ -117,6 +145,7 @@ def main():
         return
     if args.dest is None:
         parser.error("DEST is required")
+    check_tools(args.python)
     dest = args.dest.resolve()
     (dest / "wheels").mkdir(parents=True, exist_ok=True)
     archive = wheel(args.python, args.version, dest / "wheels")
@@ -128,12 +157,10 @@ def main():
         pip(args.python, "install", "--quiet", "--target", str(runtime), *pins)
     out = dest / f"libtorch-{args.version}-cpu"
     assemble(torch_dir / "torch", runtime, out)
-    sys.path.insert(0, str(Path(__file__).parent))
-    import libtorch
-    found = libtorch.version_of(out)
+    found = header_version(out / "include")
     if found != args.version:
         raise SystemExit(f"Wheel headers report {found}")
-    print(f"LIBTORCH={out}  # {libtorch.cxx_standard(out)}; full wheel: {torch_dir / 'torch'}")
+    print(f"LIBTORCH={out}  # full wheel: {torch_dir / 'torch'}")
     shutil.rmtree(torch_dir / "torch/__pycache__", ignore_errors=True)
 
 

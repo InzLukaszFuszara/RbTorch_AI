@@ -141,7 +141,14 @@ step(Then, 'każdy tutorial da się przeczytać na telefonie', 'every tutorial i
   }
 });
 
-// Instalacja w pustym katalogu domowym. Zamiast klonować, kopiujemy pliki bieżącej wersji repozytorium.
+// Zamiast pobierać skrypt i wydany gem, używamy skryptu i gema zbudowanego z bieżącej wersji repozytorium.
+function useSources(command) {
+  return command
+    .replace(/^curl .+\/tools\/libtorch_fetch\.py$/m, 'cp tools/libtorch_fetch.py .')
+    .replace(/^(gem install .+) rbtorch_ai$/m, 'gem build rbtorch_ai.gemspec\n$1 --local rbtorch_ai-*.gem');
+}
+
+// Instalacja w pustym katalogu domowym.
 step(
   When,
   'wykonuję polecenia ze strony instalacji w pustym katalogu domowym',
@@ -155,16 +162,18 @@ step(
     execFileSync('tar', ['--null', '-T', '-', '-cf', join(HOME, 'sources.tar')], { cwd: REPOSITORY, input: files });
     execFileSync('tar', ['-xf', join(HOME, 'sources.tar'), '-C', sources]);
 
-    const [download, ...sections] = await this.page.locator('.step').all();
-    assert.match(await this.copyCode(download), /^git clone .+\ncd RbTorch_AI\n$/);
+    const sections = await this.page.locator('.step').all();
     const commands = [];
     for (const section of sections) {
       const command = await this.copyCode(section);
       // Krok z Numo i Polars jest nieobowiązkowy, a Polars wymaga Ruby 3.3.
       if (!missingGems.some((name) => command.includes(`${name}-`))) commands.push(command);
     }
+    const script = useSources(commands.join('\n'));
+    assert.match(script, /^cp tools\/libtorch_fetch\.py \.$/m);
+    assert.match(script, /--local rbtorch_ai-\*\.gem$/m);
     this.directory = sources;
-    const { code, stdout, stderr } = await this.run('bash', ['-ec', commands.join('\n')]);
+    const { code, stdout, stderr } = await this.run('bash', ['-ec', script]);
     assert.equal(code, 0, `${stdout}\n${stderr}`);
     this.output = stdout;
     this.expected = await this.shownOutput(sections.at(-1));
