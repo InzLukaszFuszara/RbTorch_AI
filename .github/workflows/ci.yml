@@ -22,7 +22,6 @@ env:
 
 jobs:
   linux:
-    if: false
     name: Ubuntu 24.04, Ruby ${{ matrix.ruby }}
     runs-on: ubuntu-24.04
     timeout-minutes: 60
@@ -79,7 +78,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['4.0.10']
+        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
     env:
       MISSING_GEMS: numo polars
     steps:
@@ -128,7 +127,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.4.13']
+        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
     env:
       MISSING_GEMS: numo polars
     steps:
@@ -150,12 +149,6 @@ jobs:
           gem build rbtorch_ai.gemspec
           gem install --local --no-document rbtorch_ai-*.gem
           gem install --no-document minitest -v '~> 5.20'
-      - name: DIAG
-        run: |
-          ls "$WINEPREFIX/drive_c/ruby/bin"
-          WINEDEBUG=+loaddll,+seh ruby test/autograd_engine_test.rb -n test_ruby_exception_crosses_engine > d.log 2>&1 || true
-          grep -a loaddll d.log | grep -ai "msvcp\|vcruntime\|ucrt" || true
-          tail -c 9000 d.log
       - name: Build log
         if: failure()
         run: find "$WINEPREFIX/drive_c/ruby" \( -name gem_make.out -o -name mkmf.log \) -exec sh -c 'echo "== $1"; tail -c 30000 "$1"' _ {} \;
@@ -168,3 +161,7 @@ jobs:
           npm ci
           npx playwright install --with-deps chromium
           npx cucumber-js
+      - name: DIAG
+        if: ${{ !cancelled() }}
+        timeout-minutes: 25
+        run: tools/ci/diag.sh
