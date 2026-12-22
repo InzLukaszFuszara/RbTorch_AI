@@ -80,6 +80,7 @@ Metrics/ModuleLength:
 Metrics/ParameterLists:
   Exclude:
     - lib/rbtorch_ai/optim.rb
+    - lib/rbtorch_ai/polars.rb
 
 Naming/MethodParameterName:
   Exclude:

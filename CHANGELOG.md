@@ -1,5 +1,21 @@
 # Zmiany
 
+## 2.10.0
+
+Ostatni etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).
+
+### Dodane
+
+- `Data::Datasets::PolarsDataset`: zbiór z kolumn `DataFrame` dla istniejących samplerów i DataLoader.
+- `Data::Datasets::PolarsBatches`: partie z `LazyFrame` (np. `Polars.scan_parquet`) bez wczytania całości, z zapisem pozycji.
+- `RbTorchAI.from_polars`: `as: :hash` (osobny tensor na kolumnę), `temporal: :integer` i `categorical: :codes`.
+- `RbTorchAI.polars_categories` zwraca listę kategorii dla kodów.
+- Przykłady examples/polars_training.rb i examples/numo_training.rb oraz tabela sprawdzonych wersji w README.
+
+### Zmienione
+
+- `from_polars` zgłasza Ruby rozmiar wczytanych danych, więc GC częściej zwalnia nieużywane tensory w pętlach.
+
 ## 2.9.0
 
 Trzeci etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).

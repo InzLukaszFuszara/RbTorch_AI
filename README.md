@@ -2,7 +2,7 @@
 
 [Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
 
-Gem `rbtorch_ai` 2.9.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.10.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -21,7 +21,8 @@ Wersja 2.6.0 kończy przejście na LibTorch 2.15.0: 18884 z 18899 publicznych de
 Wersja 2.7.0 dodaje opcjonalną wymianę danych z [Numo::NArray](#numonarray) ([CHANGELOG](CHANGELOG.md#270)).
 Wersja 2.8.0 dodaje wspólną pamięć z Numo bez kopiowania i zbiór `NumoDataset` ([CHANGELOG](CHANGELOG.md#280)).
 Wersja 2.9.0 dodaje opcjonalną wymianę danych z [Polars](#polars) ([CHANGELOG](CHANGELOG.md#290)).
-Środowisko weryfikacji 2.9.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
+Wersja 2.10.0 dodaje zbiory `PolarsDataset` i `PolarsBatches` ([CHANGELOG](CHANGELOG.md#2100)).
+Środowisko weryfikacji 2.10.0 to Linux x86_64, MRI 3.3, GCC 13 i LibTorch 2.15.0 CPU (ABI C++11); wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
 [LibTorch](https://pytorch.org/get-started/locally/) z katalogami include i lib.
 Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
@@ -29,7 +30,7 @@ Zachowaj bibliotekę pod tą samą ścieżką po instalacji.
 ```sh
 export LIBTORCH=/opt/libtorch
 gem build rbtorch_ai.gemspec
-gem install --local rbtorch_ai-2.9.0.gem
+gem install --local rbtorch_ai-2.10.0.gem
 ```
 
 ```ruby
@@ -99,9 +100,51 @@ p RbTorchAI.arange(3).to_polars(name: 'id').to_a # [0, 1, 2]
 
 `Series` daje tensor 1D (typ `Polars::Array` wielowymiarowy), a `DataFrame` tensor wiersze × kolumny.
 Domyślnie braki danych zgłaszają ArgumentError; `null:` przyjmuje też `:nan`, wartość albo `:mask`.
-Kolumny różnych typów wymagają `dtype:`. Typy bez odpowiednika (tekst, listy, daty, Categorical) zgłaszają TypeError.
+Kolumny różnych typów wymagają `dtype:`. Typy bez odpowiednika (tekst, listy, Decimal) zgłaszają TypeError.
 Dane są kopiowane. `from_polars(series, share: true)` pomija kopię dla liczbowej `Series` bez braków i z jednym
 fragmentem; dane Polars są niezmienne, więc nie wykonuj na takim tensorze operacji w miejscu.
+
+Od 2.10.0 `as: :hash` daje osobny tensor dla każdej kolumny, `temporal: :integer` zamienia daty i czas na `:int64`,
+a `categorical: :codes` zamienia `Categorical` i `Enum` na numery kategorii:
+
+```ruby
+kinds = Polars::Series.new('k', %w[pies kot pies], dtype: Polars::Enum.new(%w[kot pies]))
+p RbTorchAI.from_polars(kinds, categorical: :codes).unbind(0).map(&:item) # [1, 0, 1]
+p RbTorchAI.polars_categories(kinds) # ["kot", "pies"]
+```
+
+Kody `Categorical` zależą od kolejności, w jakiej proces napotkał kategorie. Do modelu zapisywanego na dysk użyj `Enum`.
+
+`PolarsDataset` trzyma `DataFrame` jako tensory, a `PolarsBatches` czyta partie z `LazyFrame` bez wczytania całości:
+
+```ruby
+datasets = RbTorchAI::Data::Datasets
+table = Polars::DataFrame.new({ 'a' => (0...10).to_a, 'b' => [0.5] * 10, 'y' => [0, 1] * 5 })
+dataset = datasets::PolarsDataset.new(table, features: %w[a b], label: 'y', dtype: :float32)
+loader = RbTorchAI::Data.make_data_loader(dataset, 4) # losowa kolejność wierszy
+p loader.begin.get.data.sizes # [4, 2]
+
+batches = datasets::PolarsBatches.new(table.lazy, features: %w[a b], label: 'y', batch_size: 4, dtype: :float32)
+batches.each { |batch| p batch.target.sizes } # [4], [4], [2]
+```
+
+Partia to gotowy `Example` z tensorami, bez `Transforms::Stack`. Zamiast `table.lazy` podaj np. `Polars.scan_parquet(path)`.
+Pełne przykłady: [Parquet → model → predykcje](examples/polars_training.rb) i [trening z Numo](examples/numo_training.rb).
+
+## Sprawdzone wersje Numo i Polars
+
+| Gem | Wersja | System | Wynik |
+|---|---|---|---|
+| numo-narray-alt | 0.12.1 | Linux x86_64, Ruby 3.3 | działa |
+| numo-narray | 0.9.2.1 | Linux x86_64, Ruby 3.3 | działa |
+| polars-df | 0.27.1 | Linux x86_64, Ruby 3.3 | działa |
+| wszystkie | — | Windows (Ruby MSVC) | niesprawdzone, bez obsługi |
+
+Na Windows użyj WSL 2, które działa jak Linux. Gem RbTorch_AI wymaga tam Ruby MSVC (`x64-mswin64`), a gotowe pakiety
+polars-df są dla `x64-mingw-ucrt`.
+
+Nowe wydanie sprawdź tak: zmień wersję w grupie `interop` pliku Gemfile, uruchom `bundle install`, potem
+`bundle exec ruby -Ilib test/numo_test.rb`, `bundle exec ruby -Ilib test/polars_test.rb` i oba przykłady. Po sukcesie dopisz wiersz do tabeli.
 
 ## Znane ograniczenia 2.0.0
 

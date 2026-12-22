@@ -19,9 +19,10 @@ module RbTorchAI
   # Kolumna odczytana ze strumienia Arrow: wartości, maska obecności (nil bez braków)
   # i informacja, czy wartości leżą w pamięci Polars.
   class PolarsColumn # :nodoc:
-    attr_reader :values, :valid, :borrowed, :label
+    attr_reader :name, :values, :valid, :borrowed, :label
 
     def initialize(name, values, valid, borrowed)
+      @name = name
       @label = "Column #{name.inspect}"
       @values = values
       @valid = valid
@@ -68,6 +69,37 @@ module RbTorchAI
   end
   private_constant :PolarsColumn
 
+  # Kolumny dat, czasu i kategorii jako liczby int64.
+  module PolarsCodes # :nodoc:
+    TEMPORAL = [Polars::Date, Polars::Datetime, Polars::Duration, Polars::Time].freeze
+    CATEGORICAL = [Polars::Categorical, Polars::Enum].freeze
+
+    def self.types(temporal, categorical)
+      raise ArgumentError, "Invalid temporal: #{temporal.inspect}; expected :integer" unless
+        [nil, :integer].include?(temporal)
+      raise ArgumentError, "Invalid categorical: #{categorical.inspect}; expected :codes" unless
+        [nil, :codes].include?(categorical)
+
+      [*(TEMPORAL if temporal), *(CATEGORICAL if categorical)]
+    end
+
+    def self.convert(data, types)
+      return data if types.empty?
+      return column(data, types) if data.is_a?(Polars::Series)
+
+      data.is_a?(Polars::DataFrame) ? data.with_columns(data.get_columns.map { |series| column(series, types) }) : data
+    end
+
+    def self.column(series, types)
+      type?(series, types) ? series.to_physical.cast(Polars::Int64) : series
+    end
+
+    def self.type?(series, types)
+      types.any? { |type| series.dtype.is_a?(type) || series.dtype == type }
+    end
+  end
+  private_constant :PolarsCodes
+
   # Odczyt Series albo DataFrame przez arrow_c_stream.
   class PolarsImport # :nodoc:
     MODES = [:raise, :nan, :mask, true, false].freeze
@@ -84,11 +116,19 @@ module RbTorchAI
     end
 
     def copy(null, dtype)
-      raise ArgumentError, "Invalid null: #{null.inspect}; expected :raise, :nan, :mask or a value" unless
-        MODES.include?(null) || null.is_a?(Integer) || null.is_a?(Float)
+      check_null(null)
+      return vector(@columns.first, null, dtype) unless @frame
 
-      values = @frame ? matrix(null, dtype) : vector(null, dtype)
-      null == :mask ? [values, mask] : values
+      values = matrix(null, dtype)
+      null == :mask ? [values, RbTorchAI.stack(@columns.map(&:mask), 1)] : values
+    end
+
+    # Kolumny jako osobne tensory, także różnych typów i kształtów.
+    def to_h(null, dtype)
+      raise ArgumentError, 'as: :hash applies only to a DataFrame' unless @frame
+
+      check_null(null)
+      @columns.to_h { |column| [column.name, vector(column, null, dtype)] }
     end
 
     def share
@@ -105,10 +145,16 @@ module RbTorchAI
 
     private
 
-    def vector(null, dtype)
-      column = @columns.first
+    def check_null(null)
+      return if MODES.include?(null) || null.is_a?(Integer) || null.is_a?(Float)
+
+      raise ArgumentError, "Invalid null: #{null.inspect}; expected :raise, :nan, :mask or a value"
+    end
+
+    def vector(column, null, dtype)
       result = column.resolve(null, dtype)
-      column.borrowed && result.data_ptr == column.values.data_ptr ? result.clone : result
+      result = result.clone if column.borrowed && result.data_ptr == column.values.data_ptr
+      null == :mask ? [result, column.mask] : result
     end
 
     # Bez zmiany typu i braków stack jest jedyną kopią danych.
@@ -125,11 +171,6 @@ module RbTorchAI
       types = @columns.map { |column| "#{column.label}: #{column.dtype}" }.join(', ')
       raise ArgumentError, "Columns have different types (#{types}); pass dtype:, e.g. dtype: :float32"
     end
-
-    def mask
-      masks = @columns.map(&:mask)
-      @frame ? RbTorchAI.stack(masks, 1) : masks.first
-    end
   end
   private_constant :PolarsImport
 
@@ -138,7 +179,7 @@ module RbTorchAI
     #
     # Series daje tensor 1D, a Series typu Polars::Array tensor wielowymiarowy. DataFrame daje
     # tensor 2D o kształcie wiersze × kolumny. Kolumny różnych typów wymagają +dtype+.
-    # Typy bez odpowiednika (String, List, Struct, Decimal, daty, Categorical) zgłaszają TypeError.
+    # Typy bez odpowiednika (String, List, Struct, Decimal, daty i Categorical bez opcji poniżej) zgłaszają TypeError.
     #
     # +null+ określa braki danych: +:raise+ zgłasza ArgumentError, +:nan+ wstawia NaN (typ
     # zmiennoprzecinkowy), wartość zgodna z typem wyniku wypełnia braki, a +:mask+ zwraca parę: wartości z zerami
@@ -146,23 +187,67 @@ module RbTorchAI
     #
     #   RbTorchAI.from_polars(Polars::DataFrame.new({"a" => [1, nil], "b" => [0.5, 2]}), dtype: :float32, null: 0)
     #
+    # Z <tt>as: :hash</tt> DataFrame daje Hash: nazwa kolumny → osobny tensor, więc kolumny mogą mieć
+    # różne typy. Z <tt>null: :mask</tt> wartościami są pary.
+    #
+    # <tt>temporal: :integer</tt> zamienia kolumny dat i czasu na :int64: Date to dni od 1970-01-01,
+    # Datetime i Duration to liczba jednostek kolumny (ms, us albo ns; Datetime od 1970-01-01 UTC),
+    # a Time to nanosekundy od północy.
+    # <tt>categorical: :codes</tt> zamienia Categorical i Enum na numery kategorii typu :int64. Kody wskazują
+    # pozycje w RbTorchAI.polars_categories. Kody Categorical zależą od kolejności, w jakiej proces napotkał
+    # kategorie, więc do modelu zapisywanego na dysk użyj Enum, który ma stałą listę.
+    #
     # Z <tt>share: true</tt> tensor korzysta z pamięci liczbowej Series bez kopii. Wymaga jednego
     # fragmentu (zob. Series#rechunk) bez braków, +dtype+ i +device+; w innym przypadku zgłasza
     # ArgumentError. Dane Polars są niezmienne, więc nie wykonuj na takim tensorze operacji
     # w miejscu (np. +add_+): zmieniłyby Series i jej kopie.
-    def from_polars(data, dtype: nil, device: nil, null: :raise, share: false)
-      if share
-        raise ArgumentError, 'Cannot share memory: dtype: and device: convert the data; use share: false to copy' if
-          dtype || device
+    def from_polars(data, dtype: nil, device: nil, null: :raise, share: false, as: :tensor, temporal: nil,
+                    categorical: nil)
+      raise ArgumentError, "Invalid as: #{as.inspect}; expected :tensor or :hash" unless %i[tensor hash].include?(as)
 
-        return PolarsImport.new(data).share
+      types = PolarsCodes.types(temporal, categorical)
+      return _polars_share(data, [dtype, device, *types, *(as if as == :hash)].any?) if share
+
+      import = PolarsImport.new(PolarsCodes.convert(data, types))
+      _polars_to_device(as == :hash ? import.to_h(null, dtype) : import.copy(null, dtype), device)
+    end
+
+    # Kategorie kolumny Categorical albo Enum: kod z <tt>from_polars(..., categorical: :codes)</tt> jest
+    # pozycją w tej tablicy. Dla Series zwraca tablicę napisów, a dla DataFrame Hash z kolumnami tych typów.
+    # Lista dla Categorical obejmuje też kategorie innych kolumn wczytanych w tym procesie.
+    #
+    #   series = Polars::Series.new(%w[b a b], dtype: Polars::Enum.new(%w[a b]))
+    #   RbTorchAI.polars_categories(series) # ["a", "b"]
+    def polars_categories(data)
+      if data.is_a?(Polars::DataFrame)
+        columns = data.get_columns.select { |series| PolarsCodes.type?(series, PolarsCodes::CATEGORICAL) }
+        return columns.to_h { |series| [series.name, polars_categories(series)] }
+      end
+      return data.cat.get_categories.to_a if
+        data.is_a?(Polars::Series) && PolarsCodes.type?(data, PolarsCodes::CATEGORICAL)
+
+      raise TypeError, 'Expected a Categorical or Enum Polars::Series, or a Polars::DataFrame'
+    end
+
+    private
+
+    def _polars_share(data, conversion)
+      if conversion
+        raise ArgumentError, 'Cannot share memory: dtype:, device:, as:, temporal: and categorical: convert ' \
+                             'the data; use share: false to copy'
       end
 
-      result = PolarsImport.new(data).copy(null, dtype)
+      PolarsImport.new(data).share
+    end
+
+    def _polars_to_device(result, device)
       return result unless device
 
-      moved = [*result].map { |tensor| tensor.to(device, tensor.scalar_type) }
-      result.is_a?(Array) ? moved : moved.first
+      case result
+      when Hash then result.transform_values { |value| _polars_to_device(value, device) }
+      when Array then result.map { |value| _polars_to_device(value, device) }
+      else result.to(device, result.scalar_type)
+      end
     end
   end
 
@@ -238,3 +323,5 @@ module RbTorchAI
   end
   private_constant :PolarsExport
 end
+
+require_relative 'polars_data'

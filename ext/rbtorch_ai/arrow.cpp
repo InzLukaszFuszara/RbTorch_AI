@@ -83,8 +83,11 @@ Type parse(const ArrowSchema* schema, const std::string& name) {
                     type.dtype = entry.second;
                     return type;
                 }
+        std::string advice = "cast or drop it first";
+        if (schema->dictionary) advice = "pass categorical: :codes, cast or drop it first";
+        else if (format[0] == 't') advice = "pass temporal: :integer, cast or drop it first";
         throw Unsupported{"Column \"" + name + "\" has no tensor dtype (Arrow format " +
-                          (schema->dictionary ? "dictionary" : format) + "); cast or drop it first"};
+                          (schema->dictionary ? "dictionary" : format) + "); " + advice};
     }
 }
 
@@ -208,7 +211,9 @@ VALUE import_stream(VALUE, VALUE address, VALUE frame) {
             auto columns = read_stream(source, boolean(frame));
             auto make = [] { return rb_ary_new(); };
             VALUE list = protect(make);
+            ssize_t memory = 0;
             for (auto& column : columns) {
+                memory += static_cast<ssize_t>(column.part.values.nbytes());
                 VALUE values = wrap_tensor(column.part.values);
                 VALUE valid = column.part.valid.defined() ? wrap_tensor(column.part.valid) : Qnil;
                 VALUE name = ruby_string(column.name);
@@ -220,6 +225,9 @@ VALUE import_stream(VALUE, VALUE address, VALUE frame) {
                 RB_GC_GUARD(valid);
                 RB_GC_GUARD(name);
             }
+            // Ruby does not see the memory of tensors and Polars frames. Without this hint a loop over
+            // batches keeps the dead ones until an unrelated GC. The counter restarts at each GC.
+            rb_gc_adjust_memory_usage(memory);
             return list;
         } catch (const Unsupported& error) {
             unsupported = error.text;

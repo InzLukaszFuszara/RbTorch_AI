@@ -49,7 +49,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.7 | Numo::NArray: konwersja z kopią | 2.7.0 — 13 typów w obie strony, poza licznikiem API PyTorch |
 | 2.8 | Numo::NArray: wspólna pamięć i dane treningowe | 2.8.0 — współdzielenie w obie strony, `NumoDataset`, 0 błędów pamięci w Valgrind |
 | 2.9 | Polars: Series i DataFrame przez Arrow | 2.9.0 — 12 typów w obie strony, braki danych, `Polars::Array`, 0 błędów pamięci w Valgrind |
-| 2.10 | Polars w treningu: zbiory i partie z LazyFrame | planowany |
+| 2.10 | Polars w treningu | 2.10.0 — `PolarsDataset`, `PolarsBatches`, kody kategorii i czas, 2 przykłady |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5455,28 +5455,34 @@ Pomiar dla 10 mln wartości float32 (Linux x86_64, 4 rdzenie, najlepszy z 5 prze
 z tymi samymi wartościami, typami i nazwami podanymi w `name:` lub `schema:`. Valgrind nie zgłasza błędów pamięci w testach
 czasu życia. Windows i GPU: niesprawdzone.
 
-### 2.10 — Polars w treningu
+### 2.10 — Polars w treningu (zrobione, wersja 2.10.0)
 
 | Metoda Ruby | Działanie |
 |---|---|
-| `RbTorchAI::Data::Datasets::PolarsDataset.new(frame, features:, label: nil, dtype: nil)` | Zbiór z `DataFrame`: cechy i etykiety z kolumn |
-| `RbTorchAI::Data::Datasets::PolarsBatches.new(lazy_frame, features:, label: nil, batch_size:)` | Kolejne partie z `LazyFrame` bez wczytania całości |
-| `RbTorchAI.from_polars(frame, as: :hash)` | Hash: nazwa kolumny → tensor 1D; kolumny mogą mieć różne typy |
+| `RbTorchAI::Data::Datasets::PolarsDataset.new(frame, features:, label: nil, **opcje)` | Zbiór z `DataFrame`: cechy i etykiety z kolumn |
+| `RbTorchAI::Data::Datasets::PolarsBatches.new(lazy_frame, features:, batch_size:, label: nil, **opcje)` | Kolejne partie z `LazyFrame` bez wczytania całości |
+| `RbTorchAI.from_polars(frame, as: :hash)` | Hash: nazwa kolumny → osobny tensor; kolumny mogą mieć różne typy |
+| `RbTorchAI.from_polars(data, temporal: :integer, categorical: :codes)` | Daty, czas i kategorie jako int64 |
+| `RbTorchAI.polars_categories(data)` | Lista kategorii, na którą wskazują kody |
 
-- [ ] `PolarsDataset`: konwersja raz przy tworzeniu, potem wybór wierszy po stronie LibTorch. Działa z istniejącymi
-  samplerami i DataLoader.
-- [ ] `PolarsBatches` na `LazyFrame#collect_batches` i interfejsie zbiorów stanowych. Partie Polars nie muszą mieć
-  rozmiaru `batch_size`, więc są łączone i dzielone. polars-df oznacza tę metodę jako niestabilną i wolniejszą
-  od natywnych ujść, więc zależność zostaje w jednej klasie.
-- [ ] Kolumny czasu jako int64 po `temporal: :integer`, z jednostką w RDoc. `Categorical` i `Enum` jako kody
-  po `categorical: :codes`, razem ze słownikiem kategorii. Bez tych opcji: `TypeError`.
-- [ ] Przykład od pliku Parquet do wyuczonego modelu i predykcji zapisanych jako kolumna Polars. Przykład z Numo.
-- [ ] Tabela sprawdzonych wersji numo-narray-alt i polars-df w README oraz procedura sprawdzania nowych wydań.
-- [ ] Windows: gotowy pakiet polars-df jest dla `x64-mingw-ucrt`, a natywny wariant RbTorch_AI używa Ruby MSVC
-  (`x64-mswin64`). Sprawdzić kompilację obu gemów na MSVC albo zapisać brak obsługi. WSL 2 działa jak Linux.
+Opcje zbiorów to `dtype:`, `null:`, `temporal:` i `categorical:`.
 
-**Warunek odbioru** — oba przykłady działają z zainstalowanego gema na Linuksie. `PolarsBatches` podaje każdy wiersz
-dokładnie raz, a zużycie pamięci nie rośnie z liczbą partii.
+- [x] `PolarsDataset`: konwersja raz przy tworzeniu, potem wybór wierszy przez `index_select`. Działa z istniejącymi
+  samplerami i DataLoader. Partia jest gotowym `Example` z tensorami, więc nie potrzebuje `Transforms::Stack`.
+- [x] `PolarsBatches` na `LazyFrame#collect_batches` i interfejsie zbiorów stanowych, z `each`, `save` i `load` pozycji.
+  Porcje Polars są łączone i dzielone na partie. Zależność od niestabilnej metody jest w jednej klasie.
+  Silnik jest ustawiony na `streaming`, bo domyślny w polars-df 0.27.1 zbiera najpierw cały wynik.
+- [x] Kolumny czasu jako int64 po `temporal: :integer`, z jednostką w RDoc. `Categorical` i `Enum` jako kody
+  po `categorical: :codes`; słownik zwraca osobna metoda. Bez tych opcji: `TypeError` z podpowiedzią.
+  Kody `Categorical` zależą od historii procesu, więc RDoc i README zalecają `Enum` dla zapisywanych modeli.
+- [x] Przykłady: examples/polars_training.rb (Parquet → model → predykcje jako kolumna) i examples/numo_training.rb.
+- [x] Tabela sprawdzonych wersji i procedura sprawdzania nowych wydań w README.
+- [x] Windows: brak obsługi zapisany w README. Gotowy pakiet polars-df jest dla `x64-mingw-ucrt`, a RbTorch_AI używa
+  Ruby MSVC (`x64-mswin64`). Kompilacji obu gemów na MSVC nie sprawdzono. Zalecane jest WSL 2.
+
+**Warunek odbioru** — spełniony na Linuksie CPU: oba przykłady działają z zainstalowanego gema, a `PolarsBatches` podaje
+każdy wiersz dokładnie raz. Zużycie pamięci nie rośnie z liczbą partii: przy 80 mln wierszy (3,2 GB danych, 9 kolumn, partie
+po 1024) maksimum w każdych kolejnych 10 mln wierszy pozostaje poniżej 1 GB i nie rośnie. GPU: niesprawdzone.
 
 ### Poza planem
 
