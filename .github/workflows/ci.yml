@@ -158,6 +158,8 @@ jobs:
           ruby -v
           gem build rbtorch_ai.gemspec
           gem install --local --no-document rbtorch_ai-*.gem
+          find "$WINEPREFIX/drive_c/ruby/lib/ruby/gems" -name '*.def' -exec od -c {} \;
+          find "$WINEPREFIX/drive_c/ruby/lib/ruby/gems" -name native.so -exec sh -c 'objdump -p "$1" | grep -c "Init_native"' _ {} \; || true
           gem install --no-document minitest -v '~> 5.20'
       - name: Build log
         if: failure()
