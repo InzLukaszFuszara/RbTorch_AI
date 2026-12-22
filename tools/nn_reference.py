@@ -267,8 +267,10 @@ MODULES = [
       inputs=(("n", [3, 4]), ("n", [3, 4]), ("n", [3, 4]))),
     M("ctc_loss", "CTCLoss", [], {"zero_infinity": True},
       inputs=(("n", [5, 1, 3]), ("l", [[1, 2]]), ("l", [5]), ("l", [2]))),
+    # The constructor creates both layers of a tail projection as arguments of one call, so the order in which
+    # they draw their weights depends on the compiler (x86_64 and aarch64 differ); reset_parameters is ordered.
     M("adaptive_log_softmax", "AdaptiveLogSoftmaxWithLoss", [16, 10, [4, 8]], {"div_value": 2.0},
-      inputs=(("n", [3, 16]), ("l", [1, 5, 9]))),
+      inputs=(("n", [3, 16]), ("l", [1, 5, 9])), modes=("train", "reset")),
     M("rnn", "RNN", [3, 4], {"num_layers": 2, "nonlinearity": ":relu"}, inputs=(("n", [5, 2, 3]),)),
     M("lstm", "LSTM", [3, 4], {"bidirectional": True}, inputs=(("n", [5, 2, 3]),)),
     M("lstm_proj", "LSTM", [3, 4], {"proj_size": 2, "batch_first": True}, inputs=(("n", [2, 5, 3]),)),
@@ -345,6 +347,8 @@ def render_module_cpp(mod):
     inputs = [tensor_input(spec, i) for i, spec in enumerate(mod["inputs"])]
     lines = [f"    case_(\"module_{mod['name']}\", [] {{", "        torch::manual_seed(0);",
              f"        auto m = {cpp_ctor(mod)};"]
+    if "reset" in mod["modes"]:
+        lines += ["        torch::manual_seed(0);", "        m->reset_parameters();"]
     for i, (cpp, _) in enumerate(inputs):
         lines.append(f"        auto x{i} = {cpp};")
     args = ", ".join(f"x{i}" for i in range(len(inputs)))
@@ -370,7 +374,10 @@ def render_module_cpp(mod):
 
 def render_module_rb(mod):
     inputs = [tensor_input(spec, i)[1] for i, spec in enumerate(mod["inputs"])]
-    return (f"    'module_{mod['name']}' => -> {{ layer_case(-> {{ {rb_ctor(mod)} }}, "
+    build = rb_ctor(mod)
+    if "reset" in mod["modes"]:
+        build = f"m = {build}; T.manual_seed(0); m.reset_parameters; m"
+    return (f"    'module_{mod['name']}' => -> {{ layer_case(-> {{ {build} }}, "
             f"-> {{ [{', '.join(inputs)}] }}, eval: {str('eval' in mod['modes']).lower()}) }},")
 
 

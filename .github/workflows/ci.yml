@@ -7,6 +7,11 @@ on:
         type: choice
         default: all
         options: [all, linux-x64, linux-arm64, windows, wine]
+      ruby:
+        description: Ruby version to test
+        type: choice
+        default: all
+        options: [all, '3.1', '3.2', '3.3', '3.4', '4.0']
 
 permissions:
   contents: read
@@ -33,13 +38,10 @@ jobs:
       fail-fast: false
       matrix:
         arch: ${{ fromJSON(inputs.platform == 'all' && '["x64", "arm64"]' || inputs.platform == 'linux-arm64' && '["arm64"]' || '["x64"]') }}
-        ruby: ['3.1', '3.2', '3.3', '3.4', '4.0']
-        include:
-          # Numo wymaga Ruby 3.2, a Polars 3.3.
-          - { ruby: '3.1', missing: numo polars }
-          - { ruby: '3.2', missing: polars }
+        ruby: ${{ fromJSON(inputs.ruby == 'all' && '["3.1", "3.2", "3.3", "3.4", "4.0"]' || format('["{0}"]', inputs.ruby)) }}
     env:
-      MISSING_GEMS: ${{ matrix.missing }}
+      # Numo wymaga Ruby 3.2, a Polars 3.3.
+      MISSING_GEMS: ${{ matrix.ruby == '3.1' && 'numo polars' || matrix.ruby == '3.2' && 'polars' || '' }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -80,7 +82,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
+        ruby: ${{ fromJSON(inputs.ruby == 'all' && '["3.1.7", "3.2.11", "3.3.14", "3.4.13", "4.0.10"]' || format('["{0}"]', fromJSON('{"3.1":"3.1.7","3.2":"3.2.11","3.3":"3.3.14","3.4":"3.4.13","4.0":"4.0.10"}')[inputs.ruby])) }}
     env:
       MISSING_GEMS: numo polars
     steps:
@@ -130,7 +132,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ruby: ['3.1.7', '3.2.11', '3.3.14', '3.4.13', '4.0.10']
+        ruby: ${{ fromJSON(inputs.ruby == 'all' && '["3.1.7", "3.2.11", "3.3.14", "3.4.13", "4.0.10"]' || format('["{0}"]', fromJSON('{"3.1":"3.1.7","3.2":"3.2.11","3.3":"3.3.14","3.4":"3.4.13","4.0":"4.0.10"}')[inputs.ruby])) }}
     env:
       MISSING_GEMS: numo polars
     steps:

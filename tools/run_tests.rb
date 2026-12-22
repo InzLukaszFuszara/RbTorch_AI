@@ -10,10 +10,12 @@ require 'rbconfig'
 LIMIT = Integer(ENV.fetch('TEST_TIMEOUT', '600'))
 # Ruby 4.0 ma w zestawie Minitest 6, a testy używają wersji 5.
 LOADER = "gem 'minitest', '~> 5.20'; load ARGV.shift"
+# Bez MT_NO_PLUGINS Minitest 5 wczytuje wtyczkę z Minitest 6, a ta podmienia klasy i nie wykonuje się żaden test.
+ENVIRONMENT = { 'OMP_NUM_THREADS' => '1', 'MT_NO_PLUGINS' => '1' }.freeze
 
 def run(path)
   command = [RbConfig.ruby, '-e', LOADER, path, '--verbose']
-  Open3.popen2e({ 'OMP_NUM_THREADS' => '1' }, *command) do |input, output, process|
+  Open3.popen2e(ENVIRONMENT, *command) do |input, output, process|
     input.close
     reader = Thread.new { output.read }
     next [process.value.success?, "#{reader.value}\n#{process.value.inspect}"] if process.join(LIMIT)
@@ -34,6 +36,8 @@ workers = Array.new(Etc.nprocessors) do
     while (path = queue.pop)
       passed, output = run(path)
       summary = output.b[/^\d+ runs.*$/]
+      # Plik bez wykonanych testów to błąd uruchomienia, a nie sukces.
+      passed &&= summary.to_i.positive?
       puts "#{passed ? 'ok  ' : 'BŁĄD'} #{File.basename(path)} #{summary}"
       failed << [path, output] unless passed
     end

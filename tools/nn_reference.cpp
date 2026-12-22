@@ -3854,6 +3854,8 @@ int main() {
     case_("module_adaptive_log_softmax", [] {
         torch::manual_seed(0);
         auto m = std::make_shared<torch::nn::AdaptiveLogSoftmaxWithLossImpl>(torch::nn::AdaptiveLogSoftmaxWithLossOptions(16, 10, {4, 8}).div_value(2.0));
+        torch::manual_seed(0);
+        m->reset_parameters();
         auto x0 = torch::randn({3, 16}).requires_grad_();
         auto x1 = tensor_of(std::vector<double>{1.0, 5.0, 9.0}, std::vector<int64_t>{3}, torch::kLong);
         std::vector<torch::Tensor> xs{x0, x1};
