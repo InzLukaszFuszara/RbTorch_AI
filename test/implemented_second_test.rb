@@ -12,8 +12,8 @@ class ImplementedSecondTest < Minitest::Test
   def test_all_entries
     inventory = index_by_id
     added = rows('implemented-2')
-    assert_equal 472, added.length
-    assert_equal 472, added.map(&:first).uniq.size
+    assert_equal 474, added.length
+    assert_equal 474, added.map(&:first).uniq.size
     added.each do |row|
       id, cpp, sig, path = row
       assert_equal [cpp, sig, path, 'candidate'], inventory.fetch(id)

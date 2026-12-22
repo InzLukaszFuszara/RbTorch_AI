@@ -26,11 +26,11 @@ module RbTorchAI
 
         # Tworzy kopię listy albo wypełnia nową listę z ArrayRef lub Array.
         def new(type = IntType.get, values = nil)
-          if type.is_a?(Array) || type.is_a?(ArrayRef)
+          if type.is_a?(Array) || type.is_a?(HeaderOnlyArrayRef)
             values = type
             type = IntType.get
           end
-          values = values.vec if values.is_a?(ArrayRef)
+          values = values.vec if values.is_a?(HeaderOnlyArrayRef)
           typed_new(type).tap { |list| values&.each { |value| list.push_back(value) } }
         end
       end
@@ -58,7 +58,7 @@ module RbTorchAI
     end
 
     # Odpowiedniki konstruktorów wskaźnikowych pracują na kopiach.
-    class ArrayRef
+    class HeaderOnlyArrayRef
       # Widok jednego elementu.
       def self.single(value)
         new([value])
@@ -66,7 +66,7 @@ module RbTorchAI
 
       # Przedział półotwarty albo pozycja początkowa i liczba elementów.
       def self.from_buffer(buffer, start, count = nil)
-        data = C10.make_array_ref(buffer)
+        data = new(buffer)
         return data.slice(start, count) unless count.nil?
 
         raise TypeError unless start.is_a?(Range) && start.exclude_end?
@@ -134,7 +134,7 @@ module RbTorchAI
     def self.unpack_sym_int(value)
       case value
       when SymInt then value.expect_int
-      when ArrayRef then unpack_sym_int(value.vec)
+      when HeaderOnlyArrayRef then unpack_sym_int(value.vec)
       when OptionalArrayRef then unpack_sym_int(value.value) if value.has_value
       when Array then value.map { |item| unpack_sym_int(item) }
       else value

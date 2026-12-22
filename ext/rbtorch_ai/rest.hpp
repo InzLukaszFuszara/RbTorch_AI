@@ -531,14 +531,16 @@ VALUE make_generator(int argc, VALUE* argv, VALUE) {
 }
 
 // Tensor::data<T> and the TensorIterator scalar readers: T is a dtype argument.
+template <bool Const>
 VALUE typed_data_ptr(VALUE self, VALUE dtype) {
     return run([&] {
         auto& t = In<at::Tensor>(self).get();
-        void* pointer = nullptr;
+        const void* pointer = nullptr;
         AT_DISPATCH_ALL_TYPES_AND_COMPLEX_AND3(at::kHalf, at::kBFloat16, at::kBool, In<at::ScalarType>(dtype).get(), "data", [&] {
-            pointer = t.data_ptr<scalar_t>();
+            if constexpr (Const) pointer = t.const_data_ptr<scalar_t>();
+            else pointer = t.data_ptr<scalar_t>();
         });
-        return Out{self, 0, nullptr}(pointer);
+        return Out{self, 0, nullptr}(const_cast<void*>(pointer));
     });
 }
 template <bool Original>
@@ -830,30 +832,58 @@ Inputs& keep_inputs(VALUE self, VALUE positional, VALUE keywords) {
     }
     return inputs;
 }
-// Ruby forms: before(name, inputs, seq), before(name, inputs, kwinputs, seq), before(name, kwinputs, seq);
-// before(schema, seq) with a C10::FunctionSchema.
+// before(fn[, inputs][, kwinputs][, seq]): fn is a String, Symbol or C10::FunctionSchema. RecordFunction
+// keeps a view of the name and a reference to the schema: names are interned, the schema stays with self.
 VALUE record_before(VALUE self, int argc, VALUE* argv) {
-    if (argc == 2 && rb_obj_is_kind_of(argv[0], rb_path2class("RbTorchAI::C10::FunctionSchema"))) {
-        auto& schema = Owned<c10::FunctionSchema>::get(argv[0]);
+    if (argc < 1 || argc > 4) throw Mismatch{};
+    at::RecordFunction::FunctionDescriptor descriptor{std::string_view()};
+    if (rb_obj_is_kind_of(argv[0], rb_path2class("RbTorchAI::C10::FunctionSchema"))) {
+        descriptor = std::cref(Owned<c10::FunctionSchema>::get(argv[0]));
         rb_iv_set(self, "@schema", argv[0]);
-        object<at::RecordFunction>(self).before(std::cref(schema), In<int64_t>(argv[1]).get());
+    } else if (RB_TYPE_P(argv[0], T_STRING) || SYMBOL_P(argv[0])) {
+        descriptor = std::string_view(reimpl::interned(string_arg(SYMBOL_P(argv[0]) ? rb_sym2str(argv[0]) : argv[0]).c_str()));
+    } else {
+        throw Mismatch{};
+    }
+    int next = 1;
+    VALUE positional = next < argc && RB_TYPE_P(argv[next], T_ARRAY) ? argv[next++] : Qnil;
+    VALUE keywords = next < argc && RB_TYPE_P(argv[next], T_HASH) ? argv[next++] : Qnil;
+    int64_t seq = next < argc ? In<int64_t>(argv[next++]).get() : -1;
+    if (next != argc) throw Mismatch{};
+    auto& fn = object<at::RecordFunction>(self);
+    if (NIL_P(positional) && NIL_P(keywords)) {
+        fn.before(descriptor, seq);
         return Qnil;
     }
-    if (argc < 3 || argc > 4 || !(RB_TYPE_P(argv[0], T_STRING) || SYMBOL_P(argv[0]))) throw Mismatch{};
-    auto name = reimpl::interned(string_arg(SYMBOL_P(argv[0]) ? rb_sym2str(argv[0]) : argv[0]).c_str());
-    auto seq = In<int64_t>(argv[argc - 1]).get();
-    auto& fn = object<at::RecordFunction>(self);
-    if (argc == 4) {
-        auto& in = keep_inputs(self, argv[1], argv[2]);
-        fn.before(name, c10::ArrayRef<const c10::IValue>(in.positional.data(), in.positional.size()), &in.keywords, seq);
-    } else if (RB_TYPE_P(argv[1], T_HASH)) {
-        auto& in = keep_inputs(self, Qnil, argv[1]);
-        fn.before(name, &in.keywords, seq);
-    } else {
-        auto& in = keep_inputs(self, argv[1], Qnil);
-        fn.before(name, c10::ArrayRef<const c10::IValue>(in.positional.data(), in.positional.size()), seq);
-    }
+    auto& in = keep_inputs(self, positional, keywords);
+    if (NIL_P(positional)) fn.before(descriptor, &in.keywords, seq);
+    else if (NIL_P(keywords)) fn.before(descriptor, &in.positional, seq);
+    else fn.before(descriptor, &in.positional, &in.keywords, seq);
     return Qnil;
+}
+
+// at::indexing::set_item<T>(self, indices, value[, disable_slice_optimization]): T is at::Tensor or at::Scalar.
+VALUE indexing_set_item(int argc, VALUE* argv, VALUE) {
+    rb_check_arity(argc, 3, 4);
+    return run([&] {
+        In<at::Tensor> self(argv[0]);
+        Objects<at::indexing::TensorIndex> indices(argv[1]);
+        bool disable = argc == 4 && In<bool>(argv[3]).get();
+        if (rb_obj_is_kind_of(argv[2], tensor_class))
+            at::indexing::set_item(self.get(), indices.get(), In<at::Tensor>(argv[2]).get(), disable);
+        else
+            at::indexing::set_item(self.get(), indices.get(), In<at::Scalar>(argv[2]).get(), disable);
+        return Qnil;
+    });
+}
+
+// Keys and creators of the capture backends registered for at::accelerator::Graph.
+VALUE graph_registry(VALUE) {
+    return run([&] {
+        VALUE keys = rb_ary_new();
+        for (const auto& key : at::GraphImplRegistry()->Keys()) rb_ary_push(keys, text_value(key));
+        return keys;
+    });
 }
 
 // at::launch, at::intraop_launch and at::internal::launch_no_thread_state: LibTorch schedules the task,
@@ -1063,6 +1093,9 @@ VALUE hooks_is_available(VALUE self) { return run([&] { return object<at::Accele
 VALUE context_nvrtc(VALUE self) {
     return run([&] { return wrap_borrowed(const_cast<at::cuda::NVRTC&>(context(self).getNVRTC()), self); });
 }
+VALUE context_level_zero(VALUE self) {
+    return run([&] { return wrap_borrowed(const_cast<at::xpu::LevelZero&>(at::Context::getLevelZero()), self); });
+}
 VALUE quantizer_new(int, VALUE*, VALUE) {
     return run([&]() -> VALUE { TORCH_CHECK(false, "at::Quantizer is abstract; Tensor#quantizer returns its subclasses"); });
 }
@@ -1109,7 +1142,7 @@ void register_rest(VALUE mod) {
     inputs_class = rb_define_class_under(record, "Inputs", rb_cObject);
     rb_undef_alloc_func(inputs_class);
     rb_global_variable(&inputs_class);
-    table[slot_RecordFunction][rb_intern("before")].push_back(record_before);
+    define(slot_RecordFunction, record, "before", true, simple::entry<slot_RecordFunction>, record_before);
     RB_DEF(record, "operator_name", operator_name, 0);
     RB_DEF(record, "operator_schema", operator_schema, 0);
 
@@ -1198,7 +1231,8 @@ void register_rest(VALUE mod) {
     RB_DEF(tensor, "packed_accessor64", packed_accessor<64>, -1);
     RB_DEF(tensor, "generic_packed_accessor", packed_accessor<0>, -1);
     RB_DEF(tensor, "packed_accessor", packed_accessor<0>, -1);
-    RB_DEF(tensor, "typed_data_ptr", typed_data_ptr, 1);
+    RB_DEF(tensor, "typed_data_ptr", typed_data_ptr<false>, 1);
+    RB_DEF(tensor, "typed_const_data_ptr", typed_data_ptr<true>, 1);
 
     // Generators.
     RB_DEF(generator, "get", generator_get, -1);
@@ -1274,6 +1308,10 @@ void register_rest(VALUE mod) {
     define_extra<at::cuda::NVRTC>(mod, "Cuda::NVRTC");
     RB_DEF(context_class, "get_accelerator_hooks_interface", hooks_interface, -1);
     RB_DEF(context_class, "get_nvrtc", context_nvrtc, 0);
+    define_extra<at::xpu::LevelZero>(mod, "Xpu::LevelZero");
+    RB_SDEF(context_class, "get_level_zero", context_level_zero, 0);
+    RB_SDEF(indexing, "set_item", indexing_set_item, -1);
+    RB_SDEF(mod, "graph_impl_registry", graph_registry, 0);
     RB_SDEF(rb_path2class("RbTorchAI::C10::Quantizer"), "new", quantizer_new, -1);
     VALUE autograd = rb_const_get(mod, rb_intern("Autograd"));
     VALUE node = define_extra<torch::autograd::Node>(autograd, "Node");

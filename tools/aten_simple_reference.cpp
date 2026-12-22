@@ -3,7 +3,6 @@
 #include <ATen/ATen.h>
 #include <ATen/Context.h>
 #include <ATen/ExpandUtils.h>
-#include <ATen/NamedTensorUtils.h>
 #include <ATen/Parallel.h>
 #include <ATen/SavedTensorHooks.h>
 #include <ATen/TensorGeometry.h>
@@ -33,6 +32,7 @@ std::string show(const std::string& value) {
 template <class T, std::enable_if_t<std::is_integral_v<T> && !std::is_same_v<T, bool>, int> = 0>
 std::string show(T value) { return std::to_string(value); }
 
+std::string show(std::optional<bool> v) { return v ? show(*v) : "nil"; }
 #define CASE(name, expr) std::cout << name << '\t' << show(expr) << '\n'
 
 int main() {
@@ -46,7 +46,6 @@ int main() {
     CASE("are_expandable_false", at::are_expandable({2}, {3}));
     CASE("is_expandable_to", at::is_expandable_to(at::IntArrayRef{3}, at::IntArrayRef{2, 3}));
     CASE("geometry_is_contiguous", at::geometry_is_contiguous({2, 3}, {1, 2}));
-    CASE("maybe_wrap_dim", at::maybe_wrap_dim(-1, std::vector<at::Tensor>{x}));
     CASE("numel", at::numel(x));
     CASE("is_complex", at::is_complex(x));
     CASE("is_signed", at::is_signed(x));
@@ -83,6 +82,5 @@ int main() {
     CASE("version_after_add", (x.add_(1), x._version()));
     CASE("to_string", x.toString());
     CASE("saved_hooks_enabled", at::SavedTensorDefaultHooks::is_enabled());
-    CASE("names_mode", at::NamesMode::is_enabled());
     return 0;
 }

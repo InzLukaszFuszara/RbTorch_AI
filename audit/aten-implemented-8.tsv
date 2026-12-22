@@ -1,10 +1,101 @@
 id	cpp	type	ruby	binding	scope
+46e873cfc90b62b334fc	at::Context::allowBF16ReductionCuBLAS	CuBLASReductionOption () const	RbTorchAI::Context#allow_bf16_reduction_cublas	native	typed C++ call
+f5a52cd3a82bb0aea1d2	at::Context::allowFP16ReductionCuBLAS	CuBLASReductionOption () const	RbTorchAI::Context#allow_fp16_reduction_cublas	native	typed C++ call
+f709d01eca433f449e7e	at::Context::allowNativeAot	bool () const	RbTorchAI::Context#allow_native_aot	native	typed C++ call
+cb4450af2e654f8413cd	at::Context::allowTF32CuDNN	bool (std::optional<Float32Op>) const	RbTorchAI::Context#allow_tf32_cudnn	native	1 optional trailing C++ defaults
+5dfc231a5b340cecee2f	at::Context::blasDefaultBackend	at::BlasBackend ()	RbTorchAI::Context#blas_default_backend	native	typed C++ call
+60ff67fc0a8f5471ec89	at::Context::checkSparseTensorInvariants	std::optional<bool> (bool) const	RbTorchAI::Context#check_sparse_tensor_invariants	native	1 optional trailing C++ defaults
+99fec44265b4e2aafec7	at::Context::ckGemmSupported	bool ()	RbTorchAI::Context.ck_gemm_supported	native	typed C++ call
+e3cac2e624326a5d7fbc	at::Context::ckSDPASupported	bool ()	RbTorchAI::Context.ck_sdpa_supported	native	typed C++ call
+d77eeecaa5ff92e516a3	at::Context::cudnnDepthwiseKernel	CuDNNDepthwiseKernel () const	RbTorchAI::Context#cudnn_depthwise_kernel	native	typed C++ call
+22a9465585ec8580d5bf	at::Context::float32Precision	Float32Precision (Float32Backend, Float32Op) const	RbTorchAI::Context#float32_precision	native	typed C++ call
+ae6a3b7a2b73ee9c774b	at::Context::getROCmFAPreferredBackend	at::ROCmFABackend ()	RbTorchAI::Context#get_rocm_fa_preferred_backend	native	typed C++ call
+f7cf97000649e6f64953	at::Context::hasCKGEMM	bool ()	RbTorchAI::Context.has_ckgemm	native	typed C++ call
+db81f96f712b110c10e4	at::Context::hasCKSDPA	bool ()	RbTorchAI::Context.has_cksdpa	native	typed C++ call
+0374902f29d52ee342b0	at::Context::hasEigenSparse	bool ()	RbTorchAI::Context.has_eigen_sparse	native	typed C++ call
+e9938629f63411d3def0	at::Context::immediateMiopen	bool () const	RbTorchAI::Context#immediate_miopen	native	typed C++ call
+43b22a46401dc1fae355	at::Context::maskUnconditionalNativeAot	bool () const	RbTorchAI::Context#mask_unconditional_native_aot	native	typed C++ call
+3e9c86ed4ade7090ac69	at::Context::overrideStaleCaptureStream	bool () const	RbTorchAI::Context#override_stale_capture_stream	native	typed C++ call
+850d2200fb66c2b59ad5	at::Context::preferCublasltGroupedGemm	bool () const	RbTorchAI::Context#prefer_cublaslt_grouped_gemm	native	typed C++ call
+b236ac362b2159773f0c	at::Context::rocmAllowGroupGemmCk	bool () const	RbTorchAI::Context#rocm_allow_group_gemm_ck	native	defined only in ROCm builds of LibTorch; raises elsewhere
+1bec6721478aa218d091	at::Context::setAllowBF16ReductionCuBLAS	void (bool, bool)	RbTorchAI::Context#set_allow_bf16_reduction_cublas	native	1 optional trailing C++ defaults
+ecadb09676defbcefae6	at::Context::setAllowFP16ReductionCuBLAS	void (bool, bool)	RbTorchAI::Context#set_allow_fp16_reduction_cublas	native	1 optional trailing C++ defaults
+ec5978aa408adc899fca	at::Context::setAllowNativeAot	void (bool)	RbTorchAI::Context#set_allow_native_aot	native	typed C++ call
+02d9177174f3e000264e	at::Context::setCheckSparseTensorInvariants	void (std::optional<bool>)	RbTorchAI::Context#set_check_sparse_tensor_invariants	native	typed C++ call
+6bc0b80df95fdd480770	at::Context::setCuDNNDepthwiseKernel	void (CuDNNDepthwiseKernel)	RbTorchAI::Context#set_cudnn_depthwise_kernel	native	typed C++ call
+fd64c8d25e362aeec82b	at::Context::setFloat32Precision	void (Float32Backend, Float32Op, Float32Precision)	RbTorchAI::Context#set_float32_precision	native	typed C++ call
+1d457fa8e0814adf794b	at::Context::setImmediateMiopen	void (bool)	RbTorchAI::Context#set_immediate_miopen	native	typed C++ call
+afe01ae4f87a16d748a6	at::Context::setMaskUnconditionalNativeAot	void (bool)	RbTorchAI::Context#set_mask_unconditional_native_aot	native	typed C++ call
+85250e40839e1d61e36e	at::Context::setOverrideStaleCaptureStream	void (bool)	RbTorchAI::Context#set_override_stale_capture_stream	native	typed C++ call
+99d3183bb1026a73414a	at::Context::setPreferCublasltGroupedGemm	void (bool)	RbTorchAI::Context#set_prefer_cublaslt_grouped_gemm	native	typed C++ call
+ab029f9c4a4d2f13ea9b	at::Context::setSDPUseFA3	void (bool)	RbTorchAI::Context#set_sdp_use_fa3	native	typed C++ call
+7217236ce428375c9a18	at::Context::setSDPUseFA4	void (bool)	RbTorchAI::Context#set_sdp_use_fa4	native	typed C++ call
+0ec718c1891e08ed0ded	at::Context::setWarnOnAccumulateGradStreamMismatch	void (bool)	RbTorchAI::Context#set_warn_on_accumulate_grad_stream_mismatch	native	typed C++ call
+4ce32e767fac925f790b	at::Context::userEnabledFA3SDP	bool () const	RbTorchAI::Context#user_enabled_fa3_sdp	native	typed C++ call
+661066bae320a57fbdfd	at::Context::userEnabledFA4SDP	bool () const	RbTorchAI::Context#user_enabled_fa4_sdp	native	typed C++ call
+712067e7569774230134	at::Context::versionCuDNNFrontend	long ()	RbTorchAI::Context.version_cudnn_frontend	native	typed C++ call
+ae3881fa1fa6600d3fc4	at::Context::versionRuntimeCuDNN	long ()	RbTorchAI::Context.version_runtime_cudnn	native	typed C++ call
+58ed79feda1bbdfe4940	at::Context::warnOnAccumulateGradStreamMismatch	bool () const	RbTorchAI::Context#warn_on_accumulate_grad_stream_mismatch	native	typed C++ call
 c5d4b4daee1206ae3ccb	at::Generator::getIntrusivePtr	const c10::intrusive_ptr<c10::GeneratorImpl> &() const	RbTorchAI::Generator#get_intrusive_ptr	native	typed C++ call
+cb7e3b0f535987334f0b	at::Generator::philox_state	std::tuple<at::Tensor, at::Tensor, at::Tensor> (uint64_t)	RbTorchAI::Generator#philox_state	native	typed C++ call
 79186d9f5c07d96b09f5	at::Generator::unsafeGetGeneratorImpl	c10::GeneratorImpl *() const	RbTorchAI::Generator#unsafe_get_generator_impl	native	typed C++ call
 282692a1516a3bd772f9	at::Generator::unsafeReleaseGeneratorImpl	c10::GeneratorImpl *()	RbTorchAI::Generator#unsafe_release_generator_impl	native	the released reference is owned by the returned Generator
+df073227fd298b688cce	at::GraphImplInterface::capture_begin	void (MempoolId_t, GraphCaptureMode)	RbTorchAI::GraphImplInterface#capture_begin	native	1 optional trailing C++ defaults
+fa3396732f59d16647aa	at::GraphImplInterface::capture_end	void ()	RbTorchAI::GraphImplInterface#capture_end	native	typed C++ call
+459f951b0556e5065e9e	at::GraphImplInterface::debug_dump	void (const std::string &)	RbTorchAI::GraphImplInterface#debug_dump	native	typed C++ call
+353bec2b44d224e583db	at::GraphImplInterface::enable_debug_mode	void ()	RbTorchAI::GraphImplInterface#enable_debug_mode	native	typed C++ call
+9575fa55807294b042cf	at::GraphImplInterface::instantiate	void ()	RbTorchAI::GraphImplInterface#instantiate	native	typed C++ call
+30af50a4835721ccc377	at::GraphImplInterface::pool	MempoolId_t () const	RbTorchAI::GraphImplInterface#pool	native	typed C++ call
+594436fffe735235be47	at::GraphImplInterface::replay	void ()	RbTorchAI::GraphImplInterface#replay	native	typed C++ call
+05655d020d2d81c6bb26	at::GraphImplInterface::reset	void ()	RbTorchAI::GraphImplInterface#reset	native	typed C++ call
+ab2b1f7dc27368881c8b	at::NoTF32Guard::should_disable_fp32_reduced_precision	bool ()	RbTorchAI::NoTF32Guard.should_disable_fp32_reduced_precision	native	typed C++ call
 59d3ac2d523d1c56f16f	at::OperandInfo::OperandInfo	void (c10::MaybeOwned<TensorBase> &&)	RbTorchAI::OperandInfo.new	native	typed C++ call
 070cb7fd33f2c4c2a8d5	at::OperandInfo::exchange_tensor	void (c10::MaybeOwned<TensorBase> &&)	RbTorchAI::OperandInfo#exchange_tensor	native	typed C++ call
 e6d8721c686b2dece8f2	at::OperandInfo::tensor	void (c10::MaybeOwned<TensorBase> &&)	RbTorchAI::OperandInfo#tensor	native	typed C++ call
 f3245b8d2341c86bf912	at::Quantizer::equalTo	bool (QuantizerPtr) const	RbTorchAI::C10::Quantizer#equal_to	native	typed C++ call
+1fd5bcd7a77e37ffd91c	at::TensorBase::grad_dtype	std::optional<ScalarType> () const	RbTorchAI::Tensor#grad_dtype	native	typed C++ call
+f121b2deae7ad51ab1a0	at::TensorBase::is_contiguous_or_false	bool (at::MemoryFormat) const	RbTorchAI::Tensor#is_contiguous_or_false	native	1 optional trailing C++ defaults
+2de70c05b30db7add423	at::TensorBase::is_fake	bool () const	RbTorchAI::Tensor#is_fake	native	typed C++ call
+31eee8b2ef4078793c6f	at::TensorBase::is_uniquely_owned	bool () const noexcept	RbTorchAI::Tensor#is_uniquely_owned	native	typed C++ call
+0ed6ea89221ca2b8d59c	at::TensorBase::set_grad_dtype	void (const std::optional<ScalarType> &) const	RbTorchAI::Tensor#set_grad_dtype	native	typed C++ call
+fc8c609bdbe2cbab6c3f	at::TensorBase::sym_is_contiguous	c10::SymBool (at::MemoryFormat) const	RbTorchAI::Tensor#sym_is_contiguous	native	1 optional trailing C++ defaults
+70f61d8e99d4277c413f	at::TensorIterator::set_output_raw_strided	void (int64_t, IntArrayRef, IntArrayRef, TensorOptions)	RbTorchAI::TensorIterator#set_output_raw_strided	native	typed C++ call
+c6fd1ef8e118d4989e88	at::TensorIteratorBase::maybe_common_dtype	std::optional<ScalarType> () const	RbTorchAI::TensorIterator#maybe_common_dtype	native	typed C++ call
+36be7c6367eea816e018	at::TensorIteratorBase::set_output_raw_strided	void (int64_t, IntArrayRef, IntArrayRef, TensorOptions)	RbTorchAI::TensorIterator#set_output_raw_strided	native	typed C++ call
+efe85eb00b26265ea43e	at::ThreadLocalState::get_grad_mode	bool () const	RbTorchAI::ThreadLocalState#get_grad_mode	native	typed C++ call
+a1a0001c39611a988e05	at::accelerator::Graph::Graph	void (bool)	RbTorchAI::Accelerator::Graph.new	native	1 optional trailing C++ defaults
+99cd045cd1935cba01b9	at::accelerator::Graph::capture_begin	void (MempoolId_t, GraphCaptureMode)	RbTorchAI::Accelerator::Graph#capture_begin	native	1 optional trailing C++ defaults
+4c6f374ba128afcfd8f0	at::accelerator::Graph::capture_end	void ()	RbTorchAI::Accelerator::Graph#capture_end	native	typed C++ call
+3b333db504728e4b83ef	at::accelerator::Graph::debug_dump	void (const std::string &)	RbTorchAI::Accelerator::Graph#debug_dump	native	typed C++ call
+5371c5ee5f13adf05e19	at::accelerator::Graph::enable_debug_mode	void ()	RbTorchAI::Accelerator::Graph#enable_debug_mode	native	typed C++ call
+6d9617a1b9791376ef18	at::accelerator::Graph::instantiate	void ()	RbTorchAI::Accelerator::Graph#instantiate	native	typed C++ call
+7b4c329321eb4e78f357	at::accelerator::Graph::pool	MempoolId_t () const	RbTorchAI::Accelerator::Graph#pool	native	typed C++ call
+8d6fe858df019bd50784	at::accelerator::Graph::replay	void ()	RbTorchAI::Accelerator::Graph#replay	native	typed C++ call
+4177c1fffcd54ca7bc24	at::accelerator::Graph::reset	void ()	RbTorchAI::Accelerator::Graph#reset	native	typed C++ call
+675a42a751bdee11cd03	at::accelerator::emptyCache	void ()	RbTorchAI::Accelerator.empty_cache	native	typed C++ call
+1ffaa4111fbeebea8e79	at::accelerator::emptyHostCache	void ()	RbTorchAI::Accelerator.empty_host_cache	native	typed C++ call
+deba4b87617fb8bb49f0	at::accelerator::getDefaultGenerator	const at::Generator &(c10::DeviceIndex)	RbTorchAI::Accelerator.get_default_generator	native	typed C++ call
+2245e2f0c0db644cb6ec	at::accelerator::getDeviceCapability	c10::DeviceCapability (c10::DeviceIndex)	RbTorchAI::Accelerator.get_device_capability	native	typed C++ call
+e19095ed59ae37c417ed	at::accelerator::getDeviceStats	at::CachingDeviceAllocator::DeviceStats (c10::DeviceIndex)	RbTorchAI::Accelerator.get_device_stats	native	typed C++ call
+ec22b06c268b0e4e8c8b	at::accelerator::getMemoryInfo	std::pair<size_t, size_t> (c10::DeviceIndex)	RbTorchAI::Accelerator.get_memory_info	native	typed C++ call
+292c62b837ebd70a6f64	at::accelerator::resetAccumulatedStats	void (c10::DeviceIndex)	RbTorchAI::Accelerator.reset_accumulated_stats	native	typed C++ call
+d94fe3036abf384ad916	at::accelerator::resetPeakStats	void (c10::DeviceIndex)	RbTorchAI::Accelerator.reset_peak_stats	native	typed C++ call
 300df8e2d2e407936de8	at::checked_dense_tensor_list_unwrap	std::vector<TensorImpl *> (ArrayRef<Tensor>, const char *, int, c10::DeviceType, ScalarType)	RbTorchAI.checked_dense_tensor_list_unwrap	native	typed C++ call
+00d6ed4c0f318348bedb	at::create_graph_impl	std::unique_ptr<GraphImplInterface> (const c10::DeviceType, const GraphImplArgs &)	RbTorchAI.create_graph_impl	native	1 optional trailing C++ defaults
+5a2515f77f07135f03dc	at::cudnn_depthwise2str	std::string (CuDNNDepthwiseKernel)	RbTorchAI.cudnn_depthwise2str	native	typed C++ call
+16c4b512daa1f6e4df2b	at::hasEigenSparse	bool ()	RbTorchAI.has_eigen_sparse	native	typed C++ call
+ae42de614734af901a9c	at::has_graph_impl	bool (const c10::DeviceType)	RbTorchAI.has_graph_impl	native	typed C++ call
+ed8a841fe9d4ad3c0258	at::indexing::asTensor	Tensor (const Scalar &, const Tensor &)	RbTorchAI::Indexing.as_tensor	native	typed C++ call
+736d44e684012cb4cb8a	at::indexing::asTensor	Tensor (const Tensor &, const Tensor &)	RbTorchAI::Indexing.as_tensor	native	typed C++ call
+34344188e87025b7ab74	at::indexing::copy_to	void (const Tensor &, const Scalar &)	RbTorchAI::Indexing.copy_to	native	typed C++ call
+8661703effc7cabdb263	at::indexing::dispatch_index	Tensor (const Tensor &, std::vector<Tensor>)	RbTorchAI::Indexing.dispatch_index	native	typed C++ call
+095546dcc60c790c09ce	at::indexing::dispatch_index_put_	Tensor (Tensor &, std::vector<Tensor>, const Tensor &)	RbTorchAI::Indexing.dispatch_index_put_	native	typed C++ call
+88eb5bc7acfd71c8ebbf	at::indexing::try_dispatch_index_fill_	bool (Tensor &, const std::vector<Tensor> &, const Scalar &)	RbTorchAI::Indexing.try_dispatch_index_fill_	native	typed C++ call
+6bb56e8588ea5462dcdf	at::indexing::try_dispatch_masked_fill_	bool (Tensor &, std::vector<Tensor>, const Scalar &)	RbTorchAI::Indexing.try_dispatch_masked_fill_	native	typed C++ call
 72311edc7ccc2ce4578b	at::new_shm_fd_storage	c10::intrusive_ptr<c10::StorageImpl> (size_t)	RbTorchAI.new_shm_fd_storage	native	typed C++ call
+4bc079b8cacfc8705061	at::precision2str	std::string (Float32Precision)	RbTorchAI.precision2str	native	typed C++ call
+e014ee09a5dcf8be5aed	at::set_printoption_sci_mode	void (bool)	RbTorchAI.set_printoption_sci_mode	native	typed C++ call
+d8540f0600747b0834d8	at::str2backend	Float32Backend (const std::string &)	RbTorchAI.str2backend	native	typed C++ call
+c4de604165d7f22d0df9	at::str2cudnn_depthwise	CuDNNDepthwiseKernel (const std::string &)	RbTorchAI.str2cudnn_depthwise	native	typed C++ call
+515ea0b0300f655ec143	at::str2op	Float32Op (const std::string &)	RbTorchAI.str2op	native	typed C++ call
+323a0c0b93a9d9208163	at::str2precision	Float32Precision (const std::string &)	RbTorchAI.str2precision	native	typed C++ call

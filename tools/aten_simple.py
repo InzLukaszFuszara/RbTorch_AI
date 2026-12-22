@@ -14,7 +14,6 @@ import re
 from collections import defaultdict
 from pathlib import Path
 
-import libtorch
 from aten_ops import ROOT, rows
 from aten_ops_reference import signature, split
 
@@ -83,7 +82,12 @@ LATER_OBJECTS = [
     ("at::namedinference::TensorNames", "RbTorchAI::Namedinference::TensorNames"),
     ("at::functorch::FuncTorchTLSBase", "RbTorchAI::Functorch::FuncTorchTLSBase"),
     ("at::TensorBase::unsafe_borrow_t", "RbTorchAI::Tensor::UnsafeBorrowT"),
+    ("at::GraphImplInterface", "RbTorchAI::GraphImplInterface"),
+    ("at::accelerator::Graph", "RbTorchAI::Accelerator::Graph"),
 ]
+# Slots 25-98; EXTERNAL starts at 100.
+if len(LATER_OBJECTS) > 37:
+    raise ValueError("No free slot below EXTERNAL")
 for number, (cpp, path) in enumerate(LATER_OBJECTS):
     OBJECTS[cpp] = (cpp, path, 25 + 2 * number)
 # Named tensors were removed in LibTorch 2.15 (2.2): the classes keep their slots and are not defined.
@@ -138,6 +142,7 @@ OBJECT_RESULTS = {"TensorGeometry": ("wrap_owned", "at::TensorGeometry"),
                   "std::unique_ptr<TensorIterator>": ("wrap_unique", "at::TensorIterator"),
                   "std::unique_ptr<c10::NamedTensorMetaInterface>": ("wrap_unique", "at::NamedTensorMeta"),
                   "std::unique_ptr<FuncTorchTLSBase>": ("wrap_unique", "at::functorch::FuncTorchTLSBase"),
+                  "std::unique_ptr<GraphImplInterface>": ("wrap_unique", "at::GraphImplInterface"),
                   "OptionalTensorRef *": ("wrap_pointer", "at::OptionalTensorRef"),
                   "const OptionalTensorRef *": ("wrap_pointer", "const at::OptionalTensorRef"),
                   "std::optional<StepCallbacks>": ("wrap_optional", "at::StepCallbacks"),
@@ -208,6 +213,16 @@ PARAMS.update({
     "ArrayRef<Tensor>": "List<at::Tensor>", "const MaterializedITensorListRef &": "Materialized",
     "std::bitset<dim_bitset_size>": "Bits", "c10::intrusive_ptr<c10::GeneratorImpl>": "GeneratorImplPtr",
 })
+# Declarations added in LibTorch 2.9-2.15.
+PARAMS.update({
+    "CuDNNDepthwiseKernel": "Enum<at::CuDNNDepthwiseKernel>", "Float32Backend": "Enum<at::Float32Backend>",
+    "Float32Op": "Enum<at::Float32Op>", "Float32Precision": "Enum<at::Float32Precision>",
+    "std::optional<Float32Op>": "OptionalEnum<at::Float32Op>", "GraphCaptureMode": "Enum<at::GraphCaptureMode>",
+    "MempoolId_t": "PoolId", "const GraphImplArgs &": "GraphArgs", "const c10::DeviceType": "In<at::DeviceType>",
+    "std::vector<Tensor>": "Vector<at::Tensor>", "const std::vector<Tensor> &": "Vector<at::Tensor>",
+    "at::MemoryFormat": "In<at::MemoryFormat>",
+    "const std::optional<ScalarType> &": "In<std::optional<at::ScalarType>>",
+})
 # Copy and move constructors of wrapped classes: new(other) copies, move(other) leaves other moved-from.
 for _cpp, _path, _slot in list(OBJECTS.values()):
     _short = _cpp.rsplit("::", 1)[-1]
@@ -237,8 +252,13 @@ RESULTS = {"void", "bool", "double", "std::string", "const char *", "IntArrayRef
            "c10::intrusive_ptr<c10::StorageImpl>", "c10::GeneratorImpl *",
            "const c10::intrusive_ptr<c10::GeneratorImpl> &", "std::unique_ptr<c10::NamedTensorMetaInterface>",
            "std::unordered_map<std::string, IValue>", "void *", "PtrVector", "NameVector &", "const NameVector &",
+           "CuBLASReductionOption", "CuDNNDepthwiseKernel", "Float32Backend", "Float32Op", "Float32Precision",
+           "std::optional<bool>", "std::optional<ScalarType>", "c10::SymBool", "MempoolId_t",
+           "std::tuple<at::Tensor, at::Tensor, at::Tensor>", "std::pair<size_t, size_t>", "const at::Generator &",
+           "at::CachingDeviceAllocator::DeviceStats", "c10::DeviceCapability",
            } | INTEGERS | TENSORS | set(OBJECT_RESULTS)
-EARLIER = ("aten-implemented.tsv", "aten-implemented-2.tsv", "aten-implemented-3.tsv", "aten-implemented-4.tsv")
+EARLIER = ("aten-implemented.tsv", "aten-implemented-2.tsv", "aten-implemented-3.tsv", "aten-implemented-4.tsv",
+           "aten-implemented-10.tsv")
 # Declarations served by an existing Ruby method with the same behaviour (adapters).
 ADAPTERS = {"at::Tensor::grad": "RbTorchAI::Tensor#grad"}
 # Native methods bound in earlier stages for the same C++ member (support.cpp, stable.cpp).
@@ -246,9 +266,11 @@ EXISTING = {"RbTorchAI::Generator#graphsafe_get_state", "RbTorchAI::Generator#gr
             "RbTorchAI::Generator#key_set", "RbTorchAI::Generator#pyobj", "RbTorchAI::Generator#get",
             "RbTorchAI::Tensor#get_intrusive_ptr"}
 RENAMES = {}
-# Absent from the exports of libtorch_cpu.so 2.8.0: wrappers call reimpl:: in simple.cpp, written after the
+# Absent from the exports of libtorch_cpu.so: wrappers call reimpl:: in simple.cpp, written after the
 # LibTorch sources. Check with nm -D --undefined-only native.so after adding declarations.
 NOT_EXPORTED = {"at::TensorIteratorBase::apply_perm_and_mul"}
+# Defined by LibTorch only under a build option: reimpl:: raises NotImplementedError in other builds.
+BUILD_ONLY = {"at::Context::rocmAllowGroupGemmCk": "defined only in ROCm builds of LibTorch; raises elsewhere"}
 # Raw-pointer parameters and results whose ownership the wrapper settles; reimpl:: in simple.cpp.
 POINTERS = {"at::unsafeTensorFromTH": "takes a Ruby tensor as th_pointer; retain=false hands over a new reference",
             "at::DeprecatedTypeProperties::unsafeTensorFromTH":
@@ -258,8 +280,7 @@ POINTERS = {"at::unsafeTensorFromTH": "takes a Ruby tensor as th_pointer; retain
                 "takes a Storage as th_pointer; retain=false hands over a new reference",
             "at::TensorBase::unsafeReleaseTensorImpl": "the released reference is owned by the returned TensorImpl",
             "at::Generator::unsafeReleaseGeneratorImpl": "the released reference is owned by the returned Generator",
-            "at::NamedTensorMeta::clone": "the copy is returned as NamedTensorMeta",
-            "at::RecordFunction::before": "the name is interned for the lifetime of the process"}
+            "at::NamedTensorMeta::clone": "the copy is returned as NamedTensorMeta"}
 NOT_EXPORTED_TYPES = {("at::assert_no_partial_overlap", "void (c10::TensorImpl *, c10::TensorImpl *)")}
 
 
@@ -302,7 +323,7 @@ def declaration(header, line):
 
 def candidates():
     """IDs without an earlier Ruby candidate and outside batches 1-4."""
-    done = {r["id"] for name in EARLIER for r in rows(name)} | libtorch.removed(("removed", "changed"))
+    done = {r["id"] for name in EARLIER for r in rows(name)}
     for info in rows("scope.tsv"):
         if info["stage"] != "1.4" or info["status"] != "public" or info["ruby_candidate"] != "-" \
                 or info["id"] in done:
@@ -343,6 +364,8 @@ def target(owner, name, static, cpp=""):
 
 def call(owner, name, kind, static, args, cpp="", sig=""):
     joined = ", ".join(args)
+    if cpp in BUILD_ONLY:
+        return f"reimpl::{name}({joined})"
     if cpp in NOT_EXPORTED or (cpp, sig) in NOT_EXPORTED_TYPES or cpp in POINTERS:
         receiver = [f"object<{OBJECTS[owner][0]}>(self)"] if owner in OBJECTS and not static else []
         if kind == "tensor" and not static:
@@ -374,6 +397,8 @@ def holder(cpp, param):
 def scope(row, defaults):
     if row["cpp"] in POINTERS:
         return POINTERS[row["cpp"]]
+    if row["cpp"] in BUILD_ONLY:
+        return BUILD_ONLY[row["cpp"]]
     if row["cpp"] in NOT_EXPORTED or (row["cpp"], row["type"]) in NOT_EXPORTED_TYPES:
         return "symbol not exported; reimplemented after the LibTorch 2.8.0 source"
     return f"{defaults} optional trailing C++ defaults" if defaults else "typed C++ call"
@@ -483,7 +508,7 @@ def write(entries, wrappers, registrations, docs, headers):
             for name in ("aten-implemented-5.tsv", "aten-implemented-6.tsv", "aten-implemented-7.tsv")}
     batches = {name: [e for e in entries if e["id"] in ids] for name, ids in kept.items()}
     batches["aten-implemented-8.tsv"] = [e for e in entries if not any(e["id"] in ids for ids in kept.values())]
-    gone = libtorch.removed(("removed", "changed"))  # signatures the pinned LibTorch no longer has
+    gone = {i for ids in kept.values() for i in ids} - {row["id"] for row in rows("scope.tsv")}
     if any(len(batches[name]) != len(ids - gone) for name, ids in kept.items()):
         raise ValueError("An earlier batch lost an ID")
     for filename, items in batches.items():

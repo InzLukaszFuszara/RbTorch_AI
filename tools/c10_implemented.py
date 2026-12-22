@@ -8,7 +8,8 @@ AUDIT = ROOT / "audit"
 SOURCES = ("c10-matches.tsv", "c10-more.tsv", "c10-remaining.tsv")
 
 
-MANIFESTS = {"c10-implemented.tsv": 500, "c10-implemented-2.tsv": 500, "c10-implemented-3.tsv": 394, "c10-implemented-4.tsv": 37}
+MANIFESTS = {"c10-implemented.tsv": 473, "c10-implemented-2.tsv": 474, "c10-implemented-3.tsv": 388,
+             "c10-implemented-4.tsv": 34}
 
 
 def implementations():

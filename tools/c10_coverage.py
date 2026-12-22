@@ -31,6 +31,8 @@ def coverage(include_batch=True, include_more=True, include_remaining=True):
     exact.update({r["id"]: r["ruby"] for r in rows("constructors.tsv")})
     exact.update({r["id"]: r["ruby"] for r in rows("registry.tsv")})
     exact.update({r["id"]: r["ruby"] for r in rows("tuple.tsv")})
+    # Batch 5 (tools/c10_additions.py): declarations of LibTorch 2.15.
+    added = {r["id"]: r["ruby"] for r in rows("c10-implemented-5.tsv")}
     # New names are scoped by declaration ID in the source batches.
     from c10_implemented import implementations
     scoped = {(row["cpp"], row["ruby"]) for row in implementations()}
@@ -43,7 +45,9 @@ def coverage(include_batch=True, include_more=True, include_remaining=True):
             continue
         names = candidates[row["cpp"]].copy()
         if row["id"] in exact:
-            names.add(exact[row["id"]])
+            names = {exact[row["id"]]}
+        if row["id"] in added:
+            names = {added[row["id"]]}
         if row["ruby_candidate"] != "-":
             names.add(row["ruby_candidate"])
         item = batch.pop(row["id"], None)
@@ -51,7 +55,7 @@ def coverage(include_batch=True, include_more=True, include_remaining=True):
             if (item["cpp"], item["type"]) != (row["cpp"], row["type"]):
                 raise ValueError(f"Changed declaration {row['id']}")
             if item["status"] == "candidate":
-                names.add(item["ruby"])
+                names = {item["ruby"]}  # the reviewed method of this ID
         target = " | ".join(sorted(names)) or (item["ruby"] if item else "-")
         status = "candidate" if names else "proposed" if item else "unmapped"
         yield row["id"], row["cpp"], row["type"], row["profiles"], target, status

@@ -10,12 +10,12 @@ class AtenMetaTest < Minitest::Test
   M = RbTorchAI::Meta
   ROOT = ENV.fetch('RBTORCH_ATEN_META_REFERENCE', nil)
   DTYPES = { 'Double' => :float64, 'Float' => :float32, 'Long' => :int64, 'Int' => :int32, 'Bool' => :bool,
-             'Byte' => :uint8, 'ComplexDouble' => :complex128 }.freeze
+             'Byte' => :uint8, 'UInt64' => :uint64, 'ComplexDouble' => :complex128 }.freeze
 
   def test_manifest
     entries = rows('aten-implemented-4')
-    assert_equal 302, entries.size
-    assert_equal({ 'native' => 272, 'adapter' => 30 }, entries.map { |row| row[4] }.tally)
+    assert_equal 309, entries.size
+    assert_equal({ 'native' => 279, 'adapter' => 30 }, entries.map { |row| row[4] }.tally)
     earlier = %w[aten-implemented aten-implemented-2 aten-implemented-3].flat_map { |name| rows(name).map(&:first) }
     assert_empty earlier & entries.map(&:first)
   end

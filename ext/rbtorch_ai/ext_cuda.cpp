@@ -2,6 +2,7 @@
 // The stream classes inherit the generic C10::Stream members (accelerators.cpp).
 // Device memory is never addressed by Ruby integers: allocations are RawAllocation handles and
 // tensors provide their data pointers.
+#include "device_values.hpp"
 #include "ext_common.hpp"
 #ifdef RBTORCH_CUDA
 #include <ATen/cuda/CUDAContextLight.h>
@@ -36,12 +37,8 @@ using c10::cuda::CUDAStream;
 CUDAStream cuda_stream(VALUE v) { return CUDAStream(stream_value(v)); }
 cudaStream_t raw_stream(VALUE v) { return NIL_P(v) ? nullptr : cuda_stream(v).stream(); }
 c10::DeviceIndex index(VALUE v) { return static_cast<c10::DeviceIndex>(NUM2INT(v)); }
-c10::cuda::MempoolId_t pool_id(VALUE v) {
-    if (NIL_P(v)) return {0, 0};
-    if (!RB_TYPE_P(v, T_ARRAY) || RARRAY_LEN(v) != 2) throw Mismatch{};
-    return {NUM2ULL(rb_ary_entry(v, 0)), NUM2ULL(rb_ary_entry(v, 1))};
-}
-VALUE pool_value(const c10::cuda::MempoolId_t& id) { return rb_assoc_new(ULL2NUM(id.first), ULL2NUM(id.second)); }
+using device_values::pool_id;
+using device_values::pool_value;
 
 // Memory from raw_alloc: freed by close (raw_delete) unless released earlier.
 struct RawAllocation {
@@ -59,8 +56,7 @@ struct RawAllocation {
         if (ptr && owner) owner->raw_delete(ptr);
     }
 };
-VALUE raw_class, allocator_class, state_class, pool_class, registry_class, mutex_class, ipc_class, trace_class,
-    annotation_class, warning_class;
+VALUE raw_class, allocator_class, state_class, pool_class, registry_class, mutex_class, ipc_class, warning_class;
 // Pointer of a Ruby memory handle: RawAllocation, Tensor (data pointer) or IPC pointer.
 void* pointer(VALUE v) {
     if (rb_typeddata_is_kind_of(v, &Owned<RawAllocation>::type)) {
@@ -79,59 +75,9 @@ cca::CUDAAllocator* allocator(VALUE v) {
 }
 VALUE wrap_allocator(cca::CUDAAllocator* a) { return a ? Owned<cca::CUDAAllocator*>::create(allocator_class, a) : Qnil; }
 
-VALUE stat_value(const c10::CachingAllocator::Stat& s) {
-    VALUE h = rb_hash_new();
-    rb_hash_aset(h, symbol("current"), LL2NUM(s.current));
-    rb_hash_aset(h, symbol("peak"), LL2NUM(s.peak));
-    rb_hash_aset(h, symbol("allocated"), LL2NUM(s.allocated));
-    rb_hash_aset(h, symbol("freed"), LL2NUM(s.freed));
-    return h;
-}
-VALUE stats_value(const c10::CachingDeviceAllocator::DeviceStats& s) {
-    VALUE h = rb_hash_new();
-    auto arr = [&](const char* name, const c10::CachingAllocator::StatArray& a) {
-        VALUE v = array();
-        for (auto& stat : a) push(v, stat_value(stat));
-        rb_hash_aset(h, symbol(name), v);
-    };
-    arr("allocation", s.allocation);
-    arr("segment", s.segment);
-    arr("active", s.active);
-    arr("inactive_split", s.inactive_split);
-    arr("allocated_bytes", s.allocated_bytes);
-    arr("reserved_bytes", s.reserved_bytes);
-    arr("active_bytes", s.active_bytes);
-    arr("inactive_split_bytes", s.inactive_split_bytes);
-    arr("requested_bytes", s.requested_bytes);
-    rb_hash_aset(h, symbol("num_alloc_retries"), LL2NUM(s.num_alloc_retries));
-    rb_hash_aset(h, symbol("num_ooms"), LL2NUM(s.num_ooms));
-    rb_hash_aset(h, symbol("oversize_allocations"), stat_value(s.oversize_allocations));
-    rb_hash_aset(h, symbol("oversize_segments"), stat_value(s.oversize_segments));
-    rb_hash_aset(h, symbol("num_sync_all_streams"), LL2NUM(s.num_sync_all_streams));
-    rb_hash_aset(h, symbol("num_device_alloc"), LL2NUM(s.num_device_alloc));
-    rb_hash_aset(h, symbol("num_device_free"), LL2NUM(s.num_device_free));
-    rb_hash_aset(h, symbol("max_split_size"), LL2NUM(s.max_split_size));
-    return h;
-}
-const char* action_names[] = {"alloc", "free_requested", "free_completed", "segment_alloc", "segment_free",
-                              "segment_map", "segment_unmap", "snapshot", "oom"};
-cca::TraceEntry::Action action(VALUE v) {
-    for (int i = 0; i < 9; ++i)
-        if (is_symbol(v, action_names[i])) return static_cast<cca::TraceEntry::Action>(i);
-    throw Mismatch{};
-}
-VALUE trace_value(const cca::TraceEntry& e) {
-    VALUE h = rb_hash_new();
-    rb_hash_aset(h, symbol("action"), symbol(action_names[e.action_]));
-    rb_hash_aset(h, symbol("device"), INT2NUM(e.device_));
-    rb_hash_aset(h, symbol("addr"), ULL2NUM(e.addr_));
-    rb_hash_aset(h, symbol("size"), ULL2NUM(e.size_));
-    rb_hash_aset(h, symbol("stream"), address(e.stream_));
-    rb_hash_aset(h, symbol("mempool"), pool_value(e.mempool_));
-    rb_hash_aset(h, symbol("time"), LL2NUM(static_cast<long long>(e.time_.approx_t_)));
-    rb_hash_aset(h, symbol("compile_context"), rstr(e.compile_context_));
-    return h;
-}
+using device_values::stats_value;
+using device_values::action_names;
+using device_values::trace_value;
 c10::IValue trace_ivalue(const cca::TraceEntry& e) {
     c10::impl::GenericDict d(c10::StringType::get(), c10::AnyType::get());
     d.insert("action", std::string(action_names[e.action_]));
@@ -358,28 +304,10 @@ void register_allocator(VALUE cuda) {
     XDEF(allocator_class, "name", 0, 0, return rstr(allocator(self)->name()););
     XSDEF(caching, "allocator_name", 0, 0, return rstr(cca::get()->name()););
 
-    // TraceEntry(action, device, addr, size, stream, mempool, time, context = nil, compile_context = "").
-    trace_class = define_class("C10::Cuda::CUDACachingAllocator::TraceEntry");
-    rb_gc_register_mark_object(trace_class);
-    XSDEF(trace_class, "new", 7, 9, {
-        TORCH_CHECK(argc < 8 || NIL_P(argv[7]), "GatheredContext is not available from Ruby");
-        cca::TraceEntry e(action(argv[0]), index(argv[1]), size_arg(argv[2]), size_arg(argv[3]), raw_stream(argv[4]), pool_id(argv[5]),
-                          static_cast<c10::approx_time_t>(i64(argv[6])), nullptr, argc > 8 ? str(argv[8]) : std::string());
-        return Owned<cca::TraceEntry>::create(self, std::move(e));
-    });
-    XDEF(trace_class, "to_h", 0, 0, return trace_value(Owned<cca::TraceEntry>::get(self)););
-    // AnnotationEntry(device, time) and recordUserMetadata.
-    annotation_class = define_class("C10::Cuda::CUDACachingAllocator::AnnotationEntry");
-    rb_gc_register_mark_object(annotation_class);
-    XSDEF(annotation_class, "new", 2, 2,
-          return Owned<cca::AnnotationEntry>::create(self, cca::AnnotationEntry(index(argv[0]), static_cast<c10::approx_time_t>(i64(argv[1])))););
-    XDEF(annotation_class, "record_user_metadata", 2, 2, Owned<cca::AnnotationEntry>::get(self).recordUserMetadata(str(argv[0]), str(argv[1])); return Qnil;);
-    XDEF(annotation_class, "device", 0, 0, return INT2NUM(Owned<cca::AnnotationEntry>::get(self).device_););
-    XDEF(annotation_class, "metadata", 0, 0, {
-        VALUE h = rb_hash_new();
-        for (auto& [k, v] : Owned<cca::AnnotationEntry>::get(self).metadata_) rb_hash_aset(h, rstr(k), rstr(v));
-        return h;
-    });
+    // c10::cuda::CUDACachingAllocator::TraceEntry and AnnotationEntry are the classes of
+    // c10::CachingDeviceAllocator (c10_devices.cpp).
+    VALUE device_allocator = rb_path2class("RbTorchAI::C10::CachingDeviceAllocator");
+    for (auto name : {"TraceEntry", "AnnotationEntry"}) rb_define_const(caching, name, rb_const_get(device_allocator, rb_intern(name)));
 
     // MemPool(allocator = nil, is_user_created = true, use_on_oom = false, symmetric = false) or MemPool(MemPool&&).
     pool_class = define_class("C10::Cuda::MemPool");

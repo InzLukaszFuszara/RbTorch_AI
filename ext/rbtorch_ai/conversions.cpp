@@ -5,6 +5,7 @@
 #include "api.hpp"
 
 namespace rbtorch {
+namespace ext { VALUE static_cast_complex(c10::ScalarType, VALUE); }
 namespace utilities { uint64_t unsigned_word(VALUE); c10::complex<double> number(VALUE); double real_arg(VALUE); }
 namespace functions { c10::ScalarType dtype_arg(VALUE); }
 namespace conversions {
@@ -146,6 +147,9 @@ VALUE convert_value(int argc, VALUE* args, VALUE) {
     return checked([&]() -> VALUE {
         auto t = dtype_arg(args[0]);
         auto v = args[1];
+        if (!IS(checked_convert) && (t == ScalarType::BComplex32 || t == ScalarType::BFloat16 || t == ScalarType::Half ||
+                                     holds<c10::complex<c10::BFloat16>>(v)))
+            return ext::static_cast_complex(t, v);
         if (t == ScalarType::ComplexHalf) {
 #define APPLY(T) if (holds<T>(v)) return Owned<H>::create(small_class, c10::convert<H>(Owned<T>::get(v)));
             LOW(APPLY) APPLY(Float8_e8m0fnu)

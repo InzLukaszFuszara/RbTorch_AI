@@ -4,13 +4,10 @@
 #include <ATen/Context.h>
 #include <ATen/ExpandUtils.h>
 #include <ATen/MemoryOverlap.h>
-#include <ATen/NamedTensorUtils.h>
 #include <ATen/TensorIndexing.h>
-#include <ATen/TensorNames.h>
 #include <ATen/TensorUtils.h>
 #include <ATen/WrapDimUtils.h>
 #include <ATen/WrapDimUtilsMulti.h>
-#include <ATen/core/NamedTensor.h>
 #include <ATen/core/MT19937RNGEngine.h>
 #include <ATen/core/Range.h>
 #include <ATen/record_function.h>
@@ -43,12 +40,6 @@ std::string show(IntArrayRef v) {
     return text + "]";
 }
 std::string show(const std::vector<int64_t>& v) { return show(IntArrayRef(v)); }
-std::string show(DimnameList v) {
-    std::string text = "[";
-    for (size_t i = 0; i < v.size(); ++i) text += (i ? ", " : "") + show(v[i].symbol().toUnqualString());
-    return text + "]";
-}
-std::string show(const std::vector<Dimname>& v) { return show(DimnameList(v)); }
 template <class A, class B>
 std::string pair(const A& a, const B& b) { return "[" + show(a) + ", " + show(b) + "]"; }
 std::string list(std::initializer_list<std::string> items) {
@@ -82,21 +73,10 @@ std::string status(F f) {
         return ":error";
     }
 }
-Dimname name(const char* n) { return Dimname::fromSymbol(Symbol::dimname(n)); }
-
 #define CASE(n, expr) std::cout << n << '\t' << (expr) << '\n'
 
 int main() {
     auto X = [] { return arange(6, kDouble).reshape({2, 3}); };
-    auto named = [] {
-        auto x = ones({2, 3}, kDouble);
-        internal_set_names_inplace(x, std::vector<Dimname>{name("a"), name("b")});
-        return x;
-    };
-    CASE("dimname_valid", pair(Dimname::isValidName("abc"), Dimname::isValidName("1a")));
-    CASE("dimname_wildcard", list({show(Dimname::wildcard().isWildcard()), sym("wildcard")}));
-    CASE("dimname_unify", show(std::vector<Dimname>{*named().names()[0].unify(Dimname::wildcard())}));
-    CASE("dimname_matches", show(named().names()[0].matches(Dimname::wildcard())));
     CASE("range_size", show(Range(2, 9).size()));
     I::Slice s(1, 5, 2);
     CASE("slice_fields", list({show(s.start().expect_int()), show(s.stop().expect_int()), show(s.step().expect_int())}));
@@ -135,36 +115,6 @@ int main() {
         CASE("infer_size", list({show(r[0].expect_int()), show(r[1].expect_int())}));
         auto [sizes, strides] = inferExpandGeometry({3}, {1}, {2, 3});
         CASE("infer_expand", pair(sizes, strides));
-        auto bits = dim_list_to_bitset(IntArrayRef{0, 2}, 3);
-        CASE("bitset", list({show(bool(bits[0])), show(bool(bits[1])), show(bool(bits[2])), show(bool(bits[3]))}));
-        std::vector<std::vector<int64_t>> nested{{2, 3}, {2, 3}};
-        CASE("cat_wrap_dim", show(legacy_cat_wrap_dim(-1, nested)));
-        CASE("wrap_dim_nested", show(maybe_wrap_dim(-1, nested)));
-    }
-    {
-        auto x = named();
-        CASE("names", show(x.names()));
-        CASE("name_position", list({show(dimname_to_position(x, name("b"))),
-                                    show(dimnames_to_positions(x, std::vector<Dimname>{name("b"), name("a")}))}));
-        CASE("squeeze_names", show(namedinference::compute_squeeze_outnames(x)));
-        // compute_diagonal_outnames is not exported by libtorch_cpu; same loop as NamedTensorUtils.cpp.
-        std::vector<Dimname> diagonal;
-        for (int64_t i = 0; i < x.dim(); ++i)
-            if (i != 0 && i != 1) diagonal.push_back(x.names()[i]);
-        diagonal.push_back(Dimname::wildcard());
-        CASE("diagonal_names", show(diagonal));
-        CASE("broadcast_names", show(namedinference::compute_broadcast_outnames(x, X())));
-        CASE("unify_names", show(unify_from_right(std::vector<Dimname>{name("a"), name("b")},
-                                                  std::vector<Dimname>{Dimname::wildcard(), name("b")}, "op")));
-        // default_names is not exported; a tensor without names reports wildcards of the same length.
-        auto plain = ones({2, 3});
-        CASE("default_names", pair(plain.names()[0].isWildcard(), plain.names()[1].isWildcard()));
-        // check_names_valid_for is not exported; internal_set_names_inplace validates with it.
-        auto y = ones({2, 3});
-        CASE("names_valid", list({status([&] { internal_set_names_inplace(y, std::vector<Dimname>{name("a"), name("b")}, true); }),
-                                  status([&] { internal_set_names_inplace(y, std::vector<Dimname>{name("a"), name("a")}, true); })}));
-        CASE("meta_dim", show(x.get_named_tensor_meta()->slow_dim()));
-        CASE("has_names", pair(has_names(std::vector<Tensor>{X()}), has_names(std::vector<Tensor>{x})));
     }
     {
         mt19937_engine e(5);
@@ -187,14 +137,6 @@ int main() {
         CASE("step_callbacks", show(getStepCallbacks(RecordScope::FUNCTION).empty()));
     }
     {
-        bool inside;
-        {
-            NoNamesGuard guard;
-            inside = NamesMode::is_enabled();
-        }
-        CASE("names_guard", pair(inside, NamesMode::is_enabled()));
-    }
-    {
         auto r = expand_outplace(std::vector<Tensor>{ones({3}), ones({2, 1})});
         CASE("expand_list", list({show(r[0].sizes()), show(r[1].sizes())}));
         CASE("sum_to", show(sum_to(X(), IntArrayRef{3}, false).sum().item<double>()));
@@ -208,8 +150,6 @@ int main() {
         RecordFunction record(RecordScope::USER_SCOPE);
         record.before("label", 7);
         CASE("record_function", list({show(record.name()), show(record.seqNr()), sym("user_scope"), show(record.isActive())}));
-        NamedTensorMeta meta(NamedTensorMeta::HasNonWildcard, std::vector<Dimname>{name("p"), name("q")});
-        CASE("meta_names", show(meta.names()));
     }
     return 0;
 }

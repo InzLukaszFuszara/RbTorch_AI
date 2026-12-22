@@ -379,3 +379,11 @@ a37082bec558af08ef9f	c10::util::get_type_index	type_index ()	RbTorchAI::C10.get_
 7e909484a6bbb390719f	c10::utils::set_env	void (const char *, const char *, bool)	RbTorchAI::C10.set_env	native	LibTorch CPU
 ef4641e2d3b076a3eebb	c10::warnDeprecatedDataPtr	void ()	RbTorchAI::C10.warn_deprecated_data_ptr	native	CPU; allocator unchanged; registry key snapshot; int parser
 8c053459901fc82692a6	c10::weak_intrusive_ptr::_unsafe_get_target	TTarget *() const noexcept	RbTorchAI::C10::WeakIntrusivePtr#_unsafe_get_target	native	address only
+b5d845f1eafc7965500b	c10::CheckNotNull	T &(const char *, int, const char *, T &, bool)	RbTorchAI::C10.check_not_null	adapter	Ruby containers; explicit target type
+465fed3e8c2ba822c41c	c10::CheckNotNull	T *(const char *, int, const char *, T *, bool)	RbTorchAI::C10.check_not_null	adapter	Ruby containers; explicit target type
+9a85586943ef4987d285	c10::CheckNotNullCommon	T &(const char *, int, const char *, T &, bool)	RbTorchAI::C10.check_not_null_common	adapter	Ruby containers; explicit target type
+c3e5b7a361b3c6612c05	c10::Dispatcher::registerDef	RegistrationHandleRAII (FunctionSchema, std::string, std::vector<at::Tag>)	RbTorchAI::C10::Dispatcher#register_def	native	explicit registration handle; default tags
+897d3dadee305c855150	c10::ExtraMeta::ExtraMeta	void (std::unique_ptr<c10::SymbolicShapeMeta>, intrusive_ptr<c10::BackendMeta>, std::optional<std::string>, std::optional<std::string>)	RbTorchAI::C10::ExtraMeta.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+3c508ec8bfebf8dca698	c10::MessageLogger::MessageLogger	void (SourceLocation, int, bool)	RbTorchAI::C10::MessageLogger.new	native	CPU; nonfatal logging; int64 vector; set_size shrinks only
+a97f38738546af9ec1f8	c10::PyHandleCache::ptr_or	PyObject *(F) const	RbTorchAI::C10::PyHandleCache#ptr_or	adapter	--enable-python; Ruby retained handle; one interpreter
+b8b3eec322d2b3b923b9	c10::generic_to	std::tuple<Args...> (const IValue &, _fake_type<std::tuple<Args...>>)	RbTorchAI::C10.generic_to	adapter	Ruby containers; explicit target type

@@ -54,6 +54,12 @@ struct Boxed final : c10::OperatorKernel {
     }
 };
 
+// The functor of a kernel registered from Ruby, or nil for any other functor type.
+VALUE boxed_functor(const c10::KernelFunction& kernel) {
+    auto functor = kernel.boxedKernelFunctor<Boxed>();
+    return functor ? ULL2NUM(reinterpret_cast<uintptr_t>(functor)) : Qnil;
+}
+
 Function kernel(Registration& owner, VALUE block, VALUE kind, VALUE debug) {
     auto mode = string_arg(kind);
     auto make = [&]() -> Function {

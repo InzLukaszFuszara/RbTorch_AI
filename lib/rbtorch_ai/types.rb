@@ -52,7 +52,8 @@ module RbTorchAI
     end
 
     # Widok stałej kopii tablicy Ruby przekazywanej do operatorów ATen.
-    class ArrayRef
+    # Od LibTorch 2.10 klasa podstawowa ArrayRef z nagłówka torch/headeronly.
+    class HeaderOnlyArrayRef
       # Kopiuje tablicę, aby jej późniejsze zmiany nie unieważniły widoku.
       def initialize(values = [])
         assign(values)
@@ -60,7 +61,7 @@ module RbTorchAI
 
       # Przypisuje zawartość innego widoku lub tablicy.
       def assign(values)
-        values = values.values if values.is_a?(ArrayRef)
+        values = values.values if values.is_a?(HeaderOnlyArrayRef)
         values = values.data if values.is_a?(SmallVector)
         raise TypeError, 'Expected Array' unless values.is_a?(Array)
 
@@ -118,13 +119,17 @@ module RbTorchAI
 
       # Porównanie zawartości dwóch widoków.
       def equals(other) # rubocop:disable Naming/PredicateMethod
-        other.is_a?(ArrayRef) && @values == other.values
+        other.is_a?(HeaderOnlyArrayRef) && @values == other.values
       end
 
       protected
 
       # Tablica stanowiąca podstawę widoku.
       attr_reader :values
+    end
+
+    # Widok używany w sygnaturach ATen i c10.
+    class ArrayRef < HeaderOnlyArrayRef
     end
 
     # Opcjonalny widok tablicy. Pusta tablica jest wartością obecną.
@@ -182,7 +187,7 @@ module RbTorchAI
 
       # Porównuje obecność oraz zawartość.
       def ==(other)
-        return has_value && @ref == other if other.is_a?(ArrayRef)
+        return has_value && @ref == other if other.is_a?(HeaderOnlyArrayRef)
 
         other.is_a?(OptionalArrayRef) && contents == other.contents
       end

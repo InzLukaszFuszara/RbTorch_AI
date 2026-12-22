@@ -169,7 +169,7 @@ Nie pobieraj archiwów modeli z niezaufanych źródeł.
 
 ```bash
 export RBTORCH_INPUTS_REFERENCE="$(mktemp -d)"
-c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" \
+c++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" \
   tools/inputs_reference.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
   -ltorch -ltorch_cpu -lc10 -o "$RBTORCH_INPUTS_REFERENCE/reference"
 "$RBTORCH_INPUTS_REFERENCE/reference" "$RBTORCH_INPUTS_REFERENCE/model.pt" "$RBTORCH_INPUTS_REFERENCE/values.pt"
@@ -252,7 +252,7 @@ Wykonaj raz dla nowych przypadków w środowisku z zainstalowanym gemem.
 
 ```bash
 tmp=$(mktemp -d)
-g++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" \
+g++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" \
   tools/c10_reference.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
   -ltorch -ltorch_cpu -lc10 -o "$tmp/reference"
 export C10_MODEL="$tmp/nested.pt"
@@ -339,7 +339,7 @@ wersji biblioteki i ABI co w rozszerzeniu. Wykonaj porównanie tylko raz.
 
 ```bash
 tmp=$(mktemp -d)
-g++ -std=c++17 -I"$LIBTORCH/include" tools/registry_reference.cpp \
+g++ -std=c++20 -I"$LIBTORCH/include" tools/registry_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o "$tmp/reference"
 REGISTRY_REFERENCE=$("$tmp/reference") ruby test/registry_reference_test.rb
 ```
@@ -382,7 +382,7 @@ Porównanie dla nowego przypadku CPU korzysta z lokalnego programu C++.
 
 ```bash
 tmp=$(mktemp -d)
-g++ -std=c++17 -I"$LIBTORCH/include" tools/utilities_reference.cpp \
+g++ -std=c++20 -I"$LIBTORCH/include" tools/utilities_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o "$tmp/reference"
 UTILITIES_REFERENCE=$("$tmp/reference") ruby test/utilities_reference_test.rb
 ```
@@ -406,7 +406,7 @@ W celu porównania układu 3D i rozmiaru complex128 z LibTorch przed pierwszym
 uruchomieniem functions_test.rb przygotuj wzorzec na Linuksie.
 
 ```sh
-c++ -std=c++17 -I"$LIBTORCH/include" tools/functions_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" tools/functions_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/functions_reference
 export FUNCTIONS_REFERENCE="$(/tmp/functions_reference)"
 ```
@@ -429,7 +429,7 @@ dla testu accounting_test.rb na Linuksie
 python3 -B tools/c10_more.py
 python3 -B tools/c10_remaining.py
 python3 -B tools/c10_coverage.py
-c++ -std=c++17 -I"$LIBTORCH/include" tools/accounting_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" tools/accounting_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/accounting_reference
 export ACCOUNTING_REFERENCE="$(/tmp/accounting_reference)"
 ```
@@ -481,7 +481,7 @@ każdego ID. Testy zachowania obejmują wybrane warianty.
 Przed jednorazowym testem konwersji na Linuksie przygotuj wzorzec z LibTorch.
 
 ```sh
-c++ -std=c++17 -I"$LIBTORCH/include" tools/implemented_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" tools/implemented_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -lc10 -o /tmp/implemented_reference
 export IMPLEMENTED_REFERENCE="$(/tmp/implemented_reference)"
 ```
@@ -520,7 +520,7 @@ Dodatkowe pięć krotek łączy SymInt, None i false. Z 197 wierszy powstają
 sprawdzeniem wartości Ruby i wymusza GC po pobraniu elementów krotki.
 
 ```sh
-c++ -std=c++17 -I"$LIBTORCH/include" tools/c10_boundary_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" tools/c10_boundary_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/c10_boundary
 /tmp/c10_boundary > audit/c10-boundary.txt
 ```
@@ -595,7 +595,7 @@ Wartości BlasBackend i LinalgBackend mają postać zwracaną przez funkcje ToSt
 ```sh
 python3 -B tools/aten_simple.py
 python3 -B tools/aten_coverage.py
-c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_simple_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" tools/aten_simple_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_simple_reference
 ATEN_SIMPLE_REFERENCE="$(/tmp/aten_simple_reference)" ruby -Ilib -Iext test/aten_simple_test.rb
 ```
@@ -619,7 +619,7 @@ np. operator, szablon bez listy specjalizacji, brak obiektu Ruby lub nieobsługi
 ```sh
 python3 -B tools/aten_simple.py
 python3 -B tools/aten_coverage.py
-c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_classes_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" tools/aten_classes_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_classes_reference
 ATEN_CLASSES_REFERENCE="$(/tmp/aten_classes_reference)" ruby -Ilib -Iext test/aten_classes_test.rb
 ```
@@ -644,7 +644,7 @@ odpowiedniki w simple.cpp przepisane ze źródeł LibTorch 2.8.0. Po dodaniu dek
 
 ```sh
 nm -D --undefined-only ext/rbtorch_ai/native.so | c++filt | grep -E 'at::|c10::'
-c++ -std=c++17 -I"$LIBTORCH/include" tools/aten_types_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" tools/aten_types_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_types_reference
 ATEN_TYPES_REFERENCE="$(/tmp/aten_types_reference)" ruby -Ilib -Iext test/aten_types_test.rb
 ```
@@ -680,10 +680,18 @@ z lib/rbtorch_ai/aten_adapters.rb. Po tej partii [aten-open.tsv](aten-open.tsv) 
 ```sh
 python3 -B tools/aten_rest.py
 python3 -B tools/aten_coverage.py
-c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/aten_rest_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/aten_rest_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/aten_rest_reference
 ATEN_REST_REFERENCE="$(/tmp/aten_rest_reference)" ruby -Ilib -Iext test/aten_rest_test.rb
 ```
+
+### Partie z aktualizacji do LibTorch 2.15 (2.4.0)
+
+[aten-implemented-10.tsv](aten-implemented-10.tsv) (172 ID) to nowe operatory z tools/aten_ops.py, a
+[c10-implemented-5.tsv](c10-implemented-5.tsv) (229 ID) deklaracje c10 z tools/c10_additions.py: 191 natywnych
+w ext/rbtorch_ai/c10_additions.cpp, c10_devices.cpp i plikach rejestru, 38 adapterów w lib/rbtorch_ai/.
+Pozostałe nowe i zmienione ID są w partiach swoich generatorów. Nazwane wymiary usunięte z LibTorch nie mają
+już przypadków w programach referencyjnych. Opisy liczb przy partiach 1–9 powyżej dotyczą LibTorch 2.8.0.
 
 ### Weryfikacja przeciążeń 1.3 i 1.4
 
@@ -691,17 +699,17 @@ ATEN_REST_REFERENCE="$(/tmp/aten_rest_reference)" ruby -Ilib -Iext test/aten_res
 typowane metody i funkcje bez schematu z programem C++, który wywołuje deklarację przez wskaźnik
 o typie z inwentarza (tools/aten_verify.py, tools/aten_verify.hpp). Ruby wywołuje ścieżkę z kolumny ruby
 z tymi samymi danymi (tools/aten_verify.rb). Każdy wariant danych działa w osobnym procesie i katalogu.
-Porównanie obejmuje dtype, układ, rozmiary, kroki, offset, flagi conj/neg, nazwy wymiarów, wartości
+Porównanie obejmuje dtype, układ, rozmiary, kroki, offset, flagi conj/neg, wartości
 (tolerancja względna 1e-9), aliasy i tożsamość wyniku, zmiany argumentów oraz komunikaty błędów.
 Kompilacja z `--enable-audit` udostępnia `RbTorchAI::Audit.last_overload`, więc tabela sprawdza też,
 czy dyspozytor wybrał ten sam schemat co C++.
 
 | Status | ID | Znaczenie |
 | --- | ---: | --- |
-| values | 6043 | Zgodne wartości co najmniej jednego wariantu danych |
-| error | 454 | Wszystkie warianty odrzucone z tym samym błędem w C++ i Ruby (słabszy dowód) |
-| unavailable | 716 | Jak error, ale LibTorch CPU odrzuca każde dane: jądro tylko dla CUDA/MPS/MIOpen/XLA albo brak obsługi nazwanych wymiarów |
-| shape | 149 | Zgodne metadane, wartości nieczytelne lub niezainicjowane |
+| values | 5956 | Zgodne wartości co najmniej jednego wariantu danych |
+| error | 443 | Wszystkie warianty odrzucone z tym samym błędem w C++ i Ruby (słabszy dowód) |
+| unavailable | 705 | Jak error, ale LibTorch CPU odrzuca każde dane: jądro tylko dla CUDA/MPS/MIOpen/XLA |
+| shape | 144 | Zgodne metadane, wartości nieczytelne lub niezainicjowane |
 | unsupported | 1 | at::Stream bez urządzenia w profilu CPU |
 | mismatch | 0 | Rozbieżność |
 
@@ -713,24 +721,30 @@ dostaje dane przeciążenia funkcyjnego i puste wyjścia o typie jego wyniku. Pr
 z 5153 do 6043 ID, a error z 2063 do 454 (716 ID przeszło do unavailable). Kolumna note podaje
 pierwszy komunikat błędu.
 
-Kolumna overload: 6949 zgodnych schematów, 413 deklaracji bez schematu (`-`), 1 wywołanie bezpośrednie.
+Tabela statusów dotyczy 2.4.0 (LibTorch 2.15.0). Po zmianie wersji LibTorch `python3 -B tools/aten_verify.py --missing`
+wybiera tylko ID bez wiersza w aten-verification.tsv, a audyt dołącza je do istniejących; dla 2.15 było to 191 ID:
+144 values, 37 unavailable, 10 error, 0 mismatch. Dane nowych operatorów są w
+[aten-samples-added.json](aten-samples-added.json) (pisane ręcznie, bo OpInfo z 2.8.0 ich nie zna).
+Pozostałe wiersze zachowują wynik z LibTorch 2.8.0.
+
+Kolumna overload: 6840 zgodnych schematów, 408 deklaracji bez schematu (`-`), 1 wywołanie bezpośrednie.
 Przebieg wykrył i naprawił w dispatch.hpp: wybór przeciążenia (najmniej domyślnych argumentów,
 potem najwięcej argumentów bez Optional), rozwinięcie pustego TensorOptions do jawnych None
 (również dla metod Tensor), argumenty Dimname podawane jako nazwa, Symbol lub obiekt
 (dimnames.inc z tools/aten_dimnames.py, usunięte w 2.2 razem z API nazwanych wymiarów) oraz wynik resize_out i resize_as_out,
 który w C++ jest argumentem self. Reguły opisuje lib/rbtorch_ai/dispatch_rules.rb.
 
-Pozostałe ID mają dowody na poziomie nazw ([aten-verification-other.tsv](aten-verification-other.tsv), 1456 ID 1.4,
-oraz [c10-verification.tsv](c10-verification.tsv), 3638 ID 1.3) z tools/verification_evidence.py:
+Pozostałe ID mają dowody na poziomie nazw ([aten-verification-other.tsv](aten-verification-other.tsv), 1419 ID 1.4,
+oraz [c10-verification.tsv](c10-verification.tsv), 3639 ID 1.3) z tools/verification_evidence.py:
 
 | Dowód | 1.4 | 1.3 | Znaczenie |
 | --- | ---: | ---: | --- |
-| reference | 229 | 441 | Wynik ID porównany z programem C++ (funkcje meta, operatory liczb c10 z numbers-reference.tsv, funkcje enumów c10 z c10-verify-reference.tsv) |
-| reference-name | 253 | 394 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
-| reference-shared | 188 | 366 | Ścieżka Ruby wspólna z ID porównanym z C++ |
-| tested | 45 | 585 | Ścieżka wywołana w teście Minitest |
-| tested-shared | 15 | 408 | Ścieżka wspólna z wywołaną w teście |
-| untested | 726 | 1444 | Brak dowodu zachowania |
+| reference | 231 | 440 | Wynik ID porównany z programem C++ (funkcje meta, operatory liczb c10 z numbers-reference.tsv, funkcje enumów c10 z c10-verify-reference.tsv) |
+| reference-name | 320 | 454 | Nazwa porównana z C++, przeciążenie nie rozróżnione |
+| reference-shared | 259 | 464 | Ścieżka Ruby wspólna z ID porównanym z C++ |
+| tested | 69 | 656 | Ścieżka wywołana w teście Minitest |
+| tested-shared | 6 | 405 | Ścieżka wspólna z wywołaną w teście |
+| untested | 534 | 1220 | Brak dowodu zachowania |
 
 Wzorzec metody instancji `.nazwa` nie liczy wywołań `C.nazwa` i `T.nazwa` (funkcje modułów), więc kilka
 wcześniejszych dopasowań nazw spadło do tested lub untested.
@@ -747,7 +761,7 @@ DeviceType metal w device_type_name i is_valid_device_type.
 
 ```sh
 python3 -B tools/c10_verify.py /tmp/c10_verify.cpp   # program C++ i test/c10_verify_cases.rb
-c++ -std=c++17 -I"$LIBTORCH/include" /tmp/c10_verify.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
+c++ -std=c++20 -I"$LIBTORCH/include" /tmp/c10_verify.cpp -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" \
   -ltorch_cpu -lc10 -o /tmp/c10_verify && /tmp/c10_verify > audit/c10-verify-reference.tsv
 ruby -Ilib -Iext test/c10_verify_test.rb
 ```
@@ -785,7 +799,7 @@ RDoc ścieżek jest w lib/rbtorch_ai/autograd_api.rb.
 
 ```sh
 python3 -B tools/autograd_api.py
-c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/autograd_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/autograd_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/autograd_reference
 /tmp/autograd_reference > audit/autograd-reference.tsv
 ruby -Ilib -Iext test/autograd_api_test.rb && ruby -Ilib -Iext test/autograd_engine_test.rb
@@ -811,7 +825,7 @@ ograniczenia, a [nn-open.tsv](nn-open.tsv) jest puste. RDoc ścieżek jest w lib
 ```sh
 python3 -B tools/nn_options.py && ruby tools/generate_modules.rb && ruby tools/generate_functional.rb
 python3 -B tools/nn_api.py && python3 -B tools/nn_reference.py
-c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/nn_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/nn_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/nn_reference
 /tmp/nn_reference > audit/nn-reference.tsv
 ruby -Ilib -Iext test/nn_api_test.rb
@@ -857,7 +871,7 @@ RDoc ścieżek jest w lib/rbtorch_ai/ext_api.rb.
 ```sh
 ruby -I<build> -Ilib tools/ext_methods.rb > /tmp/ext-cpu.json   # oraz budowy --enable-cuda i --enable-python
 python3 -B tools/ext_api.py /tmp/ext-cpu.json /tmp/ext-cuda.json /tmp/ext-python.json
-c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/ext_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/ext_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/ext_reference
 /tmp/ext_reference > audit/ext-reference.tsv
 ruby -Ilib -Iext test/ext_api_test.rb
@@ -888,7 +902,7 @@ istniejące ścieżki.
 ```sh
 ruby -I<build> -Ilib tools/jit_methods.rb > /tmp/jit-methods.json && python3 -B tools/jit_api.py /tmp/jit-methods.json
 ruby -I<build> -Ilib -rrbtorch_ai -e 'require_relative "test/jit_api_cases"; JitApiCases.write_fixture'
-c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/jit_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/jit_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/jit_reference
 /tmp/jit_reference test/fixtures/jit > audit/jit-reference.tsv
 ruby -Ilib -Iext test/jit_api_test.rb
@@ -912,7 +926,7 @@ TensorDataset, Stack) i 154 adaptery (potok danych w wątkach Ruby, grupy parame
 
 ```sh
 python3 -B tools/optim_options.py && python3 -B tools/training_api.py
-c++ -std=c++17 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/training_reference.cpp \
+c++ -std=c++20 -I"$LIBTORCH/include" -I"$LIBTORCH/include/torch/csrc/api/include" tools/training_reference.cpp \
   -L"$LIBTORCH/lib" -Wl,-rpath,"$LIBTORCH/lib" -ltorch_cpu -lc10 -o /tmp/training_reference
 /tmp/training_reference > audit/training-reference.tsv
 ruby -Ilib -Iext test/training_api_test.rb
@@ -977,10 +991,15 @@ python3 -B tools/libtorch_diff.py declarations scan/2.8.0 $S audit/upgrade/2.8.0
 python3 tools/audit_api.py > audit/libtorch-2.15.0-cpu.tsv
 python3 -B tools/api_scope.py $S audit/sphinx-names.txt "$LIBTORCH/lib" --upgrade audit/upgrade/2.8.0-2.15.0
 python3 -B tools/libtorch_diff.py rescope audit/upgrade/2.8.0-2.15.0
+# przywraca wiązania zmienionych ID, których metody Ruby nadal są w bibliotece (REV: rewizja sprzed rescope)
+python3 -B tools/libtorch_diff.py rebind audit/upgrade/2.8.0-2.15.0 REV |
+  ruby -I<build>/lib -Ilib tools/method_status.rb > status.tsv
+python3 -B tools/libtorch_diff.py rebind audit/upgrade/2.8.0-2.15.0 REV status.tsv
 ```
 
 `api_scope.py --upgrade` przenosi z poprzedniego scope.tsv kandydata Ruby i dowód każdego ID bez zmian;
 ID `added` i `changed` zaczynają bez nich. ID wyprowadzone z kolidujących USR nie zależą już od numeru
 linii. `rescope` usuwa z tabel ID wiersze ID, których nowy zakres nie ma albo które otwiera, przepisuje typ,
 nagłówek i profile, a każde publiczne ID bez wiązania dopisuje do tabeli otwartej swojego etapu
-(rejestry c10-overloads.tsv i aten-overloads.tsv dostają status `unmapped`). Oba kroki są idempotentne.
+(rejestry c10-overloads.tsv i aten-overloads.tsv dostają status `unmapped`). Oba kroki są idempotentne. Tabele przeciążeń
+(overloads.tsv i tensor_overloads.tsv z tools/overloads.py i tools/tensor_overloads.py) odtwarzaj przed `api_scope.py`, bo stamtąd pochodzi kolumna `schema`.

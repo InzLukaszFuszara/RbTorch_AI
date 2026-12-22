@@ -16,9 +16,9 @@ class AutogradApiTest < Minitest::Test
     rows = table('autograd-implemented.tsv')
     open = table('autograd-open.tsv')
     assert_equal stage_ids, (rows + open).map(&:first).sort
-    assert_equal({ 'native' => 399, 'adapter' => 3 }, rows.map { |row| row[5] }.tally)
+    assert_equal({ 'native' => 423, 'adapter' => 3 }, rows.map { |row| row[5] }.tally)
     # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 czekają na etap 2.5.
-    assert_equal 65, open.size
+    assert_equal 41, open.size
   end
 
   def test_every_path_is_visible

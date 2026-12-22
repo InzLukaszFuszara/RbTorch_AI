@@ -29,7 +29,6 @@ c6cfbeacf34f44b21c81	at::cuda::cublaslt_handle_stream_to_workspace	WorkspaceMapW
 70de4ed197a7a736aa92	at::cuda::getCUDABlasLtWorkspace	void *()	cuda	-	added in LibTorch 2.15.0
 48c90b96bc4129e59c2d	at::cuda::getCUDABlasLtWorkspace	void *(size_t)	cuda	-	added in LibTorch 2.15.0
 5eb036e42e882db7e812	at::cuda::getCUDABlasLtWorkspaceSize	size_t ()	cuda	-	added in LibTorch 2.15.0
-05d95c2c5b31e43dbd26	at::cuda::getCurrentCUDABlasHandle	cublasHandle_t (bool)	cuda	RbTorchAI::Cuda.get_current_cudablas_handle	changed in LibTorch 2.15.0, was e6c6571002c5485eca51
 964a4f3fa5daffac4dd5	at::cuda::getCurrentCUDABlasHandleWithWorkspace	CUDABlasHandleWithWorkspace ()	cuda	-	added in LibTorch 2.15.0
 36212b29768b582bea48	at::cuda::isCUDABlasWorkspaceCachingEnabled	bool ()	cuda	-	added in LibTorch 2.15.0
 1fccaa06e4c0366d0ee4	at::cuda::resetCUDABlasLtWorkspaceSize	void ()	cuda	-	added in LibTorch 2.15.0
@@ -216,7 +215,6 @@ c01f4276c5dde4ca8513	c10d::Window::tensor_register	void (const at::Tensor &, boo
 5978e1a4cdfe1247085f	c10d::Work::blockCurrentStream	void ()	distributed	-	added in LibTorch 2.15.0
 921269aef516f553680e	c10d::Work::getCompletionKey	uint64_t () const	distributed	-	added in LibTorch 2.15.0
 e719ec5da28238afdcf4	c10d::Work::getTimeout	std::chrono::milliseconds () const	distributed	-	added in LibTorch 2.15.0
-38ec3715f517fe6e35b3	c10d::WorkInfo::WorkInfo	void (const OpType &, const uint64_t, const std::chrono::time_point<std::chrono::steady_clock> &, const std::chrono::time_point<std::chrono::steady_clock> &, const std::chrono::duration<float> &)	distributed	RbTorchAI::C10d::WorkInfo.new	changed in LibTorch 2.15.0, was e5d0f63356416ff4171f
 823a86c53871793052d4	c10d::assertAllToAllTensorListSizes	void (const std::function<void (const std::string &)> &, size_t, size_t, int64_t)	distributed	-	added in LibTorch 2.15.0
 290864454bb33f6205b1	c10d::assertAllgatherCoalescedOutputTensorLists	void (const std::function<void (const std::string &)> &, const std::vector<std::vector<at::Tensor>> &, size_t, int64_t)	distributed	-	added in LibTorch 2.15.0
 a98484798fd4dd1c7df3	c10d::assertEmptyInputTensorList	void (const std::function<void (const std::string &)> &, const TensorList &)	distributed	-	added in LibTorch 2.15.0
@@ -234,13 +232,6 @@ deded4d3808e0c8d37a0	c10d::is_process_group_registered	bool (const std::string &
 b5f20025980293be89a4	c10d::setProcessGroup	void (c10::intrusive_ptr<ProcessGroup>)	distributed	-	added in LibTorch 2.15.0
 f74f91a14fad80f6a397	c10d::set_comm_profiling_name	void (const std::string &)	distributed	-	added in LibTorch 2.15.0
 784b53ab60a41113721d	c10d::wait_tensors	std::vector<at::Tensor> (at::TensorList)	distributed	-	added in LibTorch 2.15.0
-53a3002677a0ce2b6412	torch::Library::def	Library &(NameOrSchema &&, Func &&, const std::vector<at::Tag> &) &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Library#def	changed in LibTorch 2.15.0, was 0e6801123458e3d86dee
-a01f05d6cb69bec825bc	torch::Library::def	Library &(c10::FunctionSchema &&, const std::vector<at::Tag> &, _RegisterOrVerify) &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Library#def	changed in LibTorch 2.15.0, was 4f271256bb8bda4bbced
-75302fd094d66fb3b141	torch::Library::def	Library &(const char *, const std::vector<at::Tag> &, _RegisterOrVerify) &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Library#def	changed in LibTorch 2.15.0, was f24a3905888372f968a3
-fa9ffa70914a3f9bf2b3	torch::Library::def	Library &(detail::SelectiveStr<false>, Func &&, const std::vector<at::Tag> &) &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Library#def	changed in LibTorch 2.15.0, was 53bbe68ea3a13e800c6a
-234887202838678d38df	torch::Library::def	Library &(detail::SelectiveStr<false>, const std::vector<at::Tag> &) &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Library#def	changed in LibTorch 2.15.0, was 6ae4bcaa5e29fd857640
-e27599af33b77a0ac832	torch::Library::def	Library &(detail::SelectiveStr<true>, Func &&, const std::vector<at::Tag> &) &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Library#def	changed in LibTorch 2.15.0, was 09ab83f189d46b239e2c
-72d1ba407f5ab85c6061	torch::Library::def	Library &(detail::SelectiveStr<true>, const std::vector<at::Tag> &) &	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Library#def	changed in LibTorch 2.15.0, was 0890bddb5cb909673760
 c374f189f12d1ff8d9bb	torch::TypeError::TypeError	void ()	python	-	added in LibTorch 2.15.0
 186265e12ffaf60c866a	torch::TypeError::TypeError	void (std::string)	python	RbTorchAI::Python::PyTorchError.type_error	changed in LibTorch 2.15.0, was 819ed6ddc56e61cd49eb
 103d9c4a09c785bcefbd	torch::aot_inductor::BorrowedOptionalArrayRef::operator OptionalArrayRef<type-parameter-0-0>	c10::OptionalArrayRef<T> () const noexcept	runtime	-	added in LibTorch 2.15.0
@@ -276,20 +267,11 @@ c639413e41b6bb2bc50d	torch::aot_inductor::convert_to_c10_List	c10::List<T> (cons
 eae364cc66e8fc1f2094	torch::aot_inductor::delete_c10_value_object	void (void *)	runtime	-	added in LibTorch 2.15.0
 88e0afb9ce2f40cdb4aa	torch::aot_inductor::delete_record_function_object	void (void *)	runtime	-	added in LibTorch 2.15.0
 5d27f2e7148579ca169b	torch::aot_inductor::get_last_error	const char *()	runtime	-	added in LibTorch 2.15.0
-23bc6e675d5410bcc399	torch::aot_inductor::pointer_to_optional_list	auto (U **, int64_t)	runtime	RbTorchAI::AotInductor.pointer_to_optional_list	changed in LibTorch 2.15.0, was e47fbd360e9fbd91441e
 d6183eda0242011447c0	torch::aot_inductor::set_last_error	void (const char *)	runtime	-	added in LibTorch 2.15.0
-f088bd9a4d89ab5c625d	torch::class_::def_static	class_<CurClass> &(std::string, Func, std::string, std::initializer_list<arg>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Class_#def_static	changed in LibTorch 2.15.0, was 990fd78841ac29125473
 e9bcf167cc29b61ee2d6	torch::csrc::shim::details::get_torch_exception_what	const std::string &()	runtime	-	added in LibTorch 2.15.0
 2f4a51f3e39133a8feb5	torch::csrc::shim::details::get_torch_exception_what_without_backtrace	const std::string &()	runtime	-	added in LibTorch 2.15.0
 350b96cee2af18c7842d	torch::csrc::shim::details::set_torch_exception_what	void (const std::string &)	runtime	-	added in LibTorch 2.15.0
 263221f75ba905010999	torch::csrc::shim::details::set_torch_exception_what_without_backtrace	void (const std::string &)	runtime	-	added in LibTorch 2.15.0
-76696d6e7f5b5a4fd3bb	torch::dynamo::autograd::CompiledNodeArgs::collect	void (const c10::intrusive_ptr<Node> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Dynamo::Autograd::CompiledNodeArgs#collect	changed in LibTorch 2.15.0, was 96c6193171e0bfac9b2b
-5627f4cd4c6ab8ec7e3d	torch::dynamo::autograd::CompiledNodeArgs::collect_pynode_objs	void (const Node *, c10::SafePyObject &&, std::optional<c10::SafePyObject> &&, std::vector<c10::SafePyObject> &&)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Dynamo::Autograd::CompiledNodeArgs#collect_pynode_objs	changed in LibTorch 2.15.0, was ca54e8670e524a0df83a
-b1a6aef4bc3f4449251b	torch::dynamo::autograd::NodeCall::NodeCall	void (uint32_t, c10::intrusive_ptr<Node>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Dynamo::Autograd::NodeCall.new	changed in LibTorch 2.15.0, was f350dd9349e47512fc7d
-6a2befa28a2a80b8f1a6	torch::dynamo::autograd::NodeCalls::lookup	NodeCall &(const c10::intrusive_ptr<Node> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Dynamo::Autograd::NodeCalls#lookup	changed in LibTorch 2.15.0, was 61e86154e6a4ebd9cc45
-9a37ac4f9e21360fde2a	torch::dynamo::autograd::PyCompilerInterface::call_accumulate_grad	at::Tensor (PyObject *, const at::Tensor &, const at::Tensor &, const at::Tensor &, bool) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Dynamo::Autograd::PyCompilerInterface#call_accumulate_grad	changed in LibTorch 2.15.0, was 69440e172e7ef54a7918
-83e0e0b0f7923bda2404	torch::dynamo::autograd::SwapSavedVariables::retrieve_pynode_objs	std::tuple<size_t, std::optional<size_t>, std::vector<size_t>> (Node *) const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Dynamo::Autograd::SwapSavedVariables#retrieve_pynode_objs	changed in LibTorch 2.15.0, was 83e0e0b0f7923bda2404
-3b317e11bac14a5577d3	torch::dynamo::autograd::TensorArgs::add	TensorArg &(const SavedVariable &, const c10::intrusive_ptr<Node> &)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Dynamo::Autograd::TensorArgs#add	changed in LibTorch 2.15.0, was c21710518210276b5849
 2a0b3b579b65765b02d3	torch::headeronly::integer_range::begin	iterator () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 51f6039e5b2e7119a9e2	torch::headeronly::integer_range::end	iterator () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 4ccc16b44373026cfe7b	torch::headeronly::integer_range::integer_range<I, one_sided, >	void (I, I)	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
@@ -339,7 +321,6 @@ b52ae087b576c0c6f006	torch::stable::Tensor::const_data_ptr	const void *() const	
 43543d0821005f336a09	torch::stable::Tensor::defined	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 f0ae117107cd0b44681a	torch::stable::Tensor::device	Device () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 2b64a6c52495daae154b	torch::stable::Tensor::element_size	size_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
-e91e79a691c55f9e3222	torch::stable::Tensor::get_device	int8_t () const	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI::Stable::Tensor#get_device	changed in LibTorch 2.15.0, was e91e79a691c55f9e3222
 368ff151075d43b50dd6	torch::stable::Tensor::get_device_index	DeviceIndex () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 b45ae9e7a40fcd5198a8	torch::stable::Tensor::has_storage	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 f13e72fb657ae421d7c0	torch::stable::Tensor::is_cpu	bool () const	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
@@ -359,4 +340,3 @@ e11790f9ec239b9a4e33	torch::stable::accelerator::Stream::nativeHandle	void *() c
 f8d4db2deb8421e216ef	torch::stable::accelerator::getCurrentDeviceIndex	DeviceIndex ()	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 3acae98f099d84c559a6	torch::stable::accelerator::getCurrentStream	Stream (DeviceIndex)	cpu,windows,cuda,xpu,python,distributed,runtime	-	added in LibTorch 2.15.0
 8f26f2ab57b070184b53	torch::throw_python_error	void ()	python	-	added in LibTorch 2.15.0
-dd0d8b2ff540d5a60716	torch::unpack	ReturnType (Function, Accessor, std::index_sequence<Is...>)	cpu,windows,cuda,xpu,python,distributed,runtime	RbTorchAI.unpack	changed in LibTorch 2.15.0, was 36b7ac0858304e237fc0

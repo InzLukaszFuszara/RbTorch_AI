@@ -471,3 +471,5 @@ baddbaccbd9d3e21ffe6	c10::unifyTypeList	std::optional<TypePtr> (at::ArrayRef<Typ
 1dbd560d2e6e18e89e97	c10::unpackSymInt	remove_symint<c10::SymIntArrayRef>::type (c10::SymIntArrayRef)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
 facdd413aa512441252f	c10::unpackSymInt	remove_symint<std::optional<c10::SymInt>>::type (std::optional<c10::SymInt>)	RbTorchAI::C10.unpack_sym_int	adapter	concrete SymInt, Ruby arrays and positions
 0d346794cac6bee5cbf8	c10::warn	void (const Warning &)	RbTorchAI::C10.warn	native	LibTorch
+97366800686eeb938dd2	c10::AcceleratorError::AcceleratorError	void (SourceLocation, int32_t, std::string)	RbTorchAI::C10::AcceleratorError.new	native	location [function,file,line]; nil caller
+b4f9b8c4d506f7e9adf9	c10::OperatorHandle::hasTag	bool (const at::Tag &) const	RbTorchAI::C10::OperatorHandle#has_tag	native	CPU tensors for explicit dispatch; IValue stacks

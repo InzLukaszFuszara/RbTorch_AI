@@ -188,7 +188,7 @@ module RbTorchAI
 
       # Czy źródłem jest ArrayRef.
       def is_unboxed # rubocop:disable Naming/PredicatePrefix, Naming/PredicateMethod
-        @source.is_a?(ArrayRef)
+        @source.is_a?(HeaderOnlyArrayRef)
       end
 
       # Czy źródłem jest Array.
@@ -278,12 +278,12 @@ module RbTorchAI
       value = value.data if value.is_a?(SmallVector)
       return value if value.is_a?(ArrayRef)
 
-      ArrayRef.new(value.is_a?(Array) ? value : [value])
+      ArrayRef.new(value.is_a?(Array) || value.is_a?(HeaderOnlyArrayRef) ? value : [value])
     end
 
     # Kopiuje wartości do SmallVector.
     def self.to_vector(items)
-      SmallVector.new(items.is_a?(ArrayRef) ? items.vec : items)
+      SmallVector.new(items.is_a?(HeaderOnlyArrayRef) ? items.vec : items)
     end
 
     # Kopiuje zawartość List do tablicy.

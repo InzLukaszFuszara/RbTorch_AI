@@ -257,6 +257,13 @@ module RbTorchAI
   # native: copy as RecordFunctionTLS
 
   ##
+  # :singleton-method: graph_impl_registry
+  #
+  #   at::GraphImplRegistry: ::c10::Registry<std::string, std::unique_ptr<GraphImplInterface>, GraphImplArgs> *()
+  #
+  # adapter: registered keys; objects come from create_graph_impl
+
+  ##
   # :singleton-method: infer_expand_geometry_dimvector
   #
   #   at::inferExpandGeometry_dimvector: InferExpandGeometryResult<DimVector> (IntArrayRef, IntArrayRef, IntArrayRef)
@@ -285,20 +292,6 @@ module RbTorchAI
   # native: Impl given as RbTorchAI::CPUGeneratorImpl, seed
 
   ##
-  # :singleton-method: maybe_wrap_dims
-  #
-  #   at::maybe_wrap_dims: void (Container &, int64_t, bool)
-  #
-  # native: Container as Ruby Array, changed in place
-
-  ##
-  # :singleton-method: maybe_wrap_dims_n
-  #
-  #   at::maybe_wrap_dims_n: void (int64_t *, int64_t, int64_t, bool)
-  #
-  # native: int64_t* as Ruby Array, changed in place
-
-  ##
   # :singleton-method: parallel_for
   #
   #   at::parallel_for: void (const int64_t, const int64_t, const int64_t, const F &)
@@ -318,6 +311,37 @@ module RbTorchAI
   #   at::print: std::ostream &(std::ostream &, const Tensor &, int64_t)
   #
   # native: IO receives the text of at::print
+
+  ##
+  # :singleton-method: rand_like
+  #
+  #   torch::rand_like: at::Tensor (const at::Tensor &, ::std::optional<at::Generator>, at::TensorOptions, ::std::optional<at::MemoryFormat>)
+  #
+  # native: torch:: variable factory: requires_grad and TensorOptions accepted
+
+  ##
+  # :singleton-method: randint_like
+  #
+  #   torch::randint_like: at::Tensor (const at::Tensor &, const at::Tensor &, ::std::optional<at::Generator>, at::TensorOptions, ::std::optional<at::MemoryFormat>)
+  #   torch::randint_like: at::Tensor (const at::Tensor &, int64_t, ::std::optional<at::Generator>, at::TensorOptions, ::std::optional<at::MemoryFormat>)
+  #   torch::randint_like: at::Tensor (const at::Tensor &, int64_t, int64_t, ::std::optional<at::Generator>, at::TensorOptions, ::std::optional<at::MemoryFormat>)
+  #
+  # native: torch:: variable factory: requires_grad and TensorOptions accepted
+
+  ##
+  # :singleton-method: randint_like_symint
+  #
+  #   torch::randint_like_symint: at::Tensor (const at::Tensor &, c10::SymInt, ::std::optional<at::Generator>, at::TensorOptions, ::std::optional<at::MemoryFormat>)
+  #   torch::randint_like_symint: at::Tensor (const at::Tensor &, c10::SymInt, c10::SymInt, ::std::optional<at::Generator>, at::TensorOptions, ::std::optional<at::MemoryFormat>)
+  #
+  # native: torch:: variable factory: requires_grad and TensorOptions accepted
+
+  ##
+  # :singleton-method: randn_like
+  #
+  #   torch::randn_like: at::Tensor (const at::Tensor &, ::std::optional<at::Generator>, at::TensorOptions, ::std::optional<at::MemoryFormat>)
+  #
+  # native: torch:: variable factory: requires_grad and TensorOptions accepted
 
   ##
   # :singleton-method: set_record_function_tls_
@@ -383,13 +407,6 @@ module RbTorchAI
   # native: torch:: variable factory: requires_grad and TensorOptions accepted
 
   ##
-  # :singleton-method: wrap_all_dims
-  #
-  #   at::wrap_all_dims: void (std::vector<int64_t> &, int64_t)
-  #
-  # native: std::vector<int64_t>& as Ruby Array, changed in place
-
-  ##
   # :singleton-method: wrap_propagate_tls_state
   #
   #   at::wrapPropagateTLSState: auto (T)
@@ -426,12 +443,12 @@ module RbTorchAI
     #   at::tensor: Tensor (ArrayRef<c10::complex<double>>, const TensorOptions &)
     #   at::tensor: Tensor (ArrayRef<c10::complex<float>>)
     #   at::tensor: Tensor (ArrayRef<c10::complex<float>>, const TensorOptions &)
-    #   at::tensor: Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>)
-    #   at::tensor: Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>, const TensorOptions &)
-    #   at::tensor: Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>)
-    #   at::tensor: Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>, const TensorOptions &)
-    #   at::tensor: Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>)
-    #   at::tensor: Tensor (ArrayRef<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>, const TensorOptions &)
+    #   at::tensor: Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>)
+    #   at::tensor: Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>, const TensorOptions &)
+    #   at::tensor: Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>)
+    #   at::tensor: Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>, const TensorOptions &)
+    #   at::tensor: Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>)
+    #   at::tensor: Tensor (ArrayRef<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>, const TensorOptions &)
     #   at::tensor: Tensor (ArrayRef<double>)
     #   at::tensor: Tensor (ArrayRef<double>, const TensorOptions &)
     #   at::tensor: Tensor (ArrayRef<float>)
@@ -444,22 +461,22 @@ module RbTorchAI
     #   at::tensor: Tensor (ArrayRef<int>, const TensorOptions &)
     #   at::tensor: Tensor (ArrayRef<uint8_t>)
     #   at::tensor: Tensor (ArrayRef<uint8_t>, const TensorOptions &)
-    #   at::tensor: Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t))
-    #   at::tensor: Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t), const TensorOptions &)
-    #   at::tensor: Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t))
-    #   at::tensor: Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t), const TensorOptions &)
-    #   at::tensor: Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t))
-    #   at::tensor: Tensor (decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t), const TensorOptions &)
+    #   at::tensor: Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>)
+    #   at::tensor: Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>, const TensorOptions &)
+    #   at::tensor: Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>)
+    #   at::tensor: Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>, const TensorOptions &)
+    #   at::tensor: Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>)
+    #   at::tensor: Tensor (c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>, const TensorOptions &)
     #   at::tensor: Tensor (std::initializer_list<c10::complex<double>>)
     #   at::tensor: Tensor (std::initializer_list<c10::complex<double>>, const TensorOptions &)
     #   at::tensor: Tensor (std::initializer_list<c10::complex<float>>)
     #   at::tensor: Tensor (std::initializer_list<c10::complex<float>>, const TensorOptions &)
-    #   at::tensor: Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>)
-    #   at::tensor: Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::BFloat16>::t)>, const TensorOptions &)
-    #   at::tensor: Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>)
-    #   at::tensor: Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Bool>::t)>, const TensorOptions &)
-    #   at::tensor: Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>)
-    #   at::tensor: Tensor (std::initializer_list<decltype(::c10::impl::ScalarTypeToCPPType< ::c10::ScalarType::Half>::t)>, const TensorOptions &)
+    #   at::tensor: Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>)
+    #   at::tensor: Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::BFloat16>>, const TensorOptions &)
+    #   at::tensor: Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>)
+    #   at::tensor: Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Bool>>, const TensorOptions &)
+    #   at::tensor: Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>)
+    #   at::tensor: Tensor (std::initializer_list<c10::impl::ScalarTypeToCPPTypeT<c10::ScalarType::Half>>, const TensorOptions &)
     #   at::tensor: Tensor (std::initializer_list<double>)
     #   at::tensor: Tensor (std::initializer_list<double>, const TensorOptions &)
     #   at::tensor: Tensor (std::initializer_list<float>)
@@ -505,6 +522,18 @@ module RbTorchAI
     #   at::accelerator::isAcceleratorExcluded: bool (c10::DeviceType, c10::DeviceType, T...)
     #
     # native: variadic device types as Ruby arguments
+  end
+
+  # Ostatnie deklaracje ATen 1.4 (metody instancji).
+  module Accelerator
+    class Graph
+      ##
+      # :method: close
+      #
+      #   at::accelerator::Graph::~Graph: void ()
+      #
+      # native: destructor
+    end
   end
 
   # Ostatnie deklaracje ATen 1.4 (metody modułu).
@@ -557,6 +586,13 @@ module RbTorchAI
 
   # Ostatnie deklaracje ATen 1.4 (metody modułu).
   class Context
+    ##
+    # :singleton-method: get_level_zero
+    #
+    #   at::Context::getLevelZero: const at::xpu::LevelZero &()
+    #
+    # native: raises without XPU
+
     ##
     # :singleton-method: new
     #
@@ -684,13 +720,6 @@ module RbTorchAI
   # Ostatnie deklaracje ATen 1.4 (metody instancji).
   class Generator
     ##
-    # :method: !=
-    #
-    #   at::Generator::operator!=: bool (const Generator &) const
-    #
-    # native: operator
-
-    ##
     # :method: get
     #
     #   at::Generator::get: T *() const
@@ -729,64 +758,14 @@ module RbTorchAI
     # native: typed C++ call
   end
 
-  # Ostatnie deklaracje ATen 1.4 (metody modułu).
-  class GenericPackedTensorAccessor
-    ##
-    # :singleton-method: new
-    #
-    #   at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<T, N, PtrTraits, index_t>: void (PtrType, const index_t *, const index_t *)
-    #   at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<T, N, PtrTraits, index_t>: void (PtrType, const source_index_t *, const source_index_t *)
-    #   at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, , type-parameter-0-2>: void (PtrType, const index_t *, const index_t *)
-    #   at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, , type-parameter-0-2>: void (PtrType, const source_index_t *, const source_index_t *)
-    #   at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>: void (PtrType, const index_t *, const index_t *)
-    #   at::GenericPackedTensorAccessor::GenericPackedTensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>: void (PtrType, const source_index_t *, const source_index_t *)
-    #   at::GenericPackedTensorAccessorBase::GenericPackedTensorAccessorBase<T, N, PtrTraits, index_t>: void (PtrType, const index_t *, const index_t *)
-    #   at::GenericPackedTensorAccessorBase::GenericPackedTensorAccessorBase<T, N, PtrTraits, index_t>: void (PtrType, const source_index_t *, const source_index_t *)
-    #
-    # native: PtrType as tensor; sizes and strides checked against its storage
-  end
-
   # Ostatnie deklaracje ATen 1.4 (metody instancji).
-  class GenericPackedTensorAccessor
+  class GraphImplInterface
     ##
-    # :method: []
+    # :method: close
     #
-    #   at::GenericPackedTensorAccessor::operator[]: T &(index_t)
-    #   at::GenericPackedTensorAccessor::operator[]: TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t)
-    #   at::GenericPackedTensorAccessor::operator[]: const T &(index_t) const
-    #   at::GenericPackedTensorAccessor::operator[]: const TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t) const
+    #   at::GraphImplInterface::~GraphImplInterface: void ()
     #
-    # native: bounds-checked element or sub-accessor
-
-    ##
-    # :method: data
-    #
-    #   at::GenericPackedTensorAccessorBase::data: PtrType ()
-    #   at::GenericPackedTensorAccessorBase::data: const PtrType () const
-    #
-    # native: typed C++ call
-
-    ##
-    # :method: size
-    #
-    #   at::GenericPackedTensorAccessorBase::size: index_t (index_t) const
-    #
-    # native: typed C++ call
-
-    ##
-    # :method: stride
-    #
-    #   at::GenericPackedTensorAccessorBase::stride: index_t (index_t) const
-    #
-    # native: typed C++ call
-
-    ##
-    # :method: transpose
-    #
-    #   at::GenericPackedTensorAccessor::transpose: GenericPackedTensorAccessor<T, 1, PtrTraits, index_t> (index_t, index_t) const
-    #   at::GenericPackedTensorAccessor::transpose: GenericPackedTensorAccessor<T, N, PtrTraits, index_t> (index_t, index_t) const
-    #
-    # native: typed C++ call
+    # native: destructor
   end
 
   # Ostatnie deklaracje ATen 1.4 (metody modułu).
@@ -794,9 +773,16 @@ module RbTorchAI
     ##
     # :singleton-method: handle_dim_in_multi_dim_indexing
     #
-    #   at::indexing::handleDimInMultiDimIndexing: Tensor (const Tensor &, const Tensor &, const TensorIndex &, int64_t *, int64_t *, int64_t, std::vector<Tensor> &, bool, const at::Device &, const std::optional<SymIntArrayRef> &)
+    #   at::indexing::handleDimInMultiDimIndexing: Tensor (const Tensor &, const Tensor &, const TensorIndex &, int64_t *, int64_t *, int64_t, std::vector<Tensor> &, bool, const at::Device &, const std::optional<SymIntArrayRef> &, bool)
     #
     # native: dim and specified_dims as in/out Arrays
+
+    ##
+    # :singleton-method: set_item
+    #
+    #   at::indexing::set_item: void (const Tensor &, const ArrayRef<TensorIndex> &, const T &, bool)
+    #
+    # native: T is Tensor or Scalar by the Ruby value
 
     ##
     # :singleton-method: tensor_indices_to_s
@@ -1046,6 +1032,18 @@ module RbTorchAI
   # Ostatnie deklaracje ATen 1.4 (metody instancji).
   class RecordFunction
     ##
+    # :method: before
+    #
+    #   at::RecordFunction::before: void (FunctionDescriptor, c10::ArrayRef<const c10::IValue>, const std::unordered_map<std::string, IValue> *, int64_t)
+    #   at::RecordFunction::before: void (FunctionDescriptor, c10::ArrayRef<const c10::IValue>, int64_t)
+    #   at::RecordFunction::before: void (FunctionDescriptor, const std::unordered_map<std::string, IValue> *, int64_t)
+    #   at::RecordFunction::before: void (FunctionDescriptor, const std::vector<IValue> *, const std::unordered_map<std::string, IValue> *, int64_t)
+    #   at::RecordFunction::before: void (FunctionDescriptor, const std::vector<IValue> *, int64_t)
+    #   at::RecordFunction::before: void (FunctionDescriptor, int64_t)
+    #
+    # native: FunctionDescriptor as String, Symbol or FunctionSchema; name interned, inputs kept by RecordFunction::Inputs
+
+    ##
     # :method: close
     #
     #   at::RecordFunction::~RecordFunction: void ()
@@ -1248,7 +1246,7 @@ module RbTorchAI
     #
     #   at::TensorBase::TensorBase: void () noexcept
     #   at::TensorBase::TensorBase: void (c10::intrusive_ptr<TensorImpl, UndefinedTensorImpl>)
-    #   at::TensorBase::TensorBase: void (const TensorBase &) noexcept(false)
+    #   at::TensorBase::TensorBase: void (const TensorBase &) noexcept
     #
     # adapter: TensorBase is represented by RbTorchAI::Tensor
   end
@@ -1339,7 +1337,7 @@ module RbTorchAI
     ##
     # :method: grad_fn
     #
-    #   at::TensorBase::grad_fn: const std::shared_ptr<torch::autograd::Node> &() const
+    #   at::TensorBase::grad_fn: const c10::intrusive_ptr<torch::autograd::Node> &() const
     #
     # native: typed C++ call
 
@@ -1398,73 +1396,18 @@ module RbTorchAI
     # native: operator<< as text
 
     ##
+    # :method: typed_const_data_ptr
+    #
+    #   at::TensorBase::const_data_ptr: const T *() const
+    #
+    # native: T given as dtype
+
+    ##
     # :method: typed_data_ptr
     #
     #   at::Tensor::data: T *() const
     #
     # native: T given as dtype
-  end
-
-  # Ostatnie deklaracje ATen 1.4 (metody modułu).
-  class TensorAccessor
-    ##
-    # :singleton-method: new
-    #
-    #   at::TensorAccessor::TensorAccessor<T, N, PtrTraits, index_t>: void (PtrType, const index_t *, const index_t *)
-    #   at::TensorAccessor::TensorAccessor<type-parameter-0-0, 1, , type-parameter-0-2>: void (PtrType, const index_t *, const index_t *)
-    #   at::TensorAccessor::TensorAccessor<type-parameter-0-0, 1, template-parameter-0-1, type-parameter-0-2>: void (PtrType, const index_t *, const index_t *)
-    #   at::TensorAccessorBase::TensorAccessorBase<T, N, PtrTraits, index_t>: void (PtrType, const index_t *, const index_t *)
-    #
-    # native: PtrType as tensor; sizes and strides checked against its storage
-  end
-
-  # Ostatnie deklaracje ATen 1.4 (metody instancji).
-  class TensorAccessor
-    ##
-    # :method: []
-    #
-    #   at::TensorAccessor::operator[]: T &(index_t)
-    #   at::TensorAccessor::operator[]: TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t)
-    #   at::TensorAccessor::operator[]: const T &(index_t) const
-    #   at::TensorAccessor::operator[]: const TensorAccessor<T, N - 1, PtrTraits, index_t> (index_t) const
-    #
-    # native: bounds-checked element or sub-accessor
-
-    ##
-    # :method: data
-    #
-    #   at::TensorAccessorBase::data: PtrType ()
-    #   at::TensorAccessorBase::data: const PtrType () const
-    #
-    # native: typed C++ call
-
-    ##
-    # :method: size
-    #
-    #   at::TensorAccessorBase::size: index_t (index_t) const
-    #
-    # native: typed C++ call
-
-    ##
-    # :method: sizes
-    #
-    #   at::TensorAccessorBase::sizes: IntArrayRef () const
-    #
-    # native: typed C++ call
-
-    ##
-    # :method: stride
-    #
-    #   at::TensorAccessorBase::stride: index_t (index_t) const
-    #
-    # native: typed C++ call
-
-    ##
-    # :method: strides
-    #
-    #   at::TensorAccessorBase::strides: IntArrayRef () const
-    #
-    # native: typed C++ call
   end
 
   # Ostatnie deklaracje ATen 1.4 (metody instancji).

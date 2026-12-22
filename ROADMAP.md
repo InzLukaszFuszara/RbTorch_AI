@@ -5234,7 +5234,7 @@ w 2.15 i `THPStream_init` czeka w tabelach otwartych, obok 14 ID XPU bez sprzęt
 - [x] ID bez zmian zachowują kandydata Ruby i dowód z 2.0.0. `libtorch_diff.py rescope` usuwa z tabel etapów
   wiersze ID usuniętych i zmienionych, przepisuje typ, nagłówek i profile ID bez zmian, a ID `added` i `changed`
   dopisuje do tabel otwartych z notą „added/changed in LibTorch 2.15.0”. Pomiar obejmuje teraz cuda, xpu i windows:
-  [removed-2.15.0.tsv](audit/removed-2.15.0.tsv) ma 849 wierszy (w tym 25 ID tylko CUDA i 5 tylko Windows).
+  [removed-2.15.0.tsv](audit/removed-2.15.0.tsv) ma 849 wierszy (w tym 35 ID tylko CUDA: 19 usuniętych i 16 zmienionych, oraz 6 z profilu windows, których nie ma w profilu CPU).
 - [x] 103 metody Ruby, których ID zniknęły z zakresu, nadal mają wiązanie
   ([unscoped.tsv](audit/upgrade/2.8.0-2.15.0/unscoped.tsv)). 8 składowych `C10::ArrayRef` odpowiada nowym
   ID `c10::HeaderOnlyArrayRef` (przypisanie w 2.4), `C10d::NCCLPreMulSumSupplement.new` odpowiada
@@ -5244,26 +5244,38 @@ w 2.15 i `THPStream_init` czeka w tabelach otwartych, obok 14 ID XPU bez sprzęt
   zostają bez zmian jako metody spoza zakresu (bez zmiany niezgodnej wstecz), CHANGELOG 2.3.0 oznacza je jako
   przestarzałe.
 
-### 2.4 — c10 i ATen
+### 2.4 — c10 i ATen (zrobione, wersja 2.4.0)
 
-- [ ] c10: 254 otwarte ID (224 dodane, 30 zmienionych) (generatory c10_* i tools/c10_coverage.py).
-- [ ] ATen: 319 otwartych ID (268 dodanych, 51 zmienionych; 44 nowe deklaracje 1.4 to ścieżki detail/impl, status internal), 66 nowych i 15 zmienionych schematów dyspozytora
-  (tools/aten_ops.py, aten_meta.py, aten_simple.py, aten_coverage.py).
-- [ ] Weryfikacja tylko nowych i zmienionych przeciążeń: tools/aten_samples.py z kołem torch 2.15.0,
-  tools/aten_verify.py i tools/c10_verify.py; reszta zachowuje wyniki 2.0.0.
+- [x] `libtorch_diff.py rebind` przypisał 100 ze 139 zmienionych ID (wszystkie etapy) do istniejących metod,
+  które działają bez zmian w kodzie. Otwarte ID etapów 2.5 i 2.6 spadły przez to do 41, 13 i 341.
+- [x] c10: 254 ID (224 dodane, 30 zmienionych). 229 z nich ma wpis w
+  [c10-implemented-5.tsv](audit/c10-implemented-5.tsv) (tools/c10_additions.py; 191 natywnych, 38 adapterów):
+  ext/rbtorch_ai/c10_additions.cpp, c10_devices.cpp i rozszerzenia registry, buffers, handles i conversions.
+- [x] ATen: 319 ID (268 dodanych, 51 zmienionych), 66 nowych i 15 zmienionych schematów dyspozytora. 172 ID
+  operatorów to partia 10 ([aten-implemented-10.tsv](audit/aten-implemented-10.tsv)), 147 weszło do partii 1–9 przez ich generatory.
+  44 pozostałe deklaracje 1.4 z różnicy (39 dodanych, 5 zmienionych) mają status internal, m.in. interfejsy hooków
+  CUDA, MTIA, XLA, XPU i MPS oraz `Tensor::__dispatch_*`.
+- [x] Weryfikacja tylko nowych i zmienionych przeciążeń (`aten_verify.py --missing`): 191 ID porównanych z C++,
+  144 zgodne w wartościach, 47 w komunikacie błędu (37 bez jądra CPU), 0 różnic. Dane nowych operatorów
+  są napisane ręcznie (audit/aten-samples-added.json); tools/aten_samples.py nie uruchomiono z torch 2.15.0.
+- [ ] Dowód zachowania pozostałych 382 nowych i zmienionych ID z tabel nazw: 257 ma test lub porównanie z C++
+  (test/aten_additions_test.rb, test/c10_additions_test.rb), 125 ma status untested (63 ATen, 62 c10), głównie
+  konstruktory klas błędów, alokatory i grafy wymagające akceleratora oraz pojedyncze gettery konfiguracji.
+- Wariant --enable-cuda: accelerators.cpp się kompiluje, ext_cuda.cpp jeszcze nie (`MemPool`, `recordHistory`,
+  `setUseOnOOM`, `createOrIncrefPool`): etap 2.6.
 
 ### 2.5 — Autograd, torch::nn, trening i TorchScript
 
-- [ ] Autograd: 65 otwartych ID (41 dodanych, 24 zmienione), 5 usuniętych; nowe kopie engine.cpp, input_buffer.cpp,
+- [ ] Autograd: 41 otwartych ID (dodane), 5 usuniętych; nowe kopie engine.cpp, input_buffer.cpp,
   cpp_hook.cpp i variable.cpp; kotwiczenie Proców bez `Node::weak_from_this`.
 - [ ] torch::nn: 11 usuniętych ID (nazwane wymiary w `Unflatten`); generatory nn_options.py i nn_api.py.
-- [ ] TorchScript: 14 otwartych ID (13 dodanych, 1 zmienione); nowe kopie ciał w jit_extras.cpp.
+- [ ] TorchScript: 13 otwartych ID (dodane); nowe kopie ciał w jit_extras.cpp.
 - [ ] Powtórzyć referencje C++ etapów 1.5–1.8 (54, 316, 57, 28 przypadków) na 2.15.0.
 
 ### 2.6 — Rozszerzenia, konfiguracje i wydanie
 
-- [ ] 1.9: 346 otwartych ID (313 dodanych, m.in. `torch::stable`, `at::accelerator::Graph`, hooki MTIA i XLA,
-  API alokatora CUDA; 33 zmienione) i `THPStream_init`; 42 usunięte ID (uchwyty AOTI, 25 tylko CUDA); manifest tools/ext_api.py dla cpu, cuda i python.
+- [ ] 1.9: 327 otwartych ID z 2.15 (313 dodanych, m.in. `torch::stable`, `at::accelerator::Graph`, hooki MTIA i XLA,
+  API alokatora CUDA; 13 zmienionych) i `THPStream_init`; 42 usunięte ID (uchwyty AOTI, 19 tylko CUDA); manifest tools/ext_api.py dla cpu, cuda i python.
 - [ ] Wariant --enable-cuda z kołem torch 2.15.0+cu132 (CUDA 13.2), --enable-python z tym samym kołem,
   XPU według dostępności bibliotek. Testy urządzeń tylko na sprzęcie.
 - [ ] Końcowa tabela C++ → Ruby dla 2.15.0 (tools/final_table.py), CHANGELOG, wydanie.
@@ -5282,4 +5294,6 @@ w 2.15 i `THPStream_init` czeka w tabelach otwartych, obok 14 ID XPU bez sprzęt
 7. Zakres nowej wersji: skany wszystkich profili, `libtorch_diff.py windows` (bez maszyny Windows),
    `declarations` od nowa, `api_scope.py … --upgrade audit/upgrade/STARA-NOWA`, `libtorch_diff.py rescope`
    (tabele otwarte etapów, unscoped.tsv); szczegóły w audit/README.md.
-8. Weryfikacja wyłącznie ID `added` i `changed`; ID bez zmian zachowują dowody.
+8. `libtorch_diff.py rebind` dla zmienionych ID, których metody działają, potem generatory etapów i
+   tools/c10_additions.py dla reszty.
+9. Weryfikacja wyłącznie ID `added` i `changed` (`aten_verify.py --missing`); ID bez zmian zachowują dowody.

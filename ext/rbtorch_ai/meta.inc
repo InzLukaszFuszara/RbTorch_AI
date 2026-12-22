@@ -9,12 +9,17 @@
 #include <ATen/ops/_linalg_svd_meta.h>
 #include <ATen/ops/_log_softmax_backward_data_meta.h>
 #include <ATen/ops/_log_softmax_meta.h>
+#include <ATen/ops/_scaled_addmm_meta.h>
+#include <ATen/ops/_scaled_grouped_mm_v2_meta.h>
+#include <ATen/ops/_scaled_mm_v2_meta.h>
 #include <ATen/ops/_softmax_backward_data_meta.h>
 #include <ATen/ops/_softmax_meta.h>
 #include <ATen/ops/_upsample_bicubic2d_aa_backward_meta.h>
 #include <ATen/ops/_upsample_bicubic2d_aa_meta.h>
 #include <ATen/ops/_upsample_bilinear2d_aa_backward_meta.h>
 #include <ATen/ops/_upsample_bilinear2d_aa_meta.h>
+#include <ATen/ops/_upsample_lanczos2d_aa_backward_meta.h>
+#include <ATen/ops/_upsample_lanczos2d_aa_meta.h>
 #include <ATen/ops/_upsample_nearest_exact1d_backward_meta.h>
 #include <ATen/ops/_upsample_nearest_exact1d_meta.h>
 #include <ATen/ops/_upsample_nearest_exact2d_backward_meta.h>
@@ -96,6 +101,7 @@
 #include <ATen/ops/hardshrink_meta.h>
 #include <ATen/ops/hardsigmoid_backward_meta.h>
 #include <ATen/ops/hardsigmoid_meta.h>
+#include <ATen/ops/hash_tensor_meta.h>
 #include <ATen/ops/heaviside_meta.h>
 #include <ATen/ops/hypot_meta.h>
 #include <ATen/ops/i0_meta.h>
@@ -122,6 +128,7 @@
 #include <ATen/ops/linalg_lu_factor_ex_meta.h>
 #include <ATen/ops/linalg_lu_meta.h>
 #include <ATen/ops/linalg_lu_solve_meta.h>
+#include <ATen/ops/linalg_polar_meta.h>
 #include <ATen/ops/linalg_qr_meta.h>
 #include <ATen/ops/linalg_vector_norm_meta.h>
 #include <ATen/ops/log10_meta.h>
@@ -282,123 +289,138 @@ VALUE meta_9(int argc, VALUE* argv, VALUE self) {
     return run(self, argc, argv, "aten::_log_softmax_backward_data", "", &at::meta::structured__log_softmax_backward_data::meta, nullptr);
 }
 VALUE meta_10(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_softmax", "", &at::meta::structured__softmax::meta, nullptr);
+    return run(self, argc, argv, "aten::_scaled_addmm", "", &at::meta::structured__scaled_addmm::meta, nullptr);
 }
 VALUE meta_11(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_softmax_backward_data", "", &at::meta::structured__softmax_backward_data::meta, nullptr);
+    return run(self, argc, argv, "aten::_scaled_grouped_mm_v2", "", &at::meta::structured__scaled_grouped_mm_v2::meta, nullptr);
 }
 VALUE meta_12(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_bicubic2d_aa", "", &at::meta::structured__upsample_bicubic2d_aa::meta, nullptr);
+    return run(self, argc, argv, "aten::_scaled_mm_v2", "", &at::meta::structured__scaled_mm_v2::meta, nullptr);
 }
 VALUE meta_13(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_bicubic2d_aa_backward", "", &at::meta::structured__upsample_bicubic2d_aa_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::_softmax", "", &at::meta::structured__softmax::meta, nullptr);
 }
 VALUE meta_14(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_bilinear2d_aa", "", &at::meta::structured__upsample_bilinear2d_aa::meta, nullptr);
+    return run(self, argc, argv, "aten::_softmax_backward_data", "", &at::meta::structured__softmax_backward_data::meta, nullptr);
 }
 VALUE meta_15(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_bilinear2d_aa_backward", "", &at::meta::structured__upsample_bilinear2d_aa_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_bicubic2d_aa", "", &at::meta::structured__upsample_bicubic2d_aa::meta, nullptr);
 }
 VALUE meta_16(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_nearest_exact1d", "", &at::meta::structured__upsample_nearest_exact1d::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_bicubic2d_aa_backward", "", &at::meta::structured__upsample_bicubic2d_aa_backward::meta, nullptr);
 }
 VALUE meta_17(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_nearest_exact1d_backward", "", &at::meta::structured__upsample_nearest_exact1d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_bilinear2d_aa", "", &at::meta::structured__upsample_bilinear2d_aa::meta, nullptr);
 }
 VALUE meta_18(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_nearest_exact2d", "", &at::meta::structured__upsample_nearest_exact2d::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_bilinear2d_aa_backward", "", &at::meta::structured__upsample_bilinear2d_aa_backward::meta, nullptr);
 }
 VALUE meta_19(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_nearest_exact2d_backward", "", &at::meta::structured__upsample_nearest_exact2d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_lanczos2d_aa", "", &at::meta::structured__upsample_lanczos2d_aa::meta, nullptr);
 }
 VALUE meta_20(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_nearest_exact3d", "", &at::meta::structured__upsample_nearest_exact3d::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_lanczos2d_aa_backward", "", &at::meta::structured__upsample_lanczos2d_aa_backward::meta, nullptr);
 }
 VALUE meta_21(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::_upsample_nearest_exact3d_backward", "", &at::meta::structured__upsample_nearest_exact3d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_nearest_exact1d", "", &at::meta::structured__upsample_nearest_exact1d::meta, nullptr);
 }
 VALUE meta_22(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::acos", "", &at::meta::structured_acos::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_nearest_exact1d_backward", "", &at::meta::structured__upsample_nearest_exact1d_backward::meta, nullptr);
 }
 VALUE meta_23(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::acosh", "", &at::meta::structured_acosh::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_nearest_exact2d", "", &at::meta::structured__upsample_nearest_exact2d::meta, nullptr);
 }
 VALUE meta_24(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::adaptive_max_pool2d", "", &at::meta::structured_adaptive_max_pool2d::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_nearest_exact2d_backward", "", &at::meta::structured__upsample_nearest_exact2d_backward::meta, nullptr);
 }
 VALUE meta_25(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::adaptive_max_pool2d_backward", "", &at::meta::structured_adaptive_max_pool2d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_nearest_exact3d", "", &at::meta::structured__upsample_nearest_exact3d::meta, nullptr);
 }
 VALUE meta_26(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::adaptive_max_pool3d", "", &at::meta::structured_adaptive_max_pool3d::meta, nullptr);
+    return run(self, argc, argv, "aten::_upsample_nearest_exact3d_backward", "", &at::meta::structured__upsample_nearest_exact3d_backward::meta, nullptr);
 }
 VALUE meta_27(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::adaptive_max_pool3d_backward", "", &at::meta::structured_adaptive_max_pool3d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::acos", "", &at::meta::structured_acos::meta, nullptr);
 }
 VALUE meta_28(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::add", "Tensor", &at::meta::structured_add_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::acosh", "", &at::meta::structured_acosh::meta, nullptr);
 }
 VALUE meta_29(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::addcdiv", "", &at::meta::structured_addcdiv::meta, nullptr);
+    return run(self, argc, argv, "aten::adaptive_max_pool2d", "", &at::meta::structured_adaptive_max_pool2d::meta, nullptr);
 }
 VALUE meta_30(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::addcmul", "", &at::meta::structured_addcmul::meta, nullptr);
+    return run(self, argc, argv, "aten::adaptive_max_pool2d_backward", "", &at::meta::structured_adaptive_max_pool2d_backward::meta, nullptr);
 }
 VALUE meta_31(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::addmm", "", &at::meta::structured_addmm::meta, nullptr);
+    return run(self, argc, argv, "aten::adaptive_max_pool3d", "", &at::meta::structured_adaptive_max_pool3d::meta, nullptr);
 }
 VALUE meta_32(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::addmv", "", &at::meta::structured_addmv::meta, nullptr);
+    return run(self, argc, argv, "aten::adaptive_max_pool3d_backward", "", &at::meta::structured_adaptive_max_pool3d_backward::meta, nullptr);
 }
 VALUE meta_33(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::all", "", &at::meta::structured_all::meta, nullptr);
+    return run(self, argc, argv, "aten::add", "Tensor", &at::meta::structured_add_Tensor::meta, nullptr);
 }
 VALUE meta_34(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::all", "dim", &at::meta::structured_all_dim::meta, nullptr);
+    return run(self, argc, argv, "aten::addcdiv", "", &at::meta::structured_addcdiv::meta, nullptr);
 }
 VALUE meta_35(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::all", "dims", &at::meta::structured_all_dims::meta, nullptr);
+    return run(self, argc, argv, "aten::addcmul", "", &at::meta::structured_addcmul::meta, nullptr);
 }
 VALUE meta_36(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::amax", "", &at::meta::structured_amax::meta, nullptr);
+    return run(self, argc, argv, "aten::addmm", "", &at::meta::structured_addmm::meta, nullptr);
 }
 VALUE meta_37(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::amin", "", &at::meta::structured_amin::meta, nullptr);
+    return run(self, argc, argv, "aten::addmv", "", &at::meta::structured_addmv::meta, nullptr);
 }
 VALUE meta_38(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::aminmax", "", &at::meta::structured_aminmax::meta, nullptr);
+    return run(self, argc, argv, "aten::all", "", &at::meta::structured_all::meta, nullptr);
 }
 VALUE meta_39(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::any", "", &at::meta::structured_any::meta, nullptr);
+    return run(self, argc, argv, "aten::all", "dim", &at::meta::structured_all_dim::meta, nullptr);
 }
 VALUE meta_40(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::any", "dim", &at::meta::structured_any_dim::meta, nullptr);
+    return run(self, argc, argv, "aten::all", "dims", &at::meta::structured_all_dims::meta, nullptr);
 }
 VALUE meta_41(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::any", "dims", &at::meta::structured_any_dims::meta, nullptr);
+    return run(self, argc, argv, "aten::amax", "", &at::meta::structured_amax::meta, nullptr);
 }
 VALUE meta_42(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::argmax", "", &at::meta::structured_argmax::meta, nullptr);
+    return run(self, argc, argv, "aten::amin", "", &at::meta::structured_amin::meta, nullptr);
 }
 VALUE meta_43(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::argmin", "", &at::meta::structured_argmin::meta, nullptr);
+    return run(self, argc, argv, "aten::aminmax", "", &at::meta::structured_aminmax::meta, nullptr);
 }
 VALUE meta_44(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::asin", "", &at::meta::structured_asin::meta, nullptr);
+    return run(self, argc, argv, "aten::any", "", &at::meta::structured_any::meta, nullptr);
 }
 VALUE meta_45(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::asinh", "", &at::meta::structured_asinh::meta, nullptr);
+    return run(self, argc, argv, "aten::any", "dim", &at::meta::structured_any_dim::meta, nullptr);
 }
 VALUE meta_46(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::atan", "", &at::meta::structured_atan::meta, nullptr);
+    return run(self, argc, argv, "aten::any", "dims", &at::meta::structured_any_dims::meta, nullptr);
 }
 VALUE meta_47(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::atan2", "", &at::meta::structured_atan2::meta, nullptr);
+    return run(self, argc, argv, "aten::argmax", "", &at::meta::structured_argmax::meta, nullptr);
 }
 VALUE meta_48(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::argmin", "", &at::meta::structured_argmin::meta, nullptr);
+}
+VALUE meta_49(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::asin", "", &at::meta::structured_asin::meta, nullptr);
+}
+VALUE meta_50(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::asinh", "", &at::meta::structured_asinh::meta, nullptr);
+}
+VALUE meta_51(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::atan", "", &at::meta::structured_atan::meta, nullptr);
+}
+VALUE meta_52(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::atan2", "", &at::meta::structured_atan2::meta, nullptr);
+}
+VALUE meta_53(int argc, VALUE* argv, VALUE self) {
     return run(self, argc, argv, "aten::atanh", "", &at::meta::structured_atanh::meta, nullptr);
 }
-VALUE fields_49(const at::meta::structured_avg_pool2d::meta_return_ty& record) {
+VALUE fields_54(const at::meta::structured_avg_pool2d::meta_return_ty& record) {
     VALUE hash = rb_hash_new();
     RBTORCH_FIELD(hash, record, kH);
     RBTORCH_FIELD(hash, record, kW);
@@ -408,43 +430,43 @@ VALUE fields_49(const at::meta::structured_avg_pool2d::meta_return_ty& record) {
     RBTORCH_FIELD(hash, record, padW);
     return hash;
 }
-VALUE meta_49(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::avg_pool2d", "", &at::meta::structured_avg_pool2d::meta, fields_49);
-}
-VALUE meta_50(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::avg_pool2d_backward", "", &at::meta::structured_avg_pool2d_backward::meta, nullptr);
-}
-VALUE meta_51(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::avg_pool3d", "", &at::meta::structured_avg_pool3d::meta, nullptr);
-}
-VALUE meta_52(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::avg_pool3d_backward", "", &at::meta::structured_avg_pool3d_backward::meta, nullptr);
-}
-VALUE meta_53(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::baddbmm", "", &at::meta::structured_baddbmm::meta, nullptr);
-}
 VALUE meta_54(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::bitwise_and", "Tensor", &at::meta::structured_bitwise_and_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::avg_pool2d", "", &at::meta::structured_avg_pool2d::meta, fields_54);
 }
 VALUE meta_55(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::bitwise_left_shift", "Tensor", &at::meta::structured_bitwise_left_shift_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::avg_pool2d_backward", "", &at::meta::structured_avg_pool2d_backward::meta, nullptr);
 }
 VALUE meta_56(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::bitwise_not", "", &at::meta::structured_bitwise_not::meta, nullptr);
+    return run(self, argc, argv, "aten::avg_pool3d", "", &at::meta::structured_avg_pool3d::meta, nullptr);
 }
 VALUE meta_57(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::bitwise_or", "Tensor", &at::meta::structured_bitwise_or_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::avg_pool3d_backward", "", &at::meta::structured_avg_pool3d_backward::meta, nullptr);
 }
 VALUE meta_58(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::bitwise_right_shift", "Tensor", &at::meta::structured_bitwise_right_shift_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::baddbmm", "", &at::meta::structured_baddbmm::meta, nullptr);
 }
 VALUE meta_59(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::bitwise_xor", "Tensor", &at::meta::structured_bitwise_xor_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::bitwise_and", "Tensor", &at::meta::structured_bitwise_and_Tensor::meta, nullptr);
 }
 VALUE meta_60(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::bitwise_left_shift", "Tensor", &at::meta::structured_bitwise_left_shift_Tensor::meta, nullptr);
+}
+VALUE meta_61(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::bitwise_not", "", &at::meta::structured_bitwise_not::meta, nullptr);
+}
+VALUE meta_62(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::bitwise_or", "Tensor", &at::meta::structured_bitwise_or_Tensor::meta, nullptr);
+}
+VALUE meta_63(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::bitwise_right_shift", "Tensor", &at::meta::structured_bitwise_right_shift_Tensor::meta, nullptr);
+}
+VALUE meta_64(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::bitwise_xor", "Tensor", &at::meta::structured_bitwise_xor_Tensor::meta, nullptr);
+}
+VALUE meta_65(int argc, VALUE* argv, VALUE self) {
     return run(self, argc, argv, "aten::bmm", "", &at::meta::structured_bmm::meta, nullptr);
 }
-VALUE fields_61(const at::meta::structured_cat::meta_return_ty& record) {
+VALUE fields_66(const at::meta::structured_cat::meta_return_ty& record) {
     VALUE hash = rb_hash_new();
     RBTORCH_FIELD(hash, record, dim);
     RBTORCH_FIELD(hash, record, valid);
@@ -454,106 +476,106 @@ VALUE fields_61(const at::meta::structured_cat::meta_return_ty& record) {
     RBTORCH_FIELD(hash, record, memory_format);
     return hash;
 }
-VALUE meta_61(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::cat", "", &at::meta::structured_cat::meta, fields_61);
-}
-VALUE meta_62(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::ceil", "", &at::meta::structured_ceil::meta, nullptr);
-}
-VALUE meta_63(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::clamp", "", &at::meta::structured_clamp::meta, nullptr);
-}
-VALUE meta_64(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::clamp", "Tensor", &at::meta::structured_clamp_Tensor::meta, nullptr);
-}
-VALUE meta_65(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::clamp_max", "", &at::meta::structured_clamp_max::meta, nullptr);
-}
 VALUE meta_66(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::clamp_max", "Tensor", &at::meta::structured_clamp_max_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::cat", "", &at::meta::structured_cat::meta, fields_66);
 }
 VALUE meta_67(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::clamp_min", "", &at::meta::structured_clamp_min::meta, nullptr);
+    return run(self, argc, argv, "aten::ceil", "", &at::meta::structured_ceil::meta, nullptr);
 }
 VALUE meta_68(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::clamp_min", "Tensor", &at::meta::structured_clamp_min_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::clamp", "", &at::meta::structured_clamp::meta, nullptr);
 }
 VALUE meta_69(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::copysign", "Tensor", &at::meta::structured_copysign_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::clamp", "Tensor", &at::meta::structured_clamp_Tensor::meta, nullptr);
 }
 VALUE meta_70(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::cos", "", &at::meta::structured_cos::meta, nullptr);
+    return run(self, argc, argv, "aten::clamp_max", "", &at::meta::structured_clamp_max::meta, nullptr);
 }
 VALUE meta_71(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::cosh", "", &at::meta::structured_cosh::meta, nullptr);
+    return run(self, argc, argv, "aten::clamp_max", "Tensor", &at::meta::structured_clamp_max_Tensor::meta, nullptr);
 }
 VALUE meta_72(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::cumprod", "", &at::meta::structured_cumprod::meta, nullptr);
+    return run(self, argc, argv, "aten::clamp_min", "", &at::meta::structured_clamp_min::meta, nullptr);
 }
 VALUE meta_73(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::cumsum", "", &at::meta::structured_cumsum::meta, nullptr);
+    return run(self, argc, argv, "aten::clamp_min", "Tensor", &at::meta::structured_clamp_min_Tensor::meta, nullptr);
 }
 VALUE meta_74(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::digamma", "", &at::meta::structured_digamma::meta, nullptr);
+    return run(self, argc, argv, "aten::copysign", "Tensor", &at::meta::structured_copysign_Tensor::meta, nullptr);
 }
 VALUE meta_75(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::div", "Tensor", &at::meta::structured_div_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::cos", "", &at::meta::structured_cos::meta, nullptr);
 }
 VALUE meta_76(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::div", "Tensor_mode", &at::meta::structured_div_Tensor_mode::meta, nullptr);
+    return run(self, argc, argv, "aten::cosh", "", &at::meta::structured_cosh::meta, nullptr);
 }
 VALUE meta_77(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::elu", "", &at::meta::structured_elu::meta, nullptr);
+    return run(self, argc, argv, "aten::cumprod", "", &at::meta::structured_cumprod::meta, nullptr);
 }
 VALUE meta_78(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::elu_backward", "", &at::meta::structured_elu_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::cumsum", "", &at::meta::structured_cumsum::meta, nullptr);
 }
 VALUE meta_79(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::eq", "Scalar", &at::meta::structured_eq_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::digamma", "", &at::meta::structured_digamma::meta, nullptr);
 }
 VALUE meta_80(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::eq", "Tensor", &at::meta::structured_eq_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::div", "Tensor", &at::meta::structured_div_Tensor::meta, nullptr);
 }
 VALUE meta_81(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::erf", "", &at::meta::structured_erf::meta, nullptr);
+    return run(self, argc, argv, "aten::div", "Tensor_mode", &at::meta::structured_div_Tensor_mode::meta, nullptr);
 }
 VALUE meta_82(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::erfc", "", &at::meta::structured_erfc::meta, nullptr);
+    return run(self, argc, argv, "aten::elu", "", &at::meta::structured_elu::meta, nullptr);
 }
 VALUE meta_83(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::erfinv", "", &at::meta::structured_erfinv::meta, nullptr);
+    return run(self, argc, argv, "aten::elu_backward", "", &at::meta::structured_elu_backward::meta, nullptr);
 }
 VALUE meta_84(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::exp", "", &at::meta::structured_exp::meta, nullptr);
+    return run(self, argc, argv, "aten::eq", "Scalar", &at::meta::structured_eq_Scalar::meta, nullptr);
 }
 VALUE meta_85(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::exp2", "", &at::meta::structured_exp2::meta, nullptr);
+    return run(self, argc, argv, "aten::eq", "Tensor", &at::meta::structured_eq_Tensor::meta, nullptr);
 }
 VALUE meta_86(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::expm1", "", &at::meta::structured_expm1::meta, nullptr);
+    return run(self, argc, argv, "aten::erf", "", &at::meta::structured_erf::meta, nullptr);
 }
 VALUE meta_87(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::floor", "", &at::meta::structured_floor::meta, nullptr);
+    return run(self, argc, argv, "aten::erfc", "", &at::meta::structured_erfc::meta, nullptr);
 }
 VALUE meta_88(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::fmax", "", &at::meta::structured_fmax::meta, nullptr);
+    return run(self, argc, argv, "aten::erfinv", "", &at::meta::structured_erfinv::meta, nullptr);
 }
 VALUE meta_89(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::fmin", "", &at::meta::structured_fmin::meta, nullptr);
+    return run(self, argc, argv, "aten::exp", "", &at::meta::structured_exp::meta, nullptr);
 }
 VALUE meta_90(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::fmod", "Tensor", &at::meta::structured_fmod_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::exp2", "", &at::meta::structured_exp2::meta, nullptr);
 }
 VALUE meta_91(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::frac", "", &at::meta::structured_frac::meta, nullptr);
+    return run(self, argc, argv, "aten::expm1", "", &at::meta::structured_expm1::meta, nullptr);
 }
 VALUE meta_92(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::fractional_max_pool2d", "", &at::meta::structured_fractional_max_pool2d::meta, nullptr);
+    return run(self, argc, argv, "aten::floor", "", &at::meta::structured_floor::meta, nullptr);
 }
 VALUE meta_93(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::fmax", "", &at::meta::structured_fmax::meta, nullptr);
+}
+VALUE meta_94(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::fmin", "", &at::meta::structured_fmin::meta, nullptr);
+}
+VALUE meta_95(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::fmod", "Tensor", &at::meta::structured_fmod_Tensor::meta, nullptr);
+}
+VALUE meta_96(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::frac", "", &at::meta::structured_frac::meta, nullptr);
+}
+VALUE meta_97(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::fractional_max_pool2d", "", &at::meta::structured_fractional_max_pool2d::meta, nullptr);
+}
+VALUE meta_98(int argc, VALUE* argv, VALUE self) {
     return run(self, argc, argv, "aten::fractional_max_pool2d_backward", "", &at::meta::structured_fractional_max_pool2d_backward::meta, nullptr);
 }
-VALUE fields_94(const at::meta::structured_fractional_max_pool3d::meta_return_ty& record) {
+VALUE fields_99(const at::meta::structured_fractional_max_pool3d::meta_return_ty& record) {
     VALUE hash = rb_hash_new();
     RBTORCH_FIELD(hash, record, poolSizeT);
     RBTORCH_FIELD(hash, record, poolSizeH);
@@ -568,569 +590,575 @@ VALUE fields_94(const at::meta::structured_fractional_max_pool3d::meta_return_ty
     RBTORCH_FIELD(hash, record, inputW);
     return hash;
 }
-VALUE meta_94(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::fractional_max_pool3d", "", &at::meta::structured_fractional_max_pool3d::meta, fields_94);
-}
-VALUE meta_95(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::gather", "", &at::meta::structured_gather::meta, nullptr);
-}
-VALUE meta_96(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::gcd", "", &at::meta::structured_gcd::meta, nullptr);
-}
-VALUE meta_97(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::ge", "Scalar", &at::meta::structured_ge_Scalar::meta, nullptr);
-}
-VALUE meta_98(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::ge", "Tensor", &at::meta::structured_ge_Tensor::meta, nullptr);
-}
 VALUE meta_99(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::gelu", "", &at::meta::structured_gelu::meta, nullptr);
+    return run(self, argc, argv, "aten::fractional_max_pool3d", "", &at::meta::structured_fractional_max_pool3d::meta, fields_99);
 }
 VALUE meta_100(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::gelu_backward", "", &at::meta::structured_gelu_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::gather", "", &at::meta::structured_gather::meta, nullptr);
 }
 VALUE meta_101(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::glu", "", &at::meta::structured_glu::meta, nullptr);
+    return run(self, argc, argv, "aten::gcd", "", &at::meta::structured_gcd::meta, nullptr);
 }
 VALUE meta_102(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::gt", "Scalar", &at::meta::structured_gt_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::ge", "Scalar", &at::meta::structured_ge_Scalar::meta, nullptr);
 }
 VALUE meta_103(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::gt", "Tensor", &at::meta::structured_gt_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::ge", "Tensor", &at::meta::structured_ge_Tensor::meta, nullptr);
 }
 VALUE meta_104(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::hardshrink", "", &at::meta::structured_hardshrink::meta, nullptr);
+    return run(self, argc, argv, "aten::gelu", "", &at::meta::structured_gelu::meta, nullptr);
 }
 VALUE meta_105(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::hardshrink_backward", "", &at::meta::structured_hardshrink_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::gelu_backward", "", &at::meta::structured_gelu_backward::meta, nullptr);
 }
 VALUE meta_106(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::hardsigmoid", "", &at::meta::structured_hardsigmoid::meta, nullptr);
+    return run(self, argc, argv, "aten::glu", "", &at::meta::structured_glu::meta, nullptr);
 }
 VALUE meta_107(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::hardsigmoid_backward", "", &at::meta::structured_hardsigmoid_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::gt", "Scalar", &at::meta::structured_gt_Scalar::meta, nullptr);
 }
 VALUE meta_108(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::heaviside", "", &at::meta::structured_heaviside::meta, nullptr);
+    return run(self, argc, argv, "aten::gt", "Tensor", &at::meta::structured_gt_Tensor::meta, nullptr);
 }
 VALUE meta_109(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::hypot", "", &at::meta::structured_hypot::meta, nullptr);
+    return run(self, argc, argv, "aten::hardshrink", "", &at::meta::structured_hardshrink::meta, nullptr);
 }
 VALUE meta_110(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::i0", "", &at::meta::structured_i0::meta, nullptr);
+    return run(self, argc, argv, "aten::hardshrink_backward", "", &at::meta::structured_hardshrink_backward::meta, nullptr);
 }
 VALUE meta_111(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::igamma", "", &at::meta::structured_igamma::meta, nullptr);
+    return run(self, argc, argv, "aten::hardsigmoid", "", &at::meta::structured_hardsigmoid::meta, nullptr);
 }
 VALUE meta_112(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::hardsigmoid_backward", "", &at::meta::structured_hardsigmoid_backward::meta, nullptr);
+}
+VALUE meta_113(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::hash_tensor", "", &at::meta::structured_hash_tensor::meta, nullptr);
+}
+VALUE meta_114(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::heaviside", "", &at::meta::structured_heaviside::meta, nullptr);
+}
+VALUE meta_115(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::hypot", "", &at::meta::structured_hypot::meta, nullptr);
+}
+VALUE meta_116(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::i0", "", &at::meta::structured_i0::meta, nullptr);
+}
+VALUE meta_117(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::igamma", "", &at::meta::structured_igamma::meta, nullptr);
+}
+VALUE meta_118(int argc, VALUE* argv, VALUE self) {
     return run(self, argc, argv, "aten::igammac", "", &at::meta::structured_igammac::meta, nullptr);
 }
-VALUE fields_113(const at::meta::structured_index_Tensor::meta_return_ty& record) {
+VALUE fields_119(const at::meta::structured_index_Tensor::meta_return_ty& record) {
     VALUE hash = rb_hash_new();
     RBTORCH_FIELD(hash, record, sizes);
     RBTORCH_FIELD(hash, record, strides);
     return hash;
 }
-VALUE meta_113(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::index", "Tensor", &at::meta::structured_index_Tensor::meta, fields_113);
-}
-VALUE fields_114(const at::meta::structured_index_add::meta_return_ty& record) {
-    VALUE hash = rb_hash_new();
-    RBTORCH_FIELD(hash, record, dim);
-    return hash;
-}
-VALUE meta_114(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::index_add", "", &at::meta::structured_index_add::meta, fields_114);
-}
-VALUE fields_115(const at::meta::structured_index_copy::meta_return_ty& record) {
-    VALUE hash = rb_hash_new();
-    RBTORCH_FIELD(hash, record, dim);
-    return hash;
-}
-VALUE meta_115(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::index_copy", "", &at::meta::structured_index_copy::meta, fields_115);
-}
-VALUE fields_116(const at::meta::structured_index_reduce::meta_return_ty& record) {
-    VALUE hash = rb_hash_new();
-    RBTORCH_FIELD(hash, record, dim);
-    return hash;
-}
-VALUE meta_116(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::index_reduce", "", &at::meta::structured_index_reduce::meta, fields_116);
-}
-VALUE meta_117(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::isin", "Scalar_Tensor", &at::meta::structured_isin_Scalar_Tensor::meta, nullptr);
-}
-VALUE meta_118(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::isin", "Tensor_Scalar", &at::meta::structured_isin_Tensor_Scalar::meta, nullptr);
-}
 VALUE meta_119(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::isin", "Tensor_Tensor", &at::meta::structured_isin_Tensor_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::index", "Tensor", &at::meta::structured_index_Tensor::meta, fields_119);
+}
+VALUE fields_120(const at::meta::structured_index_add::meta_return_ty& record) {
+    VALUE hash = rb_hash_new();
+    RBTORCH_FIELD(hash, record, dim);
+    return hash;
 }
 VALUE meta_120(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::isneginf", "", &at::meta::structured_isneginf::meta, nullptr);
+    return run(self, argc, argv, "aten::index_add", "", &at::meta::structured_index_add::meta, fields_120);
+}
+VALUE fields_121(const at::meta::structured_index_copy::meta_return_ty& record) {
+    VALUE hash = rb_hash_new();
+    RBTORCH_FIELD(hash, record, dim);
+    return hash;
 }
 VALUE meta_121(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::isposinf", "", &at::meta::structured_isposinf::meta, nullptr);
+    return run(self, argc, argv, "aten::index_copy", "", &at::meta::structured_index_copy::meta, fields_121);
+}
+VALUE fields_122(const at::meta::structured_index_reduce::meta_return_ty& record) {
+    VALUE hash = rb_hash_new();
+    RBTORCH_FIELD(hash, record, dim);
+    return hash;
 }
 VALUE meta_122(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::lcm", "", &at::meta::structured_lcm::meta, nullptr);
+    return run(self, argc, argv, "aten::index_reduce", "", &at::meta::structured_index_reduce::meta, fields_122);
 }
 VALUE meta_123(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::le", "Scalar", &at::meta::structured_le_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::isin", "Scalar_Tensor", &at::meta::structured_isin_Scalar_Tensor::meta, nullptr);
 }
 VALUE meta_124(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::le", "Tensor", &at::meta::structured_le_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::isin", "Tensor_Scalar", &at::meta::structured_isin_Tensor_Scalar::meta, nullptr);
 }
 VALUE meta_125(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::leaky_relu", "", &at::meta::structured_leaky_relu::meta, nullptr);
+    return run(self, argc, argv, "aten::isin", "Tensor_Tensor", &at::meta::structured_isin_Tensor_Tensor::meta, nullptr);
 }
 VALUE meta_126(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::leaky_relu_backward", "", &at::meta::structured_leaky_relu_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::isneginf", "", &at::meta::structured_isneginf::meta, nullptr);
 }
 VALUE meta_127(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::lerp", "Scalar", &at::meta::structured_lerp_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::isposinf", "", &at::meta::structured_isposinf::meta, nullptr);
 }
 VALUE meta_128(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::lerp", "Tensor", &at::meta::structured_lerp_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::lcm", "", &at::meta::structured_lcm::meta, nullptr);
 }
 VALUE meta_129(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::lgamma", "", &at::meta::structured_lgamma::meta, nullptr);
+    return run(self, argc, argv, "aten::le", "Scalar", &at::meta::structured_le_Scalar::meta, nullptr);
 }
 VALUE meta_130(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_cholesky_ex", "", &at::meta::structured_linalg_cholesky_ex::meta, nullptr);
+    return run(self, argc, argv, "aten::le", "Tensor", &at::meta::structured_le_Tensor::meta, nullptr);
 }
 VALUE meta_131(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_cross", "", &at::meta::structured_linalg_cross::meta, nullptr);
+    return run(self, argc, argv, "aten::leaky_relu", "", &at::meta::structured_leaky_relu::meta, nullptr);
 }
 VALUE meta_132(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_inv_ex", "", &at::meta::structured_linalg_inv_ex::meta, nullptr);
+    return run(self, argc, argv, "aten::leaky_relu_backward", "", &at::meta::structured_leaky_relu_backward::meta, nullptr);
 }
 VALUE meta_133(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_ldl_factor_ex", "", &at::meta::structured_linalg_ldl_factor_ex::meta, nullptr);
+    return run(self, argc, argv, "aten::lerp", "Scalar", &at::meta::structured_lerp_Scalar::meta, nullptr);
 }
 VALUE meta_134(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_ldl_solve", "", &at::meta::structured_linalg_ldl_solve::meta, nullptr);
+    return run(self, argc, argv, "aten::lerp", "Tensor", &at::meta::structured_lerp_Tensor::meta, nullptr);
 }
 VALUE meta_135(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_lu", "", &at::meta::structured_linalg_lu::meta, nullptr);
+    return run(self, argc, argv, "aten::lgamma", "", &at::meta::structured_lgamma::meta, nullptr);
 }
 VALUE meta_136(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_lu_factor_ex", "", &at::meta::structured_linalg_lu_factor_ex::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_cholesky_ex", "", &at::meta::structured_linalg_cholesky_ex::meta, nullptr);
 }
 VALUE meta_137(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_lu_solve", "", &at::meta::structured_linalg_lu_solve::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_cross", "", &at::meta::structured_linalg_cross::meta, nullptr);
 }
 VALUE meta_138(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_qr", "", &at::meta::structured_linalg_qr::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_inv_ex", "", &at::meta::structured_linalg_inv_ex::meta, nullptr);
 }
 VALUE meta_139(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::linalg_vector_norm", "", &at::meta::structured_linalg_vector_norm::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_ldl_factor_ex", "", &at::meta::structured_linalg_ldl_factor_ex::meta, nullptr);
 }
 VALUE meta_140(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::log", "", &at::meta::structured_log::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_ldl_solve", "", &at::meta::structured_linalg_ldl_solve::meta, nullptr);
 }
 VALUE meta_141(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::log10", "", &at::meta::structured_log10::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_lu", "", &at::meta::structured_linalg_lu::meta, nullptr);
 }
 VALUE meta_142(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::log1p", "", &at::meta::structured_log1p::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_lu_factor_ex", "", &at::meta::structured_linalg_lu_factor_ex::meta, nullptr);
 }
 VALUE meta_143(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::log2", "", &at::meta::structured_log2::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_lu_solve", "", &at::meta::structured_linalg_lu_solve::meta, nullptr);
 }
 VALUE meta_144(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::logaddexp", "", &at::meta::structured_logaddexp::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_polar", "", &at::meta::structured_linalg_polar::meta, nullptr);
 }
 VALUE meta_145(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::logaddexp2", "", &at::meta::structured_logaddexp2::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_qr", "", &at::meta::structured_linalg_qr::meta, nullptr);
 }
 VALUE meta_146(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::logit_backward", "", &at::meta::structured_logit_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::linalg_vector_norm", "", &at::meta::structured_linalg_vector_norm::meta, nullptr);
 }
 VALUE meta_147(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::lt", "Scalar", &at::meta::structured_lt_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::log", "", &at::meta::structured_log::meta, nullptr);
 }
 VALUE meta_148(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::lt", "Tensor", &at::meta::structured_lt_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::log10", "", &at::meta::structured_log10::meta, nullptr);
 }
 VALUE meta_149(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::lu_unpack", "", &at::meta::structured_lu_unpack::meta, nullptr);
-}
-VALUE fields_150(const at::meta::structured_max_dim::meta_return_ty& record) {
-    VALUE hash = rb_hash_new();
-    RBTORCH_FIELD(hash, record, dim);
-    return hash;
+    return run(self, argc, argv, "aten::log1p", "", &at::meta::structured_log1p::meta, nullptr);
 }
 VALUE meta_150(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::max", "dim", &at::meta::structured_max_dim::meta, fields_150);
+    return run(self, argc, argv, "aten::log2", "", &at::meta::structured_log2::meta, nullptr);
 }
 VALUE meta_151(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::max_pool2d_with_indices", "", &at::meta::structured_max_pool2d_with_indices::meta, nullptr);
+    return run(self, argc, argv, "aten::logaddexp", "", &at::meta::structured_logaddexp::meta, nullptr);
 }
 VALUE meta_152(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::max_pool2d_with_indices_backward", "", &at::meta::structured_max_pool2d_with_indices_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::logaddexp2", "", &at::meta::structured_logaddexp2::meta, nullptr);
 }
 VALUE meta_153(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::maximum", "", &at::meta::structured_maximum::meta, nullptr);
+    return run(self, argc, argv, "aten::logit_backward", "", &at::meta::structured_logit_backward::meta, nullptr);
 }
 VALUE meta_154(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::mean", "dim", &at::meta::structured_mean_dim::meta, nullptr);
+    return run(self, argc, argv, "aten::lt", "Scalar", &at::meta::structured_lt_Scalar::meta, nullptr);
 }
-VALUE fields_155(const at::meta::structured_min_dim::meta_return_ty& record) {
+VALUE meta_155(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::lt", "Tensor", &at::meta::structured_lt_Tensor::meta, nullptr);
+}
+VALUE meta_156(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::lu_unpack", "", &at::meta::structured_lu_unpack::meta, nullptr);
+}
+VALUE fields_157(const at::meta::structured_max_dim::meta_return_ty& record) {
     VALUE hash = rb_hash_new();
     RBTORCH_FIELD(hash, record, dim);
     return hash;
 }
-VALUE meta_155(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::min", "dim", &at::meta::structured_min_dim::meta, fields_155);
-}
-VALUE meta_156(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::minimum", "", &at::meta::structured_minimum::meta, nullptr);
-}
 VALUE meta_157(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::mish", "", &at::meta::structured_mish::meta, nullptr);
+    return run(self, argc, argv, "aten::max", "dim", &at::meta::structured_max_dim::meta, fields_157);
 }
 VALUE meta_158(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::mm", "", &at::meta::structured_mm::meta, nullptr);
+    return run(self, argc, argv, "aten::max_pool2d_with_indices", "", &at::meta::structured_max_pool2d_with_indices::meta, nullptr);
 }
 VALUE meta_159(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::mse_loss", "", &at::meta::structured_mse_loss::meta, nullptr);
+    return run(self, argc, argv, "aten::max_pool2d_with_indices_backward", "", &at::meta::structured_max_pool2d_with_indices_backward::meta, nullptr);
 }
 VALUE meta_160(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::mul", "Tensor", &at::meta::structured_mul_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::maximum", "", &at::meta::structured_maximum::meta, nullptr);
 }
 VALUE meta_161(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::ne", "Scalar", &at::meta::structured_ne_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::mean", "dim", &at::meta::structured_mean_dim::meta, nullptr);
+}
+VALUE fields_162(const at::meta::structured_min_dim::meta_return_ty& record) {
+    VALUE hash = rb_hash_new();
+    RBTORCH_FIELD(hash, record, dim);
+    return hash;
 }
 VALUE meta_162(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::ne", "Tensor", &at::meta::structured_ne_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::min", "dim", &at::meta::structured_min_dim::meta, fields_162);
 }
 VALUE meta_163(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::neg", "", &at::meta::structured_neg::meta, nullptr);
+    return run(self, argc, argv, "aten::minimum", "", &at::meta::structured_minimum::meta, nullptr);
 }
 VALUE meta_164(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::nextafter", "", &at::meta::structured_nextafter::meta, nullptr);
+    return run(self, argc, argv, "aten::mish", "", &at::meta::structured_mish::meta, nullptr);
 }
 VALUE meta_165(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::nll_loss_backward", "", &at::meta::structured_nll_loss_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::mm", "", &at::meta::structured_mm::meta, nullptr);
 }
 VALUE meta_166(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::nll_loss_forward", "", &at::meta::structured_nll_loss_forward::meta, nullptr);
+    return run(self, argc, argv, "aten::mse_loss", "", &at::meta::structured_mse_loss::meta, nullptr);
 }
 VALUE meta_167(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::norm", "ScalarOpt_dim", &at::meta::structured_norm_ScalarOpt_dim::meta, nullptr);
+    return run(self, argc, argv, "aten::mul", "Tensor", &at::meta::structured_mul_Tensor::meta, nullptr);
 }
 VALUE meta_168(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::norm", "ScalarOpt_dim_dtype", &at::meta::structured_norm_ScalarOpt_dim_dtype::meta, nullptr);
+    return run(self, argc, argv, "aten::ne", "Scalar", &at::meta::structured_ne_Scalar::meta, nullptr);
 }
 VALUE meta_169(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::polygamma", "", &at::meta::structured_polygamma::meta, nullptr);
+    return run(self, argc, argv, "aten::ne", "Tensor", &at::meta::structured_ne_Tensor::meta, nullptr);
 }
 VALUE meta_170(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::pow", "Scalar", &at::meta::structured_pow_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::neg", "", &at::meta::structured_neg::meta, nullptr);
 }
 VALUE meta_171(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::pow", "Tensor_Scalar", &at::meta::structured_pow_Tensor_Scalar::meta, nullptr);
+    return run(self, argc, argv, "aten::nextafter", "", &at::meta::structured_nextafter::meta, nullptr);
 }
 VALUE meta_172(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::pow", "Tensor_Tensor", &at::meta::structured_pow_Tensor_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::nll_loss_backward", "", &at::meta::structured_nll_loss_backward::meta, nullptr);
 }
 VALUE meta_173(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::prod", "dim_int", &at::meta::structured_prod_dim_int::meta, nullptr);
+    return run(self, argc, argv, "aten::nll_loss_forward", "", &at::meta::structured_nll_loss_forward::meta, nullptr);
 }
 VALUE meta_174(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::reciprocal", "", &at::meta::structured_reciprocal::meta, nullptr);
+    return run(self, argc, argv, "aten::norm", "ScalarOpt_dim", &at::meta::structured_norm_ScalarOpt_dim::meta, nullptr);
 }
 VALUE meta_175(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::reflection_pad1d", "", &at::meta::structured_reflection_pad1d::meta, nullptr);
+    return run(self, argc, argv, "aten::norm", "ScalarOpt_dim_dtype", &at::meta::structured_norm_ScalarOpt_dim_dtype::meta, nullptr);
 }
 VALUE meta_176(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::reflection_pad1d_backward", "", &at::meta::structured_reflection_pad1d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::polygamma", "", &at::meta::structured_polygamma::meta, nullptr);
 }
 VALUE meta_177(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::reflection_pad3d", "", &at::meta::structured_reflection_pad3d::meta, nullptr);
+    return run(self, argc, argv, "aten::pow", "Scalar", &at::meta::structured_pow_Scalar::meta, nullptr);
 }
 VALUE meta_178(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::reflection_pad3d_backward", "", &at::meta::structured_reflection_pad3d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::pow", "Tensor_Scalar", &at::meta::structured_pow_Tensor_Scalar::meta, nullptr);
 }
 VALUE meta_179(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::remainder", "Tensor", &at::meta::structured_remainder_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::pow", "Tensor_Tensor", &at::meta::structured_pow_Tensor_Tensor::meta, nullptr);
 }
 VALUE meta_180(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::renorm", "", &at::meta::structured_renorm::meta, nullptr);
+    return run(self, argc, argv, "aten::prod", "dim_int", &at::meta::structured_prod_dim_int::meta, nullptr);
 }
 VALUE meta_181(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::replication_pad1d", "", &at::meta::structured_replication_pad1d::meta, nullptr);
+    return run(self, argc, argv, "aten::reciprocal", "", &at::meta::structured_reciprocal::meta, nullptr);
 }
 VALUE meta_182(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::replication_pad1d_backward", "", &at::meta::structured_replication_pad1d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::reflection_pad1d", "", &at::meta::structured_reflection_pad1d::meta, nullptr);
 }
 VALUE meta_183(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::replication_pad2d", "", &at::meta::structured_replication_pad2d::meta, nullptr);
+    return run(self, argc, argv, "aten::reflection_pad1d_backward", "", &at::meta::structured_reflection_pad1d_backward::meta, nullptr);
 }
 VALUE meta_184(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::replication_pad3d", "", &at::meta::structured_replication_pad3d::meta, nullptr);
+    return run(self, argc, argv, "aten::reflection_pad3d", "", &at::meta::structured_reflection_pad3d::meta, nullptr);
 }
 VALUE meta_185(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::round", "", &at::meta::structured_round::meta, nullptr);
+    return run(self, argc, argv, "aten::reflection_pad3d_backward", "", &at::meta::structured_reflection_pad3d_backward::meta, nullptr);
 }
 VALUE meta_186(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::round", "decimals", &at::meta::structured_round_decimals::meta, nullptr);
+    return run(self, argc, argv, "aten::remainder", "Tensor", &at::meta::structured_remainder_Tensor::meta, nullptr);
 }
 VALUE meta_187(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::rsqrt", "", &at::meta::structured_rsqrt::meta, nullptr);
+    return run(self, argc, argv, "aten::renorm", "", &at::meta::structured_renorm::meta, nullptr);
 }
 VALUE meta_188(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::scatter_add", "", &at::meta::structured_scatter_add::meta, nullptr);
+    return run(self, argc, argv, "aten::replication_pad1d", "", &at::meta::structured_replication_pad1d::meta, nullptr);
 }
 VALUE meta_189(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::scatter", "reduce", &at::meta::structured_scatter_reduce::meta, nullptr);
+    return run(self, argc, argv, "aten::replication_pad1d_backward", "", &at::meta::structured_replication_pad1d_backward::meta, nullptr);
 }
 VALUE meta_190(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::scatter_reduce", "two", &at::meta::structured_scatter_reduce_two::meta, nullptr);
+    return run(self, argc, argv, "aten::replication_pad2d", "", &at::meta::structured_replication_pad2d::meta, nullptr);
 }
 VALUE meta_191(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::scatter", "src", &at::meta::structured_scatter_src::meta, nullptr);
+    return run(self, argc, argv, "aten::replication_pad3d", "", &at::meta::structured_replication_pad3d::meta, nullptr);
 }
 VALUE meta_192(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::scatter", "value", &at::meta::structured_scatter_value::meta, nullptr);
+    return run(self, argc, argv, "aten::round", "", &at::meta::structured_round::meta, nullptr);
 }
 VALUE meta_193(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::scatter", "value_reduce", &at::meta::structured_scatter_value_reduce::meta, nullptr);
+    return run(self, argc, argv, "aten::round", "decimals", &at::meta::structured_round_decimals::meta, nullptr);
 }
 VALUE meta_194(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sgn", "", &at::meta::structured_sgn::meta, nullptr);
+    return run(self, argc, argv, "aten::rsqrt", "", &at::meta::structured_rsqrt::meta, nullptr);
 }
 VALUE meta_195(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sigmoid", "", &at::meta::structured_sigmoid::meta, nullptr);
+    return run(self, argc, argv, "aten::scatter_add", "", &at::meta::structured_scatter_add::meta, nullptr);
 }
 VALUE meta_196(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sigmoid_backward", "", &at::meta::structured_sigmoid_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::scatter", "reduce", &at::meta::structured_scatter_reduce::meta, nullptr);
 }
 VALUE meta_197(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sign", "", &at::meta::structured_sign::meta, nullptr);
+    return run(self, argc, argv, "aten::scatter_reduce", "two", &at::meta::structured_scatter_reduce_two::meta, nullptr);
 }
 VALUE meta_198(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::signbit", "", &at::meta::structured_signbit::meta, nullptr);
+    return run(self, argc, argv, "aten::scatter", "src", &at::meta::structured_scatter_src::meta, nullptr);
 }
 VALUE meta_199(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::silu", "", &at::meta::structured_silu::meta, nullptr);
+    return run(self, argc, argv, "aten::scatter", "value", &at::meta::structured_scatter_value::meta, nullptr);
 }
 VALUE meta_200(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::silu_backward", "", &at::meta::structured_silu_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::scatter", "value_reduce", &at::meta::structured_scatter_value_reduce::meta, nullptr);
 }
 VALUE meta_201(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sin", "", &at::meta::structured_sin::meta, nullptr);
+    return run(self, argc, argv, "aten::sgn", "", &at::meta::structured_sgn::meta, nullptr);
 }
 VALUE meta_202(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sinc", "", &at::meta::structured_sinc::meta, nullptr);
+    return run(self, argc, argv, "aten::sigmoid", "", &at::meta::structured_sigmoid::meta, nullptr);
 }
 VALUE meta_203(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sinh", "", &at::meta::structured_sinh::meta, nullptr);
+    return run(self, argc, argv, "aten::sigmoid_backward", "", &at::meta::structured_sigmoid_backward::meta, nullptr);
 }
 VALUE meta_204(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::slow_conv_transpose2d", "", &at::meta::structured_slow_conv_transpose2d::meta, nullptr);
+    return run(self, argc, argv, "aten::sign", "", &at::meta::structured_sign::meta, nullptr);
 }
 VALUE meta_205(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::smooth_l1_loss", "", &at::meta::structured_smooth_l1_loss::meta, nullptr);
+    return run(self, argc, argv, "aten::signbit", "", &at::meta::structured_signbit::meta, nullptr);
 }
 VALUE meta_206(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::softplus", "", &at::meta::structured_softplus::meta, nullptr);
+    return run(self, argc, argv, "aten::silu", "", &at::meta::structured_silu::meta, nullptr);
 }
 VALUE meta_207(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::softplus_backward", "", &at::meta::structured_softplus_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::silu_backward", "", &at::meta::structured_silu_backward::meta, nullptr);
 }
 VALUE meta_208(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::softshrink", "", &at::meta::structured_softshrink::meta, nullptr);
+    return run(self, argc, argv, "aten::sin", "", &at::meta::structured_sin::meta, nullptr);
 }
 VALUE meta_209(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::softshrink_backward", "", &at::meta::structured_softshrink_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::sinc", "", &at::meta::structured_sinc::meta, nullptr);
 }
 VALUE meta_210(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sort", "stable", &at::meta::structured_sort_stable::meta, nullptr);
+    return run(self, argc, argv, "aten::sinh", "", &at::meta::structured_sinh::meta, nullptr);
 }
 VALUE meta_211(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_airy_ai", "", &at::meta::structured_special_airy_ai::meta, nullptr);
+    return run(self, argc, argv, "aten::slow_conv_transpose2d", "", &at::meta::structured_slow_conv_transpose2d::meta, nullptr);
 }
 VALUE meta_212(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_bessel_j0", "", &at::meta::structured_special_bessel_j0::meta, nullptr);
+    return run(self, argc, argv, "aten::smooth_l1_loss", "", &at::meta::structured_smooth_l1_loss::meta, nullptr);
 }
 VALUE meta_213(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_bessel_j1", "", &at::meta::structured_special_bessel_j1::meta, nullptr);
+    return run(self, argc, argv, "aten::softplus", "", &at::meta::structured_softplus::meta, nullptr);
 }
 VALUE meta_214(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_bessel_y0", "", &at::meta::structured_special_bessel_y0::meta, nullptr);
+    return run(self, argc, argv, "aten::softplus_backward", "", &at::meta::structured_softplus_backward::meta, nullptr);
 }
 VALUE meta_215(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_bessel_y1", "", &at::meta::structured_special_bessel_y1::meta, nullptr);
+    return run(self, argc, argv, "aten::softshrink", "", &at::meta::structured_softshrink::meta, nullptr);
 }
 VALUE meta_216(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_chebyshev_polynomial_t", "", &at::meta::structured_special_chebyshev_polynomial_t::meta, nullptr);
+    return run(self, argc, argv, "aten::softshrink_backward", "", &at::meta::structured_softshrink_backward::meta, nullptr);
 }
 VALUE meta_217(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_chebyshev_polynomial_u", "", &at::meta::structured_special_chebyshev_polynomial_u::meta, nullptr);
+    return run(self, argc, argv, "aten::sort", "stable", &at::meta::structured_sort_stable::meta, nullptr);
 }
 VALUE meta_218(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_chebyshev_polynomial_v", "", &at::meta::structured_special_chebyshev_polynomial_v::meta, nullptr);
+    return run(self, argc, argv, "aten::special_airy_ai", "", &at::meta::structured_special_airy_ai::meta, nullptr);
 }
 VALUE meta_219(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_chebyshev_polynomial_w", "", &at::meta::structured_special_chebyshev_polynomial_w::meta, nullptr);
+    return run(self, argc, argv, "aten::special_bessel_j0", "", &at::meta::structured_special_bessel_j0::meta, nullptr);
 }
 VALUE meta_220(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_entr", "", &at::meta::structured_special_entr::meta, nullptr);
+    return run(self, argc, argv, "aten::special_bessel_j1", "", &at::meta::structured_special_bessel_j1::meta, nullptr);
 }
 VALUE meta_221(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_erfcx", "", &at::meta::structured_special_erfcx::meta, nullptr);
+    return run(self, argc, argv, "aten::special_bessel_y0", "", &at::meta::structured_special_bessel_y0::meta, nullptr);
 }
 VALUE meta_222(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_hermite_polynomial_h", "", &at::meta::structured_special_hermite_polynomial_h::meta, nullptr);
+    return run(self, argc, argv, "aten::special_bessel_y1", "", &at::meta::structured_special_bessel_y1::meta, nullptr);
 }
 VALUE meta_223(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_hermite_polynomial_he", "", &at::meta::structured_special_hermite_polynomial_he::meta, nullptr);
+    return run(self, argc, argv, "aten::special_chebyshev_polynomial_t", "", &at::meta::structured_special_chebyshev_polynomial_t::meta, nullptr);
 }
 VALUE meta_224(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_i0e", "", &at::meta::structured_special_i0e::meta, nullptr);
+    return run(self, argc, argv, "aten::special_chebyshev_polynomial_u", "", &at::meta::structured_special_chebyshev_polynomial_u::meta, nullptr);
 }
 VALUE meta_225(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_i1", "", &at::meta::structured_special_i1::meta, nullptr);
+    return run(self, argc, argv, "aten::special_chebyshev_polynomial_v", "", &at::meta::structured_special_chebyshev_polynomial_v::meta, nullptr);
 }
 VALUE meta_226(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_i1e", "", &at::meta::structured_special_i1e::meta, nullptr);
+    return run(self, argc, argv, "aten::special_chebyshev_polynomial_w", "", &at::meta::structured_special_chebyshev_polynomial_w::meta, nullptr);
 }
 VALUE meta_227(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_laguerre_polynomial_l", "", &at::meta::structured_special_laguerre_polynomial_l::meta, nullptr);
+    return run(self, argc, argv, "aten::special_entr", "", &at::meta::structured_special_entr::meta, nullptr);
 }
 VALUE meta_228(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_legendre_polynomial_p", "", &at::meta::structured_special_legendre_polynomial_p::meta, nullptr);
+    return run(self, argc, argv, "aten::special_erfcx", "", &at::meta::structured_special_erfcx::meta, nullptr);
 }
 VALUE meta_229(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_log_ndtr", "", &at::meta::structured_special_log_ndtr::meta, nullptr);
+    return run(self, argc, argv, "aten::special_hermite_polynomial_h", "", &at::meta::structured_special_hermite_polynomial_h::meta, nullptr);
 }
 VALUE meta_230(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_modified_bessel_i0", "", &at::meta::structured_special_modified_bessel_i0::meta, nullptr);
+    return run(self, argc, argv, "aten::special_hermite_polynomial_he", "", &at::meta::structured_special_hermite_polynomial_he::meta, nullptr);
 }
 VALUE meta_231(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_modified_bessel_i1", "", &at::meta::structured_special_modified_bessel_i1::meta, nullptr);
+    return run(self, argc, argv, "aten::special_i0e", "", &at::meta::structured_special_i0e::meta, nullptr);
 }
 VALUE meta_232(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_modified_bessel_k0", "", &at::meta::structured_special_modified_bessel_k0::meta, nullptr);
+    return run(self, argc, argv, "aten::special_i1", "", &at::meta::structured_special_i1::meta, nullptr);
 }
 VALUE meta_233(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_modified_bessel_k1", "", &at::meta::structured_special_modified_bessel_k1::meta, nullptr);
+    return run(self, argc, argv, "aten::special_i1e", "", &at::meta::structured_special_i1e::meta, nullptr);
 }
 VALUE meta_234(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_ndtri", "", &at::meta::structured_special_ndtri::meta, nullptr);
+    return run(self, argc, argv, "aten::special_laguerre_polynomial_l", "", &at::meta::structured_special_laguerre_polynomial_l::meta, nullptr);
 }
 VALUE meta_235(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_scaled_modified_bessel_k0", "", &at::meta::structured_special_scaled_modified_bessel_k0::meta, nullptr);
+    return run(self, argc, argv, "aten::special_legendre_polynomial_p", "", &at::meta::structured_special_legendre_polynomial_p::meta, nullptr);
 }
 VALUE meta_236(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_scaled_modified_bessel_k1", "", &at::meta::structured_special_scaled_modified_bessel_k1::meta, nullptr);
+    return run(self, argc, argv, "aten::special_log_ndtr", "", &at::meta::structured_special_log_ndtr::meta, nullptr);
 }
 VALUE meta_237(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_t", "", &at::meta::structured_special_shifted_chebyshev_polynomial_t::meta, nullptr);
+    return run(self, argc, argv, "aten::special_modified_bessel_i0", "", &at::meta::structured_special_modified_bessel_i0::meta, nullptr);
 }
 VALUE meta_238(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_u", "", &at::meta::structured_special_shifted_chebyshev_polynomial_u::meta, nullptr);
+    return run(self, argc, argv, "aten::special_modified_bessel_i1", "", &at::meta::structured_special_modified_bessel_i1::meta, nullptr);
 }
 VALUE meta_239(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_v", "", &at::meta::structured_special_shifted_chebyshev_polynomial_v::meta, nullptr);
+    return run(self, argc, argv, "aten::special_modified_bessel_k0", "", &at::meta::structured_special_modified_bessel_k0::meta, nullptr);
 }
 VALUE meta_240(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_w", "", &at::meta::structured_special_shifted_chebyshev_polynomial_w::meta, nullptr);
+    return run(self, argc, argv, "aten::special_modified_bessel_k1", "", &at::meta::structured_special_modified_bessel_k1::meta, nullptr);
 }
 VALUE meta_241(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_spherical_bessel_j0", "", &at::meta::structured_special_spherical_bessel_j0::meta, nullptr);
+    return run(self, argc, argv, "aten::special_ndtri", "", &at::meta::structured_special_ndtri::meta, nullptr);
 }
 VALUE meta_242(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_xlog1py", "", &at::meta::structured_special_xlog1py::meta, nullptr);
+    return run(self, argc, argv, "aten::special_scaled_modified_bessel_k0", "", &at::meta::structured_special_scaled_modified_bessel_k0::meta, nullptr);
 }
 VALUE meta_243(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::special_zeta", "", &at::meta::structured_special_zeta::meta, nullptr);
+    return run(self, argc, argv, "aten::special_scaled_modified_bessel_k1", "", &at::meta::structured_special_scaled_modified_bessel_k1::meta, nullptr);
 }
 VALUE meta_244(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sqrt", "", &at::meta::structured_sqrt::meta, nullptr);
+    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_t", "", &at::meta::structured_special_shifted_chebyshev_polynomial_t::meta, nullptr);
 }
 VALUE meta_245(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sub", "Tensor", &at::meta::structured_sub_Tensor::meta, nullptr);
+    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_u", "", &at::meta::structured_special_shifted_chebyshev_polynomial_u::meta, nullptr);
 }
 VALUE meta_246(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::sum", "dim_IntList", &at::meta::structured_sum_dim_IntList::meta, nullptr);
+    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_v", "", &at::meta::structured_special_shifted_chebyshev_polynomial_v::meta, nullptr);
 }
 VALUE meta_247(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::tan", "", &at::meta::structured_tan::meta, nullptr);
+    return run(self, argc, argv, "aten::special_shifted_chebyshev_polynomial_w", "", &at::meta::structured_special_shifted_chebyshev_polynomial_w::meta, nullptr);
 }
 VALUE meta_248(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::tanh", "", &at::meta::structured_tanh::meta, nullptr);
+    return run(self, argc, argv, "aten::special_spherical_bessel_j0", "", &at::meta::structured_special_spherical_bessel_j0::meta, nullptr);
 }
 VALUE meta_249(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::tanh_backward", "", &at::meta::structured_tanh_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::special_xlog1py", "", &at::meta::structured_special_xlog1py::meta, nullptr);
 }
 VALUE meta_250(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::threshold", "", &at::meta::structured_threshold::meta, nullptr);
+    return run(self, argc, argv, "aten::special_zeta", "", &at::meta::structured_special_zeta::meta, nullptr);
 }
 VALUE meta_251(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::threshold_backward", "", &at::meta::structured_threshold_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::sqrt", "", &at::meta::structured_sqrt::meta, nullptr);
 }
 VALUE meta_252(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::topk", "", &at::meta::structured_topk::meta, nullptr);
+    return run(self, argc, argv, "aten::sub", "Tensor", &at::meta::structured_sub_Tensor::meta, nullptr);
 }
 VALUE meta_253(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::triangular_solve", "", &at::meta::structured_triangular_solve::meta, nullptr);
+    return run(self, argc, argv, "aten::sum", "dim_IntList", &at::meta::structured_sum_dim_IntList::meta, nullptr);
 }
 VALUE meta_254(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::tril", "", &at::meta::structured_tril::meta, nullptr);
+    return run(self, argc, argv, "aten::tan", "", &at::meta::structured_tan::meta, nullptr);
 }
 VALUE meta_255(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::triu", "", &at::meta::structured_triu::meta, nullptr);
+    return run(self, argc, argv, "aten::tanh", "", &at::meta::structured_tanh::meta, nullptr);
 }
 VALUE meta_256(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::trunc", "", &at::meta::structured_trunc::meta, nullptr);
+    return run(self, argc, argv, "aten::tanh_backward", "", &at::meta::structured_tanh_backward::meta, nullptr);
 }
 VALUE meta_257(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_bicubic2d", "", &at::meta::structured_upsample_bicubic2d::meta, nullptr);
+    return run(self, argc, argv, "aten::threshold", "", &at::meta::structured_threshold::meta, nullptr);
 }
 VALUE meta_258(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_bicubic2d_backward", "", &at::meta::structured_upsample_bicubic2d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::threshold_backward", "", &at::meta::structured_threshold_backward::meta, nullptr);
 }
 VALUE meta_259(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_bilinear2d", "", &at::meta::structured_upsample_bilinear2d::meta, nullptr);
+    return run(self, argc, argv, "aten::topk", "", &at::meta::structured_topk::meta, nullptr);
 }
 VALUE meta_260(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_bilinear2d_backward", "", &at::meta::structured_upsample_bilinear2d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::triangular_solve", "", &at::meta::structured_triangular_solve::meta, nullptr);
 }
 VALUE meta_261(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_linear1d", "", &at::meta::structured_upsample_linear1d::meta, nullptr);
+    return run(self, argc, argv, "aten::tril", "", &at::meta::structured_tril::meta, nullptr);
 }
 VALUE meta_262(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_linear1d_backward", "", &at::meta::structured_upsample_linear1d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::triu", "", &at::meta::structured_triu::meta, nullptr);
 }
 VALUE meta_263(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_nearest1d", "", &at::meta::structured_upsample_nearest1d::meta, nullptr);
+    return run(self, argc, argv, "aten::trunc", "", &at::meta::structured_trunc::meta, nullptr);
 }
 VALUE meta_264(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_nearest1d_backward", "", &at::meta::structured_upsample_nearest1d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::upsample_bicubic2d", "", &at::meta::structured_upsample_bicubic2d::meta, nullptr);
 }
 VALUE meta_265(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_nearest2d", "", &at::meta::structured_upsample_nearest2d::meta, nullptr);
+    return run(self, argc, argv, "aten::upsample_bicubic2d_backward", "", &at::meta::structured_upsample_bicubic2d_backward::meta, nullptr);
 }
 VALUE meta_266(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_nearest2d_backward", "", &at::meta::structured_upsample_nearest2d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::upsample_bilinear2d", "", &at::meta::structured_upsample_bilinear2d::meta, nullptr);
 }
 VALUE meta_267(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_nearest3d", "", &at::meta::structured_upsample_nearest3d::meta, nullptr);
+    return run(self, argc, argv, "aten::upsample_bilinear2d_backward", "", &at::meta::structured_upsample_bilinear2d_backward::meta, nullptr);
 }
 VALUE meta_268(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_nearest3d_backward", "", &at::meta::structured_upsample_nearest3d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::upsample_linear1d", "", &at::meta::structured_upsample_linear1d::meta, nullptr);
 }
 VALUE meta_269(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_trilinear3d", "", &at::meta::structured_upsample_trilinear3d::meta, nullptr);
+    return run(self, argc, argv, "aten::upsample_linear1d_backward", "", &at::meta::structured_upsample_linear1d_backward::meta, nullptr);
 }
 VALUE meta_270(int argc, VALUE* argv, VALUE self) {
-    return run(self, argc, argv, "aten::upsample_trilinear3d_backward", "", &at::meta::structured_upsample_trilinear3d_backward::meta, nullptr);
+    return run(self, argc, argv, "aten::upsample_nearest1d", "", &at::meta::structured_upsample_nearest1d::meta, nullptr);
 }
 VALUE meta_271(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::upsample_nearest1d_backward", "", &at::meta::structured_upsample_nearest1d_backward::meta, nullptr);
+}
+VALUE meta_272(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::upsample_nearest2d", "", &at::meta::structured_upsample_nearest2d::meta, nullptr);
+}
+VALUE meta_273(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::upsample_nearest2d_backward", "", &at::meta::structured_upsample_nearest2d_backward::meta, nullptr);
+}
+VALUE meta_274(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::upsample_nearest3d", "", &at::meta::structured_upsample_nearest3d::meta, nullptr);
+}
+VALUE meta_275(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::upsample_nearest3d_backward", "", &at::meta::structured_upsample_nearest3d_backward::meta, nullptr);
+}
+VALUE meta_276(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::upsample_trilinear3d", "", &at::meta::structured_upsample_trilinear3d::meta, nullptr);
+}
+VALUE meta_277(int argc, VALUE* argv, VALUE self) {
+    return run(self, argc, argv, "aten::upsample_trilinear3d_backward", "", &at::meta::structured_upsample_trilinear3d_backward::meta, nullptr);
+}
+VALUE meta_278(int argc, VALUE* argv, VALUE self) {
     return run(self, argc, argv, "aten::xlogy", "Tensor", &at::meta::structured_xlogy_Tensor::meta, nullptr);
 }
 
@@ -1145,268 +1173,275 @@ const Entry entries[] = {
     {"StructuredLinalgSvd", meta_7},
     {"StructuredLogSoftmax", meta_8},
     {"StructuredLogSoftmaxBackwardData", meta_9},
-    {"StructuredSoftmax", meta_10},
-    {"StructuredSoftmaxBackwardData", meta_11},
-    {"StructuredUpsampleBicubic2dAa", meta_12},
-    {"StructuredUpsampleBicubic2dAaBackward", meta_13},
-    {"StructuredUpsampleBilinear2dAa", meta_14},
-    {"StructuredUpsampleBilinear2dAaBackward", meta_15},
-    {"StructuredUpsampleNearestExact1d", meta_16},
-    {"StructuredUpsampleNearestExact1dBackward", meta_17},
-    {"StructuredUpsampleNearestExact2d", meta_18},
-    {"StructuredUpsampleNearestExact2dBackward", meta_19},
-    {"StructuredUpsampleNearestExact3d", meta_20},
-    {"StructuredUpsampleNearestExact3dBackward", meta_21},
-    {"StructuredAcos", meta_22},
-    {"StructuredAcosh", meta_23},
-    {"StructuredAdaptiveMaxPool2d", meta_24},
-    {"StructuredAdaptiveMaxPool2dBackward", meta_25},
-    {"StructuredAdaptiveMaxPool3d", meta_26},
-    {"StructuredAdaptiveMaxPool3dBackward", meta_27},
-    {"StructuredAddTensor", meta_28},
-    {"StructuredAddcdiv", meta_29},
-    {"StructuredAddcmul", meta_30},
-    {"StructuredAddmm", meta_31},
-    {"StructuredAddmv", meta_32},
-    {"StructuredAll", meta_33},
-    {"StructuredAllDim", meta_34},
-    {"StructuredAllDims", meta_35},
-    {"StructuredAmax", meta_36},
-    {"StructuredAmin", meta_37},
-    {"StructuredAminmax", meta_38},
-    {"StructuredAny", meta_39},
-    {"StructuredAnyDim", meta_40},
-    {"StructuredAnyDims", meta_41},
-    {"StructuredArgmax", meta_42},
-    {"StructuredArgmin", meta_43},
-    {"StructuredAsin", meta_44},
-    {"StructuredAsinh", meta_45},
-    {"StructuredAtan", meta_46},
-    {"StructuredAtan2", meta_47},
-    {"StructuredAtanh", meta_48},
-    {"StructuredAvgPool2d", meta_49},
-    {"StructuredAvgPool2dBackward", meta_50},
-    {"StructuredAvgPool3d", meta_51},
-    {"StructuredAvgPool3dBackward", meta_52},
-    {"StructuredBaddbmm", meta_53},
-    {"StructuredBitwiseAndTensor", meta_54},
-    {"StructuredBitwiseLeftShiftTensor", meta_55},
-    {"StructuredBitwiseNot", meta_56},
-    {"StructuredBitwiseOrTensor", meta_57},
-    {"StructuredBitwiseRightShiftTensor", meta_58},
-    {"StructuredBitwiseXorTensor", meta_59},
-    {"StructuredBmm", meta_60},
-    {"StructuredCat", meta_61},
-    {"StructuredCeil", meta_62},
-    {"StructuredClamp", meta_63},
-    {"StructuredClampTensor", meta_64},
-    {"StructuredClampMax", meta_65},
-    {"StructuredClampMaxTensor", meta_66},
-    {"StructuredClampMin", meta_67},
-    {"StructuredClampMinTensor", meta_68},
-    {"StructuredCopysignTensor", meta_69},
-    {"StructuredCos", meta_70},
-    {"StructuredCosh", meta_71},
-    {"StructuredCumprod", meta_72},
-    {"StructuredCumsum", meta_73},
-    {"StructuredDigamma", meta_74},
-    {"StructuredDivTensor", meta_75},
-    {"StructuredDivTensorMode", meta_76},
-    {"StructuredElu", meta_77},
-    {"StructuredEluBackward", meta_78},
-    {"StructuredEqScalar", meta_79},
-    {"StructuredEqTensor", meta_80},
-    {"StructuredErf", meta_81},
-    {"StructuredErfc", meta_82},
-    {"StructuredErfinv", meta_83},
-    {"StructuredExp", meta_84},
-    {"StructuredExp2", meta_85},
-    {"StructuredExpm1", meta_86},
-    {"StructuredFloor", meta_87},
-    {"StructuredFmax", meta_88},
-    {"StructuredFmin", meta_89},
-    {"StructuredFmodTensor", meta_90},
-    {"StructuredFrac", meta_91},
-    {"StructuredFractionalMaxPool2d", meta_92},
-    {"StructuredFractionalMaxPool2dBackward", meta_93},
-    {"StructuredFractionalMaxPool3d", meta_94},
-    {"StructuredGather", meta_95},
-    {"StructuredGcd", meta_96},
-    {"StructuredGeScalar", meta_97},
-    {"StructuredGeTensor", meta_98},
-    {"StructuredGelu", meta_99},
-    {"StructuredGeluBackward", meta_100},
-    {"StructuredGlu", meta_101},
-    {"StructuredGtScalar", meta_102},
-    {"StructuredGtTensor", meta_103},
-    {"StructuredHardshrink", meta_104},
-    {"StructuredHardshrinkBackward", meta_105},
-    {"StructuredHardsigmoid", meta_106},
-    {"StructuredHardsigmoidBackward", meta_107},
-    {"StructuredHeaviside", meta_108},
-    {"StructuredHypot", meta_109},
-    {"StructuredI0", meta_110},
-    {"StructuredIgamma", meta_111},
-    {"StructuredIgammac", meta_112},
-    {"StructuredIndexTensor", meta_113},
-    {"StructuredIndexAdd", meta_114},
-    {"StructuredIndexCopy", meta_115},
-    {"StructuredIndexReduce", meta_116},
-    {"StructuredIsinScalarTensor", meta_117},
-    {"StructuredIsinTensorScalar", meta_118},
-    {"StructuredIsinTensorTensor", meta_119},
-    {"StructuredIsneginf", meta_120},
-    {"StructuredIsposinf", meta_121},
-    {"StructuredLcm", meta_122},
-    {"StructuredLeScalar", meta_123},
-    {"StructuredLeTensor", meta_124},
-    {"StructuredLeakyRelu", meta_125},
-    {"StructuredLeakyReluBackward", meta_126},
-    {"StructuredLerpScalar", meta_127},
-    {"StructuredLerpTensor", meta_128},
-    {"StructuredLgamma", meta_129},
-    {"StructuredLinalgCholeskyEx", meta_130},
-    {"StructuredLinalgCross", meta_131},
-    {"StructuredLinalgInvEx", meta_132},
-    {"StructuredLinalgLdlFactorEx", meta_133},
-    {"StructuredLinalgLdlSolve", meta_134},
-    {"StructuredLinalgLu", meta_135},
-    {"StructuredLinalgLuFactorEx", meta_136},
-    {"StructuredLinalgLuSolve", meta_137},
-    {"StructuredLinalgQr", meta_138},
-    {"StructuredLinalgVectorNorm", meta_139},
-    {"StructuredLog", meta_140},
-    {"StructuredLog10", meta_141},
-    {"StructuredLog1p", meta_142},
-    {"StructuredLog2", meta_143},
-    {"StructuredLogaddexp", meta_144},
-    {"StructuredLogaddexp2", meta_145},
-    {"StructuredLogitBackward", meta_146},
-    {"StructuredLtScalar", meta_147},
-    {"StructuredLtTensor", meta_148},
-    {"StructuredLuUnpack", meta_149},
-    {"StructuredMaxDim", meta_150},
-    {"StructuredMaxPool2dWithIndices", meta_151},
-    {"StructuredMaxPool2dWithIndicesBackward", meta_152},
-    {"StructuredMaximum", meta_153},
-    {"StructuredMeanDim", meta_154},
-    {"StructuredMinDim", meta_155},
-    {"StructuredMinimum", meta_156},
-    {"StructuredMish", meta_157},
-    {"StructuredMm", meta_158},
-    {"StructuredMseLoss", meta_159},
-    {"StructuredMulTensor", meta_160},
-    {"StructuredNeScalar", meta_161},
-    {"StructuredNeTensor", meta_162},
-    {"StructuredNeg", meta_163},
-    {"StructuredNextafter", meta_164},
-    {"StructuredNllLossBackward", meta_165},
-    {"StructuredNllLossForward", meta_166},
-    {"StructuredNormScalarOptDim", meta_167},
-    {"StructuredNormScalarOptDimDtype", meta_168},
-    {"StructuredPolygamma", meta_169},
-    {"StructuredPowScalar", meta_170},
-    {"StructuredPowTensorScalar", meta_171},
-    {"StructuredPowTensorTensor", meta_172},
-    {"StructuredProdDimInt", meta_173},
-    {"StructuredReciprocal", meta_174},
-    {"StructuredReflectionPad1d", meta_175},
-    {"StructuredReflectionPad1dBackward", meta_176},
-    {"StructuredReflectionPad3d", meta_177},
-    {"StructuredReflectionPad3dBackward", meta_178},
-    {"StructuredRemainderTensor", meta_179},
-    {"StructuredRenorm", meta_180},
-    {"StructuredReplicationPad1d", meta_181},
-    {"StructuredReplicationPad1dBackward", meta_182},
-    {"StructuredReplicationPad2d", meta_183},
-    {"StructuredReplicationPad3d", meta_184},
-    {"StructuredRound", meta_185},
-    {"StructuredRoundDecimals", meta_186},
-    {"StructuredRsqrt", meta_187},
-    {"StructuredScatterAdd", meta_188},
-    {"StructuredScatterReduce", meta_189},
-    {"StructuredScatterReduceTwo", meta_190},
-    {"StructuredScatterSrc", meta_191},
-    {"StructuredScatterValue", meta_192},
-    {"StructuredScatterValueReduce", meta_193},
-    {"StructuredSgn", meta_194},
-    {"StructuredSigmoid", meta_195},
-    {"StructuredSigmoidBackward", meta_196},
-    {"StructuredSign", meta_197},
-    {"StructuredSignbit", meta_198},
-    {"StructuredSilu", meta_199},
-    {"StructuredSiluBackward", meta_200},
-    {"StructuredSin", meta_201},
-    {"StructuredSinc", meta_202},
-    {"StructuredSinh", meta_203},
-    {"StructuredSlowConvTranspose2d", meta_204},
-    {"StructuredSmoothL1Loss", meta_205},
-    {"StructuredSoftplus", meta_206},
-    {"StructuredSoftplusBackward", meta_207},
-    {"StructuredSoftshrink", meta_208},
-    {"StructuredSoftshrinkBackward", meta_209},
-    {"StructuredSortStable", meta_210},
-    {"StructuredSpecialAiryAi", meta_211},
-    {"StructuredSpecialBesselJ0", meta_212},
-    {"StructuredSpecialBesselJ1", meta_213},
-    {"StructuredSpecialBesselY0", meta_214},
-    {"StructuredSpecialBesselY1", meta_215},
-    {"StructuredSpecialChebyshevPolynomialT", meta_216},
-    {"StructuredSpecialChebyshevPolynomialU", meta_217},
-    {"StructuredSpecialChebyshevPolynomialV", meta_218},
-    {"StructuredSpecialChebyshevPolynomialW", meta_219},
-    {"StructuredSpecialEntr", meta_220},
-    {"StructuredSpecialErfcx", meta_221},
-    {"StructuredSpecialHermitePolynomialH", meta_222},
-    {"StructuredSpecialHermitePolynomialHe", meta_223},
-    {"StructuredSpecialI0e", meta_224},
-    {"StructuredSpecialI1", meta_225},
-    {"StructuredSpecialI1e", meta_226},
-    {"StructuredSpecialLaguerrePolynomialL", meta_227},
-    {"StructuredSpecialLegendrePolynomialP", meta_228},
-    {"StructuredSpecialLogNdtr", meta_229},
-    {"StructuredSpecialModifiedBesselI0", meta_230},
-    {"StructuredSpecialModifiedBesselI1", meta_231},
-    {"StructuredSpecialModifiedBesselK0", meta_232},
-    {"StructuredSpecialModifiedBesselK1", meta_233},
-    {"StructuredSpecialNdtri", meta_234},
-    {"StructuredSpecialScaledModifiedBesselK0", meta_235},
-    {"StructuredSpecialScaledModifiedBesselK1", meta_236},
-    {"StructuredSpecialShiftedChebyshevPolynomialT", meta_237},
-    {"StructuredSpecialShiftedChebyshevPolynomialU", meta_238},
-    {"StructuredSpecialShiftedChebyshevPolynomialV", meta_239},
-    {"StructuredSpecialShiftedChebyshevPolynomialW", meta_240},
-    {"StructuredSpecialSphericalBesselJ0", meta_241},
-    {"StructuredSpecialXlog1py", meta_242},
-    {"StructuredSpecialZeta", meta_243},
-    {"StructuredSqrt", meta_244},
-    {"StructuredSubTensor", meta_245},
-    {"StructuredSumDimIntList", meta_246},
-    {"StructuredTan", meta_247},
-    {"StructuredTanh", meta_248},
-    {"StructuredTanhBackward", meta_249},
-    {"StructuredThreshold", meta_250},
-    {"StructuredThresholdBackward", meta_251},
-    {"StructuredTopk", meta_252},
-    {"StructuredTriangularSolve", meta_253},
-    {"StructuredTril", meta_254},
-    {"StructuredTriu", meta_255},
-    {"StructuredTrunc", meta_256},
-    {"StructuredUpsampleBicubic2d", meta_257},
-    {"StructuredUpsampleBicubic2dBackward", meta_258},
-    {"StructuredUpsampleBilinear2d", meta_259},
-    {"StructuredUpsampleBilinear2dBackward", meta_260},
-    {"StructuredUpsampleLinear1d", meta_261},
-    {"StructuredUpsampleLinear1dBackward", meta_262},
-    {"StructuredUpsampleNearest1d", meta_263},
-    {"StructuredUpsampleNearest1dBackward", meta_264},
-    {"StructuredUpsampleNearest2d", meta_265},
-    {"StructuredUpsampleNearest2dBackward", meta_266},
-    {"StructuredUpsampleNearest3d", meta_267},
-    {"StructuredUpsampleNearest3dBackward", meta_268},
-    {"StructuredUpsampleTrilinear3d", meta_269},
-    {"StructuredUpsampleTrilinear3dBackward", meta_270},
-    {"StructuredXlogyTensor", meta_271},
+    {"StructuredScaledAddmm", meta_10},
+    {"StructuredScaledGroupedMmV2", meta_11},
+    {"StructuredScaledMmV2", meta_12},
+    {"StructuredSoftmax", meta_13},
+    {"StructuredSoftmaxBackwardData", meta_14},
+    {"StructuredUpsampleBicubic2dAa", meta_15},
+    {"StructuredUpsampleBicubic2dAaBackward", meta_16},
+    {"StructuredUpsampleBilinear2dAa", meta_17},
+    {"StructuredUpsampleBilinear2dAaBackward", meta_18},
+    {"StructuredUpsampleLanczos2dAa", meta_19},
+    {"StructuredUpsampleLanczos2dAaBackward", meta_20},
+    {"StructuredUpsampleNearestExact1d", meta_21},
+    {"StructuredUpsampleNearestExact1dBackward", meta_22},
+    {"StructuredUpsampleNearestExact2d", meta_23},
+    {"StructuredUpsampleNearestExact2dBackward", meta_24},
+    {"StructuredUpsampleNearestExact3d", meta_25},
+    {"StructuredUpsampleNearestExact3dBackward", meta_26},
+    {"StructuredAcos", meta_27},
+    {"StructuredAcosh", meta_28},
+    {"StructuredAdaptiveMaxPool2d", meta_29},
+    {"StructuredAdaptiveMaxPool2dBackward", meta_30},
+    {"StructuredAdaptiveMaxPool3d", meta_31},
+    {"StructuredAdaptiveMaxPool3dBackward", meta_32},
+    {"StructuredAddTensor", meta_33},
+    {"StructuredAddcdiv", meta_34},
+    {"StructuredAddcmul", meta_35},
+    {"StructuredAddmm", meta_36},
+    {"StructuredAddmv", meta_37},
+    {"StructuredAll", meta_38},
+    {"StructuredAllDim", meta_39},
+    {"StructuredAllDims", meta_40},
+    {"StructuredAmax", meta_41},
+    {"StructuredAmin", meta_42},
+    {"StructuredAminmax", meta_43},
+    {"StructuredAny", meta_44},
+    {"StructuredAnyDim", meta_45},
+    {"StructuredAnyDims", meta_46},
+    {"StructuredArgmax", meta_47},
+    {"StructuredArgmin", meta_48},
+    {"StructuredAsin", meta_49},
+    {"StructuredAsinh", meta_50},
+    {"StructuredAtan", meta_51},
+    {"StructuredAtan2", meta_52},
+    {"StructuredAtanh", meta_53},
+    {"StructuredAvgPool2d", meta_54},
+    {"StructuredAvgPool2dBackward", meta_55},
+    {"StructuredAvgPool3d", meta_56},
+    {"StructuredAvgPool3dBackward", meta_57},
+    {"StructuredBaddbmm", meta_58},
+    {"StructuredBitwiseAndTensor", meta_59},
+    {"StructuredBitwiseLeftShiftTensor", meta_60},
+    {"StructuredBitwiseNot", meta_61},
+    {"StructuredBitwiseOrTensor", meta_62},
+    {"StructuredBitwiseRightShiftTensor", meta_63},
+    {"StructuredBitwiseXorTensor", meta_64},
+    {"StructuredBmm", meta_65},
+    {"StructuredCat", meta_66},
+    {"StructuredCeil", meta_67},
+    {"StructuredClamp", meta_68},
+    {"StructuredClampTensor", meta_69},
+    {"StructuredClampMax", meta_70},
+    {"StructuredClampMaxTensor", meta_71},
+    {"StructuredClampMin", meta_72},
+    {"StructuredClampMinTensor", meta_73},
+    {"StructuredCopysignTensor", meta_74},
+    {"StructuredCos", meta_75},
+    {"StructuredCosh", meta_76},
+    {"StructuredCumprod", meta_77},
+    {"StructuredCumsum", meta_78},
+    {"StructuredDigamma", meta_79},
+    {"StructuredDivTensor", meta_80},
+    {"StructuredDivTensorMode", meta_81},
+    {"StructuredElu", meta_82},
+    {"StructuredEluBackward", meta_83},
+    {"StructuredEqScalar", meta_84},
+    {"StructuredEqTensor", meta_85},
+    {"StructuredErf", meta_86},
+    {"StructuredErfc", meta_87},
+    {"StructuredErfinv", meta_88},
+    {"StructuredExp", meta_89},
+    {"StructuredExp2", meta_90},
+    {"StructuredExpm1", meta_91},
+    {"StructuredFloor", meta_92},
+    {"StructuredFmax", meta_93},
+    {"StructuredFmin", meta_94},
+    {"StructuredFmodTensor", meta_95},
+    {"StructuredFrac", meta_96},
+    {"StructuredFractionalMaxPool2d", meta_97},
+    {"StructuredFractionalMaxPool2dBackward", meta_98},
+    {"StructuredFractionalMaxPool3d", meta_99},
+    {"StructuredGather", meta_100},
+    {"StructuredGcd", meta_101},
+    {"StructuredGeScalar", meta_102},
+    {"StructuredGeTensor", meta_103},
+    {"StructuredGelu", meta_104},
+    {"StructuredGeluBackward", meta_105},
+    {"StructuredGlu", meta_106},
+    {"StructuredGtScalar", meta_107},
+    {"StructuredGtTensor", meta_108},
+    {"StructuredHardshrink", meta_109},
+    {"StructuredHardshrinkBackward", meta_110},
+    {"StructuredHardsigmoid", meta_111},
+    {"StructuredHardsigmoidBackward", meta_112},
+    {"StructuredHashTensor", meta_113},
+    {"StructuredHeaviside", meta_114},
+    {"StructuredHypot", meta_115},
+    {"StructuredI0", meta_116},
+    {"StructuredIgamma", meta_117},
+    {"StructuredIgammac", meta_118},
+    {"StructuredIndexTensor", meta_119},
+    {"StructuredIndexAdd", meta_120},
+    {"StructuredIndexCopy", meta_121},
+    {"StructuredIndexReduce", meta_122},
+    {"StructuredIsinScalarTensor", meta_123},
+    {"StructuredIsinTensorScalar", meta_124},
+    {"StructuredIsinTensorTensor", meta_125},
+    {"StructuredIsneginf", meta_126},
+    {"StructuredIsposinf", meta_127},
+    {"StructuredLcm", meta_128},
+    {"StructuredLeScalar", meta_129},
+    {"StructuredLeTensor", meta_130},
+    {"StructuredLeakyRelu", meta_131},
+    {"StructuredLeakyReluBackward", meta_132},
+    {"StructuredLerpScalar", meta_133},
+    {"StructuredLerpTensor", meta_134},
+    {"StructuredLgamma", meta_135},
+    {"StructuredLinalgCholeskyEx", meta_136},
+    {"StructuredLinalgCross", meta_137},
+    {"StructuredLinalgInvEx", meta_138},
+    {"StructuredLinalgLdlFactorEx", meta_139},
+    {"StructuredLinalgLdlSolve", meta_140},
+    {"StructuredLinalgLu", meta_141},
+    {"StructuredLinalgLuFactorEx", meta_142},
+    {"StructuredLinalgLuSolve", meta_143},
+    {"StructuredLinalgPolar", meta_144},
+    {"StructuredLinalgQr", meta_145},
+    {"StructuredLinalgVectorNorm", meta_146},
+    {"StructuredLog", meta_147},
+    {"StructuredLog10", meta_148},
+    {"StructuredLog1p", meta_149},
+    {"StructuredLog2", meta_150},
+    {"StructuredLogaddexp", meta_151},
+    {"StructuredLogaddexp2", meta_152},
+    {"StructuredLogitBackward", meta_153},
+    {"StructuredLtScalar", meta_154},
+    {"StructuredLtTensor", meta_155},
+    {"StructuredLuUnpack", meta_156},
+    {"StructuredMaxDim", meta_157},
+    {"StructuredMaxPool2dWithIndices", meta_158},
+    {"StructuredMaxPool2dWithIndicesBackward", meta_159},
+    {"StructuredMaximum", meta_160},
+    {"StructuredMeanDim", meta_161},
+    {"StructuredMinDim", meta_162},
+    {"StructuredMinimum", meta_163},
+    {"StructuredMish", meta_164},
+    {"StructuredMm", meta_165},
+    {"StructuredMseLoss", meta_166},
+    {"StructuredMulTensor", meta_167},
+    {"StructuredNeScalar", meta_168},
+    {"StructuredNeTensor", meta_169},
+    {"StructuredNeg", meta_170},
+    {"StructuredNextafter", meta_171},
+    {"StructuredNllLossBackward", meta_172},
+    {"StructuredNllLossForward", meta_173},
+    {"StructuredNormScalarOptDim", meta_174},
+    {"StructuredNormScalarOptDimDtype", meta_175},
+    {"StructuredPolygamma", meta_176},
+    {"StructuredPowScalar", meta_177},
+    {"StructuredPowTensorScalar", meta_178},
+    {"StructuredPowTensorTensor", meta_179},
+    {"StructuredProdDimInt", meta_180},
+    {"StructuredReciprocal", meta_181},
+    {"StructuredReflectionPad1d", meta_182},
+    {"StructuredReflectionPad1dBackward", meta_183},
+    {"StructuredReflectionPad3d", meta_184},
+    {"StructuredReflectionPad3dBackward", meta_185},
+    {"StructuredRemainderTensor", meta_186},
+    {"StructuredRenorm", meta_187},
+    {"StructuredReplicationPad1d", meta_188},
+    {"StructuredReplicationPad1dBackward", meta_189},
+    {"StructuredReplicationPad2d", meta_190},
+    {"StructuredReplicationPad3d", meta_191},
+    {"StructuredRound", meta_192},
+    {"StructuredRoundDecimals", meta_193},
+    {"StructuredRsqrt", meta_194},
+    {"StructuredScatterAdd", meta_195},
+    {"StructuredScatterReduce", meta_196},
+    {"StructuredScatterReduceTwo", meta_197},
+    {"StructuredScatterSrc", meta_198},
+    {"StructuredScatterValue", meta_199},
+    {"StructuredScatterValueReduce", meta_200},
+    {"StructuredSgn", meta_201},
+    {"StructuredSigmoid", meta_202},
+    {"StructuredSigmoidBackward", meta_203},
+    {"StructuredSign", meta_204},
+    {"StructuredSignbit", meta_205},
+    {"StructuredSilu", meta_206},
+    {"StructuredSiluBackward", meta_207},
+    {"StructuredSin", meta_208},
+    {"StructuredSinc", meta_209},
+    {"StructuredSinh", meta_210},
+    {"StructuredSlowConvTranspose2d", meta_211},
+    {"StructuredSmoothL1Loss", meta_212},
+    {"StructuredSoftplus", meta_213},
+    {"StructuredSoftplusBackward", meta_214},
+    {"StructuredSoftshrink", meta_215},
+    {"StructuredSoftshrinkBackward", meta_216},
+    {"StructuredSortStable", meta_217},
+    {"StructuredSpecialAiryAi", meta_218},
+    {"StructuredSpecialBesselJ0", meta_219},
+    {"StructuredSpecialBesselJ1", meta_220},
+    {"StructuredSpecialBesselY0", meta_221},
+    {"StructuredSpecialBesselY1", meta_222},
+    {"StructuredSpecialChebyshevPolynomialT", meta_223},
+    {"StructuredSpecialChebyshevPolynomialU", meta_224},
+    {"StructuredSpecialChebyshevPolynomialV", meta_225},
+    {"StructuredSpecialChebyshevPolynomialW", meta_226},
+    {"StructuredSpecialEntr", meta_227},
+    {"StructuredSpecialErfcx", meta_228},
+    {"StructuredSpecialHermitePolynomialH", meta_229},
+    {"StructuredSpecialHermitePolynomialHe", meta_230},
+    {"StructuredSpecialI0e", meta_231},
+    {"StructuredSpecialI1", meta_232},
+    {"StructuredSpecialI1e", meta_233},
+    {"StructuredSpecialLaguerrePolynomialL", meta_234},
+    {"StructuredSpecialLegendrePolynomialP", meta_235},
+    {"StructuredSpecialLogNdtr", meta_236},
+    {"StructuredSpecialModifiedBesselI0", meta_237},
+    {"StructuredSpecialModifiedBesselI1", meta_238},
+    {"StructuredSpecialModifiedBesselK0", meta_239},
+    {"StructuredSpecialModifiedBesselK1", meta_240},
+    {"StructuredSpecialNdtri", meta_241},
+    {"StructuredSpecialScaledModifiedBesselK0", meta_242},
+    {"StructuredSpecialScaledModifiedBesselK1", meta_243},
+    {"StructuredSpecialShiftedChebyshevPolynomialT", meta_244},
+    {"StructuredSpecialShiftedChebyshevPolynomialU", meta_245},
+    {"StructuredSpecialShiftedChebyshevPolynomialV", meta_246},
+    {"StructuredSpecialShiftedChebyshevPolynomialW", meta_247},
+    {"StructuredSpecialSphericalBesselJ0", meta_248},
+    {"StructuredSpecialXlog1py", meta_249},
+    {"StructuredSpecialZeta", meta_250},
+    {"StructuredSqrt", meta_251},
+    {"StructuredSubTensor", meta_252},
+    {"StructuredSumDimIntList", meta_253},
+    {"StructuredTan", meta_254},
+    {"StructuredTanh", meta_255},
+    {"StructuredTanhBackward", meta_256},
+    {"StructuredThreshold", meta_257},
+    {"StructuredThresholdBackward", meta_258},
+    {"StructuredTopk", meta_259},
+    {"StructuredTriangularSolve", meta_260},
+    {"StructuredTril", meta_261},
+    {"StructuredTriu", meta_262},
+    {"StructuredTrunc", meta_263},
+    {"StructuredUpsampleBicubic2d", meta_264},
+    {"StructuredUpsampleBicubic2dBackward", meta_265},
+    {"StructuredUpsampleBilinear2d", meta_266},
+    {"StructuredUpsampleBilinear2dBackward", meta_267},
+    {"StructuredUpsampleLinear1d", meta_268},
+    {"StructuredUpsampleLinear1dBackward", meta_269},
+    {"StructuredUpsampleNearest1d", meta_270},
+    {"StructuredUpsampleNearest1dBackward", meta_271},
+    {"StructuredUpsampleNearest2d", meta_272},
+    {"StructuredUpsampleNearest2dBackward", meta_273},
+    {"StructuredUpsampleNearest3d", meta_274},
+    {"StructuredUpsampleNearest3dBackward", meta_275},
+    {"StructuredUpsampleTrilinear3d", meta_276},
+    {"StructuredUpsampleTrilinear3dBackward", meta_277},
+    {"StructuredXlogyTensor", meta_278},
 };
 
 }  // namespace meta

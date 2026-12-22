@@ -163,6 +163,17 @@ def summarize(case, states):
     return "crash", states[0][1] if states else "no variant"
 
 
+def merge(rows):
+    """Keep the evidence of IDs outside this run that are still in scope, in the order of aten-overloads.tsv."""
+    def table(name):
+        with (ROOT / "audit" / name).open(encoding="utf-8") as stream:
+            return list(csv.reader(stream, delimiter="\t"))[1:]
+
+    known = {row[0]: row for row in table("aten-verification.tsv")}
+    known.update({row[0]: row for row in rows})
+    return [known[row[0]] for row in table("aten-overloads.tsv") if row[0] in known]
+
+
 def write_audit(folder):
     data = json.loads((folder / "cases.json").read_text(encoding="utf-8"))
     expected = records(folder / "expected.jsonl")
@@ -198,6 +209,7 @@ def write_audit(folder):
                      (note or "-").replace("\t", " ").replace('"', "'")])
         counts[status] += 1
         overloads[overload if overload in ("match", "direct", "-") else "other"] += 1
+    rows = merge(rows)
     with (ROOT / "audit" / "aten-verification.tsv").open("w", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, delimiter="\t", lineterminator="\n")
         writer.writerow(["id", "cpp", "type", "schema", "ruby", "status", "overload", "variants", "note"])

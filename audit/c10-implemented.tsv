@@ -464,3 +464,11 @@ ec49ce11166b56c25c9f	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	vo
 0a065d88b80c7ee33da7	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<From, FromNullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
 e37eae3142e4df94568e	c10::weak_intrusive_ptr::weak_intrusive_ptr<T, NullType>	void (weak_intrusive_ptr<T, NullType> &&) noexcept	RbTorchAI::C10::WeakIntrusivePtr.new	native	IValue cell; owning token, move via true
 647b9dc91c9f1265d4ec	c10::weak_intrusive_ptr::~weak_intrusive_ptr<T, NullType>	void () noexcept	RbTorchAI::C10::WeakIntrusivePtr#close	native	IValue cell; owning token, move via true
+22b3dee08cae8c4527be	c10::DebugInfoGuard::DebugInfoGuard	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::DebugInfoGuard.new	adapter	test_info / test_info_2
+c8b517f58552b3c3c67c	c10::IValue::toOptional	std::optional<T> () &&	RbTorchAI::C10::IValue#to_optional	adapter	IValue::TARGETS
+7ccde09f0382c72da3bf	c10::IValue::toOptional	std::optional<T> () const &	RbTorchAI::C10::IValue#to_optional	adapter	IValue::TARGETS
+870e4722dd6e290b6349	c10::ThreadLocalDebugInfo::_peek	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._peek	native	test_info / test_info_2
+f49821094e3b169b582b	c10::ThreadLocalDebugInfo::_pop	std::shared_ptr<DebugInfoBase> (DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo._pop	native	test_info / test_info_2
+21565c62d0cab66a8bf4	c10::ThreadLocalDebugInfo::_push	void (DebugInfoKind, std::shared_ptr<DebugInfoBase>)	RbTorchAI::C10::ThreadLocalDebugInfo._push	native	test_info / test_info_2
+1272b6b84c646c1b0036	c10::ThreadLocalDebugInfo::get	DebugInfoBase *(DebugInfoKind)	RbTorchAI::C10::ThreadLocalDebugInfo.get	native	test_info / test_info_2
+a8c74abd5deaf9b7c499	c10::overflows	std::enable_if_t<torch::headeronly::is_complex<From>::value, bool> (From, bool)	RbTorchAI::C10.overflows	native	conversions.cpp

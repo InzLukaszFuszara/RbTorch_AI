@@ -3,7 +3,6 @@
 require 'minitest/autorun'
 require 'rbtorch_ai'
 require_relative 'aten_rest_cases'
-require_relative 'libtorch_changes'
 
 # Ósma i dziewiąta partia 1.4: ostatnie identyfikatory ATen (operatory, destruktory, szablony,
 # akcesory, TensorMaker, fabryki torch::, przeciążenia usunięte i wywołania zwrotne).
@@ -11,23 +10,21 @@ class AtenRestTest < Minitest::Test
   T = RbTorchAI
   CASES = AtenRestCases::CASES
   REFERENCE = ENV.fetch('ATEN_REST_REFERENCE', nil)
-  BATCHES = { 'aten-implemented-8' => { 'native' => 9 },
-              'aten-implemented-9' => { 'native' => 231, 'adapter' => 50 } }.freeze
+  BATCHES = { 'aten-implemented-8' => { 'native' => 100 },
+              'aten-implemented-9' => { 'native' => 269, 'adapter' => 51 },
+              'aten-implemented-10' => { 'native' => 172 } }.freeze
 
-  def test_manifests_close_the_stage
+  def test_manifests_close_the_stage # rubocop:disable Metrics/AbcSize
     BATCHES.each do |name, kinds|
       assert_equal kinds, rows(name).map { |row| row[4] }.tally
       assert_empty earlier_ids & ids(name)
+      assert_empty (BATCHES.keys - [name]).flat_map { |other| ids(other) } & ids(name)
     end
-    assert_equal({ 'candidate' => 8349, 'unmapped' => 319 }, rows('aten-overloads').map(&:last).tally)
+    assert_equal({ 'candidate' => 8668 }, rows('aten-overloads').map(&:last).tally)
   end
 
-  # 2.3: ID dodane lub zmienione w LibTorch 2.15.0 czekają na etap 2.4.
-  def test_open_ids_come_from_the_upgrade
-    open = rows('aten-open')
-    unmapped = rows('aten-overloads').select { |row| row.last == 'unmapped' }.map(&:first)
-    assert_equal unmapped.sort, open.map(&:first).sort
-    assert(open.all? { |row| row[3].include?('LibTorch 2.15.0') })
+  def test_no_open_ids
+    assert_empty rows('aten-open')
   end
 
   def test_registry_and_visibility
@@ -36,14 +33,9 @@ class AtenRestTest < Minitest::Test
       rows(name).each do |id, cpp, sig, ruby|
         assert_equal [cpp, sig, 'candidate'], registry.fetch(id).values_at(1, 2, 5)
         assert_includes registry.fetch(id)[4].split(' | '), ruby
-        check_visible(id, ruby)
+        assert visible?(ruby), ruby
       end
     end
-  end
-
-  # Typowane wiązania sygnatur zmienionych w LibTorch 2.15 wracają w etapie 2.4.
-  def check_visible(id, ruby)
-    assert visible?(ruby), ruby unless LibTorchChanges.changed?(id)
   end
 
   REFERENCE&.each_line(chomp: true) do |line|
