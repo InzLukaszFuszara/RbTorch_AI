@@ -51,6 +51,9 @@ mv "$drive/$ruby" "$drive/ruby"
 # Ruby szuka tablicy plików w kodzie ucrtbase.dll Microsoftu, więc odpowiednik z Wine nie wystarcza.
 find "$msvc" -ipath '*redist*ucrt*' -name 'ucrtbase.dll'
 cp "$(find "$msvc" -ipath '*redist*ucrt*x64*' -name 'ucrtbase.dll' | sort | tail -1)" "$drive/ruby/bin/"
+# Wine szuka ich najpierw obok ruby.exe; dalej znalazłby własne odpowiedniki w system32.
+compiler=$(dirname "$(find "$msvc" -ipath '*hostx64/x64/*' -name 'vcruntime140.dll' | head -1)")
+cp "$compiler"/{msvcp140,vcruntime140}*.dll "$drive/ruby/bin/"
 retry 180 curl -fsSLo "$RUNNER_TEMP/jom.zip" https://download.qt.io/official_releases/jom/jom.zip
 unzip -q "$RUNNER_TEMP/jom.zip" -d "$drive/jom"
 
@@ -81,4 +84,6 @@ WINEPATH=$(sed -E 's/(^|;)\\/\1z:\\/g' <<< "$WINEPATH")
   echo "INCLUDE=$INCLUDE"
   echo "LIB=$LIB"
   echo 'LIBTORCH=C:\torch'
+  # Wine nie ma GetNumaNodeProcessorMaskEx, której OpenMP używa do przypisania wątków do rdzeni.
+  echo 'KMP_AFFINITY=disabled'
 } >> "$GITHUB_ENV"
