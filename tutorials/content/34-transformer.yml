@@ -51,19 +51,17 @@ steps:
 
         Several attention heads are the same mechanism applied to parts of the vector: we split 32 numbers into 4 heads of 8.
     code: |
-      class Block
-        attr_reader :net
-
+      class Block < NN::Module
         def initialize(width, heads)
+          super('block')
           @width = width
           @heads = heads
-          @net = NN::Module.new('block')
-          @norm1 = @net.register_module('norm1', NN::LayerNormImpl.new([width]))
-          @norm2 = @net.register_module('norm2', NN::LayerNormImpl.new([width]))
-          @project = @net.register_module('project', NN::LinearImpl.new(width, 3 * width))
-          @merge = @net.register_module('merge', NN::LinearImpl.new(width, width))
-          @expand = @net.register_module('expand', NN::LinearImpl.new(width, 4 * width))
-          @shrink = @net.register_module('shrink', NN::LinearImpl.new(4 * width, width))
+          @norm1 = register_module('norm1', NN::LayerNormImpl.new([width]))
+          @norm2 = register_module('norm2', NN::LayerNormImpl.new([width]))
+          @project = register_module('project', NN::LinearImpl.new(width, 3 * width))
+          @merge = register_module('merge', NN::LinearImpl.new(width, width))
+          @expand = register_module('expand', NN::LinearImpl.new(width, 4 * width))
+          @shrink = register_module('shrink', NN::LinearImpl.new(4 * width, width))
         end
 
         def forward(input)
@@ -85,7 +83,7 @@ steps:
 
       block = Block.new(32, 4)
       p block.forward(Torch.randn([2, 10, 32])).sizes
-      p block.net.parameters.sum(&:numel)
+      p block.parameters.sum(&:numel)
     output: |
       [2, 10, 32]
       12704
@@ -98,16 +96,13 @@ steps:
         Attention does not know the order, so we add a position vector to the vector of each character. The last layer gives one
         number per character of the vocabulary: the larger it is, the more likely the next character.
     code: |
-      class TinyLanguageModel
-        attr_reader :net
-
+      class TinyLanguageModel < NN::Module
         def initialize(vocabulary, context, width: 32, heads: 4, depth: 2)
-          @net = NN::Module.new('language_model')
-          @tokens = @net.register_module('tokens', NN::EmbeddingImpl.new(vocabulary, width))
-          @positions = @net.register_module('positions', NN::EmbeddingImpl.new(context, width))
-          @blocks = Array.new(depth) { Block.new(width, heads) }
-          @blocks.each_with_index { |block, index| @net.register_module("block#{index}", block.net) }
-          @output = @net.register_module('output', NN::LinearImpl.new(width, vocabulary))
+          super('language_model')
+          @tokens = register_module('tokens', NN::EmbeddingImpl.new(vocabulary, width))
+          @positions = register_module('positions', NN::EmbeddingImpl.new(context, width))
+          @blocks = Array.new(depth) { |index| register_module("block#{index}", Block.new(width, heads)) }
+          @output = register_module('output', NN::LinearImpl.new(width, vocabulary))
         end
 
         def forward(ids)
@@ -136,7 +131,7 @@ steps:
 
       Torch.manual_seed(1)
       model = TinyLanguageModel.new(CHARACTERS.size, CONTEXT)
-      optimizer = Torch::Optim::AdamW.new(model.net.parameters, lr: 0.005)
+      optimizer = Torch::Optim::AdamW.new(model.parameters, lr: 0.005)
       100.times do
         optimizer.zero_grad
         logits = model.forward(inputs)

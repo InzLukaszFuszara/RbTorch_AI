@@ -1,5 +1,18 @@
 # Zmiany
 
+## 2.10.1
+
+### Naprawione
+
+- Podklasy Ruby klas `Nn::Module` i gotowych warstw (np. `Nn::LinearImpl`, `Nn::Sequential`) nie zgłaszają już
+  `unordered_map::at` w `new`. `initialize` wywołuje się jak w zwykłej klasie, a moduł C++ tworzy `super`.
+- `Sequential` wywołuje `forward` podklasy `Nn::Module`, a `children`, `modules` i `[]` zwracają ten sam obiekt Ruby.
+
+### Znane ograniczenia
+
+- `clone` i `Parallel.replicate` podklas Ruby zgłaszają RuntimeError.
+- `Sequential` odrzuca podklasę gotowej warstwy, która nadpisuje `forward`, bo LibTorch wywołałby wersję C++.
+
 ## 2.10.0
 
 Ostatni etap [zgodności z Numo i Polars](ROADMAP.md#plan-zgodności-z-numo-i-polars-27210).

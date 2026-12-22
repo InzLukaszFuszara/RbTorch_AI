@@ -50,6 +50,7 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.8 | Numo::NArray: wspólna pamięć i dane treningowe | 2.8.0 — współdzielenie w obie strony, `NumoDataset`, 0 błędów pamięci w Valgrind |
 | 2.9 | Polars: Series i DataFrame przez Arrow | 2.9.0 — 12 typów w obie strony, braki danych, `Polars::Array`, 0 błędów pamięci w Valgrind |
 | 2.10 | Polars w treningu | 2.10.0 — `PolarsDataset`, `PolarsBatches`, kody kategorii i czas, 2 przykłady |
+| 2.10.1 | Podklasy Ruby modułów `nn` | 2.10.1 — podklasy `Nn::Module` i gotowych warstw; bez `clone` i `replicate` |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5489,3 +5490,13 @@ po 1024) maksimum w każdych kolejnych 10 mln wierszy pozostaje poniżej 1 GB i 
 - Bezpośrednia wymiana danych na GPU: Numo i polars-df trzymają dane w pamięci CPU. Tensor trafia na GPU przez `device:` lub `to`.
 - Funkcje Numo i Polars wykonywane przez LibTorch oraz tensory jako wyrażenia Polars.
 - red-arrow i inne gemy z Arrow. Warstwa z 2.9 może je obsłużyć później, jeśli udostępnią ten sam strumień.
+
+## Poprawka 2.10.1 — podklasy Ruby modułów
+
+- [x] `Nn::Module` i gotowe warstwy mają `initialize`, więc klasa Ruby może po nich dziedziczyć i wywołać `super`.
+- [x] `Sequential` i `AnyModule` wywołują metodę Ruby `forward` podklasy `Nn::Module` z jednym tensorem.
+- [x] Moduły nadrzędne zwracają ten sam obiekt Ruby. Obiekt żyje, dopóki osiągalny jest uchwyt modułu nadrzędnego,
+  a nieużywane modele GC usuwa.
+- [ ] `clone` i `Parallel.replicate` podklas Ruby: na razie RuntimeError ze wskazówką, by przenieść stan przez `save` i `load`.
+- [ ] Nadpisane w Ruby `forward` gotowej warstwy wewnątrz `Sequential`: na razie RuntimeError.
+- [ ] Nadpisane w Ruby `train` i `eval`: moduł nadrzędny ich nie wywołuje.

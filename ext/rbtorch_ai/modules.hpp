@@ -29,6 +29,21 @@ VALUE output(const std::vector<Ptr>& list);
 VALUE output(const nn::ASMoutput& result);
 nn::AnyModule any_module(VALUE obj);
 
+// Module of a Ruby class inheriting directly from Nn::Module; forward calls the Ruby method.
+struct RubyModule : nn::Module {
+    using nn::Module::Module;
+    Tensor forward(Tensor input);
+};
+// Ruby subclasses of native modules (ruby_modules.cpp).
+bool native_class(VALUE klass);
+void remember_object(VALUE obj, const Ptr& ptr);
+void forget_object(const Ptr* handle);
+VALUE ruby_object(const nn::Module& module);
+void mark_module(void* data);
+void require_native_forward(const nn::Module& module);
+void require_cloneable(const nn::Module& module);
+void init_ruby_modules();
+
 // Options objects (nn_options.cpp): copy of a C++ options value in its Ruby class.
 VALUE box_options(const void* value, const std::type_info& type);
 template<class O> const O& unbox(VALUE value) {
@@ -68,6 +83,7 @@ struct Call : Args {
     template<class T> std::shared_ptr<T> layer(int index, const char* name) {
         auto ptr = std::dynamic_pointer_cast<T>(get(take(index, name)));
         if (!ptr) throw Mismatch{};
+        require_native_forward(*ptr);
         return ptr;
     }
 };
@@ -99,6 +115,7 @@ namespace rbtorch::functional {
 template<class H> H holder(VALUE v) {
     auto ptr = std::dynamic_pointer_cast<typename H::ContainedType>(layers::get(v));
     if (!ptr) throw Mismatch{};
+    layers::require_native_forward(*ptr);
     return H(ptr);
 }
 template<> struct Read<torch::nn::TransformerEncoderLayer> {

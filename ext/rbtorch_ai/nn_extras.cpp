@@ -426,6 +426,7 @@ std::vector<c10::Device> devices(VALUE list) {
 // Replicas share gradient edges with the original parameters (ReduceAdd), as in data_parallel.
 VALUE replicate(VALUE, VALUE module, VALUE list) {
     return checked([&] {
+        require_cloneable(*get(module));
         auto replicas = torch::nn::parallel::replicate_module(get(module), devices(list));
         return output(std::vector<Ptr>(replicas.begin(), replicas.end()));
     });

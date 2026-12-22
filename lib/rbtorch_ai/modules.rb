@@ -9,6 +9,10 @@ module RbTorchAI
       # :singleton-method: new
       #
       #   new(name)
+      #
+      # Podklasa Ruby definiuje forward, a w initialize najpierw wywołuje super(name). Bez nazwy moduł
+      # nosi nazwę klasy. Podklasa gotowej warstwy przekazuje do super argumenty tej warstwy.
+      # Sequential przyjmuje podklasę Module, której forward zamienia jeden tensor na jeden tensor.
 
       ##
       # :method: parameters
@@ -139,6 +143,8 @@ module RbTorchAI
       # :method: clone
       #
       #   clone(*args)
+      #
+      # Podklasy Ruby zgłaszają RuntimeError: utwórz nowy obiekt i przenieś stan przez save i load.
 
       # Odwiedza moduł i jego potomków w kolejności rejestracji.
       def apply(&block)
