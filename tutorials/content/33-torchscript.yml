@@ -1,0 +1,148 @@
+id: torchscript
+level: expert
+title: { pl: "TorchScript: model bez kodu Ruby", en: "TorchScript: a model without Ruby code" }
+summary:
+  pl: "Skompiluj funkcję i model do przenośnego formatu, zapisz je i zajrzyj do grafu."
+  en: "Compile a function and a model to a portable format, save them and look inside the graph."
+steps:
+  - title: { pl: Skompiluj funkcję, en: Compile a function }
+    text:
+      pl: |
+        TorchScript to język podobny do Pythona, który wykonuje sam LibTorch. `Jit.compile` przyjmuje kod źródłowy, a
+        `get_function` zwraca gotową funkcję. Pętle i warunki działają bez udziału Ruby.
+
+        Twórcy PyTorch uznali TorchScript za przestarzały i w Pythonie zalecają `torch.export`. Nadal jednak działa i przydaje
+        się do istniejących modeli.
+      en: |
+        TorchScript is a Python-like language executed by LibTorch itself. `Jit.compile` takes source code, and `get_function`
+        returns a ready function. Loops and conditions run without involving Ruby.
+
+        The PyTorch authors have deprecated TorchScript and recommend `torch.export` in Python. It still works, however, and is
+        useful for existing models.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      unit = Torch::Jit.compile(<<~PYTHON)
+        def power(x: Tensor, times: int) -> Tensor:
+            result = torch.ones_like(x)
+            for _ in range(times):
+                result = result * x
+            return result
+      PYTHON
+      power = unit.get_function('power')
+      puts power.call([Torch.tensor([1.0, 2.0, 3.0]), 3])
+    output: |2
+        1
+        8
+       27
+      [ CPUFloatType{3} ]
+  - title: { pl: Błąd kompilacji, en: A compilation error }
+    text:
+      pl: |
+        Błędy wychodzą już przy kompilacji, a nie dopiero przy wywołaniu. Komunikat wskazuje nazwę i wiersz.
+      en: |
+        Errors appear at compilation, not only when you call the function. The message points to the name and the line.
+    code: |
+      begin
+        Torch::Jit.compile("def broken(x: Tensor) -> Tensor:\n    return y\n")
+      rescue StandardError => e
+        puts e.message.lines.map(&:strip).find { |line| !line.empty? }
+      end
+    output: |
+      undefined value y:
+  - title: { pl: Zbuduj moduł, en: Build a module }
+    text:
+      pl: |
+        Moduł łączy parametry z metodami. Tu przenosimy wagi warstwy z Ruby do modułu TorchScript i dopisujemy `forward`. Oba modele
+        dają ten sam wynik.
+      en: |
+        A module combines parameters with methods. Here we move the weights of a layer from Ruby to a TorchScript module and add
+        `forward`. Both models give the same result.
+    code: |
+      Torch.manual_seed(1)
+      layer = Torch::Nn::LinearImpl.new(3, 2)
+      weight, bias = layer.parameters
+
+      script = Torch::Jit::Module.new('Classifier')
+      script.register_parameter('weight', weight.detach, false)
+      script.register_parameter('bias', bias.detach, false)
+      script.define(<<~PYTHON)
+        def forward(self, x: Tensor, threshold: float = 0.5) -> Tensor:
+            scores = torch.sigmoid(torch.matmul(x, self.weight.t()) + self.bias)
+            return scores > threshold
+      PYTHON
+
+      x = Torch.randn([4, 3])
+      expected = Torch.sigmoid(layer.forward(x)) > 0.5
+      p Torch.equal(script.forward(x), expected)
+    output: |
+      true
+  - title: { pl: Zapisz i wczytaj, en: Save and load }
+    text:
+      pl: |
+        Plik zawiera wagi razem z kodem, więc do wczytania nie potrzebujesz definicji modelu. Otworzy go też Python
+        (`torch.jit.load`) i program w C++. Do pliku można dołączyć własne dane, na przykład nazwy klas.
+
+        Plik zawiera kod, dlatego wczytuj tylko modele z zaufanego źródła.
+      en: |
+        The file contains the weights together with the code, so you do not need the model definition to load it. Python
+        (`torch.jit.load`) and C++ programs can open it too. You can attach your own data, for example class names.
+
+        The file contains code, so load only models from a source you trust.
+    code: |
+      script.save('classifier.pt', extra_files: { 'classes.txt' => 'cat,dog' })
+
+      files = { 'classes.txt' => '' }
+      loaded = Torch::Jit.load('classifier.pt', extra_files: files)
+      p Torch.equal(loaded.forward(x), expected)
+      p files['classes.txt'].split(',')
+      p loaded.forward(x, threshold: 1.0).any.item
+    output: |
+      true
+      ["cat", "dog"]
+      false
+  - title: { pl: Zajrzyj do grafu, en: Look inside the graph }
+    text:
+      pl: |
+        Kompilator zamienia kod na graf operacji. Lista węzłów pokazuje, co naprawdę wykona LibTorch. `Jit.freeze` wbudowuje wagi
+        w graf jako stałe, co przyspiesza wczytywany model. Zamrażać można tylko model w trybie `eval`.
+      en: |
+        The compiler turns code into a graph of operations. The list of nodes shows what LibTorch will really execute.
+        `Jit.freeze` builds the weights into the graph as constants, which speeds up a loaded model. Only a model in `eval` mode
+        can be frozen.
+    code: |
+      operations = ->(model) { model.get_method('forward').graph.to_s.scan(/aten::\w+/).uniq }
+      puts operations.call(loaded)
+
+      loaded.eval
+      frozen = Torch::Jit.freeze(loaded)
+      p loaded.named_parameters.size
+      p frozen.named_parameters.size
+      p Torch.equal(frozen.forward(x), expected)
+    output: |
+      aten::t
+      aten::matmul
+      aten::add
+      aten::sigmoid
+      aten::gt
+      2
+      0
+      true
+exercise:
+  text:
+    pl: |
+      Skompiluj funkcję `count_positive(x: Tensor) -> int`, która zwraca liczbę dodatnich elementów. Wywołaj ją dla
+      `[-1, 2, 3]`. W TorchScript liczbę z tensora wyciąga `int(...)`.
+    en: |
+      Compile a function `count_positive(x: Tensor) -> int` that returns the number of positive elements. Call it for
+      `[-1, 2, 3]`. In TorchScript `int(...)` extracts a number from a tensor.
+  code: |
+    counter = Torch::Jit.compile(<<~PYTHON)
+      def count_positive(x: Tensor) -> int:
+          return int((x > 0).sum())
+    PYTHON
+    p counter.get_function('count_positive').call([Torch.tensor([-1.0, 2.0, 3.0])])
+  output: |
+    2

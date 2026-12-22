@@ -1,0 +1,99 @@
+id: first-gradient
+level: basic
+title: { pl: Pierwszy gradient, en: Your first gradient }
+summary:
+  pl: Pozwól bibliotece policzyć pochodną za Ciebie.
+  en: Let the library compute a derivative for you.
+steps:
+  - title: { pl: Śledź obliczenia, en: Track the computation }
+    text:
+      pl: |
+        Gradient mówi, jak zmieni się wynik, gdy trochę zmienisz wejście. Z `requires_grad: true` tensor zapamiętuje
+        działania, w których bierze udział. Metoda `backward` przechodzi po nich wstecz i zapisuje pochodną w `grad`.
+
+        Dla y = x² pochodna to 2x, więc przy x = 3 spodziewamy się 6.
+      en: |
+        A gradient tells how the result changes when you change the input a little. With `requires_grad: true` a tensor
+        remembers the operations it takes part in. The `backward` method walks through them in reverse and stores the
+        derivative in `grad`.
+
+        For y = x² the derivative is 2x, so at x = 3 we expect 6.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      x = Torch.tensor(3.0, requires_grad: true)
+      y = x.pow(2)
+      y.backward
+      p y.item
+      p x.grad.item
+    output: |
+      9.0
+      6.0
+  - title: { pl: Gradient wielu wartości, en: The gradient of many values }
+    text:
+      pl: |
+        `backward` wywołuje się na jednej liczbie, dlatego wynik najpierw sumujemy lub uśredniamy. Gradient ma taki sam
+        kształt jak wejście: jedna pochodna na każdy element.
+      en: |
+        `backward` is called on a single number, so we first sum or average the result. The gradient has the same shape as
+        the input: one derivative for each element.
+    code: |
+      w = Torch.tensor([1.0, 2.0, 3.0], requires_grad: true)
+      (w.pow(2) * 10).sum.backward
+      puts w.grad
+    output: |2
+       20
+       40
+       60
+      [ CPUFloatType{3} ]
+  - title: { pl: Gradienty się sumują, en: Gradients accumulate }
+    text:
+      pl: |
+        Kolejne wywołanie `backward` dodaje nowy gradient do starego. W pętli uczenia trzeba go więc wyzerować przed każdym
+        krokiem.
+      en: |
+        Another call to `backward` adds the new gradient to the old one. In a training loop you therefore have to reset it
+        before every step.
+    code: |
+      w.sum.backward
+      puts w.grad
+      w.grad.zero_
+      w.sum.backward
+      puts w.grad
+    output: |2
+       21
+       41
+       61
+      [ CPUFloatType{3} ]
+       1
+       1
+       1
+      [ CPUFloatType{3} ]
+  - title: { pl: Wyłącz śledzenie, en: Turn tracking off }
+    text:
+      pl: |
+        Przy samym korzystaniu z modelu gradienty są zbędne. `NoGradGuard` wyłącza je w bloku i oszczędza pamięć.
+        Pojedynczy tensor odłącza od obliczeń metoda `detach`.
+      en: |
+        Gradients are unnecessary when you only use a model. `NoGradGuard` turns them off inside a block and saves memory.
+        The `detach` method disconnects a single tensor from the computation.
+    code: |
+      Torch::NoGradGuard.new { p (w * 2).requires_grad }
+      p (w * 2).requires_grad
+      p (w * 2).detach.requires_grad
+    output: |
+      false
+      true
+      false
+exercise:
+  text:
+    pl: "Policz pochodną funkcji y = x³ + 2x w punkcie x = 2. Ze wzoru 3x² + 2 powinno wyjść 14."
+    en: "Compute the derivative of y = x³ + 2x at x = 2. The formula 3x² + 2 should give 14."
+  code: |
+    point = Torch.tensor(2.0, requires_grad: true)
+    (point.pow(3) + (point * 2)).backward
+    p point.grad.item
+  output: |
+    14.0

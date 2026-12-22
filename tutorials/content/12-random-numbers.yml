@@ -1,0 +1,84 @@
+id: random-numbers
+level: basic
+title: { pl: Liczby losowe, en: Random numbers }
+summary:
+  pl: Losuj dane i spraw, by program za każdym razem dawał ten sam wynik.
+  en: Draw random data and make your program give the same result every time.
+steps:
+  - title: { pl: Powtarzalne losowanie, en: Repeatable randomness }
+    text:
+      pl: |
+        `manual_seed` ustawia ziarno generatora. To samo ziarno daje te same liczby, więc eksperyment można powtórzyć.
+      en: |
+        `manual_seed` sets the generator seed. The same seed gives the same numbers, so an experiment can be repeated.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      Torch.manual_seed(42)
+      first = Torch.rand([3])
+      Torch.manual_seed(42)
+      second = Torch.rand([3])
+      p Torch.equal(first, second)
+    output: |
+      true
+  - title: { pl: Rozkłady, en: Distributions }
+    text:
+      pl: |
+        `rand` losuje równomiernie z przedziału od 0 do 1, a `randn` z rozkładu normalnego o średniej 0 i odchyleniu 1.
+        Przy 100 000 liczb średnie są już bliskie teoretycznym: 0,5 i 0.
+      en: |
+        `rand` draws uniformly from 0 to 1, and `randn` from a normal distribution with mean 0 and deviation 1. With
+        100,000 numbers the means are already close to the theoretical ones: 0.5 and 0.
+    code: |
+      uniform = Torch.rand([100_000])
+      normal = Torch.randn([100_000])
+      p uniform.mean.item.round(1)
+      p normal.mean.item.abs < 0.05
+      p normal.std.item.round(1)
+    output: |
+      0.5
+      true
+      1.0
+  - title: { pl: Liczby całkowite, en: Integers }
+    text:
+      pl: "`randint(początek, koniec, kształt)` losuje liczby całkowite bez końca przedziału. Tu rzucamy kostką 1000 razy."
+      en: "`randint(start, end, shape)` draws integers and excludes the end. Here we roll a die 1000 times."
+    code: |
+      rolls = Torch.randint(1, 7, [1000])
+      p rolls.min.item
+      p rolls.max.item
+    output: |
+      1
+      6
+  - title: { pl: Losowa kolejność, en: Random order }
+    text:
+      pl: |
+        `randperm` zwraca numery w losowej kolejności, każdy dokładnie raz. Z `index_select` tasuje wiersze danych, a para
+        cechy–etykiety zostaje razem, bo oba tensory dostają tę samą kolejność.
+      en: |
+        `randperm` returns numbers in random order, each exactly once. With `index_select` it shuffles rows of data, and
+        features stay paired with labels because both tensors get the same order.
+    code: |
+      features = Torch.tensor([[1.0], [2.0], [3.0], [4.0]])
+      labels = Torch.tensor([10, 20, 30, 40])
+      order = Torch.randperm(4)
+      shuffled_features = features.index_select(0, order)
+      shuffled_labels = labels.index_select(0, order)
+      puts shuffled_labels / shuffled_features.squeeze(1)
+    output: |2
+       10
+       10
+       10
+       10
+      [ CPUFloatType{4} ]
+exercise:
+  text:
+    pl: Wylosuj 1000 rzutów monetą (0 lub 1) i sprawdź, czy jedynek jest od 400 do 600.
+    en: Draw 1000 coin flips (0 or 1) and check that there are between 400 and 600 ones.
+  code: |
+    heads = Torch.randint(0, 2, [1000]).sum.item
+    p heads.between?(400, 600)
+  output: |
+    true

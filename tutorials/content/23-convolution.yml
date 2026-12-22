@@ -1,0 +1,123 @@
+id: convolution
+level: intermediate
+title: { pl: Sieć splotowa dla obrazów, en: A convolutional network for images }
+summary:
+  pl: Naucz sieć odróżniać linie poziome od pionowych.
+  en: Teach a network to tell horizontal lines from vertical ones.
+steps:
+  - title: { pl: Splot, en: Convolution }
+    text:
+      pl: |
+        Warstwa splotowa przesuwa po obrazie małe filtry i dla każdego położenia liczy iloczyn. Obrazy mają cztery wymiary:
+        partia × kanały × wysokość × szerokość. Filtr 3 × 3 z `padding: 1` zachowuje rozmiar obrazu, a osiem filtrów daje
+        osiem kanałów wyniku.
+      en: |
+        A convolutional layer slides small filters over an image and computes a product at each position. Images have four
+        dimensions: batch × channels × height × width. A 3 × 3 filter with `padding: 1` keeps the image size, and eight
+        filters give eight output channels.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      convolution = NN::Conv2dImpl.new(1, 8, 3, padding: 1)
+      image = Torch.zeros([1, 1, 12, 12])
+      p convolution.forward(image).sizes
+      p convolution.parameters.sum(&:numel)
+    output: |
+      [1, 8, 12, 12]
+      80
+  - title: { pl: Filtr ustawiony ręcznie, en: A filter set by hand }
+    text:
+      pl: |
+        Filtr z wierszem jedynek najmocniej reaguje na linię poziomą. W uczeniu sieć sama znajdzie takie filtry, ale tu widać,
+        jak działają: linia pozioma daje odpowiedź 3, a pionowa 1.
+      en: |
+        A filter with a row of ones reacts most strongly to a horizontal line. During training the network finds such filters
+        by itself, but here you can see how they work: a horizontal line gives a response of 3 and a vertical one gives 1.
+    code: |
+      filter = Torch.tensor([[[[0.0, 0.0, 0.0], [1.0, 1.0, 1.0], [0.0, 0.0, 0.0]]]])
+      horizontal = Torch.zeros([1, 1, 5, 5])
+      horizontal.select(2, 2).fill_(1)
+      vertical = horizontal.transpose(2, 3)
+      p NN::Functional.conv2d(horizontal, filter).max.item
+      p NN::Functional.conv2d(vertical, filter).max.item
+    output: |
+      3.0
+      1.0
+  - title: { pl: Przygotuj obrazy, en: Prepare the images }
+    text:
+      pl: |
+        Każdy obraz to szum z jedną jasną linią w losowym miejscu: klasa 0 to linia pozioma, klasa 1 pionowa. `select` zwraca
+        widok, więc `add_` rozjaśnia linię bezpośrednio w obrazie.
+      en: |
+        Each image is noise with one bright line in a random place: class 0 is a horizontal line and class 1 a vertical one.
+        `select` returns a view, so `add_` brightens the line directly in the image.
+    code: |
+      def make_images(count)
+        images = Torch.randn([count, 1, 12, 12]) * 0.1
+        labels = Torch.arange(count).remainder(2)
+        count.times do |index|
+          position = Torch.randint(0, 12, [1]).item
+          images[index][0].select(index % 2, position).add_(1)
+        end
+        [images, labels]
+      end
+
+      Torch.manual_seed(1)
+      images, labels = make_images(200)
+      test_images, test_labels = make_images(100)
+      p images.sizes
+      p labels.sum.item
+    output: |
+      [200, 1, 12, 12]
+      100
+  - title: { pl: Zbuduj i naucz sieć, en: Build and train the network }
+    text:
+      pl: |
+        `MaxPool2dImpl` zmniejsza obraz o połowę i zostawia najsilniejsze odpowiedzi. `FlattenImpl` spłaszcza wynik dla
+        warstwy liniowej: 8 kanałów × 6 × 6 = 288 liczb na obraz.
+      en: |
+        `MaxPool2dImpl` halves the image and keeps the strongest responses. `FlattenImpl` flattens the result for the linear
+        layer: 8 channels × 6 × 6 = 288 numbers per image.
+    code: |
+      model = NN::Sequential.new(
+        NN::Conv2dImpl.new(1, 8, 3, padding: 1),
+        NN::ReLUImpl.new,
+        NN::MaxPool2dImpl.new(2),
+        NN::FlattenImpl.new,
+        NN::LinearImpl.new(8 * 6 * 6, 2)
+      )
+      optimizer = Torch::Optim::Adam.new(model.parameters, lr: 0.01)
+      40.times do
+        optimizer.zero_grad
+        NN::Functional.cross_entropy(model.forward(images), labels).backward
+        optimizer.step
+      end
+      correct = model.forward(test_images).argmax(1).eq(test_labels).sum.item
+      p correct >= 95
+    output: |
+      true
+exercise:
+  text:
+    pl: |
+      Dodaj drugi splot (8 → 16 kanałów) z ReLU i `MaxPool2dImpl` przed spłaszczeniem. Obraz zmaleje do 3 × 3.
+      Sprawdź tylko kształt wyniku dla `test_images`.
+    en: |
+      Add a second convolution (8 → 16 channels) with ReLU and `MaxPool2dImpl` before flattening. The image shrinks to
+      3 × 3. Check only the shape of the result for `test_images`.
+  code: |
+    deeper = NN::Sequential.new(
+      NN::Conv2dImpl.new(1, 8, 3, padding: 1),
+      NN::ReLUImpl.new,
+      NN::MaxPool2dImpl.new(2),
+      NN::Conv2dImpl.new(8, 16, 3, padding: 1),
+      NN::ReLUImpl.new,
+      NN::MaxPool2dImpl.new(2),
+      NN::FlattenImpl.new,
+      NN::LinearImpl.new(16 * 3 * 3, 2)
+    )
+    p deeper.forward(test_images).sizes
+  output: |
+    [100, 2]

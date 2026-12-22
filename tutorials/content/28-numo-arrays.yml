@@ -1,0 +1,107 @@
+id: numo-arrays
+level: intermediate
+gems: [ numo-narray-alt ]
+title: { pl: Współpraca z Numo, en: Working with Numo }
+summary:
+  pl: "Przenoś dane między Numo::NArray a tensorami, także bez kopiowania."
+  en: "Move data between Numo::NArray and tensors, also without copying."
+steps:
+  - title: { pl: W obie strony, en: Both directions }
+    text:
+      pl: |
+        Numo to biblioteka tablic dla Ruby. Wczytaj `rbtorch_ai/numo`, a dostaniesz `from_numo` i metodę tensora `to_numo`.
+        Obie zachowują kształt i typ: `SFloat` to `:float32`, `DFloat` to `:float64`.
+      en: |
+        Numo is an array library for Ruby. Require `rbtorch_ai/numo` to get `from_numo` and the tensor method `to_numo`. Both
+        keep the shape and type: `SFloat` is `:float32` and `DFloat` is `:float64`.
+    code: |
+      require 'rbtorch_ai/numo'
+
+      Torch = RbTorchAI
+
+      array = Numo::SFloat[[1, 2], [3, 4]]
+      tensor = Torch.from_numo(array)
+      p tensor.dtype
+      p (tensor * 10).to_numo.to_a
+    output: |
+      :float32
+      [[10.0, 20.0], [30.0, 40.0]]
+  - title: { pl: Kopia czy wspólna pamięć, en: A copy or shared memory }
+    text:
+      pl: |
+        Domyślnie dane są kopiowane, więc oba obiekty są niezależne. Z `share: true` tensor używa pamięci tablicy: konwersja nic
+        nie kosztuje, ale zmiana tensora zmienia tablicę. Dopóki tensor żyje, nie wywołuj na tej tablicy `free`
+        ani `store_binary`.
+      en: |
+        By default the data is copied, so both objects are independent. With `share: true` the tensor uses the memory of the
+        array: the conversion costs nothing, but changing the tensor changes the array. As long as the tensor is alive, do not
+        call `free` or `store_binary` on that array.
+    code: |
+      copied = Torch.from_numo(array)
+      copied.fill_(0)
+      p array.sum
+
+      shared = Torch.from_numo(array, share: true)
+      shared.mul_(100)
+      p array.to_a
+    output: |
+      10.0
+      [[100.0, 200.0], [300.0, 400.0]]
+  - title: { pl: Zbiór danych z tablic, en: A dataset from arrays }
+    text:
+      pl: |
+        `NumoDataset` łączy tablicę cech z tablicą etykiet, a dalej używasz go jak każdego zbioru. Etykiety klas muszą być
+        typu `Int64`. Uczymy model, czy suma dwóch liczb jest większa od 1.
+      en: |
+        `NumoDataset` combines an array of features with an array of labels, and from there you use it like any dataset. Class
+        labels must have the `Int64` type. We teach a model whether the sum of two numbers is greater than 1.
+    code: |
+      Numo::NArray.srand(1)
+      Torch.manual_seed(1)
+      points = Numo::SFloat.new(400, 2).rand
+      labels = Numo::Int64.cast(points.sum(axis: 1) > 1)
+
+      data = Torch::Data
+      dataset = data::Datasets::NumoDataset.new(points, labels).map(data::Transforms::Stack.new)
+      loader = data.make_data_loader(dataset, 50)
+
+      nn = Torch::Nn
+      model = nn::LinearImpl.new(2, 2)
+      optimizer = Torch::Optim::Adam.new(model.parameters, lr: 0.05)
+      40.times do
+        batch = loader.begin
+        until batch == loader.end
+          optimizer.zero_grad
+          nn::Functional.cross_entropy(model.forward(batch.get.data), batch.get.target).backward
+          optimizer.step
+          batch.increment
+        end
+      end
+  - title: { pl: Wynik w Numo, en: The result in Numo }
+    text:
+      pl: |
+        `to_numo` wymaga tensora bez śledzenia gradientu. Policz prognozę w bloku `NoGradGuard` albo wywołaj wcześniej `detach`.
+        Resztę analizy możesz zrobić w Numo.
+      en: |
+        `to_numo` needs a tensor without gradient tracking. Compute the prediction in a `NoGradGuard` block or call `detach`
+        first. The rest of the analysis can be done in Numo.
+    code: |
+      scores = Torch::NoGradGuard.new { model.forward(Torch.from_numo(points)) }.to_numo
+      predicted = Numo::Int64.cast(scores[true, 1] > scores[true, 0])
+      accuracy = predicted.eq(labels).count_true.fdiv(400)
+      p scores.class
+      p accuracy > 0.95
+    output: |
+      Numo::SFloat
+      true
+exercise:
+  text:
+    pl: "Zamień `Numo::Int32[1, 2, 3]` na tensor typu `:float64` jednym wywołaniem i wypisz jego typ oraz średnią."
+    en: "Turn `Numo::Int32[1, 2, 3]` into a `:float64` tensor with one call and print its type and mean."
+  code: |
+    converted = Torch.from_numo(Numo::Int32[1, 2, 3], dtype: :float64)
+    p converted.dtype
+    p converted.mean.item
+  output: |
+    :float64
+    2.0

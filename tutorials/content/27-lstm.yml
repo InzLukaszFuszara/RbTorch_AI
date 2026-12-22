@@ -1,0 +1,111 @@
+id: lstm
+level: intermediate
+title: { pl: Prognozowanie szeregu czasowego, en: Forecasting a time series }
+summary:
+  pl: Naucz sieć LSTM przewidywać kolejną wartość na podstawie dziesięciu poprzednich.
+  en: Teach an LSTM network to predict the next value from the ten previous ones.
+steps:
+  - title: { pl: Okna danych, en: Data windows }
+    text:
+      pl: |
+        Szereg tniemy na zachodzące okna: dziesięć wartości na wejściu i następna jako odpowiedź. LSTM oczekuje wymiarów
+        partia × czas × cechy, więc na końcu dodajemy wymiar jednej cechy.
+      en: |
+        We cut the series into overlapping windows: ten values as input and the next one as the answer. An LSTM expects the
+        dimensions batch × time × features, so we add a dimension for the single feature at the end.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      WINDOW = 10
+      series = (Torch.arange(0, 120, dtype: :float32) * 0.2).sin
+      starts = (0...(series.numel - WINDOW)).to_a
+      inputs = Torch.stack(starts.map { |start| series.slice(0, start, start + WINDOW) }).unsqueeze(2)
+      targets = Torch.stack(starts.map { |start| series[start + WINDOW] }).unsqueeze(1)
+      p inputs.sizes
+      p targets.sizes
+    output: |
+      [110, 10, 1]
+      [110, 1]
+  - title: { pl: Co zwraca LSTM, en: What an LSTM returns }
+    text:
+      pl: |
+        LSTM czyta okno krok po kroku i przechowuje stan. Zwraca wyniki dla każdego kroku oraz końcowy stan: ukryty i pamięć
+        komórki. `batch_first: true` ustawia partię jako pierwszy wymiar.
+      en: |
+        An LSTM reads the window step by step and keeps a state. It returns the results for every step and the final state:
+        hidden and cell memory. `batch_first: true` makes the batch the first dimension.
+    code: |
+      Torch.manual_seed(1)
+      lstm = NN::LSTMImpl.new(1, 16, batch_first: true)
+      output, (hidden, cell) = lstm.forward(inputs)
+      p output.sizes
+      p hidden.sizes
+      p cell.sizes
+    output: |
+      [110, 10, 16]
+      [1, 110, 16]
+      [1, 110, 16]
+  - title: { pl: Model i uczenie, en: Model and training }
+    text:
+      pl: |
+        Prognoza powstaje z wyniku ostatniego kroku, który wybiera `select(1, -1)`. Uczymy na pierwszych 80 oknach, a pozostałe
+        30 zostawiamy do sprawdzenia. Danych czasowych nie tasujemy przed podziałem, bo test ma dotyczyć przyszłości.
+      en: |
+        The forecast is made from the output of the last step, chosen by `select(1, -1)`. We train on the first 80 windows and
+        keep the other 30 for testing. Time data is not shuffled before the split because the test should be about the future.
+    code: |
+      head = NN::LinearImpl.new(16, 1)
+      optimizer = Torch::Optim::Adam.new(lstm.parameters + head.parameters, lr: 0.01)
+      predict = lambda do |windows|
+        steps, = lstm.forward(windows)
+        head.forward(steps.select(1, -1))
+      end
+
+      train_inputs, test_inputs = inputs.split(80)
+      train_targets, test_targets = targets.split(80)
+      200.times do
+        optimizer.zero_grad
+        NN::Functional.mse_loss(predict.call(train_inputs), train_targets).backward
+        optimizer.step
+      end
+      p NN::Functional.mse_loss(predict.call(test_inputs), test_targets).item < 0.01
+    output: |
+      true
+  - title: { pl: Prognoza na wiele kroków, en: Forecasting many steps }
+    text:
+      pl: |
+        Aby spojrzeć dalej, dopisujemy prognozę do okna i powtarzamy. Błędy się kumulują, więc im dalej, tym mniej pewny wynik.
+        Tu przewidujemy 15 kolejnych wartości i porównujemy je z prawdziwym sinusem.
+      en: |
+        To look further ahead, we append the forecast to the window and repeat. Errors accumulate, so the further you go, the
+        less certain the result. Here we predict 15 more values and compare them with the real sine.
+    code: |
+      window = series.slice(0, -WINDOW).reshape([1, WINDOW, 1])
+      forecast = Torch::NoGradGuard.new do
+        Array.new(15) do
+          value = predict.call(window)
+          window = Torch.cat([window.slice(1, 1), value.unsqueeze(2)], 1)
+          value.item
+        end
+      end
+      errors = forecast.each_with_index.map { |value, index| (value - Math.sin((120 + index) * 0.2)).abs }
+      p forecast.size
+      p errors.max < 0.2
+    output: |
+      15
+      true
+exercise:
+  text:
+    pl: "Zastąp LSTM prostszą warstwą `GRUImpl`. Zwraca ona wyniki i tylko jeden stan. Wypisz kształty dla `test_inputs`."
+    en: "Replace the LSTM with the simpler `GRUImpl` layer. It returns results and only one state. Print the shapes for `test_inputs`."
+  code: |
+    gru = NN::GRUImpl.new(1, 16, batch_first: true)
+    steps, state = gru.forward(test_inputs)
+    p steps.sizes
+    p state.sizes
+  output: |
+    [30, 10, 16]
+    [1, 30, 16]

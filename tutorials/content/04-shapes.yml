@@ -1,0 +1,85 @@
+id: shapes
+level: basic
+title: { pl: Kształt tensora, en: Tensor shape }
+summary:
+  pl: Zmieniaj układ wymiarów bez zmiany danych.
+  en: Rearrange dimensions without changing the data.
+steps:
+  - title: { pl: Zmień kształt, en: Change the shape }
+    text:
+      pl: |
+        `reshape` układa te same elementy w nowy kształt. Liczba elementów musi się zgadzać: 6 = 2 × 3. Jeden wymiar
+        możesz podać jako `-1`, a zostanie wyliczony.
+      en: |
+        `reshape` arranges the same elements in a new shape. The number of elements must match: 6 = 2 × 3. You can give
+        one dimension as `-1` and it will be calculated.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      x = Torch.arange(6)
+      puts x.reshape([2, 3])
+      p x.reshape([-1, 2]).sizes
+    output: |2
+       0  1  2
+       3  4  5
+      [ CPULongType{2,3} ]
+      [3, 2]
+  - title: { pl: Dodaj i usuń wymiar, en: Add and remove a dimension }
+    text:
+      pl: |
+        Sieci neuronowe oczekują partii przykładów, więc pojedynczy przykład potrzebuje dodatkowego wymiaru o rozmiarze 1.
+        `unsqueeze(0)` dodaje go na początku, a `squeeze(0)` usuwa.
+      en: |
+        Neural networks expect a batch of examples, so a single example needs an extra dimension of size 1.
+        `unsqueeze(0)` adds it at the front and `squeeze(0)` removes it.
+    code: |
+      batch = x.unsqueeze(0)
+      p batch.sizes
+      p batch.squeeze(0).sizes
+    output: |
+      [1, 6]
+      [6]
+  - title: { pl: Zamień wymiary miejscami, en: Swap dimensions }
+    text:
+      pl: |
+        `transpose` zamienia dwa wymiary: wiersze stają się kolumnami. To coś innego niż `reshape` do tego samego
+        rozmiaru. Porównaj oba wyniki.
+      en: |
+        `transpose` swaps two dimensions: rows become columns. This is not the same as `reshape` to the same size.
+        Compare both results.
+    code: |
+      table = x.reshape([2, 3])
+      puts table.transpose(0, 1)
+      puts table.reshape([3, 2])
+    output: |2
+       0  3
+       1  4
+       2  5
+      [ CPULongType{3,2} ]
+       0  1
+       2  3
+       4  5
+      [ CPULongType{3,2} ]
+  - title: { pl: Ustal kolejność wielu wymiarów, en: Reorder many dimensions }
+    text:
+      pl: |
+        `permute` przyjmuje nową kolejność wszystkich wymiarów. Typowe zastosowanie to obraz zapisany jako
+        wysokość × szerokość × kanały, który sieć chce dostać jako kanały × wysokość × szerokość.
+      en: |
+        `permute` takes the new order of all dimensions. A typical use is an image stored as height × width × channels
+        that a network wants as channels × height × width.
+    code: |
+      image = Torch.zeros([32, 48, 3])
+      p image.permute([2, 0, 1]).sizes
+    output: |
+      [3, 32, 48]
+exercise:
+  text:
+    pl: "Tensor `Torch.zeros([4, 3, 2])` zamień na macierz o 4 wierszach. Drugi wymiar niech wyliczy się sam."
+    en: "Turn the tensor `Torch.zeros([4, 3, 2])` into a matrix with 4 rows. Let the second dimension be calculated."
+  code: |
+    p Torch.zeros([4, 3, 2]).reshape([4, -1]).sizes
+  output: |
+    [4, 6]

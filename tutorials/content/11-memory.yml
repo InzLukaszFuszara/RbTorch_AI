@@ -1,0 +1,74 @@
+id: memory
+level: basic
+title: { pl: "Widoki, kopie i zmiany w miejscu", en: "Views, copies and in-place changes" }
+summary:
+  pl: Dowiedz się, kiedy dwa tensory dzielą te same dane.
+  en: Find out when two tensors share the same data.
+steps:
+  - title: { pl: Zmiana w miejscu, en: In-place change }
+    text:
+      pl: |
+        Metody z końcówką `_` zmieniają tensor, na którym je wywołasz. Metody bez niej zwracają nowy tensor i zostawiają
+        stary bez zmian. To odpowiednik `!` w metodach Ruby.
+      en: |
+        Methods ending in `_` change the tensor you call them on. Methods without it return a new tensor and leave the old
+        one unchanged. It is the counterpart of `!` in Ruby methods.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      x = Torch.tensor([1.0, 2.0, 3.0, 4.0])
+      x.add(100)
+      p x.sum.item
+      x.add_(100)
+      p x.sum.item
+    output: |
+      10.0
+      410.0
+  - title: { pl: Widok, en: A view }
+    text:
+      pl: |
+        `reshape`, `select`, `slice`, `transpose` i nawias kwadratowy zwykle nie kopiują danych, tylko tworzą widok na tę
+        samą pamięć. Zmiana widoku zmienia też oryginał.
+      en: |
+        `reshape`, `select`, `slice`, `transpose` and square brackets usually do not copy data. They create a view of the
+        same memory, so changing the view also changes the original.
+    code: |
+      grid = Torch.zeros([2, 2])
+      first_row = grid[0]
+      first_row.fill_(5)
+      puts grid
+      p grid.is_alias_of(first_row)
+    output: |2
+       5  5
+       0  0
+      [ CPUFloatType{2,2} ]
+      true
+  - title: { pl: Niezależna kopia, en: An independent copy }
+    text:
+      pl: "`clone` kopiuje dane. Użyj go, gdy chcesz zachować stan sprzed zmian."
+      en: "`clone` copies the data. Use it when you want to keep the state from before a change."
+    code: |
+      backup = grid.clone
+      grid.zero_
+      p grid.sum.item
+      p backup.sum.item
+      p grid.is_alias_of(backup)
+    output: |
+      0.0
+      10.0
+      false
+exercise:
+  text:
+    pl: Wyzeruj drugą kolumnę macierzy jedynek 3 × 3, używając widoku. Wypisz macierz.
+    en: Set the second column of a 3 × 3 matrix of ones to zero using a view. Print the matrix.
+  code: |
+    matrix = Torch.ones([3, 3])
+    matrix.select(1, 1).zero_
+    puts matrix
+  output: |2
+     1  0  1
+     1  0  1
+     1  0  1
+    [ CPUFloatType{3,3} ]

@@ -1,0 +1,191 @@
+id: transformer
+level: expert
+title: { pl: Transformer od podstaw, en: A transformer from scratch }
+summary:
+  pl: Napisz mechanizm uwagi i naucz mały model językowy pisać tekst znak po znaku.
+  en: Write the attention mechanism and teach a small language model to write text character by character.
+steps:
+  - title: { pl: Mechanizm uwagi, en: The attention mechanism }
+    text:
+      pl: |
+        Każda pozycja tekstu tworzy zapytanie, klucz i wartość. Iloczyn zapytania z kluczami mówi, na które pozycje patrzeć,
+        a `softmax` zamienia to na wagi średniej z wartości. Maska z −∞ zasłania przyszłość: model nie może podejrzeć znaku,
+        który ma przewidzieć.
+
+        Porównujemy naszą wersję z wbudowaną, która liczy to samo szybciej.
+      en: |
+        Each text position creates a query, a key and a value. The product of a query with the keys says which positions to look
+        at, and `softmax` turns this into weights for averaging the values. A mask of −∞ hides the future: the model must not
+        peek at the character it is supposed to predict.
+
+        We compare our version with the built-in one, which computes the same thing faster.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+      NN = Torch::Nn
+
+      def attention(query, key, value)
+        length = query.sizes[-2]
+        scores = query.matmul(key.transpose(-2, -1)) / Math.sqrt(key.sizes[-1])
+        hidden = Torch.ones([length, length]).tril.eq(0)
+        scores.masked_fill(hidden, -Float::INFINITY).softmax(-1).matmul(value)
+      end
+
+      Torch.manual_seed(1)
+      x = Torch.randn([2, 5, 8])
+      built_in = Torch.scaled_dot_product_attention(x, x, x, is_causal: true)
+      p Torch.allclose(attention(x, x, x), built_in, 1e-4, 1e-5)
+    output: |
+      true
+  - title: { pl: Blok transformera, en: The transformer block }
+    text:
+      pl: |
+        Blok ma dwie części: uwagę, która wymienia informacje między pozycjami, i małą sieć, która przetwarza każdą pozycję osobno.
+        Przed każdą jest normalizacja, a wynik dodaje się do wejścia, jak w bloku rezydualnym.
+
+        Kilka głowic uwagi to ten sam mechanizm na częściach wektora: 32 liczby dzielimy na 4 głowice po 8.
+      en: |
+        A block has two parts: attention, which exchanges information between positions, and a small network that processes each
+        position separately. Each is preceded by normalization, and its result is added to the input, as in a residual block.
+
+        Several attention heads are the same mechanism applied to parts of the vector: we split 32 numbers into 4 heads of 8.
+    code: |
+      class Block
+        attr_reader :net
+
+        def initialize(width, heads)
+          @width = width
+          @heads = heads
+          @net = NN::Module.new('block')
+          @norm1 = @net.register_module('norm1', NN::LayerNormImpl.new([width]))
+          @norm2 = @net.register_module('norm2', NN::LayerNormImpl.new([width]))
+          @project = @net.register_module('project', NN::LinearImpl.new(width, 3 * width))
+          @merge = @net.register_module('merge', NN::LinearImpl.new(width, width))
+          @expand = @net.register_module('expand', NN::LinearImpl.new(width, 4 * width))
+          @shrink = @net.register_module('shrink', NN::LinearImpl.new(4 * width, width))
+        end
+
+        def forward(input)
+          mixed = input + attend(@norm1.forward(input))
+          mixed + @shrink.forward(@expand.forward(@norm2.forward(mixed)).relu)
+        end
+
+        private
+
+        def attend(input)
+          batch, length, = input.sizes
+          query, key, value = @project.forward(input).split(@width, 2).map do |part|
+            part.reshape([batch, length, @heads, @width / @heads]).transpose(1, 2)
+          end
+          result = attention(query, key, value)
+          @merge.forward(result.transpose(1, 2).reshape([batch, length, @width]))
+        end
+      end
+
+      block = Block.new(32, 4)
+      p block.forward(Torch.randn([2, 10, 32])).sizes
+      p block.net.parameters.sum(&:numel)
+    output: |
+      [2, 10, 32]
+      12704
+  - title: { pl: Model językowy, en: The language model }
+    text:
+      pl: |
+        Uwaga nie zna kolejności, dlatego do wektora znaku dodajemy wektor jego pozycji. Ostatnia warstwa daje jedną liczbę na każdy
+        znak słownika: im większa, tym bardziej prawdopodobny następny znak.
+      en: |
+        Attention does not know the order, so we add a position vector to the vector of each character. The last layer gives one
+        number per character of the vocabulary: the larger it is, the more likely the next character.
+    code: |
+      class TinyLanguageModel
+        attr_reader :net
+
+        def initialize(vocabulary, context, width: 32, heads: 4, depth: 2)
+          @net = NN::Module.new('language_model')
+          @tokens = @net.register_module('tokens', NN::EmbeddingImpl.new(vocabulary, width))
+          @positions = @net.register_module('positions', NN::EmbeddingImpl.new(context, width))
+          @blocks = Array.new(depth) { Block.new(width, heads) }
+          @blocks.each_with_index { |block, index| @net.register_module("block#{index}", block.net) }
+          @output = @net.register_module('output', NN::LinearImpl.new(width, vocabulary))
+        end
+
+        def forward(ids)
+          positions = @positions.forward(Torch.arange(ids.sizes[1]))
+          hidden = @blocks.reduce(@tokens.forward(ids) + positions) { |value, block| block.forward(value) }
+          @output.forward(hidden)
+        end
+      end
+  - title: { pl: Dane i uczenie, en: Data and training }
+    text:
+      pl: |
+        Słownik to wszystkie znaki tekstu. Przykład to 16 kolejnych znaków, a odpowiedź to te same znaki przesunięte o jeden. Model
+        uczy się więc przewidywać następny znak w każdej pozycji naraz.
+      en: |
+        The vocabulary is all characters of the text. An example is 16 consecutive characters, and the answer is the same
+        characters shifted by one. The model thus learns to predict the next character at every position at once.
+    code: |
+      TEXT = 'ruby makes tensors easy and tensors make ruby fast. ' * 4
+      CONTEXT = 16
+      CHARACTERS = TEXT.chars.uniq.sort
+      ids = Torch.tensor(TEXT.chars.map { |character| CHARACTERS.index(character) })
+      starts = (0...(ids.numel - CONTEXT)).to_a
+      inputs = Torch.stack(starts.map { |start| ids.slice(0, start, start + CONTEXT) })
+      targets = Torch.stack(starts.map { |start| ids.slice(0, start + 1, start + CONTEXT + 1) })
+      p inputs.sizes
+
+      Torch.manual_seed(1)
+      model = TinyLanguageModel.new(CHARACTERS.size, CONTEXT)
+      optimizer = Torch::Optim::AdamW.new(model.net.parameters, lr: 0.005)
+      100.times do
+        optimizer.zero_grad
+        logits = model.forward(inputs)
+        loss = NN::Functional.cross_entropy(logits.flatten(0, 1), targets.flatten)
+        loss.backward
+        optimizer.step
+      end
+      p NN::Functional.cross_entropy(model.forward(inputs).flatten(0, 1), targets.flatten).item < 0.3
+    output: |
+      [192, 16]
+      true
+  - title: { pl: Pisanie tekstu, en: Writing text }
+    text:
+      pl: |
+        Podajemy początek, bierzemy najbardziej prawdopodobny znak, dopisujemy go i powtarzamy. Model widzi najwyżej 16 ostatnich
+        znaków. Tak samo piszą duże modele językowe, tylko w większej skali.
+      en: |
+        We give a beginning, take the most likely character, append it and repeat. The model sees at most the last 16 characters.
+        Large language models write in the same way, just on a larger scale.
+    code: |
+      def generate(model, text, count)
+        Torch::NoGradGuard.new do
+          count.times do
+            recent = text.chars.last(CONTEXT).map { |character| CHARACTERS.index(character) }
+            text += CHARACTERS[model.forward(Torch.tensor([recent]))[0][-1].argmax.item]
+          end
+        end
+        text
+      end
+
+      puts generate(model, 'ruby makes tens', 36)
+    output: |
+      ruby makes tensors easy and tensors make ruby fast.
+exercise:
+  text:
+    pl: |
+      Sprawdź, że maska działa: zmień ostatni znak w `inputs[0]` i porównaj wyniki modelu. Pozycje przed nim nie mogą się zmienić,
+      a ostatnia musi.
+    en: |
+      Check that the mask works: change the last character of `inputs[0]` and compare the model outputs. The positions before it
+      must not change, and the last one must.
+  code: |
+    original = inputs.slice(0, 0, 1)
+    changed = original.clone
+    changed[0][-1].fill_((original[0][-1].item + 1) % CHARACTERS.size)
+    before = model.forward(original)
+    after = model.forward(changed)
+    p Torch.allclose(before.slice(1, 0, -1), after.slice(1, 0, -1), 1e-4, 1e-4)
+    p Torch.allclose(before.select(1, -1), after.select(1, -1), 1e-4, 1e-4)
+  output: |
+    true
+    false

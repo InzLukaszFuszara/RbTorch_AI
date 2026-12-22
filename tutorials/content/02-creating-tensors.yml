@@ -1,0 +1,107 @@
+id: creating-tensors
+level: basic
+title: { pl: Tworzenie tensorów, en: Creating tensors }
+summary:
+  pl: Poznaj fabryki, które tworzą tensory bez wypisywania każdej wartości.
+  en: Meet the factories that create tensors without listing every value.
+steps:
+  - title: { pl: Stałe wartości, en: Constant values }
+    text:
+      pl: |
+        `zeros`, `ones` i `full` przyjmują kształt jako tablicę. `full` potrzebuje jeszcze wartości, która wypełni
+        tensor.
+      en: |
+        `zeros`, `ones` and `full` take the shape as an array. `full` also needs the value that fills the tensor.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      puts Torch.zeros([2, 3])
+      puts Torch.ones([2])
+      puts Torch.full([2, 2], 7.0)
+    output: |2
+       0  0  0
+       0  0  0
+      [ CPUFloatType{2,3} ]
+       1
+       1
+      [ CPUFloatType{2} ]
+       7  7
+       7  7
+      [ CPUFloatType{2,2} ]
+  - title: { pl: Ciągi liczb, en: Number sequences }
+    text:
+      pl: |
+        `arange` działa jak zakres Ruby z wyłączonym końcem (`...`) i przyjmuje opcjonalny krok. `linspace` dzieli
+        przedział na podaną liczbę równo oddalonych punktów i zawiera oba końce.
+
+        Tensor z jednym wymiarem wypisuje się w kolumnie. `CPULongType` w opisie to typ `:int64`, a `CPUFloatType`
+        to `:float32`.
+      en: |
+        `arange` works like a Ruby range that excludes its end (`...`) and takes an optional step. `linspace` splits
+        an interval into the given number of evenly spaced points and includes both ends.
+
+        A tensor with one dimension is printed as a column. `CPULongType` in the description is the `:int64` type, and
+        `CPUFloatType` is `:float32`.
+    code: |
+      puts Torch.arange(4)
+      puts Torch.arange(0, 10, 3)
+      puts Torch.linspace(0, 1, 5)
+    output: |2
+       0
+       1
+       2
+       3
+      [ CPULongType{4} ]
+       0
+       3
+       6
+       9
+      [ CPULongType{4} ]
+       0.0000
+       0.2500
+       0.5000
+       0.7500
+       1.0000
+      [ CPUFloatType{5} ]
+  - title: { pl: Macierz jednostkowa, en: The identity matrix }
+    text:
+      pl: "`eye` tworzy macierz kwadratową z jedynkami na przekątnej. Mnożenie przez nią niczego nie zmienia."
+      en: "`eye` creates a square matrix with ones on the diagonal. Multiplying by it changes nothing."
+    code: |
+      puts Torch.eye(3)
+    output: |2
+       1  0  0
+       0  1  0
+       0  0  1
+      [ CPUFloatType{3,3} ]
+  - title: { pl: Kształt z innego tensora, en: Shape taken from another tensor }
+    text:
+      pl: |
+        Metody z końcówką `_like` kopiują kształt i typ istniejącego tensora. Dzięki temu nie musisz ich powtarzać
+        w kodzie.
+      en: |
+        Methods ending in `_like` copy the shape and type of an existing tensor, so you do not have to repeat them in
+        your code.
+    code: |
+      template = Torch.tensor([[1, 2], [3, 4], [5, 6]])
+      copy = Torch.zeros_like(template)
+      p copy.sizes
+      p copy.dtype
+    output: |
+      [3, 2]
+      :int64
+exercise:
+  text:
+    pl: Utwórz tensor z liczbami parzystymi od 2 do 10 włącznie, używając `arange`.
+    en: Use `arange` to create a tensor with the even numbers from 2 to 10 inclusive.
+  code: |
+    puts Torch.arange(2, 11, 2)
+  output: |2
+      2
+      4
+      6
+      8
+     10
+    [ CPULongType{5} ]

@@ -1,0 +1,92 @@
+id: data-types
+level: basic
+title: { pl: Typy danych, en: Data types }
+summary:
+  pl: Wybierz typ elementów, zmień go i sprawdź, co dzieje się przy mieszaniu typów.
+  en: Choose the element type, change it, and see what happens when types are mixed.
+steps:
+  - title: { pl: Typ domyślny, en: The default type }
+    text:
+      pl: |
+        Typ wynika z wartości Ruby: `Integer` daje `:int64`, `Float` daje `:float32`, a `true` i `false` dają `:bool`.
+        W jednej tablicy muszą być wartości jednego typu, więc pisz `[1.0, 2.5]`, a nie `[1, 2.5]`.
+      en: |
+        The type follows from the Ruby values: `Integer` gives `:int64`, `Float` gives `:float32`, and `true` and `false`
+        give `:bool`. One array must hold values of one type, so write `[1.0, 2.5]` rather than `[1, 2.5]`.
+    code: |
+      require 'rbtorch_ai'
+
+      Torch = RbTorchAI
+
+      p Torch.tensor([1, 2]).dtype
+      p Torch.tensor([1.0, 2.5]).dtype
+      p Torch.tensor([true, false]).dtype
+    output: |
+      :int64
+      :float32
+      :bool
+  - title: { pl: Typ podany wprost, en: An explicit type }
+    text:
+      pl: |
+        Argument `dtype:` ustala typ przy tworzeniu. `:float64` jest dokładniejszy, ale zajmuje dwa razy więcej pamięci
+        niż `:float32`. Rozmiar jednego elementu w bajtach podaje `element_size`.
+      en: |
+        The `dtype:` argument sets the type at creation. `:float64` is more precise but takes twice as much memory as
+        `:float32`. `element_size` gives the size of one element in bytes.
+    code: |
+      single = Torch.tensor([1, 2], dtype: :float32)
+      double = Torch.tensor([1, 2], dtype: :float64)
+      p single.element_size
+      p double.element_size
+    output: |
+      4
+      8
+  - title: { pl: Zmiana typu, en: Changing the type }
+    text:
+      pl: |
+        Metoda `to` zwraca nowy tensor innego typu. Zamiana na liczby całkowite obcina część ułamkową, a nie zaokrągla.
+        Jeśli chcesz zaokrąglić, wywołaj najpierw `round`.
+      en: |
+        The `to` method returns a new tensor of another type. Converting to integers drops the fractional part instead of
+        rounding. If you want rounding, call `round` first.
+    code: |
+      prices = Torch.tensor([1.2, 2.7, -3.9])
+      puts prices.to(:int64)
+      puts prices.round.to(:int64)
+    output: |2
+       1
+       2
+      -3
+      [ CPULongType{3} ]
+       1
+       3
+      -4
+      [ CPULongType{3} ]
+  - title: { pl: Mieszanie typów, en: Mixing types }
+    text:
+      pl: |
+        Działanie na tensorach różnych typów daje typ ogólniejszy: liczby całkowite z ułamkowymi dają ułamkowe.
+        Dzielenie `/` zawsze zwraca ułamki, inaczej niż dzielenie liczb `Integer` w Ruby.
+      en: |
+        An operation on tensors of different types gives the more general type: integers with floats give floats. Division
+        with `/` always returns fractions, unlike dividing `Integer` values in Ruby.
+    code: |
+      counts = Torch.tensor([1, 2, 3])
+      mixed = counts + Torch.tensor([0.5, 0.5, 0.5])
+      p mixed.dtype
+      puts counts / 2
+    output: |
+      :float32
+       0.5000
+       1.0000
+       1.5000
+      [ CPUFloatType{3} ]
+exercise:
+  text:
+    pl: "Policz, ile wartości w tensorze `[true, false, true, true]` jest prawdziwych. Zamień go na `:int64` i zsumuj."
+    en: "Count how many values in the tensor `[true, false, true, true]` are true. Convert it to `:int64` and sum it."
+  code: |
+    answers = Torch.tensor([true, false, true, true])
+    p answers.to(:int64).sum.item
+  output: |
+    3

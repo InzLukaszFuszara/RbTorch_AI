@@ -1,6 +1,9 @@
 # RbTorch_AI
 
-[Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md)
+[Budowanie i instalacja na Linuksie](BUILDING_LINUX.md) · [Windows x64 MSVC lub WSL 2](BUILDING_WINDOWS.md) · [Tutoriale](tutorials/README.md)
+
+Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie `docs/index.html`:
+po sklonowaniu repozytorium otwórz ten plik w przeglądarce.
 
 Gem `rbtorch_ai` 2.10.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
@@ -571,7 +574,7 @@ bundle exec rdoc lib
 Autorzy [RbTorch_AI](https://github.com/InzLukaszFuszara/RbTorch_AI) udostępniają projekt na następujących zasadach.
 
 - Kod źródłowy, testy, skrypty i przykłady kodu podlegają [GNU GPL w wersji 3](LICENSES/GPL-3.0-only.txt) (GPL-3.0-only).
-- Tekst dokumentacji, w tym README, ROADMAP, KNOWLEDGE i opisy RDoc, podlega [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
+- Tekst dokumentacji, w tym README, ROADMAP, KNOWLEDGE, opisy RDoc i teksty tutoriali, podlega [CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt).
   Przy udostępnianiu podaj autorów, odnośnik do projektu i licencji oraz zaznacz wprowadzone zmiany.
   Adaptacje udostępniaj na tych samych warunkach.
 
