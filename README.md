@@ -5,7 +5,7 @@
 Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie
 [inzlukaszfuszara.github.io/RbTorch_AI](https://inzlukaszfuszara.github.io/RbTorch_AI/). Bez internetu otwórz w przeglądarce plik docs/index.html z repozytorium.
 
-Gem `rbtorch_ai` 2.14.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.15.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -28,7 +28,7 @@ Wersja 2.10.0 dodaje zbiory `PolarsDataset` i `PolarsBatches` ([CHANGELOG](CHANG
 Wersja 2.10.1 naprawia [podklasy Ruby modułów](#własny-moduł) ([CHANGELOG](CHANGELOG.md#2101)).
 Wersja 2.10.2 naprawia budowę na Windows (MSVC) i z Ruby 3.1 ([CHANGELOG](CHANGELOG.md#2102)).
 Wersja 2.11.0 dodaje opcjonalną wymianę [bajtów](#bajty), z której korzysta most ROS 2 ([CHANGELOG](CHANGELOG.md#2110)).
-Wersja 2.14.0 przyspiesza [partie danych](#wydajność), 2.13.0 wykonuje duże obliczenia [bez blokady Ruby](#wątki), a 2.12.0 przyspieszyła wywołania operatorów ([CHANGELOG](CHANGELOG.md#2140)).
+Wersja 2.15.0 dodaje [wcześniejsze zwalnianie pamięci](#zwalnianie-pamięci) i skraca budowę, 2.14.0 przyspieszyła [partie danych](#wydajność), 2.13.0 wykonuje duże obliczenia [bez blokady Ruby](#wątki), a 2.12.0 przyspieszyła wywołania operatorów ([CHANGELOG](CHANGELOG.md#2150)).
 [CI](.github/workflows/ci.yml) buduje gem i uruchamia testy oraz tutoriale na Ruby 3.1, 3.2, 3.3, 3.4 i 4.0: Ubuntu 24.04 x86_64 i ARM64 (GCC 13), Windows Server 2022 (MSVC)
 i Linux z MSVC w Wine, zawsze z LibTorch 2.15.0 CPU. Uruchom je ręcznie w zakładce Actions. Wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
@@ -648,6 +648,28 @@ results = batches.map { |batch| Thread.new { RbTorchAI::NoGradGuard.new { model.
 * `Timeout`, `Thread#raise` i `Thread#kill` działają po zakończeniu trwającej operacji. Operacja w miejscu jest wtedy już wykonana.
 * Tryb gradientu (`NoGradGuard`) dotyczy tylko bieżącego wątku. Nowy wątek zaczyna z włączonymi gradientami.
 * Liczbę wątków LibTorch ustaw przez `RbTorchAI.set_num_threads`, żeby kilka wątków Ruby nie konkurowało o te same rdzenie.
+
+## Zwalnianie pamięci
+
+Pamięć tensora wraca, gdy GC usunie obiekt Ruby. `RbTorchAI.tidy` zwalnia od razu po bloku tensory, które w nim powstały,
+oprócz wyniku bloku:
+
+```ruby
+loss = RbTorchAI.tidy do
+  output = model.forward(x)
+  RbTorchAI::Nn::Functional.mse_loss(output, y).tap(&:backward).item
+end
+```
+
+* Zostają tensory z wyniku bloku, także w `Array`, `Hash` i `Struct`, oraz przekazane do `RbTorchAI.keep(tensor)`.
+  Do `keep` przekaż każdy tensor zapisany w zmiennej instancji lub tablicy spoza bloku, a model i zbiór danych utwórz przed blokiem.
+* Zwolniony obiekt zostaje pusty: `defined` zwraca `false`, a operacje zgłaszają błąd. Parametry, gradienty, graf i widoki działają dalej.
+* Blok obejmuje tylko bieżący wątek. Bloki można zagnieżdżać. Wewnątrz nie przełączaj włókien (`Fiber`).
+* To narzędzie do pamięci, nie do ogólnego przyspieszania. Na CPU blok z jedną dużą operacją jest ponad 2 razy szybszy, zwykły krok
+  treningu trwa tyle samo, a blok z wieloma tensorami po kilka MB bywa o połowę wolniejszy, bo glibc oddaje pamięć systemowi po każdym bloku.
+  Temu zapobiega uruchomienie programu z `MALLOC_TRIM_THRESHOLD_=536870912 MALLOC_MMAP_THRESHOLD_=536870912`, co pomaga też bez `tidy`.
+
+`tidy` i `keep` to rozszerzenie gema. PyTorch C++ API ich nie ma, bo C++ zwalnia tensory na końcu zakresu.
 
 ## Praca ze źródłami
 

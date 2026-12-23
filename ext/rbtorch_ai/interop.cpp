@@ -1,5 +1,7 @@
 // Stage 2.7: raw memory exchange with other array libraries (Numo::NArray, later Arrow).
 // Nothing here depends on those libraries: Ruby code passes binary Strings, sizes and a dtype.
+#include <ATen/ops/empty.h>
+#include <ATen/ops/from_blob.h>
 #include <c10/core/GradMode.h>
 #include <c10/util/safe_numerics.h>
 #include <algorithm>

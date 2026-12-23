@@ -59,9 +59,20 @@ if enable_config('python', false)
   flags = IO.popen([config, '--embed', '--ldflags'], &:read).strip
   $libs = "-ltorch_python #{flags} #{$libs}"
 end
+# Calls of operators, layers, modules and optimizers go through these files. The others convert arguments of
+# rarely called or long-running functions, so -O1 shortens the build without slowing operators. The others are
+# linked last: the linker keeps the first copy of an inline function, which must come from the full level.
+frequent = %w[layers native training modules custom ruby_modules functions dispatching interop registration buffers
+              conversions inputs numbers raising gvl]
+sources = Dir[File.join(__dir__, '*.cpp')].map { |path| File.basename(path, '.cpp') }.sort
+# The slowest files start early, so that parallel make does not end with one of them.
+slow = %w[autograd_bindings meta nn_options simple ext_c10d jit_frontend jit_api nn_extras jit_ir jit_runtime]
+rare = slow + (sources - frequent - slow)
+$objs = (frequent + rare).map { |name| "#{name}.o" }
 create_makefile('rbtorch_ai/native')
 
 # mkmf discovers headers automatically but skips generated .inc files.
 File.open('Makefile', 'a') do |file|
   file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc $(srcdir)/*.hpp)'
+  file.puts "#{rare.map { |name| "#{name}.o" }.join(' ')}: CXXFLAGS += -O1" if optimization == '-O2'
 end

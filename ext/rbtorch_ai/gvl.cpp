@@ -1,0 +1,347 @@
+// Registry of the Ruby objects used by C++ callbacks (gvl.hpp).
+// The registry is marked by the GC (it is not a Hash root), so a hook Proc that closes over the
+// tensor or node it is registered on can be collected together with them. An entry anchored on
+// a TensorImpl and/or a Node is marked from the registry only while C++ holds its anchor by
+// references other than Ruby wrappers and the C++ edges listed in each_reference (the graph of
+// a live result, saved variables, other owners); otherwise it is marked only by the Ruby
+// wrappers that reach the anchor through those edges. This extends the rule PyTorch applies
+// to Python tensors in tp_traverse: an object owned only by Ruby is part of Ruby's object graph.
+#include "gvl.hpp"
+#include <mutex>
+#include <unordered_map>
+#include <unordered_set>
+#include <torch/csrc/autograd/functions/accumulate_grad.h>
+#include <torch/csrc/autograd/variable.h>
+
+namespace rbtorch::gvl {
+using WeakImpl = c10::weak_intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>;
+
+struct Entry {
+    VALUE value;
+    std::optional<WeakImpl> tensor;  // TensorImpl anchor; the weak reference pins its address.
+    std::optional<c10::weak_intrusive_ptr<torch::autograd::Node>> node;  // intrusive since LibTorch 2.15
+    const void* tensor_key = nullptr;
+    const void* node_key = nullptr;
+    bool anchored() const { return tensor_key || node_key; }
+};
+struct Registry {
+    std::unordered_map<int64_t, Entry> entries;
+    std::unordered_multimap<const void*, int64_t> by_tensor, by_node;
+    int64_t next = 0;
+    long anchored = 0;
+    VALUE root = Qnil;
+};
+// Never destroyed: GC finalizers may release entries during process exit.
+Registry& state() {
+    static auto* registry = new Registry;
+    return *registry;
+}
+TensorWrapper*& tensor_wrappers() {
+    static TensorWrapper* first = nullptr;
+    return first;
+}
+// Live Ruby Node wrappers.
+std::unordered_map<const void*, long>& node_wrappers() {
+    static auto* map = new std::unordered_map<const void*, long>;
+    return *map;
+}
+std::mutex& release_lock() {
+    static std::mutex lock;
+    return lock;
+}
+std::vector<int64_t>& released() {
+    static auto* keys = new std::vector<int64_t>;
+    return *keys;
+}
+
+void unindex(std::unordered_multimap<const void*, int64_t>& index, const void* ptr, int64_t key) {
+    if (!ptr) return;
+    auto range = index.equal_range(ptr);
+    for (auto it = range.first; it != range.second; ++it)
+        if (it->second == key) {
+            index.erase(it);
+            return;
+        }
+}
+// Drops the objects of destroyed callbacks. Requires the GVL (also safe during GC marking).
+void drain() {
+    std::vector<int64_t> keys;
+    {
+        std::lock_guard<std::mutex> guard(release_lock());
+        keys.swap(released());
+    }
+    auto& s = state();
+    for (int64_t key : keys) {
+        auto found = s.entries.find(key);
+        if (found == s.entries.end()) continue;
+        if (found->second.anchored()) --s.anchored;
+        unindex(s.by_tensor, found->second.tensor_key, key);
+        unindex(s.by_node, found->second.node_key, key);
+        s.entries.erase(found);
+    }
+}
+
+bool tensor_alive(const Entry& e) { return e.tensor && e.tensor->use_count() > 0; }
+bool node_alive(const Entry& e) { return e.node_key && e.node && !e.node->expired(); }
+
+// Strong C++ references followed by the GC: TensorImpl -> grad_fn and the base of a backward
+// view, Node -> next functions, AccumulateGrad -> its variable. References not listed here
+// (saved variables of a graph that was not run, modules, other C++ owners) make the target
+// count as held by C++, which only keeps it longer. Tensor::grad is skipped: the engine
+// writes it without the GVL.
+struct Target {
+    const at::Tensor* tensor = nullptr;
+    torch::autograd::Node* node = nullptr;
+    const void* key() const { return node ? static_cast<const void*>(node) : tensor->unsafeGetTensorImpl(); }
+};
+template <class F>
+void each_reference(const Target& from, F visit) {
+    namespace ag = torch::autograd;
+    if (from.node) {
+        for (const auto& edge : from.node->next_edges())
+            if (edge.function) visit(Target{nullptr, edge.function.get()});
+        if (auto acc = dynamic_cast<ag::AccumulateGrad*>(from.node))
+            if (acc->variable.defined()) visit(Target{&acc->variable, nullptr});
+        return;
+    }
+    auto meta = static_cast<ag::AutogradMeta*>(from.tensor->unsafeGetTensorImpl()->autograd_meta());
+    if (!meta) return;
+    if (meta->grad_fn_) visit(Target{nullptr, meta->grad_fn_.get()});
+    if (meta->is_view_) {
+        auto view = static_cast<ag::DifferentiableViewMeta*>(meta);
+        if (view->has_bw_view() && view->get_backward_view().base_.defined())
+            visit(Target{&view->get_backward_view().base_, nullptr});
+    }
+}
+long strong_count(const Target& t) {
+    if (t.tensor) return static_cast<long>(t.tensor->use_count());
+    return static_cast<long>(c10::raw::intrusive_ptr::use_count(t.node));  // 0: not owned by intrusive_ptr.
+}
+
+// Number of LibTorch calls running without the GVL in compute(). They may replace the grad_fn of a
+// tensor, so the GC must not follow C++ references then: it keeps every entry instead, and a later
+// GC collects them. Read and changed only with the GVL.
+long& computing() {
+    static long count = 0;
+    return count;
+}
+
+// Wrapper marking: entries anchored on everything a Ruby wrapper reaches through C++
+// references. Objects already visited in this GC are skipped; the memo is dropped when
+// entries, wrappers or the GC change.
+struct Visits {
+    size_t gc = SIZE_MAX;
+    uint64_t generation = 0, seen = UINT64_MAX;
+    std::unordered_set<const void*> done;
+};
+Visits& visits() {
+    static auto* v = new Visits;
+    return *v;
+}
+void changed() { ++visits().generation; }
+void mark_entries(const std::unordered_multimap<const void*, int64_t>& index, const void* key, bool node) {
+    auto& s = state();
+    auto range = index.equal_range(key);
+    for (auto it = range.first; it != range.second; ++it) {
+        const Entry& e = s.entries.at(it->second);
+        if (node ? node_alive(e) : tensor_alive(e)) rb_gc_mark(e.value);
+    }
+}
+void mark_reachable(Target start) {
+    auto& s = state();
+    if (s.anchored == 0) return;
+    auto& v = visits();
+    if (v.gc != rb_gc_count() || v.seen != v.generation) {
+        v.done.clear();
+        v.gc = rb_gc_count();
+        v.seen = v.generation;
+    }
+    if (computing()) {
+        // Entries of destroyed hooks may point to objects freed by the previous GC.
+        drain();
+        if (v.done.insert(&s).second)
+            for (const auto& item : s.entries) rb_gc_mark(item.second.value);
+        return;
+    }
+    std::vector<Target> stack{start};
+    while (!stack.empty()) {
+        Target t = stack.back();
+        stack.pop_back();
+        if (!v.done.insert(t.key()).second) continue;
+        if (t.node) mark_entries(s.by_node, t.node, true);
+        else mark_entries(s.by_tensor, t.key(), false);
+        each_reference(t, [&](Target next) { stack.push_back(next); });
+    }
+}
+// Mark function of a Ruby tensor wrapper.
+void mark_tensor(const at::Tensor& tensor) {
+    if (tensor.defined()) mark_reachable(Target{&tensor, nullptr});
+}
+// Mark function of a Ruby Node wrapper.
+void mark_node(torch::autograd::Node* node) {
+    if (node) mark_reachable(Target{nullptr, node});
+}
+
+// Mark function of the registry (a GC root). Unanchored entries are always marked. For
+// anchored ones the objects reachable from Ruby wrappers and anchors are counted: an object
+// with more strong references than Ruby wrappers and the C++ references listed above is held
+// by C++, and so is everything it reaches. An entry is marked here when an anchor is held by
+// C++ (or no anchor is alive); otherwise only the Ruby wrappers that reach it mark it.
+void mark_registry(void*) {
+    drain();
+    changed();
+    auto& s = state();
+    if (s.anchored == 0 || computing()) {
+        for (const auto& item : s.entries) rb_gc_mark(item.second.value);
+        return;
+    }
+    struct Info {
+        Target target;
+        long refs = 0;
+        bool held = false;
+    };
+    std::unordered_map<const void*, Info> graph;
+    std::vector<Target> pending;
+    auto add = [&](Target t, long refs) {
+        auto [it, fresh] = graph.try_emplace(t.key(), Info{t});
+        it->second.refs += refs;
+        if (fresh) pending.push_back(t);
+    };
+    for (const auto* wrapper = tensor_wrappers(); wrapper; wrapper = wrapper->next)
+        if (wrapper->value.defined()) add(Target{&wrapper->value, nullptr}, 1);
+    for (const auto& [node, count] : node_wrappers())
+        add(Target{nullptr, static_cast<torch::autograd::Node*>(const_cast<void*>(node))}, count);
+    for (const auto& item : s.entries) {
+        const Entry& e = item.second;
+        if (node_alive(e)) add(Target{nullptr, static_cast<torch::autograd::Node*>(const_cast<void*>(e.node_key))}, 0);
+    }
+    while (!pending.empty()) {
+        Target t = pending.back();
+        pending.pop_back();
+        each_reference(t, [&](Target next) { add(next, 1); });
+    }
+    // Tensor anchors without a Ruby wrapper are held by C++ (the weak anchor has no Target).
+    std::vector<Target> held;
+    for (auto& [key, info] : graph) {
+        long count = strong_count(info.target);
+        if (count == 0 || count > info.refs) {
+            info.held = true;
+            held.push_back(info.target);
+        }
+    }
+    while (!held.empty()) {
+        Target t = held.back();
+        held.pop_back();
+        each_reference(t, [&](Target next) {
+            auto& info = graph.at(next.key());
+            if (!info.held) {
+                info.held = true;
+                held.push_back(next);
+            }
+        });
+    }
+    auto held_by_cpp = [&](const void* key) {
+        auto found = graph.find(key);
+        return found == graph.end() || found->second.held;
+    };
+    for (const auto& item : s.entries) {
+        const Entry& e = item.second;
+        bool rooted = !e.anchored();
+        if (!rooted) {
+            bool tensor = tensor_alive(e), node = node_alive(e);
+            rooted = (!tensor && !node) || (tensor && held_by_cpp(e.tensor_key)) || (node && held_by_cpp(e.node_key));
+        }
+        if (rooted) rb_gc_mark(e.value);
+    }
+}
+NodeWrapper::NodeWrapper(const void* n) : node(n) {
+    ++node_wrappers()[n];
+    changed();
+}
+NodeWrapper::~NodeWrapper() {
+    auto found = node_wrappers().find(node);
+    if (found != node_wrappers().end() && --found->second <= 0) node_wrappers().erase(found);
+    changed();
+}
+TensorWrapper::TensorWrapper(at::Tensor input, bool handle)
+    : value(std::move(input)), next(tensor_wrappers()), is_handle(handle) {
+    if (next) next->previous = this;
+    tensor_wrappers() = this;
+    changed();
+}
+TensorWrapper::~TensorWrapper() {
+    if (next) next->previous = previous;
+    (previous ? previous->next : tensor_wrappers()) = next;
+    changed();
+}
+
+// Write-barrier unprotected, so the GC scans it again at the end of incremental marking and in
+// every minor GC.
+const rb_data_type_t& registry_type() {
+    static const rb_data_type_t type = {"RbTorchAI::Autograd::CallbackRegistry", {mark_registry, nullptr}, nullptr, nullptr, 0};
+    return type;
+}
+
+// Keeps value alive until release(key). Requires the GVL.
+VALUE keep(VALUE value) {
+    auto& s = state();
+    if (NIL_P(s.root)) {
+        s.root = TypedData_Wrap_Struct(0, &registry_type(), &s);
+        rb_gc_register_mark_object(s.root);
+    }
+    drain();
+    int64_t key = s.next++;
+    s.entries.emplace(key, Entry{value});
+    changed();
+    return LL2NUM(key);
+}
+VALUE lookup(VALUE key) {
+    auto& s = state();
+    auto found = s.entries.find(NUM2LL(key));
+    return found == s.entries.end() ? Qnil : found->second.value;
+}
+// Anchors an entry on a tensor and/or a node (see the top of this file). Requires the GVL.
+void anchor(VALUE key, const at::TensorBase* tensor, const c10::intrusive_ptr<torch::autograd::Node>& node) {
+    auto& s = state();
+    int64_t k = NUM2LL(key);
+    auto found = s.entries.find(k);
+    if (found == s.entries.end() || found->second.anchored()) return;
+    Entry& e = found->second;
+    if (tensor && tensor->defined()) {
+        e.tensor.emplace(tensor->getIntrusivePtr());
+        e.tensor_key = tensor->unsafeGetTensorImpl();
+        s.by_tensor.emplace(e.tensor_key, k);
+    }
+    if (node) {
+        e.node.emplace(node);
+        e.node_key = node.get();
+        s.by_node.emplace(e.node_key, k);
+    }
+    if (e.anchored()) ++s.anchored;
+    changed();
+}
+// Safe without the GVL and in finalizers: only records the key.
+void release(VALUE key) {
+    std::lock_guard<std::mutex> guard(release_lock());
+    released().push_back(NUM2LL(key));
+}
+long size() {
+    drain();
+    return static_cast<long>(state().entries.size());
+}
+
+void Held::anchor(const at::TensorBase* tensor, const c10::intrusive_ptr<torch::autograd::Node>& node) const {
+    if (!NIL_P(key)) gvl::anchor(key, tensor, node);
+}
+
+std::string describe(VALUE err) {
+    if (NIL_P(err)) return "Ruby callback failed";
+    int state = 0;
+    VALUE text = rb_protect([](VALUE e) { return rb_funcall(e, rb_intern("full_message"), 0); }, err, &state);
+    if (state) {
+        rb_set_errinfo(Qnil);
+        return rb_obj_classname(err);
+    }
+    return std::string(RSTRING_PTR(text), RSTRING_LEN(text));
+}
+} // namespace rbtorch::gvl

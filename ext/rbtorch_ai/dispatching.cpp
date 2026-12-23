@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: GPL-3.0-only
+#include <ATen/core/Formatting.h>
 #include <ATen/core/dispatch/Dispatcher.h>
 #include "api.hpp"
 #include <c10/core/Backend.h>

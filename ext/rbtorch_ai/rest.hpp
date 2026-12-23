@@ -25,18 +25,6 @@
 namespace rbtorch {
 namespace simple {
 
-template <class F>
-VALUE run(F body) {
-    return checked([&]() -> VALUE { return body(); });
-}
-template <class T>
-std::string streamed(const T& value) {
-    std::ostringstream text;
-    text << value;
-    return text.str();
-}
-VALUE text_value(const std::string& value) { return ruby_string(value); }
-
 // ---------------------------------------------------------------------------------------------
 // Callbacks that LibTorch may run outside a Ruby thread are queued under a mutex and run by
 // RbTorchAI.poll_callbacks in the calling Ruby thread (KNOWLEDGE.md, rule on registry events).
@@ -162,13 +150,6 @@ VALUE callback_end(VALUE self) {
 
 // ---------------------------------------------------------------------------------------------
 // Objects without generated bindings.
-template <class T>
-VALUE define_extra(VALUE mod, const char* path) {
-    object_class<T> = define_object<T>(mod, path);
-    rb_global_variable(&object_class<T>);
-    return object_class<T>;
-}
-
 VALUE entry_new(VALUE, VALUE callback, VALUE handle) {
     return run([&] {
         return wrap_owned(at::RecordFunctionCallbacksEntry(object<at::RecordFunctionCallback>(callback),

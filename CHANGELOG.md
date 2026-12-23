@@ -2,6 +2,19 @@
 
 ## Niewydane
 
+## 2.15.0
+
+Wcześniejsze zwalnianie pamięci i krótsza budowa. Pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
+
+### Dodane
+
+- `RbTorchAI.tidy { ... }` zwalnia po bloku utworzone w nim tensory, bez czekania na GC, a `RbTorchAI.keep` zachowuje wskazane.
+  Zasady i ograniczenia: [README.md](README.md#zwalnianie-pamięci).
+
+### Zmienione
+
+- Budowa na Linuksie jest o około jedną trzecią krótsza (381 → 249 s na 4 rdzeniach). Rzadko używane pliki kompilują się z `-O1`.
+
 ## 2.14.0
 
 Szybsze partie danych. Pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).

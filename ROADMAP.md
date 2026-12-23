@@ -5638,11 +5638,30 @@ Mają sens, gdy `get` czyta pliki albo liczy w LibTorch na dużych tensorach.
 szybsza, a partie przy tym samym ziarnie są identyczne (test/batch_test.rb). Zbiór pobierany po jednym przykładzie nie przyspieszył.
 Windows, ARM64 i GPU: niesprawdzone.
 
-### 2.15 — Wcześniejsze zwalnianie pamięci i krótsza budowa (planowane)
+### 2.15 — Wcześniejsze zwalnianie pamięci i krótsza budowa (zrobione poza GPU, wersja 2.15.0)
 
-- [ ] Zwalnianie tensorów pośrednich na końcu bloku, bez czekania na GC. Projekt API wymaga decyzji, bo nie ma go w PyTorch C++.
+- [x] `RbTorchAI.tidy` zwalnia tensory utworzone w bloku na jego końcu, a `RbTorchAI.keep` zachowuje wskazane. To rozszerzenie gema,
+  bo PyTorch C++ nie ma takiego API ([zasady](README.md#zwalnianie-pamięci)).
 - [ ] Rozmiar pamięci GPU zgłaszany GC. Wymaga testu na sprzęcie.
-- [ ] Krótsza budowa: simple.cpp kompiluje się 125 s. Podział wygenerowanego pliku lepiej wykorzysta rdzenie.
-  Prekompilowany nagłówek nie pomógł w próbie na dwóch plikach (28,5 → 26,4 s i 14,5 → 15,0 s) i zajmował 700 MB.
+- [x] Krótsza budowa: simple.cpp podzielony na trzy pliki, lżejsze nagłówki w api.hpp i gvl.hpp oraz -O1 dla plików, przez które
+  nie przechodzą wywołania operatorów, warstw i optymalizatorów.
 
-**Warunek odbioru:** `x + 1.0` na 4 MB poniżej 1,5 czasu C++ w bloku zwalniającym, budowa na 4 rdzeniach poniżej 4 min.
+Jeden wątek LibTorch, zakres z trzech lub czterech rund:
+
+| Pomiar | Bez `tidy` | W bloku `tidy` |
+|---|---:|---:|
+| `x + 1.0` na 4 MB, blok na jedną operację (C++: 334–418 µs) | 904–1004 µs | 358–433 µs |
+| 20 operacji po 4 MB w jednym bloku, średnia | 22–24 ms | 33–37 ms |
+| To samo, gdy glibc nie oddaje pamięci (`MALLOC_TRIM_THRESHOLD_`, `MALLOC_MMAP_THRESHOLD_`) | 15–17 ms | 16–17 ms |
+| Krok treningu, partia 1024, warstwy 512, najkrótszy | 20–23 ms | 20–22 ms |
+
+Wniosek: `tidy` daje przewidywalne zwalnianie pamięci, ale na CPU zwykle nie przyspiesza treningu, a szczyt pamięci zmienia się o kilka procent,
+bo od 2.12 GC zna rozmiar tensorów. Blok z wieloma dużymi tensorami jest wolniejszy, bo glibc oddaje i pobiera pamięć za każdym razem.
+
+Budowa od zera, `make -j4`, jedna po drugiej: 2.14.0 381 s, 2.15.0 249 s (−35%). Na tej samej maszynie przed jej restartem 2.14.0 trwała 324 s.
+Wywołanie małej operacji wykonuje od 0 do 3% więcej instrukcji (`add_tensor` 12 264 → 12 408, `linear_forward` 29 421 → 30 326,
+mały krok treningu 468 359 → 477 123).
+
+**Warunek odbioru** — częściowo spełniony na Linuksie x86_64 CPU. `x + 1.0` w bloku jest poniżej 1,5 czasu C++. Budowa trwa 249 s zamiast
+zakładanych 240 s. Wszystkie pliki testów przechodzą, z progiem GVL 0 jedyny błąd to sprawdzenie wartości domyślnej, a Valgrind nie zgłasza błędów
+w test/tidy_test.rb. Windows, ARM64 i GPU: niesprawdzone.

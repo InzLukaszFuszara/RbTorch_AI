@@ -1,5 +1,6 @@
 #ifdef RBTORCH_PYTHON
 #include <Python.h>
+#include <ATen/ATen.h>
 #include <torch/csrc/PyInterpreter.h>
 #include <ATen/core/dispatch/Dispatcher.h>
 #include <torch/csrc/jit/python/python_ivalue.h>
