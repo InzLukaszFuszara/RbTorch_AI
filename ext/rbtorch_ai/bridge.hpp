@@ -256,7 +256,7 @@ struct Args {
     VALUE result(const at::Tensor& output) const {
         for (const auto& entry : tensors)
             if (entry.first.is_same(output)) return entry.second;
-        return wrap([&] { return output; });
+        return wrap([&]() -> const at::Tensor& { return output; });
     }
 };
 

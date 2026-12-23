@@ -5,7 +5,7 @@
 Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie
 [inzlukaszfuszara.github.io/RbTorch_AI](https://inzlukaszfuszara.github.io/RbTorch_AI/). Bez internetu otwórz w przeglądarce plik docs/index.html z repozytorium.
 
-Gem `rbtorch_ai` 2.13.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.14.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -28,7 +28,7 @@ Wersja 2.10.0 dodaje zbiory `PolarsDataset` i `PolarsBatches` ([CHANGELOG](CHANG
 Wersja 2.10.1 naprawia [podklasy Ruby modułów](#własny-moduł) ([CHANGELOG](CHANGELOG.md#2101)).
 Wersja 2.10.2 naprawia budowę na Windows (MSVC) i z Ruby 3.1 ([CHANGELOG](CHANGELOG.md#2102)).
 Wersja 2.11.0 dodaje opcjonalną wymianę [bajtów](#bajty), z której korzysta most ROS 2 ([CHANGELOG](CHANGELOG.md#2110)).
-Wersja 2.13.0 wykonuje duże obliczenia [bez blokady Ruby](#wątki), a 2.12.0 przyspieszyła wywołania operatorów i ograniczyła [zużycie pamięci](#wydajność) ([CHANGELOG](CHANGELOG.md#2130)).
+Wersja 2.14.0 przyspiesza [partie danych](#wydajność), 2.13.0 wykonuje duże obliczenia [bez blokady Ruby](#wątki), a 2.12.0 przyspieszyła wywołania operatorów ([CHANGELOG](CHANGELOG.md#2140)).
 [CI](.github/workflows/ci.yml) buduje gem i uruchamia testy oraz tutoriale na Ruby 3.1, 3.2, 3.3, 3.4 i 4.0: Ubuntu 24.04 x86_64 i ARM64 (GCC 13), Windows Server 2022 (MSVC)
 i Linux z MSVC w Wine, zawsze z LibTorch 2.15.0 CPU. Uruchom je ręcznie w zakładce Actions. Wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
@@ -608,6 +608,19 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 * Tensor bez odwołań zwalnia GC. Od 2.12.0 zna on rozmiar pamięci CPU i uruchamia się częściej przy dużych tensorach.
   Pamięci GPU nie widzi: po dużych obliczeniach wywołaj `GC.start`.
 * W pętli na dużych tensorach używaj operacji w miejscu (`add_`, `mul_`) albo z buforem wyniku (`add_out`).
+* Dane w tensorach podawaj modelowi przez `TensorDataset`, `NumoDataset` albo własny zbiór ze `stacked_batch`, bo cała partia
+  powstaje wtedy jednym wywołaniem:
+
+  ```ruby
+  class Pairs < RbTorchAI::Data::Datasets::Dataset
+    def initialize(x, y) = (super(); @x = x; @y = y)
+    def size = @x.sizes.first
+    def get(index) = RbTorchAI::Data::Example.new(@x.select(0, index), @y.select(0, index))
+    def stacked_batch(indices) = select_rows(indices, @x, @y)
+  end
+  loader = RbTorchAI::Data.make_data_loader(Pairs.new(x, y).map(RbTorchAI::Data::Transforms::Stack.new), 32)
+  ```
+* Duży plik binarny wczytasz bez kopiowania przez `from_bytes(File.binread(path), shape, :uint8, share: true)`. Taki tensor tylko czytaj.
 * Do wczytania dużych danych użyj `from_bytes`, Numo albo Polars, bo tablica Ruby tworzy obiekt lub wpis dla każdej liczby.
 * Ewaluację modelu wykonuj w bloku `RbTorchAI::NoGradGuard.new { ... }`, żeby nie budować grafu gradientów.
 

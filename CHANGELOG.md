@@ -2,6 +2,24 @@
 
 ## Niewydane
 
+## 2.14.0
+
+Szybsze partie danych. Pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
+
+### Zmienione
+
+- `TensorDataset`, `MNIST` i `NumoDataset` z `Transforms::Stack` (także po `Normalize`) wybierają całą partię jednym wywołaniem LibTorch.
+  Partie i błędy są takie same jak wcześniej.
+
+### Dodane
+
+- `BatchDataset#stacked_batch`: własny zbiór może podać gotową partię, np. przez prywatną metodę `Dataset#select_rows`.
+- `RbTorchAI.from_bytes(..., share: true)`: tensor na pamięci zamrożonego napisu, bez kopiowania.
+
+### Naprawione
+
+- Pobieranie parametrów, gradientów i danych zbioru za każdym razem zgłaszało GC ich pełny rozmiar (od 2.12.0), co powodowało zbędne GC.
+
 ## 2.13.0
 
 Obliczenia bez blokady Ruby (GVL). Zasady: [README.md](README.md#wątki), pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).

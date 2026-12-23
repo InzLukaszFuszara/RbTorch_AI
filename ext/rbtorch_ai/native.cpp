@@ -53,6 +53,8 @@ void register_accelerators(VALUE, VALUE, VALUE);
 size_t owned_bytes(const at::Tensor& value) {
     if (!value.defined() || !value.has_storage() || !value.is_cpu()) return 0;
     const auto& storage = value.unsafeGetTensorImpl()->unsafe_storage();
+    // Other references mean a tensor that existed before, e.g. a parameter: only new results count.
+    if (value.use_count() > 2) return 0;
     return storage.use_count() == 1 ? storage.sym_nbytes().maybe_as_int().value_or(0) : 0;
 }
 

@@ -461,8 +461,9 @@ VALUE invoke(VALUE self, VALUE operation, VALUE values) {
         Args a(values);
         if (h.sampler || h.stream) return sample(h, op, a);
         if (h.mnist) {
-            if (op == "images") return wrap_tensor(h.mnist->images());
-            if (op == "targets") return wrap_tensor(h.mnist->targets());
+            // Copies: the dataset keeps the memory, so the GC must not count it (owned_bytes in native.cpp).
+            if (op == "images") return wrap_tensor(Tensor(h.mnist->images()));
+            if (op == "targets") return wrap_tensor(Tensor(h.mnist->targets()));
             if (op == "size") return SIZET2NUM(h.mnist->size().value());
             if (op == "is_train") return h.mnist->is_train() ? Qtrue : Qfalse;
         }
@@ -470,7 +471,7 @@ VALUE invoke(VALUE self, VALUE operation, VALUE values) {
         if (h.tensors) {
             if (op == "get") return wrap_tensor(h.tensors->get(a.count(0)).data);
             if (op == "size") return SIZET2NUM(h.tensors->size().value());
-            if (op == "tensor") return wrap_tensor(h.tensors->tensor);
+            if (op == "tensor") return wrap_tensor(Tensor(h.tensors->tensor));
             throw Mismatch{};
         }
         if (h.custom) {
@@ -606,6 +607,37 @@ VALUE stack(VALUE, VALUE datas, VALUE targets) {
         return rb_assoc_new(wrap_tensor(result.data), wrap_tensor(result.target));
     });
 }
+
+// select_rows(tensors, indices): the rows as one batch, equal to stacking select(0, index) of each
+// example, or nil when the general path must decide (other index objects, indices out of range,
+// layouts index_select does not cover, gradients that should see the views).
+VALUE select_rows(VALUE, VALUE list, VALUE indices) {
+    return checked([&]() -> VALUE {
+        if (!RB_TYPE_P(indices, T_ARRAY) || RARRAY_LEN(indices) == 0) return Qnil;
+        auto tensors = functional::Read<std::vector<Tensor>>::get(list);
+        int64_t rows = std::numeric_limits<int64_t>::max();
+        for (const auto& tensor : tensors) {
+            if (!tensor.defined() || tensor.layout() != at::kStrided || tensor.is_quantized() || tensor.is_nested() ||
+                tensor.dim() == 0 || tensor.requires_grad())
+                return Qnil;
+            rows = std::min(rows, tensor.size(0));
+        }
+        const int64_t count = RARRAY_LEN(indices);
+        auto index = at::empty({count}, at::kLong);
+        auto* out = index.mutable_data_ptr<int64_t>();
+        for (int64_t i = 0; i < count; ++i) {
+            VALUE value = RARRAY_AREF(indices, i);
+            if (!FIXNUM_P(value) || FIX2LONG(value) < 0 || FIX2LONG(value) >= rows) return Qnil;
+            out[i] = FIX2LONG(value);
+        }
+        std::vector<Tensor> batches;
+        for (const auto& tensor : tensors) {
+            const int64_t size = tensor.size(0) ? tensor.numel() / tensor.size(0) * count : 0;
+            batches.push_back(gvl::compute(size, [&] { return tensor.index_select(0, index.to(tensor.device())); }));
+        }
+        return protect_out(batches);
+    });
+}
 } // namespace rbtorch::training
 
 extern "C" void register_training(VALUE mod) {
@@ -617,4 +649,5 @@ extern "C" void register_training(VALUE mod) {
     rb_define_method(klass, "invoke", RUBY_METHOD_FUNC(invoke), 2);
     rb_define_singleton_method(klass, "serialize", RUBY_METHOD_FUNC(serialize_value), 4);
     rb_define_singleton_method(klass, "stack", RUBY_METHOD_FUNC(stack), 2);
+    rb_define_singleton_method(klass, "select_rows", RUBY_METHOD_FUNC(select_rows), 2);
 }

@@ -173,6 +173,11 @@ module RbTorchAI
           Example.new(features.select(0, index), target.select(0, index))
         end
 
+        # Wiersze partii.
+        def stacked_batch(indices)
+          select_rows(indices, features, target) if original_reads?(NumoDataset)
+        end
+
         # Liczba przykładów.
         def size
           features.sizes.first

@@ -11,6 +11,13 @@ module RbTorchAI
           raise NotImplementedError
         end
 
+        # Partia złożona od razu w jeden Example albo TensorExample, bez pobierania pojedynczych przykładów, lub nil.
+        # MapDataset z Transforms::Stack pyta o nią przed get_batch. Zbiór w pamięci może ją zdefiniować, jeśli wynik
+        # jest taki sam jak dla get_batch i Stack; pomaga w tym select_rows. nil oznacza zwykłą drogę.
+        def stacked_batch(_request)
+          nil
+        end
+
         # Nieznana liczba próbek jest reprezentowana przez nil.
         def size
           nil
@@ -38,6 +45,22 @@ module RbTorchAI
         def get_batch(indices)
           indices.map { |index| get(index) }
         end
+
+        private
+
+        # Wiersze tensorów data i target (lub samego data) o podanych indeksach jako jedna partia albo nil,
+        # gdy LibTorch nie wybierze ich w jednym wywołaniu, np. dla indeksu spoza zakresu.
+        #
+        #   def stacked_batch(indices) = select_rows(indices, @data, @target)
+        def select_rows(indices, data, target = nil)
+          batch, labels = TrainingHandle.select_rows([data, *target], indices)
+          batch && (target ? Example.new(batch, labels) : TensorExample.new(batch))
+        end
+
+        # Podklasa, która zmienia odczyt przykładów, nie może ominąć własnych metod.
+        def original_reads?(klass)
+          method(:get).owner == klass && method(:get_batch).owner == Dataset
+        end
       end
 
       # Zbiór MNIST z rozpakowanych plików IDX.
@@ -55,6 +78,11 @@ module RbTorchAI
           raise IndexError unless (0...size).cover?(index)
 
           Example.new(images.select(0, index), targets.select(0, index))
+        end
+
+        # Obrazy i etykiety partii.
+        def stacked_batch(indices)
+          select_rows(indices, images, targets) if original_reads?(MNIST)
         end
 
         # Liczba przykładów.
@@ -90,10 +118,21 @@ module RbTorchAI
           @transform = transform
         end
 
-        # Zachowuje nil oznaczające koniec danych.
+        # Zachowuje nil oznaczające koniec danych. Ze Stack najpierw prosi zbiór o gotową partię.
         def get_batch(request)
+          ready = dataset.stacked_batch(request) if stack? && dataset.is_a?(BatchDataset)
+          return ready if ready
+
           batch = dataset.get_batch(request)
           transform.apply_batch(batch) unless batch.nil?
+        end
+
+        # Normalize działa na całej partii tak samo jak na przykładach o co najmniej trzech wymiarach.
+        def stacked_batch(request)
+          return unless transform.instance_of?(Transforms::Normalize) && dataset.is_a?(BatchDataset)
+
+          batch = dataset.stacked_batch(request)
+          transform.apply(batch) if batch && batch.data.dim > 3
         end
 
         # Rozmiar źródła.
@@ -104,6 +143,12 @@ module RbTorchAI
         # Rozpoczyna nową epokę zbioru stanowego.
         def reset
           dataset.reset
+        end
+
+        private
+
+        def stack?
+          transform.instance_of?(Transforms::Stack)
         end
       end
 
@@ -122,6 +167,11 @@ module RbTorchAI
         # Odczytuje partię ze wspólnego źródła.
         def get_batch(request)
           get.get_batch(request)
+        end
+
+        # Gotowa partia ze wspólnego źródła albo nil.
+        def stacked_batch(request)
+          get.stacked_batch(request) if get.is_a?(BatchDataset)
         end
 
         # Rozmiar wspólnego źródła.
@@ -410,6 +460,11 @@ module RbTorchAI
         # Przykład o indeksie index.
         def get(index)
           TensorExample.new(invoke(:get, index))
+        end
+
+        # Wiersze partii.
+        def stacked_batch(indices)
+          select_rows(indices, tensor) if original_reads?(TensorDataset)
         end
 
         # Liczba przykładów (rozmiar pierwszego wymiaru).

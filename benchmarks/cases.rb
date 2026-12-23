@@ -98,6 +98,15 @@ module BenchmarkCases
         iterator.increment until iterator == T::Data::Iterator.new
       }
     },
+    # Ta sama epoka ze zbioru, który podaje gotowe partie.
+    'tensor_dataset_epoch_1024' => lambda {
+      set = T::Data::Datasets::TensorDataset.new(T.randn([1024, 16])).map(T::Data::Transforms::Stack.new)
+      options = T::Data::DataLoaderOptions.new(32)
+      lambda {
+        iterator = T::Data.make_data_loader(set, T::Data::Samplers::SequentialSampler, options).begin
+        iterator.increment until iterator == T::Data::Iterator.new
+      }
+    },
     'gc_10k_tensors' => lambda {
       kept = Array.new(10_000) { small }
       lambda {

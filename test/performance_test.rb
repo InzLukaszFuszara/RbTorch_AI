@@ -83,6 +83,16 @@ class PerformanceTest < Minitest::Test
     assert_operator ObjectSpace.memsize_of(T::Tensor.new), :<, 1000
   end
 
+  # Parametr, gradient i dane zbioru mają właściciela w C++, więc ich zwolnienie nie zależy od GC.
+  def test_memory_size_skips_tensors_kept_by_libtorch # rubocop:disable Metrics/AbcSize
+    layer = T::Nn::LinearImpl.new(100, 100)
+    assert_operator ObjectSpace.memsize_of(layer.parameters.first), :<, 1000
+    layer.forward(T.ones([1, 100])).sum.backward
+    assert_operator ObjectSpace.memsize_of(layer.parameters.first.grad), :<, 1000
+    assert_operator ObjectSpace.memsize_of(T::Data::Datasets::TensorDataset.new(T.ones([1000])).tensor), :<, 1000
+    assert_operator ObjectSpace.memsize_of(T::Nn::Functional.relu(T.ones([1000]))), :>=, 4000
+  end
+
   # 4 GB wyników kolejnych operacji; bez informacji dla GC proces trzyma je wszystkie.
   def test_garbage_tensors_do_not_accumulate
     skip 'Linux /proc' unless File.exist?('/proc/self/statm')

@@ -47,7 +47,8 @@ VALUE converted(at::Tensor result, VALUE dtype, VALUE device) {
     auto options = result.options();
     if (!NIL_P(dtype)) options = options.dtype(dtype_of(dtype));
     if (!NIL_P(device)) options = options.device(as_device(device));
-    return wrap_tensor(result.to(options));
+    result = result.to(options);
+    return wrap_tensor(result);
 }
 
 // _tensor_from_bytes(data, sizes, source dtype, dtype or nil, device or nil)
@@ -58,7 +59,28 @@ VALUE from_bytes(VALUE, VALUE data, VALUE sizes, VALUE source, VALUE dtype, VALU
         check_length(data, byte_count(shape, 8 * c10::elementSize(type)));
         auto result = at::empty(shape, type);
         if (auto n = RSTRING_LEN(data)) std::memcpy(result.mutable_data_ptr(), RSTRING_PTR(data), n);
-        return converted(result, dtype, device);
+        return converted(std::move(result), dtype, device);
+    });
+}
+
+// _tensor_from_shared_bytes(data, sizes, dtype): tensor over the memory of the String. The String is
+// frozen, so Ruby cannot move, shorten or free its bytes. A String that is not frozen gets its own
+// buffer first. The deleter may run in any thread: it only queues the release.
+VALUE from_shared_bytes(VALUE, VALUE data, VALUE sizes, VALUE source) {
+    return checked([&] {
+        auto shape = sizes_of(sizes);
+        auto type = dtype_of(source);
+        check_length(data, byte_count(shape, 8 * c10::elementSize(type)));
+        auto detach = [&] {
+            if (!OBJ_FROZEN(data)) rb_str_modify(data);
+            return rb_obj_freeze(data);
+        };
+        protect(detach);
+        auto* bytes = RSTRING_PTR(data);
+        TORCH_CHECK(reinterpret_cast<uintptr_t>(bytes) % c10::elementSize(type) == 0,
+                    "The bytes are not aligned for ", type, " elements; pass share: false or a copy of the String");
+        auto held = std::make_shared<gvl::Held>(data);
+        return wrap_tensor(at::from_blob(bytes, shape, [held](void*) {}, type));
     });
 }
 
@@ -71,7 +93,7 @@ VALUE from_bits(VALUE, VALUE data, VALUE sizes, VALUE dtype, VALUE device) {
         auto* in = reinterpret_cast<const uint8_t*>(RSTRING_PTR(data));
         auto* out = result.mutable_data_ptr<bool>();
         for (int64_t i = 0, n = result.numel(); i < n; ++i) out[i] = (in[i / 8] >> (i % 8)) & 1;
-        return converted(result, dtype, device);
+        return converted(std::move(result), dtype, device);
     });
 }
 
@@ -206,6 +228,7 @@ VALUE shares_memory(VALUE, VALUE narray, VALUE self) {
 void register_interop(VALUE mod) {
     VALUE target = rb_singleton_class(mod);
     rb_define_private_method(target, "_tensor_from_bytes", RUBY_METHOD_FUNC(from_bytes), 5);
+    rb_define_private_method(target, "_tensor_from_shared_bytes", RUBY_METHOD_FUNC(from_shared_bytes), 3);
     rb_define_private_method(target, "_tensor_from_bits", RUBY_METHOD_FUNC(from_bits), 4);
     rb_define_private_method(target, "_tensor_to_bytes", RUBY_METHOD_FUNC(to_bytes), 1);
     rb_define_private_method(target, "_tensor_to_bits", RUBY_METHOD_FUNC(to_bits), 1);

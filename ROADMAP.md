@@ -5611,17 +5611,32 @@ a z `gvl_threshold = nil` 82–198 ms, kosztem drugiego wątku.
 z progiem domyślnym, a z progiem 0 jedyny błąd to sprawdzenie wartości domyślnej.
 63 785 wywołań z tools/aten_verify.py z progiem 0 daje 0 rozbieżności z C++ i 6840 z 6840 zgodnych schematów. Windows, ARM64 i GPU: niesprawdzone.
 
-### 2.14 — Szybsze partie danych (planowane)
+### 2.14 — Szybsze partie danych (zrobione, wersja 2.14.0)
 
-DataLoader pobiera przykłady pojedynczo i składa je przez `Stack`. Dla 1024 przykładów same operacje na tensorach trwają 5,1 ms,
-a wybór całych partii przez `index_select` 1,6 ms.
+- [x] `TensorDataset`, `MNIST` i `NumoDataset` z `Transforms::Stack` wybierają całą partię jednym wywołaniem LibTorch, także po
+  `Transforms::Normalize`. Własny zbiór w pamięci robi to samo po zdefiniowaniu `stacked_batch`.
+- [x] Podklasy ze zmienionym `get`, gradienty, inne układy pamięci i błędne indeksy idą dotychczasową drogą z tymi samymi błędami.
+- [x] `from_bytes(..., share: true)` korzysta z pamięci napisu bez kopiowania.
+- [x] GC nie liczy już pamięci tensorów, które ma też LibTorch lub inny obiekt (parametry, gradienty, dane zbioru). W 2.12 każde ich pobranie
+  dodawało pełny rozmiar: w próbie pięć epok MNIST uruchomiło GC 781 razy, a po poprawce 4 razy.
 
-- [ ] Wybór całej partii w jednym wywołaniu dla zbiorów w pamięci (`TensorDataset`, MNIST) z `Transforms::Stack`,
-  z tym samym wynikiem i kolejnością.
-- [ ] `from_bytes` bez kopiowania (otwarty punkt z 2.11).
-- [ ] Pomiar DataLoader z wątkami po 2.13.
+Epoka z partiami po 32, w jednym wątku LibTorch, trzy rundy na przemian, najkrótszy czas:
 
-**Warunek odbioru:** epoka z tabeli powyżej co najmniej dwa razy szybsza niż w 2.12, te same partie przy tym samym ziarnie.
+| Zbiór | 2.12.0 [ms] | 2.14.0 [ms] | Przyspieszenie |
+|---|---:|---:|---:|
+| Własny zbiór z danymi w tensorach i `stacked_batch`, 1024 × 16 | 2,66 | 0,24 | 11× |
+| Ten sam zbiór bez `stacked_batch` | 2,70 | 2,99 | bez zmian |
+| `TensorDataset`, 1024 × 16 | 1,36 | 0,19 | 7,2× |
+| `MNIST`, 10 000 obrazów | 63,2 | 19,7 | 3,2× |
+| `MNIST` z `Normalize` | 112 | 28,5 | 3,9× |
+| `MNIST` z `Normalize` i 4 wątkami | 152 | 63,3 | 2,4× |
+
+Dla danych w pamięci wątki DataLoader spowalniają odczyt, bo partia powstaje szybciej niż przekazanie jej między wątkami.
+Mają sens, gdy `get` czyta pliki albo liczy w LibTorch na dużych tensorach.
+
+**Warunek odbioru** — spełniony na Linuksie x86_64 CPU dla zbiorów z gotową partią: epoka z tabeli wyjściowej po dodaniu `stacked_batch` jest 11 razy
+szybsza, a partie przy tym samym ziarnie są identyczne (test/batch_test.rb). Zbiór pobierany po jednym przykładzie nie przyspieszył.
+Windows, ARM64 i GPU: niesprawdzone.
 
 ### 2.15 — Wcześniejsze zwalnianie pamięci i krótsza budowa (planowane)
 
