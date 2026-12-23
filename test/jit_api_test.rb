@@ -148,6 +148,13 @@ class JitApiTest < Minitest::Test # rubocop:disable Metrics/ClassLength
     end
   end
 
+  # torch::jit::OperatorGenerator: ten sam wynik co Operator.new.
+  def test_operator_generator
+    operator = RbTorchAI::Jit.operator_generator('perf::same(Tensor x) -> Tensor', ->(stack) { stack })
+    assert_instance_of RbTorchAI::Jit::Operator, operator
+    assert_equal 'perf::same(Tensor x) -> Tensor', operator.schema.to_s
+  end
+
   private
 
   def stage_ids

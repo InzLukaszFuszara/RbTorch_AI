@@ -56,11 +56,21 @@ inline Registry& state() {
     static auto* registry = new Registry;
     return *registry;
 }
-// Tensors held by Ruby tensor wrappers (native.cpp Handle) and live Ruby Node wrappers.
-inline std::unordered_set<const at::Tensor*>& tensor_wrappers() {
-    static auto* set = new std::unordered_set<const at::Tensor*>;
-    return *set;
+// Tensor of a Ruby wrapper (native.cpp Handle). The wrappers form a list, so that creating and
+// freeing one needs no allocation or hashing. Requires the GVL (also safe in GC finalizers).
+struct TensorWrapper {
+    at::Tensor value;
+    TensorWrapper *previous = nullptr, *next = nullptr;
+    explicit TensorWrapper(at::Tensor input);
+    TensorWrapper(const TensorWrapper&) = delete;
+    TensorWrapper& operator=(const TensorWrapper&) = delete;
+    ~TensorWrapper();
+};
+inline TensorWrapper*& tensor_wrappers() {
+    static TensorWrapper* first = nullptr;
+    return first;
 }
+// Live Ruby Node wrappers.
 inline std::unordered_map<const void*, long>& node_wrappers() {
     static auto* map = new std::unordered_map<const void*, long>;
     return *map;
@@ -220,8 +230,8 @@ inline void mark_registry(void*) {
         it->second.refs += refs;
         if (fresh) pending.push_back(t);
     };
-    for (const auto* t : tensor_wrappers())
-        if (t->defined()) add(Target{t, nullptr}, 1);
+    for (const auto* wrapper = tensor_wrappers(); wrapper; wrapper = wrapper->next)
+        if (wrapper->value.defined()) add(Target{&wrapper->value, nullptr}, 1);
     for (const auto& [node, count] : node_wrappers())
         add(Target{nullptr, static_cast<torch::autograd::Node*>(const_cast<void*>(node))}, count);
     for (const auto& item : s.entries) {
@@ -276,12 +286,14 @@ inline NodeWrapper::~NodeWrapper() {
     if (found != node_wrappers().end() && --found->second <= 0) node_wrappers().erase(found);
     changed();
 }
-inline void add_tensor_wrapper(const at::Tensor* t) {
-    tensor_wrappers().insert(t);
+inline TensorWrapper::TensorWrapper(at::Tensor input) : value(std::move(input)), next(tensor_wrappers()) {
+    if (next) next->previous = this;
+    tensor_wrappers() = this;
     changed();
 }
-inline void remove_tensor_wrapper(const at::Tensor* t) {
-    tensor_wrappers().erase(t);
+inline TensorWrapper::~TensorWrapper() {
+    if (next) next->previous = previous;
+    (previous ? previous->next : tensor_wrappers()) = next;
     changed();
 }
 

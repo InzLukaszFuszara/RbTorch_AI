@@ -31,7 +31,10 @@ $INCFLAGS << " -isystem #{root.shellescape}/include"
 $INCFLAGS << " -isystem #{root.shellescape}/include/torch/csrc/api/include"
 # torch/csrc/profiler/kineto_shim.h (stage 1.5 profiler) includes <ActivityType.h> of Kineto.
 $INCFLAGS << " -isystem #{root.shellescape}/include/kineto" if File.directory?(File.join(root, 'include/kineto'))
-$CXXFLAGS << " -std=#{LibTorchVersion.cxx_standard(root)} -g0"
+# Ruby built with rbenv or ruby-build has an empty CXXFLAGS, so the level must be given here.
+# A faster build for development: --with-optflags=-O0.
+optimization = with_config('optflags', '-O2')
+$CXXFLAGS << " -std=#{LibTorchVersion.cxx_standard(root)} #{optimization} -g0"
 $LDFLAGS << " -L#{lib} -Wl,-rpath,#{lib}"
 $libs = "-ltorch -ltorch_cpu -lc10 #{$libs}"
 if enable_config('cuda', false)
@@ -61,14 +64,4 @@ create_makefile('rbtorch_ai/native')
 # mkmf discovers headers automatically but skips generated .inc files.
 File.open('Makefile', 'a') do |file|
   file.puts '$(OBJS): $(wildcard $(srcdir)/*.inc $(srcdir)/*.hpp)'
-  file.puts 'layers.o modules.o training.o archive.o accelerators.o: CXXFLAGS += -O0'
-  file.puts 'value_lifetime.o registry.o utilities.o shapes.o functions.o: CXXFLAGS += -O0'
-  file.puts 'handles.o conversions.o descriptors.o meta.o simple.o: CXXFLAGS += -O0'
-  file.puts 'buffers.o dispatching.o type_tools.o extras.o diagnostics.o support.o: CXXFLAGS += -O0'
-  file.puts 'numbers.o value_types.o containers.o tensor_impl.o c10_values.o: CXXFLAGS += -O0'
-  file.puts 'stable.o registration.o dictionary.o python.o custom.o frontend.o inputs.o: CXXFLAGS += -O0'
-  file.puts 'jit_api.o jit_ir.o jit_runtime.o jit_frontend.o jit_tracer.o jit_extras.o: CXXFLAGS += -O0'
-  file.puts 'c10_additions.o c10_devices.o: CXXFLAGS += -O0'
-  file.puts 'ext_misc.o ext_c10d.o ext_c10d_hooks.o ext_aoti.o ext_stable.o: CXXFLAGS += -O0'
-  file.puts 'ext_cuda.o ext_python.o ext_python_extras.o: CXXFLAGS += -O0'
 end

@@ -49,14 +49,36 @@ namespace ext { void register_misc(VALUE); void register_c10d(VALUE); void regis
 void register_dictionary(VALUE);
 void register_accelerators(VALUE, VALUE, VALUE);
 
+// CPU memory that is freed together with this tensor: a storage that no other tensor uses.
+size_t owned_bytes(const at::Tensor& value) {
+    if (!value.defined() || !value.has_storage() || !value.is_cpu()) return 0;
+    const auto& storage = value.unsafeGetTensorImpl()->unsafe_storage();
+    return storage.use_count() == 1 ? storage.sym_nbytes().maybe_as_int().value_or(0) : 0;
+}
+
+// Reports tensor memory to the GC. rb_gc_adjust_memory_usage only counts: Ruby compares the counter
+// with its limit in the next xmalloc, and a loop of tensor operations may never call it.
+void report_memory(size_t bytes) {
+    constexpr size_t step = 1 << 20;
+    static size_t unchecked = 0;  // guarded by the GVL
+    rb_gc_adjust_memory_usage(static_cast<ssize_t>(bytes));
+    unchecked += bytes;
+    if (unchecked < step) return;
+    unchecked = 0;
+    xfree(xmalloc(1));
+}
+
 // A Ruby tensor wrapper. gvl::tensor_wrappers lists them for the callback registry, which
-// tells TensorImpls owned only by Ruby from those held by C++ (gvl.hpp).
-struct Handle {
-    explicit Handle(at::Tensor input) : value(std::move(input)) { gvl::add_tensor_wrapper(&value); }
-    Handle(const Handle&) = delete;
-    Handle& operator=(const Handle&) = delete;
-    ~Handle() { gvl::remove_tensor_wrapper(&value); }
-    at::Tensor value;
+// tells TensorImpls owned only by Ruby from those held by C++ (gvl.hpp). The GC learns the
+// size of the tensor memory: without it a loop over large tensors keeps gigabytes of garbage.
+struct Handle : gvl::TensorWrapper {
+    explicit Handle(at::Tensor input) : gvl::TensorWrapper(std::move(input)), bytes(owned_bytes(value)) {
+        if (bytes) report_memory(bytes);
+    }
+    ~Handle() {
+        if (bytes) rb_gc_adjust_memory_usage(-static_cast<ssize_t>(bytes));
+    }
+    const size_t bytes;
 };
 
 // Marks hook Procs anchored on this tensor or its grad_fn.
@@ -64,8 +86,13 @@ void mark(void* ptr) { gvl::mark_tensor(static_cast<Handle*>(ptr)->value); }
 
 void release(void* ptr) { delete static_cast<Handle*>(ptr); }
 
+// ObjectSpace.memsize_of
+size_t memory_size(const void* ptr) {
+    return ptr ? sizeof(Handle) + static_cast<const Handle*>(ptr)->bytes : 0;
+}
+
 const rb_data_type_t type_descriptor = {
-    "RbTorchAI::Tensor", {mark, release}, nullptr, nullptr,
+    "RbTorchAI::Tensor", {mark, release, memory_size}, nullptr, nullptr,
     RUBY_TYPED_FREE_IMMEDIATELY
 };
 

@@ -6,6 +6,7 @@ na Windows x64. [Plan 1.2–2.0](#plan-pokrycia-api) rozdziela dalsze prace
 i określa, kiedy można potwierdzić pełną zgodność.
 [Plan 2.1–2.6](#plan-aktualizacji-do-libtorch-215-2126) przenosi gem na LibTorch 2.15.0.
 [Plan 2.7–2.10](#plan-zgodności-z-numo-i-polars-27210) dodaje wymianę danych z Numo::NArray i Ruby Polars.
+[Plan 2.12–2.15](#plan-wydajności-212215) przyspiesza działanie gema.
 
 ## Kamienie milowe
 
@@ -53,6 +54,10 @@ Wersja 0.9 rozróżnia wiązania natywne i adaptery zgodne z nagłówkami LibTor
 | 2.10.1 | Podklasy Ruby modułów `nn` | 2.10.1 — podklasy `Nn::Module` i gotowych warstw; bez `clone` i `replicate` |
 | 2.10.2 | Windows, Ruby 3.1–4.0 i CI | 2.10.2 — MSVC z LibTorch 2.15, CI na Ubuntu, Windows i Wine |
 | 2.11 | Wymiana bajtów | 2.11.0 — `from_bytes` i `to_bytes` dla mostu ROS 2 |
+| 2.12 | Kompilacja, dyspozytor i pamięć | 2.12.0 — operatory na małych tensorach 3–10 razy szybsze, pamięć w pętli 4,3 → 0,2 GB |
+| 2.13 | Obliczenia bez GVL | planowane |
+| 2.14 | Szybsze partie danych | planowane |
+| 2.15 | Wcześniejsze zwalnianie pamięci i krótsza budowa | planowane |
 
 Dla nowego kodu każdy etap wymaga testów zgodności, RDoc, RuboCop i instalacji z gema.
 Wersje 1.2–1.9 mają kryteria odbioru dla swoich obszarów. Wynik globalny
@@ -5522,3 +5527,92 @@ po 1024) maksimum w każdych kolejnych 10 mln wierszy pozostaje poniżej 1 GB i 
 - [x] Referencja torch::nn niezależna od kolejności losowania wag w konstruktorze LibTorch.
 - [ ] macOS na Apple Silicon: niesprawdzone.
 - [ ] Windows ARM64: PyPI nie ma dla niego pakietu torch 2.15.0.
+
+## Plan wydajności (2.12–2.15)
+
+Cel: czas operacji z Ruby bliski C++ bez zmiany wyników i API. Każdy etap zaczyna się i kończy pomiarem
+z [benchmarks](benchmarks/README.md), a zmiana bez mierzalnego zysku nie trafia do wydania.
+
+### Pomiary wyjściowe (2.11.0)
+
+Dodanie dwóch małych tensorów trwało 14,5 µs, a w C++ 0,52 µs. Przyczyny:
+
+| Przyczyna | Skutek |
+|---|---|
+| `extconf.rb` nie ustawiał poziomu optymalizacji, a dla 49 z 58 plików wymuszał `-O0` | Z Ruby z rbenv i ruby-build cały kod wiązań działał bez optymalizacji |
+| Odrzucenie przeciążenia przez wyjątek C++ | Kilka µs dla metod z wieloma przeciążeniami, np. `to` i `+` ze skalarem |
+| GC nie znał rozmiaru tensorów | Pętla 1000 × 4 MB trzymała 4,3 GB, a każda operacja dostawała nową pamięć od systemu |
+| Ogólna konwersja każdej liczby w `tensor` | 47 ms dla 100 tys. liczb |
+
+### 2.12 — Kompilacja, dyspozytor i pamięć (zrobione, wersja 2.12.0)
+
+- [x] `-O2` dla całego rozszerzenia na Linuksie. Czas budowy na 4 rdzeniach: 4:00 → 4:52 min, biblioteka: 80 → 21 MB.
+- [x] Dyspozytor odrzuca typy bez wyjątków, a opis argumentów schematu powstaje raz, przy rejestracji.
+- [x] Uchwyty tensorów na liście zamiast w tablicy mieszającej.
+- [x] GC zna rozmiar pamięci CPU: pętla 1000 × 4 MB zajmuje 0,2 GB. Widoki i pamięć współdzielona nie są liczone.
+- [x] Szybkie wczytywanie liczb w `RbTorchAI.tensor`.
+- [x] Benchmarki Ruby i C++.
+
+Najkrótszy czas z trzech rund wykonanych na przemian, Ruby 3.3.6, LibTorch 2.15.0 CPU, jeden wątek, współdzielona maszyna x86_64:
+
+| Operacja | 2.11.0 [µs] | 2.12.0 [µs] | Przyspieszenie | C++ [µs] |
+|---|---:|---:|---:|---:|
+| `x.add(x)`, 2×3 | 14,5 | 1,82 | 7,98× | 0,52 |
+| `x + 1.5`, 2×3 | 15,4 | 3,70 | 4,17× | 1,82 |
+| `x.add_(x, alpha: 0)`, 2×3 | 12,6 | 1,21 | 10,4× | 0,34 |
+| `x.relu`, 2×3 | 6,18 | 1,86 | 3,32× | 0,53 |
+| `x.reshape([3, 2])` | 11,7 | 1,49 | 7,83× | 0,33 |
+| `x.to(:float64)` | 26,9 | 3,00 | 8,95× | 0,68 |
+| `zeros([2, 3], dtype: :float64)` | 11,0 | 1,89 | 5,84× | 0,33 |
+| `cat` ośmiu tensorów | 13,1 | 2,58 | 5,09× | 0,92 |
+| Warstwa `Linear` 4→4 | 12,0 | 8,32 | 1,45× | 3,36 |
+| Sieć z dwiema warstwami, 32 wiersze | 38,9 | 17,4 | 2,24× | 12,1 |
+| `SGD#step` | 4,66 | 3,23 | 1,44× | 2,58 |
+| `Adam#step` | 48,5 | 41,0 | 1,18× | 35,5 |
+| Krok treningu, 32×16 | 181 | 98,6 | 1,84× | 76,0 |
+| Krok treningu, 4096×1024 | 7135 | 5867 | 1,22× | 6565 |
+| `from_blob`, 100 tys. liczb | 4305 | 438 | 9,83× | – |
+| `tensor`, 100 tys. liczb | 46524 | 1739 | 26,8× | – |
+| `x + 1.0`, 4 MB | 2054 | 792 | 2,59× | 370 |
+| Epoka DataLoader, 1024 przykłady | 18674 | 3461 | 5,40× | – |
+
+W warstwie `Linear` kod wiązań zajmuje 4% czasu. Reszta różnicy względem C++ to głównie malloc: GC zwalnia tensory
+później i partiami, więc kolejna operacja rzadziej dostaje pamięć z cache procesora.
+
+**Warunek odbioru** — spełniony na Linuksie x86_64 CPU: wszystkie pliki testów przechodzą, a 63 785 wywołań z tools/aten_verify.py
+daje 0 rozbieżności z C++ i 6840 z 6840 zgodnych schematów. Windows (flagi bez zmian), ARM64 i GPU: niesprawdzone.
+
+### 2.13 — Obliczenia bez GVL (planowane)
+
+Operatory trzymają dziś GVL. Cztery wątki Ruby z czterokrotną pracą (`matmul` 600×600) potrzebują 735 ms, a jeden wątek ze swoją
+częścią 199 ms. Mnożenie 3000×3000 zatrzymuje pozostałe wątki Ruby na około 0,6 s.
+
+- [ ] Zwalnianie GVL dla dużych operacji w dyspozytorze, warstwach `nn` i kroku optymalizatora. Próg według liczby elementów,
+  bo samo zwolnienie kosztuje i spowolniłoby małe operacje.
+- [ ] Operatory i hooki zdefiniowane w Ruby odzyskują GVL przez `gvl::callback`.
+- [ ] Argumenty żyją do końca operacji także wtedy, gdy inny wątek zmieni lub zamknie obiekt Ruby.
+- [ ] Zasady współbieżnych zmian tego samego tensora opisane w README.
+
+**Warunek odbioru:** cztery wątki kończą powyższą pracę w czasie poniżej 300 ms na 4 rdzeniach, przerwa innego wątku nie przekracza 20 ms,
+a przypadki na małych tensorach nie zwalniają o więcej niż 5%.
+
+### 2.14 — Szybsze partie danych (planowane)
+
+DataLoader pobiera przykłady pojedynczo i składa je przez `Stack`. Dla 1024 przykładów same operacje na tensorach trwają 5,1 ms,
+a wybór całych partii przez `index_select` 1,6 ms.
+
+- [ ] Wybór całej partii w jednym wywołaniu dla zbiorów w pamięci (`TensorDataset`, MNIST) z `Transforms::Stack`,
+  z tym samym wynikiem i kolejnością.
+- [ ] `from_bytes` bez kopiowania (otwarty punkt z 2.11).
+- [ ] Pomiar DataLoader z wątkami po 2.13.
+
+**Warunek odbioru:** epoka z tabeli powyżej co najmniej dwa razy szybsza niż w 2.12, te same partie przy tym samym ziarnie.
+
+### 2.15 — Wcześniejsze zwalnianie pamięci i krótsza budowa (planowane)
+
+- [ ] Zwalnianie tensorów pośrednich na końcu bloku, bez czekania na GC. Projekt API wymaga decyzji, bo nie ma go w PyTorch C++.
+- [ ] Rozmiar pamięci GPU zgłaszany GC. Wymaga testu na sprzęcie.
+- [ ] Krótsza budowa: simple.cpp kompiluje się 125 s. Podział wygenerowanego pliku lepiej wykorzysta rdzenie.
+  Prekompilowany nagłówek nie pomógł w próbie na dwóch plikach (28,5 → 26,4 s i 14,5 → 15,0 s) i zajmował 700 MB.
+
+**Warunek odbioru:** `x + 1.0` na 4 MB poniżej 1,5 czasu C++ w bloku zwalniającym, budowa na 4 rdzeniach poniżej 4 min.

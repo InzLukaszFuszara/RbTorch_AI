@@ -10,17 +10,23 @@ using Shape = std::vector<int64_t>;
 struct Input {
     std::vector<at::Scalar> values;
 
+    Shape append(const at::Scalar& scalar) {
+        TORCH_CHECK(values.empty() || values.front().type() == scalar.type(), "Expected homogeneous tensor data");
+        values.push_back(scalar);
+        return {};
+    }
+
     Shape read(VALUE value, int depth = 0) {
         if (!RB_TYPE_P(value, T_ARRAY)) {
+            if (RB_FLOAT_TYPE_P(value)) return append(RFLOAT_VALUE(value));
+            if (FIXNUM_P(value)) return append(static_cast<int64_t>(FIX2LONG(value)));
             auto scalar = argument(value, c10::NumberType::get()).toScalar();
-            TORCH_CHECK(values.empty() || values.front().type() == scalar.type(),
-                        "Expected homogeneous tensor data");
-            values.push_back(scalar);
-            return {};
+            return append(scalar);
         }
         TORCH_CHECK(depth < 64, "Too many dimensions or circular array");
         long count = RARRAY_LEN(value);
         Shape shape;
+        if (!depth) values.reserve(count);
         for (long i = 0; i < count; ++i) {
             auto child = read(rb_ary_entry(value, i), depth + 1);
             if (!i) shape = std::move(child);
