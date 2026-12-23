@@ -2,6 +2,28 @@
 
 ## Niewydane
 
+## 2.12.0
+
+Wydajność. Wyniki pomiarów i dalszy plan: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
+
+### Zmienione
+
+- Rozszerzenie na Linuksie kompiluje się z `-O2`. Wcześniej 49 z 58 plików miało `-O0`, a z Ruby z rbenv lub ruby-build
+  całe rozszerzenie powstawało bez optymalizacji. Budowa trwa o około 20% dłużej, a biblioteka zmalała z 80 do 21 MB.
+- Wybór przeciążenia ATen odrzuca niepasujące schematy bez wyjątków C++ i korzysta z danych zapisanych przy rejestracji.
+  Wybrane przeciążenia i błędy się nie zmieniły.
+- GC zna rozmiar pamięci tensorów CPU. Pętla tysiąca operacji na 4 MB danych zajmuje około 0,2 GB zamiast 4,3 GB.
+  `ObjectSpace.memsize_of(tensor)` podaje ten rozmiar.
+- `RbTorchAI.tensor` szybciej czyta tablice Integer i Float.
+
+### Dodane
+
+- [Benchmarki](benchmarks/README.md) gema i program porównawczy w C++.
+
+### Naprawione
+
+- `Jit.operator_generator` zawsze zgłaszał TypeError.
+
 ## 2.11.0
 
 ### Dodane

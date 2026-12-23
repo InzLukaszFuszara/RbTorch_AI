@@ -48,7 +48,60 @@ bool symbolic_value(VALUE);
 bool reduced_number(VALUE, double&);
 namespace containers { bool native(VALUE, Box&); }
 
+// The dtype named by a Symbol or a String, or nullopt.
+std::optional<at::ScalarType> named_dtype(VALUE value) {
+    if (SYMBOL_P(value)) {
+        static const auto ids = [] {
+            std::unordered_map<ID, at::ScalarType> result;
+            for (auto entry : dtypes) result.emplace(rb_intern(entry.first), entry.second);
+            return result;
+        }();
+        auto found = ids.find(rb_sym2id(value));
+        return found == ids.end() ? std::nullopt : std::make_optional(found->second);
+    }
+    auto name = string_arg(value);
+    for (auto entry : dtypes) if (name == entry.first) return entry.second;
+    return std::nullopt;
+}
+
+bool is_tensor(VALUE value) {
+    return RB_TYPE_P(value, T_DATA) && rb_typeddata_is_kind_of(value, &type_descriptor);
+}
+
+// Objects of the gem that stand for another value: Scalar, ArrayRef, SymInt, List, TensorOptions...
+// Built-in Ruby values and tensors never need the conversions of such objects.
+bool converted_object(VALUE value) {
+    return !RB_SPECIAL_CONST_P(value) && (RB_BUILTIN_TYPE(value) == T_OBJECT ||
+        (RB_BUILTIN_TYPE(value) == T_DATA && !rb_typeddata_is_kind_of(value, &type_descriptor)));
+}
+
+// True when argument(value, type) would throw Mismatch, decided without a C++ exception, which costs
+// more than a whole operator call. False means "not known": argument() still checks the value.
+bool rejected(VALUE value, Kind kind) {
+    if (converted_object(value)) return false;
+    switch (kind) {
+    case Kind::TensorType: return !is_tensor(value);
+    case Kind::ListType: return !RB_TYPE_P(value, T_ARRAY);
+    case Kind::IntType:
+    case Kind::SymIntType: return !RB_INTEGER_TYPE_P(value);
+    case Kind::FloatType: return !RB_INTEGER_TYPE_P(value) && !RB_FLOAT_TYPE_P(value);
+    case Kind::NumberType:
+        return !RB_INTEGER_TYPE_P(value) && !RB_FLOAT_TYPE_P(value) && value != Qtrue && value != Qfalse &&
+               !RB_TYPE_P(value, T_COMPLEX);
+    case Kind::BoolType: return value != Qtrue && value != Qfalse;
+    case Kind::DeviceObjType: return (!SYMBOL_P(value) && !RB_TYPE_P(value, T_STRING)) || named_dtype(value);
+    case Kind::ScalarTypeType: return (!SYMBOL_P(value) && !RB_TYPE_P(value, T_STRING)) || !named_dtype(value);
+    case Kind::StringType:
+    case Kind::LayoutType:
+    case Kind::MemoryFormatType: return !SYMBOL_P(value) && !RB_TYPE_P(value, T_STRING);
+    default: return false;
+    }
+}
+
+Box argument_value(VALUE value, const c10::TypePtr& type);
+
 Box argument(VALUE value, const c10::TypePtr& type) {
+    if (!converted_object(value)) return argument_value(value, type);
     Box container;
     if (RB_TYPE_P(value, T_DATA) && containers::native(value, container)) {
         if (!container.type()->isSubtypeOf(*type)) throw Mismatch{};
@@ -74,18 +127,24 @@ Box argument(VALUE value, const c10::TypePtr& type) {
         for (auto entry : dtypes)
             if (entry.second == c10::typeMetaToScalarType(dtype)) value = ID2SYM(rb_intern(entry.first));
     }
+    return argument_value(value, type);
+}
+
+// A value after the conversions of argument().
+Box argument_value(VALUE value, const c10::TypePtr& type) {
     switch (type->kind()) {
     case Kind::OptionalType:
         if (NIL_P(value)) return {};
-        return argument(value, type->cast<c10::OptionalType>()->getElementType());
+        return argument(value, type->castRaw<c10::OptionalType>()->getElementType());
     case Kind::AnyType:
     case Kind::DictType:
     case Kind::TupleType: return nested_argument(value, type);
     case Kind::ListType: {
         if (!RB_TYPE_P(value, T_ARRAY)) throw Mismatch{};
-        auto element = type->cast<c10::ListType>()->getElementType();
+        const auto& element = type->castRaw<c10::ListType>()->getElementType();
         c10::impl::GenericList list(element->kind() == Kind::SymIntType ?
                                      c10::IntType::get() : element);
+        list.reserve(RARRAY_LEN(value));
         for (long i = 0; i < RARRAY_LEN(value); ++i)
             list.push_back(argument(rb_ary_entry(value, i), element));
         return list;
@@ -124,12 +183,12 @@ Box argument(VALUE value, const c10::TypePtr& type) {
     case Kind::DeviceObjType: {
         if (rb_obj_is_kind_of(value, device_class)) return device_ref(value);
         auto device = string_arg(value);
-        for (auto entry : dtypes) if (device == entry.first) throw Mismatch{};
+        if (named_dtype(value)) throw Mismatch{};
         return at::Device(device);
     }
     case Kind::ScalarTypeType:
-        for (auto entry : dtypes)
-            if (string_arg(value) == entry.first) return entry.second;
+        if (!SYMBOL_P(value) && !RB_TYPE_P(value, T_STRING)) break;
+        if (auto dtype = named_dtype(value)) return *dtype;
         break;
     case Kind::LayoutType:
         for (const auto& entry : layouts) if (string_arg(value) == entry.first) return entry.second;
@@ -214,11 +273,22 @@ VALUE results(const Stack& stack, const c10::FunctionSchema& schema, const Write
     return result;
 }
 
+// What bind_arguments needs to know about a schema argument, read once at registration.
+struct Parameter {
+    const c10::Argument* schema;  // owned by the registered operator
+    VALUE key;                    // Symbol of the name (never collected)
+    int position;                 // index in argv, or -1 for the receiver
+    Kind kind;                    // of the element for an optional type
+    bool optional;
+    bool self;
+    bool writes;
+    int64_t bool_count;           // length of a fixed-size bool list, or -1
+};
+
 struct Overload {
     bool factory;
     c10::OperatorHandle op;
-    std::vector<ID> keys;
-    std::vector<int> positions;
+    std::vector<Parameter> parameters;
     bool returns_self = false;   // see add_overload
     bool options = false;        // the schema has dtype, layout, device and pin_memory
 };
@@ -235,41 +305,38 @@ VALUE audit_reset(VALUE) { audit_overload.clear(); return Qnil; }
 // arguments bound to a type that is not optional. Dispatch prefers the binding candidate
 // with the fewest defaults and then the most exact arguments, as C++ overload resolution
 // prefers the declaration without default arguments and without conversions to optional.
-Stack bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* argv, VALUE kwargs, Writes& writes,
-                     int& defaults, int& exact, VALUE& self_value) {
-    Stack stack;
+// Returns false (or throws Mismatch) when the arguments do not fit the candidate.
+bool bind_arguments(const Overload& candidate, VALUE self, int argc, VALUE* argv, VALUE kwargs, Stack& stack,
+                    Writes& writes, int& defaults, int& exact, VALUE& self_value) {
     defaults = 0;
     exact = 0;
     self_value = Qundef;
-    const auto& args = candidate.op.schema().arguments();
-    if (argc + (NIL_P(self) ? 0 : 1) > static_cast<int>(args.size())) throw Mismatch{};
+    if (argc + (NIL_P(self) ? 0 : 1) > static_cast<int>(candidate.parameters.size())) return false;
     size_t unused = NIL_P(kwargs) ? 0 : RHASH_SIZE(kwargs);
-    for (size_t i = 0; i < args.size(); ++i) {
-        const auto& arg = args[i];
+    stack.reserve(candidate.parameters.size());
+    for (const auto& parameter : candidate.parameters) {
         VALUE value = Qundef;
-        int position = candidate.positions[i];
-        if (position < 0) value = self;
-        else if (position < argc) value = argv[position];
+        if (parameter.position < 0) value = self;
+        else if (parameter.position < argc) value = argv[parameter.position];
         else if (unused) {
-            value = rb_hash_lookup2(kwargs, ID2SYM(candidate.keys[i]), Qundef);
+            value = rb_hash_lookup2(kwargs, parameter.key, Qundef);
             if (value != Qundef) --unused;
         }
         if (value != Qundef) {
-            if (arg.name() == "self") self_value = value;
-            if (arg.N() && RB_TYPE_P(value, T_ARRAY) &&
-                arg.type()->str().find("bool") != std::string::npos &&
-                *arg.N() != RARRAY_LEN(value)) throw Mismatch{};
-            stack.push_back(argument(value, arg.real_type()));
-            if (arg.real_type()->kind() != Kind::OptionalType) ++exact;
-            if (arg.alias_info() && arg.alias_info()->isWrite() && stack.back().isTensor())
+            if (parameter.self) self_value = value;
+            if (parameter.bool_count >= 0 && RB_TYPE_P(value, T_ARRAY) &&
+                parameter.bool_count != RARRAY_LEN(value)) return false;
+            if (!(parameter.optional && NIL_P(value)) && rejected(value, parameter.kind)) return false;
+            stack.push_back(argument(value, parameter.schema->real_type()));
+            if (!parameter.optional) ++exact;
+            if (parameter.writes && stack.back().isTensor())
                 writes.emplace_back(stack.back().toTensor(), value);
-        } else if (arg.default_value()) {
-            stack.push_back(*arg.default_value());
+        } else if (parameter.schema->default_value()) {
+            stack.push_back(*parameter.schema->default_value());
             ++defaults;
-        } else throw Mismatch{};
+        } else return false;
     }
-    if (unused) throw Mismatch{};
-    return stack;
+    return !unused;
 }
 
 template<bool instance, bool symint = false>
@@ -278,7 +345,7 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
     ID id = rb_frame_this_func();
     VALUE kwargs = rb_keyword_given_p() ? argv[--argc] : Qnil;
     // A trailing TensorOptions object expands to keywords, as C++ expands it to four optionals.
-    bool options = argc && rb_obj_is_kind_of(argv[argc - 1], options_class);
+    bool options = argc && converted_object(argv[argc - 1]) && rb_obj_is_kind_of(argv[argc - 1], options_class);
     if (options) {
         VALUE opts = argv[--argc];
         kwargs = NIL_P(kwargs) ? rb_hash_new() : rb_hash_dup(kwargs);
@@ -321,7 +388,8 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
             int defaults = 0, exact = 0;
             VALUE trial_self = Qundef;
             try {
-                trial = bind_arguments(candidate, self, argc, argv, kwargs, trial_writes, defaults, exact, trial_self);
+                if (!bind_arguments(candidate, self, argc, argv, kwargs, trial, trial_writes, defaults, exact, trial_self))
+                    continue;
             } catch (const Mismatch&) {
                 continue;
             }
@@ -372,7 +440,7 @@ void add_overload(VALUE mod, int owner, const char* ruby, const char* name, cons
     auto op = c10::Dispatcher::singleton().findSchemaOrThrow(name, overload);
     if (op.schema().name() == "aten::normal" && op.schema().overload_name() != "float_float")
         factory = false;
-    Overload candidate{factory, op, {}, {}};
+    Overload candidate{factory, op, {}};
     const auto& args = op.schema().arguments();
     // LibTorch 2.8.0 and 2.15.0: the typed at::resize_out and at::resize_as_out return self,
     // while the boxed kernel returns out. Ruby follows the C++ API.
@@ -388,11 +456,17 @@ void add_overload(VALUE mod, int owner, const char* ruby, const char* name, cons
     int input = first ? std::count_if(args.begin(), args.end(),
         [](const auto& arg) { return arg.is_out(); }) : 0;
     for (size_t i = 0; i < args.size(); ++i) {
-        candidate.keys.push_back(rb_intern(args[i].name().c_str()));
         int position = -1;
         if (static_cast<int>(i) != receiver)
             position = first && args[i].is_out() ? output++ : input++;
-        candidate.positions.push_back(position);
+        const auto& type = args[i].real_type();
+        bool optional = type->kind() == Kind::OptionalType;
+        bool flags = args[i].N() && args[i].type()->str().find("bool") != std::string::npos;
+        candidate.parameters.push_back({
+            &args[i], ID2SYM(rb_intern(args[i].name().c_str())), position,
+            optional ? type->castRaw<c10::OptionalType>()->getElementType()->kind() : type->kind(), optional,
+            args[i].name() == "self", args[i].alias_info() && args[i].alias_info()->isWrite(),
+            flags ? *args[i].N() : -1});
     }
     candidates.push_back(std::move(candidate));
 }

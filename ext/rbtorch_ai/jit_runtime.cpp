@@ -369,8 +369,7 @@ void define_operators(VALUE jit) {
     JSDEF(jit, "alias_analysis_has_special_case_for", 1, 1, return flag(tj::aliasAnalysisHasSpecialCaseFor(symbol(argv[0]))););
     JSDEF(jit, "operator_generator", 2, 5, {
         // (schema_string, proc, alias_kind = nil) or (name, overload, arguments, returns, proc[, alias_kind])
-        if (argc >= 5) return rb_funcall(operator_class, rb_intern("new"), argc, argv);
-        return rb_funcall(operator_class, rb_intern("new"), argc, argv);
+        return rb_funcallv(operator_class, rb_intern("new"), argc, argv);
     });
     // RegisterOperators: registration ends with #close (C++ destructor) as in C++ (none: operators stay).
     JSDEF(registration_class, "new", 0, 1, {
