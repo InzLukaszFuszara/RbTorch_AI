@@ -5,7 +5,7 @@
 Zaczynasz? 35 tutoriali po polsku i angielsku, od pierwszego tensora po transformer, jest na stronie
 [inzlukaszfuszara.github.io/RbTorch_AI](https://inzlukaszfuszara.github.io/RbTorch_AI/). Bez internetu otwórz w przeglądarce plik docs/index.html z repozytorium.
 
-Gem `rbtorch_ai` 2.12.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
+Gem `rbtorch_ai` 2.15.0 udostępnia operacje ATen, typy c10, autograd, 100 funkcji sieci neuronowych, moduły torch::nn, dane, optymalizatory, serializację, strumienie urządzeń, rejestrację operatorów i rozszerzenia (c10d, AOTInductor, CPython).
 Wersja 1.1.0 wprowadza natywną konfigurację Windows x64 dla Ruby MSVC i LibTorch CPU.
 Wersja 1.2.0 dodaje [inwentaryzację API](audit/README.md#wersja-120) bez zmian w interfejsie Ruby.
 Wersja 1.3.0 dodaje C10::IValue, kolekcje, konkretne wartości SymInt, SymFloat i SymBool oraz rozszerza TensorOptions.
@@ -28,7 +28,7 @@ Wersja 2.10.0 dodaje zbiory `PolarsDataset` i `PolarsBatches` ([CHANGELOG](CHANG
 Wersja 2.10.1 naprawia [podklasy Ruby modułów](#własny-moduł) ([CHANGELOG](CHANGELOG.md#2101)).
 Wersja 2.10.2 naprawia budowę na Windows (MSVC) i z Ruby 3.1 ([CHANGELOG](CHANGELOG.md#2102)).
 Wersja 2.11.0 dodaje opcjonalną wymianę [bajtów](#bajty), z której korzysta most ROS 2 ([CHANGELOG](CHANGELOG.md#2110)).
-Wersja 2.12.0 przyspiesza wywołania operatorów i ogranicza [zużycie pamięci](#wydajność) ([CHANGELOG](CHANGELOG.md#2120)).
+Wersja 2.15.0 dodaje [wcześniejsze zwalnianie pamięci](#zwalnianie-pamięci) i skraca budowę, 2.14.0 przyspieszyła [partie danych](#wydajność), 2.13.0 wykonuje duże obliczenia [bez blokady Ruby](#wątki), a 2.12.0 przyspieszyła wywołania operatorów ([CHANGELOG](CHANGELOG.md#2150)).
 [CI](.github/workflows/ci.yml) buduje gem i uruchamia testy oraz tutoriale na Ruby 3.1, 3.2, 3.3, 3.4 i 4.0: Ubuntu 24.04 x86_64 i ARM64 (GCC 13), Windows Server 2022 (MSVC)
 i Linux z MSVC w Wine, zawsze z LibTorch 2.15.0 CPU. Uruchom je ręcznie w zakładce Actions. Wersje do 2.0.0 sprawdzano z LibTorch 2.8.0.
 Potrzebujesz Ruby >= 3.1 z nagłówkami, make, kompilatora C++20 i rozpakowanego
@@ -272,7 +272,7 @@ end
 `:impl` i klucz dyspozytora, np. `:CPU`. Rejestracje operatorów są globalne.
 Zachowaj bibliotekę przez cały czas używania operatorów. `reset` usuwa wpisy,
 `close` zwalnia bibliotekę. Metody `def` i `impl` przyjmują blok lub
-`CppFunction`. Jądra Ruby wymagają GVL. Argumenty tensorowe to
+`CppFunction`. Jądra Ruby działają w wątkach Ruby i same przejmują GVL. Argumenty tensorowe to
 `RbTorchAI::Tensor`, a wiele wyników zwraca się jako tablicę. Obie fabryki
 boxed korzystają z funktora C++. Wariant unboxed obsługuje Tensor → Tensor.
 
@@ -550,7 +550,7 @@ p x.grad.item # 8.0
 Używaj nazwanych klas dostępnych pod tą samą stałą przez cały czas życia grafu.
 Obie metody przyjmują i zwracają tablice. `backward` zwraca jeden gradient na wejście,
 w tym `nil` dla brakującego gradientu. Kontekst przekazany przez silnik jest ważny
-tylko podczas wywołania. Bloki Ruby oraz własne funkcje wymagają GVL.
+tylko podczas wywołania. Bloki Ruby oraz własne funkcje działają z GVL.
 
 ## Metody Tensor i bufory wyjściowe
 
@@ -593,7 +593,7 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 * Tablice reprezentują listy, kształty i wyniki wielokrotne. Wymiary SymInt przyjmują
   konkretne liczby całkowite. `nil` odpowiada pustej wartości opcjonalnej.
 * `item` zwraca skalar Ruby zgodny z typem tensora. Błędne argumenty powodują
-  TypeError, błędy wykonania LibTorch powodują RuntimeError. Operacje trzymają GVL.
+  TypeError, błędy wykonania LibTorch powodują RuntimeError. O zwalnianiu GVL i wątkach mówi rozdział [Wątki](#wątki).
 * `from_blob([1, 2], [2])` i `for_blob([1, 2], [2]).make_tensor` kopiują płaską
   tablicę do natywnego bufora float32 CPU. Tensor współdzieli ten bufor i zachowuje
   go przy życiu. Późniejsze zmiany tablicy Ruby nie wpływają na tensor.
@@ -608,10 +608,68 @@ Opcje TensorOptions przekazuje się osobno, np. `dtype: :float64, device: 'cpu'`
 * Tensor bez odwołań zwalnia GC. Od 2.12.0 zna on rozmiar pamięci CPU i uruchamia się częściej przy dużych tensorach.
   Pamięci GPU nie widzi: po dużych obliczeniach wywołaj `GC.start`.
 * W pętli na dużych tensorach używaj operacji w miejscu (`add_`, `mul_`) albo z buforem wyniku (`add_out`).
+* Dane w tensorach podawaj modelowi przez `TensorDataset`, `NumoDataset` albo własny zbiór ze `stacked_batch`, bo cała partia
+  powstaje wtedy jednym wywołaniem:
+
+  ```ruby
+  class Pairs < RbTorchAI::Data::Datasets::Dataset
+    def initialize(x, y) = (super(); @x = x; @y = y)
+    def size = @x.sizes.first
+    def get(index) = RbTorchAI::Data::Example.new(@x.select(0, index), @y.select(0, index))
+    def stacked_batch(indices) = select_rows(indices, @x, @y)
+  end
+  loader = RbTorchAI::Data.make_data_loader(Pairs.new(x, y).map(RbTorchAI::Data::Transforms::Stack.new), 32)
+  ```
+* Duży plik binarny wczytasz bez kopiowania przez `from_bytes(File.binread(path), shape, :uint8, share: true)`. Taki tensor tylko czytaj.
 * Do wczytania dużych danych użyj `from_bytes`, Numo albo Polars, bo tablica Ruby tworzy obiekt lub wpis dla każdej liczby.
 * Ewaluację modelu wykonuj w bloku `RbTorchAI::NoGradGuard.new { ... }`, żeby nie budować grafu gradientów.
 
 [Benchmarki](benchmarks/README.md) porównują gem z tymi samymi operacjami w C++.
+
+## Wątki
+
+Od 2.13 duże obliczenia zwalniają GVL, więc inne wątki Ruby działają w ich trakcie, a kilka wątków może liczyć równolegle.
+Dotyczy to operatorów ATen, warstw i funkcji `nn`, kroku optymalizatora i, jak wcześniej, `backward`.
+
+```ruby
+results = batches.map { |batch| Thread.new { RbTorchAI::NoGradGuard.new { model.forward(batch) } } }.map(&:value)
+```
+
+* Próg to 262 144 elementy tensorów wejściowych, a w warstwach także parametrów. Mniejsze operacje, widoki i metadane trzymają GVL.
+  `RbTorchAI.gvl_threshold = 50_000` zmienia próg dla całego procesu, a `nil` wyłącza zwalnianie.
+* Jeśli inny wątek liczy bez przerwy w samym Ruby, odzyskanie GVL trwa do 100 ms (przydział czasu w Ruby). Gem ogranicza
+  wtedy zwalnianie, a wątki dzielą się czasem mniej więcej po połowie. Gdy ważniejsze są obliczenia, ustaw próg `nil` albo,
+  od Ruby 3.4, skróć przydział zmienną `RUBY_THREAD_TIMESLICE`.
+* Wiele wątków może czytać ten sam tensor lub model. Zmiany w miejscu, `resize_`, krok optymalizatora i trening jednego modelu
+  chroń przez `Mutex`, jeśli z tych samych tensorów korzysta inny wątek. Gem nie blokuje tensorów, tak jak PyTorch.
+* Argumenty operacji żyją do jej końca, także gdy inny wątek zamknie obiekt Ruby. Nie zmieniaj w tym czasie pamięci
+  współdzielonej z Numo lub Polars.
+* Bloki Ruby wywoływane przez LibTorch (hooki, własne operatory, `FunctionalImpl`, domknięcie optymalizatora) działają z GVL.
+* `Timeout`, `Thread#raise` i `Thread#kill` działają po zakończeniu trwającej operacji. Operacja w miejscu jest wtedy już wykonana.
+* Tryb gradientu (`NoGradGuard`) dotyczy tylko bieżącego wątku. Nowy wątek zaczyna z włączonymi gradientami.
+* Liczbę wątków LibTorch ustaw przez `RbTorchAI.set_num_threads`, żeby kilka wątków Ruby nie konkurowało o te same rdzenie.
+
+## Zwalnianie pamięci
+
+Pamięć tensora wraca, gdy GC usunie obiekt Ruby. `RbTorchAI.tidy` zwalnia od razu po bloku tensory, które w nim powstały,
+oprócz wyniku bloku:
+
+```ruby
+loss = RbTorchAI.tidy do
+  output = model.forward(x)
+  RbTorchAI::Nn::Functional.mse_loss(output, y).tap(&:backward).item
+end
+```
+
+* Zostają tensory z wyniku bloku, także w `Array`, `Hash` i `Struct`, oraz przekazane do `RbTorchAI.keep(tensor)`.
+  Do `keep` przekaż każdy tensor zapisany w zmiennej instancji lub tablicy spoza bloku, a model i zbiór danych utwórz przed blokiem.
+* Zwolniony obiekt zostaje pusty: `defined` zwraca `false`, a operacje zgłaszają błąd. Parametry, gradienty, graf i widoki działają dalej.
+* Blok obejmuje tylko bieżący wątek. Bloki można zagnieżdżać. Wewnątrz nie przełączaj włókien (`Fiber`).
+* To narzędzie do pamięci, nie do ogólnego przyspieszania. Na CPU blok z jedną dużą operacją jest ponad 2 razy szybszy, zwykły krok
+  treningu trwa tyle samo, a blok z wieloma tensorami po kilka MB bywa o połowę wolniejszy, bo glibc oddaje pamięć systemowi po każdym bloku.
+  Temu zapobiega uruchomienie programu z `MALLOC_TRIM_THRESHOLD_=536870912 MALLOC_MMAP_THRESHOLD_=536870912`, co pomaga też bez `tidy`.
+
+`tidy` i `keep` to rozszerzenie gema. PyTorch C++ API ich nie ma, bo C++ zwalnia tensory na końcu zakresu.
 
 ## Praca ze źródłami
 

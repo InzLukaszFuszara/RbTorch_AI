@@ -10,7 +10,6 @@ struct Registration {
         : lib(std::make_unique<torch::Library>(kind, std::move(name), key, "rbtorch_ai", 0)) {}
 };
 
-extern "C" int ruby_thread_has_gvl_p();
 inline VALUE ruby_call(VALUE proc, int argc, const VALUE* args) {
     TORCH_CHECK(ruby_thread_has_gvl_p(), "Ruby kernel requires the GVL");
     auto call = [&] { return rb_funcallv(proc, rb_intern("call"), argc, args); };

@@ -285,13 +285,95 @@ struct Parameter {
     int64_t bool_count;           // length of a fixed-size bool list, or -1
 };
 
+// How the size of a call is estimated for gvl::compute.
+enum class Work {
+    none,     // views, metadata and allocation: always with the GVL
+    inputs,   // elements of the tensor arguments
+    rows,     // selected rows of the first tensor (index_select, embedding)
+    created   // elements given by the size argument of a factory
+};
+
 struct Overload {
     bool factory;
     c10::OperatorHandle op;
     std::vector<Parameter> parameters;
     bool returns_self = false;   // see add_overload
     bool options = false;        // the schema has dtype, layout, device and pin_memory
+    Work work = Work::none;
 };
+
+Work work_kind(const c10::OperatorHandle& op, bool factory) {
+    static const std::unordered_set<std::string_view> cheap{
+        "aten::requires_grad_", "aten::retain_grad", "aten::set_data", "aten::_backward", "aten::empty",
+        "aten::empty_like", "aten::empty_permuted", "aten::empty_quantized", "aten::empty_strided",
+        "aten::new_empty", "aten::new_empty_strided"};
+    const auto& schema = op.schema();
+    const std::string_view name = schema.name();
+    if (cheap.count(name) || op.hasTag(at::Tag::inplace_view)) return Work::none;
+    if (name == "aten::index_select" || name == "aten::embedding") return Work::rows;
+    const auto& returns = schema.returns();
+    // Results that share memory with an argument they do not write to are views.
+    const bool may_copy = name == "aten::to" || name == "aten::contiguous";
+    bool tensors = returns.empty() && (c10::starts_with(name, "aten::_foreach") ||
+                                       c10::starts_with(name, "aten::_fused") || c10::starts_with(name, "aten::_amp"));
+    for (const auto& result : returns) {
+        const auto* alias = result.alias_info();
+        if (alias && !alias->isWrite() && !may_copy) return Work::none;
+        const auto& type = result.real_type();
+        tensors |= type->kind() == Kind::TensorType || type->isSubtypeOf(*c10::ListType::ofTensors());
+    }
+    if (!tensors && name != "aten::equal" && name != "aten::allclose") return Work::none;
+    const auto& args = schema.arguments();
+    const bool reads = std::any_of(args.begin(), args.end(), [](const auto& arg) {
+        return arg.real_type()->str().find("Tensor") != std::string::npos;
+    });
+    return reads ? Work::inputs : factory ? Work::created : Work::none;
+}
+
+int64_t work_size(Work kind, const Stack& stack) {
+    int64_t total = 0;
+    switch (kind) {
+    case Work::none:
+        return 0;
+    case Work::inputs:
+        for (const auto& value : stack) total = gvl::add_elements(total, gvl::elements(value));
+        return total;
+    case Work::rows: {
+        // embedding(weight, indices, ...) and index_select(self, dim, index)
+        const auto& source = stack.at(0).toTensor();
+        const auto& index = (stack.at(1).isTensor() ? stack.at(1) : stack.at(2)).toTensor();
+        if (source.dim() == 0 || source.is_nested()) return 0;
+        const int64_t dim = stack.at(1).isInt() ? c10::maybe_wrap_dim(stack.at(1).toInt(), source.dim()) : 0;
+        const int64_t count = gvl::elements(index);
+        const int64_t row = gvl::elements(source) / std::max<int64_t>(1, source.sym_size(dim).maybe_as_int().value_or(1));
+        return row && count > gvl::unlimited / row ? gvl::unlimited : row * count;
+    }
+    case Work::created:
+        for (const auto& value : stack) {
+            if (!value.isIntList()) continue;
+            total = 1;
+            for (int64_t length : value.toIntList()) {
+                if (length <= 0) return 0;
+                if (total > gvl::unlimited / length) return gvl::unlimited;
+                total *= length;
+            }
+            return total;
+        }
+        return 0;
+    }
+    return 0;
+}
+
+// Calls the operator, without the GVL when it processes many elements.
+void call_operator(const Overload& candidate, Stack& stack) {
+    const int64_t size = work_size(candidate.work, stack);
+    if (!gvl::large(size)) return candidate.op.callBoxed(&stack);
+    // The operator removes its arguments from the stack. The copy keeps the last reference, whose
+    // release may need the GVL, until this thread holds it again.
+    const Stack arguments = stack;
+    gvl::compute(size, [&] { candidate.op.callBoxed(&stack); });
+}
+
 std::unordered_map<ID, std::vector<Overload>> registry, methods, symbolic;
 
 #ifdef RBTORCH_AUDIT
@@ -409,11 +491,11 @@ VALUE dispatch(int argc, VALUE* argv, VALUE receiver) {
         audit_overload = chosen.name() + (chosen.overload_name().empty() ? "" : "." + chosen.overload_name());
 #endif
         if (grad == Qundef) {
-            candidate.op.callBoxed(&stack);
+            call_operator(candidate, stack);
         } else {
             // Follow torch/csrc/autograd/generated/variable_factories.h.
             at::AutoDispatchBelowADInplaceOrView guard;
-            candidate.op.callBoxed(&stack);
+            call_operator(candidate, stack);
             stack.at(0) = torch::autograd::make_variable(stack.at(0).toTensor(), grad == Qtrue);
         }
         if (candidate.returns_self && self_value != Qundef) return self_value;
@@ -448,6 +530,7 @@ void add_overload(VALUE mod, int owner, const char* ruby, const char* name, cons
         return std::any_of(args.begin(), args.end(), [&](const auto& arg) { return arg.name() == name; });
     };
     candidate.options = has("dtype") && has("layout") && has("device") && has("pin_memory");
+    candidate.work = work_kind(op, factory);
     candidate.returns_self = op.schema().overload_name() == "out" &&
         (op.schema().name() == "aten::resize" || op.schema().name() == "aten::resize_as");
     // ATen _out puts writable outputs first, _outf follows schema order.

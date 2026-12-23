@@ -1,6 +1,11 @@
 // Stage 2.9: exchange of columns through the Arrow C stream interface (used by Polars).
 // The structures below are the stable ABI from https://arrow.apache.org/docs/format/CDataInterface.html
 // and CStreamInterface.html, so neither Arrow nor Polars is needed to build the gem.
+#include <ATen/ops/cat.h>
+#include <ATen/ops/empty.h>
+#include <ATen/ops/from_blob.h>
+#include <ATen/ops/ones.h>
+#include <ATen/ops/zeros.h>
 #include <algorithm>
 #include <cerrno>
 #include <cstring>

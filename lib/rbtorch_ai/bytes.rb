@@ -9,8 +9,19 @@ module RbTorchAI
   # wierszami, bez przerw, w kolejności bajtów procesora. +dtype+ zmienia typ, a +device+ urządzenie
   # wyniku. Inna długość napisu niż wynikająca z kształtu i typu zgłasza RuntimeError.
   #
+  # Z <tt>share: true</tt> tensor korzysta z pamięci napisu, bez kopiowania. Napis zostaje zamrożony i żyje tak długo
+  # jak tensor. Taki tensor służy do odczytu: zmiana w miejscu zmieni też napis i jego kopie (+dup+ współdzieli bajty).
+  # Fragment dłuższego napisu może nie mieć wyrównania wymaganego przez typ, co zgłasza RuntimeError.
+  # Jeśli +dtype+ lub +device+ wymaga konwersji, wynik jest zwykłą kopią.
+  #
   #   RbTorchAI.from_bytes([1.0, 2.0].pack('d*'), [2], :float64, dtype: :float32)
-  def self.from_bytes(data, shape, source = :float32, dtype: nil, device: nil)
+  #   RbTorchAI.from_bytes(File.binread('obrazy.bin'), [1000, 784], :uint8, share: true)
+  def self.from_bytes(data, shape, source = :float32, dtype: nil, device: nil, share: false) # rubocop:disable Metrics/ParameterLists
+    if share
+      tensor = _tensor_from_shared_bytes(data, shape, source)
+      return dtype || device ? tensor.to(device || 'cpu', dtype || tensor.scalar_type) : tensor
+    end
+
     _tensor_from_bytes(data, shape, source, dtype, device)
   end
 

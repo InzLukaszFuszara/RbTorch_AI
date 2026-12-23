@@ -5,6 +5,7 @@
 #include <torch/enum.h>
 #include <c10/core/Stream.h>
 #ifdef RBTORCH_CUDA
+#include <ATen/ATen.h>
 #include <ATen/cuda/CUDAContextLight.h>
 #include <c10/cuda/CUDAStream.h>
 #include <c10/cuda/CUDAFunctions.h>

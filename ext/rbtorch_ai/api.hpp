@@ -1,5 +1,8 @@
 #pragma once
-#include <ATen/ATen.h>
+#include <ATen/core/Tensor.h>
+#include <ATen/core/function_schema.h>
+#include <ATen/core/ivalue.h>
+#include <ATen/core/jit_type.h>
 #include <torch/expanding_array.h>
 #include <torch/enum.h>
 #include "ruby_headers.hpp"

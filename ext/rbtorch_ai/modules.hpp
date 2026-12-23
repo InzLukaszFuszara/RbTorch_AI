@@ -64,6 +64,19 @@ VALUE output(const std::tuple<A, B>& pair) {
     return protect(convert);
 }
 
+// Elements of all parameters, counted at the first call for the module.
+int64_t parameter_elements(const nn::Module& module);
+// Runs a forward pass, without the GVL when the inputs and parameters are large.
+inline int64_t size(const Packed& seq) { return gvl::elements(seq.data()); }
+template<class T> int64_t size(const T& value) { return gvl::elements(value); }
+template<class F, class... Inputs>
+auto run(const nn::Module& layer, F forward, const Inputs&... inputs) {
+    int64_t total = 0;
+    ((total = gvl::add_elements(total, size(inputs))), ...);
+    if (!gvl::large(total)) total = gvl::add_elements(total, parameter_elements(layer));
+    return gvl::compute(total, std::move(forward));
+}
+
 struct Call : Args {
     void check(int limit) const {
         if (argc > limit) throw Mismatch{};

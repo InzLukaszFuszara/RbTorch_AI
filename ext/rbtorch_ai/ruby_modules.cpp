@@ -68,11 +68,13 @@ void require_cloneable(const nn::Module& module) {
 }
 
 Tensor RubyModule::forward(Tensor input) {
-    VALUE obj = ruby_object(*this);
-    TORCH_CHECK(!NIL_P(obj), "The Ruby object of module ", name(), " no longer exists");
-    VALUE x = output(input);
-    auto call = [&] { return rb_funcall(obj, rb_intern("forward"), 1, x); };
-    return argument(protect(call), c10::TensorType::get()).toTensor();
+    return gvl::ruby([&] {
+        VALUE obj = ruby_object(*this);
+        TORCH_CHECK(!NIL_P(obj), "The Ruby object of module ", name(), " no longer exists");
+        VALUE x = output(input);
+        auto call = [&] { return rb_funcall(obj, rb_intern("forward"), 1, x); };
+        return argument(protect(call), c10::TensorType::get()).toTensor();
+    });
 }
 
 void init_ruby_modules() {

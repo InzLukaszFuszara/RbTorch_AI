@@ -46,6 +46,7 @@ require_relative 'rbtorch_ai/tensor_access'
 require_relative 'rbtorch_ai/inputs'
 require_relative 'rbtorch_ai/jit'
 require_relative 'rbtorch_ai/extensions'
+require_relative 'rbtorch_ai/tidy'
 
 # Wiązania LibTorch. Rozmiary podaj jako tablicę liczb całkowitych.
 #
@@ -64,6 +65,20 @@ module RbTorchAI
   #   for_blob(values, shape) -> TensorMaker
   #
   # Kopiuje liczby do bufora float32 zachowywanego przez TensorMaker i tensory.
+
+  ##
+  # :singleton-method: gvl_threshold
+  # :call-seq:
+  #   gvl_threshold -> Integer lub nil
+  #
+  # Liczba elementów tensorów, od której operacje LibTorch zwalniają GVL. nil oznacza, że nigdy.
+
+  ##
+  # :singleton-method: gvl_threshold=
+  # :call-seq:
+  #   gvl_threshold = elements
+  #
+  # Ustawia próg zwalniania GVL dla całego procesu: Integer nie mniejszy niż 0 albo nil.
 
   # Odpowiednik at::TensorMaker dla bufora utworzonego przez RbTorchAI.for_blob.
   class TensorMaker

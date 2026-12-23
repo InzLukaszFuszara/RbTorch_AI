@@ -53,6 +53,8 @@ void register_accelerators(VALUE, VALUE, VALUE);
 size_t owned_bytes(const at::Tensor& value) {
     if (!value.defined() || !value.has_storage() || !value.is_cpu()) return 0;
     const auto& storage = value.unsafeGetTensorImpl()->unsafe_storage();
+    // Other references mean a tensor that existed before, e.g. a parameter: only new results count.
+    if (value.use_count() > 2) return 0;
     return storage.use_count() == 1 ? storage.sym_nbytes().maybe_as_int().value_or(0) : 0;
 }
 
@@ -72,14 +74,47 @@ void report_memory(size_t bytes) {
 // tells TensorImpls owned only by Ruby from those held by C++ (gvl.hpp). The GC learns the
 // size of the tensor memory: without it a loop over large tensors keeps gigabytes of garbage.
 struct Handle : gvl::TensorWrapper {
-    explicit Handle(at::Tensor input) : gvl::TensorWrapper(std::move(input)), bytes(owned_bytes(value)) {
+    explicit Handle(at::Tensor input)
+        : gvl::TensorWrapper(std::move(input)), bytes(owned_bytes(value)), scope(current_scope) {
         if (bytes) report_memory(bytes);
     }
-    ~Handle() {
-        if (bytes) rb_gc_adjust_memory_usage(-static_cast<ssize_t>(bytes));
+    ~Handle() { forget_bytes(); }
+    // Drops the tensor before the GC finds the wrapper, which becomes an undefined tensor.
+    void clear() {
+        forget_bytes();
+        value = at::Tensor();
+        scope = nullptr;
     }
-    const size_t bytes;
+    size_t bytes;
+    struct TidyScope* scope;  // the innermost RbTorchAI.tidy block, or null
+    static thread_local struct TidyScope* current_scope;
+
+private:
+    void forget_bytes() {
+        if (bytes) rb_gc_adjust_memory_usage(-static_cast<ssize_t>(bytes));
+        bytes = 0;
+    }
 };
+
+// A running RbTorchAI.tidy block. The marker stays in the list of wrappers, newest first, so every
+// wrapper created since then is before it. Wrappers of other threads have other scopes.
+struct TidyScope {
+    TidyScope() : outer(Handle::current_scope), marker(at::Tensor(), false) { Handle::current_scope = this; }
+    ~TidyScope() {
+        Handle::current_scope = outer;
+        for (auto* wrapper = gvl::tensor_wrappers(); wrapper != &marker;) {
+            auto* next = wrapper->next;
+            // Markers of blocks in other threads are not handles.
+            if (wrapper->is_handle && static_cast<Handle*>(wrapper)->scope == this) static_cast<Handle*>(wrapper)->clear();
+            wrapper = next;
+        }
+    }
+    TidyScope(const TidyScope&) = delete;
+    TidyScope& operator=(const TidyScope&) = delete;
+    TidyScope* outer;
+    gvl::TensorWrapper marker;
+};
+thread_local TidyScope* Handle::current_scope = nullptr;
 
 // Marks hook Procs anchored on this tensor or its grad_fn.
 void mark(void* ptr) { gvl::mark_tensor(static_cast<Handle*>(ptr)->value); }
@@ -120,6 +155,31 @@ c10::Device& device_ref(VALUE obj);
 #include "types.hpp"
 #include "guards.hpp"
 #include "functional.hpp"
+
+// _tidy { ... }: runs the block and drops the tensors created in it by this thread that were not kept.
+VALUE tidy(VALUE) {
+    auto* scope = new TidyScope;
+    return rb_ensure([](VALUE) { return rb_yield(Qnil); }, Qnil,
+                     [](VALUE data) { delete reinterpret_cast<TidyScope*>(data); return Qnil; }, reinterpret_cast<VALUE>(scope));
+}
+// _keep_tensor(tensor, forever): moves a tensor of the current block to the outer one, or out of all blocks.
+VALUE keep_tensor(VALUE, VALUE value, VALUE forever) {
+    auto& target = handle(value);
+    if (RTEST(forever)) target.scope = nullptr;
+    else if (Handle::current_scope && target.scope == Handle::current_scope) target.scope = target.scope->outer;
+    return value;
+}
+
+// RbTorchAI.gvl_threshold: elements from which LibTorch calls release the GVL; nil means never.
+VALUE gvl_threshold(VALUE) { return gvl::threshold() == gvl::unlimited ? Qnil : LL2NUM(gvl::threshold()); }
+VALUE set_gvl_threshold(VALUE, VALUE value) {
+    return checked([&] {
+        const int64_t elements = NIL_P(value) ? gvl::unlimited : integer(value);
+        TORCH_CHECK_VALUE(elements >= 0, "gvl_threshold must not be negative");
+        gvl::threshold() = elements;
+        return value;
+    });
+}
 
 VALUE enum_value(VALUE self) {
     return checked([&]() -> VALUE {
@@ -245,6 +305,10 @@ extern "C" RBTORCH_EXPORT void Init_native() {
     simple::register_autograd_api(mod);
     ext::register_cuda(mod);  // needs C10::Allocator (buffers.cpp)
     ext::register_python(mod);
+    rb_define_private_method(rb_singleton_class(mod), "_tidy", RUBY_METHOD_FUNC(tidy), 0);
+    rb_define_private_method(rb_singleton_class(mod), "_keep_tensor", RUBY_METHOD_FUNC(keep_tensor), 2);
+    rb_define_singleton_method(mod, "gvl_threshold", RUBY_METHOD_FUNC(gvl_threshold), 0);
+    rb_define_singleton_method(mod, "gvl_threshold=", RUBY_METHOD_FUNC(set_gvl_threshold), 1);
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);
 }

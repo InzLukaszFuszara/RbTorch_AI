@@ -1,3 +1,4 @@
+#include <c10/util/strides.h>
 #include <c10/core/Event.h>
 #include <c10/core/GradMode.h>
 #include <ATen/ScalarOps.h>

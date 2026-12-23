@@ -90,8 +90,18 @@ module BenchmarkCases
     'from_blob_100k' => -> { v = Array.new(100_000, &:to_f) and -> { T.from_blob(v, [100_000]) } },
     'tensor_from_array_100k' => -> { v = Array.new(100_000, &:to_f) and -> { T.tensor(v) } },
     'add_4mb' => -> { x = T.randn([1 << 20]) and -> { x + 1.0 } },
+    'add_4mb_tidy' => -> { x = T.randn([1 << 20]) and -> { T.tidy { (x + 1.0) && nil } } },
     'data_loader_epoch_1024' => lambda {
       set = Rows.new(1024, 16).map(T::Data::Transforms::Stack.new)
+      options = T::Data::DataLoaderOptions.new(32)
+      lambda {
+        iterator = T::Data.make_data_loader(set, T::Data::Samplers::SequentialSampler, options).begin
+        iterator.increment until iterator == T::Data::Iterator.new
+      }
+    },
+    # Ta sama epoka ze zbioru, który podaje gotowe partie.
+    'tensor_dataset_epoch_1024' => lambda {
+      set = T::Data::Datasets::TensorDataset.new(T.randn([1024, 16])).map(T::Data::Transforms::Stack.new)
       options = T::Data::DataLoaderOptions.new(32)
       lambda {
         iterator = T::Data.make_data_loader(set, T::Data::Samplers::SequentialSampler, options).begin

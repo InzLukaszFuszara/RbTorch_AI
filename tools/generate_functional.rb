@@ -36,7 +36,7 @@ class FunctionalBinding
     lines.concat(options) if @type
     args = @inputs + (@type ? ['opts'] : [])
     lines << '    args.validate();'
-    lines << "    return pack(F::#{name}(#{args.join(', ')}));"
+    lines << "    #{call(args)}"
     lines << ')'
     lines.join("\n")
   end
@@ -50,6 +50,11 @@ class FunctionalBinding
   end
 
   private
+
+  # Large inputs are processed without the GVL (run in functional.hpp).
+  def call(args)
+    "return pack(run([&] { return F::#{name}(#{args.join(', ')}); }, #{@inputs.join(', ')}));"
+  end
 
   # Obiekt FuncOptions zajmuje pozycję po tensorach wejściowych.
   def limit
@@ -79,7 +84,7 @@ class FunctionalBinding
     end
     init = values.empty? ? '' : "(#{values.join(', ')})"
     given = "    if (auto given = args.options_object<Options>(#{@inputs.size})) " \
-            "{ args.validate(); return pack(F::#{name}(#{(@inputs + ['*given']).join(', ')})); }"
+            "{ args.validate(); #{call(@inputs + ['*given'])} }"
     ["    using Options = F::#{@type};", given, "    Options opts#{init};"] +
       @optional.map { |key| "    SET(#{key});" }
   end

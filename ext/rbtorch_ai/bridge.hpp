@@ -1,4 +1,5 @@
 #pragma once
+#include "gvl.hpp"
 
 // Shared declarations for the ATen and torch::nn translation units.
 namespace rbtorch {
@@ -12,9 +13,6 @@ c10::IValue argument(VALUE, const c10::TypePtr&);
 c10::Device as_device(VALUE);
 void register_modules(VALUE);
 using Writes = std::vector<std::pair<at::Tensor, VALUE>>;
-
-struct Mismatch {};
-struct RubyError { int state; };
 
 struct Failure {
     int state = 0;
@@ -177,25 +175,19 @@ struct Read<std::variant<Ts...>> {
 };
 
 // Ruby callables stored in C++ options stay reachable while any copy of the function lives.
-struct Callable {
-    VALUE proc;
-    explicit Callable(VALUE value) : proc(value) { rb_gc_register_address(&proc); }
-    ~Callable() { rb_gc_unregister_address(&proc); }
-    Callable(const Callable&) = delete;
-    Callable& operator=(const Callable&) = delete;
-};
-
 template<class... A>
 struct Read<std::function<at::Tensor(A...)>> {
     static std::function<at::Tensor(A...)> get(VALUE proc) {
         if (SYMBOL_P(proc) || !rb_respond_to(proc, rb_intern("call"))) throw Mismatch{};
-        auto holder = std::make_shared<Callable>(proc);
+        auto holder = std::make_shared<gvl::Held>(proc);
         return [holder](A... inputs) {
-            auto call = [&] {
-                VALUE values[] = {wrap_tensor(inputs)...};
-                return rb_funcallv(holder->proc, rb_intern("call"), sizeof...(A), values);
-            };
-            return argument(protect(call), c10::TensorType::get()).toTensor();
+            return gvl::ruby([&] {
+                auto call = [&] {
+                    VALUE values[] = {wrap_tensor(inputs)...};
+                    return rb_funcallv(holder->get(), rb_intern("call"), sizeof...(A), values);
+                };
+                return argument(protect(call), c10::TensorType::get()).toTensor();
+            });
         };
     }
 };
@@ -264,7 +256,7 @@ struct Args {
     VALUE result(const at::Tensor& output) const {
         for (const auto& entry : tensors)
             if (entry.first.is_same(output)) return entry.second;
-        return wrap([&] { return output; });
+        return wrap([&]() -> const at::Tensor& { return output; });
     }
 };
 

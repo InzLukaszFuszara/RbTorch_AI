@@ -21,22 +21,9 @@
 #include <torch/csrc/autograd/function.h>
 #include <ruby/thread.h>
 
-extern "C" int ruby_thread_has_gvl_p();
 
 namespace rbtorch {
 namespace simple {
-
-template <class F>
-VALUE run(F body) {
-    return checked([&]() -> VALUE { return body(); });
-}
-template <class T>
-std::string streamed(const T& value) {
-    std::ostringstream text;
-    text << value;
-    return text.str();
-}
-VALUE text_value(const std::string& value) { return ruby_string(value); }
 
 // ---------------------------------------------------------------------------------------------
 // Callbacks that LibTorch may run outside a Ruby thread are queued under a mutex and run by
@@ -163,13 +150,6 @@ VALUE callback_end(VALUE self) {
 
 // ---------------------------------------------------------------------------------------------
 // Objects without generated bindings.
-template <class T>
-VALUE define_extra(VALUE mod, const char* path) {
-    object_class<T> = define_object<T>(mod, path);
-    rb_global_variable(&object_class<T>);
-    return object_class<T>;
-}
-
 VALUE entry_new(VALUE, VALUE callback, VALUE handle) {
     return run([&] {
         return wrap_owned(at::RecordFunctionCallbacksEntry(object<at::RecordFunctionCallback>(callback),
@@ -933,11 +913,10 @@ VALUE launch(VALUE) {
 VALUE generator_factory = Qnil;
 VALUE generator_func_class = Qnil;
 at::Generator call_factory(VALUE proc, c10::DeviceIndex index) {
-    TORCH_CHECK(ruby_thread_has_gvl_p(), "The Ruby generator factory needs a Ruby thread");
-    VALUE result = Qnil;
-    auto call = [&] { return result = rb_funcall(proc, rb_intern("call"), 1, INT2NUM(index)); };
-    protect(call);
-    return Owned<at::Generator>::get(result);
+    return gvl::ruby([&] {
+        auto call = [&] { return rb_funcall(proc, rb_intern("call"), 1, INT2NUM(index)); };
+        return Owned<at::Generator>::get(protect(call));
+    });
 }
 VALUE generator_register(VALUE klass) {
     if (!rb_block_given_p()) rb_raise(rb_eArgError, "Block required");

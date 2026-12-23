@@ -5582,37 +5582,86 @@ później i partiami, więc kolejna operacja rzadziej dostaje pamięć z cache p
 **Warunek odbioru** — spełniony na Linuksie x86_64 CPU: wszystkie pliki testów przechodzą, a 63 785 wywołań z tools/aten_verify.py
 daje 0 rozbieżności z C++ i 6840 z 6840 zgodnych schematów. Windows (flagi bez zmian), ARM64 i GPU: niesprawdzone.
 
-### 2.13 — Obliczenia bez GVL (planowane)
+### 2.13 — Obliczenia bez GVL (zrobione, wersja 2.13.0)
 
-Operatory trzymają dziś GVL. Cztery wątki Ruby z czterokrotną pracą (`matmul` 600×600) potrzebują 735 ms, a jeden wątek ze swoją
-częścią 199 ms. Mnożenie 3000×3000 zatrzymuje pozostałe wątki Ruby na około 0,6 s.
+- [x] Dyspozytor, warstwy i funkcje `nn` oraz krok optymalizatora zwalniają GVL od 262 144 elementów wejścia (w warstwach także
+  parametrów). Widoki, metadane i mniejsze operacje go trzymają. Próg zmienia `RbTorchAI.gvl_threshold=`.
+- [x] Po długim czekaniu na GVL wątek zatrzymuje go w kolejnych operacjach, aż odpracuje ten czas.
+- [x] Operatory, moduły, hooki i domknięcia zdefiniowane w Ruby przejmują GVL przez `gvl::ruby`.
+- [x] Kopie argumentów żyją do końca operacji, a GC nie przechodzi po grafie gradientów, gdy operacja może go zmieniać.
+- [x] `Timeout`, `Thread#raise` i `Thread#kill` w trakcie operacji i `backward` nie omijają już destruktorów C++.
+- [x] Zasady pracy z wątkami w [README](README.md#wątki).
 
-- [ ] Zwalnianie GVL dla dużych operacji w dyspozytorze, warstwach `nn` i kroku optymalizatora. Próg według liczby elementów,
-  bo samo zwolnienie kosztuje i spowolniłoby małe operacje.
-- [ ] Operatory i hooki zdefiniowane w Ruby odzyskują GVL przez `gvl::callback`.
-- [ ] Argumenty żyją do końca operacji także wtedy, gdy inny wątek zmieni lub zamknie obiekt Ruby.
-- [ ] Zasady współbieżnych zmian tego samego tensora opisane w README.
+Najkrótszy czas z kilku rund, 4 rdzenie współdzielonej maszyny, `OMP_NUM_THREADS=1`:
 
-**Warunek odbioru:** cztery wątki kończą powyższą pracę w czasie poniżej 300 ms na 4 rdzeniach, przerwa innego wątku nie przekracza 20 ms,
-a przypadki na małych tensorach nie zwalniają o więcej niż 5%.
+| Pomiar | 2.12.0 | 2.13.0 |
+|---|---:|---:|
+| 40 × `matmul` 600×600 w jednym wątku | 186 ms | 170 ms |
+| Ta sama praca w każdym z czterech wątków | 770 ms | 261 ms |
+| Najdłuższa przerwa innego wątku przy `matmul` 3000×3000 | 536 ms | 9 ms |
 
-### 2.14 — Szybsze partie danych (planowane)
+Mała operacja wykonuje do 2% więcej instrukcji (Valgrind: `add` 12 029 → 12 214, `zeros` 12 037 → 12 267, `SGD#step` 29 881 → 30 117,
+sieć dwuwarstwowa 91 176 → 91 373, warstwa `Linear` 30 045 → 28 948). Czasu nie podajemy, bo szum maszyny (kilkanaście procent) był większy.
 
-DataLoader pobiera przykłady pojedynczo i składa je przez `Stack`. Dla 1024 przykładów same operacje na tensorach trwają 5,1 ms,
-a wybór całych partii przez `index_select` 1,6 ms.
+Ograniczenie: gdy inny wątek liczy bez przerwy w samym Ruby, duża operacja może czekać na GVL do 100 ms. Pierwsza wersja kodu
+wydłużała wtedy 20 mnożeń 600×600 ze 115 do 2107 ms. Po dodaniu odpracowania trwają 194–365 ms,
+a z `gvl_threshold = nil` 82–198 ms, kosztem drugiego wątku.
 
-- [ ] Wybór całej partii w jednym wywołaniu dla zbiorów w pamięci (`TensorDataset`, MNIST) z `Transforms::Stack`,
-  z tym samym wynikiem i kolejnością.
-- [ ] `from_bytes` bez kopiowania (otwarty punkt z 2.11).
-- [ ] Pomiar DataLoader z wątkami po 2.13.
+**Warunek odbioru** — spełniony na Linuksie x86_64 CPU: 261 ms (< 300), 9 ms (< 20) i do 2% kosztu (< 5%). Wszystkie pliki testów przechodzą
+z progiem domyślnym, a z progiem 0 jedyny błąd to sprawdzenie wartości domyślnej.
+63 785 wywołań z tools/aten_verify.py z progiem 0 daje 0 rozbieżności z C++ i 6840 z 6840 zgodnych schematów. Windows, ARM64 i GPU: niesprawdzone.
 
-**Warunek odbioru:** epoka z tabeli powyżej co najmniej dwa razy szybsza niż w 2.12, te same partie przy tym samym ziarnie.
+### 2.14 — Szybsze partie danych (zrobione, wersja 2.14.0)
 
-### 2.15 — Wcześniejsze zwalnianie pamięci i krótsza budowa (planowane)
+- [x] `TensorDataset`, `MNIST` i `NumoDataset` z `Transforms::Stack` wybierają całą partię jednym wywołaniem LibTorch, także po
+  `Transforms::Normalize`. Własny zbiór w pamięci robi to samo po zdefiniowaniu `stacked_batch`.
+- [x] Podklasy ze zmienionym `get`, gradienty, inne układy pamięci i błędne indeksy idą dotychczasową drogą z tymi samymi błędami.
+- [x] `from_bytes(..., share: true)` korzysta z pamięci napisu bez kopiowania.
+- [x] GC nie liczy już pamięci tensorów, które ma też LibTorch lub inny obiekt (parametry, gradienty, dane zbioru). W 2.12 każde ich pobranie
+  dodawało pełny rozmiar: w próbie pięć epok MNIST uruchomiło GC 781 razy, a po poprawce 4 razy.
 
-- [ ] Zwalnianie tensorów pośrednich na końcu bloku, bez czekania na GC. Projekt API wymaga decyzji, bo nie ma go w PyTorch C++.
+Epoka z partiami po 32, w jednym wątku LibTorch, trzy rundy na przemian, najkrótszy czas:
+
+| Zbiór | 2.12.0 [ms] | 2.14.0 [ms] | Przyspieszenie |
+|---|---:|---:|---:|
+| Własny zbiór z danymi w tensorach i `stacked_batch`, 1024 × 16 | 2,66 | 0,24 | 11× |
+| Ten sam zbiór bez `stacked_batch` | 2,70 | 2,99 | bez zmian |
+| `TensorDataset`, 1024 × 16 | 1,36 | 0,19 | 7,2× |
+| `MNIST`, 10 000 obrazów | 63,2 | 19,7 | 3,2× |
+| `MNIST` z `Normalize` | 112 | 28,5 | 3,9× |
+| `MNIST` z `Normalize` i 4 wątkami | 152 | 63,3 | 2,4× |
+
+Dla danych w pamięci wątki DataLoader spowalniają odczyt, bo partia powstaje szybciej niż przekazanie jej między wątkami.
+Mają sens, gdy `get` czyta pliki albo liczy w LibTorch na dużych tensorach.
+
+**Warunek odbioru** — spełniony na Linuksie x86_64 CPU dla zbiorów z gotową partią: epoka z tabeli wyjściowej po dodaniu `stacked_batch` jest 11 razy
+szybsza, a partie przy tym samym ziarnie są identyczne (test/batch_test.rb). Zbiór pobierany po jednym przykładzie nie przyspieszył.
+Windows, ARM64 i GPU: niesprawdzone.
+
+### 2.15 — Wcześniejsze zwalnianie pamięci i krótsza budowa (zrobione poza GPU, wersja 2.15.0)
+
+- [x] `RbTorchAI.tidy` zwalnia tensory utworzone w bloku na jego końcu, a `RbTorchAI.keep` zachowuje wskazane. To rozszerzenie gema,
+  bo PyTorch C++ nie ma takiego API ([zasady](README.md#zwalnianie-pamięci)).
 - [ ] Rozmiar pamięci GPU zgłaszany GC. Wymaga testu na sprzęcie.
-- [ ] Krótsza budowa: simple.cpp kompiluje się 125 s. Podział wygenerowanego pliku lepiej wykorzysta rdzenie.
-  Prekompilowany nagłówek nie pomógł w próbie na dwóch plikach (28,5 → 26,4 s i 14,5 → 15,0 s) i zajmował 700 MB.
+- [x] Krótsza budowa: simple.cpp podzielony na trzy pliki, lżejsze nagłówki w api.hpp i gvl.hpp oraz -O1 dla plików, przez które
+  nie przechodzą wywołania operatorów, warstw i optymalizatorów.
 
-**Warunek odbioru:** `x + 1.0` na 4 MB poniżej 1,5 czasu C++ w bloku zwalniającym, budowa na 4 rdzeniach poniżej 4 min.
+Jeden wątek LibTorch, zakres z trzech lub czterech rund:
+
+| Pomiar | Bez `tidy` | W bloku `tidy` |
+|---|---:|---:|
+| `x + 1.0` na 4 MB, blok na jedną operację (C++: 334–418 µs) | 904–1004 µs | 358–433 µs |
+| 20 operacji po 4 MB w jednym bloku, średnia | 22–24 ms | 33–37 ms |
+| To samo, gdy glibc nie oddaje pamięci (`MALLOC_TRIM_THRESHOLD_`, `MALLOC_MMAP_THRESHOLD_`) | 15–17 ms | 16–17 ms |
+| Krok treningu, partia 1024, warstwy 512, najkrótszy | 20–23 ms | 20–22 ms |
+
+Wniosek: `tidy` daje przewidywalne zwalnianie pamięci, ale na CPU zwykle nie przyspiesza treningu, a szczyt pamięci zmienia się o kilka procent,
+bo od 2.12 GC zna rozmiar tensorów. Blok z wieloma dużymi tensorami jest wolniejszy, bo glibc oddaje i pobiera pamięć za każdym razem.
+
+Budowa od zera, `make -j4`, jedna po drugiej: 2.14.0 381 s, 2.15.0 249 s (−35%). Na tej samej maszynie przed jej restartem 2.14.0 trwała 324 s.
+Wywołanie małej operacji wykonuje od 0 do 3% więcej instrukcji (`add_tensor` 12 264 → 12 408, `linear_forward` 29 421 → 30 326,
+mały krok treningu 468 359 → 477 123).
+
+**Warunek odbioru** — częściowo spełniony na Linuksie x86_64 CPU. `x + 1.0` w bloku jest poniżej 1,5 czasu C++. Budowa trwa 249 s zamiast
+zakładanych 240 s. Wszystkie pliki testów przechodzą, z progiem GVL 0 jedyny błąd to sprawdzenie wartości domyślnej, a Valgrind nie zgłasza błędów
+w test/tidy_test.rb. Windows, ARM64 i GPU: niesprawdzone.

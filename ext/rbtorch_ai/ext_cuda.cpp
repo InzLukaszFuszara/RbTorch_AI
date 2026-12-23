@@ -5,6 +5,7 @@
 #include "device_values.hpp"
 #include "ext_common.hpp"
 #ifdef RBTORCH_CUDA
+#include <ATen/ATen.h>
 #include <ATen/cuda/CUDAContextLight.h>
 #include <ATen/cuda/MemPool.h>
 #include <c10/cuda/CUDAAllocatorConfig.h>

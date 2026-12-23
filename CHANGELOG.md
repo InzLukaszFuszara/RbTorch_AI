@@ -2,6 +2,56 @@
 
 ## Niewydane
 
+## 2.15.0
+
+Wcześniejsze zwalnianie pamięci i krótsza budowa. Pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
+
+### Dodane
+
+- `RbTorchAI.tidy { ... }` zwalnia po bloku utworzone w nim tensory, bez czekania na GC, a `RbTorchAI.keep` zachowuje wskazane.
+  Zasady i ograniczenia: [README.md](README.md#zwalnianie-pamięci).
+
+### Zmienione
+
+- Budowa na Linuksie jest o około jedną trzecią krótsza (381 → 249 s na 4 rdzeniach). Rzadko używane pliki kompilują się z `-O1`.
+
+## 2.14.0
+
+Szybsze partie danych. Pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
+
+### Zmienione
+
+- `TensorDataset`, `MNIST` i `NumoDataset` z `Transforms::Stack` (także po `Normalize`) wybierają całą partię jednym wywołaniem LibTorch.
+  Partie i błędy są takie same jak wcześniej.
+
+### Dodane
+
+- `BatchDataset#stacked_batch`: własny zbiór może podać gotową partię, np. przez prywatną metodę `Dataset#select_rows`.
+- `RbTorchAI.from_bytes(..., share: true)`: tensor na pamięci zamrożonego napisu, bez kopiowania.
+
+### Naprawione
+
+- Pobieranie parametrów, gradientów i danych zbioru za każdym razem zgłaszało GC ich pełny rozmiar (od 2.12.0), co powodowało zbędne GC.
+
+## 2.13.0
+
+Obliczenia bez blokady Ruby (GVL). Zasady: [README.md](README.md#wątki), pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
+
+### Zmienione
+
+- Operatory ATen, warstwy i funkcje `nn` oraz krok optymalizatora zwalniają GVL, gdy przetwarzają co najmniej 262 144 elementy.
+  Cztery wątki z `matmul` 600×600 kończą pracę w 261 ms zamiast 770 ms. Kod, który zmienia ten sam tensor w kilku wątkach
+  i polegał na GVL, potrzebuje teraz `Mutex`.
+- Bloki Ruby wywoływane przez LibTorch same przejmują GVL. Wcześniej wywołanie bez niego zgłaszało błąd.
+
+### Dodane
+
+- `RbTorchAI.gvl_threshold` i `gvl_threshold=`: próg zwalniania GVL, `nil` wyłącza zwalnianie.
+
+### Naprawione
+
+- `Timeout`, `Thread#raise` i `Thread#kill` podczas `backward` i innych wywołań bez GVL pomijały destruktory C++.
+
 ## 2.12.0
 
 Wydajność. Wyniki pomiarów i dalszy plan: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).

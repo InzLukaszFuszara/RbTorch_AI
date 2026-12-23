@@ -9,7 +9,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AdaptiveAvgPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -27,7 +27,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AdaptiveAvgPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -45,7 +45,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AdaptiveAvgPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -63,8 +63,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AdaptiveMaxPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -82,8 +82,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AdaptiveMaxPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -101,8 +101,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AdaptiveMaxPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -125,7 +125,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AvgPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -148,7 +148,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AvgPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -171,7 +171,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AvgPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -193,8 +193,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MaxPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -216,8 +216,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MaxPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -239,8 +239,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MaxPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -262,7 +262,7 @@
         auto x1 = args.read<Tensor>(1, "indices");
         auto x2 = args.read<std::optional<std::vector<int64_t>>>(2, "output_size", std::optional<std::vector<int64_t>>{});
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MaxUnpool1dOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -283,7 +283,7 @@
         auto x1 = args.read<Tensor>(1, "indices");
         auto x2 = args.read<std::optional<std::vector<int64_t>>>(2, "output_size", std::optional<std::vector<int64_t>>{});
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MaxUnpool2dOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -304,7 +304,7 @@
         auto x1 = args.read<Tensor>(1, "indices");
         auto x2 = args.read<std::optional<std::vector<int64_t>>>(2, "output_size", std::optional<std::vector<int64_t>>{});
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MaxUnpool3dOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -323,7 +323,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LPPool1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -343,7 +343,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LPPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -363,7 +363,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LPPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -384,8 +384,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::FractionalMaxPool2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -406,8 +406,8 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        if (id == rb_intern("forward_with_indices")) return output(layer.forward_with_indices(x0));
-        return output(layer.forward(x0));
+        if (id == rb_intern("forward_with_indices")) return output(run(layer, [&] { return layer.forward_with_indices(x0); }, x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::FractionalMaxPool3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -431,7 +431,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::Conv1dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -456,7 +456,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::Conv2dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -481,7 +481,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::Conv3dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -507,7 +507,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ConvTranspose1dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -533,7 +533,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ConvTranspose2dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -559,7 +559,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ConvTranspose3dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -579,7 +579,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LinearOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -600,7 +600,7 @@
         auto x0 = args.read<Tensor>(0, "input1");
         auto x1 = args.read<Tensor>(1, "input2");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::BilinearOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -620,7 +620,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::FlattenOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -638,7 +638,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::UnflattenOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -653,7 +653,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -672,7 +672,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::DropoutOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -692,7 +692,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::Dropout2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -712,7 +712,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::Dropout3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -732,7 +732,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AlphaDropoutOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -752,7 +752,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::FeatureAlphaDropoutOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -776,7 +776,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::EmbeddingOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -805,7 +805,7 @@
         auto x1 = args.read<Tensor>(1, "offsets", Tensor{});
         auto x2 = args.read<Tensor>(2, "per_sample_weights", Tensor{});
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::EmbeddingBagOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -825,7 +825,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LayerNormOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -846,7 +846,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::GroupNormOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -868,7 +868,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LocalResponseNormOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -888,7 +888,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::CELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -908,7 +908,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -927,7 +927,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::GELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -946,7 +946,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::GLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -965,7 +965,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::HardshrinkOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -986,7 +986,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::HardtanhOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1006,7 +1006,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LeakyReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1021,7 +1021,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1038,7 +1038,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LogSoftmaxOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1053,7 +1053,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1072,7 +1072,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::PReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1093,7 +1093,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::RReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1112,7 +1112,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReLUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1131,7 +1131,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReLU6Options>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1150,7 +1150,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::SELUOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1165,7 +1165,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1179,7 +1179,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1196,7 +1196,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::SoftmaxOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1211,7 +1211,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1228,7 +1228,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::SoftminOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1248,7 +1248,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::SoftplusOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1267,7 +1267,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::SoftshrinkOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1282,7 +1282,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1296,7 +1296,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1310,7 +1310,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
     add_layer(typeid(Layer), spec);
@@ -1328,7 +1328,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ThresholdOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -1349,7 +1349,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::BCELossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1370,7 +1370,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::BCEWithLogitsLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1393,7 +1393,7 @@
         auto x2 = args.read<Tensor>(2, "input_lengths");
         auto x3 = args.read<Tensor>(3, "target_lengths");
         args.check(4);
-        return output(layer.forward(x0, x1, x2, x3));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2, x3); }, x0, x1, x2, x3));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::CTCLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1414,7 +1414,7 @@
         auto x1 = args.read<Tensor>(1, "input2");
         auto x2 = args.read<Tensor>(2, "target");
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::CosineEmbeddingLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1436,7 +1436,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::CrossEntropyLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1456,7 +1456,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::HingeEmbeddingLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1476,7 +1476,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::HuberLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1496,7 +1496,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::KLDivLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1515,7 +1515,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::L1LossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1534,7 +1534,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MSELossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1555,7 +1555,7 @@
         auto x1 = args.read<Tensor>(1, "input2");
         auto x2 = args.read<Tensor>(2, "target");
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MarginRankingLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1574,7 +1574,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MultiLabelMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1594,7 +1594,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MultiLabelSoftMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1616,7 +1616,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MultiMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1637,7 +1637,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::NLLLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1659,7 +1659,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::PoissonNLLLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1679,7 +1679,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::SmoothL1LossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1698,7 +1698,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::SoftMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1722,7 +1722,7 @@
         auto x1 = args.read<Tensor>(1, "positive");
         auto x2 = args.read<Tensor>(2, "negative");
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::TripletMarginLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1744,7 +1744,7 @@
         auto x1 = args.read<Tensor>(1, "positive");
         auto x2 = args.read<Tensor>(2, "negative");
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::TripletMarginWithDistanceLossOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1763,7 +1763,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "hx", Tensor{});
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::GRUCellOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1786,8 +1786,12 @@
         auto x0 = args.take(0, "input");
         auto x1 = args.read<Tensor>(1, "hx", Tensor{});
         args.check(2);
-        if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
-        return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
+        if (id == rb_intern("forward_with_packed_input")) {
+            const Packed input = packed(x0);
+            return output(run(layer, [&] { return layer.forward_with_packed_input(input, x1); }, input, x1));
+        }
+        const Tensor input = argument(x0, c10::TensorType::get()).toTensor();
+        return output(run(layer, [&] { return layer.forward(input, x1); }, input, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::GRUOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1806,7 +1810,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.state(1);
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LSTMCellOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1830,8 +1834,12 @@
         auto x0 = args.take(0, "input");
         auto x1 = args.state(1);
         args.check(2);
-        if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
-        return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
+        if (id == rb_intern("forward_with_packed_input")) {
+            const Packed input = packed(x0);
+            return output(run(layer, [&] { return layer.forward_with_packed_input(input, x1); }, input, x1));
+        }
+        const Tensor input = argument(x0, c10::TensorType::get()).toTensor();
+        return output(run(layer, [&] { return layer.forward(input, x1); }, input, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::LSTMOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1851,7 +1859,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "hx", Tensor{});
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::RNNCellOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1875,8 +1883,12 @@
         auto x0 = args.take(0, "input");
         auto x1 = args.read<Tensor>(1, "hx", Tensor{});
         args.check(2);
-        if (id == rb_intern("forward_with_packed_input")) return output(layer.forward_with_packed_input(packed(x0), x1));
-        return output(layer.forward(argument(x0, c10::TensorType::get()).toTensor(), x1));
+        if (id == rb_intern("forward_with_packed_input")) {
+            const Packed input = packed(x0);
+            return output(run(layer, [&] { return layer.forward_with_packed_input(input, x1); }, input, x1));
+        }
+        const Tensor input = argument(x0, c10::TensorType::get()).toTensor();
+        return output(run(layer, [&] { return layer.forward(input, x1); }, input, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::RNNOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -1905,7 +1917,7 @@
         auto x5 = args.read<Tensor>(5, "attn_mask", Tensor{});
         auto x6 = args.read<bool>(6, "average_attn_weights", true);
         args.check(7);
-        return output(layer.forward(x0, x1, x2, x3, x4, x5, x6));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2, x3, x4, x5, x6); }, x0, x1, x2, x3, x4, x5, x6));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::MultiheadAttentionOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m)._reset_parameters(); };
@@ -1928,7 +1940,7 @@
         auto x1 = args.read<Tensor>(1, "src_mask", Tensor{});
         auto x2 = args.read<Tensor>(2, "src_key_padding_mask", Tensor{});
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::TransformerEncoderLayerOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -1954,7 +1966,7 @@
         auto x4 = args.read<Tensor>(4, "tgt_key_padding_mask", Tensor{});
         auto x5 = args.read<Tensor>(5, "memory_key_padding_mask", Tensor{});
         args.check(6);
-        return output(layer.forward(x0, x1, x2, x3, x4, x5));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2, x3, x4, x5); }, x0, x1, x2, x3, x4, x5));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::TransformerDecoderLayerOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -1974,7 +1986,7 @@
         auto x1 = args.read<Tensor>(1, "src_mask", Tensor{});
         auto x2 = args.read<Tensor>(2, "src_key_padding_mask", Tensor{});
         args.check(3);
-        return output(layer.forward(x0, x1, x2));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2); }, x0, x1, x2));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::TransformerEncoderOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -1997,7 +2009,7 @@
         auto x4 = args.read<Tensor>(4, "tgt_key_padding_mask", Tensor{});
         auto x5 = args.read<Tensor>(5, "memory_key_padding_mask", Tensor{});
         args.check(6);
-        return output(layer.forward(x0, x1, x2, x3, x4, x5));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2, x3, x4, x5); }, x0, x1, x2, x3, x4, x5));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::TransformerDecoderOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2027,7 +2039,7 @@
         auto x6 = args.read<Tensor>(6, "tgt_key_padding_mask", Tensor{});
         auto x7 = args.read<Tensor>(7, "memory_key_padding_mask", Tensor{});
         args.check(8);
-        return output(layer.forward(x0, x1, x2, x3, x4, x5, x6, x7));
+        return output(run(layer, [&] { return layer.forward(x0, x1, x2, x3, x4, x5, x6, x7); }, x0, x1, x2, x3, x4, x5, x6, x7));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::TransformerOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2066,7 +2078,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::FoldOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2087,7 +2099,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::UnfoldOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2105,7 +2117,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::PixelShuffleOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2123,7 +2135,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::PixelUnshuffleOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2145,7 +2157,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::UpsampleOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2167,7 +2179,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::BatchNorm1dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2190,7 +2202,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::BatchNorm2dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2213,7 +2225,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::BatchNorm3dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2236,7 +2248,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::InstanceNorm1dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2259,7 +2271,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::InstanceNorm2dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2282,7 +2294,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::InstanceNorm3dOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };
@@ -2301,7 +2313,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ConstantPad1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2319,7 +2331,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ConstantPad2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2337,7 +2349,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ConstantPad3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2355,7 +2367,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReflectionPad1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2373,7 +2385,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReflectionPad2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2391,7 +2403,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReflectionPad3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2409,7 +2421,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReplicationPad1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2427,7 +2439,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReplicationPad2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2445,7 +2457,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ReplicationPad3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2463,7 +2475,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ZeroPad1dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2481,7 +2493,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ZeroPad2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2499,7 +2511,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::ZeroPad3dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2520,7 +2532,7 @@
         auto x0 = args.read<Tensor>(0, "input1");
         auto x1 = args.read<Tensor>(1, "input2");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::CosineSimilarityOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -2541,7 +2553,7 @@
         auto x0 = args.read<Tensor>(0, "input1");
         auto x1 = args.read<Tensor>(1, "input2");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::PairwiseDistanceOptions>(spec);
     add_layer(typeid(Layer), spec);
@@ -2561,7 +2573,7 @@
         auto& layer = static_cast<Layer&>(base);
         auto x0 = args.read<Tensor>(0, "input");
         args.check(1);
-        return output(layer.forward(x0));
+        return output(run(layer, [&] { return layer.forward(x0); }, x0));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::CrossMapLRN2dOptions>(spec);
     spec.erase = [](Ptr m) { return nn::AnyModule(std::static_pointer_cast<Layer>(m)); };
@@ -2582,7 +2594,7 @@
         auto x0 = args.read<Tensor>(0, "input");
         auto x1 = args.read<Tensor>(1, "target");
         args.check(2);
-        return output(layer.forward(x0, x1));
+        return output(run(layer, [&] { return layer.forward(x0, x1); }, x0, x1));
     }, [](nn::Module& base) { static_cast<Layer&>(base).reset(); }};
     with_options<Layer, nn::AdaptiveLogSoftmaxWithLossOptions>(spec);
     spec.parameters = [](nn::Module& m) { static_cast<Layer&>(m).reset_parameters(); };

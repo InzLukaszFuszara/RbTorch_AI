@@ -4,6 +4,7 @@
 // Built only in the --enable-python variant. See audit/ext-implemented.tsv (scope column).
 #ifdef RBTORCH_PYTHON
 #include <Python.h>
+#include <ATen/ATen.h>
 #include <torch/csrc/Exceptions.h>
 #include <torch/csrc/Generator.h>
 #include <torch/csrc/Layout.h>

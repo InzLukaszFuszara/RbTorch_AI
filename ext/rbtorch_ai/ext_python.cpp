@@ -4,6 +4,7 @@
 // RbTorchAI::Stable::PyObject handles; calls hold the GIL (python::locked).
 #ifdef RBTORCH_PYTHON
 #include <Python.h>
+#include <ATen/ATen.h>
 #include <torch/csrc/Device.h>
 #include <torch/csrc/DynamicTypes.h>
 #include <torch/csrc/Dtype.h>
