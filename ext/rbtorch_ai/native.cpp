@@ -121,6 +121,17 @@ c10::Device& device_ref(VALUE obj);
 #include "guards.hpp"
 #include "functional.hpp"
 
+// RbTorchAI.gvl_threshold: elements from which LibTorch calls release the GVL; nil means never.
+VALUE gvl_threshold(VALUE) { return gvl::threshold() == gvl::unlimited ? Qnil : LL2NUM(gvl::threshold()); }
+VALUE set_gvl_threshold(VALUE, VALUE value) {
+    return checked([&] {
+        const int64_t elements = NIL_P(value) ? gvl::unlimited : integer(value);
+        TORCH_CHECK_VALUE(elements >= 0, "gvl_threshold must not be negative");
+        gvl::threshold() = elements;
+        return value;
+    });
+}
+
 VALUE enum_value(VALUE self) {
     return checked([&]() -> VALUE {
         const auto& v = Owned<c10::IValue>::get(self);
@@ -245,6 +256,8 @@ extern "C" RBTORCH_EXPORT void Init_native() {
     simple::register_autograd_api(mod);
     ext::register_cuda(mod);  // needs C10::Allocator (buffers.cpp)
     ext::register_python(mod);
+    rb_define_singleton_method(mod, "gvl_threshold", RUBY_METHOD_FUNC(gvl_threshold), 0);
+    rb_define_singleton_method(mod, "gvl_threshold=", RUBY_METHOD_FUNC(set_gvl_threshold), 1);
     rb_define_method(tensor_class, "sizes", RUBY_METHOD_FUNC(sizes), 0);
     rb_define_method(tensor_class, "item", RUBY_METHOD_FUNC(item), 0);
 }

@@ -10,9 +10,19 @@ void add_layer(std::type_index type, Binding spec) {
     bindings.emplace(type, spec);
 }
 
+// Listing the parameters costs more than a small forward pass, so their number is kept until a Ruby
+// handle of the module is freed. It only decides whether a call releases the GVL.
+static std::unordered_map<const nn::Module*, int64_t> parameter_sizes;
+int64_t parameter_elements(const nn::Module& module) {
+    auto [it, added] = parameter_sizes.try_emplace(&module, 0);
+    if (added) it->second = gvl::elements(module.parameters());
+    return it->second;
+}
+
 const rb_data_type_t module_type = {
     "RbTorchAI::Nn::Module", {mark_module, [](void* p) {
         forget_object(static_cast<Ptr*>(p));
+        parameter_sizes.erase(static_cast<Ptr*>(p)->get());
         delete static_cast<Ptr*>(p);
     }},
     nullptr, nullptr, RUBY_TYPED_FREE_IMMEDIATELY
@@ -430,20 +440,16 @@ VALUE pretrained(int argc, VALUE* argv, VALUE) {
 }
 
 // Keep a callback alive across shared module handles and Sequential clones.
-struct Callback {
-    VALUE proc;
-    explicit Callback(VALUE value) : proc(value) { rb_gc_register_address(&proc); }
-    ~Callback() { rb_gc_unregister_address(&proc); }
-};
-
 Ptr functional_layer(Call& args) {
     auto value = !args.argc && rb_block_given_p() ? rb_block_proc() : args.take(0, "function");
     if (value == Qundef || !rb_obj_is_proc(value)) throw Mismatch{};
     args.check(1);
-    auto cb = std::make_shared<Callback>(value);
+    auto cb = std::make_shared<gvl::Held>(value);
     nn::FunctionalImpl::Function fn = [cb](Tensor input) {
-        auto call = [&] { return rb_funcall(cb->proc, rb_intern("call"), 1, output(input)); };
-        return argument(protect(call), c10::TensorType::get()).toTensor();
+        return gvl::ruby([&] {
+            auto call = [&] { return rb_funcall(cb->get(), rb_intern("call"), 1, output(input)); };
+            return argument(protect(call), c10::TensorType::get()).toTensor();
+        });
     };
     return std::make_shared<nn::FunctionalImpl>(std::move(fn));
 }
@@ -622,7 +628,8 @@ template<class T>
 VALUE single_input(nn::Module& base, Call& args, ID) {
     auto x = args.read<Tensor>(0, "input");
     args.check(1);
-    return output(static_cast<T&>(base).forward(x));
+    auto& layer = static_cast<T&>(base);
+    return output(run(layer, [&] { return layer.forward(x); }, x));
 }
 
 void register_specials(VALUE nn_mod) {

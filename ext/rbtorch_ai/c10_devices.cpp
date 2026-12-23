@@ -38,8 +38,7 @@ Hook hook(VALUE block) {
     TORCH_CHECK(RTEST(rb_obj_is_proc(block)), "Expected a block");
     rb_gc_register_mark_object(block);
     return [block](const std::string& env) {
-        TORCH_CHECK(ruby_thread_has_gvl_p(), "The parser hook requires a Ruby thread");
-        call(block, {rstr(env)});
+        gvl::ruby([&] { call(block, {rstr(env)}); });
     };
 }
 // A stream handle is only stored: a Stream, an address or nil.

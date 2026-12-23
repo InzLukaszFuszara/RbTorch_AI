@@ -60,9 +60,10 @@ VALUE selective(int argc, VALUE* argv, VALUE) {
 }
 
 at::Tensor apply(VALUE block, const at::Tensor& tensor) {
-    TORCH_CHECK(ruby_thread_has_gvl_p(), "Class callback requires the GVL");
-    VALUE arg = wrap_tensor(tensor);
-    return require_tensor(ruby_call(block, 1, &arg));
+    return gvl::ruby([&] {
+        VALUE arg = wrap_tensor(tensor);
+        return require_tensor(ruby_call(block, 1, &arg));
+    });
 }
 
 using Arg = Owned<torch::arg>;
@@ -112,9 +113,10 @@ VALUE method(int argc, VALUE* argv, VALUE self) {
                 }
             } else if (rb_proc_arity(block) == 2) {
                 auto binary = [block](const Ptr& obj, const at::Tensor& x) {
-                    TORCH_CHECK(ruby_thread_has_gvl_p(), "Class callback requires the GVL");
-                    VALUE a[2] = {wrap_tensor(obj->value), wrap_tensor(x)};
-                    return require_tensor(ruby_call(block, 2, a));
+                    return gvl::ruby([&] {
+                        VALUE a[2] = {wrap_tensor(obj->value), wrap_tensor(x)};
+                        return require_tensor(ruby_call(block, 2, a));
+                    });
                 };
                 with_args(args, [&](std::initializer_list<torch::arg> l) { type.def(key, binary, doc, l); });
             } else {
@@ -156,15 +158,16 @@ VALUE def_unboxed(int argc, VALUE* argv, VALUE self) {
                                                    : Owned<c10::FunctionSchema>::get(argv[1]);
         auto doc = argc > 3 && !NIL_P(argv[3]) ? string_arg(argv[3]) : std::string();
         Handle::get(self)._def_unboxed(string_arg(argv[0]), [block](torch::jit::Stack& stack) {
-            TORCH_CHECK(ruby_thread_has_gvl_p(), "Class callback requires the GVL");
-            VALUE view = jit::borrow_stack(stack);
-            int state = 0;
-            rb_protect([](VALUE a) {
-                VALUE* p = reinterpret_cast<VALUE*>(a);
-                return rb_funcall(p[0], rb_intern("call"), 1, p[1]);
-            }, reinterpret_cast<VALUE>(std::array<VALUE, 2>{block, view}.data()), &state);
-            jit::close_stack(view);
-            if (state) throw RubyError{state};
+            gvl::ruby([&] {
+                VALUE view = jit::borrow_stack(stack);
+                int state = 0;
+                rb_protect([](VALUE a) {
+                    VALUE* p = reinterpret_cast<VALUE*>(a);
+                    return rb_funcall(p[0], rb_intern("call"), 1, p[1]);
+                }, reinterpret_cast<VALUE>(std::array<VALUE, 2>{block, view}.data()), &state);
+                jit::close_stack(view);
+                if (state) throw RubyError{state};
+            });
         }, std::move(schema), doc);
         return self;
     });

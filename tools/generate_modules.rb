@@ -85,15 +85,26 @@ class Layer
   end
 
   def calls(args)
-    lines = []
-    if @methods.include?('forward_with_indices')
-      lines << "if (id == rb_intern(\"forward_with_indices\")) return output(layer.forward_with_indices(#{args}));"
-    elsif @methods.include?('forward_with_packed_input')
-      lines << 'if (id == rb_intern("forward_with_packed_input")) ' \
-               'return output(layer.forward_with_packed_input(packed(x0), x1));'
-      args = 'argument(x0, c10::TensorType::get()).toTensor(), x1'
-    end
-    lines << "return output(layer.forward(#{args}));"
+    return packed_calls if @methods.include?('forward_with_packed_input')
+
+    lines = [call('forward', args)]
+    return lines unless @methods.include?('forward_with_indices')
+
+    lines.unshift("if (id == rb_intern(\"forward_with_indices\")) #{call('forward_with_indices', args)}")
+  end
+
+  # Ruby values are converted before run, which may release the GVL.
+  def packed_calls
+    ['if (id == rb_intern("forward_with_packed_input")) {',
+     '    const Packed input = packed(x0);',
+     "    #{call('forward_with_packed_input', 'input, x1')}",
+     '}',
+     'const Tensor input = argument(x0, c10::TensorType::get()).toTensor();',
+     call('forward', 'input, x1')]
+  end
+
+  def call(method, args)
+    "return output(run(layer, [&] { return layer.#{method}(#{args}); }, #{args}));"
   end
 
   def extras

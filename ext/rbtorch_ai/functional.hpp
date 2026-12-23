@@ -5,6 +5,14 @@ Variables pack(std::tuple<at::Tensor, at::Tensor> pair) {
     return {std::get<0>(pair), std::get<1>(pair)};
 }
 
+// Runs a function, without the GVL when the inputs are large.
+template<class F, class... Inputs>
+auto run(F body, const Inputs&... inputs) {
+    int64_t total = 0;
+    ((total = gvl::add_elements(total, gvl::elements(inputs))), ...);
+    return gvl::compute(total, std::move(body));
+}
+
 #define SET(key) if (VALUE v = args.option(#key); v != Qundef) \
     opts.key(Read<Field<decltype(opts.key())>>::get(v))
 #define NN(name, limit, ...) static Variables run_##name(Args& args) { __VA_ARGS__ }

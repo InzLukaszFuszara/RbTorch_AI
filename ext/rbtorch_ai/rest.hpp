@@ -21,7 +21,6 @@
 #include <torch/csrc/autograd/function.h>
 #include <ruby/thread.h>
 
-extern "C" int ruby_thread_has_gvl_p();
 
 namespace rbtorch {
 namespace simple {
@@ -933,11 +932,10 @@ VALUE launch(VALUE) {
 VALUE generator_factory = Qnil;
 VALUE generator_func_class = Qnil;
 at::Generator call_factory(VALUE proc, c10::DeviceIndex index) {
-    TORCH_CHECK(ruby_thread_has_gvl_p(), "The Ruby generator factory needs a Ruby thread");
-    VALUE result = Qnil;
-    auto call = [&] { return result = rb_funcall(proc, rb_intern("call"), 1, INT2NUM(index)); };
-    protect(call);
-    return Owned<at::Generator>::get(result);
+    return gvl::ruby([&] {
+        auto call = [&] { return rb_funcall(proc, rb_intern("call"), 1, INT2NUM(index)); };
+        return Owned<at::Generator>::get(protect(call));
+    });
 }
 VALUE generator_register(VALUE klass) {
     if (!rb_block_given_p()) rb_raise(rb_eArgError, "Block required");

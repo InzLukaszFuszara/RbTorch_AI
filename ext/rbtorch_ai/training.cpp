@@ -36,8 +36,10 @@ struct RubyScheduler : LRScheduler {
     VALUE self = Qnil;
     explicit RubyScheduler(Optimizer& optimizer) : LRScheduler(optimizer) {}
     std::vector<double> get_lrs() override {
-        auto call = [&] { return rb_funcall(self, rb_intern("get_lrs"), 0); };
-        return functional::Read<std::vector<double>>::get(protect(call));
+        return gvl::ruby([&] {
+            auto call = [&] { return rb_funcall(self, rb_intern("get_lrs"), 0); };
+            return functional::Read<std::vector<double>>::get(protect(call));
+        });
     }
     std::vector<double> current() const { return get_current_lrs(); }
     unsigned count() const { return step_count_; }
@@ -428,8 +430,10 @@ VALUE update(Handle& h, VALUE block) {
     TORCH_CHECK(!h.busy, "Recursive optimizer step");
     Optimizer::LossClosure closure;
     if (!NIL_P(block)) closure = [block] {
-        auto call = [&] { return rb_funcall(block, rb_intern("call"), 0); };
-        return as_tensor(protect(call));
+        return gvl::ruby([&] {
+            auto call = [&] { return rb_funcall(block, rb_intern("call"), 0); };
+            return as_tensor(protect(call));
+        });
     };
     TORCH_CHECK(closure || !dynamic_cast<LBFGS*>(h.opt.get()), "LBFGS requires a closure");
     struct Guard {
@@ -437,7 +441,10 @@ VALUE update(Handle& h, VALUE block) {
         ~Guard() { h.busy = false; }
     } guard{h};
     h.busy = true;
-    auto loss = h.opt->step(closure);
+    auto opt = h.opt;
+    int64_t size = 0;
+    for (const auto& group : opt->param_groups()) size = gvl::add_elements(size, gvl::elements(group.params()));
+    auto loss = gvl::compute(size, [&] { return opt->step(closure); });
     return loss.defined() ? wrap_tensor(loss) : Qnil;
 }
 

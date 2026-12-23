@@ -27,7 +27,10 @@ struct Boxed final : c10::OperatorKernel {
     explicit Boxed(const std::shared_ptr<VALUE>& block) : callback(block) {}
 
     void operator()(const c10::OperatorHandle& op, c10::DispatchKeySet, Stack9* stack) {
-        TORCH_CHECK(ruby_thread_has_gvl_p(), "Ruby kernel requires the GVL");
+        gvl::ruby([&] { run(op, stack); });
+    }
+
+    void run(const c10::OperatorHandle& op, Stack9* stack) {
         auto block = callback.lock();
         TORCH_CHECK(block, "Expired Ruby kernel");
         auto count = op.schema().arguments().size();
@@ -70,11 +73,12 @@ Function kernel(Registration& owner, VALUE block, VALUE kind, VALUE debug) {
         owner.roots.push_back(root);
         if (mode == "unboxed") {
             return Function([ref = std::weak_ptr<VALUE>(root)](const at::Tensor& input) {
-                TORCH_CHECK(ruby_thread_has_gvl_p(), "Ruby kernel requires the GVL");
-                auto proc = ref.lock();
-                TORCH_CHECK(proc, "Expired Ruby kernel");
-                VALUE arg = wrap_tensor(input);
-                return require_tensor(ruby_call(*proc, 1, &arg));
+                return gvl::ruby([&] {
+                    auto proc = ref.lock();
+                    TORCH_CHECK(proc, "Expired Ruby kernel");
+                    VALUE arg = wrap_tensor(input);
+                    return require_tensor(ruby_call(*proc, 1, &arg));
+                });
             });
         }
         return Function::makeFromBoxedFunctor(std::make_unique<Boxed>(root));
@@ -235,7 +239,10 @@ VALUE dispatch(VALUE, VALUE name, VALUE overload, VALUE values) {
                 stack.push_back(*args[i].default_value());
             }
         }
-        op.callBoxed(&stack);
+        int64_t size = 0;
+        for (const auto& value : stack) size = gvl::add_elements(size, gvl::elements(value));
+        const Stack9 arguments = gvl::large(size) ? stack : Stack9();
+        gvl::compute(size, [&] { op.callBoxed(&stack); });
         if (stack.size() == 1 && stack[0].isString()) return convert(stack[0]);
         auto convert_result = [&] { return results(stack, schema, writes); };
         return protect(convert_result);

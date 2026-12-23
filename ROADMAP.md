@@ -5582,19 +5582,34 @@ później i partiami, więc kolejna operacja rzadziej dostaje pamięć z cache p
 **Warunek odbioru** — spełniony na Linuksie x86_64 CPU: wszystkie pliki testów przechodzą, a 63 785 wywołań z tools/aten_verify.py
 daje 0 rozbieżności z C++ i 6840 z 6840 zgodnych schematów. Windows (flagi bez zmian), ARM64 i GPU: niesprawdzone.
 
-### 2.13 — Obliczenia bez GVL (planowane)
+### 2.13 — Obliczenia bez GVL (zrobione, wersja 2.13.0)
 
-Operatory trzymają dziś GVL. Cztery wątki Ruby z czterokrotną pracą (`matmul` 600×600) potrzebują 735 ms, a jeden wątek ze swoją
-częścią 199 ms. Mnożenie 3000×3000 zatrzymuje pozostałe wątki Ruby na około 0,6 s.
+- [x] Dyspozytor, warstwy i funkcje `nn` oraz krok optymalizatora zwalniają GVL od 262 144 elementów wejścia (w warstwach także
+  parametrów). Widoki, metadane i mniejsze operacje go trzymają. Próg zmienia `RbTorchAI.gvl_threshold=`.
+- [x] Po długim czekaniu na GVL wątek zatrzymuje go w kolejnych operacjach, aż odpracuje ten czas.
+- [x] Operatory, moduły, hooki i domknięcia zdefiniowane w Ruby przejmują GVL przez `gvl::ruby`.
+- [x] Kopie argumentów żyją do końca operacji, a GC nie przechodzi po grafie gradientów, gdy operacja może go zmieniać.
+- [x] `Timeout`, `Thread#raise` i `Thread#kill` w trakcie operacji i `backward` nie omijają już destruktorów C++.
+- [x] Zasady pracy z wątkami w [README](README.md#wątki).
 
-- [ ] Zwalnianie GVL dla dużych operacji w dyspozytorze, warstwach `nn` i kroku optymalizatora. Próg według liczby elementów,
-  bo samo zwolnienie kosztuje i spowolniłoby małe operacje.
-- [ ] Operatory i hooki zdefiniowane w Ruby odzyskują GVL przez `gvl::callback`.
-- [ ] Argumenty żyją do końca operacji także wtedy, gdy inny wątek zmieni lub zamknie obiekt Ruby.
-- [ ] Zasady współbieżnych zmian tego samego tensora opisane w README.
+Najkrótszy czas z kilku rund, 4 rdzenie współdzielonej maszyny, `OMP_NUM_THREADS=1`:
 
-**Warunek odbioru:** cztery wątki kończą powyższą pracę w czasie poniżej 300 ms na 4 rdzeniach, przerwa innego wątku nie przekracza 20 ms,
-a przypadki na małych tensorach nie zwalniają o więcej niż 5%.
+| Pomiar | 2.12.0 | 2.13.0 |
+|---|---:|---:|
+| 40 × `matmul` 600×600 w jednym wątku | 186 ms | 170 ms |
+| Ta sama praca w każdym z czterech wątków | 770 ms | 261 ms |
+| Najdłuższa przerwa innego wątku przy `matmul` 3000×3000 | 536 ms | 9 ms |
+
+Mała operacja wykonuje do 2% więcej instrukcji (Valgrind: `add` 12 029 → 12 214, `zeros` 12 037 → 12 267, `SGD#step` 29 881 → 30 117,
+sieć dwuwarstwowa 91 176 → 91 373, warstwa `Linear` 30 045 → 28 948). Czasu nie podajemy, bo szum maszyny (kilkanaście procent) był większy.
+
+Ograniczenie: gdy inny wątek liczy bez przerwy w samym Ruby, duża operacja może czekać na GVL do 100 ms. Pierwsza wersja kodu
+wydłużała wtedy 20 mnożeń 600×600 ze 115 do 2107 ms. Po dodaniu odpracowania trwają 194–365 ms,
+a z `gvl_threshold = nil` 82–198 ms, kosztem drugiego wątku.
+
+**Warunek odbioru** — spełniony na Linuksie x86_64 CPU: 261 ms (< 300), 9 ms (< 20) i do 2% kosztu (< 5%). Wszystkie pliki testów przechodzą
+z progiem domyślnym, a z progiem 0 jedyny błąd to sprawdzenie wartości domyślnej.
+63 785 wywołań z tools/aten_verify.py z progiem 0 daje 0 rozbieżności z C++ i 6840 z 6840 zgodnych schematów. Windows, ARM64 i GPU: niesprawdzone.
 
 ### 2.14 — Szybsze partie danych (planowane)
 

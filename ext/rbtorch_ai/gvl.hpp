@@ -10,8 +10,11 @@
 // a live result, saved variables, other owners); otherwise it is marked only by the Ruby
 // wrappers that reach the anchor through those edges. This extends the rule PyTorch applies
 // to Python tensors in tp_traverse: an object owned only by Ruby is part of Ruby's object graph.
+#include <atomic>
+#include <chrono>
 #include <cstdint>
 #include <exception>
+#include <limits>
 #include <memory>
 #include <stdexcept>
 #include <string>
@@ -32,6 +35,8 @@ extern "C" int ruby_thread_has_gvl_p();
 extern "C" int ruby_native_thread_p();
 
 namespace rbtorch {
+struct Mismatch {};                 // a Ruby argument does not fit; see checked in bridge.hpp
+struct RubyError { int state; };    // a pending Ruby exception, thrown by protect
 namespace gvl {
 
 using WeakImpl = c10::weak_intrusive_ptr<c10::TensorImpl, c10::UndefinedTensorImpl>;
@@ -156,6 +161,14 @@ inline long strong_count(const Target& t) {
     return static_cast<long>(c10::raw::intrusive_ptr::use_count(t.node));  // 0: not owned by intrusive_ptr.
 }
 
+// Number of LibTorch calls running without the GVL in compute(). They may replace the grad_fn of a
+// tensor, so the GC must not follow C++ references then: it keeps every entry instead, and a later
+// GC collects them. Read and changed only with the GVL.
+inline long& computing() {
+    static long count = 0;
+    return count;
+}
+
 // Wrapper marking: entries anchored on everything a Ruby wrapper reaches through C++
 // references. Objects already visited in this GC are skipped; the memo is dropped when
 // entries, wrappers or the GC change.
@@ -186,6 +199,13 @@ inline void mark_reachable(Target start) {
         v.gc = rb_gc_count();
         v.seen = v.generation;
     }
+    if (computing()) {
+        // Entries of destroyed hooks may point to objects freed by the previous GC.
+        drain();
+        if (v.done.insert(&s).second)
+            for (const auto& item : s.entries) rb_gc_mark(item.second.value);
+        return;
+    }
     std::vector<Target> stack{start};
     while (!stack.empty()) {
         Target t = stack.back();
@@ -214,7 +234,7 @@ inline void mark_registry(void*) {
     drain();
     changed();
     auto& s = state();
-    if (s.anchored == 0) {
+    if (s.anchored == 0 || computing()) {
         for (const auto& item : s.entries) rb_gc_mark(item.second.value);
         return;
     }
@@ -376,7 +396,7 @@ using Result = std::invoke_result_t<F&>;
 template <class F>
 Result<F> with_gvl(F body) {
     if (ruby_thread_has_gvl_p()) return body();
-    TORCH_CHECK(ruby_native_thread_p(), "Ruby autograd callbacks must run in a Ruby thread");
+    TORCH_CHECK(ruby_native_thread_p(), "Ruby callbacks must run in a Ruby thread");
     using R = Result<F>;
     struct Call {
         F* body;
@@ -399,7 +419,8 @@ Result<F> with_gvl(F body) {
     if constexpr (!std::is_void_v<R>) return std::move(*call.result);
 }
 
-// Runs body without the GVL. Ruby objects must not be touched inside.
+// Runs body without the GVL. Ruby objects must not be touched inside. Ruby checks for interrupts
+// around the call, so Thread#raise, Thread#kill and Timeout may end it with RubyError.
 template <class F>
 Result<F> without_gvl(F body) {
     using R = Result<F>;
@@ -408,18 +429,25 @@ Result<F> without_gvl(F body) {
         std::conditional_t<std::is_void_v<R>, bool, std::optional<R>> result{};
         std::exception_ptr error;
     } call{&body};
-    rb_thread_call_without_gvl(
-        [](void* data) -> void* {
-            auto c = static_cast<Call*>(data);
-            try {
-                if constexpr (std::is_void_v<R>) (*c->body)();
-                else c->result.emplace((*c->body)());
-            } catch (...) {
-                c->error = std::current_exception();
-            }
-            return nullptr;
+    int state = 0;
+    rb_protect(
+        [](VALUE argument) -> VALUE {
+            rb_thread_call_without_gvl(
+                [](void* data) -> void* {
+                    auto c = static_cast<Call*>(data);
+                    try {
+                        if constexpr (std::is_void_v<R>) (*c->body)();
+                        else c->result.emplace((*c->body)());
+                    } catch (...) {
+                        c->error = std::current_exception();
+                    }
+                    return nullptr;
+                },
+                reinterpret_cast<void*>(argument), nullptr, nullptr);
+            return Qnil;
         },
-        &call, nullptr, nullptr);
+        reinterpret_cast<VALUE>(&call), &state);
+    if (state) throw RubyError{state};
     if (call.error) std::rethrow_exception(call.error);
     if constexpr (!std::is_void_v<R>) return std::move(*call.result);
 }
@@ -431,6 +459,10 @@ struct CallbackError : std::runtime_error {
     std::shared_ptr<Held> error;
     CallbackError(int s, VALUE err, const std::string& text)
         : std::runtime_error(text), state(s), error(std::make_shared<Held>(err)) {}
+};
+// Mismatch thrown in a callback.
+struct CallbackMismatch : std::runtime_error {
+    CallbackMismatch() : std::runtime_error("Invalid value returned by a Ruby callback") {}
 };
 inline std::string describe(VALUE err) {
     if (NIL_P(err)) return "Ruby callback failed";
@@ -452,7 +484,7 @@ Result<F> callback(F body) {
             rb_set_errinfo(Qnil);
             throw CallbackError(e.state, err, describe(err));
         } catch (const Mismatch&) {
-            throw std::runtime_error("Invalid value returned by a Ruby autograd callback");
+            throw CallbackMismatch();
         }
     });
 }
@@ -465,6 +497,113 @@ Result<F> engine(F body) {
     } catch (const CallbackError& e) {
         rb_set_errinfo(e.error->get());
         throw RubyError{e.state};
+    }
+}
+// Runs Ruby code called by LibTorch, with or without the GVL in the calling thread.
+template <class F>
+Result<F> ruby(F body) {
+    if (ruby_thread_has_gvl_p()) return body();
+    return callback(std::move(body));
+}
+
+// Calls of LibTorch that read at least this many tensor elements run without the GVL. Smaller ones
+// keep it: taking it back may wait for the time slice of another Ruby thread.
+inline int64_t& threshold() {
+    static int64_t elements = int64_t{1} << 18;
+    return elements;
+}
+constexpr int64_t unlimited = std::numeric_limits<int64_t>::max();
+
+inline bool large(int64_t size) { return size >= threshold() && threshold() != unlimited; }
+
+inline int64_t add_elements(int64_t a, int64_t b) { return a > unlimited - b ? unlimited : a + b; }
+// Number of elements read by an operation; other arguments count as 0.
+template <class T>
+int64_t elements(const T&) { return 0; }
+inline int64_t elements(const at::Tensor& tensor) {
+    if (!tensor.defined()) return 0;
+    if (tensor.is_nested()) return unlimited;
+    const auto* impl = tensor.unsafeGetTensorImpl();
+    return impl->has_symbolic_sizes_strides() ? unlimited : impl->numel();
+}
+template <class A, class B>
+int64_t elements(const std::tuple<A, B>& pair) {
+    return add_elements(elements(std::get<0>(pair)), elements(std::get<1>(pair)));
+}
+template <class T>
+int64_t elements(const std::optional<T>& value) { return value ? elements(*value) : 0; }
+inline int64_t elements(const std::vector<at::Tensor>& list) {
+    int64_t sum = 0;
+    for (const auto& tensor : list) sum = add_elements(sum, elements(tensor));
+    return sum;
+}
+inline int64_t elements(const c10::IValue& value) {
+    if (value.isTensor()) return elements(value.toTensor());
+    int64_t sum = 0;
+    if (value.isTensorList()) {
+        for (const at::Tensor& tensor : value.toTensorList()) sum = add_elements(sum, elements(tensor));
+    }
+    return sum;
+}
+
+// A thread that computes only in Ruby gives the GVL back after its time slice (100 ms), so each release
+// could cost that long. A long wait is therefore recorded, and the waiting thread keeps the GVL in its
+// next computations until it has worked for the same time: both threads get a similar share. Shorter
+// waits and waits for such a computation do not count, or threads that only compute would take turns.
+using Clock = std::chrono::steady_clock;
+inline Clock::duration& waited() {
+    thread_local Clock::duration time{};
+    return time;
+}
+constexpr auto long_wait = std::chrono::milliseconds(20);
+// Changes at the start and at the end of each computation that keeps the GVL because of waited().
+inline std::atomic<uint64_t>& repayments() {
+    static std::atomic<uint64_t> count{0};
+    return count;
+}
+
+// Runs a computation of LibTorch, without the GVL when it is large. The caller holds the GVL and
+// keeps its own references to every argument until this function returns.
+template <class F>
+Result<F> compute(int64_t size, F body) {
+    if (!large(size)) return body();
+    const auto start = Clock::now();
+    if (waited() > Clock::duration::zero()) {
+        struct Repay {
+            Clock::time_point start;
+            Repay(Clock::time_point now) : start(now) { ++repayments(); }
+            ~Repay() {
+                waited() -= Clock::now() - start;
+                ++repayments();
+            }
+        } repay(start);
+        return body();
+    }
+    struct Wait {
+        Clock::time_point start, end;
+        uint64_t repaid = 0;
+        ~Wait() {
+            const auto wait = Clock::now() - end;
+            if (wait > long_wait && wait > end - start && repaid == repayments()) waited() = wait - (end - start);
+        }
+    } wait{start, start};
+    struct Scope {
+        Scope() { ++computing(); }
+        ~Scope() { --computing(); }
+    } scope;
+    try {
+        return engine([&]() -> Result<F> {
+            struct End {
+                Wait& wait;
+                ~End() {
+                    wait.repaid = repayments();
+                    wait.end = Clock::now();
+                }
+            } end{wait};
+            return body();
+        });
+    } catch (const CallbackMismatch&) {
+        throw Mismatch{};
     }
 }
 

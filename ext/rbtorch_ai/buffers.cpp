@@ -3,7 +3,6 @@
 #include "api.hpp"
 #include <c10/core/CPUAllocator.h>
 
-extern "C" int ruby_thread_has_gvl_p();
 
 namespace rbtorch {
 extern VALUE storage_class;
@@ -260,14 +259,15 @@ VALUE storage_write(VALUE self, VALUE value) {
 // Pluggable materialization: MaterializeFn is a plain function, so the blocks are found by StorageImpl.
 VALUE materializers;
 void run_materializer(StorageImpl* impl) {
-    TORCH_CHECK(ruby_thread_has_gvl_p(), "The materializer requires a Ruby thread");
-    VALUE key = address(impl);
-    VALUE block = rb_hash_delete(materializers, key);
-    TORCH_CHECK(!NIL_P(block), "Missing materializer block");
-    impl->clear_materializer();  // the block may read the storage
-    VALUE handle = Store::create(storage_impl, Storage(intrusive_ptr<StorageImpl>::reclaim_copy(impl)));
-    auto run = [&] { return rb_funcall(block, rb_intern("call"), 1, handle); };
-    protect(run);
+    gvl::ruby([&] {
+        VALUE key = address(impl);
+        VALUE block = rb_hash_delete(materializers, key);
+        TORCH_CHECK(!NIL_P(block), "Missing materializer block");
+        impl->clear_materializer();  // the block may read the storage
+        VALUE handle = Store::create(storage_impl, Storage(intrusive_ptr<StorageImpl>::reclaim_copy(impl)));
+        auto run = [&] { return rb_funcall(block, rb_intern("call"), 1, handle); };
+        protect(run);
+    });
 }
 VALUE storage_materializer(VALUE self) {
     auto id = rb_frame_this_func();

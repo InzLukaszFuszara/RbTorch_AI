@@ -2,6 +2,25 @@
 
 ## Niewydane
 
+## 2.13.0
+
+Obliczenia bez blokady Ruby (GVL). Zasady: [README.md](README.md#wątki), pomiary: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
+
+### Zmienione
+
+- Operatory ATen, warstwy i funkcje `nn` oraz krok optymalizatora zwalniają GVL, gdy przetwarzają co najmniej 262 144 elementy.
+  Cztery wątki z `matmul` 600×600 kończą pracę w 261 ms zamiast 770 ms. Kod, który zmienia ten sam tensor w kilku wątkach
+  i polegał na GVL, potrzebuje teraz `Mutex`.
+- Bloki Ruby wywoływane przez LibTorch same przejmują GVL. Wcześniej wywołanie bez niego zgłaszało błąd.
+
+### Dodane
+
+- `RbTorchAI.gvl_threshold` i `gvl_threshold=`: próg zwalniania GVL, `nil` wyłącza zwalnianie.
+
+### Naprawione
+
+- `Timeout`, `Thread#raise` i `Thread#kill` podczas `backward` i innych wywołań bez GVL pomijały destruktory C++.
+
 ## 2.12.0
 
 Wydajność. Wyniki pomiarów i dalszy plan: [ROADMAP.md](ROADMAP.md#plan-wydajności-212215).
